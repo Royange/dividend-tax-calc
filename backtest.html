@@ -3142,13 +3142,65 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         ? "<strong>" + esc(lateSyms[0]) + "</strong> 상장일(" + fmtMonth(lateStart) + ")"
         : "가장 늦게 상장한 종목(<strong>" + esc(lateSyms.join(" · ")) + "</strong> · " + fmtMonth(lateStart) + ")";
       var prefix = reqY ? "선택한 <strong>" + reqY + "년</strong>" : "전체 기간";
+      var LONG_ALTS = {
+        SGOV: [{ s: "SHV", label: "SHV · 초단기국채(2007~)" }, { s: "BIL", label: "BIL · 초단기국채(2007~)" }],
+        SPYI: [{ s: "XYLD", label: "XYLD · S&P커버드콜(2013~)" }, { s: "SCHD", label: "SCHD · 배당성장(2011~)" }],
+        JEPI: [{ s: "XYLD", label: "XYLD · S&P커버드콜(2013~)" }, { s: "SCHD", label: "SCHD · 배당성장(2011~)" }],
+        JEPQ: [{ s: "QYLD", label: "QYLD · 나스닥커버드콜(2013~)" }, { s: "QQQ", label: "QQQ · 나스닥100(1999~)" }],
+        QQQM: [{ s: "QQQ", label: "QQQ · 나스닥100(1999~)" }],
+        VOO:  [{ s: "SPY", label: "SPY · S&P500(1993~)" }, { s: "IVV", label: "IVV · S&P500(2000~)" }],
+        SCHD: [{ s: "VIG", label: "VIG · 배당성장(2006~)" }, { s: "DVY", label: "DVY · 고배당(2003~)" }]
+      };
+      var altHtml = "";
+      var altItems = [];
+      for (var li = 0; li < lateSyms.length; li++) {
+        var lSym = lateSyms[li];
+        var cands = LONG_ALTS[lSym];
+        if (!cands) continue;
+        for (var ci = 0; ci < cands.length; ci++) {
+          var already = false;
+          for (var pi = 0; pi < state.portfolio.length; pi++) {
+            if (String(state.portfolio[pi].symbol || "").toUpperCase() === cands[ci].s) { already = true; break; }
+          }
+          if (!already) altItems.push({ from: lSym, to: cands[ci].s, label: cands[ci].label });
+        }
+      }
+      if (altItems.length > 0) {
+        altHtml = '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+          '<span style="font-size:12px;font-weight:700;">💡 대체 추천 (클릭 시 교체):</span>';
+        for (var ai = 0; ai < altItems.length; ai++) {
+          var it = altItems[ai];
+          altHtml += '<button type="button" class="chip" data-alt-from="' + esc(it.from) + '" data-alt-to="' + esc(it.to) + '" ' +
+            'style="padding:5px 10px;font-size:12px;font-weight:700;">' + esc(it.from) + ' → ' + esc(it.label) + '</button>';
+        }
+        altHtml += '</div>';
+      }
       var lateNames = esc(lateSyms.join("·"));
       var adjustTip = reqY
         ? "→ <strong>" + reqY + "년 전체</strong>를 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 이대로 <strong>" + a.years.toFixed(1) + "년</strong> 결과로 보거나, 아래 <strong>④ 미래 복리 시뮬레이션</strong>으로 장기 수익을 확인할 수 있어요."
         : "→ 더 긴 과거 기간을 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 아래 <strong>④ 미래 복리 시뮬레이션</strong>으로도 10~30년을 확인할 수 있어요.";
       adjustNote = prefix + " 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) + "년</strong>(" +
         fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 계산됐어요.";
-      elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote + "<div style=\"margin-top:6px;font-weight:500;font-size:12.5px;line-height:1.5;\">" + adjustTip + "</div>";
+      elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote + "<div style=\"margin-top:6px;font-weight:500;font-size:12.5px;line-height:1.5;\">" + adjustTip + "</div>" + altHtml;
+      var altBtns = elRangeAdjustNotice.querySelectorAll("button[data-alt-to]");
+      for (var bi = 0; bi < altBtns.length; bi++) {
+        altBtns[bi].addEventListener("click", function () {
+          var fromS = this.getAttribute("data-alt-from");
+          var toS = this.getAttribute("data-alt-to");
+          var changed = false;
+          for (var k = 0; k < state.portfolio.length; k++) {
+            if (String(state.portfolio[k].symbol || "").toUpperCase() === fromS) {
+              state.portfolio[k].symbol = toS;
+              changed = true;
+            }
+          }
+          if (changed) {
+            saveState();
+            renderRows();
+            scheduleRun(30);
+          }
+        });
+      }
       elRangeAdjustNotice.hidden = false;
     } else {
       elRangeAdjustNotice.innerHTML = "";
