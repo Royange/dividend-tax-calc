@@ -415,7 +415,7 @@
           <button type="button" class="chip" data-type="domestic">국내 일반배당</button>
           <button type="button" class="chip" data-type="mixed">혼합 입력</button>
         </div>
-        <p class="hint" id="divTypeHint">국내에서 15.4% 원천징수된 이자·국내 상장 ETF 분배금 등 기준(가산 없음). <strong>해외 직접배당 제외!</strong> (토스·키움 등 국내 증권사 해외주식은 2,000만 이하 신고 불필요 · 해외 증권사/은행 직거래 계좌만 2,000만 이하도 5월 신고 필수)</p>
+        <p class="hint" id="divTypeHint">이자·국내 상장 ETF 분배금과 <strong>토스·키움 등 국내 증권사 미국 배당(SCHD·JEPQ 등)</strong>을 함께 넣어 근사치로 볼 수 있어요(가산 없음). 해외 증권사·은행 직거래 계좌만 2,000만 이하도 5월 신고 필수.</p>
       </div>
 
       <div class="field" id="divSingleWrap">
@@ -809,8 +809,8 @@
     document.getElementById("divTypeHint").innerHTML = divType === "domestic"
       ? "<strong>법인세가 과세된 이익에서 받은 국내 법인 배당</strong> 기준(리츠·펀드·ETF 분배금·감액배당 제외). 2026년 지급분 가산율 10% 적용 (2027년은 11%라 그대로 사용 불가)."
       : (divType === "mixed"
-        ? "국내 15.4% 원천징수 소득(이자·국내ETF)과 국내 법인 배당을 함께 입력합니다. 2,000만 원 공제를 이자·국내ETF로 먼저 채운 뒤 국내 배당에 Gross-up 10% 적용. (해외 직접배당 제외)"
-        : "국내에서 15.4% 원천징수된 이자·국내 상장 ETF 분배금 등 기준(가산 없음). <strong>해외 직접배당 제외!</strong> (토스·키움 등 국내 증권사 해외주식은 2,000만 이하 신고 불필요 · 해외 증권사/은행 직거래 계좌만 2,000만 이하도 5월 신고 필수)");
+        ? "이자·국내ETF·국내 증권사 미국 배당(근사치)과 국내 법인 배당을 함께 입력합니다. 2,000만 원 공제를 이자·ETF·미국배당으로 먼저 채운 뒤 국내 배당에 Gross-up 10% 적용."
+        : "이자·국내 상장 ETF 분배금과 <strong>토스·키움 등 국내 증권사 미국 배당(SCHD·JEPQ 등)</strong>을 함께 넣어 근사치로 볼 수 있어요(가산 없음). 해외 증권사·은행 직거래 계좌만 2,000만 이하도 5월 신고 필수.");
 
     var salary = sMan * 10000;
     var div = dMan * 10000;
