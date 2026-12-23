@@ -39,6 +39,7 @@
     --warn-soft: #fffbeb;
     --bad: #dc2626;
     --bad-soft: #fef2f2;
+    --bench: #7c3aed;
     --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
@@ -56,6 +57,7 @@
       --warn-soft: #451a03;
       --bad: #f87171;
       --bad-soft: #450a0a;
+      --bench: #c084fc;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -277,6 +279,19 @@
   }
   .compare-row.highlight b { color: var(--accent); }
   .compare-row small { font-weight: 600; color: var(--muted); }
+  .compare-row.sub { padding: 2px 0 2px 12px; font-size: 12px; }
+  .compare-row.sub b { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+  .bench-msg { font-size: 12px; color: var(--warn); font-weight: 600; line-height: 1.5; }
+  .bench-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+  .bench-pick input.bench-input {
+    flex: 1 1 130px; min-width: 110px; height: 36px; padding: 0 10px;
+    border-radius: 9px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+    font-size: 13px; font-weight: 700; font-family: inherit;
+    text-transform: uppercase;
+  }
+  .bench-pick input.bench-input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .bench-pick input.bench-input::placeholder { text-transform: none; font-weight: 500; color: var(--muted); }
 
   .legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
   .legend-btn {
@@ -568,6 +583,7 @@
       </div>
 
       <div class="compare-box" id="compareBox" aria-label="배당 재투자 ON/OFF 비교"></div>
+      <p class="hint" id="cashCompareNote">배당 <strong>현금 수령(OFF)</strong>은 배당금을 생활비로 꺼내 쓰는 것으로 보고 <strong>남은 주식 평가액 + 누적 수령 배당금</strong>을 합산한 금액입니다. 배당 재투자 ON과의 합계 차이는 배당금을 다시 투자해 굴린 <strong>복리 효과</strong>예요.</p>
       <p class="hint" id="dataStamp"></p>
     </section>
 
@@ -576,12 +592,33 @@
         <span>③ 시나리오 비교 차트</span>
         <span class="sub">과거 변동성 ±1σ</span>
       </h2>
+      <div class="field" style="margin-bottom:10px;">
+        <div class="field-top">
+          <label>벤치마크 비교 곡선</label>
+          <span class="field-val" id="benchLabel">없음</span>
+        </div>
+        <div class="chip-row" id="benchChips" role="group" aria-label="벤치마크 빠른 선택">
+          <button type="button" class="chip active" data-bench="">없음</button>
+          <button type="button" class="chip" data-bench="SPY">SPY (S&amp;P 500)</button>
+          <button type="button" class="chip" data-bench="VOO">VOO (S&amp;P 500)</button>
+          <button type="button" class="chip" data-bench="QQQ">QQQ (나스닥 100)</button>
+          <button type="button" class="chip" data-bench="SCHD">SCHD (배당성장)</button>
+        </div>
+        <div class="bench-pick">
+          <input id="benchInput" class="bench-input" type="text" maxlength="30" autocomplete="off" spellcheck="false"
+                 placeholder="다른 티커 직접 입력(예: VOO, 360750.KS)" aria-label="벤치마크 티커 직접 입력"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tickerAutocomplete" />
+        </div>
+        <p class="hint">선택한 벤치마크를 내 포트폴리오와 <strong>같은 기간·초기 투자금·월 적립금·배당 재투자 설정</strong>으로 단독 보유했다고 가정한 비교 곡선을 그립니다.</p>
+      </div>
+      <div class="compare-box" id="benchSummary" aria-label="벤치마크 비교 요약" hidden></div>
       <div class="legend" id="chartLegend"></div>
       <div class="chart-wrap" id="chartWrap">
         <canvas id="chartCanvas" role="img" aria-label="포트폴리오 자산 변화와 보수적·기본·낙관적 시나리오 곡선"></canvas>
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
       <p class="hint" id="scenarioNote"></p>
+      <p class="hint" id="cashChartNote">곡선 설명 · "현금 수령 시 (비교)"는 배당금을 생활비로 꺼내 쓴 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 같은 기간 배당 재투자 ON은 배당금을 다시 투자한 뒤의 최종 자산입니다. 두 곡선의 차이가 재투자 복리 효과예요.</p>
 
       <div class="tbl-wrap">
         <table class="tbl-tight">
@@ -629,6 +666,7 @@
             <li><strong>누적 배당</strong> = 기간 중 받은 배당금 합계(세전, 재투자분 포함)</li>
           </ul>
           <p><strong>시나리오 3종</strong> · 과거의 월별(봉별) 총수익률 <em>등락 패턴은 그대로 두고</em>, 연평균 성장률만 <strong>보수적 = 과거 기하평균 − 연 변동성(1σ)</strong>, <strong>기본 = 실제 과거 그대로</strong>, <strong>낙관적 = 과거 기하평균 + 연 변동성(1σ)</strong>이 되도록 수익률을 일정하게 이동시킨 가정 곡선입니다. 미래를 예측한 값이 아니며, 과거 성과가 미래 수익을 보장하지 않습니다.</p>
+          <p><strong>벤치마크 비교</strong> · 선택한 벤치마크(SPY·VOO·QQQ·SCHD 또는 직접 입력한 티커)를 내 포트폴리오와 같은 기간·초기 투자금·월 적립금·배당 재투자 설정으로 단독 보유했다고 가정한 곡선입니다. 통화가 다르면 환율을 반영하지 않으므로 비교하지 않으며, 벤치마크 시세를 불러오지 못해도 내 포트폴리오 결과는 그대로 보여 줍니다.</p>
           <p><strong>한계</strong> · 배당소득세·양도소득세·거래 수수료·환율 변동은 반영하지 않았습니다. 서로 다른 통화(USD·KRW) 종목은 함께 계산하지 않습니다. Yahoo Finance 데이터의 오류·지연·배당 변경이 있을 수 있으며, 상장·합병·분할 등 기업 이벤트는 Yahoo 기준으로 반영됩니다. 이 페이지는 참고용 정보이며 투자 조언이 아닙니다.</p>
         </div>
       </details>
@@ -706,6 +744,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       return sign + m.toLocaleString("ko-KR") + "만원";
     }
     return sign + x.toLocaleString("ko-KR") + "원";
+  }
+  function fmtSignedCompact(n) {
+    var r = Math.round(Number(n) || 0);
+    if (r === 0) return "0원";
+    return (r > 0 ? "+" : "-") + fmtWonCompact(Math.abs(r)).replace(/^-/, "");
+  }
+  function fmtSignedPp(x) {
+    var v = Math.round(Math.abs(Number(x) || 0) * 100 * 10) / 10;
+    if (v === 0) return "0.0%p";
+    return (x > 0 ? "+" : "-") + v.toFixed(1) + "%p";
   }
   function fmtMan(man) {
     if (man >= 10000) {
@@ -1208,6 +1256,66 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     };
   }
 
+  /**
+   * 벤치마크 단독 보유 시뮬레이션
+   * - 포트폴리오와 같은 달력(같은 시점·같은 월 적립)·같은 초기 투자금·같은 재투자 설정을 적용합니다.
+   * - analysis: computeBacktest 결과, benchSeries: prepareSeries 결과, opts: { initial, monthly }
+   */
+  function computeBenchmark(analysis, benchSeries, opts) {
+    var calendar = analysis.calendar;
+    var n = calendar.length;
+    var pts = (benchSeries && benchSeries.points) || [];
+    var sym = String((benchSeries && benchSeries.symbol) || "").toUpperCase() || "벤치마크";
+    if (pts.length < 2) {
+      return { ok: false, message: sym + " 시세 데이터가 너무 짧아 비교할 수 없어요." };
+    }
+    var startT = calendar[0];
+    var endT = calendar[n - 1];
+    var tol = 8 * 86400;
+    if (pts[0].t > startT + tol) {
+      return { ok: false, message: sym + " 데이터가 " + fmtDate(pts[0].t) + "부터 시작해 분석 기간(" + fmtDate(startT) + "~" + fmtDate(endT) + ")을 채우지 못해요." };
+    }
+    if (pts[pts.length - 1].t < endT - tol) {
+      return { ok: false, message: sym + " 데이터가 " + fmtDate(pts[pts.length - 1].t) + "까지라 분석 기간 끝(" + fmtDate(endT) + ")까지 닿지 않아요." };
+    }
+
+    // 포트폴리오 달력에 맞춰 벤치마크 종가 정렬(직전 값 유지)
+    var closes = new Array(n);
+    var j = 0;
+    while (j + 1 < pts.length && pts[j + 1].t <= calendar[0]) j++;
+    for (var k = 0; k < n; k++) {
+      var t = calendar[k];
+      while (j + 1 < pts.length && pts[j + 1].t <= t) j++;
+      closes[k] = pts[j].t <= t ? pts[j].close : pts[0].close;
+    }
+
+    var reinvest = analysis.activeMode === "on";
+    var sim = simulatePortfolio([{ closes: closes, divs: benchSeries.dividends || [] }], [1], calendar, opts.initial, opts.monthly, reinvest);
+
+    var flows = [];
+    for (var f = 0; f < n; f++) {
+      if (sim.contribs[f] > 0) flows.push({ t: (calendar[f] - calendar[0]) / YEARSEC, amt: -sim.contribs[f] });
+    }
+    flows.push({ t: analysis.years, amt: sim.finalValue });
+    var x = solveXirr(flows);
+    var cagr = (x === null || !isFinite(x))
+      ? (sim.totalInvested > 0 ? Math.pow(Math.max(sim.finalValue, 0) / sim.totalInvested, 1 / analysis.years) - 1 : 0)
+      : x;
+
+    return {
+      ok: true,
+      symbol: sym,
+      name: benchSeries.name || "",
+      currency: benchSeries.currency,
+      values: sim.values,
+      finalValue: sim.finalValue,
+      cumDiv: sim.cumDiv,
+      cagr: cagr,
+      mdd: maxDrawdown(sim.index),
+      totalReturn: sim.totalInvested > 0 ? sim.finalValue / sim.totalInvested - 1 : 0
+    };
+  }
+
   /* ================================================================
    * 데모 데이터 (Worker 주소 연결 전 미리보기 전용 · 실제 시세 아님)
    * ================================================================ */
@@ -1332,12 +1440,14 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     range: "5y",
     initialMan: 1000,
     monthlyMan: 50,
-    reinvest: true
+    reinvest: true,
+    benchmark: ""
   };
   var dataCache = {};
   var runTimer = null;
   var runSeq = 0;
   var lastAnalysis = null;
+  var lastBenchmark = null;
   var renderCount = 0;
   var activeTickerInput = null;
   var chipHintTimer = null;
@@ -1368,6 +1478,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (isFinite(Number(saved.initialMan))) state.initialMan = clampNum(Number(saved.initialMan), 0, 1000000);
       if (isFinite(Number(saved.monthlyMan))) state.monthlyMan = clampNum(Number(saved.monthlyMan), 0, 100000);
       if (typeof saved.reinvest === "boolean") state.reinvest = saved.reinvest;
+      if (typeof saved.benchmark === "string") {
+        state.benchmark = saved.benchmark.toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
+      }
     } catch (e) { /* 저장값 무시 */ }
   }
   function saveState() {
@@ -1479,21 +1592,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         showAcFor(tInput);
       });
       tInput.addEventListener("keydown", function (e) {
-        if (acBox && !acBox.hidden && acAnchor === tInput) {
-          if (e.key === "ArrowDown") { e.preventDefault(); moveAc(1); return; }
-          if (e.key === "ArrowUp") { e.preventDefault(); moveAc(-1); return; }
-          if (e.key === "Enter") {
-            e.preventDefault();
-            if (acActive >= 0 && acItems[acActive]) { selectAcItem(acItems[acActive]); return; }
-            closeAc();
-            tInput.blur();
-            scheduleRun(30);
-            return;
-          }
-          if (e.key === "Escape") { e.preventDefault(); closeAc(); return; }
-          if (e.key === "Tab") { closeAc(); return; }
-        } else if (e.key === "Enter") {
-          e.preventDefault(); tInput.blur(); scheduleRun(30);
+        if (acKeyDown(e, tInput)) return;
+        if (e.key === "Enter") {
+          e.preventDefault(); closeAc(); tInput.blur(); scheduleRun(30);
         } else if (e.key === "ArrowDown") {
           e.preventDefault(); showAcFor(tInput);
         }
@@ -1640,6 +1741,27 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     elReinvestLabel.textContent = state.reinvest ? "ON · 배당금으로 자동 재투자" : "OFF · 배당금을 현금으로 보관";
   }
 
+  function syncBenchUI() {
+    var sym = state.benchmark || "";
+    var btns = document.querySelectorAll("#benchChips .chip");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", (btns[i].getAttribute("data-bench") || "") === sym);
+    }
+    var elLabel = document.getElementById("benchLabel");
+    if (elLabel) elLabel.textContent = sym ? ("내 포트폴리오 vs " + sym) : "없음";
+    var bi = document.getElementById("benchInput");
+    if (bi && document.activeElement !== bi) bi.value = sym;
+  }
+
+  function setBenchmark(sym) {
+    var s = String(sym || "").trim().toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
+    if (state.benchmark === s) { syncBenchUI(); return; }
+    state.benchmark = s;
+    saveState();
+    syncBenchUI();
+    scheduleRun(30);
+  }
+
   /* ================================================================
    * 종목 자동완성 (내장 인기 목록 0ms 필터 + Worker ?search= 250ms debounce)
    * ================================================================ */
@@ -1711,6 +1833,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var acRemoteCache = {};
   var acPositionRaf = 0;
   var acSuppressClickUntil = 0;
+  var acOnPick = null;
 
   function localSearchTickers(rawQuery) {
     var q = String(rawQuery || "").trim().toLowerCase();
@@ -1920,12 +2043,14 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     acItems = [];
     acActive = -1;
     acPending = false;
+    acOnPick = null;
     acSeq++;
     if (acRemoteTimer) { clearTimeout(acRemoteTimer); acRemoteTimer = null; }
   }
 
-  function showAcFor(input) {
+  function showAcFor(input, opts) {
     if (!input || !document.body.contains(input)) return;
+    acOnPick = opts && typeof opts.onPick === "function" ? opts.onPick : null;
     var q = String(input.value || "").trim();
     acSeq++;
     var seq = acSeq;
@@ -1993,21 +2118,42 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     return Array.prototype.indexOf.call(all, input);
   }
 
+  function acKeyDown(e, input) {
+    if (!(acBox && !acBox.hidden && acAnchor === input)) return false;
+    if (e.key === "ArrowDown") { e.preventDefault(); moveAc(1); return true; }
+    if (e.key === "ArrowUp") { e.preventDefault(); moveAc(-1); return true; }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (acActive >= 0 && acItems[acActive]) { selectAcItem(acItems[acActive], false); return true; }
+      closeAc();
+      return false;
+    }
+    if (e.key === "Escape") { e.preventDefault(); closeAc(); return true; }
+    if (e.key === "Tab") { closeAc(); return false; }
+    return false;
+  }
+
   function selectAcItem(item, fromPointer) {
     if (!item || !acAnchor) return;
     var input = acAnchor;
-    var idx = acRowIndex(input);
     var sym = String(item.symbol || "").trim().toUpperCase();
     if (!sym) return;
-
+    var onPick = acOnPick;
+    if (fromPointer) acSuppressClickUntil = Date.now() + 400;
+    if (onPick) {
+      input.value = sym;
+      closeAc();
+      try { input.blur(); } catch (e) {}
+      onPick(sym);
+      return;
+    }
+    var idx = acRowIndex(input);
     input.value = sym;
     if (idx >= 0 && state.portfolio[idx]) {
       state.portfolio[idx].symbol = sym;
       saveState();
       scheduleRun(30);
     }
-    // 포인터로 누른 직후 드롭다운이 닫히며 그 아래 요소에 "그림자 클릭"이 들어가는 것을 막음
-    if (fromPointer) acSuppressClickUntil = Date.now() + 400;
     closeAc();
     try { input.blur(); } catch (e) {}
   }
@@ -2123,6 +2269,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       lastAnalysis = analysis;
       hideError();
       renderAnalysis(analysis);
+      if (state.benchmark) {
+        await applyBenchmark(seq, analysis, range, interval, initialWon, monthlyWon);
+        if (seq !== runSeq) return;
+      }
       elStatusHint.textContent = IS_DEMO
         ? "🔧 예시(모의) 데이터로 계산 중 — Worker 주소를 연결하면 실제 과거 시세로 계산됩니다."
         : "마지막 계산 완료 · 입력값을 바꾸면 자동으로 다시 계산합니다.";
@@ -2140,6 +2290,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     renderCount++;
     elResults.hidden = false;
     elCurrencyPill.textContent = a.currency + " 기준";
+    var benchBoxEl = document.getElementById("benchSummary");
+    benchBoxEl.hidden = true;
+    benchBoxEl.innerHTML = "";
+    lastBenchmark = null;
 
     var monthsCount = Math.round(a.years * 12);
     var rangeLen = a.years >= 0.95 ? a.years.toFixed(1) + "년" : monthsCount + "개월";
@@ -2148,7 +2302,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     // Hero
     document.getElementById("heroLabel").textContent =
-      "최종 자산 (" + (a.activeMode === "on" ? "배당 재투자 ON" : "배당 현금 수령 OFF") + ")";
+      "최종 자산 (" + (a.activeMode === "on" ? "배당 재투자 ON" : "배당 현금 수령 OFF · 주식 평가액 + 수령 배당") + ")";
     document.getElementById("heroValue").textContent = fmtWonFull(a.base.finalValue);
     var profit = a.base.finalValue - a.base.totalInvested;
     document.getElementById("heroSub").textContent =
@@ -2173,14 +2327,18 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     document.getElementById("kpiDivSub").textContent =
       a.activeMode === "on" ? "세전 · 배당 재투자 포함" : "세전 · 현금 수령 합계";
 
-    // 재투자 ON/OFF 비교
+    // 재투자 ON/OFF 비교 — 현금 수령(OFF)은 보유 주식 평가액과 꺼내 쓴(수령한) 배당금을 분리해서 표시
     var diff = a.on.finalValue - a.off.finalValue;
     var diffPct = a.off.finalValue > 0 ? diff / a.off.finalValue : 0;
+    var offCash = Math.max(0, Number(a.off.cumDiv) || 0);
+    var offStock = a.off.finalValue - offCash;
     document.getElementById("compareBox").innerHTML =
       '<div class="compare-row"><span>배당 재투자 <strong>ON</strong> 최종 자산</span><b>' + fmtWonCompact(a.on.finalValue) + '</b></div>' +
-      '<div class="compare-row"><span>배당 <strong>현금 수령(OFF)</strong> 최종 자산</span><b>' + fmtWonCompact(a.off.finalValue) + '</b></div>' +
-      '<div class="compare-row highlight"><span>배당 재투자 효과</span><b>' +
-      (diff >= 0 ? "+" : "-") + fmtWonCompact(Math.abs(diff)).replace(/^-/, "") +
+      '<div class="compare-row"><span>배당 <strong>현금 수령(OFF)</strong> 최종 자산 <small>(주식 평가액 + 수령 배당)</small></span><b>' + fmtWonCompact(a.off.finalValue) + '</b></div>' +
+      '<div class="compare-row sub"><span>└ 남은 주식 평가액</span><b>' + fmtWonCompact(offStock) + '</b></div>' +
+      '<div class="compare-row sub"><span>└ 수령한 배당금 (생활비로 꺼내 쓴 누적 배당)</span><b>' + fmtWonCompact(offCash) + '</b></div>' +
+      '<div class="compare-row highlight"><span>배당 재투자 효과 <small>(합계 차이 · 복리)</small></span><b>' +
+      fmtSignedCompact(diff) +
       ' <small>(' + fmtPct(diffPct) + ')</small></b></div>';
 
     // 데이터 스탬프
@@ -2246,10 +2404,74 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       { key: "conservative", label: "보수적 (" + fmtPct(sc.conservative.assumed) + "/년)", colorVar: "--warn", values: a.curves.conservative },
       { key: "base", label: "기본 · 실제 과거", colorVar: "--accent", values: a.curves.base },
       { key: "optimistic", label: "낙관적 (" + fmtPct(sc.optimistic.assumed) + "/년)", colorVar: "--good", values: a.curves.optimistic },
-      { key: "other", label: a.activeMode === "on" ? "현금 수령 시 (비교)" : "배당 재투자 시 (비교)", colorVar: "--muted", values: a.curves.other, dashed: true }
+      { key: "other", label: a.activeMode === "on" ? "현금 수령 시 (주식 평가액 + 수령 배당)" : "배당 재투자 시 (비교)", colorVar: "--muted", values: a.curves.other, dashed: true }
     ];
     renderLegend(chartSeries);
     chartSetData({ calendar: a.calendar, series: chartSeries, invested: a.invested });
+  }
+
+  /* ================================================================
+   * 벤치마크 비교 (같은 조건의 단독 보유 곡선 + 요약)
+   * ================================================================ */
+  function showBenchMessage(sym, msg) {
+    var box = document.getElementById("benchSummary");
+    box.hidden = false;
+    box.innerHTML = '<div class="bench-msg">⚠️ 벤치마크 ' + esc(sym) + ' 비교 불가 — ' + esc(msg) + ' 내 포트폴리오 결과는 그대로 표시합니다.</div>';
+  }
+
+  function addBenchmarkToChart(analysis, bench) {
+    if (!chartData || chartData.calendar !== analysis.calendar) return;
+    var series = chartData.series.filter(function (s) { return s.key !== "benchmark"; });
+    series.push({
+      key: "benchmark",
+      label: "벤치마크 " + bench.symbol,
+      colorVar: "--bench",
+      values: bench.values,
+      dashed: true,
+      dashArray: [8, 4],
+      lineWidth: 2.0
+    });
+    renderLegend(series);
+    chartSetData({ calendar: chartData.calendar, series: series, invested: chartData.invested });
+  }
+
+  async function applyBenchmark(seq, analysis, range, interval, initialWon, monthlyWon) {
+    var sym = state.benchmark;
+    if (!sym) return;
+
+    var benchSeries = null;
+    var failMsg = "";
+    try {
+      benchSeries = await loadSeries(sym, range, interval);
+    } catch (err) {
+      failMsg = (err && err.message) ? err.message : (sym + " 시세를 불러오지 못했어요.");
+    }
+    if (seq !== runSeq) return;
+    if (!benchSeries) { showBenchMessage(sym, failMsg); return; }
+
+    if (String(benchSeries.currency || "").toUpperCase() !== String(analysis.currency || "").toUpperCase()) {
+      showBenchMessage(sym, "벤치마크 통화(" + benchSeries.currency + ")가 포트폴리오 통화(" + analysis.currency + ")와 달라 환율 없이 비교할 수 없어요.");
+      return;
+    }
+
+    var bench = computeBenchmark(analysis, benchSeries, { initial: initialWon, monthly: monthlyWon });
+    if (!bench.ok) { showBenchMessage(sym, bench.message); return; }
+    lastBenchmark = bench;
+
+    var pFinal = analysis.base.finalValue;
+    var pCagr = analysis.base.cagr;
+    var valueDiff = pFinal - bench.finalValue;
+    var cagrDiff = pCagr - bench.cagr;
+    var box = document.getElementById("benchSummary");
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="compare-row"><span><strong>내 포트폴리오</strong> <small>(최종 자산 · CAGR)</small></span><b>' + fmtWonCompact(pFinal) + ' <small>· ' + fmtPct(pCagr) + '</small></b></div>' +
+      '<div class="compare-row"><span><strong>벤치마크 ' + esc(bench.symbol) + '</strong> <small>(최종 자산 · CAGR)</small></span><b>' + fmtWonCompact(bench.finalValue) + ' <small>· ' + fmtPct(bench.cagr) + '</small></b></div>' +
+      '<div class="compare-row highlight"><span>차이 <small>(내 포트폴리오 − ' + esc(bench.symbol) + ')</small></span><b>' +
+      fmtSignedCompact(valueDiff) +
+      ' <small>(CAGR ' + fmtSignedPp(cagrDiff) + ')</small></b></div>';
+
+    addBenchmarkToChart(analysis, bench);
   }
 
   /* ================================================================
@@ -2462,7 +2684,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     // 곡선 (비교 점선 → 보수·낙관 → 기본 순서로 겹침)
     var order = series.slice().sort(function (s1, s2) {
-      function rank(s) { return s.key === "other" ? 0 : (s.key === "base" ? 2 : 1); }
+      function rank(s) { return (s.key === "other" || s.key === "benchmark") ? 0 : (s.key === "base" ? 2 : 1); }
       return rank(s1) - rank(s2);
     });
     order.forEach(function (s) {
@@ -2473,11 +2695,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         var py = yAt(s.values[i]);
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
-      ctx.lineWidth = s.key === "base" ? 2.6 : (s.dashed ? 1.5 : 1.9);
+      ctx.lineWidth = s.lineWidth ? s.lineWidth : (s.key === "base" ? 2.6 : (s.dashed ? 1.5 : 1.9));
       ctx.strokeStyle = col;
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
-      if (s.dashed) ctx.setLineDash([5, 4]); else ctx.setLineDash([]);
+      if (s.dashed) ctx.setLineDash(s.dashArray || [5, 4]); else ctx.setLineDash([]);
       ctx.stroke();
       ctx.setLineDash([]);
     });
@@ -2576,13 +2798,72 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       state.initialMan = 1000;
       state.monthlyMan = 50;
       state.reinvest = true;
+      state.benchmark = "";
       saveState();
       renderRows();
       syncPeriodChips();
       syncMoneyUI();
       syncReinvestUI();
+      syncBenchUI();
       scheduleRun(30);
     });
+
+    // 벤치마크 빠른 선택 칩
+    var benchBtns = document.querySelectorAll("#benchChips .chip");
+    for (var b = 0; b < benchBtns.length; b++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          setBenchmark(btn.getAttribute("data-bench") || "");
+        });
+      })(benchBtns[b]);
+    }
+
+    // 벤치마크 직접 입력 (기존 티커 자동완성 재사용)
+    var benchInput = document.getElementById("benchInput");
+    if (benchInput) {
+      benchInput.addEventListener("focus", function () {
+        showAcFor(benchInput, { onPick: setBenchmark });
+      });
+      benchInput.addEventListener("click", function () {
+        if (!acBox || acBox.hidden || acAnchor !== benchInput) showAcFor(benchInput, { onPick: setBenchmark });
+      });
+      benchInput.addEventListener("input", function () {
+        var raw = benchInput.value;
+        if (/^[A-Za-z0-9.\-^]*$/.test(raw)) {
+          var up = raw.toUpperCase().slice(0, 15);
+          if (benchInput.value !== up) benchInput.value = up;
+        } else if (raw.length > 30) {
+          benchInput.value = raw.slice(0, 30);
+        }
+        showAcFor(benchInput, { onPick: setBenchmark });
+      });
+      benchInput.addEventListener("blur", function () {
+        if (acAnchor === benchInput) closeAc();
+        var v = benchInput.value.trim().toUpperCase();
+        if (v && /^[A-Z0-9.\-^]{1,15}$/.test(v)) {
+          if (v !== state.benchmark) setBenchmark(v);
+        } else if (!v && state.benchmark) {
+          setBenchmark("");
+        } else {
+          syncBenchUI();
+        }
+      });
+      benchInput.addEventListener("keydown", function (e) {
+        if (acKeyDown(e, benchInput)) return;
+        if (e.key === "Enter") {
+          e.preventDefault();
+          var v = benchInput.value.toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
+          closeAc();
+          benchInput.blur();
+          setBenchmark(v);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          showAcFor(benchInput, { onPick: setBenchmark });
+        } else if (e.key === "Escape") {
+          closeAc();
+        }
+      });
+    }
 
     var tickerBtns = document.querySelectorAll("#tickerChips .chip");
     for (var i = 0; i < tickerBtns.length; i++) {
@@ -2696,6 +2977,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     syncPeriodChips();
     syncMoneyUI();
     syncReinvestUI();
+    syncBenchUI();
     bindEvents();
     runBacktest();
   }
@@ -2714,7 +2996,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     getRenderCount: function () { return renderCount; },
     tickerCatalog: TICKER_CATALOG,
     localSearchTickers: localSearchTickers,
-    getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice(), active: acActive }; }
+    getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice(), active: acActive }; },
+    computeBenchmark: computeBenchmark,
+    getBenchmark: function () { return lastBenchmark; }
   };
 
   if (document.readyState === "loading") {
