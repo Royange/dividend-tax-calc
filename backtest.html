@@ -40,6 +40,8 @@
     --bad: #dc2626;
     --bad-soft: #fef2f2;
     --bench: #7c3aed;
+    --invest: #9ca3af;
+    --opt: #34d399;
     --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
@@ -58,6 +60,8 @@
       --bad: #f87171;
       --bad-soft: #450a0a;
       --bench: #c084fc;
+      --invest: #6b7280;
+      --opt: #6ee7b7;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -446,6 +450,32 @@
   .sim-hero-diff { font-size: 13px; font-weight: 700; }
   .sim-hero-diff strong { color: var(--accent); font-variant-numeric: tabular-nums; }
 
+  /* 미래 시나리오 3종 요약 카드 */
+  .sim-scen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+  .sim-scen-card {
+    min-width: 0; padding: 10px 9px 9px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+  }
+  .sim-scen-card.base { border-color: var(--accent); background: var(--accent-soft); }
+  .sim-scen-head {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 800; color: var(--muted);
+  }
+  .sim-scen-card.base .sim-scen-head { color: var(--accent); }
+  .sim-scen-head .dot { flex: none; margin-right: 0; }
+  .sim-scen-val {
+    margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .sim-scen-sub { margin-top: 3px; font-size: 10.5px; color: var(--muted); line-height: 1.35; word-break: keep-all; }
+  .sim-scen-assume { margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--ink); line-height: 1.35; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  @media (max-width: 360px) {
+    .sim-scen-grid { gap: 6px; }
+    .sim-scen-card { padding: 9px 7px 8px; }
+    .sim-scen-val { font-size: 13.5px; }
+    .sim-scen-sub, .sim-scen-assume { font-size: 10px; }
+  }
+
   table.sim-table th, table.sim-table td {
     padding: 8px 4px; font-size: 11.5px;
     white-space: normal; word-break: keep-all; vertical-align: top;
@@ -483,10 +513,10 @@
   <header class="head">
     <div class="badge-row">
       <span class="badge">실제 과거 시세</span>
-      <span class="badge alt">배당 재투자 ON/OFF · 시나리오 3종</span>
+      <span class="badge alt">배당 재투자 ON/OFF · 미래 시나리오 3종</span>
     </div>
     <h1>실제 종목 포트폴리오 백테스트</h1>
-    <p class="sub">좋아하는 종목을 최대 5개까지 넣으면 실제 과거 주가·배당으로 과거 성과와 최대 낙폭(MDD), 보수적·기본·낙관적 시나리오, 10·20·30년 미래 복리까지 한눈에 보여 줍니다.</p>
+    <p class="sub">좋아하는 종목을 최대 5개까지 넣으면 실제 과거 주가·배당으로 과거 성과와 최대 낙폭(MDD), 배당 재투자 ON/OFF 비교, 10·20·30년 미래 복리와 보수적·기본·낙관적 시나리오를 한눈에 보여 줍니다.</p>
   </header>
 
   <div class="notice warn" id="demoNotice" hidden>
@@ -643,10 +673,10 @@
       <p class="hint" id="dataStamp"></p>
     </section>
 
-    <section class="card" aria-label="시나리오 비교 차트">
+    <section class="card" aria-label="과거 수익률 비교 차트">
       <h2 class="card-title">
-        <span>③ 시나리오 비교 차트</span>
-        <span class="sub" id="scenarioBadge">보수·낙관 ±2~5%p</span>
+        <span>③ 과거 수익률 비교 차트</span>
+        <span class="sub" id="scenarioBadge">실제 과거 데이터</span>
       </h2>
       <div class="field" style="margin-bottom:10px;">
         <div class="field-top">
@@ -670,35 +700,19 @@
       <div class="compare-box" id="benchSummary" aria-label="벤치마크 비교 요약" hidden></div>
       <div class="legend" id="chartLegend"></div>
       <div class="chart-wrap" id="chartWrap">
-        <canvas id="chartCanvas" role="img" aria-label="포트폴리오 자산 변화와 보수적·기본·낙관적 시나리오 곡선"></canvas>
+        <canvas id="chartCanvas" role="img" aria-label="실제 과거 데이터 기준 포트폴리오 자산 변화: 내 포트폴리오, 현금 수령 시, 투자 원금, 벤치마크 비교 곡선"></canvas>
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
       <p class="hint" id="scenarioNote"></p>
       <p class="hint" id="cashChartNote">곡선 설명 · "현금 수령 시 (비교)"는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
-
-      <div class="tbl-wrap">
-        <table class="tbl-tight">
-          <thead>
-            <tr>
-              <th>시나리오</th>
-              <th>CAGR</th>
-              <th>최종 자산</th>
-              <th>총수익률</th>
-              <th>MDD</th>
-            </tr>
-          </thead>
-          <tbody id="scenarioBody"></tbody>
-        </table>
-      </div>
-      <p class="hint">표의 CAGR은 적립 시점을 반영한 내부수익률(XIRR)이라 가정 성장률과 소수점이 조금 다를 수 있어요.</p>
     </section>
 
     <section class="card" id="futureCard" aria-label="미래 복리 시뮬레이션">
       <h2 class="card-title">
         <span>④ 미래 복리 시뮬레이션</span>
-        <span class="sub">10 · 20 · 30년 가정</span>
+        <span class="sub" id="simScenarioBadge">시나리오 ±3.0%p</span>
       </h2>
-      <p class="hint sim-lead">과거 백테스트와 별개로, 앞으로의 <strong>연평균 주가 상승률</strong>과 <strong>연 배당수익률</strong>을 가정해 <strong>배당 재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 계산합니다. 아래 값은 ① 입력과 과거 결과를 바탕으로 자동으로 채워지며 직접 고쳐도 됩니다.</p>
+      <p class="hint sim-lead">과거 백테스트와 별개로, 앞으로의 <strong>연평균 주가 상승률</strong>과 <strong>연 배당수익률</strong>을 가정해 <strong>배당 재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 계산합니다. 입력한 <strong>기본</strong> 연평균 주가 상승률을 중심으로 <strong>보수적(−시나리오 폭)</strong>과 <strong>낙관적(+시나리오 폭)</strong> 3가지 가정을 함께 보여 줍니다. 시나리오 폭은 과거 백테스트의 표준오차(2~5%p)를 그대로 쓰며, 과거 결과가 없으면 3.0%p를 적용합니다. 아래 값은 ① 입력과 과거 결과를 바탕으로 자동으로 채워지며 직접 고쳐도 됩니다.</p>
 
       <div class="grid-2">
         <div class="field">
@@ -763,6 +777,8 @@
 
       <div class="sim-hero" id="simHero" aria-live="polite"></div>
 
+      <div class="sim-scen-grid" id="simScenarioCards" aria-label="미래 시나리오 3종 요약"></div>
+
       <div class="tbl-wrap">
         <table class="sim-table">
           <thead>
@@ -780,7 +796,7 @@
 
       <div class="legend" id="simLegend"></div>
       <div class="chart-wrap" id="simChartWrap">
-        <canvas id="simChartCanvas" role="img" aria-label="미래 복리 시뮬레이션: 배당 재투자 ON, 현금 수령 OFF, 투자 원금 곡선"></canvas>
+        <canvas id="simChartCanvas" role="img" aria-label="미래 복리 시뮬레이션: 낙관적·기본·보수적 시나리오(재투자 ON), 현금 수령 OFF, 투자 원금 곡선"></canvas>
         <div class="tooltip" id="simChartTooltip" hidden></div>
       </div>
       <p class="hint" id="simCalcNote"></p>
@@ -816,9 +832,9 @@
             <li><strong>MDD(최대 낙폭)</strong> = 적립 효과를 제거한 시간가중 지수 기준 고점 대비 최대 하락률</li>
             <li><strong>누적 배당</strong> = 기간 중 받은 배당금 합계(세전, 재투자분 포함)</li>
           </ul>
-          <p><strong>시나리오 3종</strong> · 과거의 월별(봉별) 총수익률 <em>등락 패턴은 그대로 두고</em>, 연평균 성장률만 <strong>보수적 = 과거 기하평균 − 표준오차(σ/√분석기간, 2~5%p 제한)</strong>, <strong>기본 = 실제 과거 그대로</strong>, <strong>낙관적 = 과거 기하평균 + 표준오차(2~5%p 제한)</strong>이 되도록 수익률을 일정하게 이동시킨 가정 곡선입니다. 미래를 예측한 값이 아니며, 과거 성과가 미래 수익을 보장하지 않습니다.</p>
+          <p><strong>과거 수익률 비교 (실제 데이터만)</strong> · 위 ③ 차트는 실제 과거 시세·배당으로 계산한 곡선만 보여 줍니다. 실선은 내 포트폴리오(선택한 배당 재투자 ON/OFF), 점선은 반대 설정의 비교 곡선(현금 수령 OFF는 남은 주식 평가액 + 수령한 배당금), 투자 원금, 선택한 벤치마크입니다. 과거 구간에는 보수적·낙관적 가정 곡선을 넣지 않습니다. 대신 과거 봉별 수익률의 변동성으로 표준오차 σ/√분석기간을 구해 2~5%p로 제한한 값(시나리오 폭)을 아래 ④ 미래 시뮬레이션의 보수·낙관 폭에 사용합니다.</p>
           <p><strong>벤치마크 비교</strong> · 선택한 벤치마크(SPY·VOO·QQQ·SCHD 또는 직접 입력한 티커)를 내 포트폴리오와 같은 기간·초기 투자금·월 적립금·배당 재투자 설정으로 단독 보유했다고 가정한 곡선입니다. 통화가 다르면 환율을 반영하지 않으므로 비교하지 않으며, 벤치마크 시세를 불러오지 못해도 내 포트폴리오 결과는 그대로 보여 줍니다.</p>
-          <p><strong>미래 복리 시뮬레이션</strong> · 과거 백테스트와 별개의 가정 계산입니다. 연평균 주가 상승률 g는 월 성장률 (1+g)^(1/12)−1로, 연 배당수익률 d는 월 배당률 d÷12로 바꿉니다. 매달 초에 월 적립금을 더하고 → 그 달 주가 성장률을 반영하고 → 월말 평가액에 월 배당률을 곱해 배당금을 계산합니다. <strong>재투자 ON</strong>은 그 배당금을 바로 다시 투자해 다음 달 평가액에 합치고, <strong>현금 수령 OFF</strong>는 배당금을 주식에 더하지 않고 누적 수령 배당금으로 따로 쌓습니다(합계 = 남은 주식 평가액 + 누적 수령 배당금, 이자 미반영). 세전·수수료 미반영이며, 실제 수익률은 매년 달라질 수 있습니다.</p>
+          <p><strong>미래 복리 시뮬레이션 (보수·기본·낙관 3가지 가정 시나리오)</strong> · 과거 백테스트와 별개의 가정 계산입니다. 입력한 예상 연평균 주가 상승률 g를 기본 시나리오로 두고, <strong>보수적 = g − 시나리오 폭</strong>, <strong>낙관적 = g + 시나리오 폭</strong>으로 계산합니다. 시나리오 폭은 과거 백테스트의 표준오차 σ/√분석기간(2~5%p 제한)을 그대로 쓰며, 과거 결과가 없으면 3.0%p를 적용합니다(보수적 주가 상승률은 최소 −50%). 연 배당수익률 d는 세 시나리오에 같게 적용합니다. 연평균 주가 상승률 g는 월 성장률 (1+g)^(1/12)−1로, 연 배당수익률 d는 월 배당률 d÷12로 바꿉니다. 매달 초에 월 적립금을 더하고 → 그 달 주가 성장률을 반영하고 → 월말 평가액에 월 배당률을 곱해 배당금을 계산합니다. <strong>재투자 ON</strong>은 그 배당금을 바로 다시 투자해 다음 달 평가액에 합치고, <strong>현금 수령 OFF</strong>는 배당금을 주식에 더하지 않고 누적 수령 배당금으로 따로 쌓습니다(합계 = 남은 주식 평가액 + 누적 수령 배당금, 이자 미반영). 10·20·30년 표와 현금 수령 OFF 곡선은 기본 시나리오 기준이며, 3열 요약 카드와 차트의 보수·낙관 곡선은 같은 계산을 가정 성장률만 바꿔 보여 줍니다. 세전·수수료 미반영이며, 실제 수익률은 매년 달라질 수 있습니다.</p>
           <p><strong>한계</strong> · 배당소득세·양도소득세·거래 수수료·환율 변동은 반영하지 않았습니다. 서로 다른 통화(USD·KRW) 종목은 함께 계산하지 않습니다. Yahoo Finance 데이터의 오류·지연·배당 변경이 있을 수 있으며, 상장·합병·분할 등 기업 이벤트는 Yahoo 기준으로 반영됩니다. 이 페이지는 참고용 정보이며 투자 조언이 아닙니다.</p>
         </div>
       </details>
@@ -898,6 +914,18 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (m >= 10000) return sign + "1억원";
       return sign + m.toLocaleString("ko-KR") + "만원";
     }
+    return sign + x.toLocaleString("ko-KR") + "원";
+  }
+  function fmtWonShort(n) {
+    var x = Math.round(Number(n) || 0);
+    var sign = x < 0 ? "-" : "";
+    x = Math.abs(x);
+    if (x >= 1e8) {
+      var e = x / 1e8;
+      var ev = e >= 100 ? Math.round(e) : Math.round(e * 10) / 10;
+      return sign + ev.toLocaleString("ko-KR") + "억원";
+    }
+    if (x >= 1e4) return sign + Math.round(x / 1e4).toLocaleString("ko-KR") + "만원";
     return sign + x.toLocaleString("ko-KR") + "원";
   }
   function fmtSignedCompact(n) {
@@ -1143,7 +1171,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 
   /**
-   * 시나리오(보수적·기본·낙관적)와 지표 전체 계산
+   * 백테스트 지표 전체 계산 (과거 실제 데이터만)
    * seriesList: prepareSeries 결과 배열
    * config: { weights: number[], initial, monthly, reinvest: boolean, requestedRange }
    */
@@ -1267,55 +1295,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var sigmaA = sd * Math.sqrt(periodsPerYear);
     if (!isFinite(sigmaA) || sigmaA < 0) sigmaA = 0;
 
-    // 시나리오 보수·낙관 폭: 과거 변동성(1σ)을 그대로 빼고 더하지 않고, 표준오차 σ/√기간으로 줄인 뒤 최소 2%p ~ 최대 5%p로 제한
+    // 과거 데이터는 실제 곡선만 표시합니다. 과거 봉별 수익률의 표준오차(σ/√기간)는
+    // ④ 미래 복리 시뮬레이션의 보수·낙관 시나리오 폭(band)으로만 사용합니다(최소 2%p ~ 최대 5%p).
     var seA = sigmaA / Math.sqrt(Math.max(1, years));
     var band = Math.max(0.02, Math.min(0.05, seA));
-    var consTarget = Math.max(-0.6, Math.min(g, g - band));
-    var optTarget = Math.max(g, Math.min(1.5, g + band));
-
-    function geomWithShift(shift) {
-      var s = 0;
-      for (var ii = 0; ii < r.length; ii++) {
-        var x = 1 + r[ii] + shift;
-        if (x < 0.01) x = 0.01;
-        s += Math.log(x);
-      }
-      return Math.exp(s / years) - 1;
-    }
-    function solveShift(target) {
-      var lo = -0.95;
-      var hi = 1.5;
-      var flo = geomWithShift(lo) - target;
-      var fhi = geomWithShift(hi) - target;
-      if (flo > 0) return lo;
-      if (fhi < 0) return hi;
-      for (var ii = 0; ii < 80; ii++) {
-        var mid = (lo + hi) / 2;
-        var fm = geomWithShift(mid) - target;
-        if (fm < 0) lo = mid; else hi = mid;
-      }
-      return (lo + hi) / 2;
-    }
-    function simulateScenario(shift) {
-      var W = new Array(n);
-      var idx = new Array(n);
-      W[0] = active.values[0];
-      idx[0] = 1;
-      for (var kk = 1; kk < n; kk++) {
-        var ff = 1 + r[kk - 1] + shift;
-        if (ff < 0.02) ff = 0.02;
-        W[kk] = (W[kk - 1] + active.contribs[kk]) * ff;
-        idx[kk] = idx[kk - 1] * ff;
-      }
-      return { values: W, index: idx, finalValue: W[n - 1], mdd: maxDrawdown(idx) };
-    }
-
-    var consShift = solveShift(consTarget);
-    var optShift = solveShift(optTarget);
-    var consSim = simulateScenario(consShift);
-    var optSim = simulateScenario(optShift);
-    var consAssumed = geomWithShift(consShift);
-    var optAssumed = geomWithShift(optShift);
 
     function buildFlows(finalValue) {
       var flows = [];
@@ -1354,16 +1337,6 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var avgDivYield = (onMeanVal > 0 && years > 0) ? (on.cumDiv / (onMeanVal * years)) : 0;
     if (!isFinite(avgDivYield) || avgDivYield < 0) avgDivYield = 0;
     var pastPriceGrowth = (1 + avgDivYield) > 0 ? (1 + onGrowth) / (1 + avgDivYield) - 1 : onGrowth;
-
-    function scenarioSummary(finalValue, mdd, assumed) {
-      return {
-        finalValue: finalValue,
-        totalReturn: totalInvested > 0 ? finalValue / totalInvested - 1 : 0,
-        cagr: cagrFor(finalValue),
-        mdd: mdd,
-        assumed: assumed
-      };
-    }
 
     var symbolRows = seriesList.map(function (srs2, idx2) {
       var inWin = 0;
@@ -1421,15 +1394,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         cumDiv: active.cumDiv,
         assumed: g
       },
-      scenarios: {
-        conservative: scenarioSummary(consSim.finalValue, consSim.mdd, consAssumed),
-        base: scenarioSummary(active.finalValue, maxDrawdown(active.index), g),
-        optimistic: scenarioSummary(optSim.finalValue, optSim.mdd, optAssumed)
-      },
       curves: {
-        conservative: consSim.values,
         base: active.values,
-        optimistic: optSim.values,
         other: other.values
       },
       symbols: symbolRows
@@ -1723,6 +1689,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var elSimYieldLabel = document.getElementById("simYieldLabel");
   var elSimYearsLabel = document.getElementById("simYearsLabel");
   var elSimHero = document.getElementById("simHero");
+  var elSimScenarioCards = document.getElementById("simScenarioCards");
+  var elSimScenarioBadge = document.getElementById("simScenarioBadge");
   var elSimTableBody = document.getElementById("simTableBody");
   var elSimLegend = document.getElementById("simLegend");
   var elSimPullPastBtn = document.getElementById("simPullPastBtn");
@@ -2102,6 +2070,27 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     };
   }
 
+  // 미래 시나리오 폭: 과거 백테스트의 표준오차(2~5%p)를 그대로 쓰고, 과거 결과가 없으면 기본 3.0%p
+  function futureScenarioBand() {
+    if (lastAnalysis && isFinite(Number(lastAnalysis.scenarioBand))) return Number(lastAnalysis.scenarioBand);
+    return 0.03;
+  }
+
+  // 기본 g를 중심으로 보수적(g − band) · 낙관적(g + band) 3종 시나리오 입력값
+  function futureScenarioSet() {
+    var base = futureSimParams();
+    var band = futureScenarioBand();
+    var g = base.priceGrowth;
+    var consG = Math.max(-0.5, g - band);
+    var optG = g + band;
+    return {
+      band: band,
+      base: base,
+      conservative: { initial: base.initial, monthly: base.monthly, priceGrowth: consG, divYield: base.divYield },
+      optimistic: { initial: base.initial, monthly: base.monthly, priceGrowth: optG, divYield: base.divYield }
+    };
+  }
+
   function estimatePastForSim(a) {
     if (!a) return null;
     var yieldPct = clampNum((Number(a.avgDivYield) || 0) * 100, 0, 30);
@@ -2150,10 +2139,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       var autoNote = (!state.simGrowthTouched || !state.simYieldTouched)
         ? " 손대지 않은 가정값은 과거 결과에 맞춰 자동으로 채워집니다."
         : " 직접 수정한 가정값으로 계산 중이며, 버튼으로 과거 값으로 되돌릴 수 있어요.";
+      var bandNote = " 미래 시나리오 폭은 ±" + (futureScenarioBand() * 100).toFixed(1) + "%p입니다.";
       elSimAutoHint.textContent = "과거 백테스트 기준값: 연 주가 상승 약 " + fmtSimRate(e.growthPct) +
-        " · 연 배당수익률 약 " + fmtSimRate(e.yieldPct) + "." + autoNote + moneyNote;
+        " · 연 배당수익률 약 " + fmtSimRate(e.yieldPct) + "." + autoNote + moneyNote + bandNote;
     } else {
-      elSimAutoHint.textContent = "연 주가 상승률·배당수익률은 합리적 기본 가정(6.0% · 3.5%)으로 시작합니다." + moneyNote;
+      elSimAutoHint.textContent = "연 주가 상승률·배당수익률은 합리적 기본 가정(6.0% · 3.5%)으로 시작합니다. 미래 시나리오 폭은 ±3.0%p입니다." + moneyNote;
     }
   }
 
@@ -2182,17 +2172,51 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
   function renderFutureSim() {
     if (!elSimTableBody) return;
-    var sim = computeFutureSim(futureSimParams());
+    var sc = futureScenarioSet();
+    var sim = computeFutureSim(sc.base);
+    var simCons = computeFutureSim(sc.conservative);
+    var simOpt = computeFutureSim(sc.optimistic);
     lastFutureSim = sim;
+    lastFutureSim.band = sc.band;
+    lastFutureSim.scenarioGrowths = {
+      conservative: sc.conservative.priceGrowth,
+      base: sc.base.priceGrowth,
+      optimistic: sc.optimistic.priceGrowth
+    };
+    lastFutureSim.scenarios = { conservative: simCons, base: sim, optimistic: simOpt };
     var yrs = state.simYears;
     var sm = sim.summaries[yrs];
+    var bandPp = (sc.band * 100).toFixed(1);
+    if (elSimScenarioBadge) {
+      elSimScenarioBadge.textContent = "10 · 20 · 30년 가정 · 시나리오 ±" + bandPp + "%p";
+    }
 
     elSimHero.innerHTML =
-      '<div class="sim-hero-k">' + yrs + '년 후 예상 · 합리적 가정 기준</div>' +
+      '<div class="sim-hero-k">' + yrs + '년 후 예상 · 기본 시나리오(연 ' + fmtSimRate(sc.base.priceGrowth * 100) + ') 기준</div>' +
       '<div class="sim-hero-main">배당 재투자 ON <strong>' + fmtWonCompact(sm.onFinal) + '</strong></div>' +
       '<div class="sim-hero-sub">현금 수령 OFF ' + fmtWonCompact(sm.offTotal) + ' (남은 주식 ' + fmtWonCompact(sm.offStock) + ' + 수령 배당 ' + fmtWonCompact(sm.offCash) + ')</div>' +
       '<div class="sim-hero-diff">재투자 복리 차이 <strong>' + fmtSignedCompact(sm.diff) + '</strong> (' + fmtPct(sm.diffPct) + ')</div>' +
       '<div class="sim-hero-sub">세전 월 예상 배당금 · 재투자 ON ' + fmtWonCompact(sm.monthlyDivOn) + ' / 현금 수령 OFF ' + fmtWonCompact(sm.monthlyDivOff) + '</div>';
+
+    // 선택 기간 기준 보수적·기본·낙관적 3열 요약 카드 (재투자 ON 최종 자산 + 연 주가 상승률 가정)
+    if (elSimScenarioCards) {
+      var cardDefs = [
+        { key: "conservative", label: "보수적", colorVar: "--warn", g: sc.conservative.priceGrowth, sim: simCons, cls: "" },
+        { key: "base", label: "기본", colorVar: "--accent", g: sc.base.priceGrowth, sim: sim, cls: " base" },
+        { key: "optimistic", label: "낙관적", colorVar: "--opt", g: sc.optimistic.priceGrowth, sim: simOpt, cls: "" }
+      ];
+      var cardsHtml = "";
+      cardDefs.forEach(function (d) {
+        var sd = d.sim.summaries[yrs];
+        cardsHtml += '<div class="sim-scen-card' + d.cls + '" data-scenario="' + d.key + '">' +
+          '<div class="sim-scen-head"><span class="dot" style="background:var(' + d.colorVar + ')"></span>' + d.label + '</div>' +
+          '<div class="sim-scen-val" title="' + fmtWonFull(sd.onFinal) + '">' + fmtWonShort(sd.onFinal) + '</div>' +
+          '<div class="sim-scen-sub">재투자 ON 최종 자산</div>' +
+          '<div class="sim-scen-assume">연 주가 상승률 ' + fmtSimRate(d.g * 100) + ' 가정</div>' +
+          '</div>';
+      });
+      elSimScenarioCards.innerHTML = cardsHtml;
+    }
 
     var html = "";
     function row(label, mainFn, subFn) {
@@ -2218,7 +2242,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       headCols[hc].classList.toggle("sim-col-active", Number(headCols[hc].getAttribute("data-sim-col")) === yrs);
     }
 
-    elSimCalcNote.textContent = "매달 초 월 적립금을 더한 뒤 → 월 주가 성장률 " +
+    elSimCalcNote.textContent = "시나리오 폭 ±" + bandPp + "%p (기본 연 " + fmtSimRate(sc.base.priceGrowth * 100) +
+      " · 보수적 연 " + fmtSimRate(sc.conservative.priceGrowth * 100) + " · 낙관적 연 " + fmtSimRate(sc.optimistic.priceGrowth * 100) +
+      "). 아래 표와 현금 수령 OFF 곡선은 기본 시나리오 기준이며, 매달 초 월 적립금을 더한 뒤 → 월 주가 성장률 " +
       (sim.monthlyGrowth * 100).toFixed(3) + "%(연 " + fmtSimRate(sim.priceGrowth * 100) + "의 12분의 1 복리) → 월 배당률 " +
       (sim.monthlyDivRate * 100).toFixed(3) + "%(연 배당률 ÷ 12) 순서로 계산했어요.";
 
@@ -2226,10 +2252,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       maxIdx: sm.months,
       years: yrs,
       series: [
-        { key: "on", label: "배당 재투자 ON", colorVar: "--accent", values: sim.on },
-        { key: "offTotal", label: "현금 수령 OFF 합계", colorVar: "--good", values: sim.offTotal },
-        { key: "offStock", label: "현금 수령 OFF 남은 주식", colorVar: "--warn", values: sim.offStock, dashed: true },
-        { key: "invested", label: "투자 원금", colorVar: "--muted", values: sim.invested, dashed: true, dashArray: [3, 3] }
+        { key: "optOn", label: "낙관적 (ON)", colorVar: "--opt", values: simOpt.on, dashed: true, dashArray: [5, 4] },
+        { key: "baseOn", label: "기본 (ON)", colorVar: "--accent", values: sim.on },
+        { key: "consOn", label: "보수적 (ON)", colorVar: "--warn", values: simCons.on, dashed: true, dashArray: [5, 4], lineWidth: 2.0 },
+        { key: "offTotal", label: "현금 수령 (OFF)", colorVar: "--muted", values: sim.offTotal, dashed: true, dashArray: [6, 4] },
+        { key: "invested", label: "투자 원금", colorVar: "--invest", values: sim.invested, dashed: true, dashArray: [3, 3], lineWidth: 1.4 }
       ]
     };
     simChartHover = -1;
@@ -2402,10 +2429,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       prevRight = leftEdge + tw;
     }
 
-    // 재투자 ON 곡선 아래 옅은 채움
+    // 기본(ON) 곡선 아래 옅은 채움
     var onSeries = null;
     for (var os = 0; os < series.length; os++) {
-      if (series[os].key === "on") { onSeries = series[os]; break; }
+      if (series[os].key === "baseOn") { onSeries = series[os]; break; }
     }
     if (onSeries) {
       var grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + plotH);
@@ -2421,7 +2448,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     }
 
     var order = series.slice().sort(function (s1, s2) {
-      function rank(s) { return s.key === "on" ? 3 : (s.key === "offTotal" ? 2 : 1); }
+      function rank(s) {
+        return s.key === "baseOn" ? 4
+          : (s.key === "offTotal" ? 3
+          : ((s.key === "consOn" || s.key === "optOn") ? 2 : 1));
+      }
       return rank(s1) - rank(s2);
     });
     order.forEach(function (s) {
@@ -2432,7 +2463,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         var py = yAt(s.values[i]);
         if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
       }
-      ctx.lineWidth = s.key === "on" ? 2.6 : (s.dashed ? 1.5 : 2.0);
+      ctx.lineWidth = s.lineWidth ? s.lineWidth : (s.key === "baseOn" ? 2.6 : (s.dashed ? 1.6 : 2.0));
       ctx.strokeStyle = col;
       ctx.lineJoin = "round";
       ctx.lineCap = "round";
@@ -2459,7 +2490,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         var cx = xAt(simChartHover);
         var cy = yAt(ser.values[simChartHover]);
         ctx.beginPath();
-        ctx.arc(cx, cy, ser.key === "on" ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.arc(cx, cy, ser.key === "baseOn" ? 4.2 : 3.2, 0, Math.PI * 2);
         ctx.fillStyle = colors.card;
         ctx.fill();
         ctx.lineWidth = 2;
@@ -3174,29 +3205,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     }
     document.getElementById("dataStamp").textContent = stamp;
 
-    // 시나리오 표
-    var sc = a.scenarios;
-    var defs = [
-      { key: "conservative", label: "보수적", sub: "가정 " + fmtPct(sc.conservative.assumed) + "/년", colorVar: "--warn" },
-      { key: "base", label: "기본 (실제 과거)", sub: "실제 과거 흐름", colorVar: "--accent" },
-      { key: "optimistic", label: "낙관적", sub: "가정 " + fmtPct(sc.optimistic.assumed) + "/년", colorVar: "--good" }
-    ];
-    var bodyHtml = "";
-    defs.forEach(function (d) {
-      var s = sc[d.key];
-      bodyHtml += '<tr class="' + (d.key === "base" ? "row-base" : "") + '">' +
-        '<td><span class="dot" style="background:var(' + d.colorVar + ')"></span><strong>' + d.label + '</strong><small>' + d.sub + '</small></td>' +
-        '<td>' + fmtPct(s.cagr) + '</td>' +
-        '<td><strong>' + fmtWonCompact(s.finalValue) + '</strong></td>' +
-        '<td>' + fmtPct(s.totalReturn) + '</td>' +
-        '<td>-' + (s.mdd * 100).toFixed(1) + '%</td>' +
-        '</tr>';
-    });
-    document.getElementById("scenarioBody").innerHTML = bodyHtml;
-
+    // 과거 차트: 실제 데이터 곡선만 (가정 시나리오 없음)
+    var isOn = a.activeMode === "on";
     document.getElementById("scenarioNote").textContent =
-      "과거 봉별 등락 패턴은 그대로 두고, 연평균 성장률만 과거 실제(" + fmtPct(sc.base.assumed) + ")에서 표준오차(σ/√분석기간, ±" +
-      (a.scenarioBand * 100).toFixed(1) + "%p · 최소 2%p~최대 5%p)를 더하거나 뺀 가정 곡선이에요. 미래 예측이 아닙니다.";
+      "과거 구간의 실제 데이터 곡선만 표시합니다(가정 시나리오 없음). 미래 가정 시나리오는 아래 ④ 미래 복리 시뮬레이션에서 확인할 수 있어요.";
 
     // 종목별 데이터 표
     var dh = "<thead><tr><th>티커</th><th>이름</th><th>통화</th><th>공통 기간 내 봉</th><th>마지막 종가</th><th>배당</th></tr></thead><tbody>";
@@ -3222,12 +3234,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       "실제로 계산에 쓴 공통 기간: " + fmtDate(a.startT) + " ~ " + fmtDate(a.endT) + " (" + rangeLen + ", " + a.calendar.length + "개 봉). " +
       "요청 범위: " + (RANGE_LABEL[a.requestedRange] || a.requestedRange) + ".";
 
-    // 차트
+    // 차트: 내 포트폴리오(실선) · 현금 수령 시 비교(점선) · 투자 원금(점선) — 실제 과거 데이터만
     var chartSeries = [
-      { key: "conservative", label: "보수적 (" + fmtPct(sc.conservative.assumed) + "/년)", colorVar: "--warn", values: a.curves.conservative },
-      { key: "base", label: "기본 · 실제 과거", colorVar: "--accent", values: a.curves.base },
-      { key: "optimistic", label: "낙관적 (" + fmtPct(sc.optimistic.assumed) + "/년)", colorVar: "--good", values: a.curves.optimistic },
-      { key: "other", label: a.activeMode === "on" ? "현금 수령 시 (주식 평가액 + 수령 배당)" : "배당 재투자 시 (비교)", colorVar: "--muted", values: a.curves.other, dashed: true }
+      { key: "base", label: isOn ? "내 포트폴리오 (재투자 ON)" : "내 포트폴리오 (현금 수령 OFF · 주식+수령배당)", colorVar: "--accent", values: a.curves.base },
+      { key: "other", label: isOn ? "현금 수령 시 (OFF · 주식+수령배당)" : "배당 재투자 시 (ON · 비교)", colorVar: "--muted", values: a.curves.other, dashed: true },
+      { key: "invested", label: "투자 원금", colorVar: "--invest", values: a.invested, dashed: true, dashArray: [3, 3], lineWidth: 1.4 }
     ];
     renderLegend(chartSeries);
     chartSetData({ calendar: a.calendar, series: chartSeries, invested: a.invested });
@@ -3370,7 +3381,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       html += '<div class="tt-row">' + sw +
         '<span class="tt-k">' + esc(s.label) + "</span><b>" + fmtWonFull(s.values[index]) + "</b></div>";
     });
-    if (d.invested) {
+    var hasInvestedSeries = false;
+    for (var si = 0; si < d.series.length; si++) {
+      if (d.series[si].key === "invested") { hasInvestedSeries = true; break; }
+    }
+    if (d.invested && !hasInvestedSeries) {
       html += '<div class="tt-row tt-inv"><span class="lg-swatch" style="background:transparent"></span>' +
         '<span class="tt-k">누적 투자원금</span><b>' + fmtWonFull(d.invested[index]) + "</b></div>";
     }
@@ -3491,7 +3506,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       prevRight = leftEdge + tw;
     }
 
-    // 기본 곡선 아래 옅은 채움
+    // 내 포트폴리오 곡선 아래 옅은 채움
     var baseSeries = null;
     for (var cs = 0; cs < series.length; cs++) {
       if (series[cs].key === "base") { baseSeries = series[cs]; break; }
@@ -3509,9 +3524,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       ctx.fill();
     }
 
-    // 곡선 (비교 점선 → 보수·낙관 → 기본 순서로 겹침)
+    // 곡선 (비교·투자 원금·벤치마크 점선 → 내 포트폴리오 실선 순서로 겹침)
     var order = series.slice().sort(function (s1, s2) {
-      function rank(s) { return (s.key === "other" || s.key === "benchmark") ? 0 : (s.key === "base" ? 2 : 1); }
+      function rank(s) { return (s.key === "other" || s.key === "benchmark" || s.key === "invested") ? 0 : (s.key === "base" ? 2 : 1); }
       return rank(s1) - rank(s2);
     });
     order.forEach(function (s) {
@@ -3908,6 +3923,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     getDataCacheKeys: function () { return Object.keys(dataCache); },
     computeFutureSim: computeFutureSim,
     getFutureSim: function () { return lastFutureSim; },
+    futureScenarioSet: futureScenarioSet,
+    futureScenarioBand: futureScenarioBand,
     estimatePastForSim: function (a) { return estimatePastForSim(a || lastAnalysis); },
     getRangeAdjustNote: function () { return (elRangeAdjustNotice && !elRangeAdjustNotice.hidden) ? elRangeAdjustNotice.textContent : ""; }
   };
