@@ -3110,9 +3110,13 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         ? "<strong>" + esc(lateSyms[0]) + "</strong> 상장일(" + fmtMonth(lateStart) + ")"
         : "가장 늦게 상장한 종목(<strong>" + esc(lateSyms.join(" · ")) + "</strong> · " + fmtMonth(lateStart) + ")";
       var prefix = reqY ? "선택한 <strong>" + reqY + "년</strong>" : "전체 기간";
+      var lateNames = esc(lateSyms.join("·"));
+      var adjustTip = reqY
+        ? "→ <strong>" + reqY + "년 전체</strong>를 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 이대로 <strong>" + a.years.toFixed(1) + "년</strong> 결과로 보거나, 아래 <strong>④ 미래 복리 시뮬레이션</strong>으로 장기 수익을 확인할 수 있어요."
+        : "→ 더 긴 과거 기간을 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 아래 <strong>④ 미래 복리 시뮬레이션</strong>으로도 10~30년을 확인할 수 있어요.";
       adjustNote = prefix + " 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) + "년</strong>(" +
         fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 계산됐어요.";
-      elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote;
+      elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote + "<div style=\"margin-top:6px;font-weight:500;font-size:12.5px;line-height:1.5;\">" + adjustTip + "</div>";
       elRangeAdjustNotice.hidden = false;
     } else {
       elRangeAdjustNotice.innerHTML = "";
