@@ -103,6 +103,7 @@
   th:first-child, td:first-child { text-align: left; }
   th { font-size: 11.5px; color: var(--muted); font-weight: 700; background: var(--bg); }
   td small { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+  table.wrap-text th, table.wrap-text td { white-space: normal; }
   .tbl-note { font-size: 12px; color: var(--muted); margin: -4px 0 12px; }
   .faq details { border-bottom: 1px solid var(--line); padding: 2px 0; }
   .faq details:last-child { border-bottom: 0; }
@@ -173,7 +174,7 @@
     <h2 id="basis"><span class="num">1</span>이 계산기가 다루는 소득</h2>
     <p>이 계산기는 <strong>국내에서 15.4%(소득세 14% + 지방소득세 1.4%)를 미리 떼고 정산되는 금융소득</strong>을 기준으로, 5월 종합소득세 신고 때 추가로 낼 세금과 추가 건강보험료를 가늠합니다. 입력 칸은 세 가지예요.</p>
     <div class="tbl-wrap">
-      <table>
+      <table class="wrap-text">
         <thead>
           <tr><th>입력 유형</th><th>해당하는 소득</th><th>이 계산기의 처리</th></tr>
         </thead>
@@ -221,7 +222,7 @@
 
     <h3>근로소득공제 (소득세법 제47조)</h3>
     <div class="tbl-wrap">
-      <table>
+      <table class="wrap-text">
         <thead>
           <tr><th>총급여</th><th>공제율</th><th>공제액</th></tr>
         </thead>
