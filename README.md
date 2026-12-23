@@ -3,7 +3,7 @@
 연봉(총급여)과 연간 배당·이자 소득만 입력하면 **추가 종합소득세, 추가 건강보험료·장기요양보험료, 세후 실수령액**을 바로 계산해 주는 무료 웹 계산기입니다.
 
 - **바로 사용하기:** https://royange.github.io/dividend-tax-calc/
-- **기능 요청 / 오류 제보:** https://github.com/Royange/dividend-tax-calc/issues/new
+- **기능 요청 / 오류 제보:** https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform (로그인 없이 제출 가능)
 
 ---
 
@@ -45,7 +45,7 @@
 
 ## 기능 요청 / 오류 제보
 
-- GitHub Issues: https://github.com/Royange/dividend-tax-calc/issues/new
+- Google Forms (로그인 없이 제출 가능): https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform
 - 계산기 페이지 하단의 **💡 기능 요청 / 오류 제보** 버튼에서도 바로 연결됩니다.
 
 ## 파일 구조
