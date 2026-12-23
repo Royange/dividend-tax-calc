@@ -2,14 +2,17 @@
  * 로냥랩 배당·백테스트용 Yahoo Finance 차트 중계 Worker
  * --------------------------------------------------------------
  * - Cloudflare Workers 대시보드에 "그대로 복사·붙여넣기" 하는 단일 파일 (외부 의존성 없음)
- * - 요청 예: GET https://<worker>.workers.dev/?symbol=SCHD&range=5y&interval=1wk
- * - 응답 예: { symbol, currency, name, exchange, range, timestamps, closes, adjcloses, dividends }
- * - Yahoo Finance chart API(v8/finance/chart)를 중계하며 결과를 1시간 캐시합니다.
+ * - 시세 예: GET https://<worker>.workers.dev/?symbol=SCHD&range=5y&interval=1wk
+ * - 시세 응답: { symbol, currency, name, exchange, range, timestamps, closes, adjcloses, dividends }
+ * - 검색 예: GET https://<worker>.workers.dev/?search=JE
+ * - 검색 응답: { query, results: [{ symbol, name, exchange, type, currency? }] }
+ * - Yahoo Finance chart API(v8/finance/chart)와 종목 검색 API(v1/finance/search)를 중계하며 결과를 1시간 캐시합니다.
  *
  * 쿼리 파라미터
  *   symbol   : 영문·숫자·점(.)·하이픈(-)·캐럿(^), 최대 15자 (예: SCHD, QQQ, 005930.KS, 360750.KS, ^GSPC)
  *   range    : 1y | 3y | 5y | 10y | max   (기본 5y)
  *   interval : 1mo | 1wk | 1d             (기본 1mo)
+ *   search   : 종목 자동완성 검색어 1~30자 (영문·숫자·한글·공백·점·하이픈·캐럿). 있으면 symbol 대신 검색 모드
  */
 
 const ALLOWED_ORIGINS = [
@@ -23,6 +26,11 @@ const ALLOWED_ORIGINS = [
 const ALLOWED_RANGES = ["1y", "3y", "5y", "10y", "max"];
 const ALLOWED_INTERVALS = ["1mo", "1wk", "1d"];
 const SYMBOL_PATTERN = /^[A-Za-z0-9.\-^]{1,15}$/;
+const SEARCH_PATTERN = /^[A-Za-z0-9.\-^가-힣ㄱ-ㅎㅏ-ㅣ\s]{1,30}$/;
+const SEARCH_MAX_RESULTS = 8;
+const SEARCH_QUOTES_COUNT = 8;
+// 검색 결과에서 쓸 만한 유형 우선순위 (선물·옵션·환율·암호화폐 등은 제외)
+const SEARCH_TYPE_PRIORITY = { EQUITY: 0, ETF: 0, MUTUALFUND: 1, INDEX: 2 };
 
 const CACHE_TTL_SECONDS = 3600;
 const CACHE_PREFIX = "https://cache.ronyanglab.internal/ychart";
@@ -124,6 +132,34 @@ function validateQuery(url) {
   return { symbol: symbol, range: range, interval: interval };
 }
 
+function validateSearchQuery(url) {
+  const raw = String(url.searchParams.get("search") || "");
+  const query = raw.trim().replace(/\s+/g, " ");
+
+  if (!query) {
+    return {
+      error: 400,
+      code: "missing_query",
+      message: "search 쿼리 파라미터가 필요합니다. 예: ?search=JE",
+    };
+  }
+  if (query.length > 30) {
+    return {
+      error: 400,
+      code: "invalid_query",
+      message: "검색어는 1~30자까지 입력할 수 있습니다.",
+    };
+  }
+  if (!SEARCH_PATTERN.test(query)) {
+    return {
+      error: 400,
+      code: "invalid_query",
+      message: "검색어에는 영문·숫자·한글·공백·점(.)·하이픈(-)·캐럿(^)만 사용할 수 있습니다.",
+    };
+  }
+  return { query: query };
+}
+
 /* ------------------------------------------------------------------ */
 /* Yahoo Finance 호출                                                  */
 /* ------------------------------------------------------------------ */
@@ -207,6 +243,79 @@ async function fetchYahooChart(symbol, range, interval) {
     status: 502,
     code: "upstream_error",
     message: "Yahoo Finance 응답 오류(HTTP " + lastStatus + ")입니다. 잠시 후 다시 시도해 주세요.",
+  };
+}
+
+async function fetchYahooSearch(searchQuery) {
+  const query =
+    "q=" + encodeURIComponent(searchQuery) +
+    "&quotesCount=" + SEARCH_QUOTES_COUNT +
+    "&newsCount=0&enableFuzzyQuery=false";
+
+  let lastStatus = 0;
+  let networkError = null;
+
+  for (let i = 0; i < UPSTREAM_HOSTS.length; i++) {
+    const url = UPSTREAM_HOSTS[i] + "/v1/finance/search?" + query;
+
+    try {
+      const res = await fetch(url, {
+        method: "GET",
+        headers: {
+          "User-Agent": UPSTREAM_USER_AGENT,
+          "Accept": "application/json,text/plain,*/*",
+          "Accept-Language": "en-US,en;q=0.9",
+        },
+      });
+
+      lastStatus = res.status;
+      const text = await res.text();
+
+      if (res.ok) {
+        try {
+          return { ok: true, status: 200, data: JSON.parse(text) };
+        } catch (e) {
+          return {
+            ok: false,
+            status: 502,
+            code: "upstream_bad_json",
+            message: "Yahoo Finance 검색 응답을 해석할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+          };
+        }
+      }
+
+      // 한글 등 Yahoo 검색이 지원하지 않는 질의는 400("Invalid Search Query")을 돌려줍니다.
+      // 오류 대신 빈 결과로 응답해 화면에서 "일치하는 종목 없음"으로 처리되게 합니다.
+      if (res.status === 400 && /invalid search query/i.test(text)) {
+        return { ok: true, status: 200, data: { quotes: [] } };
+      }
+      if (res.status === 429) {
+        return {
+          ok: false,
+          status: 429,
+          code: "rate_limited",
+          message: "Yahoo Finance 요청 한도를 초과했습니다. 잠시 후 다시 시도해 주세요.",
+        };
+      }
+      // 그 밖의 상태 코드는 두 번째 호스트로 한 번 더 시도합니다.
+    } catch (e) {
+      networkError = e;
+    }
+  }
+
+  if (networkError) {
+    return {
+      ok: false,
+      status: 502,
+      code: "upstream_unreachable",
+      message: "Yahoo Finance에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.",
+    };
+  }
+  return {
+    ok: false,
+    status: 502,
+    code: "upstream_error",
+    message: "Yahoo Finance 검색 응답 오류(HTTP " + lastStatus + ")입니다. 잠시 후 다시 시도해 주세요.",
   };
 }
 
@@ -354,6 +463,123 @@ function slimChart(payload, requestedSymbol, requestedRange) {
   };
 }
 
+function slimSearch(payload, requestedQuery) {
+  const quotes = payload && Array.isArray(payload.quotes) ? payload.quotes : [];
+  const candidates = [];
+
+  for (let i = 0; i < quotes.length; i++) {
+    const q = quotes[i] || {};
+    const symbol = String(q.symbol || "").trim().toUpperCase();
+    if (!symbol) continue;
+
+    const rawType = String(q.quoteType || "").trim().toUpperCase();
+    // 선물·옵션·환율·암호화폐 등 백테스트와 무관한 잡음은 뺍니다.
+    if (!Object.prototype.hasOwnProperty.call(SEARCH_TYPE_PRIORITY, rawType)) continue;
+
+    const item = {
+      symbol: symbol,
+      name: String(q.longname || q.shortname || q.name || symbol).trim(),
+      exchange: String(q.exchDisp || q.exchange || "").trim(),
+      type: rawType,
+    };
+    if (q.currency) item.currency = String(q.currency).toUpperCase();
+
+    candidates.push({
+      item: item,
+      order: i,
+      priority: SEARCH_TYPE_PRIORITY[rawType],
+    });
+  }
+
+  candidates.sort(function (a, b) {
+    return a.priority - b.priority || a.order - b.order;
+  });
+
+  const seen = {};
+  const results = [];
+  for (let i = 0; i < candidates.length && results.length < SEARCH_MAX_RESULTS; i++) {
+    const item = candidates[i].item;
+    if (seen[item.symbol]) continue;
+    seen[item.symbol] = true;
+    results.push(item);
+  }
+
+  return { query: requestedQuery, results: results };
+}
+
+/* ------------------------------------------------------------------ */
+/* 종목 검색 처리 (?search=)                                            */
+/* ------------------------------------------------------------------ */
+
+async function handleSearch(url, origin, ctx) {
+  const query = validateSearchQuery(url);
+  if (query.error) {
+    return errorResponse(query.error, query.code, query.message, origin);
+  }
+
+  const cacheKeyText = CACHE_PREFIX + "?search=" + encodeURIComponent(query.query.toLowerCase());
+
+  let cache = null;
+  let cacheKey = null;
+  try {
+    if (typeof caches !== "undefined" && caches.default) {
+      cache = caches.default;
+      cacheKey = new Request(cacheKeyText, { method: "GET" });
+      const hit = await cache.match(cacheKey);
+      if (hit) {
+        const text = await hit.text();
+        const headers = Object.assign(
+          {
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=" + CACHE_TTL_SECONDS,
+            "X-Cache": "HIT",
+          },
+          corsHeaders(origin)
+        );
+        return new Response(text, { status: 200, headers: headers });
+      }
+    }
+  } catch (e) {
+    cache = null;
+    cacheKey = null;
+  }
+
+  const upstream = await fetchYahooSearch(query.query);
+  if (!upstream.ok) {
+    return errorResponse(upstream.status, upstream.code, upstream.message, origin);
+  }
+
+  const slim = slimSearch(upstream.data, query.query);
+  const bodyText = JSON.stringify(slim);
+
+  if (cache && cacheKey) {
+    try {
+      const cacheable = new Response(bodyText, {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=" + CACHE_TTL_SECONDS,
+        },
+      });
+      const putPromise = cache.put(cacheKey, cacheable);
+      if (ctx && typeof ctx.waitUntil === "function") ctx.waitUntil(putPromise);
+      else await putPromise;
+    } catch (e) {
+      // 캐시 저장 실패는 응답에 영향 없음
+    }
+  }
+
+  const headers = Object.assign(
+    {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=" + CACHE_TTL_SECONDS,
+      "X-Cache": "MISS",
+    },
+    corsHeaders(origin)
+  );
+  return new Response(bodyText, { status: 200, headers: headers });
+}
+
 /* ------------------------------------------------------------------ */
 /* Worker 본체                                                         */
 /* ------------------------------------------------------------------ */
@@ -378,6 +604,11 @@ export default {
         const res = errorResponse(405, "method_not_allowed", "GET 요청만 지원합니다.", origin);
         res.headers.set("Allow", "GET, OPTIONS");
         return res;
+      }
+
+      // 종목 자동완성 검색 모드: ?search=<query>
+      if (url.searchParams.has("search")) {
+        return await handleSearch(url, origin, ctx);
       }
 
       const query = validateQuery(url);

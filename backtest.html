@@ -369,6 +369,37 @@
   .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
+  /* 종목 자동완성 드롭다운 */
+  .ac-list {
+    position: fixed; z-index: 60;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    .ac-list { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+  }
+  .ac-item {
+    display: flex; flex-direction: column; gap: 1px;
+    padding: 8px 10px; border-radius: 8px;
+    cursor: pointer; -webkit-user-select: none; user-select: none;
+  }
+  .ac-item:hover, .ac-item.active { background: var(--accent-soft); }
+  .ac-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+  .ac-sym { font-size: 14px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; }
+  .ac-meta {
+    margin-left: auto; font-size: 10.5px; font-weight: 600; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ac-name {
+    font-size: 11.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ac-empty { padding: 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
   @media (min-width: 640px) {
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
     .grid-2 .field { margin-bottom: 0; }
@@ -1402,6 +1433,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 
   function renderRows() {
+    closeAc();
     elRows.innerHTML = "";
     state.portfolio.forEach(function (row, idx) {
       var div = document.createElement("div");
@@ -1412,26 +1444,59 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       tInput.className = "ticker";
       tInput.value = row.symbol || "";
       tInput.placeholder = "예: SCHD";
-      tInput.maxLength = 15;
+      tInput.maxLength = 30;
       tInput.autocomplete = "off";
       tInput.spellcheck = false;
       tInput.setAttribute("autocapitalize", "characters");
+      tInput.setAttribute("role", "combobox");
+      tInput.setAttribute("aria-autocomplete", "list");
+      tInput.setAttribute("aria-expanded", "false");
+      tInput.setAttribute("aria-controls", "tickerAutocomplete");
       tInput.setAttribute("aria-label", (idx + 1) + "번 종목 티커");
-      tInput.addEventListener("focus", function () { activeTickerInput = tInput; });
+      tInput.addEventListener("focus", function () { activeTickerInput = tInput; showAcFor(tInput); });
+      tInput.addEventListener("click", function () {
+        if (!acBox || acBox.hidden || acAnchor !== tInput) showAcFor(tInput);
+      });
       tInput.addEventListener("blur", function () {
+        if (acAnchor === tInput) closeAc();
         // 칩을 누르는 순간에는 아직 이 입력칸을 대상으로 잡을 수 있게 잠깐 기다렸다가 해제
         setTimeout(function () {
           if (document.activeElement !== tInput && activeTickerInput === tInput) activeTickerInput = null;
         }, 350);
       });
       tInput.addEventListener("input", function () {
-        state.portfolio[idx].symbol = tInput.value.toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
-        if (tInput.value !== state.portfolio[idx].symbol) tInput.value = state.portfolio[idx].symbol;
-        saveState();
-        scheduleRun(650);
+        var raw = tInput.value;
+        if (/^[A-Za-z0-9.\-^]*$/.test(raw)) {
+          // 일반 티커 입력: 기존처럼 대문자 티커로 정리하고 자동 재계산 예약
+          state.portfolio[idx].symbol = raw.toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
+          if (tInput.value !== state.portfolio[idx].symbol) tInput.value = state.portfolio[idx].symbol;
+          saveState();
+          scheduleRun(650);
+        } else {
+          // 한글·별칭 검색어: 검색창처럼 그대로 두고, 목록에서 고르면 그때 티커로 반영
+          if (raw.length > 30) tInput.value = raw.slice(0, 30);
+        }
+        showAcFor(tInput);
       });
       tInput.addEventListener("keydown", function (e) {
-        if (e.key === "Enter") { e.preventDefault(); tInput.blur(); scheduleRun(30); }
+        if (acBox && !acBox.hidden && acAnchor === tInput) {
+          if (e.key === "ArrowDown") { e.preventDefault(); moveAc(1); return; }
+          if (e.key === "ArrowUp") { e.preventDefault(); moveAc(-1); return; }
+          if (e.key === "Enter") {
+            e.preventDefault();
+            if (acActive >= 0 && acItems[acActive]) { selectAcItem(acItems[acActive]); return; }
+            closeAc();
+            tInput.blur();
+            scheduleRun(30);
+            return;
+          }
+          if (e.key === "Escape") { e.preventDefault(); closeAc(); return; }
+          if (e.key === "Tab") { closeAc(); return; }
+        } else if (e.key === "Enter") {
+          e.preventDefault(); tInput.blur(); scheduleRun(30);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault(); showAcFor(tInput);
+        }
       });
 
       var wWrap = document.createElement("div");
@@ -1573,6 +1638,378 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     elReinvestOn.setAttribute("aria-pressed", state.reinvest ? "true" : "false");
     elReinvestOff.setAttribute("aria-pressed", !state.reinvest ? "true" : "false");
     elReinvestLabel.textContent = state.reinvest ? "ON · 배당금으로 자동 재투자" : "OFF · 배당금을 현금으로 보관";
+  }
+
+  /* ================================================================
+   * 종목 자동완성 (내장 인기 목록 0ms 필터 + Worker ?search= 250ms debounce)
+   * ================================================================ */
+  var AC_MAX_ITEMS = 10;
+  var AC_QUERY_PATTERN = /^[A-Za-z0-9.\-^가-힣ㄱ-ㅎㅏ-ㅣ\s]{1,30}$/;
+
+  // 미국 인기 배당주·ETF
+  var TICKER_CATALOG = [
+    { symbol: "SCHD", name: "Schwab US Dividend Equity ETF", ko: "슈드", exchange: "NYSE Arca", type: "ETF", aliases: ["슈드", "미국배당", "배당성장"] },
+    { symbol: "QQQ", name: "Invesco QQQ Trust", ko: "큐큐큐", exchange: "NASDAQ", type: "ETF", aliases: ["큐큐큐", "나스닥100", "나스닥", "미국나스닥"] },
+    { symbol: "QQQM", name: "Invesco NASDAQ 100 ETF", ko: "큐큐큐엠", exchange: "NASDAQ", type: "ETF", aliases: ["큐큐큐엠", "나스닥100", "나스닥"] },
+    { symbol: "SPY", name: "SPDR S&P 500 ETF Trust", ko: "스파이", exchange: "NYSE Arca", type: "ETF", aliases: ["스파이", "S&P500", "에스앤피500", "미국S&P500"] },
+    { symbol: "VOO", name: "Vanguard S&P 500 ETF", ko: "브이오오", exchange: "NYSE Arca", type: "ETF", aliases: ["부", "브이오오", "S&P500", "미국S&P500"] },
+    { symbol: "VTI", name: "Vanguard Total Stock Market ETF", ko: "브이티아이", exchange: "NYSE Arca", type: "ETF", aliases: ["브이티아이", "미국전체", "토탈마켓"] },
+    { symbol: "JEPI", name: "JPMorgan Equity Premium Income ETF", ko: "젭피", exchange: "NYSE Arca", type: "ETF", aliases: ["젭피", "제피", "커버드콜"] },
+    { symbol: "JEPQ", name: "JPMorgan Nasdaq Equity Premium Income ETF", ko: "젭큐", exchange: "NASDAQ", type: "ETF", aliases: ["젭큐", "제프큐", "나스닥커버드콜", "커버드콜"] },
+    { symbol: "SGOV", name: "iShares 0-3 Month Treasury Bond ETF", ko: "에스고브", exchange: "NYSE Arca", type: "ETF", aliases: ["에스고브", "단기국채", "미국단기채", "현금성"] },
+    { symbol: "TLT", name: "iShares 20+ Year Treasury Bond ETF", ko: "티엘티", exchange: "NASDAQ", type: "ETF", aliases: ["티엘티", "장기국채", "미국장기채"] },
+    { symbol: "O", name: "Realty Income Corporation", ko: "리얼티인컴", exchange: "NYSE", type: "EQUITY", aliases: ["리얼티", "월배당"] },
+    { symbol: "VIG", name: "Vanguard Dividend Appreciation ETF", ko: "비그", exchange: "NYSE Arca", type: "ETF", aliases: ["비그", "배당성장"] },
+    { symbol: "VYM", name: "Vanguard High Dividend Yield ETF", ko: "브이와이엠", exchange: "NYSE Arca", type: "ETF", aliases: ["브이와이엠", "고배당"] },
+    { symbol: "DGRO", name: "iShares Core Dividend Growth ETF", ko: "디그로", exchange: "NYSE Arca", type: "ETF", aliases: ["디그로", "배당성장"] },
+    { symbol: "HDV", name: "iShares Core High Dividend ETF", ko: "에이치디브이", exchange: "NYSE Arca", type: "ETF", aliases: ["에이치디브이", "고배당"] },
+    { symbol: "SPYD", name: "SPDR Portfolio S&P 500 High Dividend ETF", ko: "스파이드", exchange: "NYSE Arca", type: "ETF", aliases: ["스파이드", "고배당"] },
+    { symbol: "MAIN", name: "Main Street Capital Corporation", ko: "메인", exchange: "NYSE", type: "EQUITY", aliases: ["메인", "메인스트리트", "월배당", "BDC"] },
+    { symbol: "ARCC", name: "Ares Capital Corporation", ko: "아크", exchange: "NASDAQ", type: "EQUITY", aliases: ["아크", "아레스", "BDC"] },
+    { symbol: "MO", name: "Altria Group, Inc.", ko: "알트리아", exchange: "NYSE", type: "EQUITY", aliases: ["알트리아", "담배"] },
+    { symbol: "KO", name: "The Coca-Cola Company", ko: "코카콜라", exchange: "NYSE", type: "EQUITY", aliases: ["코카콜라", "코크"] },
+    { symbol: "AAPL", name: "Apple Inc.", ko: "애플", exchange: "NASDAQ", type: "EQUITY", aliases: ["애플"] },
+    { symbol: "MSFT", name: "Microsoft Corporation", ko: "마이크로소프트", exchange: "NASDAQ", type: "EQUITY", aliases: ["마이크로소프트", "MS"] },
+    { symbol: "NVDA", name: "NVIDIA Corporation", ko: "엔비디아", exchange: "NASDAQ", type: "EQUITY", aliases: ["엔비디아"] },
+    { symbol: "TSLA", name: "Tesla, Inc.", ko: "테슬라", exchange: "NASDAQ", type: "EQUITY", aliases: ["테슬라"] },
+    { symbol: "AVGO", name: "Broadcom Inc.", ko: "브로드컴", exchange: "NASDAQ", type: "EQUITY", aliases: ["브로드컴"] },
+    { symbol: "GOOGL", name: "Alphabet Inc.", ko: "구글", exchange: "NASDAQ", type: "EQUITY", aliases: ["구글", "알파벳"] },
+    { symbol: "AMZN", name: "Amazon.com, Inc.", ko: "아마존", exchange: "NASDAQ", type: "EQUITY", aliases: ["아마존"] },
+    { symbol: "META", name: "Meta Platforms, Inc.", ko: "메타", exchange: "NASDAQ", type: "EQUITY", aliases: ["메타", "페이스북"] },
+    { symbol: "BRK-B", name: "Berkshire Hathaway Inc.", ko: "버크셔", exchange: "NYSE", type: "EQUITY", aliases: ["버크셔", "버크셔해서웨이"] },
+    { symbol: "QYLD", name: "Global X NASDAQ 100 Covered Call ETF", ko: "큐와이엘디", exchange: "NASDAQ", type: "ETF", aliases: ["큐와이엘디", "커버드콜"] },
+    // 한국 인기 종목·ETF
+    { symbol: "005930.KS", name: "삼성전자", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["삼전", "삼성", "Samsung Electronics", "반도체"] },
+    { symbol: "000660.KS", name: "SK하이닉스", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["하이닉스", "하닉", "SK Hynix", "반도체"] },
+    { symbol: "005380.KS", name: "현대차", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["현대자동차", "Hyundai"] },
+    { symbol: "035420.KS", name: "NAVER", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["네이버"] },
+    { symbol: "035720.KS", name: "카카오", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["Kakao"] },
+    { symbol: "005490.KS", name: "POSCO홀딩스", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["포스코", "POSCO"] },
+    { symbol: "051910.KS", name: "LG화학", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["엘지화학"] },
+    { symbol: "006400.KS", name: "삼성SDI", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["삼성에스디아이", "에스디아이"] },
+    { symbol: "105560.KS", name: "KB금융", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["케이비금융", "KB"] },
+    { symbol: "055550.KS", name: "신한지주", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["신한", "신한금융"] },
+    { symbol: "017670.KS", name: "SK텔레콤", ko: "", exchange: "KOSPI", type: "EQUITY", aliases: ["에스케이텔레콤", "SKT"] },
+    { symbol: "360750.KS", name: "TIGER 미국S&P500", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["타이거", "미국S&P500", "S&P500"] },
+    { symbol: "379800.KS", name: "KODEX 미국S&P500", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["코덱스", "미국S&P500", "S&P500"] },
+    { symbol: "379810.KS", name: "KODEX 미국나스닥100", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["코덱스", "나스닥100", "나스닥"] },
+    { symbol: "133690.KS", name: "TIGER 미국나스닥100", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["타이거", "나스닥100", "나스닥"] },
+    { symbol: "458730.KS", name: "TIGER 미국배당다우존스", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["배당다우존스", "타이거", "미국배당"] },
+    { symbol: "441680.KS", name: "TIGER 미국배당+7%프리미엄다우존스", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["배당프리미엄", "프리미엄다우존스", "타이거"] },
+    { symbol: "489250.KS", name: "KODEX 미국배당다우존스", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["배당다우존스", "코덱스", "미국배당"] },
+    { symbol: "161510.KS", name: "PLUS 고배당주", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["고배당주", "플러스", "고배당"] },
+    { symbol: "329200.KS", name: "TIGER 리츠부동산인프라", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["리츠", "부동산인프라", "타이거"] }
+  ];
+
+  var acBox = null;
+  var acAnchor = null;
+  var acItems = [];
+  var acActive = -1;
+  var acSeq = 0;
+  var acPending = false;
+  var acRemoteTimer = null;
+  var acRemoteCache = {};
+  var acPositionRaf = 0;
+  var acSuppressClickUntil = 0;
+
+  function localSearchTickers(rawQuery) {
+    var q = String(rawQuery || "").trim().toLowerCase();
+    if (!q) return TICKER_CATALOG.slice(0, 10);
+
+    var scored = [];
+    for (var i = 0; i < TICKER_CATALOG.length; i++) {
+      var it = TICKER_CATALOG[i];
+      var sym = it.symbol.toLowerCase();
+      var symBase = sym.replace(/\.(ks|kq)$/, "");
+      var ko = String(it.ko || "").toLowerCase();
+      var name = String(it.name || "").toLowerCase();
+      var aliases = it.aliases || [];
+      var best = 99;
+
+      if (sym === q || symBase === q || (ko && ko === q)) best = 0;
+      else if (sym.indexOf(q) === 0 || symBase.indexOf(q) === 0) best = 1;
+      else if (ko && ko.indexOf(q) === 0) best = 1;
+      else if (sym.indexOf(q) !== -1) best = 2;
+      else if (ko && ko.indexOf(q) !== -1) best = 3;
+
+      for (var a = 0; a < aliases.length && best > 1; a++) {
+        var al = String(aliases[a]).toLowerCase();
+        if (!al || al.indexOf(q) === -1) continue;
+        if (al === q) best = Math.min(best, 1);
+        else if (al.indexOf(q) === 0) best = Math.min(best, 2);
+        else best = Math.min(best, 3);
+      }
+
+      if (best > 3 && name.indexOf(q) !== -1) best = 4;
+
+      if (best < 99) scored.push({ item: it, order: i, score: best });
+    }
+    scored.sort(function (x, y) { return (x.score - y.score) || (x.order - y.order); });
+    var out = [];
+    for (var s = 0; s < scored.length && out.length < AC_MAX_ITEMS; s++) out.push(scored[s].item);
+    return out;
+  }
+
+  function ensureAcBox() {
+    if (acBox) return acBox;
+    acBox = document.createElement("div");
+    acBox.className = "ac-list";
+    acBox.id = "tickerAutocomplete";
+    acBox.setAttribute("role", "listbox");
+    acBox.setAttribute("aria-label", "종목 자동완성");
+    acBox.hidden = true;
+    document.body.appendChild(acBox);
+
+    // 포인터로 누를 때 input blur가 먼저 일어나지 않게 preventDefault 후 선택
+    acBox.addEventListener("pointerdown", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest(".ac-item") : null;
+      if (!el) return;
+      e.preventDefault();
+      var i = Number(el.getAttribute("data-idx"));
+      if (isFinite(i) && acItems[i]) selectAcItem(acItems[i], true);
+    });
+    acBox.addEventListener("mousedown", function (e) { e.preventDefault(); });
+    acBox.addEventListener("pointermove", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest(".ac-item") : null;
+      if (!el) return;
+      var i = Number(el.getAttribute("data-idx"));
+      if (isFinite(i) && i !== acActive) { acActive = i; syncAcActive(); }
+    });
+    return acBox;
+  }
+
+  function fetchRemoteTickers(query) {
+    var q = String(query || "").trim();
+    if (!q || IS_DEMO || !AC_QUERY_PATTERN.test(q)) return Promise.resolve([]);
+    var key = q.toLowerCase();
+    if (acRemoteCache[key]) return Promise.resolve(acRemoteCache[key]);
+    var base = String(WORKER_BASE_URL).replace(/\/+$/, "");
+    var url = base + "/?search=" + encodeURIComponent(q);
+    return fetch(url, { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        var list = (data && Array.isArray(data.results)) ? data.results : [];
+        if (Object.keys(acRemoteCache).length > 60) acRemoteCache = {};
+        acRemoteCache[key] = list;
+        return list;
+      })
+      .catch(function () { return []; });
+  }
+
+  function mergeRemoteTickers(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var seen = {};
+    for (var i = 0; i < acItems.length; i++) seen[String(acItems[i].symbol).toUpperCase()] = true;
+    for (var j = 0; j < list.length && acItems.length < AC_MAX_ITEMS; j++) {
+      var r = list[j] || {};
+      var sym = String(r.symbol || "").trim().toUpperCase();
+      if (!sym || seen[sym]) continue;
+      seen[sym] = true;
+      acItems.push({
+        symbol: sym,
+        name: String(r.name || sym),
+        exchange: String(r.exchange || ""),
+        type: String(r.type || "")
+      });
+    }
+  }
+
+  function renderAcList() {
+    var box = ensureAcBox();
+    box.innerHTML = "";
+    if (!acItems.length) {
+      var empty = document.createElement("div");
+      empty.className = "ac-empty";
+      empty.textContent = acPending
+        ? "검색 중…"
+        : "일치하는 종목이 없어요. 미국 티커는 그대로(SCHD), 국내 종목은 6자리.KS(005930.KS)로 직접 입력해도 됩니다.";
+      box.appendChild(empty);
+      return;
+    }
+    for (var i = 0; i < acItems.length; i++) {
+      var it = acItems[i];
+      var row = document.createElement("div");
+      row.className = "ac-item" + (i === acActive ? " active" : "");
+      row.id = "tickerAcOpt" + i;
+      row.setAttribute("role", "option");
+      row.setAttribute("data-idx", String(i));
+      row.setAttribute("aria-selected", i === acActive ? "true" : "false");
+
+      var top = document.createElement("div");
+      top.className = "ac-top";
+      var symEl = document.createElement("span");
+      symEl.className = "ac-sym";
+      symEl.textContent = it.symbol;
+      top.appendChild(symEl);
+      var metaText = [it.exchange, it.type].filter(function (x) { return !!x; }).join(" · ");
+      if (metaText) {
+        var metaEl = document.createElement("span");
+        metaEl.className = "ac-meta";
+        metaEl.textContent = metaText;
+        top.appendChild(metaEl);
+      }
+      row.appendChild(top);
+
+      var nameEl = document.createElement("div");
+      nameEl.className = "ac-name";
+      nameEl.textContent = it.ko ? (it.ko + " · " + it.name) : it.name;
+      row.appendChild(nameEl);
+      box.appendChild(row);
+    }
+  }
+
+  function positionAc() {
+    if (!acBox || acBox.hidden || !acAnchor) return;
+    if (!document.body.contains(acAnchor)) { closeAc(); return; }
+    var rect = acAnchor.getBoundingClientRect();
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 700;
+    var gap = 4;
+    var margin = 8;
+    var width = Math.min(Math.max(rect.width, 250), vw - margin * 2);
+    var left = Math.max(margin, Math.min(rect.left, vw - width - margin));
+
+    acBox.style.left = Math.round(left) + "px";
+    acBox.style.width = Math.round(width) + "px";
+    acBox.style.top = "0px";
+    acBox.style.maxHeight = "none";
+
+    var natural = acBox.offsetHeight;
+    var below = vh - rect.bottom - gap - margin;
+    var above = rect.top - gap - margin;
+    var cap = Math.min(300, natural);
+
+    if (natural <= below || below >= above) {
+      var hBelow = Math.max(72, Math.min(cap, below));
+      acBox.style.top = Math.round(rect.bottom + gap) + "px";
+      acBox.style.maxHeight = Math.round(hBelow) + "px";
+    } else {
+      var hAbove = Math.max(72, Math.min(cap, above));
+      acBox.style.top = Math.round(rect.top - gap - hAbove) + "px";
+      acBox.style.maxHeight = Math.round(hAbove) + "px";
+    }
+  }
+
+  function scheduleAcPosition() {
+    if (acPositionRaf) return;
+    var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+    acPositionRaf = raf(function () {
+      acPositionRaf = 0;
+      if (acBox && !acBox.hidden) positionAc();
+    });
+  }
+
+  function openAc(input) {
+    var box = ensureAcBox();
+    acAnchor = input;
+    box.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+    positionAc();
+  }
+
+  function closeAc() {
+    if (acBox && !acBox.hidden) {
+      acBox.hidden = true;
+      acBox.innerHTML = "";
+    }
+    if (acAnchor) {
+      acAnchor.setAttribute("aria-expanded", "false");
+      acAnchor.removeAttribute("aria-activedescendant");
+    }
+    acAnchor = null;
+    acItems = [];
+    acActive = -1;
+    acPending = false;
+    acSeq++;
+    if (acRemoteTimer) { clearTimeout(acRemoteTimer); acRemoteTimer = null; }
+  }
+
+  function showAcFor(input) {
+    if (!input || !document.body.contains(input)) return;
+    var q = String(input.value || "").trim();
+    acSeq++;
+    var seq = acSeq;
+    if (acRemoteTimer) { clearTimeout(acRemoteTimer); acRemoteTimer = null; }
+
+    acItems = localSearchTickers(q).slice();
+    acActive = -1;
+    acPending = false;
+
+    var canRemote = q.length >= 1 && AC_QUERY_PATTERN.test(q) && !IS_DEMO;
+    var cacheKey = q.toLowerCase();
+    var cached = canRemote ? acRemoteCache[cacheKey] : null;
+    if (cached) {
+      mergeRemoteTickers(cached);
+    } else if (canRemote && !acItems.length) {
+      acPending = true;
+    }
+
+    renderAcList();
+    openAc(input);
+
+    if (canRemote && !cached) {
+      acRemoteTimer = setTimeout(function () {
+        acRemoteTimer = null;
+        fetchRemoteTickers(q).then(function (list) {
+          if (seq !== acSeq) return;
+          acPending = false;
+          mergeRemoteTickers(list);
+          renderAcList();
+          if (acBox && !acBox.hidden) positionAc();
+        });
+      }, 250);
+    }
+  }
+
+  function syncAcActive() {
+    if (!acBox) return;
+    var nodes = acBox.querySelectorAll(".ac-item");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle("active", i === acActive);
+      nodes[i].setAttribute("aria-selected", i === acActive ? "true" : "false");
+    }
+    if (acActive >= 0 && nodes[acActive]) {
+      var node = nodes[acActive];
+      var top = node.offsetTop;
+      var bottom = top + node.offsetHeight;
+      if (top < acBox.scrollTop) acBox.scrollTop = top;
+      else if (bottom > acBox.scrollTop + acBox.clientHeight) acBox.scrollTop = bottom - acBox.clientHeight;
+    }
+    if (acAnchor) {
+      if (acActive >= 0) acAnchor.setAttribute("aria-activedescendant", "tickerAcOpt" + acActive);
+      else acAnchor.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function moveAc(delta) {
+    if (!acItems.length) return;
+    if (acActive < 0) acActive = delta > 0 ? 0 : acItems.length - 1;
+    else acActive = Math.max(0, Math.min(acItems.length - 1, acActive + delta));
+    syncAcActive();
+  }
+
+  function acRowIndex(input) {
+    var all = elRows.querySelectorAll("input.ticker");
+    return Array.prototype.indexOf.call(all, input);
+  }
+
+  function selectAcItem(item, fromPointer) {
+    if (!item || !acAnchor) return;
+    var input = acAnchor;
+    var idx = acRowIndex(input);
+    var sym = String(item.symbol || "").trim().toUpperCase();
+    if (!sym) return;
+
+    input.value = sym;
+    if (idx >= 0 && state.portfolio[idx]) {
+      state.portfolio[idx].symbol = sym;
+      saveState();
+      scheduleRun(30);
+    }
+    // 포인터로 누른 직후 드롭다운이 닫히며 그 아래 요소에 "그림자 클릭"이 들어가는 것을 막음
+    if (fromPointer) acSuppressClickUntil = Date.now() + 400;
+    closeAc();
+    try { input.blur(); } catch (e) {}
   }
 
   /* ================================================================
@@ -2225,6 +2662,24 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (runTimer) { clearTimeout(runTimer); runTimer = null; }
       runBacktest();
     });
+
+    window.addEventListener("scroll", function (e) {
+      if (e.target === acBox) return;
+      scheduleAcPosition();
+    }, true);
+    window.addEventListener("resize", scheduleAcPosition);
+
+    // 자동완성 항목을 누른 직후 따라오는 클릭(그림자 클릭) 한 번만 삼켜 다른 입력칸이 열리지 않게 함
+    document.addEventListener("pointerdown", function () { acSuppressClickUntil = 0; }, true);
+    document.addEventListener("click", function (e) {
+      if (acSuppressClickUntil && Date.now() < acSuppressClickUntil) {
+        acSuppressClickUntil = 0;
+        e.preventDefault();
+        e.stopPropagation();
+      } else if (acSuppressClickUntil) {
+        acSuppressClickUntil = 0;
+      }
+    }, true);
   }
 
   /* ================================================================
@@ -2256,7 +2711,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     state: state,
     isDemo: IS_DEMO,
     getLastAnalysis: function () { return lastAnalysis; },
-    getRenderCount: function () { return renderCount; }
+    getRenderCount: function () { return renderCount; },
+    tickerCatalog: TICKER_CATALOG,
+    localSearchTickers: localSearchTickers,
+    getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice(), active: acActive }; }
   };
 
   if (document.readyState === "loading") {
