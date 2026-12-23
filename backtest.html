@@ -419,6 +419,56 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
     .grid-2 .field { margin-bottom: 0; }
   }
+
+  /* 선택 기간보다 공통 기간이 짧아진 경우 상단 경고 배너 */
+  .range-adjust-banner {
+    border-width: 1px 1px 1px 5px;
+    border-left-style: solid;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .range-adjust-banner strong { color: var(--warn); font-weight: 800; }
+
+  /* 미래 복리 시뮬레이션 */
+  .sim-lead { margin: 0 0 12px; }
+  .sim-hero {
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 13px 14px; border-radius: 12px;
+    background: var(--accent-soft); margin: 12px 0 10px;
+  }
+  .sim-hero-k { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .sim-hero-main { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .sim-hero-main strong { font-size: 21px; font-variant-numeric: tabular-nums; }
+  .sim-hero-sub { font-size: 12px; color: var(--muted); line-height: 1.55; font-variant-numeric: tabular-nums; }
+  .sim-hero-diff { font-size: 13px; font-weight: 700; }
+  .sim-hero-diff strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  table.sim-table th, table.sim-table td {
+    padding: 8px 4px; font-size: 11.5px;
+    white-space: normal; word-break: keep-all; vertical-align: top;
+  }
+  table.sim-table th:first-child, table.sim-table td:first-child {
+    padding-left: 2px; min-width: 66px; white-space: normal; line-height: 1.35;
+  }
+  table.sim-table th { white-space: nowrap; }
+  table.sim-table td { text-align: right; }
+  table.sim-table td:first-child { text-align: left; color: var(--muted); font-weight: 600; }
+  table.sim-table td strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; }
+  table.sim-table td small { display: block; font-size: 10px; line-height: 1.4; margin-top: 1px; }
+  table.sim-table th.sim-col-active { color: var(--accent); }
+  table.sim-table td.sim-col-active { background: var(--accent-soft); }
+  table.sim-table th.sim-col-active:first-child,
+  table.sim-table td.sim-col-active:first-child { background: transparent; }
+  table.sim-table th.sim-col-active,
+  table.sim-table td.sim-col-active { border-radius: 0; }
+  #simChartCanvas {
+    display: block; width: 100%; height: 270px;
+    touch-action: pan-y; cursor: crosshair;
+  }
+  @media (max-width: 480px) { #simChartCanvas { height: 232px; } }
 </style>
 </head>
 <body>
@@ -436,7 +486,7 @@
       <span class="badge alt">배당 재투자 ON/OFF · 시나리오 3종</span>
     </div>
     <h1>실제 종목 포트폴리오 백테스트</h1>
-    <p class="sub">좋아하는 종목을 최대 5개까지 넣으면 실제 과거 주가·배당으로 과거 성과와 최대 낙폭(MDD), 보수적·기본·낙관적 시나리오를 한눈에 보여 줍니다.</p>
+    <p class="sub">좋아하는 종목을 최대 5개까지 넣으면 실제 과거 주가·배당으로 과거 성과와 최대 낙폭(MDD), 보수적·기본·낙관적 시나리오, 10·20·30년 미래 복리까지 한눈에 보여 줍니다.</p>
   </header>
 
   <div class="notice warn" id="demoNotice" hidden>
@@ -489,7 +539,11 @@
         <button type="button" class="chip" data-range="3y">3년</button>
         <button type="button" class="chip active" data-range="5y">5년</button>
         <button type="button" class="chip" data-range="10y">10년</button>
+        <button type="button" class="chip" data-range="20y">20년</button>
+        <button type="button" class="chip" data-range="30y">30년</button>
+        <button type="button" class="chip" data-range="max">전체</button>
       </div>
+      <p class="hint">20년·30년·전체는 월봉(max) 데이터로 받아 최근 20년·30년 구간만 잘라 계산합니다. 종목마다 상장일이 달라 공통 기간이 짧아지면 결과 맨 위에 알려 드려요.</p>
     </div>
 
     <div class="grid-2">
@@ -553,6 +607,8 @@
         <span class="sub" id="rangeSummary">—</span>
       </h2>
 
+      <div class="notice warn range-adjust-banner" id="rangeAdjustNotice" role="status" hidden></div>
+
       <div class="hero">
         <div class="hero-label" id="heroLabel">최종 자산</div>
         <div class="hero-num" id="heroValue">—</div>
@@ -590,7 +646,7 @@
     <section class="card" aria-label="시나리오 비교 차트">
       <h2 class="card-title">
         <span>③ 시나리오 비교 차트</span>
-        <span class="sub">과거 변동성 ±1σ</span>
+        <span class="sub" id="scenarioBadge">보수·낙관 ±2~5%p</span>
       </h2>
       <div class="field" style="margin-bottom:10px;">
         <div class="field-top">
@@ -637,9 +693,104 @@
       <p class="hint">표의 CAGR은 적립 시점을 반영한 내부수익률(XIRR)이라 가정 성장률과 소수점이 조금 다를 수 있어요.</p>
     </section>
 
+    <section class="card" id="futureCard" aria-label="미래 복리 시뮬레이션">
+      <h2 class="card-title">
+        <span>④ 미래 복리 시뮬레이션</span>
+        <span class="sub">10 · 20 · 30년 가정</span>
+      </h2>
+      <p class="hint sim-lead">과거 백테스트와 별개로, 앞으로의 <strong>연평균 주가 상승률</strong>과 <strong>연 배당수익률</strong>을 가정해 <strong>배당 재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 계산합니다. 아래 값은 ① 입력과 과거 결과를 바탕으로 자동으로 채워지며 직접 고쳐도 됩니다.</p>
+
+      <div class="grid-2">
+        <div class="field">
+          <div class="field-top">
+            <label for="simInitialInput">초기 투자금</label>
+            <span class="field-val" id="simInitialLabel">1,000만 원</span>
+          </div>
+          <div class="input-row">
+            <input id="simInitialInput" type="number" min="0" max="1000000" step="100" value="1000" inputmode="numeric" />
+            <span class="unit">만 원</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label for="simMonthlyInput">월 적립금</label>
+            <span class="field-val" id="simMonthlyLabel">50만 원</span>
+          </div>
+          <div class="input-row">
+            <input id="simMonthlyInput" type="number" min="0" max="100000" step="10" value="50" inputmode="numeric" />
+            <span class="unit">만 원</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label for="simGrowthInput">예상 연평균 주가 상승률</label>
+            <span class="field-val" id="simGrowthLabel">6.0%</span>
+          </div>
+          <div class="input-row">
+            <input id="simGrowthInput" type="number" min="-20" max="40" step="0.1" value="6" inputmode="decimal" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-top">
+            <label for="simYieldInput">예상 연 배당수익률</label>
+            <span class="field-val" id="simYieldLabel">3.5%</span>
+          </div>
+          <div class="input-row">
+            <input id="simYieldInput" type="number" min="0" max="30" step="0.1" value="3.5" inputmode="decimal" />
+            <span class="unit">%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-actions" style="margin-top:10px;">
+        <button type="button" class="chip" id="simPullPastBtn">↩︎ 과거 백테스트 결과값 가져오기</button>
+        <button type="button" class="chip" id="simSyncCoreBtn">① 초기·월 적립금과 동기화</button>
+      </div>
+      <p class="hint" id="simAutoHint"></p>
+
+      <div class="field" style="margin-top:14px;">
+        <div class="field-top">
+          <label>투자 기간</label>
+          <span class="field-val" id="simYearsLabel">20년</span>
+        </div>
+        <div class="chip-row" id="simYearChips" role="group" aria-label="미래 시뮬레이션 투자 기간">
+          <button type="button" class="chip" data-years="10">10년</button>
+          <button type="button" class="chip active" data-years="20">20년</button>
+          <button type="button" class="chip" data-years="30">30년</button>
+        </div>
+      </div>
+
+      <div class="sim-hero" id="simHero" aria-live="polite"></div>
+
+      <div class="tbl-wrap">
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th>구분</th>
+              <th data-sim-col="10">10년</th>
+              <th data-sim-col="20">20년</th>
+              <th data-sim-col="30">30년</th>
+            </tr>
+          </thead>
+          <tbody id="simTableBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">재투자 복리 차이는 <strong>재투자 ON 최종 자산 − 현금 수령 OFF 합계(남은 주식 평가액 + 수령한 배당금)</strong>입니다. 월 예상 배당금은 마지막 달에 받는 배당금(세전) 기준이에요.</p>
+
+      <div class="legend" id="simLegend"></div>
+      <div class="chart-wrap" id="simChartWrap">
+        <canvas id="simChartCanvas" role="img" aria-label="미래 복리 시뮬레이션: 배당 재투자 ON, 현금 수령 OFF, 투자 원금 곡선"></canvas>
+        <div class="tooltip" id="simChartTooltip" hidden></div>
+      </div>
+      <p class="hint" id="simCalcNote"></p>
+      <p class="hint">단순 연평균 수익률·배당률을 가정한 참고용 미래 시뮬레이션이며, 세금·수수료·환율·실제 변동성은 반영하지 않았습니다.</p>
+      <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
+    </section>
+
     <section class="card">
       <details>
-        <summary>④ 사용한 데이터 · 종목별 요약 보기 ▾</summary>
+        <summary>⑤ 사용한 데이터 · 종목별 요약 보기 ▾</summary>
         <div class="tbl-wrap">
           <table id="dataTable"></table>
         </div>
@@ -651,7 +802,7 @@
       <details>
         <summary>계산 방식 · 가정 · 한계 보기 ▾</summary>
         <div class="detail-body">
-          <p><strong>데이터</strong> · Yahoo Finance 차트 API의 종가(분할 조정)·배당 지급 이벤트(세전)를 Cloudflare Worker(1시간 캐시)를 거쳐 불러옵니다. 종목별 데이터 시작·종료가 다르면 <strong>모든 종목이 함께 존재하는 공통 기간</strong>만 사용합니다.</p>
+          <p><strong>데이터</strong> · Yahoo Finance 차트 API의 종가(분할 조정)·배당 지급 이벤트(세전)를 Cloudflare Worker(1시간 캐시)를 거쳐 불러옵니다. 종목별 데이터 시작·종료가 다르면 <strong>모든 종목이 함께 존재하는 공통 기간</strong>만 사용합니다. 20년·30년·전체는 월봉(max) 데이터를 받아 최근 20년·30년 구간만 클라이언트에서 잘라 계산하며, 상장일이 늦은 종목 때문에 공통 기간이 선택한 기간보다 짧아지면 결과 맨 위 배너로 알려 줍니다.</p>
           <p><strong>투자 규칙</strong></p>
           <ul>
             <li>첫 데이터 시점에 초기 투자금을 입력 비중대로 매수하고, 이후 <strong>매월 첫 데이터 시점</strong>마다 월 적립금을 비중대로 추가 매수합니다.</li>
@@ -665,8 +816,9 @@
             <li><strong>MDD(최대 낙폭)</strong> = 적립 효과를 제거한 시간가중 지수 기준 고점 대비 최대 하락률</li>
             <li><strong>누적 배당</strong> = 기간 중 받은 배당금 합계(세전, 재투자분 포함)</li>
           </ul>
-          <p><strong>시나리오 3종</strong> · 과거의 월별(봉별) 총수익률 <em>등락 패턴은 그대로 두고</em>, 연평균 성장률만 <strong>보수적 = 과거 기하평균 − 연 변동성(1σ)</strong>, <strong>기본 = 실제 과거 그대로</strong>, <strong>낙관적 = 과거 기하평균 + 연 변동성(1σ)</strong>이 되도록 수익률을 일정하게 이동시킨 가정 곡선입니다. 미래를 예측한 값이 아니며, 과거 성과가 미래 수익을 보장하지 않습니다.</p>
+          <p><strong>시나리오 3종</strong> · 과거의 월별(봉별) 총수익률 <em>등락 패턴은 그대로 두고</em>, 연평균 성장률만 <strong>보수적 = 과거 기하평균 − 표준오차(σ/√분석기간, 2~5%p 제한)</strong>, <strong>기본 = 실제 과거 그대로</strong>, <strong>낙관적 = 과거 기하평균 + 표준오차(2~5%p 제한)</strong>이 되도록 수익률을 일정하게 이동시킨 가정 곡선입니다. 미래를 예측한 값이 아니며, 과거 성과가 미래 수익을 보장하지 않습니다.</p>
           <p><strong>벤치마크 비교</strong> · 선택한 벤치마크(SPY·VOO·QQQ·SCHD 또는 직접 입력한 티커)를 내 포트폴리오와 같은 기간·초기 투자금·월 적립금·배당 재투자 설정으로 단독 보유했다고 가정한 곡선입니다. 통화가 다르면 환율을 반영하지 않으므로 비교하지 않으며, 벤치마크 시세를 불러오지 못해도 내 포트폴리오 결과는 그대로 보여 줍니다.</p>
+          <p><strong>미래 복리 시뮬레이션</strong> · 과거 백테스트와 별개의 가정 계산입니다. 연평균 주가 상승률 g는 월 성장률 (1+g)^(1/12)−1로, 연 배당수익률 d는 월 배당률 d÷12로 바꿉니다. 매달 초에 월 적립금을 더하고 → 그 달 주가 성장률을 반영하고 → 월말 평가액에 월 배당률을 곱해 배당금을 계산합니다. <strong>재투자 ON</strong>은 그 배당금을 바로 다시 투자해 다음 달 평가액에 합치고, <strong>현금 수령 OFF</strong>는 배당금을 주식에 더하지 않고 누적 수령 배당금으로 따로 쌓습니다(합계 = 남은 주식 평가액 + 누적 수령 배당금, 이자 미반영). 세전·수수료 미반영이며, 실제 수익률은 매년 달라질 수 있습니다.</p>
           <p><strong>한계</strong> · 배당소득세·양도소득세·거래 수수료·환율 변동은 반영하지 않았습니다. 서로 다른 통화(USD·KRW) 종목은 함께 계산하지 않습니다. Yahoo Finance 데이터의 오류·지연·배당 변경이 있을 수 있으며, 상장·합병·분할 등 기업 이벤트는 Yahoo 기준으로 반영됩니다. 이 페이지는 참고용 정보이며 투자 조언이 아닙니다.</p>
         </div>
       </details>
@@ -709,10 +861,13 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     { symbol: "QQQ", weight: 30 },
     { symbol: "SGOV", weight: 20 }
   ];
-  var RANGE_YEARS = { "1y": 1, "3y": 3, "5y": 5, "10y": 10 };
-  var RANGE_TO_INTERVAL = { "1y": "1d", "3y": "1wk", "5y": "1wk", "10y": "1wk" };
-  var RANGE_LABEL = { "1y": "최근 1년", "3y": "최근 3년", "5y": "최근 5년", "10y": "최근 10년" };
+  var RANGE_YEARS = { "1y": 1, "3y": 3, "5y": 5, "10y": 10, "20y": 20, "30y": 30, "max": null };
+  var RANGE_TO_INTERVAL = { "1y": "1d", "3y": "1wk", "5y": "1wk", "10y": "1wk", "20y": "1mo", "30y": "1mo", "max": "1mo" };
+  var RANGE_LABEL = { "1y": "최근 1년", "3y": "최근 3년", "5y": "최근 5년", "10y": "최근 10년", "20y": "최근 20년", "30y": "최근 30년", "max": "전체 기간" };
+  var RANGE_SLICE_YEARS = { "20y": 20, "30y": 30 };
   var INTERVAL_LABEL = { "1d": "일봉", "1wk": "주봉", "1mo": "월봉" };
+  var SIM_MAX_MONTHS = 360;
+  var SIM_YEARS_LIST = [10, 20, 30];
 
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
   function clampNum(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
@@ -1112,8 +1267,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var sigmaA = sd * Math.sqrt(periodsPerYear);
     if (!isFinite(sigmaA) || sigmaA < 0) sigmaA = 0;
 
-    var consTarget = Math.max(-0.6, Math.min(g, g - sigmaA));
-    var optTarget = Math.max(g, Math.min(1.5, g + sigmaA));
+    // 시나리오 보수·낙관 폭: 과거 변동성(1σ)을 그대로 빼고 더하지 않고, 표준오차 σ/√기간으로 줄인 뒤 최소 2%p ~ 최대 5%p로 제한
+    var seA = sigmaA / Math.sqrt(Math.max(1, years));
+    var band = Math.max(0.02, Math.min(0.05, seA));
+    var consTarget = Math.max(-0.6, Math.min(g, g - band));
+    var optTarget = Math.max(g, Math.min(1.5, g + band));
 
     function geomWithShift(shift) {
       var s = 0;
@@ -1181,6 +1339,22 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var totalInvested = active.totalInvested;
     var totalReturn = totalInvested > 0 ? active.finalValue / totalInvested - 1 : 0;
 
+    // 미래 복리 시뮬레이션 기본값용: 재투자 ON 기준 과거 시간가중 연성장률(총수익률)과 평균 배당수익률
+    var onLog = 0;
+    var onMeanVal = 0;
+    for (var ok = 1; ok < n; ok++) {
+      var onDen = on.values[ok - 1] + on.contribs[ok];
+      var onF = onDen > 0 ? on.values[ok] / onDen : 1;
+      if (!isFinite(onF) || onF <= 0) onF = 1;
+      onLog += Math.log(onF);
+    }
+    for (var ov = 0; ov < n; ov++) onMeanVal += on.values[ov];
+    onMeanVal = n > 0 ? onMeanVal / n : 0;
+    var onGrowth = Math.exp(onLog / years) - 1;
+    var avgDivYield = (onMeanVal > 0 && years > 0) ? (on.cumDiv / (onMeanVal * years)) : 0;
+    if (!isFinite(avgDivYield) || avgDivYield < 0) avgDivYield = 0;
+    var pastPriceGrowth = (1 + avgDivYield) > 0 ? (1 + onGrowth) / (1 + avgDivYield) - 1 : onGrowth;
+
     function scenarioSummary(finalValue, mdd, assumed) {
       return {
         finalValue: finalValue,
@@ -1214,6 +1388,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         pointsInWindow: inWin,
         lastClose: lastClose,
         dividendCount: divCount,
+        listedStart: srs2.listedStart || srs2.points[0].t,
         weight: weights[idx2]
       };
     });
@@ -1228,7 +1403,12 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       activeMode: reinvest ? "on" : "off",
       requestedRange: config.requestedRange || "",
       sigmaAnnual: sigmaA,
+      scenarioSe: seA,
+      scenarioBand: band,
       histGrowth: g,
+      onGrowth: onGrowth,
+      avgDivYield: avgDivYield,
+      pastPriceGrowth: pastPriceGrowth,
       on: on,
       off: off,
       invested: active.invested,
@@ -1358,7 +1538,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         price: 100, ret: 0.08, vol: 0.18, yld: 0.02, freq: 4
       };
     }
-    var yearsMap = { "1y": 1, "3y": 3, "5y": 5, "10y": 10, "max": 10 };
+    var yearsMap = { "1y": 1, "3y": 3, "5y": 5, "10y": 10, "20y": 20, "30y": 30, "max": 40 };
     var years = yearsMap[range] || 5;
     var endSec = Date.UTC(2026, 11, 22) / 1000;
     var dates = [];
@@ -1441,7 +1621,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     initialMan: 1000,
     monthlyMan: 50,
     reinvest: true,
-    benchmark: ""
+    benchmark: "",
+    simInitialMan: 1000,
+    simMonthlyMan: 50,
+    simPriceGrowth: 6.0,
+    simDivYield: 3.5,
+    simYears: 20,
+    simInitialTouched: false,
+    simMonthlyTouched: false,
+    simGrowthTouched: false,
+    simYieldTouched: false
   };
   var dataCache = {};
   var runTimer = null;
@@ -1481,6 +1670,19 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (typeof saved.benchmark === "string") {
         state.benchmark = saved.benchmark.toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
       }
+      if (isFinite(Number(saved.simInitialMan))) state.simInitialMan = clampNum(Number(saved.simInitialMan), 0, 1000000);
+      if (isFinite(Number(saved.simMonthlyMan))) state.simMonthlyMan = clampNum(Number(saved.simMonthlyMan), 0, 100000);
+      if (isFinite(Number(saved.simPriceGrowth))) state.simPriceGrowth = clampNum(Number(saved.simPriceGrowth), -20, 40);
+      if (isFinite(Number(saved.simDivYield))) state.simDivYield = clampNum(Number(saved.simDivYield), 0, 30);
+      if (saved.simYears === 10 || saved.simYears === 20 || saved.simYears === 30) state.simYears = saved.simYears;
+      if (typeof saved.simInitialTouched === "boolean") state.simInitialTouched = saved.simInitialTouched;
+      else if (saved.simInitialMan != null) state.simInitialTouched = true;
+      if (typeof saved.simMonthlyTouched === "boolean") state.simMonthlyTouched = saved.simMonthlyTouched;
+      else if (saved.simMonthlyMan != null) state.simMonthlyTouched = true;
+      if (typeof saved.simGrowthTouched === "boolean") state.simGrowthTouched = saved.simGrowthTouched;
+      else if (saved.simPriceGrowth != null) state.simGrowthTouched = true;
+      if (typeof saved.simYieldTouched === "boolean") state.simYieldTouched = saved.simYieldTouched;
+      else if (saved.simDivYield != null) state.simYieldTouched = true;
     } catch (e) { /* 저장값 무시 */ }
   }
   function saveState() {
@@ -1510,6 +1712,26 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var elLoadingBox = document.getElementById("loadingBox");
   var elResults = document.getElementById("results");
   var elCurrencyPill = document.getElementById("currencyPill");
+  var elRangeAdjustNotice = document.getElementById("rangeAdjustNotice");
+  var elSimInitialInput = document.getElementById("simInitialInput");
+  var elSimMonthlyInput = document.getElementById("simMonthlyInput");
+  var elSimGrowthInput = document.getElementById("simGrowthInput");
+  var elSimYieldInput = document.getElementById("simYieldInput");
+  var elSimInitialLabel = document.getElementById("simInitialLabel");
+  var elSimMonthlyLabel = document.getElementById("simMonthlyLabel");
+  var elSimGrowthLabel = document.getElementById("simGrowthLabel");
+  var elSimYieldLabel = document.getElementById("simYieldLabel");
+  var elSimYearsLabel = document.getElementById("simYearsLabel");
+  var elSimHero = document.getElementById("simHero");
+  var elSimTableBody = document.getElementById("simTableBody");
+  var elSimLegend = document.getElementById("simLegend");
+  var elSimPullPastBtn = document.getElementById("simPullPastBtn");
+  var elSimSyncCoreBtn = document.getElementById("simSyncCoreBtn");
+  var elSimAutoHint = document.getElementById("simAutoHint");
+  var elSimCalcNote = document.getElementById("simCalcNote");
+  var elSimChartCanvas = document.getElementById("simChartCanvas");
+  var elSimChartWrap = document.getElementById("simChartWrap");
+  var elSimChartTooltip = document.getElementById("simChartTooltip");
 
   /* ================================================================
    * 입력 UI
@@ -1760,6 +1982,542 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     saveState();
     syncBenchUI();
     scheduleRun(30);
+  }
+
+  /* ================================================================
+   * 미래 복리 시뮬레이션 (10·20·30년 · 월 복리)
+   * ================================================================ */
+  var lastFutureSim = null;
+  var simChartEls = { canvas: null, wrap: null, tip: null, ctx: null };
+  var simChartData = null;
+  var simChartHidden = {};
+  var simChartHover = -1;
+  var simChartGeom = null;
+  var simChartStartDate = new Date();
+
+  function round1(x) { return Math.round((Number(x) || 0) * 10) / 10; }
+  function fmtSimRate(x) {
+    var v = clampNum(Number(x) || 0, -99, 999);
+    return v.toFixed(1) + "%";
+  }
+
+  /**
+   * 미래 복리 시뮬레이션 순수 함수 (DOM 없음)
+   * 매월: 월 적립금 더하기 → 월 주가 성장률 반영 → 월말 평가액 × 월 배당률 → 배당 재투자(ON) 또는 누적(현금 OFF)
+   * opts: { initial, monthly, priceGrowth, divYield } — 금액은 원, 비율은 소수(0.06 = 6%)
+   */
+  function computeFutureSim(opts) {
+    var initial = Math.max(0, Number(opts && opts.initial) || 0);
+    var monthly = Math.max(0, Number(opts && opts.monthly) || 0);
+    var priceGrowth = Number(opts && opts.priceGrowth);
+    var divYield = Number(opts && opts.divYield);
+    if (!isFinite(priceGrowth)) priceGrowth = 0;
+    if (!isFinite(divYield)) divYield = 0;
+    if (priceGrowth <= -1) priceGrowth = -0.999999;
+    if (divYield < 0) divYield = 0;
+    var gm = Math.pow(1 + priceGrowth, 1 / 12) - 1;
+    var dm = divYield / 12;
+    var maxMonths = SIM_MAX_MONTHS;
+    var onArr = new Array(maxMonths + 1);
+    var offStockArr = new Array(maxMonths + 1);
+    var offCashArr = new Array(maxMonths + 1);
+    var offTotalArr = new Array(maxMonths + 1);
+    var investedArr = new Array(maxMonths + 1);
+    var onDivArr = new Array(maxMonths + 1);
+    var offDivArr = new Array(maxMonths + 1);
+    var onStock = initial;
+    var offStock = initial;
+    var offCash = 0;
+    var invested = initial;
+    onArr[0] = initial;
+    offStockArr[0] = initial;
+    offCashArr[0] = 0;
+    offTotalArr[0] = initial;
+    investedArr[0] = initial;
+    onDivArr[0] = 0;
+    offDivArr[0] = 0;
+
+    for (var m = 1; m <= maxMonths; m++) {
+      invested += monthly;
+      // 배당 재투자 ON
+      onStock = (onStock + monthly) * (1 + gm);
+      var dOn = onStock * dm;
+      onStock += dOn;
+      // 현금 수령 OFF (배당은 주식에 더하지 않고 누적 수령 배당금으로 분리)
+      offStock = (offStock + monthly) * (1 + gm);
+      var dOff = offStock * dm;
+      offCash += dOff;
+      onArr[m] = onStock;
+      offStockArr[m] = offStock;
+      offCashArr[m] = offCash;
+      offTotalArr[m] = offStock + offCash;
+      investedArr[m] = invested;
+      onDivArr[m] = dOn;
+      offDivArr[m] = dOff;
+    }
+
+    var summaries = {};
+    for (var yi = 0; yi < SIM_YEARS_LIST.length; yi++) {
+      var yrs = SIM_YEARS_LIST[yi];
+      var idx = yrs * 12;
+      var offTotal = offTotalArr[idx];
+      var diff = onArr[idx] - offTotal;
+      summaries[yrs] = {
+        years: yrs,
+        months: idx,
+        invested: investedArr[idx],
+        onFinal: onArr[idx],
+        offStock: offStockArr[idx],
+        offCash: offCashArr[idx],
+        offTotal: offTotal,
+        diff: diff,
+        diffPct: offTotal > 0 ? diff / offTotal : 0,
+        monthlyDivOn: onDivArr[idx],
+        monthlyDivOff: offDivArr[idx]
+      };
+    }
+
+    return {
+      priceGrowth: priceGrowth,
+      divYield: divYield,
+      monthlyGrowth: gm,
+      monthlyDivRate: dm,
+      on: onArr,
+      offStock: offStockArr,
+      offCash: offCashArr,
+      offTotal: offTotalArr,
+      invested: investedArr,
+      onDiv: onDivArr,
+      offDiv: offDivArr,
+      summaries: summaries
+    };
+  }
+
+  function futureSimParams() {
+    return {
+      initial: Math.round(state.simInitialMan * 10000),
+      monthly: Math.round(state.simMonthlyMan * 10000),
+      priceGrowth: state.simPriceGrowth / 100,
+      divYield: state.simDivYield / 100
+    };
+  }
+
+  function estimatePastForSim(a) {
+    if (!a) return null;
+    var yieldPct = clampNum((Number(a.avgDivYield) || 0) * 100, 0, 30);
+    var growthPct = clampNum((Number(a.pastPriceGrowth) || 0) * 100, -20, 40);
+    return { growthPct: round1(growthPct), yieldPct: round1(yieldPct) };
+  }
+
+  function syncSimInputsUI() {
+    if (!elSimInitialInput) return;
+    if (document.activeElement !== elSimInitialInput) elSimInitialInput.value = String(state.simInitialMan);
+    if (document.activeElement !== elSimMonthlyInput) elSimMonthlyInput.value = String(state.simMonthlyMan);
+    if (document.activeElement !== elSimGrowthInput) elSimGrowthInput.value = String(round1(state.simPriceGrowth));
+    if (document.activeElement !== elSimYieldInput) elSimYieldInput.value = String(round1(state.simDivYield));
+    elSimInitialLabel.textContent = fmtMan(state.simInitialMan);
+    elSimMonthlyLabel.textContent = state.simMonthlyMan > 0 ? fmtMan(state.simMonthlyMan) : "0원";
+    elSimGrowthLabel.textContent = fmtSimRate(state.simPriceGrowth);
+    elSimYieldLabel.textContent = fmtSimRate(state.simDivYield);
+    elSimYearsLabel.textContent = state.simYears + "년";
+    var btns = document.querySelectorAll("#simYearChips .chip");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", Number(btns[i].getAttribute("data-years")) === state.simYears);
+    }
+  }
+
+  function syncSimFromCoreMoney() {
+    var changed = false;
+    if (!state.simInitialTouched && state.simInitialMan !== state.initialMan) {
+      state.simInitialMan = state.initialMan;
+      changed = true;
+    }
+    if (!state.simMonthlyTouched && state.simMonthlyMan !== state.monthlyMan) {
+      state.simMonthlyMan = state.monthlyMan;
+      changed = true;
+    }
+    if (changed) {
+      syncSimInputsUI();
+      if (lastAnalysis) renderFutureSim();
+    }
+  }
+
+  function updateSimAutoHint(est) {
+    if (!elSimAutoHint) return;
+    var e = est || estimatePastForSim(lastAnalysis);
+    var moneyNote = (!state.simInitialTouched || !state.simMonthlyTouched) ? " 초기·월 적립금은 ① 입력과 연동됩니다." : "";
+    if (e) {
+      var autoNote = (!state.simGrowthTouched || !state.simYieldTouched)
+        ? " 손대지 않은 가정값은 과거 결과에 맞춰 자동으로 채워집니다."
+        : " 직접 수정한 가정값으로 계산 중이며, 버튼으로 과거 값으로 되돌릴 수 있어요.";
+      elSimAutoHint.textContent = "과거 백테스트 기준값: 연 주가 상승 약 " + fmtSimRate(e.growthPct) +
+        " · 연 배당수익률 약 " + fmtSimRate(e.yieldPct) + "." + autoNote + moneyNote;
+    } else {
+      elSimAutoHint.textContent = "연 주가 상승률·배당수익률은 합리적 기본 가정(6.0% · 3.5%)으로 시작합니다." + moneyNote;
+    }
+  }
+
+  function handleFutureDefaultsFromAnalysis(a) {
+    var est = estimatePastForSim(a);
+    if (!est) return;
+    if (!state.simGrowthTouched) state.simPriceGrowth = est.growthPct;
+    if (!state.simYieldTouched) state.simDivYield = est.yieldPct;
+    if (!state.simInitialTouched) state.simInitialMan = state.initialMan;
+    if (!state.simMonthlyTouched) state.simMonthlyMan = state.monthlyMan;
+    saveState();
+    syncSimInputsUI();
+    updateSimAutoHint(est);
+  }
+
+  function simMonthTitle(idx) {
+    if (idx <= 0) {
+      return "지금 (" + simChartStartDate.getFullYear() + "." + pad2(simChartStartDate.getMonth() + 1) + ")";
+    }
+    var d = new Date(simChartStartDate.getFullYear(), simChartStartDate.getMonth() + idx, 1);
+    var yy = Math.floor(idx / 12);
+    var mm = idx % 12;
+    var span = (yy > 0 ? yy + "년 " : "") + (mm > 0 ? mm + "개월 " : (yy > 0 ? "" : mm + "개월 "));
+    return span + "후 (" + d.getFullYear() + "." + pad2(d.getMonth() + 1) + ")";
+  }
+
+  function renderFutureSim() {
+    if (!elSimTableBody) return;
+    var sim = computeFutureSim(futureSimParams());
+    lastFutureSim = sim;
+    var yrs = state.simYears;
+    var sm = sim.summaries[yrs];
+
+    elSimHero.innerHTML =
+      '<div class="sim-hero-k">' + yrs + '년 후 예상 · 합리적 가정 기준</div>' +
+      '<div class="sim-hero-main">배당 재투자 ON <strong>' + fmtWonCompact(sm.onFinal) + '</strong></div>' +
+      '<div class="sim-hero-sub">현금 수령 OFF ' + fmtWonCompact(sm.offTotal) + ' (남은 주식 ' + fmtWonCompact(sm.offStock) + ' + 수령 배당 ' + fmtWonCompact(sm.offCash) + ')</div>' +
+      '<div class="sim-hero-diff">재투자 복리 차이 <strong>' + fmtSignedCompact(sm.diff) + '</strong> (' + fmtPct(sm.diffPct) + ')</div>' +
+      '<div class="sim-hero-sub">세전 월 예상 배당금 · 재투자 ON ' + fmtWonCompact(sm.monthlyDivOn) + ' / 현금 수령 OFF ' + fmtWonCompact(sm.monthlyDivOff) + '</div>';
+
+    var html = "";
+    function row(label, mainFn, subFn) {
+      html += "<tr><td>" + label + "</td>";
+      SIM_YEARS_LIST.forEach(function (y) {
+        var s = sim.summaries[y];
+        var cls = y === yrs ? ' class="sim-col-active"' : '';
+        html += '<td' + cls + '><strong>' + mainFn(s) + '</strong>' + (subFn ? '<small>' + subFn(s) + '</small>' : '') + '</td>';
+      });
+      html += "</tr>";
+    }
+    row("투자 원금 합계", function (s) { return fmtWonCompact(s.invested); });
+    row("배당 재투자 ON 자산", function (s) { return fmtWonCompact(s.onFinal); });
+    row("현금 수령 OFF 합계", function (s) { return fmtWonCompact(s.offTotal); }, function (s) {
+      return "주식 " + fmtWonCompact(s.offStock) + "<br>배당 " + fmtWonCompact(s.offCash);
+    });
+    row("재투자 복리 차이", function (s) { return fmtSignedCompact(s.diff); }, function (s) { return fmtPct(s.diffPct); });
+    row("세전 월 예상 배당금", function (s) { return "ON " + fmtWonCompact(s.monthlyDivOn); }, function (s) { return "OFF " + fmtWonCompact(s.monthlyDivOff); });
+    elSimTableBody.innerHTML = html;
+
+    var headCols = document.querySelectorAll("table.sim-table th[data-sim-col]");
+    for (var hc = 0; hc < headCols.length; hc++) {
+      headCols[hc].classList.toggle("sim-col-active", Number(headCols[hc].getAttribute("data-sim-col")) === yrs);
+    }
+
+    elSimCalcNote.textContent = "매달 초 월 적립금을 더한 뒤 → 월 주가 성장률 " +
+      (sim.monthlyGrowth * 100).toFixed(3) + "%(연 " + fmtSimRate(sim.priceGrowth * 100) + "의 12분의 1 복리) → 월 배당률 " +
+      (sim.monthlyDivRate * 100).toFixed(3) + "%(연 배당률 ÷ 12) 순서로 계산했어요.";
+
+    simChartData = {
+      maxIdx: sm.months,
+      years: yrs,
+      series: [
+        { key: "on", label: "배당 재투자 ON", colorVar: "--accent", values: sim.on },
+        { key: "offTotal", label: "현금 수령 OFF 합계", colorVar: "--good", values: sim.offTotal },
+        { key: "offStock", label: "현금 수령 OFF 남은 주식", colorVar: "--warn", values: sim.offStock, dashed: true },
+        { key: "invested", label: "투자 원금", colorVar: "--muted", values: sim.invested, dashed: true, dashArray: [3, 3] }
+      ]
+    };
+    simChartHover = -1;
+    renderSimLegend();
+    drawSimChart();
+  }
+
+  function renderSimLegend() {
+    if (!elSimLegend || !simChartData) return;
+    elSimLegend.innerHTML = "";
+    simChartData.series.forEach(function (s) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "legend-btn" + (simChartHidden[s.key] ? " off" : "");
+      btn.setAttribute("aria-pressed", simChartHidden[s.key] ? "false" : "true");
+      var sw = s.dashed
+        ? '<span class="lg-swatch dashed" style="border-color:var(' + s.colorVar + ')"></span>'
+        : '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span>';
+      btn.innerHTML = sw + "<span>" + esc(s.label) + "</span>";
+      btn.addEventListener("click", function () {
+        simChartHidden[s.key] = !simChartHidden[s.key];
+        btn.classList.toggle("off", !!simChartHidden[s.key]);
+        btn.setAttribute("aria-pressed", simChartHidden[s.key] ? "false" : "true");
+        drawSimChart();
+      });
+      elSimLegend.appendChild(btn);
+    });
+  }
+
+  function simIndexFromPointer(e) {
+    var rect = simChartEls.canvas.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var g = simChartGeom;
+    var n = simChartData ? simChartData.maxIdx + 1 : 0;
+    if (!g || n < 2) return 0;
+    var rel = (x - g.padL) / g.plotW;
+    if (rel < 0) rel = 0;
+    if (rel > 1) rel = 1;
+    return Math.round(rel * (n - 1));
+  }
+
+  function hideSimTip() {
+    if (simChartEls.tip) simChartEls.tip.hidden = true;
+  }
+
+  function showSimTip(index, xPx) {
+    var tip = simChartEls.tip;
+    var d = simChartData;
+    var html = '<div class="tt-date">' + simMonthTitle(index) + "</div>";
+    d.series.forEach(function (s) {
+      if (simChartHidden[s.key]) return;
+      var sw = s.dashed
+        ? '<span class="lg-swatch dashed" style="border-color:var(' + s.colorVar + ')"></span>'
+        : '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span>';
+      html += '<div class="tt-row">' + sw +
+        '<span class="tt-k">' + esc(s.label) + "</span><b>" + fmtWonFull(s.values[index]) + "</b></div>";
+    });
+    tip.innerHTML = html;
+    tip.hidden = false;
+    var wrapW = simChartEls.wrap.clientWidth;
+    var tw = tip.offsetWidth || 200;
+    var left = xPx + 12;
+    if (left + tw > wrapW - 4) left = xPx - tw - 12;
+    if (left < 4) left = 4;
+    tip.style.left = Math.round(left) + "px";
+    tip.style.top = "8px";
+  }
+
+  function drawSimChart() {
+    if (!simChartData || !simChartEls.ctx) return;
+    var canvas = simChartEls.canvas;
+    var ctx = simChartEls.ctx;
+    var rect = canvas.getBoundingClientRect();
+    var cssW = Math.max(240, Math.round(rect.width));
+    var cssH = Math.max(180, Math.round(rect.height));
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    var pw = Math.round(cssW * dpr);
+    var ph = Math.round(cssH * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) {
+      canvas.width = pw;
+      canvas.height = ph;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    var colors = {
+      line: cssVar("--line") || "#e5e7eb",
+      muted: cssVar("--muted") || "#5b6472",
+      ink: cssVar("--ink") || "#111827",
+      card: cssVar("--card") || "#ffffff",
+      accent: cssVar("--accent") || "#2563eb"
+    };
+    var fontFamily = 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    var series = simChartData.series.filter(function (s) { return !simChartHidden[s.key]; });
+    var n = simChartData.maxIdx + 1;
+    var pad = { l: cssW < 380 ? 44 : 54, r: 10, t: 12, b: 24 };
+    var plotW = Math.max(10, cssW - pad.l - pad.r);
+    var plotH = Math.max(10, cssH - pad.t - pad.b);
+    simChartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n };
+
+    if (!series.length || n < 2) {
+      ctx.fillStyle = colors.muted;
+      ctx.font = "12px " + fontFamily;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("표시할 곡선이 없어요. 위 범례를 눌러 다시 켜 주세요.", cssW / 2, cssH / 2);
+      hideSimTip();
+      return;
+    }
+
+    var minV = Infinity;
+    var maxV = -Infinity;
+    for (var a = 0; a < series.length; a++) {
+      var arr = series[a].values;
+      for (var b = 0; b < n; b++) {
+        var vv = arr[b];
+        if (vv < minV) minV = vv;
+        if (vv > maxV) maxV = vv;
+      }
+    }
+    if (!isFinite(minV) || !isFinite(maxV)) { minV = 0; maxV = 1; }
+    if (maxV === minV) { maxV = minV * 1.05 + 1; minV = Math.max(0, minV * 0.95 - 1); }
+
+    var rawStep = (maxV - minV) / 4;
+    var mag = Math.pow(10, Math.floor(Math.log(rawStep) / Math.LN10));
+    var norm = rawStep / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+    var yMin = Math.floor(minV / step) * step;
+    var yMax = Math.ceil(maxV / step) * step;
+    if (yMin < 0) yMin = 0;
+    if (yMax <= yMin) yMax = yMin + step;
+    simChartGeom.yMin = yMin;
+    simChartGeom.yMax = yMax;
+
+    function xAt(i) { return pad.l + (i / (n - 1)) * plotW; }
+    function yAt(v) { return pad.t + (yMax - v) / (yMax - yMin) * plotH; }
+
+    ctx.font = "11px " + fontFamily;
+    ctx.lineWidth = 1;
+    for (var gv = yMin; gv <= yMax + step * 0.001; gv += step) {
+      var gy = Math.round(yAt(gv)) + 0.5;
+      ctx.strokeStyle = colors.line;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, gy);
+      ctx.lineTo(pad.l + plotW, gy);
+      ctx.stroke();
+      ctx.fillStyle = colors.muted;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fmtAxis(gv), pad.l - 6, gy);
+    }
+
+    // X 눈금 (년 단위)
+    ctx.textBaseline = "top";
+    ctx.fillStyle = colors.muted;
+    ctx.textAlign = "left";
+    var tickCount = cssW < 400 ? 4 : 5;
+    var prevRight = -1e9;
+    for (var lt = 0; lt < tickCount; lt++) {
+      var li = Math.round(lt * (n - 1) / (tickCount - 1));
+      var yVal = li / 12;
+      var label = (Math.abs(yVal - Math.round(yVal)) < 0.01 ? String(Math.round(yVal)) : yVal.toFixed(1)) + "년";
+      var lx = xAt(li);
+      var tw = ctx.measureText(label).width;
+      var align = lt === 0 ? "left" : (lt === tickCount - 1 ? "right" : "center");
+      var leftEdge = align === "left" ? lx - 1 : (align === "right" ? lx - tw : lx - tw / 2);
+      leftEdge = Math.max(pad.l, Math.min(leftEdge, pad.l + plotW - tw));
+      if (leftEdge < prevRight + 8 && lt !== 0) continue;
+      ctx.fillText(label, leftEdge, pad.t + plotH + 8);
+      prevRight = leftEdge + tw;
+    }
+
+    // 재투자 ON 곡선 아래 옅은 채움
+    var onSeries = null;
+    for (var os = 0; os < series.length; os++) {
+      if (series[os].key === "on") { onSeries = series[os]; break; }
+    }
+    if (onSeries) {
+      var grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + plotH);
+      grad.addColorStop(0, hexToRgba(colors.accent, 0.15));
+      grad.addColorStop(1, hexToRgba(colors.accent, 0.01));
+      ctx.beginPath();
+      ctx.moveTo(xAt(0), pad.t + plotH);
+      for (var fi = 0; fi < n; fi++) ctx.lineTo(xAt(fi), yAt(onSeries.values[fi]));
+      ctx.lineTo(xAt(n - 1), pad.t + plotH);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    var order = series.slice().sort(function (s1, s2) {
+      function rank(s) { return s.key === "on" ? 3 : (s.key === "offTotal" ? 2 : 1); }
+      return rank(s1) - rank(s2);
+    });
+    order.forEach(function (s) {
+      var col = cssVar(s.colorVar) || colors.accent;
+      ctx.beginPath();
+      for (var i = 0; i < n; i++) {
+        var px = xAt(i);
+        var py = yAt(s.values[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.lineWidth = s.key === "on" ? 2.6 : (s.dashed ? 1.5 : 2.0);
+      ctx.strokeStyle = col;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      if (s.dashed) ctx.setLineDash(s.dashArray || [5, 4]); else ctx.setLineDash([]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    });
+
+    if (simChartHover >= 0 && simChartHover < n) {
+      var hx = Math.round(xAt(simChartHover)) + 0.5;
+      ctx.strokeStyle = colors.muted;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(hx, pad.t);
+      ctx.lineTo(hx, pad.t + plotH);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+      for (var hs = 0; hs < series.length; hs++) {
+        var ser = series[hs];
+        var col2 = cssVar(ser.colorVar) || colors.accent;
+        var cx = xAt(simChartHover);
+        var cy = yAt(ser.values[simChartHover]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, ser.key === "on" ? 4.2 : 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = colors.card;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = col2;
+        ctx.stroke();
+      }
+      showSimTip(simChartHover, xAt(simChartHover));
+    } else {
+      hideSimTip();
+    }
+  }
+
+  function initSimChart() {
+    simChartEls.canvas = elSimChartCanvas;
+    simChartEls.wrap = elSimChartWrap;
+    simChartEls.tip = elSimChartTooltip;
+    if (!simChartEls.canvas) return;
+    simChartEls.ctx = simChartEls.canvas.getContext("2d");
+    var canvas = simChartEls.canvas;
+    canvas.addEventListener("pointerdown", function (e) {
+      if (!simChartData) return;
+      simChartHover = simIndexFromPointer(e);
+      drawSimChart();
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!simChartData) return;
+      if (e.pointerType === "mouse" || e.buttons > 0) {
+        var idx = simIndexFromPointer(e);
+        if (idx !== simChartHover) {
+          simChartHover = idx;
+          drawSimChart();
+        }
+      }
+    });
+    canvas.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") {
+        simChartHover = -1;
+        drawSimChart();
+      }
+    });
+    canvas.addEventListener("pointercancel", function () {
+      simChartHover = -1;
+      drawSimChart();
+    });
+    window.addEventListener("resize", function () { if (simChartData) drawSimChart(); });
+    if (typeof ResizeObserver !== "undefined") {
+      try {
+        var ro = new ResizeObserver(function () { if (simChartData) drawSimChart(); });
+        ro.observe(simChartEls.wrap);
+      } catch (e) {}
+    }
+    if (window.matchMedia) {
+      try {
+        var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        if (mq.addEventListener) mq.addEventListener("change", function () { if (simChartData) drawSimChart(); });
+        else if (mq.addListener) mq.addListener(function () { if (simChartData) drawSimChart(); });
+      } catch (e) {}
+    }
   }
 
   /* ================================================================
@@ -2161,44 +2919,76 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   /* ================================================================
    * 데이터 불러오기
    * ================================================================ */
+  // 20y·30y·max는 모두 같은 max/1mo 응답을 공유(dataCache 키 동일)하고, 20y·30y는 클라이언트에서 최근 N년만 잘라 씁니다.
+  function effectiveFetchSpec(range) {
+    if (range === "max" || range === "20y" || range === "30y") {
+      return { range: "max", interval: "1mo" };
+    }
+    return { range: range, interval: RANGE_TO_INTERVAL[range] || "1wk" };
+  }
+
+  function slicePreparedSeries(full, range) {
+    var baseStart = full.points.length ? full.points[0].t : NaN;
+    var sliceYears = RANGE_SLICE_YEARS[range];
+    if (!sliceYears) {
+      return Object.assign({}, full, { listedStart: baseStart });
+    }
+    var pts = full.points;
+    var endT = pts[pts.length - 1].t;
+    var cutoff = endT - sliceYears * YEARSEC;
+    var idx = 0;
+    while (idx < pts.length && pts[idx].t < cutoff) idx++;
+    if (idx >= pts.length - 1) idx = 0; // 데이터가 요청 기간보다 짧으면 전체 사용
+    var firstT = pts[idx].t;
+    var dIdx = 0;
+    while (dIdx < full.dividends.length && full.dividends[dIdx].t <= firstT) dIdx++;
+    return Object.assign({}, full, {
+      points: pts.slice(idx),
+      dividends: full.dividends.slice(dIdx),
+      listedStart: baseStart
+    });
+  }
+
   async function loadSeries(symbol, range, interval) {
-    var key = range + "|" + interval + "|" + symbol;
-    if (dataCache[key]) return dataCache[key];
-
-    var raw;
-    if (IS_DEMO) {
-      await sleep(120);
-      raw = makeDemoData(symbol, range, interval);
-    } else {
-      var base = String(WORKER_BASE_URL).replace(/\/+$/, "");
-      var url = base + "/?symbol=" + encodeURIComponent(symbol) +
-        "&range=" + encodeURIComponent(range) +
-        "&interval=" + encodeURIComponent(interval);
-      var res;
-      try {
-        res = await fetch(url, { method: "GET", headers: { "Accept": "application/json" } });
-      } catch (e) {
-        throw new Error(symbol + " 데이터를 불러오지 못했어요. 네트워크 연결을 확인하고 잠시 후 다시 시도해 주세요.");
+    var spec = effectiveFetchSpec(range, interval);
+    var key = spec.range + "|" + spec.interval + "|" + symbol;
+    var base = dataCache[key];
+    if (!base) {
+      var raw;
+      if (IS_DEMO) {
+        await sleep(120);
+        raw = makeDemoData(symbol, spec.range, spec.interval);
+      } else {
+        var baseUrl = String(WORKER_BASE_URL).replace(/\/+$/, "");
+        var url = baseUrl + "/?symbol=" + encodeURIComponent(symbol) +
+          "&range=" + encodeURIComponent(spec.range) +
+          "&interval=" + encodeURIComponent(spec.interval);
+        var res;
+        try {
+          res = await fetch(url, { method: "GET", headers: { "Accept": "application/json" } });
+        } catch (e) {
+          throw new Error(symbol + " 데이터를 불러오지 못했어요. 네트워크 연결을 확인하고 잠시 후 다시 시도해 주세요.");
+        }
+        var data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (!res.ok || !data || data.error) {
+          var msg = (data && data.error) ? data.error : ("시세 서버 응답 오류 (HTTP " + res.status + ")");
+          throw new Error(symbol + ": " + msg);
+        }
+        raw = data;
       }
-      var data = null;
-      try { data = await res.json(); } catch (e) { data = null; }
-      if (!res.ok || !data || data.error) {
-        var msg = (data && data.error) ? data.error : ("시세 서버 응답 오류 (HTTP " + res.status + ")");
-        throw new Error(symbol + ": " + msg);
+
+      var prepared = prepareSeries(raw);
+      if (!prepared.symbol) prepared.symbol = symbol;
+      if (!prepared.points.length) throw new Error(symbol + " 종목의 시세 데이터가 비어 있어요.");
+      base = prepared;
+      dataCache[key] = base;
+      var keys = Object.keys(dataCache);
+      if (keys.length > 80) {
+        for (var i = 0; i < 20; i++) delete dataCache[keys[i]];
       }
-      raw = data;
     }
-
-    var prepared = prepareSeries(raw);
-    if (!prepared.symbol) prepared.symbol = symbol;
-    if (!prepared.points.length) throw new Error(symbol + " 종목의 시세 데이터가 비어 있어요.");
-
-    dataCache[key] = prepared;
-    var keys = Object.keys(dataCache);
-    if (keys.length > 80) {
-      for (var i = 0; i < 20; i++) delete dataCache[keys[i]];
-    }
-    return prepared;
+    return slicePreparedSeries(base, range);
   }
 
   /* ================================================================
@@ -2300,6 +3090,35 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     document.getElementById("rangeSummary").textContent =
       fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + " · " + rangeLen;
 
+    // 선택한 기간보다 공통 기간이 눈에 띄게 짧아지면 ② 핵심 지표 상단에 경고 배너
+    var adjustNote = "";
+    var reqY = RANGE_YEARS[a.requestedRange];
+    var lateStart = -Infinity;
+    var lateSyms = [];
+    var earliestListed = Infinity;
+    a.symbols.forEach(function (s) {
+      var ls = (s.listedStart != null) ? s.listedStart : s.dataStart;
+      if (ls < earliestListed) earliestListed = ls;
+      if (ls > lateStart + 86400) { lateStart = ls; lateSyms = [s.symbol]; }
+      else if (Math.abs(ls - lateStart) <= 86400 && lateSyms.indexOf(s.symbol) === -1) { lateSyms.push(s.symbol); }
+    });
+    var shorterThanRequested = reqY ? (a.years < reqY * 0.95 && (reqY - a.years) >= 0.25) : false;
+    var fullSpan = a.endT - earliestListed;
+    var shorterThanFull = (!reqY) && (a.symbols.length > 1) && (fullSpan - (a.endT - a.startT) > 0.5 * YEARSEC);
+    if (shorterThanRequested || shorterThanFull) {
+      var lateLabel = lateSyms.length === 1
+        ? "<strong>" + esc(lateSyms[0]) + "</strong> 상장일(" + fmtMonth(lateStart) + ")"
+        : "가장 늦게 상장한 종목(<strong>" + esc(lateSyms.join(" · ")) + "</strong> · " + fmtMonth(lateStart) + ")";
+      var prefix = reqY ? "선택한 <strong>" + reqY + "년</strong>" : "전체 기간";
+      adjustNote = prefix + " 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) + "년</strong>(" +
+        fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 계산됐어요.";
+      elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote;
+      elRangeAdjustNotice.hidden = false;
+    } else {
+      elRangeAdjustNotice.innerHTML = "";
+      elRangeAdjustNotice.hidden = true;
+    }
+
     // Hero
     document.getElementById("heroLabel").textContent =
       "최종 자산 (" + (a.activeMode === "on" ? "배당 재투자 ON" : "배당 현금 수령 OFF · 주식 평가액 + 수령 배당") + ")";
@@ -2346,7 +3165,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var stamp = "분석 봉 " + (INTERVAL_LABEL[interval] || interval) + " " + a.calendar.length + "개 · " +
       (IS_DEMO ? "예시(모의) 데이터" : "Yahoo Finance · 1시간 캐시") + " · 세금·수수료 미반영";
     var reqYears = RANGE_YEARS[a.requestedRange];
-    if (reqYears && a.years < reqYears * 0.9) {
+    if (!adjustNote && reqYears && a.years < reqYears * 0.9) {
       stamp += " · 일부 종목 데이터가 짧아 공통 기간(" + a.years.toFixed(1) + "년)으로 자동 조정됐어요.";
     }
     document.getElementById("dataStamp").textContent = stamp;
@@ -2372,8 +3191,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     document.getElementById("scenarioBody").innerHTML = bodyHtml;
 
     document.getElementById("scenarioNote").textContent =
-      "과거 봉별 등락 패턴은 그대로 두고, 연평균 성장률만 과거 실제(" + fmtPct(sc.base.assumed) + ")에 연 변동성(±" +
-      (a.sigmaAnnual * 100).toFixed(1) + "%p)을 더하거나 뺀 가정 곡선이에요. 미래 예측이 아닙니다.";
+      "과거 봉별 등락 패턴은 그대로 두고, 연평균 성장률만 과거 실제(" + fmtPct(sc.base.assumed) + ")에서 표준오차(σ/√분석기간, ±" +
+      (a.scenarioBand * 100).toFixed(1) + "%p · 최소 2%p~최대 5%p)를 더하거나 뺀 가정 곡선이에요. 미래 예측이 아닙니다.";
 
     // 종목별 데이터 표
     var dh = "<thead><tr><th>티커</th><th>이름</th><th>통화</th><th>공통 기간 내 봉</th><th>마지막 종가</th><th>배당</th></tr></thead><tbody>";
@@ -2408,6 +3227,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     ];
     renderLegend(chartSeries);
     chartSetData({ calendar: a.calendar, series: chartSeries, invested: a.invested });
+
+    // 미래 복리 시뮬레이션: 과거 결과 기준 기본값을 채우고 다시 그리기
+    handleFutureDefaultsFromAnalysis(a);
+    renderFutureSim();
   }
 
   /* ================================================================
@@ -2799,12 +3622,22 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       state.monthlyMan = 50;
       state.reinvest = true;
       state.benchmark = "";
+      state.simInitialMan = 1000;
+      state.simMonthlyMan = 50;
+      state.simPriceGrowth = 6.0;
+      state.simDivYield = 3.5;
+      state.simYears = 20;
+      state.simInitialTouched = false;
+      state.simMonthlyTouched = false;
+      state.simGrowthTouched = false;
+      state.simYieldTouched = false;
       saveState();
       renderRows();
       syncPeriodChips();
       syncMoneyUI();
       syncReinvestUI();
       syncBenchUI();
+      syncSimInputsUI();
       scheduleRun(30);
     });
 
@@ -2890,6 +3723,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       var v = Number(elInitialInput.value);
       state.initialMan = isFinite(v) ? clampNum(v, 0, 1000000) : 0;
       elInitialLabel.textContent = fmtMan(state.initialMan);
+      syncSimFromCoreMoney();
       saveState();
       scheduleRun(500);
     });
@@ -2897,6 +3731,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       var v = Number(elMonthlyInput.value);
       state.monthlyMan = isFinite(v) ? clampNum(v, 0, 100000) : 0;
       elMonthlyLabel.textContent = state.monthlyMan > 0 ? fmtMan(state.monthlyMan) : "0원";
+      syncSimFromCoreMoney();
       saveState();
       scheduleRun(500);
     });
@@ -2908,6 +3743,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
           state.initialMan = Number(btn.getAttribute("data-val")) || 0;
           elInitialInput.value = String(state.initialMan);
           elInitialLabel.textContent = fmtMan(state.initialMan);
+          syncSimFromCoreMoney();
           saveState();
           scheduleRun(30);
         });
@@ -2920,6 +3756,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
           state.monthlyMan = Number(btn.getAttribute("data-val")) || 0;
           elMonthlyInput.value = String(state.monthlyMan);
           elMonthlyLabel.textContent = state.monthlyMan > 0 ? fmtMan(state.monthlyMan) : "0원";
+          syncSimFromCoreMoney();
           saveState();
           scheduleRun(30);
         });
@@ -2938,6 +3775,68 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       saveState();
       scheduleRun(20);
     });
+
+    // 미래 복리 시뮬레이션 입력·버튼
+    function bindSimInput(el, key, min, max, labelEl, fmtLabel, touchedKey) {
+      if (!el) return;
+      el.addEventListener("input", function () {
+        var v = Number(el.value);
+        if (!isFinite(v)) v = 0;
+        if (touchedKey === "simGrowthTouched" || touchedKey === "simYieldTouched") v = round1(v);
+        state[key] = clampNum(v, min, max);
+        state[touchedKey] = true;
+        if (labelEl) labelEl.textContent = fmtLabel(state[key]);
+        saveState();
+        updateSimAutoHint();
+        renderFutureSim();
+      });
+      el.addEventListener("blur", function () { syncSimInputsUI(); });
+    }
+    bindSimInput(elSimInitialInput, "simInitialMan", 0, 1000000, elSimInitialLabel, fmtMan, "simInitialTouched");
+    bindSimInput(elSimMonthlyInput, "simMonthlyMan", 0, 100000, elSimMonthlyLabel, function (v) { return v > 0 ? fmtMan(v) : "0원"; }, "simMonthlyTouched");
+    bindSimInput(elSimGrowthInput, "simPriceGrowth", -20, 40, elSimGrowthLabel, fmtSimRate, "simGrowthTouched");
+    bindSimInput(elSimYieldInput, "simDivYield", 0, 30, elSimYieldLabel, fmtSimRate, "simYieldTouched");
+
+    var simYearBtns = document.querySelectorAll("#simYearChips .chip");
+    for (var sy = 0; sy < simYearBtns.length; sy++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var y = Number(btn.getAttribute("data-years"));
+          if (y !== 10 && y !== 20 && y !== 30) return;
+          state.simYears = y;
+          saveState();
+          syncSimInputsUI();
+          renderFutureSim();
+        });
+      })(simYearBtns[sy]);
+    }
+
+    if (elSimPullPastBtn) {
+      elSimPullPastBtn.addEventListener("click", function () {
+        var est = estimatePastForSim(lastAnalysis);
+        if (!est) return;
+        state.simPriceGrowth = est.growthPct;
+        state.simDivYield = est.yieldPct;
+        state.simGrowthTouched = false;
+        state.simYieldTouched = false;
+        saveState();
+        syncSimInputsUI();
+        updateSimAutoHint(est);
+        renderFutureSim();
+      });
+    }
+    if (elSimSyncCoreBtn) {
+      elSimSyncCoreBtn.addEventListener("click", function () {
+        state.simInitialTouched = false;
+        state.simMonthlyTouched = false;
+        state.simInitialMan = state.initialMan;
+        state.simMonthlyMan = state.monthlyMan;
+        saveState();
+        syncSimInputsUI();
+        updateSimAutoHint();
+        renderFutureSim();
+      });
+    }
 
     elRunBtn.addEventListener("click", function () {
       if (runTimer) { clearTimeout(runTimer); runTimer = null; }
@@ -2973,11 +3872,14 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       elStatusHint.textContent = "🔧 미리보기 모드 — 예시(모의) 데이터로 화면을 먼저 보여 드립니다.";
     }
     initChart();
+    initSimChart();
     renderRows();
     syncPeriodChips();
     syncMoneyUI();
     syncReinvestUI();
     syncBenchUI();
+    syncSimInputsUI();
+    updateSimAutoHint();
     bindEvents();
     runBacktest();
   }
@@ -2998,7 +3900,12 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     localSearchTickers: localSearchTickers,
     getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice(), active: acActive }; },
     computeBenchmark: computeBenchmark,
-    getBenchmark: function () { return lastBenchmark; }
+    getBenchmark: function () { return lastBenchmark; },
+    getDataCacheKeys: function () { return Object.keys(dataCache); },
+    computeFutureSim: computeFutureSim,
+    getFutureSim: function () { return lastFutureSim; },
+    estimatePastForSim: function (a) { return estimatePastForSim(a || lastAnalysis); },
+    getRangeAdjustNote: function () { return (elRangeAdjustNotice && !elRangeAdjustNotice.hidden) ? elRangeAdjustNotice.textContent : ""; }
   };
 
   if (document.readyState === "loading") {
