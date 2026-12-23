@@ -133,10 +133,37 @@
   .kv div:last-child { border-bottom: 0; }
   .kv dt { flex: none; width: 86px; color: var(--muted); font-weight: 600; margin: 0; }
   .kv dd { margin: 0; }
+
+  /* 상단 탭 */
+  .top-tabs {
+    display: flex; gap: 6px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 0 12px; padding: 2px 0 4px;
+    scrollbar-width: none;
+  }
+  .top-tabs::-webkit-scrollbar { display: none; }
+  .top-tabs a {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center;
+    min-height: 38px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--muted);
+    font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .top-tabs a:active { transform: scale(0.98); }
+  .top-tabs a[aria-current="page"] {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <nav class="top-tabs" aria-label="로냥랩 도구 메뉴">
+    <a href="./index.html">배당·세금 계산기</a>
+    <a href="./backtest.html">포트폴리오 백테스트</a>
+    <a href="./cases.html">한도표·사례집</a>
+    <a href="./guide.html">가이드·FAQ</a>
+  </nav>
   <a class="back-link" href="./index.html">← 계산기로 돌아가기</a>
 
   <header class="head">
