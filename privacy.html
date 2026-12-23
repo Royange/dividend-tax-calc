@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J96D86H5EG');
+</script>
+<meta charset="utf-8" />
+<meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="description" content="로냥랩(ronyanglab.com) 배당·세금·건보료 계산기 개인정보처리방침. 시행일 2026-12-23. 계산기 입력값은 브라우저 안에서만 계산되어 서버로 전송·저장되지 않으며, Google Analytics 4 방문 통계와 쿠키, 향후 Google AdSense 광고 쿠키, 구글 폼 문의 정보 처리 방법을 안내합니다." />
+<meta name="keywords" content="로냥랩 개인정보처리방침, ronyanglab privacy, 쿠키, Google Analytics 4, 애드센스 맞춤형 광고, 계산기 입력값, 개인정보" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/privacy.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="개인정보처리방침 | 로냥랩" />
+<meta property="og:description" content="계산기 입력값은 서버에 저장되지 않습니다. 방문 통계(GA4), 쿠키, 향후 Google AdSense 광고, 구글 폼 문의 정보 처리 안내." />
+<meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/privacy.html" />
+<meta property="og:site_name" content="로냥랩" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<title>개인정보처리방침 | 로냥랩</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #ffffff; --ink: #111827; --muted: #5b6472;
+    --line: #e5e7eb; --accent: #2563eb; --accent-soft: #eff6ff;
+    --good: #059669; --good-soft: #ecfdf5; --warn: #d97706; --warn-soft: #fffbeb;
+    --bad: #dc2626; --bad-soft: #fef2f2; --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115; --card: #171a21; --ink: #f3f4f6; --muted: #9ca3af;
+      --line: #272c36; --accent: #60a5fa; --accent-soft: #172554;
+      --good: #34d399; --good-soft: #064e3b; --warn: #fbbf24; --warn-soft: #451a03;
+      --bad: #f87171; --bad-soft: #450a0a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
+  a { color: var(--accent); word-break: break-all; }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
+    padding: 6px 12px; margin-bottom: 12px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line);
+    color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none;
+  }
+  .back-link:active { transform: scale(0.98); background: var(--accent-soft); }
+  .head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
+    border-radius: 999px; font-size: 12px; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .badge.alt { background: var(--good-soft); color: var(--good); }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 16px; margin-bottom: 12px;
+  }
+  .card-title { margin: 0 0 10px; font-size: 15px; font-weight: 700; }
+  .article h2 {
+    margin: 24px 0 10px; font-size: 17px; font-weight: 800;
+    letter-spacing: -0.01em; line-height: 1.45;
+  }
+  .article h2 .num { color: var(--accent); margin-right: 6px; }
+  .article h3 { margin: 16px 0 6px; font-size: 14.5px; font-weight: 800; }
+  .article p { margin: 0 0 10px; font-size: 13.5px; }
+  .article ul, .article ol { margin: 0 0 10px; padding-left: 20px; font-size: 13.5px; }
+  .article li { margin-bottom: 6px; }
+  .note { border-radius: 12px; padding: 12px 14px; margin: 12px 0; font-size: 13px; background: var(--accent-soft); }
+  .note.warn { background: var(--warn-soft); }
+  .note p { margin: 0 0 6px; font-size: 13px; }
+  .note p:last-child { margin-bottom: 0; }
+  .note-title { display: block; font-weight: 800; margin-bottom: 4px; }
+  dl.kv { margin: 0; font-size: 13px; }
+  dl.kv div { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  dl.kv div:last-child { border-bottom: 0; }
+  dl.kv dt { flex: none; width: 96px; color: var(--muted); font-weight: 600; margin: 0; }
+  dl.kv dd { margin: 0; }
+  .cta-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 48px; margin: 16px 0 4px; padding: 12px 14px;
+    border: 0; border-radius: 12px; background: var(--accent); color: #fff;
+    font-size: 15px; font-weight: 800; text-decoration: none; text-align: center;
+  }
+  .cta-btn.ghost { background: var(--card); color: var(--accent); border: 1px solid var(--line); }
+  .cta-btn:active { transform: scale(0.98); opacity: 0.9; }
+  .site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .footer-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+    margin: 0 0 10px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .disclaimer { font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-link" href="./index.html">← 계산기로 돌아가기</a>
+
+  <header class="head">
+    <div class="badge-row">
+      <span class="badge">시행일 2026-12-23</span>
+      <span class="badge alt">개인정보 최소 수집</span>
+    </div>
+    <h1>개인정보처리방침</h1>
+    <p class="sub">로냥랩(ronyanglab.com)이 어떤 정보를 어떤 목적으로 다루는지, 이용자가 어떻게 거부·삭제할 수 있는지 안내합니다.</p>
+  </header>
+
+  <article class="article">
+    <div class="card">
+      <dl class="kv">
+        <div><dt>적용 대상</dt><dd>로냥랩(ronyanglab.com)의 배당·세금·건보료 계산기 및 안내 페이지 전체</dd></div>
+        <div><dt>시행일</dt><dd><strong>2026-12-23</strong> (최초 시행)</dd></div>
+        <div><dt>운영 주체</dt><dd>로냥랩 (로냥이 파이어 계산기)</dd></div>
+        <div><dt>문의 창구</dt><dd><a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보 구글 폼</a></dd></div>
+      </dl>
+      <p class="disclaimer" style="margin:10px 0 0;">로냥랩은 「개인정보 보호법」 등 관계 법령을 준수하며, 이용자의 정보를 필요한 최소한으로만 다룹니다. 회원가입·로그인·결제 기능이 없어 이름·전화번호 같은 계정 정보를 수집하지 않습니다.</p>
+    </div>
+
+    <h2><span class="num">1.</span>수집하는 정보와 수집 방법</h2>
+    <div class="card">
+      <h3 style="margin-top:0;">① 계산기 입력값 — 서버로 전송·저장되지 않음</h3>
+      <p>계산기의 연봉, 연간 배당·이자, 기본 소득공제, 배당 유형 등 <strong>모든 입력값과 계산 결과는 이용자의 브라우저(기기) 안에서만 처리</strong>됩니다. 서버로 전송되거나 서버에 저장되지 않습니다.</p>
+      <p>다만 다시 열었을 때 편하게 쓰실 수 있도록, 입력값을 이용자 기기의 브라우저 저장소(<strong>localStorage</strong>)에만 저장합니다. 이 값은 같은 기기·같은 브라우저에서만 보이고, 브라우저 설정에서 사이트 데이터를 삭제하거나 시크릿(비공개) 모드로 이용하면 저장되지 않습니다.</p>
+
+      <h3>② 방문 통계 — Google Analytics 4</h3>
+      <p>사이트는 방문 현황을 파악해 서비스를 개선하기 위해 <strong>Google Analytics 4(측정 ID: G-J96D86H5EG)</strong>를 사용합니다. 쿠키 등의 기술을 통해 페이지 방문 기록, 세션, 기기·브라우저·운영체제 유형, 유입 경로, 대략적인 지역(국가·도시 수준) 등 통계용 정보를 수집합니다. 이용자 개인을 직접 식별하는 정보(이름·이메일·전화번호 등)는 수집하지 않습니다.</p>
+
+      <h3>③ 구글 폼 문의 — 이용자가 직접 입력한 정보</h3>
+      <p>기능 요청이나 오류 제보를 위해 구글 폼(Google Forms)을 이용할 수 있습니다. 이때 이용자가 <strong>직접 자유롭게 입력한 내용</strong>과, 회신을 원하는 경우 <strong>선택적으로 남긴 연락처(이메일 주소 등)</strong>가 수집됩니다. 로그인 없이 제출할 수 있습니다.</p>
+    </div>
+
+    <h2><span class="num">2.</span>이용 목적</h2>
+    <div class="card">
+      <ul style="margin-bottom:0;">
+        <li>계산기 기능 제공 및 화면·문구 개선</li>
+        <li>오류 제보의 재현·확인·수정과 이용자 문의 회신</li>
+        <li>방문 통계 분석을 통한 서비스 품질 개선</li>
+        <li>향후 광고를 게재하는 경우 광고 게재 및 성과 측정</li>
+      </ul>
+      <p style="margin:10px 0 0;">위 목적 외의 용도로 이용하지 않으며, 목적이 바뀌면 이 방침을 통해 먼저 안내합니다.</p>
+    </div>
+
+    <h2><span class="num">3.</span>보유 및 이용 기간</h2>
+    <div class="card">
+      <ul style="margin-bottom:0;">
+        <li><strong>계산기 입력값(브라우저 저장)</strong>: 이용자 기기에만 유지되며, 이용자가 브라우저 사이트 데이터를 삭제하면 즉시 사라집니다. 서버에는 보관하지 않습니다.</li>
+        <li><strong>방문 통계(GA4)</strong>: Google Analytics의 데이터 보존 설정(최대 14개월, Google 계정 설정에 따름)에 따라 보관 후 자동 삭제됩니다.</li>
+        <li><strong>구글 폼 문의</strong>: 접수한 날로부터 <strong>최대 1년</strong> 보관하고, 처리 목적이 끝났거나 보유 기간이 지나면 지체 없이 삭제합니다. 다만 법령에 따라 보관해야 하는 경우는 그 기간 동안 보관합니다.</li>
+      </ul>
+    </div>
+
+    <h2><span class="num">4.</span>제3자 제공 및 외부 서비스(처리 위탁)</h2>
+    <div class="card">
+      <p>로냥랩은 이용자의 정보를 판매하거나, 법령에 근거한 경우를 제외하고 동의 없이 제3자에게 제공하지 않습니다. 다만 아래 서비스 이용을 위해 <strong>Google LLC</strong> 등 외부 사업자가 정보를 처리할 수 있습니다.</p>
+      <ul>
+        <li><strong>Google Analytics 4</strong> (Google LLC) — 방문 통계 분석</li>
+        <li><strong>Google Forms</strong> (Google LLC) — 기능 요청·오류 제보 접수. 제출한 응답은 Google의 서버에 저장되며 Google의 개인정보처리방침이 함께 적용됩니다.</li>
+        <li><strong>Google AdSense</strong> (Google LLC) — 향후 광고를 게재하는 경우(6번 항목 참고)</li>
+      </ul>
+      <p style="margin-bottom:0;">Google의 개인정보 처리 방법: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">https://policies.google.com/privacy</a></p>
+    </div>
+
+    <h2><span class="num">5.</span>쿠키 및 거부 방법</h2>
+    <div class="card">
+      <p>사이트는 방문 통계를 위해 쿠키(이용자의 브라우저에 저장되는 작은 정보 파일)를 사용합니다. <strong>계산기 기능은 쿠키를 거부해도 정상적으로 이용할 수 있습니다.</strong></p>
+      <h3>거부·삭제 방법</h3>
+      <ul>
+        <li><strong>브라우저 설정</strong>: Chrome 기준 '설정 → 개인정보 보호 및 보안 → 서드파티 쿠키 / 사이트 데이터'에서 쿠키를 차단하거나 이 사이트의 데이터를 삭제할 수 있습니다. 모바일 브라우저도 설정의 '쿠키·사이트 데이터' 메뉴에서 같습니다.</li>
+        <li><strong>Google Analytics 차단 도구</strong>: Google Analytics 차단 브라우저 부가기능(<a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">tools.google.com/dlpage/gaoptout</a>)을 설치하면 사이트의 방문 통계 수집을 거부할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h2><span class="num">6.</span>향후 Google AdSense 광고 등 제3자 광고 안내</h2>
+    <div class="card">
+      <div class="note">
+        <span class="note-title">현재는 광고가 게재되지 않습니다</span>
+        <p>사이트는 현재 광고를 게재하지 않습니다. 아래 내용은 향후 Google AdSense 등 광고를 시작할 때 적용되는 안내이며, 광고 게재를 시작하면 이 방침을 갱신해 안내합니다.</p>
+      </div>
+      <ul>
+        <li>광고를 게재할 경우 <strong>Google을 포함한 제3자 광고 사업자</strong>가 쿠키(ID 등)를 사용해, 이용자가 이전에 방문한 다른 웹사이트 기록을 바탕으로 <strong>맞춤형 광고</strong>를 표시할 수 있습니다.</li>
+        <li>Google의 광고 쿠키 사용 방식은 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 개인정보 보호 안내</a>에서 확인할 수 있습니다.</li>
+      </ul>
+      <h3>맞춤형 광고 설정 해제 방법</h3>
+      <ul>
+        <li><strong>Google 광고 설정(내 광고 센터)</strong>: <a href="https://myadcenter.google.com" target="_blank" rel="noopener">https://myadcenter.google.com</a> 또는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">https://www.google.com/settings/ads</a>에서 '맞춤형 광고'를 끌 수 있습니다.</li>
+        <li><strong>쿠키 차단</strong>: 브라우저 설정에서 서드파티 쿠키를 차단해도 맞춤형 광고가 제한됩니다.</li>
+        <li><strong>제3자 광고 사업자 일괄 해제</strong>: <a href="https://www.aboutads.info" target="_blank" rel="noopener">https://www.aboutads.info</a>의 선택 해제 도구를 이용할 수 있습니다(참여 사업자에 한함).</li>
+      </ul>
+      <p style="margin-bottom:0;">맞춤형 광고를 해제해도 광고가 표시될 수 있으며, 이 경우에는 맞춤형이 아닌 일반 광고가 노출됩니다.</p>
+    </div>
+
+    <h2><span class="num">7.</span>이용자의 권리와 행사 방법</h2>
+    <div class="card">
+      <ul style="margin-bottom:0;">
+        <li><strong>쿠키·방문 통계</strong>: 브라우저에서 쿠키를 차단·삭제하거나 Google Analytics 차단 도구로 거부할 수 있습니다.</li>
+        <li><strong>계산기 입력값</strong>: 이용자 기기의 브라우저 데이터를 삭제하면 저장된 값이 모두 지워집니다.</li>
+        <li><strong>문의 정보</strong>: 구글 폼 문의에 대해 열람·정정·삭제·처리 정지를 원하시면 문의 창구(구글 폼)로 요청해 주세요. 내용을 확인한 뒤 지체 없이 처리하겠습니다.</li>
+        <li><strong>맞춤형 광고</strong>: 위 6번의 Google 광고 설정에서 언제든 해제할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h2><span class="num">8.</span>안전성 확보 조치</h2>
+    <div class="card">
+      <p style="margin-bottom:0;">로냥랩은 회원정보를 별도로 보관하지 않고, 계산기 입력값을 서버로 전송하지 않는 구조로 개인정보 노출 위험을 최소화합니다. 문의 응답은 접근 권한이 있는 운영자만 확인하며, 사이트는 보안 연결(HTTPS) 적용을 준비하고 있어 인증서 발급이 완료되는 대로 HTTPS 접속을 기본으로 운영합니다.</p>
+    </div>
+
+    <h2><span class="num">9.</span>개인정보 관련 문의 창구</h2>
+    <div class="card">
+      <p>개인정보 처리에 관한 문의, 불편 사항, 삭제·정정 요청은 아래 구글 폼으로 접수해 주세요.</p>
+      <a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보 · 개인정보 문의 폼</a>
+      <p class="disclaimer" style="margin:8px 0 0;">※ 주민등록번호·계좌 비밀번호·비밀번호 등 민감한 개인정보는 폼에 적지 마세요. 요청 내용 확인을 위해 필요한 범위에서만 회신합니다.</p>
+    </div>
+
+    <h2><span class="num">10.</span>방침의 변경</h2>
+    <div class="card">
+      <p style="margin-bottom:0;">법령·서비스 변경, 광고 게재 시작 등으로 이 방침이 바뀌면 변경 내용과 시행일을 이 페이지에 게시합니다. 중요한 변경은 시행 전에 눈에 띄게 안내합니다.<br><strong>시행일: 2026-12-23</strong></p>
+    </div>
+
+    <a class="cta-btn ghost" href="./index.html">← 계산기로 돌아가기</a>
+  </article>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥랩 (ronyanglab.com) · 로냥이 파이어 계산기 · 기준일 2026-12-23</div>
+  </footer>
+</div>
+</body>
+</html>

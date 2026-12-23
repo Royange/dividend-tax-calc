@@ -270,6 +270,14 @@
   }
   .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
 
+  .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .footer-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+    margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+
   @media (min-width: 720px) {
     .grid-2 {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
@@ -495,7 +503,16 @@
 
   <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
 
-  <div class="footer-note">로냥이 파이어 계산기 · 1차 프로토타입 (기준일 2026-12-23)</div>
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥이 파이어 계산기 · 1차 프로토타입 (기준일 2026-12-23)</div>
+  </footer>
 </div>
 
 <script>
