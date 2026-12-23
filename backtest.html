@@ -536,7 +536,7 @@
         <button type="button" class="seg-btn active" id="reinvestOn" aria-pressed="true">재투자 ON</button>
         <button type="button" class="seg-btn" id="reinvestOff" aria-pressed="false">현금 수령 OFF</button>
       </div>
-      <p class="hint">ON은 받은 배당금(세전)으로 같은 종목을 바로 다시 사고, OFF는 배당금을 현금으로 모아 둡니다(이자 없음). 두 결과 차이는 아래에서 항상 함께 비교해 드려요.</p>
+      <p class="hint">ON은 받은 배당금(세전)으로 같은 종목을 바로 다시 사고, OFF는 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
     </div>
 
     <button type="button" class="run-btn" id="runBtn">📈 백테스트 실행</button>
@@ -583,7 +583,7 @@
       </div>
 
       <div class="compare-box" id="compareBox" aria-label="배당 재투자 ON/OFF 비교"></div>
-      <p class="hint" id="cashCompareNote">배당 <strong>현금 수령(OFF)</strong>은 배당금을 생활비로 꺼내 쓰는 것으로 보고 <strong>남은 주식 평가액 + 누적 수령 배당금</strong>을 합산한 금액입니다. 배당 재투자 ON과의 합계 차이는 배당금을 다시 투자해 굴린 <strong>복리 효과</strong>예요.</p>
+      <p class="hint" id="cashCompareNote">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령한(생활비 등으로 꺼내 쓰는) 경우예요. <strong>남은 주식 평가액 + 누적 수령 배당금</strong>을 합산한 값과 배당 재투자 ON의 차이가 순수 <strong>복리 효과</strong>입니다.</p>
       <p class="hint" id="dataStamp"></p>
     </section>
 
@@ -618,7 +618,7 @@
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
       <p class="hint" id="scenarioNote"></p>
-      <p class="hint" id="cashChartNote">곡선 설명 · "현금 수령 시 (비교)"는 배당금을 생활비로 꺼내 쓴 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 같은 기간 배당 재투자 ON은 배당금을 다시 투자한 뒤의 최종 자산입니다. 두 곡선의 차이가 재투자 복리 효과예요.</p>
+      <p class="hint" id="cashChartNote">곡선 설명 · "현금 수령 시 (비교)"는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
 
       <div class="tbl-wrap">
         <table class="tbl-tight">
@@ -2336,7 +2336,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       '<div class="compare-row"><span>배당 재투자 <strong>ON</strong> 최종 자산</span><b>' + fmtWonCompact(a.on.finalValue) + '</b></div>' +
       '<div class="compare-row"><span>배당 <strong>현금 수령(OFF)</strong> 최종 자산 <small>(주식 평가액 + 수령 배당)</small></span><b>' + fmtWonCompact(a.off.finalValue) + '</b></div>' +
       '<div class="compare-row sub"><span>└ 남은 주식 평가액</span><b>' + fmtWonCompact(offStock) + '</b></div>' +
-      '<div class="compare-row sub"><span>└ 수령한 배당금 (생활비로 꺼내 쓴 누적 배당)</span><b>' + fmtWonCompact(offCash) + '</b></div>' +
+      '<div class="compare-row sub"><span>└ 수령한 배당금 (생활비 등 꺼내 쓴 누적 배당)</span><b>' + fmtWonCompact(offCash) + '</b></div>' +
       '<div class="compare-row highlight"><span>배당 재투자 효과 <small>(합계 차이 · 복리)</small></span><b>' +
       fmtSignedCompact(diff) +
       ' <small>(' + fmtPct(diffPct) + ')</small></b></div>';
