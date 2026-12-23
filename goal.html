@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J96D86H5EG');
+</script>
+<meta charset="utf-8" />
+<meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="description" content="세후 월 200만 원·300만 원 배당을 받으려면 시드가 얼마 필요하고 몇 년 모아야 할까요? 목표 월배당·배당수익률·현재 시드·월 적립금을 넣으면 필요한 총 시드, 부족액, 월 복리 기준 예상 도달 기간, 배당률별 비교, 자산 성장 곡선을 바로 계산합니다. 금융소득 2,000만 원 초과 주의 배너 포함." />
+<meta name="keywords" content="목표 월배당, 월배당 계산기, 배당 시드 계산기, 세후 월 200만원, 배당수익률 계산, 배당 재투자 복리, 필요 시드, 월 적립 배당, 금융소득 2000만원, 배당 파이어" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/goal.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="목표 월배당 설계기 — 세후 월 200만 원·300만 원 받으려면? | 로냥랩" />
+<meta property="og:description" content="목표 월배당을 넣으면 필요한 총 시드, 예상 도달 기간, 배당률별 필요 시드를 한눈에 계산합니다." />
+<meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/goal.html" />
+<meta property="og:site_name" content="로냥랩" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#2563eb" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="로냥랩" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>목표 월배당 설계기 — 세후 월 200만 원·300만 원 받으려면? | 로냥랩</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #111827;
+    --muted: #5b6472;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --good: #059669;
+    --good-soft: #ecfdf5;
+    --warn: #d97706;
+    --warn-soft: #fffbeb;
+    --bad: #dc2626;
+    --bad-soft: #fef2f2;
+    --radius: 16px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1115;
+      --card: #171a21;
+      --ink: #f3f4f6;
+      --muted: #9ca3af;
+      --line: #272c36;
+      --accent: #60a5fa;
+      --accent-soft: #172554;
+      --good: #34d399;
+      --good-soft: #064e3b;
+      --warn: #fbbf24;
+      --warn-soft: #451a03;
+      --bad: #f87171;
+      --bad-soft: #450a0a;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    background: var(--accent-soft); color: var(--accent);
+  }
+  .badge.alt { background: var(--good-soft); color: var(--good); }
+  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+  /* 상단 탭 */
+  .top-tabs {
+    display: flex; gap: 6px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 0 12px; padding: 2px 0 4px;
+    scrollbar-width: none;
+  }
+  .top-tabs::-webkit-scrollbar { display: none; }
+  .top-tabs a {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center;
+    min-height: 38px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--muted);
+    font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap;
+  }
+  .top-tabs a:active { transform: scale(0.98); }
+  .top-tabs a[aria-current="page"] {
+    background: var(--accent); border-color: var(--accent); color: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .top-tabs a[aria-current="page"] { color: #0b1220; }
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    margin: 0 0 12px; font-size: 15px; font-weight: 700;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .card-title .tsub { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: right; }
+  .type-pill {
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); white-space: nowrap;
+  }
+  .type-pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-top {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .field-top label { font-size: 14px; font-weight: 600; }
+  .field-val { font-size: 12.5px; color: var(--accent); font-weight: 700; text-align: right; }
+  .input-row { display: flex; gap: 8px; align-items: center; }
+  input[type="number"] {
+    flex: 1; min-width: 0;
+    height: 44px; padding: 0 12px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+    font-size: 16px; font-weight: 600; font-family: inherit;
+    text-align: right;
+  }
+  input[type="number"]:focus {
+    outline: 2px solid var(--accent); outline-offset: -1px;
+  }
+  .unit { font-size: 13px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+  input[type="range"] {
+    width: 100%; height: 28px; margin-top: 6px;
+    accent-color: var(--accent);
+  }
+  .chip-row {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+  }
+  .chip {
+    min-height: 36px; padding: 0 10px;
+    border-radius: 9px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink);
+    font-size: 12px; font-weight: 600; font-family: inherit;
+    cursor: pointer;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.active {
+    background: var(--accent); color: #fff; border-color: var(--accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .chip.active { color: #0b1220; }
+  }
+  .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
+  .hint strong { color: var(--ink); }
+
+  .grid-2 > .field { margin-bottom: 14px; }
+  @media (min-width: 720px) {
+    .grid-2 {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px;
+      align-items: start;
+    }
+  }
+
+  /* 세금 기준 / 재투자 토글 */
+  .seg {
+    display: flex; gap: 4px; padding: 4px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+  }
+  .seg button {
+    flex: 1 1 0; min-height: 38px; padding: 0 8px;
+    border: 0; border-radius: 9px; background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    white-space: nowrap;
+  }
+  .seg button:active { transform: scale(0.98); }
+  .seg button.active { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    .seg button.active { color: #0b1220; }
+  }
+
+  /* 결과 영역 */
+  .hero-main {
+    display: flex; flex-direction: column; gap: 4px;
+    padding: 16px; border-radius: 14px; background: var(--accent-soft);
+    margin-bottom: 10px;
+  }
+  .hero-main .hero-label { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .hero-main .hero-num {
+    font-size: clamp(25px, 7.2vw, 32px); font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.2; font-variant-numeric: tabular-nums; word-break: keep-all;
+  }
+  .hero-main .hero-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .hero-main.done { background: var(--good-soft); }
+  .hero-main.done .hero-label { color: var(--good); }
+
+  .hero-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 560px) {
+    .hero-grid { grid-template-columns: 1fr 1fr; }
+    .hero-grid .hero-box:first-child { grid-column: 1 / -1; }
+  }
+  .hero-box {
+    display: flex; flex-direction: column; gap: 3px; min-width: 0;
+    padding: 12px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg);
+  }
+  .hero-box .k { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .hero-box .v {
+    font-size: 18px; font-weight: 800; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.25;
+  }
+  .hero-box .v.small { font-size: 15px; }
+  .hero-box .m { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .hero-box.good { background: var(--good-soft); border-color: transparent; }
+  .hero-box.good .k, .hero-box.good .v { color: var(--good); }
+  .hero-box.warn { background: var(--warn-soft); border-color: transparent; }
+  .hero-box.warn .k, .hero-box.warn .v { color: var(--warn); }
+  .hero-box.accent { background: var(--accent-soft); border-color: transparent; }
+  .hero-box.accent .k, .hero-box.accent .v { color: var(--accent); }
+
+  .bar-track { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
+  .bar-fill.done { background: var(--good); }
+  .bar-cap {
+    display: flex; justify-content: space-between; gap: 8px;
+    margin-top: 5px; font-size: 11.5px; color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .warn-banner {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+    border: 1px solid var(--warn); background: var(--warn-soft);
+  }
+  .warn-banner .wb-title { margin: 0 0 4px; font-size: 13.5px; font-weight: 800; color: var(--warn); }
+  .warn-banner p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+  .warn-banner .wb-sub { margin: 0; font-size: 12px; color: var(--muted); }
+  .warn-link {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 42px; margin-top: 10px; padding: 9px 12px;
+    border-radius: 10px; background: var(--warn); color: #fff;
+    font-size: 13px; font-weight: 800; text-decoration: none; text-align: center;
+    word-break: keep-all;
+  }
+  .warn-link:active { transform: scale(0.98); }
+  @media (prefers-color-scheme: dark) {
+    .warn-link { color: #1f1300; }
+  }
+
+  details summary {
+    cursor: pointer; font-size: 13px; font-weight: 700;
+    padding: 4px 0; list-style: none;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details[open] summary { margin-bottom: 8px; }
+  .detail-body { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .detail-body p { margin: 0 0 6px; word-break: keep-all; }
+  .detail-body strong { color: var(--ink); }
+
+  /* 비교 표 */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 12.5px; font-variant-numeric: tabular-nums;
+  }
+  th, td {
+    padding: 9px 5px; text-align: right;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 11px; color: var(--muted); font-weight: 700; }
+  td small { display: block; font-size: 10px; color: var(--muted); font-weight: 500; }
+  tr.row-tap { cursor: pointer; }
+  tr.row-tap:active { background: var(--accent-soft); }
+  tr.row-active { background: var(--accent-soft); font-weight: 700; }
+  tr.row-active td small { color: var(--accent); font-weight: 700; }
+
+  /* 차트 */
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 6px 12px;
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 600; color: var(--muted);
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .lg-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+  .lg-dash {
+    display: inline-block; width: 14px; height: 0;
+    border-top: 2px dashed var(--warn);
+  }
+  .chart-wrap { position: relative; margin: 2px 0 8px; }
+  #goalChart {
+    display: block; width: 100%; height: 290px;
+    touch-action: pan-y; cursor: crosshair;
+  }
+  @media (max-width: 480px) { #goalChart { height: 250px; } }
+  .tooltip {
+    position: absolute; z-index: 5; pointer-events: none;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    font-size: 11.5px; min-width: 176px; max-width: 250px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-color-scheme: dark) {
+    .tooltip { box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55); }
+  }
+  .tt-date { font-weight: 800; font-size: 12px; margin-bottom: 2px; }
+  .tt-sub { font-size: 10.5px; color: var(--muted); margin: 0 0 4px; }
+  .tt-row { display: flex; align-items: center; gap: 6px; line-height: 1.75; }
+  .tt-row .tt-k {
+    color: var(--muted); flex: 1 1 auto; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; max-width: 120px;
+  }
+  .tt-row b { font-weight: 700; white-space: nowrap; margin-left: auto; }
+  .tt-sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .tt-sw.dash { width: 12px; height: 0; border-radius: 0; border-top: 2px dashed var(--warn); }
+  .tt-inv { border-top: 1px dashed var(--line); margin-top: 3px; padding-top: 3px; }
+
+  /* 로냥랩 추천 도구 카드 */
+  .tool-card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 16px 16px 19px;
+    margin: 0 0 12px;
+  }
+  .tool-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 16px; bottom: 16px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--accent);
+    opacity: 0.85;
+  }
+  .tool-card-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 6px 8px; margin-bottom: 10px;
+  }
+  .tool-card-badge,
+  .tool-card-price {
+    display: inline-flex; align-items: center;
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+  }
+  .tool-card-badge { background: var(--accent-soft); color: var(--accent); }
+  .tool-card-price { background: var(--good-soft); color: var(--good); font-size: 12px; }
+  .tool-card .tool-card-lead {
+    margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--accent);
+  }
+  .tool-card .tool-card-title {
+    margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.4;
+    letter-spacing: -0.01em; color: var(--ink);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .tool-card .tool-card-desc {
+    margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: var(--muted);
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .tool-card-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 46px; padding: 11px 14px;
+    border-radius: 12px; background: var(--accent); color: #fff;
+    font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center;
+  }
+  .tool-card-cta:hover { opacity: 0.92; }
+  .tool-card-cta:active { transform: scale(0.98); opacity: 0.9; }
+  .tool-card-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .tool-card-cta { color: #0b1220; }
+  }
+
+  .feedback-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card); color: var(--accent);
+    font-size: 14px; font-weight: 700; text-decoration: none;
+  }
+  .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
+
+  .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .footer-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+    margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-tabs" aria-label="로냥랩 도구 메뉴">
+    <a href="./index.html">배당·세금 계산기</a>
+    <a href="./calendar.html">배당 캘린더</a>
+    <a href="./goal.html" aria-current="page">목표 설계기</a>
+    <a href="./backtest.html">포트폴리오 백테스트</a>
+    <a href="./cases.html">한도표·사례집</a>
+    <a href="./guide.html">가이드·FAQ</a>
+  </nav>
+
+  <header class="head">
+    <div class="badge-row">
+      <span class="badge">세후 월배당 기준</span>
+      <span class="badge alt">금융소득 2,000만 원 자동 경고</span>
+    </div>
+    <h1>목표 월배당 설계기</h1>
+    <p class="sub">세후 월 200만 원·300만 원을 받으려면 필요한 총 시드와 모아야 하는 기간을 계산합니다.</p>
+  </header>
+
+  <!-- ① 입력 -->
+  <section class="card" aria-label="목표 및 투자 조건 입력">
+    <h2 class="card-title">
+      <span>① 목표 · 투자 조건</span>
+      <span class="type-pill" id="taxPill">세후 기준</span>
+    </h2>
+
+    <div class="field">
+      <div class="field-top">
+        <label for="goalInput">목표 월배당금</label>
+        <span class="field-val" id="goalLabel">월 200만 원 (세후)</span>
+      </div>
+      <div class="input-row">
+        <input id="goalInput" type="number" min="0" max="5000" step="10" value="200" inputmode="numeric" />
+        <span class="unit">만 원</span>
+      </div>
+      <input id="goalRange" type="range" min="10" max="1000" step="10" value="200" aria-label="목표 월배당금 슬라이더" />
+      <div class="chip-row" id="goalChips" role="group" aria-label="목표 월배당금 빠른 선택">
+        <button type="button" class="chip" data-val="50">50만</button>
+        <button type="button" class="chip" data-val="100">100만</button>
+        <button type="button" class="chip active" data-val="200">200만</button>
+        <button type="button" class="chip" data-val="300">300만</button>
+        <button type="button" class="chip" data-val="500">500만</button>
+      </div>
+      <p class="hint" id="goalHint">세후 기준으로 계산해요. 세전 금액 기준으로 보려면 아래 <strong>세금 기준</strong>을 <strong>세전</strong>으로 바꾸세요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <label id="taxModeLabel">세금 기준</label>
+        <span class="field-val" id="taxModeVal">세후 (15.4% 차감)</span>
+      </div>
+      <div class="seg" id="taxChips" role="group" aria-labelledby="taxModeLabel">
+        <button type="button" data-mode="net" class="active">세후 (15.4% 차감)</button>
+        <button type="button" data-mode="gross">세전</button>
+      </div>
+      <p class="hint">일반계좌 기준 <strong>15.4%</strong>(소득세 14% + 지방소득세 1.4%)를 간편하게 차감해요. 미국 배당 15% 선원천징수와 거의 비슷해요. ISA·연금계좌처럼 과세가 다르면 <strong>세전</strong>으로 비교해 보세요.</p>
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <label for="yieldInput">예상 연 배당수익률</label>
+        <span class="field-val" id="yieldLabel">4.0%</span>
+      </div>
+      <div class="input-row">
+        <input id="yieldInput" type="number" min="0.1" max="30" step="0.1" value="4.0" inputmode="decimal" />
+        <span class="unit">%</span>
+      </div>
+      <input id="yieldRange" type="range" min="1" max="15" step="0.1" value="4" aria-label="예상 연 배당수익률 슬라이더" />
+      <div class="chip-row" id="yieldChips" role="group" aria-label="배당수익률 빠른 프리셋">
+        <button type="button" class="chip" data-val="3.5">SCHD형 3.5%</button>
+        <button type="button" class="chip" data-val="5">혼합형 5.0%</button>
+        <button type="button" class="chip" data-val="7.5">고배당형 7.5%</button>
+        <button type="button" class="chip" data-val="10">초고배당 10.0%</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <div class="field-top">
+          <label for="seedInput">현재 보유 시드</label>
+          <span class="field-val" id="seedLabel">3,000만 원</span>
+        </div>
+        <div class="input-row">
+          <input id="seedInput" type="number" min="0" max="100000" step="100" value="3000" inputmode="numeric" />
+          <span class="unit">만 원</span>
+        </div>
+        <input id="seedRange" type="range" min="0" max="30000" step="100" value="3000" aria-label="현재 보유 시드 슬라이더" />
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label for="monthlyInput">월 적립금</label>
+          <span class="field-val" id="monthlyLabel">100만 원</span>
+        </div>
+        <div class="input-row">
+          <input id="monthlyInput" type="number" min="0" max="10000" step="10" value="100" inputmode="numeric" />
+          <span class="unit">만 원</span>
+        </div>
+        <input id="monthlyRange" type="range" min="0" max="500" step="10" value="100" aria-label="월 적립금 슬라이더" />
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <div class="field-top">
+          <label for="growthInput">예상 연평균 주가 상승률</label>
+          <span class="field-val" id="growthLabel">5.0%</span>
+        </div>
+        <div class="input-row">
+          <input id="growthInput" type="number" min="-20" max="40" step="0.5" value="5.0" inputmode="decimal" />
+          <span class="unit">%</span>
+        </div>
+        <input id="growthRange" type="range" min="-5" max="15" step="0.5" value="5" aria-label="예상 연평균 주가 상승률 슬라이더" />
+        <p class="hint">배당 재투자 <strong>ON</strong>이면 여기에 배당수익률만큼 복리가 더해져요.</p>
+      </div>
+
+      <div class="field">
+        <div class="field-top">
+          <label id="reinvestLabel">배당 재투자</label>
+          <span class="field-val" id="reinvestVal">ON · 배당금 재투자</span>
+        </div>
+        <div class="seg" id="reinvestChips" role="group" aria-labelledby="reinvestLabel">
+          <button type="button" data-on="1" class="active">재투자 ON</button>
+          <button type="button" data-on="0">현금 수령 OFF</button>
+        </div>
+        <p class="hint"><strong>ON</strong>이면 받은 배당금을 다시 투자해 자산이 더 빨리 불어나요. <strong>OFF</strong>면 받은 배당은 생활비로 쓰고, 시드는 주가 상승률만으로 늘어난다고 봐요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 결과 -->
+  <section class="card" id="resultCard" aria-label="필요한 시드와 예상 도달 기간">
+    <h2 class="card-title">
+      <span>② 필요한 시드 · 예상 도달 기간</span>
+      <span class="type-pill" id="resultPill">세후 기준</span>
+    </h2>
+
+    <div class="hero-main" id="needHero">
+      <div class="hero-label" id="needHeroLabel">필요한 총 시드 (목표 원금)</div>
+      <div class="hero-num" id="needSeed">—</div>
+      <div class="hero-sub" id="needSeedSub">—</div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-box" id="shortBox">
+        <div class="k">부족한 금액</div>
+        <div class="v" id="shortVal">—</div>
+        <div class="m" id="shortSub">—</div>
+      </div>
+      <div class="hero-box accent" id="periodBox">
+        <div class="k">예상 도달 기간</div>
+        <div class="v" id="periodVal">—</div>
+        <div class="m" id="periodSub">—</div>
+      </div>
+      <div class="hero-box" id="grossBox">
+        <div class="k">목표 세전 연배당</div>
+        <div class="v" id="grossAnnualVal">—</div>
+        <div class="m" id="grossAnnualSub">—</div>
+      </div>
+    </div>
+
+    <div class="bar-wrap" aria-label="목표 시드 달성률">
+      <div class="bar-track"><div class="bar-fill" id="seedProgress" style="width:0%"></div></div>
+      <div class="bar-cap">
+        <span id="progressNow">—</span>
+        <span id="progressPct">—</span>
+      </div>
+    </div>
+
+    <div class="warn-banner" id="limitWarn" hidden>
+      <p class="wb-title">⚠️ 금융소득 2,000만 원 초과 주의</p>
+      <p>목표 세전 연배당이 <strong id="warnGross">—</strong>으로, 종합과세·건강보험료 기준인 <strong>연 2,000만 원</strong>을 넘어요. 초과분에는 6~45% 종합소득세와 추가 건강보험료가 붙을 수 있어요.</p>
+      <p class="wb-sub" id="warnLimitNote">—</p>
+      <a class="warn-link" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
+    </div>
+
+    <p class="hint" id="resultNote"></p>
+
+    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
+      <summary>계산 과정 자세히 보기 ▾</summary>
+      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
+    </details>
+  </section>
+
+  <!-- ③ 배당률별 비교 -->
+  <section class="card" aria-label="배당수익률별 필요 시드 비교">
+    <h2 class="card-title">
+      <span>③ 배당률별 비교</span>
+      <span class="tsub">행을 누르면 바로 적용</span>
+    </h2>
+    <div class="tbl-wrap">
+      <table class="cmp-tbl">
+        <thead>
+          <tr>
+            <th>배당수익률</th>
+            <th>필요 총 시드</th>
+            <th>예상 도달 기간</th>
+            <th>세전 연배당</th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">현재 시드·월 적립금·주가 상승률·재투자 설정은 그대로 두고 배당수익률만 바꿔 비교했어요. 고배당일수록 필요한 시드는 줄지만 주가 변동·배당 삭감 위험은 커집니다.</p>
+  </section>
+
+  <!-- ④ 차트 -->
+  <section class="card" aria-label="목표 시드 도달 경로 차트">
+    <h2 class="card-title">
+      <span>④ 목표 시드 도달 경로</span>
+      <span class="tsub" id="chartBadge">—</span>
+    </h2>
+    <div class="legend" aria-hidden="true">
+      <span><i class="lg-dot" style="background:var(--accent)"></i>예상 자산</span>
+      <span><i class="lg-dot" style="background:var(--good)"></i>투자 원금</span>
+      <span><i class="lg-dash"></i>목표 시드</span>
+    </div>
+    <div class="chart-wrap" id="chartWrap">
+      <canvas id="goalChart" role="img" aria-label="시간에 따른 예상 자산, 누적 투자 원금, 목표 시드 수평선을 보여 주는 차트"></canvas>
+      <div class="tooltip" id="chartTooltip" hidden></div>
+    </div>
+    <p class="hint" id="chartNote"></p>
+  </section>
+
+  <aside class="tool-card" aria-label="로냥랩 추천 도구">
+    <div class="tool-card-head">
+      <span class="tool-card-badge">로냥랩 추천 도구</span>
+      <span class="tool-card-price">12,000원 · 크몽</span>
+    </div>
+    <p class="tool-card-lead">연간 누적 배당금과 한도 사용률을 계속 기록·관리하고 싶다면</p>
+    <h2 class="tool-card-title">배당금 금융소득 2천만원 한도 자동계산 트래커</h2>
+    <p class="tool-card-desc">엑셀·구글 스프레드시트 · 월별 배당금·종합과세 한도 사용률 자동 계산 · ISA 제외 · USD 환산 (7개 탭)</p>
+    <a class="tool-card-cta" href="https://kmong.com/gig/932341" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>
+  </aside>
+
+  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥랩 (ronyanglab.com) · 로냥이 파이어 계산기 · 기준일 2026-12-23</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "rl_goal_v1";
+  var WITHHOLD = 0.154;      // 일반계좌 원천징수 15.4% (소득세 14% + 지방소득세 1.4%)
+  var LIMIT_GROSS = 2000;    // 금융소득 종합과세 기준 (연, 만 원)
+  var MAX_MONTHS = 600;      // 최대 50년
+  var CMP_RATES = [3, 4, 5, 7, 10];
+
+  var state = { goal: 200, taxMode: "net", yieldPct: 4.0, seed: 3000, monthly: 100, growthPct: 5.0, reinvest: true };
+
+  function $(id) { return document.getElementById(id); }
+
+  var goalInput = $("goalInput"), goalRange = $("goalRange");
+  var yieldInput = $("yieldInput"), yieldRange = $("yieldRange");
+  var seedInput = $("seedInput"), seedRange = $("seedRange");
+  var monthlyInput = $("monthlyInput"), monthlyRange = $("monthlyRange");
+  var growthInput = $("growthInput"), growthRange = $("growthRange");
+  var goalLabel = $("goalLabel"), yieldLabel = $("yieldLabel"), seedLabel = $("seedLabel");
+  var monthlyLabel = $("monthlyLabel"), growthLabel = $("growthLabel");
+  var taxPill = $("taxPill"), resultPill = $("resultPill"), taxModeVal = $("taxModeVal"), reinvestVal = $("reinvestVal");
+  var goalHint = $("goalHint");
+
+  var needHero = $("needHero"), needHeroLabel = $("needHeroLabel"), needSeedEl = $("needSeed"), needSeedSub = $("needSeedSub");
+  var shortBox = $("shortBox"), shortVal = $("shortVal"), shortSub = $("shortSub");
+  var periodBox = $("periodBox"), periodVal = $("periodVal"), periodSub = $("periodSub");
+  var grossBox = $("grossBox"), grossAnnualVal = $("grossAnnualVal"), grossAnnualSub = $("grossAnnualSub");
+  var seedProgress = $("seedProgress"), progressNow = $("progressNow"), progressPct = $("progressPct");
+  var limitWarn = $("limitWarn"), warnGross = $("warnGross"), warnLimitNote = $("warnLimitNote");
+  var resultNote = $("resultNote"), calcBody = $("calcBody");
+  var cmpBody = $("cmpBody");
+  var chartBadge = $("chartBadge"), chartNote = $("chartNote");
+  var chartWrap = $("chartWrap"), canvas = $("goalChart"), chartTooltip = $("chartTooltip");
+
+  /* ---------- 상태 저장/복원 ---------- */
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o || typeof o !== "object") return;
+      var v;
+      v = Number(o.goal); if (isFinite(v) && v >= 0 && v <= 5000) state.goal = v;
+      if (o.taxMode === "net" || o.taxMode === "gross") state.taxMode = o.taxMode;
+      v = Number(o.yieldPct); if (isFinite(v) && v >= 0.1 && v <= 30) state.yieldPct = v;
+      v = Number(o.seed); if (isFinite(v) && v >= 0 && v <= 100000) state.seed = v;
+      v = Number(o.monthly); if (isFinite(v) && v >= 0 && v <= 10000) state.monthly = v;
+      v = Number(o.growthPct); if (isFinite(v) && v >= -20 && v <= 40) state.growthPct = v;
+      if (typeof o.reinvest === "boolean") state.reinvest = o.reinvest;
+    } catch (e) { /* 손상된 저장값은 무시하고 기본값 사용 */ }
+  }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /* ---------- 숫자/표시 포맷 ---------- */
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function round(v, digits) { var p = Math.pow(10, digits || 0); return Math.round(v * p) / p; }
+
+  // 만 원 단위 → "4억 7,619만 원"
+  function fmtMan(man) {
+    if (!isFinite(man)) return "—";
+    var sign = man < 0 ? "-" : "";
+    var a = Math.abs(man);
+    if (a < 1) return sign + (a === 0 ? "0" : a.toFixed(1)) + "만 원";
+    var rounded = Math.round(a);
+    var eok = Math.floor(rounded / 10000);
+    var rest = rounded - eok * 10000;
+    var out = "";
+    if (eok > 0) out += eok.toLocaleString("ko-KR") + "억";
+    if (rest > 0) out += (out ? " " : "") + rest.toLocaleString("ko-KR") + "만";
+    return sign + (out || "0") + " 원";
+  }
+  function fmtAxis(v) {
+    if (Math.round(v) === 0) return "0";
+    if (v >= 10000) {
+      var e = v / 10000;
+      return (Math.abs(e - Math.round(e)) < 0.05 ? Math.round(e) : e.toFixed(1)) + "억";
+    }
+    return Math.round(v).toLocaleString("ko-KR") + "만";
+  }
+  function fmtPct(v, digits) { return v.toFixed(digits == null ? 1 : digits) + "%"; }
+  // 개월 → "12년 4개월"
+  function fmtPeriod(months) {
+    if (months === 0) return "이미 달성";
+    if (months == null || months < 0) return "50년 이상";
+    var y = Math.floor(months / 12), m = months % 12;
+    if (y === 0) return m + "개월";
+    if (m === 0) return y + "년";
+    return y + "년 " + m + "개월";
+  }
+  function dateAfterMonths(months) {
+    var now = new Date();
+    var dt = new Date(now.getFullYear(), now.getMonth() + months, 1);
+    return dt.getFullYear() + "년 " + (dt.getMonth() + 1) + "월경";
+  }
+
+  /* ---------- 계산 ---------- */
+  function computeCore(st) {
+    var monthlyGross = st.taxMode === "net" ? st.goal / (1 - WITHHOLD) : st.goal;
+    var monthlyNet = monthlyGross * (1 - WITHHOLD);
+    var annualGross = monthlyGross * 12;
+    var annualNet = monthlyNet * 12;
+    var rate = Math.max(0.0001, st.yieldPct / 100);
+    var needSeed = annualGross / rate;
+    return {
+      monthlyGross: monthlyGross,
+      monthlyNet: monthlyNet,
+      annualGross: annualGross,
+      annualNet: annualNet,
+      needSeed: needSeed,
+      shortfall: needSeed - st.seed
+    };
+  }
+
+  // 월 복리 시뮬레이션 (최대 50년). reached = 도달한 개월(0=이미 달성, -1=50년 내 미도달)
+  function buildProjection(seed, monthly, growthPct, yieldPct, reinvest, target) {
+    var g = Math.max(-0.99, growthPct / 100);
+    var mg = Math.pow(1 + g, 1 / 12) - 1;
+    var md = yieldPct / 100 / 12;
+    var r = reinvest ? (1 + mg) * (1 + md) - 1 : mg;
+    var bal = seed, principal = seed;
+    var reached = seed >= target ? 0 : -1;
+    var balAt = [bal], prinAt = [principal];
+    for (var m = 1; m <= MAX_MONTHS; m++) {
+      bal = bal * (1 + r) + monthly;
+      principal += monthly;
+      balAt.push(bal);
+      prinAt.push(principal);
+      if (reached < 0 && bal >= target) reached = m;
+    }
+    return { reached: reached, balAt: balAt, prinAt: prinAt, monthlyRate: r };
+  }
+
+  /* ---------- 입력 동기화 ---------- */
+  function syncNumber(el, val) {
+    if (document.activeElement === el) return;
+    var cur = parseFloat(el.value);
+    if (cur !== val) el.value = val;
+  }
+  function syncRange(el, val) {
+    var v = clamp(val, Number(el.min), Number(el.max));
+    if (Number(el.value) !== v) el.value = v;
+  }
+  function markActive(list, test) {
+    for (var i = 0; i < list.length; i++) {
+      var on = !!test(list[i]);
+      if (on) list[i].classList.add("active"); else list[i].classList.remove("active");
+      if (list[i].tagName === "BUTTON") list[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function readNum(el) {
+    var v = parseFloat(String(el.value).replace(/,/g, ""));
+    return isFinite(v) ? v : null;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function render() {
+    var st = state;
+
+    syncNumber(goalInput, round(st.goal, 2));
+    syncRange(goalRange, st.goal);
+    syncNumber(yieldInput, round(st.yieldPct, 2));
+    syncRange(yieldRange, st.yieldPct);
+    syncNumber(seedInput, round(st.seed, 2));
+    syncRange(seedRange, st.seed);
+    syncNumber(monthlyInput, round(st.monthly, 2));
+    syncRange(monthlyRange, st.monthly);
+    syncNumber(growthInput, round(st.growthPct, 2));
+    syncRange(growthRange, st.growthPct);
+
+    markActive(document.querySelectorAll("#goalChips .chip"), function (b) {
+      return Math.abs(Number(b.getAttribute("data-val")) - st.goal) < 0.001;
+    });
+    markActive(document.querySelectorAll("#yieldChips .chip"), function (b) {
+      return Math.abs(Number(b.getAttribute("data-val")) - st.yieldPct) < 0.001;
+    });
+    markActive(document.querySelectorAll("#taxChips button"), function (b) {
+      return b.getAttribute("data-mode") === st.taxMode;
+    });
+    markActive(document.querySelectorAll("#reinvestChips button"), function (b) {
+      return (b.getAttribute("data-on") === "1") === st.reinvest;
+    });
+
+    var isNet = st.taxMode === "net";
+    goalLabel.textContent = "월 " + fmtMan(st.goal) + (isNet ? " (세후)" : " (세전)");
+    yieldLabel.textContent = fmtPct(st.yieldPct, 1);
+    seedLabel.textContent = fmtMan(st.seed);
+    monthlyLabel.textContent = fmtMan(st.monthly);
+    growthLabel.textContent = fmtPct(st.growthPct, 1);
+    taxPill.textContent = isNet ? "세후 기준" : "세전 기준";
+    resultPill.textContent = isNet ? "세후 기준" : "세전 기준";
+    taxModeVal.textContent = isNet ? "세후 (15.4% 차감)" : "세전 그대로";
+    reinvestVal.textContent = st.reinvest ? "ON · 배당금 재투자" : "OFF · 배당금 현금 수령";
+    goalHint.innerHTML = isNet
+      ? "세후 기준으로 계산해요. 세전 금액 기준으로 보려면 아래 <strong>세금 기준</strong>을 <strong>세전</strong>으로 바꾸세요."
+      : "세전 금액 기준으로 계산해요. 실제 통장에 들어오는 세후 금액은 15.4% 원천징수 후 약 " + fmtMan(st.goal * (1 - WITHHOLD)) + "이에요.";
+
+    var core = computeCore(st);
+    var proj = buildProjection(st.seed, st.monthly, st.growthPct, st.yieldPct, st.reinvest, core.needSeed);
+
+    // ②-1 필요한 총 시드
+    needHeroLabel.textContent = "필요한 총 시드 · " + (isNet ? "세후" : "세전") + " 월 " + fmtMan(st.goal) + " 기준";
+    needSeedEl.textContent = fmtMan(core.needSeed);
+    needSeedSub.textContent = "세전 연배당 " + fmtMan(core.annualGross) + " ÷ 연 배당수익률 " + fmtPct(st.yieldPct, 1);
+    if (core.shortfall <= 0) needHero.classList.add("done"); else needHero.classList.remove("done");
+
+    // ②-2 부족한 금액
+    shortBox.classList.remove("good", "warn");
+    shortVal.classList.remove("small");
+    if (core.shortfall > 0) {
+      shortVal.textContent = fmtMan(core.shortfall);
+      shortSub.textContent = "현재 시드 " + fmtMan(st.seed) + " 기준";
+    } else {
+      shortBox.classList.add("good");
+      shortVal.classList.add("small");
+      shortVal.textContent = "🎉 축하합니다! 이미 목표 달성";
+      shortSub.textContent = core.shortfall < 0
+        ? "목표보다 " + fmtMan(-core.shortfall) + " 여유"
+        : "현재 시드가 딱 목표 시드예요";
+    }
+
+    // ②-3 예상 도달 기간
+    periodBox.classList.remove("accent", "warn", "good");
+    if (proj.reached === 0) {
+      periodVal.textContent = "이미 달성";
+      periodSub.textContent = "현재 시드로 바로 목표 배당 가능";
+      periodBox.classList.add("good");
+    } else if (proj.reached > 0) {
+      periodVal.textContent = fmtPeriod(proj.reached);
+      periodSub.textContent = dateAfterMonths(proj.reached) + " · 월 " + fmtMan(st.monthly) + " 적립";
+      periodBox.classList.add("accent");
+    } else {
+      periodVal.textContent = "50년 이상";
+      periodSub.textContent = "현재 조건으론 50년 안에 도달하지 못해요";
+      periodBox.classList.add("warn");
+    }
+
+    // ②-4 목표 세전 연배당
+    grossAnnualVal.textContent = fmtMan(core.annualGross);
+    grossAnnualSub.textContent = "월 " + fmtMan(core.annualGross / 12) + " 세전 · 세후 월 " + fmtMan(core.annualNet / 12);
+
+    // ②-5 달성률 바
+    var pct = core.needSeed > 0 ? (st.seed / core.needSeed) * 100 : 100;
+    var pctShow = Math.min(100, Math.max(0, pct));
+    seedProgress.style.width = pctShow.toFixed(1) + "%";
+    if (pct >= 100) seedProgress.classList.add("done"); else seedProgress.classList.remove("done");
+    progressNow.textContent = "현재 시드 " + fmtMan(st.seed) + " / 목표 " + fmtMan(core.needSeed);
+    progressPct.textContent = pct >= 100 ? "목표 달성 " + Math.round(pct) + "%" : "목표의 " + pct.toFixed(1) + "%";
+
+    // ②-6 2,000만 원 경고
+    var overLimit = core.annualGross > LIMIT_GROSS + 1e-6; // 141만 원(세후)=정확히 2,000만 원인 경계값 부동소수 오차 보정
+    limitWarn.hidden = !overLimit;
+    if (overLimit) {
+      warnGross.textContent = fmtMan(core.annualGross) + " (월 " + fmtMan(core.annualGross / 12) + " 세전)";
+      warnLimitNote.textContent = isNet
+        ? "세전 연 2,000만 원 이내 목표는 세후 월 약 " + fmtMan((LIMIT_GROSS * (1 - WITHHOLD)) / 12) + "까지예요. ISA·연금계좌는 합산 기준이 달라요."
+        : "세전 월 약 " + fmtMan(LIMIT_GROSS / 12) + "까지가 연 2,000만 원 이내예요. ISA·연금계좌는 합산 기준이 달라요.";
+    }
+
+    // ②-7 요약 문장
+    resultNote.innerHTML = isNet
+      ? "목표 세후 월 <strong>" + fmtMan(st.goal) + "</strong>은 세전 연 <strong>" + fmtMan(core.annualGross) + "</strong>(15.4% 원천징수 차감)에 해당해요. 연 배당수익률 <strong>" + fmtPct(st.yieldPct, 1) + "</strong> 기준으로 필요한 시드는 <strong>" + fmtMan(core.needSeed) + "</strong>입니다."
+      : "목표 세전 월 <strong>" + fmtMan(st.goal) + "</strong>은 세후 월 <strong>" + fmtMan(core.annualNet / 12) + "</strong>(15.4% 차감 기준)에 해당해요. 연 배당수익률 <strong>" + fmtPct(st.yieldPct, 1) + "</strong> 기준으로 필요한 시드는 <strong>" + fmtMan(core.needSeed) + "</strong>입니다.";
+
+    // ②-8 계산 과정
+    var parts = [];
+    parts.push("<p><strong>1) 목표 연 환산</strong>: 월 " + fmtMan(st.goal) + " × 12개월 = 연 <strong>" + fmtMan(isNet ? core.annualNet : core.annualGross) + "</strong> (" + (isNet ? "세후" : "세전") + ")</p>");
+    if (isNet) {
+      parts.push("<p><strong>2) 세전 연배당 환산</strong>: 연 세후 " + fmtMan(core.annualNet) + " ÷ (1 − 0.154) = <strong>" + fmtMan(core.annualGross) + "</strong> (월 " + fmtMan(core.annualGross / 12) + " 세전)</p>");
+    } else {
+      parts.push("<p><strong>2) 세후 연배당 환산</strong>: 연 세전 " + fmtMan(core.annualGross) + " × (1 − 0.154) = <strong>" + fmtMan(core.annualNet) + "</strong> (월 " + fmtMan(core.annualNet / 12) + " 세후)</p>");
+    }
+    parts.push("<p><strong>3) 필요한 총 시드</strong>: 세전 연배당 " + fmtMan(core.annualGross) + " ÷ " + fmtPct(st.yieldPct, 1) + " = <strong>" + fmtMan(core.needSeed) + "</strong></p>");
+    parts.push("<p><strong>4) 월 복리 가정</strong>: 월 주가 상승률 " + (Math.pow(1 + Math.max(-0.99, st.growthPct / 100), 1 / 12) * 100 - 100).toFixed(3) + "%" + (st.reinvest ? " + 월 배당 재투자 " + (st.yieldPct / 12).toFixed(3) + "%를 합산해 월 " + (proj.monthlyRate * 100).toFixed(3) + "%" : "만 반영(배당은 현금 수령)") + ". 매달 자산 = 자산 × (1 + 월수익률) + 월 적립금 " + fmtMan(st.monthly) + ".</p>");
+    if (proj.reached === 0) {
+      parts.push("<p><strong>5) 결과</strong>: 현재 시드 " + fmtMan(st.seed) + "이 이미 목표 시드 " + fmtMan(core.needSeed) + " 이상이라 <strong>0개월(이미 달성)</strong>이에요.</p>");
+    } else if (proj.reached > 0) {
+      parts.push("<p><strong>5) 결과</strong>: <strong>" + proj.reached + "개월</strong>(" + fmtPeriod(proj.reached) + ") 뒤 예상 자산 " + fmtMan(proj.balAt[proj.reached]) + " ≥ 목표 시드 " + fmtMan(core.needSeed) + " → 도달</p>");
+    } else {
+      parts.push("<p><strong>5) 결과</strong>: 50년(600개월) 뒤 예상 자산 " + fmtMan(proj.balAt[MAX_MONTHS]) + " < 목표 시드 " + fmtMan(core.needSeed) + " → <strong>50년 이상</strong></p>");
+    }
+    parts.push("<p><strong>6) 금융소득 2,000만 원 기준</strong>: 세전 연배당 " + fmtMan(core.annualGross) + " → <strong>" + (overLimit ? "초과 (종합과세·건보료 주의)" : "이내") + "</strong></p>");
+    calcBody.innerHTML = parts.join("");
+
+    renderTable(core);
+    updateChart(core, proj);
+  }
+
+  /* ---------- ③ 배당률별 비교 표 ---------- */
+  function applyRate(rateStr) {
+    var v = Number(rateStr);
+    if (!isFinite(v) || v <= 0) return;
+    state.yieldPct = v;
+    saveState();
+    render();
+  }
+  function renderTable(core) {
+    var html = "";
+    for (var i = 0; i < CMP_RATES.length; i++) {
+      var rate = CMP_RATES[i];
+      var need = core.annualGross / (rate / 100);
+      var p = buildProjection(state.seed, state.monthly, state.growthPct, rate, state.reinvest, need);
+      var period = p.reached === 0 ? "이미 달성" : (p.reached > 0 ? fmtPeriod(p.reached) : "50년 이상");
+      var isCur = Math.abs(rate - state.yieldPct) < 0.05;
+      html += '<tr class="row-tap' + (isCur ? ' row-active' : '') + '" data-rate="' + rate + '" tabindex="0" role="button" aria-label="배당수익률 ' + rate + '%로 적용">' +
+        '<td>' + rate + '%' + (isCur ? '<small>현재 적용</small>' : '') + '</td>' +
+        '<td>' + fmtMan(need) + '</td>' +
+        '<td>' + period + '</td>' +
+        '<td>' + fmtMan(core.annualGross) + '<small>월 ' + fmtMan(core.annualGross / 12) + '</small></td>' +
+        '</tr>';
+    }
+    cmpBody.innerHTML = html;
+    var rows = cmpBody.querySelectorAll("tr");
+    for (var r = 0; r < rows.length; r++) {
+      rows[r].addEventListener("click", function () { applyRate(this.getAttribute("data-rate")); });
+      rows[r].addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); applyRate(this.getAttribute("data-rate")); }
+      });
+    }
+  }
+
+  /* ---------- ④ 차트 ---------- */
+  var chartData = null;
+  var chartHover = -1;
+  var chartGeom = null;
+  var ctx = canvas ? canvas.getContext("2d") : null;
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  }
+  function hexToRgba(color, alpha) {
+    var c = (color || "").trim();
+    if (c.charAt(0) === "#") {
+      if (c.length === 4) c = "#" + c[1] + c[1] + c[2] + c[2] + c[3] + c[3];
+      var r = parseInt(c.slice(1, 3), 16), g = parseInt(c.slice(3, 5), 16), b = parseInt(c.slice(5, 7), 16);
+      return "rgba(" + r + "," + g + "," + b + "," + alpha + ")";
+    }
+    var m = c.match(/rgba?\(([^)]+)\)/);
+    if (m) {
+      var p = m[1].split(",");
+      return "rgba(" + p[0].trim() + "," + p[1].trim() + "," + p[2].trim() + "," + alpha + ")";
+    }
+    return c;
+  }
+  function yearTick(m) {
+    var y = m / 12;
+    return (Math.abs(y - Math.round(y)) < 0.05 ? Math.round(y) : y.toFixed(1)) + "년";
+  }
+
+  function updateChart(core, proj) {
+    if (!ctx) return;
+    var horizon;
+    if (proj.reached === 0) horizon = 120;
+    else if (proj.reached > 0) horizon = clamp(proj.reached, 12, MAX_MONTHS);
+    else horizon = MAX_MONTHS;
+
+    chartData = {
+      asset: proj.balAt.slice(0, horizon + 1),
+      principal: proj.prinAt.slice(0, horizon + 1),
+      target: core.needSeed,
+      horizon: horizon,
+      reached: proj.reached
+    };
+    chartHover = -1;
+
+    if (proj.reached === 0) chartBadge.textContent = "이미 달성 · 향후 10년 투영";
+    else if (proj.reached > 0) chartBadge.textContent = fmtPeriod(proj.reached) + " 뒤 도달";
+    else chartBadge.textContent = "50년 내 미도달";
+
+    var assume = "가정: 주가 상승률 연 " + fmtPct(state.growthPct, 1) + ", 배당수익률 연 " + fmtPct(state.yieldPct, 1) + ", 재투자 " + (state.reinvest ? "ON" : "OFF") + ". 세금·수수료·환율 변동 미반영.";
+    if (proj.reached === 0) {
+      chartNote.innerHTML = readyChartText("이미 목표 시드 이상을 보유 중이에요. 위 곡선은 현재 시드와 월 적립금이 그대로 이어질 때의 향후 10년 예상 자산이에요. " + assume);
+    } else if (proj.reached > 0) {
+      chartNote.innerHTML = readyChartText(assume + " 도달 시점은 예상 자산이 목표 시드(점선)를 처음 넘는 달이에요.");
+    } else {
+      chartNote.innerHTML = readyChartText("현재 조건으론 50년 안에 목표 시드에 도달하지 못해요. 월 적립금이나 배당수익률을 높여 다시 계산해 보세요. " + assume);
+    }
+    drawChart();
+  }
+  function readyChartText(text) { return text; }
+
+  function drawChart() {
+    if (!chartData || !ctx) return;
+    var rect = canvas.getBoundingClientRect();
+    var cssW = Math.max(240, Math.round(rect.width));
+    var cssH = Math.max(180, Math.round(rect.height));
+    var dpr = Math.min(3, window.devicePixelRatio || 1);
+    var pw = Math.round(cssW * dpr), ph = Math.round(cssH * dpr);
+    if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    var colors = {
+      line: cssVar("--line") || "#e5e7eb",
+      muted: cssVar("--muted") || "#5b6472",
+      ink: cssVar("--ink") || "#111827",
+      card: cssVar("--card") || "#ffffff",
+      accent: cssVar("--accent") || "#2563eb",
+      good: cssVar("--good") || "#059669",
+      warn: cssVar("--warn") || "#d97706"
+    };
+    var fontFamily = 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+
+    var n = chartData.asset.length; // horizon + 1
+    var horizon = chartData.horizon;
+    var pad = { l: cssW < 380 ? 44 : 52, r: 10, t: 14, b: 24 };
+    var plotW = Math.max(10, cssW - pad.l - pad.r);
+    var plotH = Math.max(10, cssH - pad.t - pad.b);
+
+    var maxV = 0;
+    var minV = 0;
+    for (var i = 0; i < n; i++) {
+      if (chartData.asset[i] > maxV) maxV = chartData.asset[i];
+      if (chartData.principal[i] > maxV) maxV = chartData.principal[i];
+    }
+    if (chartData.target > maxV) maxV = chartData.target;
+    if (!(maxV > 0)) maxV = 100;
+    maxV = maxV * 1.06;
+
+    var rawStep = maxV / 4;
+    var mag = Math.pow(10, Math.floor(Math.log(rawStep) / Math.LN10));
+    var norm = rawStep / mag;
+    var step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+    var yMax = Math.ceil(maxV / step) * step;
+    if (yMax <= 0) yMax = step;
+    chartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n };
+
+    function xAt(idx) { return pad.l + (idx / horizon) * plotW; }
+    function yAt(v) { return pad.t + (yMax - v) / yMax * plotH; }
+
+    // Y 눈금
+    ctx.font = "11px " + fontFamily;
+    ctx.lineWidth = 1;
+    for (var gv = 0; gv <= yMax + step * 0.001; gv += step) {
+      var gy = Math.round(yAt(gv)) + 0.5;
+      ctx.strokeStyle = colors.line;
+      ctx.beginPath();
+      ctx.moveTo(pad.l, gy);
+      ctx.lineTo(pad.l + plotW, gy);
+      ctx.stroke();
+      ctx.fillStyle = colors.muted;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fmtAxis(gv), pad.l - 6, gy);
+    }
+
+    // X 눈금
+    ctx.textBaseline = "top";
+    ctx.fillStyle = colors.muted;
+    ctx.textAlign = "left";
+    var tickCount = cssW < 400 ? 4 : 5;
+    var prevRight = -1e9;
+    for (var lt = 0; lt < tickCount; lt++) {
+      var lm = Math.round(lt * horizon / (tickCount - 1));
+      var label = horizon < 24 ? (lm === 0 ? "지금" : lm + "개월") : yearTick(lm);
+      var lx = xAt(lm);
+      var tw = ctx.measureText(label).width;
+      var align = lt === 0 ? "left" : (lt === tickCount - 1 ? "right" : "center");
+      var leftEdge = align === "left" ? lx - 1 : (align === "right" ? lx - tw : lx - tw / 2);
+      leftEdge = Math.max(pad.l, Math.min(leftEdge, pad.l + plotW - tw));
+      if (leftEdge < prevRight + 8 && lt !== 0) continue;
+      ctx.fillText(label, leftEdge, pad.t + plotH + 8);
+      prevRight = leftEdge + tw;
+    }
+
+    // 예상 자산 아래 옅은 채움
+    var grad = ctx.createLinearGradient(0, pad.t, 0, pad.t + plotH);
+    grad.addColorStop(0, hexToRgba(colors.accent, 0.16));
+    grad.addColorStop(1, hexToRgba(colors.accent, 0.01));
+    ctx.beginPath();
+    ctx.moveTo(xAt(0), pad.t + plotH);
+    for (var ai = 0; ai < n; ai++) ctx.lineTo(xAt(ai), yAt(chartData.asset[ai]));
+    ctx.lineTo(xAt(horizon), pad.t + plotH);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    // 목표 시드 점선 수평선
+    var ty = Math.round(yAt(chartData.target)) + 0.5;
+    ctx.save();
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = colors.warn;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, ty);
+    ctx.lineTo(pad.l + plotW, ty);
+    ctx.stroke();
+    ctx.restore();
+
+    function roundRectPath(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+    function drawLabelPill(text, x, align, top, fg) {
+      ctx.font = "700 10.5px " + fontFamily;
+      var tw = ctx.measureText(text).width;
+      var h = 15, padX = 4;
+      var left = align === "right" ? x - tw - padX * 2 : x;
+      roundRectPath(left, top, tw + padX * 2, h, 4);
+      ctx.save();
+      ctx.globalAlpha = 0.9;
+      ctx.fillStyle = colors.card;
+      ctx.fill();
+      ctx.restore();
+      ctx.fillStyle = fg;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, left + padX, top + h / 2 + 0.5);
+    }
+
+    // 투자 원금 곡선
+    ctx.beginPath();
+    for (var pi = 0; pi < n; pi++) {
+      var px = xAt(pi), py = yAt(chartData.principal[pi]);
+      if (pi === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    ctx.strokeStyle = colors.good;
+    ctx.stroke();
+
+    // 예상 자산 곡선
+    ctx.beginPath();
+    for (var si = 0; si < n; si++) {
+      var sx = xAt(si), sy = yAt(chartData.asset[si]);
+      if (si === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    }
+    ctx.lineWidth = 2.6;
+    ctx.strokeStyle = colors.accent;
+    ctx.stroke();
+
+    // 도달 지점 표시
+    var reachOnLeft = false;
+    if (chartData.reached > 0 && chartData.reached <= horizon) {
+      var rx = Math.round(xAt(chartData.reached)) + 0.5;
+      ctx.save();
+      ctx.setLineDash([3, 3]);
+      ctx.strokeStyle = colors.muted;
+      ctx.globalAlpha = 0.6;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(rx, pad.t);
+      ctx.lineTo(rx, pad.t + plotH);
+      ctx.stroke();
+      ctx.restore();
+      var ry = yAt(chartData.asset[chartData.reached]);
+      ctx.beginPath();
+      ctx.arc(rx, ry, 4.5, 0, Math.PI * 2);
+      ctx.fillStyle = colors.card;
+      ctx.fill();
+      ctx.lineWidth = 2.4;
+      ctx.strokeStyle = colors.accent;
+      ctx.stroke();
+      // 라벨 (도달선 왼쪽 공간이 있으면 왼쪽에, 없으면 오른쪽에)
+      var reachLabel = "도달 " + fmtPeriod(chartData.reached);
+      ctx.font = "700 10.5px " + fontFamily;
+      var rw = ctx.measureText(reachLabel).width + 8;
+      if (rx - 6 - rw >= pad.l + 2) {
+        drawLabelPill(reachLabel, rx - 6, "right", pad.t, colors.accent);
+        reachOnLeft = true;
+      } else {
+        drawLabelPill(reachLabel, Math.min(rx + 6, pad.l + plotW - rw), "left", pad.t, colors.accent);
+      }
+    }
+
+    // 목표 시드 라벨 (도달 라벨 반대편에 표시, 점선 위 공간이 없으면 아래에)
+    var targetLabel = "목표 " + fmtMan(chartData.target);
+    ctx.font = "700 10.5px " + fontFamily;
+    var tlw = ctx.measureText(targetLabel).width + 8;
+    var tAlign = reachOnLeft ? "left" : "right";
+    var tx = tAlign === "left" ? pad.l + 2 : pad.l + plotW - 2;
+    var tTop = (ty - 4 - 15 >= pad.t) ? ty - 19 : ty + 4;
+    drawLabelPill(targetLabel, tx, tAlign, tTop, colors.warn);
+
+    // 호버 표시
+    if (chartHover >= 0 && chartHover < n) {
+      var hx = Math.round(xAt(chartHover)) + 0.5;
+      ctx.save();
+      ctx.strokeStyle = colors.muted;
+      ctx.globalAlpha = 0.55;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(hx, pad.t);
+      ctx.lineTo(hx, pad.t + plotH);
+      ctx.stroke();
+      ctx.restore();
+      var pts = [
+        { v: chartData.asset[chartHover], c: colors.accent, r: 4.2 },
+        { v: chartData.principal[chartHover], c: colors.good, r: 3.4 }
+      ];
+      for (var hi = 0; hi < pts.length; hi++) {
+        ctx.beginPath();
+        ctx.arc(xAt(chartHover), yAt(pts[hi].v), pts[hi].r, 0, Math.PI * 2);
+        ctx.fillStyle = colors.card;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = pts[hi].c;
+        ctx.stroke();
+      }
+      showTip(chartHover, xAt(chartHover));
+    } else {
+      chartTooltip.hidden = true;
+    }
+  }
+
+  function showTip(idx, xPx) {
+    var m = idx;
+    var asset = chartData.asset[idx], principal = chartData.principal[idx], target = chartData.target;
+    var pct = target > 0 ? (asset / target) * 100 : 100;
+    var html = "";
+    html += '<div class="tt-date">' + (m === 0 ? "지금" : fmtPeriod(m) + " 뒤") + '</div>';
+    html += '<div class="tt-sub">' + dateAfterMonths(m) + '</div>';
+    html += '<div class="tt-row"><i class="tt-sw" style="background:' + cssVar("--accent") + '"></i><span class="tt-k">예상 자산</span><b>' + fmtMan(asset) + '</b></div>';
+    html += '<div class="tt-row"><i class="tt-sw" style="background:' + cssVar("--good") + '"></i><span class="tt-k">누적 투자 원금</span><b>' + fmtMan(principal) + '</b></div>';
+    html += '<div class="tt-row"><i class="tt-sw dash"></i><span class="tt-k">목표 시드</span><b>' + fmtMan(target) + '</b></div>';
+    html += '<div class="tt-row tt-inv"><span class="tt-k">목표 달성률</span><b>' + (pct >= 100 ? Math.round(pct) : pct.toFixed(1)) + '%</b></div>';
+    chartTooltip.innerHTML = html;
+    chartTooltip.hidden = false;
+    var wrapW = chartWrap.clientWidth;
+    var tw = chartTooltip.offsetWidth || 200;
+    var left = xPx + 12;
+    if (left + tw > wrapW - 4) left = xPx - tw - 12;
+    if (left < 4) left = 4;
+    chartTooltip.style.left = Math.round(left) + "px";
+    chartTooltip.style.top = "8px";
+  }
+
+  function indexFromPointer(e) {
+    var rect = canvas.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var frac = (x - chartGeom.padL) / chartGeom.plotW;
+    frac = clamp(frac, 0, 1);
+    return Math.round(frac * chartData.horizon);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindNum(el, key, lo, hi) {
+    el.addEventListener("input", function () {
+      var v = readNum(el);
+      if (v === null) return;
+      state[key] = clamp(v, lo, hi);
+      saveState();
+      render();
+    });
+  }
+  function bindRange(el, key, lo, hi) {
+    el.addEventListener("input", function () {
+      state[key] = clamp(Number(el.value), lo, hi);
+      saveState();
+      render();
+    });
+  }
+  function bindChips(rowId, handler) {
+    var btns = document.querySelectorAll("#" + rowId + " .chip");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener("click", function () {
+        handler(Number(this.getAttribute("data-val")));
+      });
+    }
+  }
+
+  bindNum(goalInput, "goal", 0, 5000);
+  bindRange(goalRange, "goal", 0, 5000);
+  bindNum(yieldInput, "yieldPct", 0.1, 30);
+  bindRange(yieldRange, "yieldPct", 0.1, 30);
+  bindNum(seedInput, "seed", 0, 100000);
+  bindRange(seedRange, "seed", 0, 100000);
+  bindNum(monthlyInput, "monthly", 0, 10000);
+  bindRange(monthlyRange, "monthly", 0, 10000);
+  bindNum(growthInput, "growthPct", -20, 40);
+  bindRange(growthRange, "growthPct", -20, 40);
+
+  bindChips("goalChips", function (v) { state.goal = v; saveState(); render(); });
+  bindChips("yieldChips", function (v) { state.yieldPct = v; saveState(); render(); });
+
+  var taxBtns = document.querySelectorAll("#taxChips button");
+  for (var ti = 0; ti < taxBtns.length; ti++) {
+    taxBtns[ti].addEventListener("click", function () {
+      state.taxMode = this.getAttribute("data-mode");
+      saveState();
+      render();
+    });
+  }
+  var reBtns = document.querySelectorAll("#reinvestChips button");
+  for (var ri = 0; ri < reBtns.length; ri++) {
+    reBtns[ri].addEventListener("click", function () {
+      state.reinvest = this.getAttribute("data-on") === "1";
+      saveState();
+      render();
+    });
+  }
+
+  if (canvas && ctx) {
+    canvas.addEventListener("pointerdown", function (e) {
+      if (!chartData) return;
+      chartHover = indexFromPointer(e);
+      drawChart();
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      if (!chartData) return;
+      if (e.pointerType === "mouse" || e.buttons > 0) {
+        var idx = indexFromPointer(e);
+        if (idx !== chartHover) { chartHover = idx; drawChart(); }
+      }
+    });
+    canvas.addEventListener("pointerleave", function (e) {
+      if (e.pointerType === "mouse") { chartHover = -1; drawChart(); }
+    });
+    canvas.addEventListener("pointercancel", function () { chartHover = -1; drawChart(); });
+    window.addEventListener("resize", function () { if (chartData) drawChart(); });
+    if (typeof ResizeObserver !== "undefined") {
+      try {
+        var ro = new ResizeObserver(function () { if (chartData) drawChart(); });
+        ro.observe(chartWrap);
+      } catch (e) {}
+    }
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onScheme = function () { if (chartData) drawChart(); };
+      if (mq.addEventListener) mq.addEventListener("change", onScheme);
+      else if (mq.addListener) mq.addListener(onScheme);
+    }
+  }
+
+  loadState();
+  render();
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

@@ -12,6 +12,13 @@
 <meta charset="utf-8" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#2563eb" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="로냥랩" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="description" content="SCHD·QQQ·SGOV·005930.KS 등 실제 종목 티커를 넣으면 과거 주가와 배당 데이터로 포트폴리오 수익률, CAGR, 최대 낙폭(MDD), 배당 재투자 ON/OFF, 보수적·기본·낙관적 시나리오를 바로 계산해 차트로 보여 줍니다." />
 <meta name="keywords" content="포트폴리오 백테스트, 실제 종목 백테스트, SCHD 백테스트, QQQ 백테스트, 배당 재투자, 배당주 백테스트, ETF 백테스트, 최대 낙폭 MDD, CAGR, 적립식 투자 시뮬레이션, 시나리오 비교" />
 <meta name="robots" content="index, follow" />
@@ -506,6 +513,7 @@
   <nav class="top-tabs" aria-label="로냥랩 도구 메뉴">
     <a href="./index.html">배당·세금 계산기</a>
     <a href="./calendar.html">배당 캘린더</a>
+    <a href="./goal.html">목표 설계기</a>
     <a href="./backtest.html" aria-current="page">포트폴리오 백테스트</a>
     <a href="./cases.html">한도표·사례집</a>
     <a href="./guide.html">가이드·FAQ</a>
@@ -3988,6 +3996,13 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     init();
   }
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>

@@ -12,6 +12,13 @@
 <meta charset="utf-8" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#2563eb" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="로냥랩" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="description" content="배당·세금·건보료 계산기(2026)의 계산 원리를 쉽게 정리했습니다. 금융소득 2,000만 원 종합과세 기준, 6~45% 소득세율 구간, 비교과세, 국내 일반배당 10% 가산·공제, 직장·지역가입자 건강보험료와 피부양자, 자주 묻는 질문 8개와 공식 출처." />
 <meta name="keywords" content="배당금 세금 계산 원리, 금융소득 2000만원, 금융소득 종합과세, 비교과세, 배당가산 그로스업, 배당세액공제, 2026 소득세율, 건보료 보수외소득, 지역가입자 1000만원, 피부양자 2000만원, 배당 FAQ" />
 <meta name="robots" content="index, follow" />
@@ -219,6 +226,7 @@
   <nav class="top-tabs" aria-label="로냥랩 도구 메뉴">
     <a href="./index.html">배당·세금 계산기</a>
     <a href="./calendar.html">배당 캘린더</a>
+    <a href="./goal.html">목표 설계기</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./cases.html">한도표·사례집</a>
     <a href="./guide.html" aria-current="page">가이드·FAQ</a>
@@ -507,5 +515,12 @@
     <div class="footer-note">로냥랩 (ronyanglab.com) · 로냥이 파이어 계산기 · 기준일 2026-12-23</div>
   </footer>
 </div>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
 </body>
 </html>

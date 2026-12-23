@@ -12,6 +12,13 @@
 <meta charset="utf-8" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#2563eb" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="로냥랩" />
+<meta name="mobile-web-app-capable" content="yes" />
 <meta name="description" content="SCHD·JEPI·O·005930.KS 등 보유 종목과 수량을 넣으면 최근 1년 실제 배당 내역으로 1월~12월 예상 배당금을 세후·세전·원화로 계산해 월별 캘린더로 보여 줍니다. 월평균 배당과 금융소득 2,000만 원 한도 사용률도 한눈에 확인하세요." />
 <meta name="keywords" content="배당 캘린더, 월별 배당금 계산기, 배당금 캘린더, SCHD 배당, JEPI 배당, JEPQ 배당, 리얼티인컴 배당, 연간 배당 계산, 금융소득 2000만원, 배당 세후, 원화 환산, 배당락" />
 <meta name="robots" content="index, follow" />
@@ -514,6 +521,7 @@
   <nav class="top-tabs" aria-label="로냥랩 도구 메뉴">
     <a href="./index.html">배당·세금 계산기</a>
     <a href="./calendar.html" aria-current="page">배당 캘린더</a>
+    <a href="./goal.html">목표 설계기</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./cases.html">한도표·사례집</a>
     <a href="./guide.html">가이드·FAQ</a>
@@ -2403,6 +2411,13 @@
     init();
   }
 })();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
