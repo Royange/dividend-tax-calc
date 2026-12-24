@@ -1,5 +1,5 @@
 /*
- * 로냥랩 배당·세금 계산기 서비스워커 (PWA)
+ * 로냥랩 배당 연구소 서비스워커 (PWA)
  * ------------------------------------------------------------
  * 전략: Network-First
  *  - 온라인일 때는 항상 네트워크에서 최신 배포본을 먼저 받아옵니다.
@@ -7,7 +7,7 @@
  *  - 오프라인이거나 네트워크가 실패했을 때만 캐시를 반환합니다.
  *  - 외부 도메인(GA4, Cloudflare Worker 등)과 GET 외 요청은 가로채지 않고 그대로 통과시킵니다.
  */
-const CACHE_NAME = 'ronyanglab-shell-v8';
+const CACHE_NAME = 'ronyanglab-shell-v9';
 const OFFLINE_FALLBACK = './index.html';
 const PRECACHE_URLS = [
   './index.html',
@@ -79,7 +79,7 @@ self.addEventListener('fetch', (event) => {
         // 페이지 이동(navigation) 중 오프라인이면 index.html로 대체
         if (req.mode === 'navigate') {
           return caches.match(OFFLINE_FALLBACK).then((fallback) => fallback || new Response(
-            '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오프라인 · 로냥랩</title><body style="font-family:sans-serif;padding:24px"><h1>지금은 오프라인이에요</h1><p>인터넷에 연결된 뒤 다시 열어 주세요.</p></body>',
+            '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>오프라인 · 로냥랩 배당 연구소</title><body style="font-family:sans-serif;padding:24px"><h1>지금은 오프라인이에요</h1><p>인터넷에 연결된 뒤 다시 열어 주세요.</p></body>',
             { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
           ));
         }

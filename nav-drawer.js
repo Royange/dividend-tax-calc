@@ -1,5 +1,5 @@
 /*
- * 로냥랩 전체 카테고리 메뉴 드로어 (nav-drawer.js)
+ * 로냥랩 배당 연구소 전체 카테고리 메뉴 드로어 (nav-drawer.js)
  * ------------------------------------------------------------
  * 상단 탭(.top-tabs) 왼쪽에 ☰ 버튼을 붙이고, 누르면 왼쪽에서 슬라이드되는
  * 전체 메뉴 드로어를 엽니다.
@@ -9,7 +9,7 @@
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
  *  - 기존 CSS 변수(--card, --ink, --line, --accent, --accent-soft, --muted)만 사용
- *  - .rl-tabs-shell 바로 위에 슬림 브랜드 헤더(.rl-brand-bar: 로냥이 로고 + 로냥랩 연구소)를 꾸밈
+ *  - .rl-tabs-shell 바로 위에 슬림 브랜드 헤더(.rl-brand-bar: 로냥이 로고 + 로냥랩 배당 연구소)를 꾸밈
  */
 (function () {
   "use strict";
@@ -66,6 +66,7 @@
     "color:var(--muted,#74665b);white-space:nowrap}",
     ".rl-brand-tag{flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;",
     "color:var(--muted,#74665b);white-space:nowrap}",
+    "@media (max-width:374px){.rl-brand-sub{display:none}}",
     "@media (max-width:359px){.rl-brand-tag{display:none}}",
     "/* ☰ 버튼 + 탭 래퍼 */",
     ".rl-tabs-shell{display:flex;align-items:center;gap:8px;margin:0 0 12px;min-width:0;max-width:100%;box-sizing:border-box}",
@@ -181,7 +182,7 @@
     drawer.className = "rl-nav-drawer";
     drawer.setAttribute("role", "dialog");
     drawer.setAttribute("aria-modal", "true");
-    drawer.setAttribute("aria-label", "로냥랩 연구소 전체 메뉴");
+    drawer.setAttribute("aria-label", "로냥랩 배당 연구소 전체 메뉴");
     drawer.setAttribute("aria-hidden", "true");
     drawer.setAttribute("tabindex", "-1");
 
@@ -199,7 +200,7 @@
     brand.appendChild(brandLogo);
     var brandName = document.createElement("span");
     brandName.className = "rl-nav-brand-name";
-    brandName.textContent = "로냥랩 연구소";
+    brandName.textContent = "로냥랩 배당 연구소";
     brand.appendChild(brandName);
     head.appendChild(brand);
 
@@ -373,7 +374,7 @@
 
     var name = document.createElement("span");
     name.className = "rl-brand-name";
-    name.textContent = "로냥랩 연구소";
+    name.textContent = "로냥랩 배당 연구소";
     home.appendChild(name);
 
     var sub = document.createElement("span");
