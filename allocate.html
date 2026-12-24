@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=22" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=22" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=23" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=23" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -260,6 +260,20 @@
   .mini-field label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
   .mini-field .input-row input[type="number"] { height: 40px; font-size: 15px; }
   .fixed-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+
+  /* v23: 연금저축·IRP 납입 범위 토글 (세액공제 한도까지만 / 납입 최대한도까지) */
+  .acct-mode {
+    border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px; margin-bottom: 10px; background: var(--soft);
+  }
+  .acct-mode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .acct-mode-title { font-size: 13px; font-weight: 800; }
+  .acct-mode .seg button {
+    white-space: normal; line-height: 1.25; padding: 5px 6px; min-height: 46px;
+  }
+  .acct-mode .seg button small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; opacity: 0.85; }
+  .acct-mode .seg button.active small { opacity: 1; }
+  .acct-mode .hint { margin-top: 8px; }
 
   /* 자산군 비중 */
   .mix-row { padding: 10px 0 2px; border-top: 1px dashed var(--line); }
@@ -491,6 +505,48 @@
   .g-map ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.55; word-break: keep-all; }
   .g-map .sm-name { color: var(--muted); font-size: 11px; }
   .guide-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+  /* v23: 올해(1년 차) vs N년 누적 구분 (가이드 토글·요약 스트립·배치표 소제목) */
+  .g-view-seg { margin: 0 0 10px; }
+  .g-view-seg[hidden] { display: none; }
+  .g-view-seg button { white-space: normal; line-height: 1.25; padding: 5px 6px; min-height: 46px; }
+  .g-view-seg button small { display: block; margin-top: 2px; font-size: 10.5px; font-weight: 600; opacity: 0.85; }
+  .g-view-seg button.active small { opacity: 1; }
+  .g-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+  .g-scope[hidden] { display: none; }
+  .g-scope-item {
+    padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--bg); min-width: 0;
+  }
+  .g-scope-item .k { display: block; font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .g-scope-item .v {
+    display: block; margin-top: 2px; font-size: 15px; font-weight: 800; color: var(--ink);
+    font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.3;
+  }
+  .g-scope-item.active { border-color: var(--accent); background: var(--accent-soft); }
+  .g-scope-item.active .k, .g-scope-item.active .v { color: var(--accent-ink); }
+  .g-amt-sub {
+    margin: 0 0 5px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+    font-variant-numeric: tabular-nums; word-break: keep-all;
+  }
+  .g-amt-sub strong { color: var(--ink); font-weight: 800; }
+  .g-view-tag {
+    display: inline-block; padding: 1px 7px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; background: var(--card); color: var(--accent-ink);
+    border: 1px solid var(--line); white-space: nowrap;
+  }
+  .alloc-block-title {
+    margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--ink);
+    display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap;
+  }
+  .alloc-block-title .ab-tag {
+    font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+  }
+  .alloc-block-title.ab-cum .ab-tag { background: var(--soft); color: var(--ink); }
+  .alloc-block-title .ab-sub { font-size: 11px; font-weight: 600; color: var(--muted); word-break: keep-all; }
+  .alloc-sub-wrap { margin-top: 14px; }
+  .r-scope { font-size: 10.5px; font-weight: 700; color: var(--accent-ink); margin: 0 2px; white-space: nowrap; }
 
   /* v22: 항목별 절세 내역 */
   .sb-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
@@ -764,6 +820,18 @@
       </div>
     </div>
 
+    <div class="acct-mode" id="pensionModeBox">
+      <div class="acct-mode-head">
+        <span class="acct-mode-title">연금저축 · IRP 납입 범위</span>
+        <span class="fixed-note" id="pensionModePill">세액공제 한도까지만</span>
+      </div>
+      <div class="seg" id="pensionModeBtns" role="group" aria-label="연금저축·IRP 납입 범위">
+        <button type="button" data-val="credit" class="active">세액공제 한도까지만<small>연금저축 600 · 합산 900만 원</small></button>
+        <button type="button" data-val="max">납입 최대한도까지<small>연금저축 연 1,800 · IRP 900만 원</small></button>
+      </div>
+      <p class="hint" id="pensionModeHint"></p>
+    </div>
+
     <div class="acct-box" id="pensionBox">
       <div class="acct-head">
         <label class="chk-label" for="usePension"><input type="checkbox" id="usePension" checked /> 연금저축 사용</label>
@@ -929,8 +997,25 @@
       <span class="aew-warn-title" id="genEtfWarnTitle">💡 일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
       <p id="genEtfWarnDesc">국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세(15.4%)로 잡혀 금융소득종합과세(2,000만 원)·건보료에 합산돼요. 절세계좌 한도 초과분은 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)되는 미국 직투 ETF로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
     </div>
-    <div class="tbl-wrap">
-      <table>
+    <div class="tbl-wrap" id="allocY1Wrap" hidden>
+      <div class="alloc-block-title"><span class="ab-tag">올해(1년 차)</span><span>바로 넣을 금액</span><span class="ab-sub" id="allocY1Sub">초기 투자금 + 1년 차 월 적립</span></div>
+      <table aria-label="올해(1년 차) 계좌별 배치 금액">
+        <thead>
+          <tr>
+            <th>계좌</th>
+            <th>국내 상장 해외형 ETF</th>
+            <th>미국 직투</th>
+            <th>국내 고배당·리츠</th>
+            <th>안전자산·채권</th>
+            <th>합계</th>
+          </tr>
+        </thead>
+        <tbody id="allocTableBodyY1"></tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap" id="allocCumWrap">
+      <div class="alloc-block-title ab-cum"><span class="ab-tag">누적</span><span id="allocCumTitle">10년 누적 총액</span><span class="ab-sub" id="allocCumSub">초기 + 월 적립</span></div>
+      <table aria-label="N년 누적 계좌별 배치 금액">
         <thead>
           <tr>
             <th>계좌</th>
@@ -947,12 +1032,20 @@
     <ul class="reason-list" id="reasonList"></ul>
   </section>
 
-  <!-- ⑤-2 계좌별 실행 가이드 (v22) -->
+  <!-- ⑤-2 계좌별 실행 가이드 (v22 → v23: 올해(1년 차) / N년 누적 구분) -->
   <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
     <h2 class="card-title">
       <span class="guide-title">✅ 이렇게 배분해 보세요</span>
       <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
     </h2>
+    <div class="seg g-view-seg" id="guideViewBtns" role="group" aria-label="가이드 기준 선택" hidden>
+      <button type="button" data-val="year1" class="active">올해(1년 차) 바로<small>지금 넣을 금액</small></button>
+      <button type="button" data-val="cum">10년 누적<small>초기 + 월 적립 총액</small></button>
+    </div>
+    <div class="g-scope" id="guideScope" role="group" aria-label="올해와 누적 금액 요약" hidden>
+      <div class="g-scope-item" id="gScopeY1"><span class="k" id="gScopeY1K">올해(1년 차) 바로 넣을 금액</span><span class="v" id="gScopeY1Val">—</span></div>
+      <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 총액 (초기 + 월 적립)</span><span class="v" id="gScopeCumVal">—</span></div>
+    </div>
     <div id="guideBody"></div>
     <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
   </section>
@@ -997,7 +1090,7 @@
       <p><strong>연금저축 + IRP</strong> — 연 900만 원(연금저축 단독 600만 원) 세액공제. 총급여 5,500만 원 이하 16.5%(지방세 포함), 초과 13.2%. 운용 중 과세이연, 만 55세 이후 연금 수령 시 3.3~5.5% 연금소득세(55~69세 5.5% · 70~79세 4.4% · 80세 이상 3.3%). 사적연금 연 1,500만 원 초과 시 16.5% 분리과세 또는 종합과세 선택. IRP는 위험자산 70% 한도(안전자산 30% 이상). 연금저축 납입 합계는 연 1,800만 원까지이며, 세액공제 받지 않은 납입금은 원금 비과세·운용수익만 과세돼요.</p>
       <p><strong>일반계좌</strong> — 국내 배당·국내 상장 해외 ETF 15.4%(소득세 14% + 지방소득세 1.4%). 해외 직투 배당은 미국 현지 15% 선원천징수(국내 추가 0%, 단 연 금융소득 2,000만 원 초과 시 종합과세·건보료 대상). 직장가입자는 보수 외 소득 2,000만 원 초과분에 추가 건보료(8.1348%), 지역가입자는 금융소득 1,000만 원 초과 시 전액 합산.</p>
       <p><strong>국내 상장 해외 ETF vs 미국 직투</strong> — 국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세 15.4%로 잡혀 금융소득종합과세(연 2,000만 원)·건보료에 합산돼요. 미국 직투 ETF는 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)로 종합과세·건보료에 합산되지 않아요. 절세계좌 한도를 넘는 국내 상장 해외 ETF는 미국 직투로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
-      <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요. 월 추가 투자금은 매년 연초에 1년치(월 납입×12)를 넣는 것으로 단순화했고, 2년 차부터는 연간 절세계좌 한도(ISA 2,000만·연금저축 1,800만·IRP 900만)가 새로 생긴다고 봤어요.</p>
+      <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요. 월 추가 투자금은 매년 연초에 1년치(월 납입×12)를 넣는 것으로 단순화했고, 2년 차부터는 연간 절세계좌 한도(ISA 2,000만·연금저축 1,800만·IRP 900만)가 새로 생긴다고 봤어요. <strong>연금저축·IRP 납입 범위</strong>는 기본이 ‘세액공제 한도까지만’(연금저축 연 600만·합산 900만 원)이고, ‘납입 최대한도까지’를 고르면 세액공제 초과분도 연금저축 연 1,800만·IRP 연 900만 원까지 과세이연으로 채워요. 배치표와 가이드의 ‘올해(1년 차) 바로’ 금액은 초기 투자금과 1년 차 월 적립분만 합친 금액이고, ‘N년 누적’은 여기에 2년 차 이후 연간 한도로 담는 월 적립분까지 더한 금액이에요.</p>
       <p class="disclaimer" style="margin:0;">이 페이지는 참고용 시뮬레이션이며 실제 세액·건보료는 개인 상황(총급여·금융소득·가입 연차·인출 방식 등)에 따라 다릅니다. 세무·투자 자문이 아니에요. 최종 판단 전에는 국세청 홈택스·금융사 안내 또는 세무 전문가와 확인해 주세요. (기준일 2026-12-24)</p>
     </div>
   </section>
@@ -1104,7 +1197,9 @@
       usePension: true, pensionRoom: 600,
       useIrp: true, irpRoom: 300,
       mix: { a: 40, b: 20, c: 20, d: 20 },
-      subst: true
+      subst: true,
+      pensionMode: "credit",   // v23: "credit" = 세액공제 한도까지만(기본) | "max" = 납입 최대한도까지
+      guideView: "year1"       // v23: "year1" = 올해(1년 차) 바로 | "cum" = N년 누적
     };
   }
   var state = defaultState();
@@ -1130,6 +1225,8 @@
       if (typeof o.useIrp === "boolean") state.useIrp = o.useIrp;
       v = Number(o.irpRoom); if (isFinite(v) && v >= 0 && v <= 900) state.irpRoom = v;
       if (typeof o.subst === "boolean") state.subst = o.subst;
+      if (o.pensionMode === "credit" || o.pensionMode === "max") state.pensionMode = o.pensionMode;
+      if (o.guideView === "year1" || o.guideView === "cum") state.guideView = o.guideView;
       if (o.mix && typeof o.mix === "object") {
         var ks = ["a", "b", "c", "d"];
         for (var i = 0; i < 4; i++) {
@@ -1213,6 +1310,9 @@
   /* ---------- 추천 배분 (연도별 우선순위 그리디) ---------- */
   function computeResult(st, opts) {
     var substitute = (opts && typeof opts.substitute === "boolean") ? opts.substitute : !!st.subst;
+    // v23: 연금저축·IRP 납입 범위. 기본(credit)은 세액공제 한도까지만(연금저축 연 600만·합산 900만),
+    // max는 기존 v22처럼 세액공제 초과분까지 연금저축 연 1,800만·IRP 연 900만 원까지 납입.
+    var creditOnly = st.pensionMode !== "max";
     var salary = st.salary * 10000;
     var T = st.total * 10000;
     var y = st.yieldPct / 100;
@@ -1249,10 +1349,13 @@
       // 이 해에 들어오는 금액: 1년 차는 초기 투자금, 모든 해에 월 적립 연간분(월×12)
       var yr = { general: [0, 0, 0, 0], isa: [0, 0, 0, 0], pension: [0, 0, 0, 0], irp: [0, 0, 0, 0] };
       var yrMonthly = { general: [0, 0, 0, 0], isa: [0, 0, 0, 0], pension: [0, 0, 0, 0], irp: [0, 0, 0, 0] };
+      var yrSubstByAcct = { general: 0, isa: 0, pension: 0, irp: 0 };
 
       // 이 해의 연간 한도 (1년 차는 사용자가 남은 한도, 이후 해는 연간 최대 한도가 새로 생김)
+      // v23: 세액공제 한도까지만 모드에서는 연금저축 연 600만·IRP는 합산 900만 세액공제 안에서만 담는다.
       var isaRoomT = st.useIsa ? Math.max(0, Math.min(t === 1 ? st.isaAnnual * 10000 : ISA_ANNUAL_LIMIT, ISA_ANNUAL_LIMIT, remIsaTotal)) : 0;
-      var penRoomT = st.usePension ? Math.max(0, Math.min(t === 1 ? st.pensionRoom * 10000 : PENSION_ANNUAL_LIMIT, PENSION_ANNUAL_LIMIT)) : 0;
+      var penYearCap = creditOnly ? PENSION_CREDIT_LIMIT : PENSION_ANNUAL_LIMIT;
+      var penRoomT = st.usePension ? Math.max(0, Math.min(t === 1 ? st.pensionRoom * 10000 : penYearCap, penYearCap)) : 0;
       var irpRoomT = st.useIrp ? Math.max(0, Math.min(t === 1 ? st.irpRoom * 10000 : IRP_ANNUAL_LIMIT, IRP_ANNUAL_LIMIT)) : 0;
 
       // 1년 차: 초기 투자금 먼저, 이어서 그 해 월 적립분 → 같은 해 한도를 함께 씀
@@ -1319,13 +1422,17 @@
         var isaTarget = Math.min(Math.max(0, isaRoomT - sum4(yr.isa)), av());
         if (isaTarget > 0) allocTo("isa", [0, 2, 3], isaTarget);
 
-        // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연 — 연 1,800만까지)
-        var penExtra = Math.min(Math.max(0, penRoomT - sum4(yr.pension)), av());
-        if (penExtra > 0) allocTo("pension", [0, 2, 3], penExtra);
+        // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연 — 연 1,800만까지) · v23: 세액공제 한도까지만 모드에서는 건너뜀
+        if (!creditOnly) {
+          var penExtra = Math.min(Math.max(0, penRoomT - sum4(yr.pension)), av());
+          if (penExtra > 0) allocTo("pension", [0, 2, 3], penExtra);
+        }
 
-        // ⑤ IRP 추가 납입 (세액공제 초과 — 연 900만까지)
-        var irpExtra = Math.min(Math.max(0, irpRoomT - sum4(yr.irp)), av());
-        if (irpExtra > 0) fillIrp(irpExtra);
+        // ⑤ IRP 추가 납입 (세액공제 초과 — 연 900만까지) · v23: 세액공제 한도까지만 모드에서는 건너뜀
+        if (!creditOnly) {
+          var irpExtra = Math.min(Math.max(0, irpRoomT - sum4(yr.irp)), av());
+          if (irpExtra > 0) fillIrp(irpExtra);
+        }
 
         // ⑥ 나머지 일반계좌
         var genDomGot = [rem[0], 0, rem[2], rem[3]];
@@ -1349,6 +1456,7 @@
             convLeft -= tt;
             substTotal += tt;
             substByAcct[acct] += tt;
+            yrSubstByAcct[acct] += tt;
             return tt;
           };
           // ① 연금저축 세액공제 한도 (연 600만 원)
@@ -1357,9 +1465,11 @@
           // ③ 중개형 ISA (연 2,000만 · 총 1억)
           var cv3 = Math.min(Math.max(0, isaRoomT - sum4(yr.isa)), convLeft);
           if (cv3 > 0) convTo("isa", cv3);
-          // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연)
-          var cv4 = Math.min(Math.max(0, penRoomT - sum4(yr.pension)), convLeft);
-          if (cv4 > 0) convTo("pension", cv4);
+          // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연) · v23: 세액공제 한도까지만 모드에서는 건너뜀
+          if (!creditOnly) {
+            var cv4 = Math.min(Math.max(0, penRoomT - sum4(yr.pension)), convLeft);
+            if (cv4 > 0) convTo("pension", cv4);
+          }
           // IRP는 안전자산 30% 이상 의무가 있어 국내 상장 주식형 대체 ETF만으로는 채우지 않는다.
         }
       }
@@ -1422,7 +1532,7 @@
 
       yearly.push({
         t: t, cash: (t === 1 ? T : 0) + M, monthlyCash: M,
-        alloc: yr, monthlyAlloc: yrMonthly,
+        alloc: yr, monthlyAlloc: yrMonthly, substByAcct: yrSubstByAcct,
         cumGenDom: cumGenDom, cumGenUs: cumGenUs, cumIsa: cumIsa, cumPension: cumPension, cumIrp: cumIrp,
         genDomDiv: gDomDiv, genUsDiv: gUsDiv, genTaxTotal: gTax.taxTotal, genNhis: gNhis,
         genComprehensive: gTax.comprehensive, creditBase: creditBaseOf(sum4(yr.pension), sum4(yr.irp)),
@@ -1487,6 +1597,12 @@
     return {
       input: { salary: salary, T: T, y: y, N: N, M: M, monthlyMan: monthlyMan },
       mixW: w, cls: cls, alloc: alloc, monthlyAlloc: monthlyAlloc,
+      // v23: 연금 납입 범위·연도별 배치(올해 1년 차 분리 표시용)
+      creditOnly: creditOnly, pensionMode: creditOnly ? "credit" : "max",
+      yearly: yearly,
+      year1Alloc: yearly.length ? yearly[0].alloc : alloc,
+      year1SubstByAcct: yearly.length ? yearly[0].substByAcct : substByAcct,
+      year1Total: yearly.length ? (sum4(yearly[0].alloc.general) + sum4(yearly[0].alloc.isa) + sum4(yearly[0].alloc.pension) + sum4(yearly[0].alloc.irp)) : 0,
       isaAmt: isaAmt, pensionAmt: pensionAmt, irpAmt: irpAmt,
       gen: gen, nhis: nhis, isaCumDiv: isaCumDiv, isaTerms: isaTerms,
       isaExempt: isaExempt, isaTax: isaTax, creditBaseAmt: creditBaseAmt,
@@ -1511,8 +1627,7 @@
       domesticAvailN: (T + M * N) - alloc.general[1],
       isaItemN: isaItemN, penItemN: penItemN, cfPenTaxSaving: cfPenTaxSaving, cfPenNhisSaving: cfPenNhisSaving,
       cfIsaTax: cfIsaTax, cfIsaNhis: cfIsaNhis, cfAllTax: cfAllTax, cfAllNhis: cfAllNhis,
-      statusQuoBurdenN: statusQuoBurdenN,
-      yearly: yearly
+      statusQuoBurdenN: statusQuoBurdenN
     };
   }
 
@@ -1737,6 +1852,13 @@
   var genEtfWarn = $("genEtfWarn"), genEtfWarnTitle = $("genEtfWarnTitle");
   var allocTableSub = $("allocTableSub");
   var allocTableBody = $("allocTableBody"), reasonList = $("reasonList");
+  // v23: 올해(1년 차) vs N년 누적 표시 요소 · 연금 납입 범위 토글
+  var allocTableBodyY1 = $("allocTableBodyY1"), allocY1Wrap = $("allocY1Wrap"), allocCumWrap = $("allocCumWrap");
+  var allocCumTitle = $("allocCumTitle"), allocCumSub = $("allocCumSub");
+  var pensionModeBtns = $("pensionModeBtns"), pensionModePill = $("pensionModePill"), pensionModeHint = $("pensionModeHint");
+  var guideViewBtns = $("guideViewBtns"), guideScope = $("guideScope");
+  var gScopeY1 = $("gScopeY1"), gScopeCum = $("gScopeCum"), gScopeY1Val = $("gScopeY1Val"), gScopeCumVal = $("gScopeCumVal");
+  var gScopeY1K = $("gScopeY1K"), gScopeCumK = $("gScopeCumK");
   var cmpTableBody = $("cmpTableBody"), chartNote = $("chartNote"), chartBadge = $("chartBadge");
   var chartWrap = $("chartWrap"), canvas = $("allocChart");
   var resultPill = $("resultPill");
@@ -1819,12 +1941,32 @@
     creditRatePill.textContent = rate > 0 ? "세액공제 " + (rate * 100).toFixed(1) + "%" : "세액공제 없음 (과세이연만)";
     creditRatePill.classList.toggle("warn", rate <= 0);
 
+    // v23: 연금저축·IRP 납입 범위 토글
+    var creditOnly = state.pensionMode !== "max";
+    if (pensionModeBtns) {
+      var pmb = pensionModeBtns.querySelectorAll("button");
+      for (var pm = 0; pm < pmb.length; pm++) {
+        var pv = pmb[pm].getAttribute("data-val");
+        pmb[pm].classList.toggle("active", pv === (creditOnly ? "credit" : "max"));
+        pmb[pm].setAttribute("aria-pressed", pv === (creditOnly ? "credit" : "max") ? "true" : "false");
+      }
+    }
+    if (pensionModePill) pensionModePill.textContent = creditOnly ? "세액공제 한도까지만" : "납입 최대한도까지";
+    if (pensionModeHint) {
+      pensionModeHint.innerHTML = creditOnly
+        ? "지금은 <strong>세액공제 한도까지만</strong> — 연금저축 연 600만 원 · IRP와 합산 900만 원까지만 담고, 남는 금액은 ISA 한도 → 일반계좌로 보내요. 세액공제 혜택만 챙기고 유동성을 지키는 기본 설정이에요."
+        : "지금은 <strong>납입 최대한도까지</strong> — 세액공제 한도(연금저축 600만 · 합산 900만 원)를 넘는 금액도 연금저축 연 1,800만 · IRP 연 900만 원까지 과세이연으로 채워요. 600만 원 초과분은 세액공제 없이 과세이연만 돼요.";
+    }
+
     var isaRoom = state.useIsa ? Math.min(state.isaAnnual, state.isaTotal) : 0;
     var penRoom = state.usePension ? state.pensionRoom : 0;
     var irpRoom = state.useIrp ? state.irpRoom : 0;
-    capacityHint.textContent = "절세계좌 사용 가능 한도: ISA " + isaRoom.toLocaleString("ko-KR") + "만 + 연금저축 " +
-      penRoom.toLocaleString("ko-KR") + "만 + IRP " + irpRoom.toLocaleString("ko-KR") + "만 = " +
-      (isaRoom + penRoom + irpRoom).toLocaleString("ko-KR") + "만 원";
+    // v23: 사용 가능 한도도 실제 적용 한도(납입 범위)로 표시
+    var penEff = creditOnly ? Math.min(penRoom, PENSION_CREDIT_LIMIT / 10000) : penRoom;
+    var irpEff = creditOnly ? Math.min(irpRoom, Math.max(0, COMBINED_CREDIT_LIMIT / 10000 - penEff)) : irpRoom;
+    capacityHint.textContent = "올해(1년 차) 절세계좌 사용 가능 한도 · " + (creditOnly ? "세액공제 한도까지만" : "납입 최대한도까지") +
+      ": ISA " + isaRoom.toLocaleString("ko-KR") + "만 + 연금저축 " + penEff.toLocaleString("ko-KR") + "만 + IRP " +
+      irpEff.toLocaleString("ko-KR") + "만 = " + (isaRoom + penEff + irpEff).toLocaleString("ko-KR") + "만 원";
   }
 
   /* ---------- 결과 렌더 ---------- */
@@ -1869,9 +2011,12 @@
       var creditOrder = r.cRate > 0
         ? "연 600만 원까지 세액공제 " + fmtManNum(PENSION_CREDIT_LIMIT * r.cRate) + "만 원(" + (r.cRate * 100).toFixed(1) + "%)"
         : "총급여 0원 → 세액공제 없음, 과세이연만";
+      var orderSteps = r.creditOnly
+        ? "① 연금저축 (" + creditOrder + ") → ② IRP (연금저축과 합산 900만 원까지 · 안전자산 30% 이상) → ③ 중개형 ISA (연 2,000만·총 1억, 비과세 200/400만) → ④ 남는 금액 일반계좌 (세액공제 한도까지만 — 초과 납입 안 함)"
+        : "① 연금저축 (" + creditOrder + ") → ② IRP (연금저축과 합산 900만 원, 안전자산 30% 이상) → ③ 중개형 ISA (연 2,000만·총 1억, 비과세 200/400만) → ④ 연금저축 추가 납입 (과세이연, 연 1,800만까지) → ⑤ IRP 추가 납입 (연 900만까지) → ⑥ 남는 금액 일반계좌";
       monthlyGuide.hidden = false;
-      monthlyGuide.innerHTML = "<strong>월 적립 추천 순서 — 연간 절세계좌 한도부터</strong>" +
-        '<span class="mg-order">① 연금저축 (' + creditOrder + ') → ② IRP (연금저축과 합산 900만 원, 안전자산 30% 이상) → ③ 중개형 ISA (연 2,000만·총 1억, 비과세 200/400만) → ④ 연금저축 추가 납입 (과세이연, 연 1,800만까지) → ⑤ IRP 추가 납입 (연 900만까지) → ⑥ 남는 금액 일반계좌</span>' +
+      monthlyGuide.innerHTML = "<strong>월 적립 추천 순서 — " + (r.creditOnly ? "세액공제 한도까지만" : "납입 최대한도까지") + "</strong>" +
+        '<span class="mg-order">' + orderSteps + '</span>' +
         '<span class="mg-now">이 조건에서 월 적립금만 보면 ' + N + '년간 <strong>연금저축 ' + mPen + '만 원 · IRP ' + mIrp + '만 원 · 중개형 ISA ' + mIsa + '만 원 · 일반계좌 ' + mGen + '만 원</strong>에 배치돼요.</span>';
     } else {
       monthlySummary.innerHTML = "월 적립 반영 시 " + N + "년 총 투자금 <strong>" + fmtMan(r.totalInvestedN) + "</strong> (초기 " + fmtMan(r.input.T) + " · 월 적립 0원)";
@@ -1948,6 +2093,7 @@
       fmtWon(Math.max(0, r.isaCumDiv - r.isaExempt)) + " × 9.9% = " + fmtWon(r.isaTax) + "</p>";
 
     html += '<p class="calc-line"><strong>3. 연금저축 + IRP</strong> — 납입 ' + fmtWon(r.pensionAmt) + " + " + fmtWon(r.irpAmt) +
+      " (" + (r.creditOnly ? "세액공제 한도까지만" : "납입 최대한도까지") + ")" +
       " · 세액공제 대상 " + fmtWon(r.creditBaseAmt) + " × " + (r.cRate * 100).toFixed(1) + "% = " + fmtWon(r.credit) +
       " · " + N + "년 누적 배당 " + fmtWon(r.pensionDivCum) + " → 만기·55세 이후 연금소득세 5.5% × (" + fmtWon(r.creditBaseAmt) + " + " +
       fmtWon(r.pensionDivCum) + ") = " + fmtWon(r.pensionTax) + "</p>";
@@ -1970,47 +2116,64 @@
   function renderTable(r) {
     var mm = r.input.monthlyMan;
     var N = r.input.N;
-    if (allocTableSub) allocTableSub.textContent = mm > 0 ? "만 원 · " + N + "년 누적(초기+월 적립)" : "금액 단위: 만 원";
+    var creditOnly = r.creditOnly;
+    if (allocTableSub) allocTableSub.textContent = mm > 0 ? "만 원 · 올해(1년 차) + " + N + "년 누적 구분" : "만 원 · 월 적립 0원";
 
     // 일반계좌에 국내 상장 해외주식형 ETF(A)가 남으면 미국 직투 전환 경고 배너
     var genA = r.alloc.general[0];
     if (genA > 0.5) {
-      genEtfWarnTitle.textContent = "💡 일반계좌에 남은 국내 상장 해외 ETF " + fmtManNum(genA) + "만 원 → 미국 직투 전환을 고려해 보세요";
+      genEtfWarnTitle.textContent = "💡 일반계좌에 남은 국내 상장 해외 ETF " + fmtManNum(genA) + "만 원 (" + N + "년 누적) → 미국 직투 전환을 고려해 보세요";
       genEtfWarn.hidden = false;
     } else {
       genEtfWarn.hidden = true;
     }
 
-    var html = "";
-    var totalAll = 0;
-    for (var a = 0; a < ACCOUNTS.length; a++) {
-      var key = ACCOUNTS[a].key;
-      var arr = r.alloc[key];
-      var rowSum = sum4(arr);
-      totalAll += rowSum;
-      var cls = "row" + (rowSum <= 0 ? " zero-row" : "");
-      html += '<tr class="' + cls + '"><td>' + ACCOUNTS[a].name + "</td>";
-      for (var c = 0; c < 4; c++) html += "<td>" + fmtManNum(arr[c]) + "</td>";
-      html += "<td>" + fmtManNum(rowSum) + "</td></tr>";
+    function rowsHtml(allocObj) {
+      var h = "", totalAll = 0;
+      for (var a = 0; a < ACCOUNTS.length; a++) {
+        var arr = allocObj[ACCOUNTS[a].key];
+        var rowSum = sum4(arr);
+        totalAll += rowSum;
+        var cls = "row" + (rowSum <= 0 ? " zero-row" : "");
+        h += '<tr class="' + cls + '"><td>' + ACCOUNTS[a].name + "</td>";
+        for (var c = 0; c < 4; c++) h += "<td>" + fmtManNum(arr[c]) + "</td>";
+        h += "<td>" + fmtManNum(rowSum) + "</td></tr>";
+      }
+      h += '<tr class="total-row"><td>합계</td>';
+      var colTot = [0, 0, 0, 0];
+      for (var k = 0; k < ACCOUNTS.length; k++) {
+        var ar = allocObj[ACCOUNTS[k].key];
+        for (var j = 0; j < 4; j++) colTot[j] += ar[j];
+      }
+      for (var j2 = 0; j2 < 4; j2++) h += "<td>" + fmtManNum(colTot[j2]) + "</td>";
+      h += "<td>" + fmtManNum(totalAll) + "</td></tr>";
+      return h;
     }
-    html += '<tr class="total-row"><td>합계</td>';
-    var colTot = [0, 0, 0, 0];
-    for (var k = 0; k < ACCOUNTS.length; k++) {
-      var ar = r.alloc[ACCOUNTS[k].key];
-      for (var j = 0; j < 4; j++) colTot[j] += ar[j];
-    }
-    for (var j2 = 0; j2 < 4; j2++) html += "<td>" + fmtManNum(colTot[j2]) + "</td>";
-    html += "<td>" + fmtManNum(totalAll) + "</td></tr>";
-    allocTableBody.innerHTML = html;
 
-    // 이유 한 줄
+    allocTableBody.innerHTML = rowsHtml(r.alloc);
+    // v23: 월 적립이 있으면 '올해(1년 차) 바로' 배치표를 누적 배치표와 분리해 함께 보여준다.
+    if (mm > 0 && r.year1Alloc) {
+      allocY1Wrap.hidden = false;
+      allocTableBodyY1.innerHTML = rowsHtml(r.year1Alloc);
+      allocCumWrap.classList.add("alloc-sub-wrap");
+      allocCumTitle.textContent = N + "년 누적 총액";
+      allocCumSub.textContent = "초기 + 월 적립";
+    } else {
+      allocY1Wrap.hidden = true;
+      allocCumWrap.classList.remove("alloc-sub-wrap");
+      allocCumTitle.textContent = "올해(1년 차) = " + N + "년 누적 총액";
+      allocCumSub.textContent = "월 적립 0원";
+    }
+
+    // 이유 한 줄 (금액은 모두 N년 누적 기준)
+    var scopeTag = ' <span class="r-scope">' + N + "년 누적</span>";
     var reasons = [];
     var genTot = sum4(r.alloc.general);
     var genA2 = r.alloc.general[0];
     var genOther = r.alloc.general[2] + r.alloc.general[3];
     var genDom = r.alloc.general[0] + r.alloc.general[2] + r.alloc.general[3];
     var genUs = r.alloc.general[1];
-    var genReason = "<strong>일반계좌</strong> — ";
+    var genReason = "<strong>일반계좌</strong>" + scopeTag + " — ";
     if (genTot <= 0) {
       genReason += "배치 없음. 모든 금액이 절세계좌에 들어갔어요.";
     } else {
@@ -2029,13 +2192,16 @@
 
     // v22: 체크 ON인데 배치액이 0원인 경우를 "사용 안 함"으로 잘못 쓰지 않도록 실제 상태별로 분기
     var isaRoomWon = state.useIsa ? Math.min(state.isaAnnual, state.isaTotal) * 10000 : 0;
-    var penRoomWon = state.usePension ? state.pensionRoom * 10000 : 0;
-    var irpRoomWon = state.useIrp ? state.irpRoom * 10000 : 0;
+    // v23: 이유 문구의 한도도 적용 중인 납입 범위(세액공제 한도까지만 / 최대한도) 기준으로 표시
+    var penEffMan = creditOnly ? Math.min(state.pensionRoom, PENSION_CREDIT_LIMIT / 10000) : state.pensionRoom;
+    var irpEffMan = creditOnly ? Math.min(state.irpRoom, Math.max(0, COMBINED_CREDIT_LIMIT / 10000 - penEffMan)) : state.irpRoom;
+    var penRoomWon = state.usePension ? penEffMan * 10000 : 0;
+    var irpRoomWon = state.useIrp ? irpEffMan * 10000 : 0;
     var domAvail = r.domesticAvailN;
     var substHint = (!state.subst && lastCanSubst) ? " → 배치표 위 '미국 직투를 국내 상장 대체 ETF로 담아보기'를 켜면 이 한도에 담는 예시를 보여드려요." : "";
     var noDomesticReason = "이지만, 배치할 수 있는 국내 상장 상품이 0원이에요. 미국 직투는 법적으로 ISA·연금저축에서 직접 살 수 없어 일반계좌에 남았어요.";
 
-    var isaReason = "<strong>중개형 ISA</strong> — ";
+    var isaReason = "<strong>중개형 ISA</strong>" + scopeTag + " — ";
     if (r.isaAmt <= 0) {
       if (isaRoomWon <= 0) isaReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
       else if (domAvail <= 0.5) isaReason += "사용 중(한도 " + fmtManNum(isaRoomWon) + "만 원)" + noDomesticReason + substHint;
@@ -2045,7 +2211,7 @@
       ' <span class="r-rate">국내 상장 ETF만 배치</span>';
     reasons.push(isaReason);
 
-    var penReason = "<strong>연금저축</strong> — ";
+    var penReason = "<strong>연금저축</strong>" + scopeTag + " — ";
     if (r.pensionAmt <= 0) {
       if (penRoomWon <= 0) penReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
       else if (domAvail <= 0.5) penReason += "사용 중(한도 " + fmtManNum(penRoomWon) + "만 원)" + noDomesticReason + substHint;
@@ -2056,7 +2222,7 @@
       ' <span class="r-rate">세액공제 최우선</span>';
     reasons.push(penReason);
 
-    var irpReason = "<strong>IRP</strong> — ";
+    var irpReason = "<strong>IRP</strong>" + scopeTag + " — ";
     if (r.irpAmt <= 0) {
       if (irpRoomWon <= 0) irpReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
       else if (domAvail <= 0.5) irpReason += "사용 중(한도 " + fmtManNum(irpRoomWon) + "만 원)이지만 배치 없음 — 국내 상장 상품이 0원(미국 직투 100%)이라 담을 수 있는 자산이 없고, 안전자산 비중도 없어 위험자산 70% 한도(안전자산 30% 이상)를 채울 수 없어요. 미국 직투는 IRP에서도 직접 살 수 없어요.";
@@ -2094,7 +2260,7 @@
     if (rOn.substByAcct.isa > 0) parts.push("중개형 ISA " + fmtManNum(rOn.substByAcct.isa) + "만");
     if (rOn.substByAcct.pension > 0) parts.push("연금저축 " + fmtManNum(rOn.substByAcct.pension) + "만");
     if (rOn.substByAcct.irp > 0) parts.push("IRP " + fmtManNum(rOn.substByAcct.irp) + "만");
-    var roomTxt = parts.join(" + ") + " = " + fmtManNum(rOn.substTotal) + "만 원";
+    var roomTxt = "누적 " + parts.join(" + ") + " = " + fmtManNum(rOn.substTotal) + "만 원";
     substDesc.textContent = on
       ? "체크한 절세계좌의 남은 한도(" + roomTxt + ")만큼, 미국 직투의 일부를 국내 상장 해외형 ETF로 바꿔 담은 것으로 가정해 다시 계산했어요."
       : "켜면 절세계좌의 남은 한도(" + roomTxt + ")만큼, 미국 직투의 일부를 국내 상장 해외형 ETF로 바꿔 담았을 때의 절세 효과를 보여드려요.";
@@ -2105,11 +2271,41 @@
       "<li><code>SPYI · JEPI · JEPQ 등</code> → 국내 상장 커버드콜·고배당 ETF 예시</li>";
   }
 
-  /* ---------- v22: ✅ 이렇게 배분해 보세요 (계좌별 실행 가이드) ---------- */
+  /* ---------- v22 → v23: ✅ 이렇게 배분해 보세요 (올해 1년 차 / N년 누적 구분) ---------- */
   function renderGuide(r) {
     if (!guideBody) return;
     var N = r.input.N, mm = r.input.monthlyMan;
-    guideSub.textContent = "배당 높은 순 · " + (mm > 0 ? N + "년 누적 기준" : "절세계좌 먼저");
+    var hasCum = mm > 0;
+    var view = hasCum && state.guideView === "cum" ? "cum" : "year1";
+    var y1Alloc = r.year1Alloc || r.alloc;
+    var cumAlloc = r.alloc;
+    var viewAlloc = view === "cum" ? cumAlloc : y1Alloc;
+    var viewSubst = view === "cum" ? r.substByAcct : (r.year1SubstByAcct || { general: 0, isa: 0, pension: 0, irp: 0 });
+
+    guideSub.textContent = hasCum ? "올해(1년 차) · " + N + "년 누적 구분" : "절세계좌 먼저";
+
+    // v23: 기준 토글 · 요약 스트립 (월 적립이 있을 때만 — 0원이면 올해 = 누적)
+    if (guideViewBtns) {
+      guideViewBtns.hidden = !hasCum;
+      var gvb = guideViewBtns.querySelectorAll("button");
+      for (var gv = 0; gv < gvb.length; gv++) {
+        var gval = gvb[gv].getAttribute("data-val");
+        gvb[gv].classList.toggle("active", gval === view);
+        gvb[gv].setAttribute("aria-pressed", gval === view ? "true" : "false");
+        if (gval === "cum") gvb[gv].innerHTML = N + "년 누적<small>초기 + 월 적립 총액</small>";
+      }
+    }
+    if (guideScope) {
+      guideScope.hidden = !hasCum;
+      if (hasCum) {
+        gScopeY1K.textContent = "올해(1년 차) 바로 넣을 금액";
+        gScopeCumK.textContent = N + "년 누적 총액 (초기 + 월 적립)";
+        gScopeY1Val.textContent = fmtManNum(sum4(y1Alloc.general) + sum4(y1Alloc.isa) + sum4(y1Alloc.pension) + sum4(y1Alloc.irp)) + "만 원";
+        gScopeCumVal.textContent = fmtManNum(sum4(cumAlloc.general) + sum4(cumAlloc.isa) + sum4(cumAlloc.pension) + sum4(cumAlloc.irp)) + "만 원";
+        gScopeY1.classList.toggle("active", view === "year1");
+        gScopeCum.classList.toggle("active", view === "cum");
+      }
+    }
 
     var items = getGuideItems();
     var pools = { 0: [], 1: [], 2: [], 3: [] };
@@ -2131,8 +2327,16 @@
     }
     function roomOf(key) {
       if (key === "isa") return state.useIsa ? Math.min(state.isaAnnual, state.isaTotal) * 10000 : 0;
-      if (key === "pension") return state.usePension ? state.pensionRoom * 10000 : 0;
-      if (key === "irp") return state.useIrp ? state.irpRoom * 10000 : 0;
+      if (key === "pension") {
+        if (!state.usePension) return 0;
+        return (r.creditOnly ? Math.min(state.pensionRoom, PENSION_CREDIT_LIMIT / 10000) : state.pensionRoom) * 10000;
+      }
+      if (key === "irp") {
+        if (!state.useIrp) return 0;
+        if (!r.creditOnly) return state.irpRoom * 10000;
+        var penC = state.usePension ? Math.min(state.pensionRoom, PENSION_CREDIT_LIMIT / 10000) : 0;
+        return Math.min(state.irpRoom, Math.max(0, COMBINED_CREDIT_LIMIT / 10000 - penC)) * 10000;
+      }
       return 0;
     }
     function pieceName(p) {
@@ -2161,26 +2365,32 @@
     } else {
       html += "<p class=\"guide-intro\"><strong>배당수익률(세금 부담)이 높은 자산부터</strong> 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액은 일반계좌에 두는 순서예요.</p>";
     }
+    if (hasCum) {
+      html += "<p class=\"guide-intro g-view-intro\">지금은 <strong>" + (view === "cum" ? N + "년 누적 총액" : "올해(1년 차) 바로 넣을 금액") + " 기준</strong>이에요 — " +
+        (view === "cum" ? "각 계좌 카드 아래 ‘올해(1년 차) 바로’ 금액을 함께 적어 두었어요." : "각 계좌 카드 아래 ‘" + N + "년 누적’ 금액을 함께 적어 두었어요. 위 버튼으로 누적 기준으로 바꿔 볼 수 있어요.") + "</p>";
+    }
 
     var ACCT_DEF = [
       { key: "isa", name: "중개형 ISA", badge: "1순위" },
       { key: "pension", name: "연금저축", badge: "2순위" },
       { key: "irp", name: "IRP", badge: "3순위" }
     ];
+    var otherLabel = view === "cum" ? "올해(1년 차) 바로: " : N + "년 누적: ";
     var steps = "";
     for (var ai = 0; ai < ACCT_DEF.length; ai++) {
       var def = ACCT_DEF[ai];
       var use = def.key === "isa" ? state.useIsa : (def.key === "pension" ? state.usePension : state.useIrp);
       var room = roomOf(def.key);
-      var al = r.alloc[def.key];
+      var al = viewAlloc[def.key];
       var amt = sum4(al);
+      var otherAmt = sum4((view === "cum" ? y1Alloc : cumAlloc)[def.key]);
       if (!use && amt <= 0) continue;
       if (room <= 0 && amt <= 0) continue;
 
       var lines = [];
       if (amt > 0) {
         if (al[0] > 0) {
-          var convAmt = Math.min(al[0], r.substByAcct[def.key] || 0);
+          var convAmt = Math.min(al[0], viewSubst[def.key] || 0);
           var origAmt = al[0] - convAmt;
           lines = lines.concat(clsLines(0, origAmt, CLASS_NAME[0]));
           if (convAmt > 0.5) {
@@ -2219,12 +2429,14 @@
         }
       }
 
-      steps += "<li class=\"g-step" + (ai === 0 && amt > 0 ? " g-first" : "") + "\"><div class=\"g-head\"><span class=\"g-rank\">" + def.badge + "</span><strong class=\"g-acct\">" + def.name + "</strong><span class=\"g-amt\">" + (amt > 0 ? fmtManNum(amt) + "만 원" : "0원") + "</span></div>" + bodyHtml + "</li>";
+      var otherLine = hasCum ? "<div class=\"g-amt-sub\">" + otherLabel + "<strong>" + fmtManNum(otherAmt) + "만 원</strong></div>" : "";
+      steps += "<li class=\"g-step" + (ai === 0 && amt > 0 ? " g-first" : "") + "\"><div class=\"g-head\"><span class=\"g-rank\">" + def.badge + "</span><strong class=\"g-acct\">" + def.name + "</strong><span class=\"g-amt\">" + (amt > 0 ? fmtManNum(amt) + "만 원" : "0원") + "</span></div>" + otherLine + bodyHtml + "</li>";
     }
 
     // 나머지 · 일반계좌
-    var gAl = r.alloc.general;
+    var gAl = viewAlloc.general;
     var gAmt = sum4(gAl);
+    var gOtherAmt = sum4((view === "cum" ? y1Alloc : cumAlloc).general);
     if (gAmt > 0) {
       var gLines = [];
       if (gAl[1] > 0) {
@@ -2244,7 +2456,8 @@
       if (gAl[1] > 0) gBody += "<span class=\"g-sub\">미국 직투 그대로 유지 — 매매차익 양도소득세 22% 분리과세(연 250만 원 공제) · 금융소득 2,000만 원 초과 시에도 종합과세·건보료에서 분리</span>";
       if (gAl[0] > 0.5) gBody += "<span class=\"g-sub\">⚠️ 국내 상장 해외 ETF " + fmtManNum(gAl[0]) + "만 원은 일반계좌에 남았어요 — 매매차익까지 15.4%·종합과세 대상이라 미국 직투 전환을 고려해 보세요.</span>";
       if (gAl[1] <= 0 && gAl[0] <= 0.5) gBody += "<span class=\"g-sub\">일반계좌 적용 세율: 국내 15.4% · 미국 15% / 금융소득 2,000만 원 초과 시 종합과세·건보료</span>";
-      steps += "<li class=\"g-step g-gen\"><div class=\"g-head\"><span class=\"g-rank\">나머지</span><strong class=\"g-acct\">일반계좌</strong><span class=\"g-amt\">" + fmtManNum(gAmt) + "만 원</span></div>" + gBody + "</li>";
+      var gOtherLine = hasCum ? "<div class=\"g-amt-sub\">" + otherLabel + "<strong>" + fmtManNum(gOtherAmt) + "만 원</strong></div>" : "";
+      steps += "<li class=\"g-step g-gen\"><div class=\"g-head\"><span class=\"g-rank\">나머지</span><strong class=\"g-acct\">일반계좌</strong><span class=\"g-amt\">" + fmtManNum(gAmt) + "만 원</span></div>" + gOtherLine + gBody + "</li>";
     }
 
     html += "<ol class=\"g-steps\">" + steps + "</ol>";
@@ -2495,6 +2708,28 @@
     render();
   });
 
+  // v23: 연금저축·IRP 납입 범위 토글 · 가이드 기준 토글
+  if (pensionModeBtns) {
+    var pmbs = pensionModeBtns.querySelectorAll("button");
+    for (var pmi = 0; pmi < pmbs.length; pmi++) {
+      pmbs[pmi].addEventListener("click", function () {
+        state.pensionMode = this.getAttribute("data-val") === "max" ? "max" : "credit";
+        saveState();
+        render();
+      });
+    }
+  }
+  if (guideViewBtns) {
+    var gvbs = guideViewBtns.querySelectorAll("button");
+    for (var gvi = 0; gvi < gvbs.length; gvi++) {
+      gvbs[gvi].addEventListener("click", function () {
+        state.guideView = this.getAttribute("data-val") === "cum" ? "cum" : "year1";
+        saveState();
+        render();
+      });
+    }
+  }
+
   var isaTypeBtns = document.querySelectorAll("#isaTypeBtns button");
   for (var ib = 0; ib < isaTypeBtns.length; ib++) {
     isaTypeBtns[ib].addEventListener("click", function () {
@@ -2595,9 +2830,9 @@
   else window.addEventListener("load", scrollActiveTab);
 })();
 </script>
-<script src="./range-guard.js?v=22"></script>
-<script src="./pwa-banner.js?v=22" defer></script>
-<script src="./nav-drawer.js?v=22" defer></script>
+<script src="./range-guard.js?v=23"></script>
+<script src="./pwa-banner.js?v=23" defer></script>
+<script src="./nav-drawer.js?v=23" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
