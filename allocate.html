@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=21" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=21" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=22" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=22" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -420,6 +420,94 @@
   .monthly-guide strong { color: var(--ink); }
   .monthly-guide .mg-order { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 600; }
   .monthly-guide .mg-now { display: block; margin-top: 4px; }
+
+  /* v22: 미국 직투 → 국내 상장 대체 시뮬레이션 카드 */
+  .subst-card {
+    border: 1px solid var(--accent);
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin: 0 0 12px;
+    background: linear-gradient(180deg, var(--accent-soft), var(--card) 90%);
+  }
+  .subst-card[hidden] { display: none; }
+  .subst-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .subst-headtext { min-width: 0; }
+  .subst-title { font-size: 13.5px; font-weight: 800; color: var(--accent-ink); line-height: 1.4; word-break: keep-all; }
+  .subst-badge {
+    display: inline-block; margin-top: 5px; padding: 2px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; background: var(--bg); color: var(--muted); border: 1px solid var(--line);
+    word-break: keep-all;
+  }
+  .subst-badge.applied { background: var(--good-soft); color: var(--good); border-color: transparent; }
+  .subst-toggle {
+    flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .subst-track {
+    position: relative; display: block; width: 56px; height: 30px; border-radius: 999px;
+    background: var(--line); transition: background .15s ease;
+  }
+  .subst-knob {
+    position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.18); transition: left .15s ease;
+  }
+  .subst-toggle.on .subst-track { background: var(--accent-ink); }
+  .subst-toggle.on .subst-knob { left: 29px; background: var(--on-accent); }
+  .subst-state { font-size: 11px; font-weight: 800; color: var(--accent-ink); letter-spacing: 0.02em; }
+  .subst-toggle:focus-visible .subst-track { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .subst-desc { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+  .subst-map { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+  .subst-map code, .g-line code, .g-map code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; font-weight: 800;
+    background: var(--card); border: 1px solid var(--line); border-radius: 5px; padding: 0 4px;
+  }
+  .subst-map .sm-name { color: var(--muted); font-size: 11px; }
+  .subst-fine { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+  /* v22: 계좌별 실행 가이드 카드 (✅ 이렇게 배분해 보세요) */
+  .guide-title { white-space: nowrap; }
+  .guide-intro { margin: 0 0 10px; font-size: 12.5px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+  .guide-intro strong { color: var(--accent-ink); }
+  .g-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .g-step { border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px 10px; background: var(--bg); }
+  .g-step.g-first { border-color: var(--accent); background: var(--accent-soft); }
+  .g-step.g-gen { background: var(--soft); }
+  .g-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+  .g-rank {
+    flex: 0 0 auto; font-size: 10.5px; font-weight: 800; color: var(--on-accent); background: var(--accent-ink);
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+  }
+  .g-step.g-gen .g-rank { background: var(--muted); color: var(--card); }
+  .g-acct { font-size: 13.5px; font-weight: 800; }
+  .g-amt { margin-left: auto; font-size: 13.5px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .g-line { font-size: 12.5px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+  .g-line + .g-line { margin-top: 2px; }
+  .g-line strong { font-weight: 800; }
+  .g-arrow { color: var(--accent-ink); font-weight: 700; }
+  .g-sub { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .g-zero { font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .g-map { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg); }
+  .g-map-title { font-size: 11.5px; font-weight: 800; color: var(--accent-ink); margin-bottom: 4px; }
+  .g-map ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.55; word-break: keep-all; }
+  .g-map .sm-name { color: var(--muted); font-size: 11px; }
+  .guide-note { margin: 10px 0 0; font-size: 11px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+  /* v22: 항목별 절세 내역 */
+  .sb-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
+  .sb-title { font-size: 13px; font-weight: 800; margin: 0 0 8px; }
+  .sb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .sb-item { padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+  .sb-item:last-child { border-bottom: 0; padding-bottom: 0; }
+  .sb-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .sb-name { font-size: 12.5px; font-weight: 700; word-break: keep-all; }
+  .sb-val { font-size: 12.5px; font-weight: 800; color: var(--good); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sb-val.neg { color: var(--warn); }
+  .sb-val.zero { color: var(--muted); }
+  .sb-sub { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .sb-total { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 10px; border-top: 2px solid var(--line); }
+  .sb-total .sb-name { font-size: 13px; font-weight: 800; }
+  .sb-total .sb-val { font-size: 13px; color: var(--accent-ink); }
+  .sb-empty { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
 
   /* 차트 */
   .legend {
@@ -821,6 +909,22 @@
       <span>⑤ 계좌별 배치표</span>
       <span class="tsub" id="allocTableSub">금액 단위: 만 원</span>
     </h2>
+    <div class="subst-card" id="substCard" hidden>
+      <div class="subst-top">
+        <div class="subst-headtext">
+          <div class="subst-title">🔄 미국 직투를 국내 상장 대체 ETF로 ISA·연금에 담아보기</div>
+          <span class="subst-badge" id="substBadge">대체 시뮬레이션 적용됨 · 끄면 원래 미국 직투 기준</span>
+        </div>
+        <button type="button" class="subst-toggle on" id="substToggle" role="switch" aria-checked="true" aria-label="미국 직투를 국내 상장 대체 ETF로 담아보기">
+          <span class="subst-track" aria-hidden="true"><span class="subst-knob"></span></span>
+          <span class="subst-state" id="substToggleTxt">ON</span>
+        </button>
+      </div>
+      <p class="subst-desc" id="substDesc"></p>
+      <ul class="subst-map" id="substMap"></ul>
+      <p class="subst-fine">※ 동일 지수 추종 국내 상장 ETF 예시이며 특정 운용사·상품의 매수 권유가 아니에요. 원본 내 포트폴리오(저장값)는 바꾸지 않고 이 화면 계산에만 적용해요.</p>
+    </div>
+
     <div class="aew-warn" id="genEtfWarn" role="note" hidden>
       <span class="aew-warn-title" id="genEtfWarnTitle">💡 일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
       <p id="genEtfWarnDesc">국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세(15.4%)로 잡혀 금융소득종합과세(2,000만 원)·건보료에 합산돼요. 절세계좌 한도 초과분은 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)되는 미국 직투 ETF로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
@@ -841,6 +945,16 @@
       </table>
     </div>
     <ul class="reason-list" id="reasonList"></ul>
+  </section>
+
+  <!-- ⑤-2 계좌별 실행 가이드 (v22) -->
+  <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
+    <h2 class="card-title">
+      <span class="guide-title">✅ 이렇게 배분해 보세요</span>
+      <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
+    </h2>
+    <div id="guideBody"></div>
+    <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
   </section>
 
   <!-- ⑥ 비교 차트 -->
@@ -870,7 +984,9 @@
         <tbody id="cmpTableBody"></tbody>
       </table>
     </div>
+    <div class="sb-box" id="savingBreakdown" aria-label="항목별 절세 내역"></div>
     <p class="hint" id="chartNote">세액공제는 첫 해 한 번 받는 혜택이라 N년으로 나눠 연 평균에 반영했어요. 연 배당(세전)은 두 경우 모두 같고, 세금·건보료 차이만큼 세후 실수령이 달라져요.</p>
+    <p class="hint" id="baseNote"></p>
   </section>
 
   <!-- ⑦ 안내 · 유의사항 -->
@@ -987,7 +1103,8 @@
       useIsa: true, isaType: "general", isaAnnual: 2000, isaTotal: 10000,
       usePension: true, pensionRoom: 600,
       useIrp: true, irpRoom: 300,
-      mix: { a: 40, b: 20, c: 20, d: 20 }
+      mix: { a: 40, b: 20, c: 20, d: 20 },
+      subst: true
     };
   }
   var state = defaultState();
@@ -1012,6 +1129,7 @@
       v = Number(o.pensionRoom); if (isFinite(v) && v >= 0 && v <= 1800) state.pensionRoom = v;
       if (typeof o.useIrp === "boolean") state.useIrp = o.useIrp;
       v = Number(o.irpRoom); if (isFinite(v) && v >= 0 && v <= 900) state.irpRoom = v;
+      if (typeof o.subst === "boolean") state.subst = o.subst;
       if (o.mix && typeof o.mix === "object") {
         var ks = ["a", "b", "c", "d"];
         for (var i = 0; i < 4; i++) {
@@ -1093,7 +1211,8 @@
   }
 
   /* ---------- 추천 배분 (연도별 우선순위 그리디) ---------- */
-  function computeResult(st) {
+  function computeResult(st, opts) {
+    var substitute = (opts && typeof opts.substitute === "boolean") ? opts.substitute : !!st.subst;
     var salary = st.salary * 10000;
     var T = st.total * 10000;
     var y = st.yieldPct / 100;
@@ -1122,6 +1241,9 @@
     var baseTaxN = 0, baseNhisN = 0, baseCompYears = 0;
     var genLast = null, nhisLast = 0, baseLast = null, baseNhisLast = 0, baseLastYearDiv = 0;
     var yearly = [];
+    // v22: 미국 직투 → 국내 상장 대체 시뮬레이션 누적 / 항목별 절세 내역(반사실 포함)
+    var substTotal = 0, substByAcct = { general: 0, isa: 0, pension: 0, irp: 0 };
+    var cfIsaTax = 0, cfIsaNhis = 0, cfAllTax = 0, cfAllNhis = 0, cfAllLast = null, cfAllNhisLast = 0;
 
     for (var t = 1; t <= N; t++) {
       // 이 해에 들어오는 금액: 1년 차는 초기 투자금, 모든 해에 월 적립 연간분(월×12)
@@ -1212,6 +1334,34 @@
           if (b.monthly) yrMonthly.general[gc] += genDomGot[gc];
         }
         rem[0] = rem[2] = rem[3] = 0;
+
+        // ⑦ v22: 미국 직투(B) → 국내 상장 해외형 ETF(A) 대체 시뮬레이션
+        //    체크 ON인 절세계좌의 남은 한도 안에서만 전환하고, 한도 밖 일반계좌 금액은 미국 직투 그대로 둔다.
+        if (substitute && bc[1] > 0 && yr.general[1] > 0) {
+          var convLeft = Math.min(bc[1], yr.general[1]);
+          var convTo = function (acct, amount) {
+            var tt = Math.min(convLeft, amount);
+            if (!(tt > 0)) return 0;
+            yr[acct][0] += tt;
+            if (b.monthly) yrMonthly[acct][0] += tt;
+            yr.general[1] -= tt;
+            if (b.monthly) yrMonthly.general[1] -= tt;
+            convLeft -= tt;
+            substTotal += tt;
+            substByAcct[acct] += tt;
+            return tt;
+          };
+          // ① 연금저축 세액공제 한도 (연 600만 원)
+          var cv1 = Math.min(Math.max(0, Math.min(penRoomT, PENSION_CREDIT_LIMIT) - sum4(yr.pension)), convLeft);
+          if (cv1 > 0) convTo("pension", cv1);
+          // ③ 중개형 ISA (연 2,000만 · 총 1억)
+          var cv3 = Math.min(Math.max(0, isaRoomT - sum4(yr.isa)), convLeft);
+          if (cv3 > 0) convTo("isa", cv3);
+          // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연)
+          var cv4 = Math.min(Math.max(0, penRoomT - sum4(yr.pension)), convLeft);
+          if (cv4 > 0) convTo("pension", cv4);
+          // IRP는 안전자산 30% 이상 의무가 있어 국내 상장 주식형 대체 ETF만으로는 채우지 않는다.
+        }
       }
 
       // 이 해 ISA 총 납입 → 총 한도 차감
@@ -1242,6 +1392,16 @@
       genWhtDomSum += gTax.whtDom; genWhtUsSum += gTax.whtUs; genAddTaxSum += gTax.addTax;
       if (gTax.comprehensive) genCompYears++;
       genLast = gTax; nhisLast = gNhis;
+
+      // v22 항목별 절세 내역: ISA·연금저축·IRP 몫을 일반계좌에 국내 상장 ETF로 보유했을 때(반사실)와 비교
+      var isaDivY = cumIsa * y;
+      var penDivY = (cumPension + cumIrp) * y;
+      var cfIsa = generalTax(salary, gDomDiv + isaDivY, gUsDiv);
+      cfIsaTax += cfIsa.taxTotal; cfIsaNhis += calcNhis(salary, cfIsa.div);
+      var cfAll = generalTax(salary, gDomDiv + isaDivY + penDivY, gUsDiv);
+      var cfAllNhisY = calcNhis(salary, cfAll.div);
+      cfAllTax += cfAll.taxTotal; cfAllNhis += cfAllNhisY;
+      cfAllLast = cfAll; cfAllNhisLast = cfAllNhisY;
 
       // 이 해까지의 누적 투자 원금 기준 배당 (연금·ISA 세금 계산용, 이후 합산)
       isaYearSum += cumIsa;
@@ -1279,6 +1439,16 @@
     var base = baseLast;
     var baseNhis = baseNhisLast;
 
+    // v22: 대체 시뮬레이션이 실제로 적용된(전환된) 경우,
+    // '일반계좌 몰빵' 기준선은 같은 자산(국내 상장 대체 ETF 포함)을 전부 일반계좌에 보유한 경우로 맞춘다(사과 대 사과).
+    var statusQuoBurdenN = baseTaxN + baseNhisN;
+    if (substTotal > 0) {
+      baseTaxN = cfAllTax;
+      baseNhisN = cfAllNhis;
+      base = cfAllLast;
+      baseNhis = cfAllNhisLast;
+    }
+
     var isaCumDiv = r0(isaYearSum * y);
     var isaTerms = Math.max(1, Math.floor(N / 3));
     var isaExempt = isaTerms * (st.isaType === "seomin" ? ISA_EXEMPT_SEOMIN : ISA_EXEMPT_GENERAL);
@@ -1290,6 +1460,12 @@
     var pensionTotal = pensionAmt + irpAmt;
     var pensionDivCum = r0(pensionYearSum * y);
     var pensionTax = r0((creditBaseAmt + pensionDivCum) * PENSION_WITHDRAW_RATE);
+
+    // v22 항목별 절세 내역 (10년=N년 누적 · 정수 원). 합계는 savingN과 1원 단위로 일치한다.
+    var isaItemN = (cfIsaTax - genTaxN) + (cfIsaNhis - genNhisN) - isaTax;
+    var cfPenTaxSaving = cfAllTax - cfIsaTax;
+    var cfPenNhisSaving = cfAllNhis - cfIsaNhis;
+    var penItemN = cfPenTaxSaving + cfPenNhisSaving - pensionTax;
 
     var recTaxPartN = genTaxN + isaTax + pensionTax - credit;
     var recBurdenN = recTaxPartN + genNhisN;
@@ -1330,6 +1506,12 @@
       genWhtDomSum: genWhtDomSum, genWhtUsSum: genWhtUsSum, genAddTaxSum: genAddTaxSum,
       genCompYears: genCompYears, baseCompYears: baseCompYears,
       baseLastYearDiv: baseLastYearDiv,
+      // v22: 대체 시뮬레이션·항목별 절세 내역
+      substTotal: substTotal, substByAcct: substByAcct, substApplied: substTotal > 0,
+      domesticAvailN: (T + M * N) - alloc.general[1],
+      isaItemN: isaItemN, penItemN: penItemN, cfPenTaxSaving: cfPenTaxSaving, cfPenNhisSaving: cfPenNhisSaving,
+      cfIsaTax: cfIsaTax, cfIsaNhis: cfIsaNhis, cfAllTax: cfAllTax, cfAllNhis: cfAllNhis,
+      statusQuoBurdenN: statusQuoBurdenN,
       yearly: yearly
     };
   }
@@ -1467,6 +1649,69 @@
     return true;
   }
 
+  /* ---------- v22: 이렇게 배분해 보세요 (종목 → 국내 상장 대체 ETF 예시) ---------- */
+  var GUIDE_COVERED = /^(SPYI|JEPI|JEPQ|QYLD|XYLD|RYLD|DIVO|GPIX|GPIQ|AIPI|FEPI|ULTY|YMAX|MSTY|CONY|NVDY|TSLY|TLTW|JEPY|IWMY|SVOL|SPYT|QQQI|QDTE|XDTE|RDTE|LFGY|YMAG|BIGY|SDTY|QDTY|USOY|TSYY|COYY|NVYY)$/;
+  var GUIDE_DIVIDEND = /^(SCHD|VIG|VYM|DVY|DGRO|DGRW|HDV|SPHD|NOBL|SDY|SPYD|FDVV|VYMI|IDV|DGRS)$/;
+  var GUIDE_BROAD = /^(VOO|SPY|IVV|VTI|SPLG|ITOT|QQQ|QQQM|VUG|DIA|IWM|VEA|VWO|VT|SMH|SOXX|VGT|XLK|VTV|IWF|VXUS|SCHB|SCHX|SCHG)$/;
+  var GUIDE_BOND = /^(SGOV|SHV|BIL|BND|TLT|IEF|SHY|AGG|JNK|HYG|TIP|VGSH|VGIT|VCSH|BSV|GOVT|SCHO|BNDX)$/;
+
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  // 배당수익률(세금 부담) 높은 순서로 정렬하기 위한 분류 — 특정 운용사·상품 추천이 아닌 과세 구조상 순서용 예시 분류
+  function guideAssetInfo(sym, name) {
+    var s = String(sym || "").toUpperCase();
+    var k = s.replace(/\.(KS|KQ)$/, "");
+    var isKr = /^\d{6}$/.test(k) || /\.(KS|KQ)$/.test(s);
+    if (isKr) {
+      var c = classifyPortfolioItem(sym, name);
+      if (c === 3) return { rank: 30, label: "국내 상장 안전자산·채권 ETF", map: "이미 국내 상장 — 그대로 배치할 수 있어요", kr: true };
+      if (c === 2) return { rank: 20, label: "국내 상장 고배당·리츠 ETF", map: "이미 국내 상장 — 그대로 배치할 수 있어요", kr: true };
+      return { rank: 25, label: "국내 상장 해외주식형 ETF", map: "이미 국내 상장 — 그대로 배치할 수 있어요", kr: true };
+    }
+    if (GUIDE_COVERED.test(s)) return { rank: 10, label: "커버드콜·고배당 ETF", map: "국내 상장 커버드콜·고배당 ETF 예시" };
+    if (GUIDE_DIVIDEND.test(s)) return { rank: 20, label: "미국배당다우존스·배당성장 ETF", map: "국내 상장 미국배당다우존스 ETF 예시" };
+    if (GUIDE_BOND.test(s)) return { rank: 30, label: "미국 단기국채·채권 ETF", map: "국내 상장 미국채권·CD금리 ETF 예시" };
+    if (/^QQQ/.test(s)) return { rank: 40, label: "나스닥100 지수 ETF", map: "국내 상장 나스닥100 ETF 예시" };
+    if (GUIDE_BROAD.test(s)) return { rank: 40, label: "S&P500·지수 ETF", map: "국내 상장 S&P500 ETF 예시" };
+    return { rank: 35, label: "해외 주식 ETF", map: "동일 지수 추종 국내 상장 ETF 예시" };
+  }
+
+  // 저장된 내 포트폴리오(rl_portfolio_v1)의 종목별 금액(원). 현재 자산군 비중과 어긋나면 null → 자산군 단위로 안내.
+  function getGuideItems() {
+    var p = readSavedPortfolio();
+    if (!p) return null;
+    var i, anyWeight = false;
+    for (i = 0; i < p.items.length; i++) if (p.items[i].weight > 0) anyWeight = true;
+    var wArr = [], sumW = 0;
+    for (i = 0; i < p.items.length; i++) {
+      var wv = anyWeight ? p.items[i].weight : (p.items[i].shares > 0 ? p.items[i].shares : 1);
+      wArr.push(wv); sumW += wv;
+    }
+    if (!(sumW > 0)) return null;
+    var mixCalc = [0, 0, 0, 0];
+    for (i = 0; i < p.items.length; i++) mixCalc[classifyPortfolioItem(p.items[i].symbol, p.items[i].name)] += (wArr[i] / sumW) * 100;
+    var m = state.mix, ms = m.a + m.b + m.c + m.d;
+    var w100 = ms > 0 ? [m.a / ms * 100, m.b / ms * 100, m.c / ms * 100, m.d / ms * 100] : [25, 25, 25, 25];
+    for (i = 0; i < 4; i++) if (Math.abs(mixCalc[i] - w100[i]) > 6) return null;
+    var total = state.total * 10000; // 원
+    var items = [], acc = 0;
+    for (i = 0; i < p.items.length; i++) {
+      var v = Math.round(total * wArr[i] / sumW);
+      acc += v;
+      var info = guideAssetInfo(p.items[i].symbol, p.items[i].name);
+      items.push({
+        symbol: p.items[i].symbol, name: p.items[i].name,
+        cls: classifyPortfolioItem(p.items[i].symbol, p.items[i].name),
+        value: v, rank: info.rank, map: info.map, label: info.label, kr: !!info.kr
+      });
+    }
+    if (items.length) items[items.length - 1].value += total - acc;
+    items.sort(function (x, y) { return x.rank - y.rank; });
+    return items;
+  }
+
   /* ---------- DOM 참조 ---------- */
   var salaryInput = $("salaryInput"), salaryRange = $("salaryRange"), salaryLabel = $("salaryLabel");
   var totalInput = $("totalInput"), totalRange = $("totalRange"), totalLabel = $("totalLabel");
@@ -1495,6 +1740,11 @@
   var cmpTableBody = $("cmpTableBody"), chartNote = $("chartNote"), chartBadge = $("chartBadge");
   var chartWrap = $("chartWrap"), canvas = $("allocChart");
   var resultPill = $("resultPill");
+  // v22: 대체 시뮬레이션 카드 · 실행 가이드 · 항목별 절세 내역
+  var substCard = $("substCard"), substBadge = $("substBadge"), substToggle = $("substToggle"), substToggleTxt = $("substToggleTxt"), substDesc = $("substDesc"), substMap = $("substMap");
+  var guideBody = $("guideBody"), guideSub = $("guideSub");
+  var savingBreakdown = $("savingBreakdown"), baseNote = $("baseNote");
+  var lastCanSubst = false;
 
   function syncNum(el, v) { if (document.activeElement !== el) el.value = String(v); }
   function syncRange(el, v) {
@@ -1596,7 +1846,7 @@
     baseBox.querySelector(".k").textContent = "일반계좌 몰빵 · " + N + "년 총 부담";
     recBox.querySelector(".k").textContent = "추천 배분 · " + N + "년 총 부담";
     baseTotalN.textContent = fmtMan(r.baseBurdenN);
-    baseTotalNSub.textContent = "세금 " + fmtMan(r.baseTaxN) + " · 건보료 " + fmtMan(r.baseNhisN);
+    baseTotalNSub.textContent = "세금 " + fmtMan(r.baseTaxN) + " · 건보료 " + fmtMan(r.baseNhisN) + (r.substApplied ? " · 대체 ETF 포함 동일 자산" : "");
     recTotalN.textContent = fmtMan(r.recBurdenN);
     recTotalNSub.textContent = "세금·연금소득세 " + fmtMan(r.recTaxPartN + r.credit) + " − 세액공제 " + fmtMan(r.credit) + " + 건보료 " + fmtMan(r.genNhisN) +
       (r.recBurdenN < 0 ? " (세액공제가 세금보다 커요)" : "");
@@ -1772,29 +2022,44 @@
         bits.push("국내 상장 " + fmtManNum(genDom) + "만 원은 절세계좌 한도를 넘겨 남은 금액");
       }
       if (genA2 > 0 && genOther > 0) bits.push("국내 고배당·리츠·안전자산 " + fmtManNum(genOther) + "만 원은 절세계좌 한도를 넘겨 남은 금액");
+      if (r.substTotal > 0) bits.push("미국 직투 " + fmtManNum(r.substTotal) + "만 원은 국내 상장 대체 ETF로 바꿔 절세계좌에 배치(대체 시뮬레이션)");
       genReason += bits.join(" · ") + ' <span class="r-rate">적용 세율: 국내 15.4% · 미국 15% / 2,000만 원 초과 시 종합과세·건보료</span>';
     }
     reasons.push(genReason);
 
-    var isaExemptStr = fmtMan(r.isaExempt / r.isaTerms) ; // 한 회차 한도
+    // v22: 체크 ON인데 배치액이 0원인 경우를 "사용 안 함"으로 잘못 쓰지 않도록 실제 상태별로 분기
+    var isaRoomWon = state.useIsa ? Math.min(state.isaAnnual, state.isaTotal) * 10000 : 0;
+    var penRoomWon = state.usePension ? state.pensionRoom * 10000 : 0;
+    var irpRoomWon = state.useIrp ? state.irpRoom * 10000 : 0;
+    var domAvail = r.domesticAvailN;
+    var substHint = (!state.subst && lastCanSubst) ? " → 배치표 위 '미국 직투를 국내 상장 대체 ETF로 담아보기'를 켜면 이 한도에 담는 예시를 보여드려요." : "";
+    var noDomesticReason = "이지만, 배치할 수 있는 국내 상장 상품이 0원이에요. 미국 직투는 법적으로 ISA·연금저축에서 직접 살 수 없어 일반계좌에 남았어요.";
+
     var isaReason = "<strong>중개형 ISA</strong> — ";
-    if (r.isaAmt <= 0) isaReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
-    else isaReason += fmtManNum(r.isaAmt) + "만 원 — 비과세 " + fmtManNum(r.isaExempt > 0 ? (state.isaType === "seomin" ? ISA_EXEMPT_SEOMIN : ISA_EXEMPT_GENERAL) : 0) +
+    if (r.isaAmt <= 0) {
+      if (isaRoomWon <= 0) isaReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
+      else if (domAvail <= 0.5) isaReason += "사용 중(한도 " + fmtManNum(isaRoomWon) + "만 원)" + noDomesticReason + substHint;
+      else isaReason += "사용 중(한도 " + fmtManNum(isaRoomWon) + "만 원)이지만, 국내 상장 상품이 앞 순서 계좌(연금저축 등)에 먼저 채워져 이 계좌에 들어간 금액이 없어요.";
+    } else isaReason += fmtManNum(r.isaAmt) + "만 원" + (r.substByAcct.isa > 0 ? " (국내 상장 대체 시뮬레이션 " + fmtManNum(r.substByAcct.isa) + "만 원 포함)" : "") + " — 비과세 " + fmtManNum(r.isaExempt > 0 ? (state.isaType === "seomin" ? ISA_EXEMPT_SEOMIN : ISA_EXEMPT_GENERAL) : 0) +
       "만 원(" + r.isaTerms + "회차) + 초과분 9.9% 분리과세 · 3년 의무가입 · 해외 직투 불가 · 금융소득 2,000만 원·건보료 합산 제외" +
       ' <span class="r-rate">국내 상장 ETF만 배치</span>';
     reasons.push(isaReason);
 
     var penReason = "<strong>연금저축</strong> — ";
-    if (r.pensionAmt <= 0) penReason += "사용 안 함.";
-    else if (r.cRate <= 0) penReason += fmtManNum(r.pensionAmt) + "만 원 — 총급여 0원(무소득·은퇴자)이라 세액공제는 없고 운용 중 과세이연만 적용 · 만 55세 이후 연금소득세 5.5%" +
+    if (r.pensionAmt <= 0) {
+      if (penRoomWon <= 0) penReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
+      else if (domAvail <= 0.5) penReason += "사용 중(한도 " + fmtManNum(penRoomWon) + "만 원)" + noDomesticReason + substHint;
+      else penReason += "사용 중(한도 " + fmtManNum(penRoomWon) + "만 원)이지만, 국내 상장 상품이 다른 계좌에 먼저 채워져 이 계좌에 들어간 금액이 없어요.";
+    } else if (r.cRate <= 0) penReason += fmtManNum(r.pensionAmt) + "만 원" + (r.substByAcct.pension > 0 ? " (국내 상장 대체 시뮬레이션 " + fmtManNum(r.substByAcct.pension) + "만 원 포함)" : "") + " — 총급여 0원(무소득·은퇴자)이라 세액공제는 없고 운용 중 과세이연만 적용 · 만 55세 이후 연금소득세 5.5%" +
       ' <span class="r-rate">과세이연</span>';
-    else penReason += fmtManNum(r.pensionAmt) + "만 원 — 세액공제 한도 600만 원까지 " + (r.cRate * 100).toFixed(1) + "% 세액공제 + 운용 중 과세이연 · 만 55세 이후 연금소득세 5.5%" +
+    else penReason += fmtManNum(r.pensionAmt) + "만 원" + (r.substByAcct.pension > 0 ? " (국내 상장 대체 시뮬레이션 " + fmtManNum(r.substByAcct.pension) + "만 원 포함)" : "") + " — 세액공제 한도 600만 원까지 " + (r.cRate * 100).toFixed(1) + "% 세액공제 + 운용 중 과세이연 · 만 55세 이후 연금소득세 5.5%" +
       ' <span class="r-rate">세액공제 최우선</span>';
     reasons.push(penReason);
 
     var irpReason = "<strong>IRP</strong> — ";
     if (r.irpAmt <= 0) {
-      if (!state.useIrp || state.irpRoom <= 0) irpReason += "사용 안 함.";
+      if (irpRoomWon <= 0) irpReason += "사용 안 함 (체크 해제 또는 남은 한도 0).";
+      else if (domAvail <= 0.5) irpReason += "사용 중(한도 " + fmtManNum(irpRoomWon) + "만 원)이지만 배치 없음 — 국내 상장 상품이 0원(미국 직투 100%)이라 담을 수 있는 자산이 없고, 안전자산 비중도 없어 위험자산 70% 한도(안전자산 30% 이상)를 채울 수 없어요. 미국 직투는 IRP에서도 직접 살 수 없어요.";
       else irpReason += "배치 없음 — 안전자산 비중이 부족해 위험자산 70% 한도(안전자산 30% 이상)를 채울 수 없어요.";
     } else {
       var irpSafe = r.alloc.irp[3];
@@ -1807,6 +2072,230 @@
     var listHtml = "";
     for (var z = 0; z < reasons.length; z++) listHtml += "<li>" + reasons[z] + "</li>";
     reasonList.innerHTML = listHtml;
+  }
+
+  /* ---------- v22: 미국 직투 → 국내 상장 대체 시뮬레이션 카드 ---------- */
+  function renderSubstCard(rOn) {
+    if (!substCard) return;
+    var can = rOn.substTotal > 0;
+    lastCanSubst = can;
+    if (!can) { substCard.hidden = true; return; }
+    substCard.hidden = false;
+    var on = !!state.subst;
+    substToggle.setAttribute("aria-checked", on ? "true" : "false");
+    substToggle.classList.toggle("on", on);
+    substToggleTxt.textContent = on ? "ON" : "OFF";
+    substBadge.textContent = on
+      ? "대체 시뮬레이션 적용됨 · 끄면 원래 미국 직투 기준"
+      : "원래 미국 직투 기준으로 계산 중";
+    substBadge.classList.toggle("applied", on);
+
+    var parts = [];
+    if (rOn.substByAcct.isa > 0) parts.push("중개형 ISA " + fmtManNum(rOn.substByAcct.isa) + "만");
+    if (rOn.substByAcct.pension > 0) parts.push("연금저축 " + fmtManNum(rOn.substByAcct.pension) + "만");
+    if (rOn.substByAcct.irp > 0) parts.push("IRP " + fmtManNum(rOn.substByAcct.irp) + "만");
+    var roomTxt = parts.join(" + ") + " = " + fmtManNum(rOn.substTotal) + "만 원";
+    substDesc.textContent = on
+      ? "체크한 절세계좌의 남은 한도(" + roomTxt + ")만큼, 미국 직투의 일부를 국내 상장 해외형 ETF로 바꿔 담은 것으로 가정해 다시 계산했어요."
+      : "켜면 절세계좌의 남은 한도(" + roomTxt + ")만큼, 미국 직투의 일부를 국내 상장 해외형 ETF로 바꿔 담았을 때의 절세 효과를 보여드려요.";
+
+    substMap.innerHTML =
+      "<li><code>VOO · SPY 등</code> → 국내 상장 S&amp;P500 ETF 예시</li>" +
+      "<li><code>SCHD</code> → 국내 상장 미국배당다우존스 ETF 예시</li>" +
+      "<li><code>SPYI · JEPI · JEPQ 등</code> → 국내 상장 커버드콜·고배당 ETF 예시</li>";
+  }
+
+  /* ---------- v22: ✅ 이렇게 배분해 보세요 (계좌별 실행 가이드) ---------- */
+  function renderGuide(r) {
+    if (!guideBody) return;
+    var N = r.input.N, mm = r.input.monthlyMan;
+    guideSub.textContent = "배당 높은 순 · " + (mm > 0 ? N + "년 누적 기준" : "절세계좌 먼저");
+
+    var items = getGuideItems();
+    var pools = { 0: [], 1: [], 2: [], 3: [] };
+    if (items) {
+      for (var pi = 0; pi < items.length; pi++) {
+        pools[items[pi].cls].push({ symbol: items[pi].symbol, name: items[pi].name, rem: items[pi].value, map: items[pi].map, label: items[pi].label, kr: items[pi].kr });
+      }
+    }
+    function takeFromPool(cls, amount) {
+      var pieces = [], taken = 0;
+      for (var i = 0; i < pools[cls].length && amount - taken > 0; i++) {
+        var p = pools[cls][i];
+        if (!(p.rem > 0)) continue;
+        var tk = Math.min(p.rem, amount - taken);
+        p.rem -= tk; taken += tk;
+        pieces.push({ symbol: p.symbol, name: p.name, amt: tk, map: p.map, kr: p.kr });
+      }
+      return { pieces: pieces, taken: taken };
+    }
+    function roomOf(key) {
+      if (key === "isa") return state.useIsa ? Math.min(state.isaAnnual, state.isaTotal) * 10000 : 0;
+      if (key === "pension") return state.usePension ? state.pensionRoom * 10000 : 0;
+      if (key === "irp") return state.useIrp ? state.irpRoom * 10000 : 0;
+      return 0;
+    }
+    function pieceName(p) {
+      // 국내 상장 종목은 종목명을, 해외 티커는 티커를 보여준다
+      if (p.kr) return escHtml(String(p.name || p.symbol).slice(0, 26));
+      return escHtml(p.symbol);
+    }
+    function clsLines(cls, amt, genericName) {
+      var out = [];
+      if (!(amt > 0.5)) return out;
+      var t = takeFromPool(cls, amt);
+      for (var i = 0; i < t.pieces.length; i++) out.push("<code>" + pieceName(t.pieces[i]) + "</code> <strong>" + fmtManNum(t.pieces[i].amt) + "만 원</strong>");
+      if (amt - t.taken > 0.5) out.push("<strong>" + genericName + " " + fmtManNum(amt - t.taken) + "만 원</strong>");
+      return out;
+    }
+
+    // 미국 직투 100%인데 대체 시뮬레이션이 꺼져 있으면 안내만
+    if (!r.substApplied && lastCanSubst && !state.subst) {
+      guideBody.innerHTML = "<p class=\"guide-intro\">지금은 <strong>미국 직투 100%</strong>라 절세계좌에 담을 국내 상장 상품이 0원이에요. 그래서 전액 일반계좌에 배치됐어요.<br>배치표 위의 <strong>‘미국 직투를 국내 상장 대체 ETF로 담아보기’</strong>를 켜면, 배당수익률이 높은 종목부터 ISA·연금저축에 담는 순서를 보여드려요.</p>";
+      return;
+    }
+
+    var html = "";
+    if (r.substApplied) {
+      html += "<p class=\"guide-intro\">미국 직투의 일부를 <strong>국내 상장 동일 지수 ETF</strong>로 바꿔 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액만 일반계좌에 미국 직투로 남기는 순서예요. <strong>배당수익률이 높은 종목부터</strong> 한도가 큰 중개형 ISA → 연금저축 → IRP 순으로 채워요.</p>";
+    } else {
+      html += "<p class=\"guide-intro\"><strong>배당수익률(세금 부담)이 높은 자산부터</strong> 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액은 일반계좌에 두는 순서예요.</p>";
+    }
+
+    var ACCT_DEF = [
+      { key: "isa", name: "중개형 ISA", badge: "1순위" },
+      { key: "pension", name: "연금저축", badge: "2순위" },
+      { key: "irp", name: "IRP", badge: "3순위" }
+    ];
+    var steps = "";
+    for (var ai = 0; ai < ACCT_DEF.length; ai++) {
+      var def = ACCT_DEF[ai];
+      var use = def.key === "isa" ? state.useIsa : (def.key === "pension" ? state.usePension : state.useIrp);
+      var room = roomOf(def.key);
+      var al = r.alloc[def.key];
+      var amt = sum4(al);
+      if (!use && amt <= 0) continue;
+      if (room <= 0 && amt <= 0) continue;
+
+      var lines = [];
+      if (amt > 0) {
+        if (al[0] > 0) {
+          var convAmt = Math.min(al[0], r.substByAcct[def.key] || 0);
+          var origAmt = al[0] - convAmt;
+          lines = lines.concat(clsLines(0, origAmt, CLASS_NAME[0]));
+          if (convAmt > 0.5) {
+            var c = takeFromPool(1, convAmt);
+            for (var ci = 0; ci < c.pieces.length; ci++) {
+              lines.push("<code>" + escHtml(c.pieces[ci].symbol) + "</code> 상당액 <strong>" + fmtManNum(c.pieces[ci].amt) + "만 원</strong> <span class=\"g-arrow\">→</span> " + escHtml(c.pieces[ci].map));
+            }
+            if (convAmt - c.taken > 0.5) {
+              lines.push("<strong>미국 직투 " + fmtManNum(convAmt - c.taken) + "만 원 상당</strong> <span class=\"g-arrow\">→</span> 국내 상장 동일 지수 ETF 예시");
+            }
+          }
+        }
+        lines = lines.concat(clsLines(2, al[2], CLASS_NAME[2]));
+        lines = lines.concat(clsLines(3, al[3], CLASS_NAME[3]));
+      }
+
+      var bodyHtml = "";
+      if (amt > 0) {
+        for (var li = 0; li < lines.length; li++) bodyHtml += "<div class=\"g-line\">" + lines[li] + "</div>";
+        var sub = "";
+        if (def.key === "isa") {
+          sub = "비과세 " + fmtManNum(state.isaType === "seomin" ? ISA_EXEMPT_SEOMIN : ISA_EXEMPT_GENERAL) + "만 원(3년마다 새 한도) + 초과분 9.9% 분리과세 · 3년 의무가입 · 해외 직투 불가";
+        } else if (def.key === "pension") {
+          sub = r.cRate > 0
+            ? "세액공제 " + (r.cRate * 100).toFixed(1) + "% (연 600만 원까지) + 운용 중 과세이연 · 만 55세 이후 연금소득세 5.5%"
+            : "총급여 0원 → 세액공제 없음, 운용 중 과세이연만 · 만 55세 이후 연금소득세 5.5%";
+        } else {
+          sub = "연금저축과 합산 900만 원 세액공제 · 안전자산 30% 이상 의무";
+        }
+        bodyHtml += "<span class=\"g-sub\">" + sub + "</span>";
+      } else if (room > 0) {
+        if (def.key === "irp") {
+          bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 안전자산 30% 이상 의무 때문에 지금 구성으로는 담을 수 없어요. 채권·CD금리 ETF를 30% 이상 넣을 때만 이 한도를 쓸 수 있어요.</div>";
+        } else {
+          bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 담을 수 있는 국내 상장 상품이 없어요.</div>";
+        }
+      }
+
+      steps += "<li class=\"g-step" + (ai === 0 && amt > 0 ? " g-first" : "") + "\"><div class=\"g-head\"><span class=\"g-rank\">" + def.badge + "</span><strong class=\"g-acct\">" + def.name + "</strong><span class=\"g-amt\">" + (amt > 0 ? fmtManNum(amt) + "만 원" : "0원") + "</span></div>" + bodyHtml + "</li>";
+    }
+
+    // 나머지 · 일반계좌
+    var gAl = r.alloc.general;
+    var gAmt = sum4(gAl);
+    if (gAmt > 0) {
+      var gLines = [];
+      if (gAl[1] > 0) {
+        var u = takeFromPool(1, gAl[1]);
+        if (u.pieces.length) {
+          var bits = [];
+          for (var ui = 0; ui < u.pieces.length; ui++) bits.push("<code>" + escHtml(u.pieces[ui].symbol) + "</code> " + fmtManNum(u.pieces[ui].amt) + "만");
+          gLines.push(bits.join(" · "));
+        }
+        if (gAl[1] - u.taken > 0.5) gLines.push("<strong>미국 직투 배당 ETF " + fmtManNum(gAl[1] - u.taken) + "만 원</strong>");
+      }
+      gLines = gLines.concat(clsLines(0, gAl[0], CLASS_NAME[0]));
+      gLines = gLines.concat(clsLines(2, gAl[2], CLASS_NAME[2]));
+      gLines = gLines.concat(clsLines(3, gAl[3], CLASS_NAME[3]));
+      var gBody = "";
+      for (var gi = 0; gi < gLines.length; gi++) gBody += "<div class=\"g-line\">" + gLines[gi] + "</div>";
+      if (gAl[1] > 0) gBody += "<span class=\"g-sub\">미국 직투 그대로 유지 — 매매차익 양도소득세 22% 분리과세(연 250만 원 공제) · 금융소득 2,000만 원 초과 시에도 종합과세·건보료에서 분리</span>";
+      if (gAl[0] > 0.5) gBody += "<span class=\"g-sub\">⚠️ 국내 상장 해외 ETF " + fmtManNum(gAl[0]) + "만 원은 일반계좌에 남았어요 — 매매차익까지 15.4%·종합과세 대상이라 미국 직투 전환을 고려해 보세요.</span>";
+      if (gAl[1] <= 0 && gAl[0] <= 0.5) gBody += "<span class=\"g-sub\">일반계좌 적용 세율: 국내 15.4% · 미국 15% / 금융소득 2,000만 원 초과 시 종합과세·건보료</span>";
+      steps += "<li class=\"g-step g-gen\"><div class=\"g-head\"><span class=\"g-rank\">나머지</span><strong class=\"g-acct\">일반계좌</strong><span class=\"g-amt\">" + fmtManNum(gAmt) + "만 원</span></div>" + gBody + "</li>";
+    }
+
+    html += "<ol class=\"g-steps\">" + steps + "</ol>";
+
+    // 종목 → 국내 상장 대체 ETF 예시 (매핑)
+    var mapHtml = "";
+    if (items && items.length) {
+      var mls = "";
+      for (var mi = 0; mi < items.length; mi++) {
+        if (items[mi].kr) continue;
+        mls += "<li><code>" + escHtml(items[mi].symbol) + "</code> → " + escHtml(items[mi].map) + " <span class=\"sm-name\">" + escHtml(items[mi].name) + "</span></li>";
+      }
+      if (mls) mapHtml = "<div class=\"g-map\"><div class=\"g-map-title\">내 포트폴리오 종목 → 국내 상장 동일 지수 ETF 예시</div><ul>" + mls + "</ul></div>";
+    } else {
+      mapHtml = "<div class=\"g-map\"><div class=\"g-map-title\">국내 상장 대체 ETF 예시 (동일 지수 추종)</div><ul>" +
+        "<li><code>VOO · SPY 등</code> → 국내 상장 S&amp;P500 ETF 예시</li>" +
+        "<li><code>SCHD</code> → 국내 상장 미국배당다우존스 ETF 예시</li>" +
+        "<li><code>SPYI · JEPI · JEPQ 등</code> → 국내 상장 커버드콜·고배당 ETF 예시</li></ul></div>";
+    }
+    html += mapHtml;
+    guideBody.innerHTML = html;
+  }
+
+  /* ---------- v22: 항목별 절세 내역 ---------- */
+  function renderBreakdown(r) {
+    if (!savingBreakdown) return;
+    var N = r.input.N;
+    var isaV = r.isaItemN, crV = r.credit, penV = r.penItemN;
+    var totalN = r.savingN;
+    if (Math.round(isaV + crV + penV) !== Math.round(totalN)) penV = totalN - isaV - crV;
+
+    var head = "<div class=\"sb-title\">💡 무엇으로 얼마를 아꼈나요? — 항목별 절세 내역</div>";
+    if (Math.round(totalN) === 0 && Math.round(isaV) === 0 && Math.round(crV) === 0 && Math.round(penV) === 0) {
+      savingBreakdown.innerHTML = head + "<p class=\"sb-empty\">이 조건에서는 절세 효과가 0원이에요 — 절세계좌에 담긴 금액이 없거나 일반계좌 몰빵과 같아요." + ((lastCanSubst && !state.subst) ? " 배치표 위의 <strong>대체 시뮬레이션을 켜면</strong> 절세 효과가 계산돼요." : "") + "</p>";
+      return;
+    }
+    function valCls(v) { return "sb-val" + (v < 0 ? " neg" : (Math.round(v) === 0 ? " zero" : "")); }
+    function fmtSigned(v) { var x = Math.round(Number(v) || 0); return (x < 0 ? "−" : "") + Math.abs(x).toLocaleString("ko-KR") + "원"; }
+
+    var exWon = state.isaType === "seomin" ? ISA_EXEMPT_SEOMIN : ISA_EXEMPT_GENERAL;
+    var rateTxt = r.cRate >= 0.165 ? " (총급여 5,500만 원 이하 16.5%)" : (r.cRate > 0 ? " (총급여 5,500만 원 초과 13.2%)" : " (총급여 0원 → 세액공제 없음)");
+    var h = head + "<ul class=\"sb-list\">";
+    h += "<li class=\"sb-item\"><div class=\"sb-row\"><span class=\"sb-name\">① 중개형 ISA 비과세·9.9% 분리과세 절세</span><span class=\"" + valCls(isaV) + "\">" + fmtSigned(isaV) + "</span></div>" +
+      "<span class=\"sb-sub\">연 평균 " + fmtSigned(isaV / N) + " · 일반계좌 15.4%·종합과세 대비: 비과세 " + fmtManNum(exWon) + "만 원 × " + r.isaTerms + "회차 + 초과분 9.9% − ISA 세금 " + fmtWon(r.isaTax) + "</span></li>";
+    h += "<li class=\"sb-item\"><div class=\"sb-row\"><span class=\"sb-name\">② 연금저축·IRP 세액공제</span><span class=\"" + valCls(crV) + "\">" + fmtSigned(crV) + "</span></div>" +
+      "<span class=\"sb-sub\">연 평균 " + fmtSigned(crV / N) + " · 납입 " + fmtWon(r.creditBaseAmt) + " × " + (r.cRate * 100).toFixed(1) + "%" + rateTxt + "</span></li>";
+    h += "<li class=\"sb-item\"><div class=\"sb-row\"><span class=\"sb-name\">③ 과세이연·건보료 절감</span><span class=\"" + valCls(penV) + "\">" + fmtSigned(penV) + "</span></div>" +
+      "<span class=\"sb-sub\">연 평균 " + fmtSigned(penV / N) + " (연금소득세 차감 후) · 과세이연 +" + fmtWon(r.cfPenTaxSaving) + " · 건보료 절감 " + fmtWon(r.cfPenNhisSaving) + " · 만기 연금소득세 5.5% −" + fmtWon(r.pensionTax) + "</span></li>";
+    h += "</ul>";
+    h += "<div class=\"sb-total\"><span class=\"sb-name\">합계 (절세액)</span><span class=\"sb-val\">" + N + "년 누적 " + fmtSigned(totalN) + " · 연 평균 " + fmtSigned(totalN / N) + "</span></div>";
+    savingBreakdown.innerHTML = h;
   }
 
   /* ---------- 차트 ---------- */
@@ -1928,17 +2417,30 @@
     chartNote.textContent = "세전 연 배당 " + fmtWon(r.preTaxAnnual) + " 기준 · 세액공제는 첫 해 한 번 받는 혜택이라 " + N +
       "년으로 나눠 연 평균에 반영했어요. 연금소득세·ISA 세금도 " + N + "년으로 나눈 연 평균이에요." +
       (r.recAnnualTax < 0 ? " 추천 배분은 세액공제가 세금보다 커서 세금이 마이너스(−)로 표시돼요." : "");
+    if (baseNote) {
+      if (r.substApplied) {
+        baseNote.innerHTML = "기준선 <strong>일반계좌 몰빵</strong> = 추천 배분과 같은 자산(국내 상장 대체 ETF " + fmtManNum(r.substTotal) + "만 원 포함)을 전부 일반계좌에 보유한 경우(사과 대 사과)예요. 지금처럼 미국 직투 100%를 일반계좌에 그대로 두면 " + N + "년 부담 " + fmtWon(r.statusQuoBurdenN) + " → 추천 배분(" + fmtWon(r.recBurdenN) + ")보다 " + fmtWon(r.statusQuoBurdenN - r.recBurdenN) + " 더 내요.";
+      } else {
+        baseNote.textContent = "";
+      }
+    }
   }
 
   var lastResult = null;
   function render() {
     syncUI();
-    var r = computeResult(state);
+    // v22: 대체 시뮬레이션은 항상 켠 기준(rOn)으로 가능 여부를 판단하고, 화면에는 state.subst에 따른 결과를 보여준다
+    var rOn = computeResult(state, { substitute: true });
+    lastCanSubst = rOn.substTotal > 0;
+    var r = state.subst ? rOn : computeResult(state, { substitute: false });
     lastResult = r;
+    renderSubstCard(rOn);
     renderResult(r);
     renderDetail(r);
     renderTable(r);
+    renderGuide(r);
     renderCompare(r);
+    renderBreakdown(r);
     drawChart(r);
   }
 
@@ -1987,6 +2489,11 @@
   useIsa.addEventListener("change", function () { state.useIsa = useIsa.checked; saveState(); render(); });
   usePension.addEventListener("change", function () { state.usePension = usePension.checked; saveState(); render(); });
   useIrp.addEventListener("change", function () { state.useIrp = useIrp.checked; saveState(); render(); });
+  if (substToggle) substToggle.addEventListener("click", function () {
+    state.subst = !state.subst;
+    saveState();
+    render();
+  });
 
   var isaTypeBtns = document.querySelectorAll("#isaTypeBtns button");
   for (var ib = 0; ib < isaTypeBtns.length; ib++) {
@@ -2054,7 +2561,9 @@
   window.__rlAlloc = {
     compute: computeResult,
     classify: classifyPortfolioItem,
-    getState: function () { return JSON.parse(JSON.stringify(state)); }
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    guideItems: getGuideItems,
+    assetInfo: guideAssetInfo
   };
 
   /* ---------- 초기화 ---------- */
@@ -2086,9 +2595,9 @@
   else window.addEventListener("load", scrollActiveTab);
 })();
 </script>
-<script src="./range-guard.js?v=21"></script>
-<script src="./pwa-banner.js?v=21" defer></script>
-<script src="./nav-drawer.js?v=21" defer></script>
+<script src="./range-guard.js?v=22"></script>
+<script src="./pwa-banner.js?v=22" defer></script>
+<script src="./nav-drawer.js?v=22" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
