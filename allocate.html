@@ -1841,14 +1841,19 @@
   }
   render();
   // 모바일에서 현재 탭이 보이도록 상단 탭 가로 스크롤을 맞춤
-  try {
-    var nav = document.querySelector("nav.top-tabs");
-    var navCur = nav && nav.querySelector('a[aria-current="page"]');
-    if (nav && navCur) {
-      var navShift = navCur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 12;
-      if (navShift > 0) nav.scrollLeft = navShift;
-    }
-  } catch (e) {}
+  // (nav-drawer.js가 defer로 탭을 감싼 뒤 실행되도록 load 이벤트에서 맞춤)
+  function scrollActiveTab() {
+    try {
+      var nav = document.querySelector("nav.top-tabs");
+      var navCur = nav && nav.querySelector('a[aria-current="page"]');
+      if (nav && navCur) {
+        var navShift = navCur.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 12;
+        if (navShift > 0) nav.scrollLeft = navShift;
+      }
+    } catch (e) {}
+  }
+  if (document.readyState === "complete") scrollActiveTab();
+  else window.addEventListener("load", scrollActiveTab);
 })();
 </script>
 <script src="./range-guard.js?v=10"></script>
