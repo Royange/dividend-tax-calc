@@ -13,7 +13,8 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#2563eb" />
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,42 +34,42 @@
 <title>실제 종목 포트폴리오 백테스트 (배당 재투자·시나리오) | 로냥랩</title>
 <style>
   :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --ink: #111827;
-    --muted: #5b6472;
-    --line: #e5e7eb;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --good: #059669;
-    --good-soft: #ecfdf5;
-    --warn: #d97706;
-    --warn-soft: #fffbeb;
-    --bad: #dc2626;
-    --bad-soft: #fef2f2;
-    --bench: #7c3aed;
-    --invest: #9ca3af;
-    --opt: #34d399;
+    --bg: #fbf7f0;
+    --card: #fffdfa;
+    --ink: #2d241e;
+    --muted: #74665b;
+    --line: #e8dfd1;
+    --accent: #c86d3b;
+    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --good: #43714f;
+    --good-soft: #eaf3ec;
+    --warn: #9c5a0c;
+    --warn-soft: #fef3c7;
+    --bad: #b83c32;
+    --bad-soft: #fdecec;
+    --bench: #9d4a63;
+    --invest: #b2a599;
+    --opt: #7db38c;
     --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --ink: #f3f4f6;
-      --muted: #9ca3af;
-      --line: #272c36;
-      --accent: #60a5fa;
-      --accent-soft: #172554;
-      --good: #34d399;
-      --good-soft: #064e3b;
-      --warn: #fbbf24;
-      --warn-soft: #451a03;
-      --bad: #f87171;
-      --bad-soft: #450a0a;
-      --bench: #c084fc;
-      --invest: #6b7280;
-      --opt: #6ee7b7;
+      --bg: #1c1714;
+      --card: #26201c;
+      --ink: #f3ece2;
+      --muted: #b2a599;
+      --line: #3e342d;
+      --accent: #e59162;
+      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
+      --good: #7db38c;
+      --good-soft: #213327;
+      --warn: #f0b35f;
+      --warn-soft: #3a2c12;
+      --bad: #f28f84;
+      --bad-soft: #3c2321;
+      --bench: #d993a8;
+      --invest: #8a7a6d;
+      --opt: #93d3ad;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -103,7 +104,7 @@
   }
   .top-tabs a:active { transform: scale(0.98); }
   .top-tabs a[aria-current="page"] {
-    background: var(--accent); border-color: var(--accent); color: #fff;
+    background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
   }
 
   .head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
@@ -112,7 +113,7 @@
     display: inline-flex; align-items: center; gap: 4px;
     padding: 4px 10px; border-radius: 999px;
     font-size: 12px; font-weight: 600;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
   }
   .badge.alt { background: var(--good-soft); color: var(--good); }
   h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
@@ -132,7 +133,7 @@
   }
   .type-pill {
     font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
   }
 
   .field { margin-bottom: 14px; }
@@ -142,7 +143,7 @@
     margin-bottom: 6px;
   }
   .field-top label { font-size: 14px; font-weight: 600; }
-  .field-val { font-size: 12.5px; color: var(--accent); font-weight: 700; text-align: right; }
+  .field-val { font-size: 12.5px; color: var(--accent-ink); font-weight: 700; text-align: right; }
   .input-row { display: flex; gap: 8px; align-items: center; }
   input[type="number"] {
     flex: 1; min-width: 0;
@@ -164,7 +165,7 @@
   }
   .chip:active { transform: scale(0.97); }
   .chip:disabled { opacity: 0.4; cursor: default; }
-  .chip.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .chip.active { background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
   .hint.ok { color: var(--good); }
   .hint.warn { color: var(--warn); }
@@ -227,13 +228,13 @@
     font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
   }
   .seg-btn + .seg-btn { border-left: 1px solid var(--line); }
-  .seg-btn.active { background: var(--accent); color: #fff; }
+  .seg-btn.active { background: var(--accent-ink); color: var(--on-accent); }
 
   .run-btn {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 48px; margin-top: 4px; padding: 10px 14px;
     border: 0; border-radius: 12px;
-    background: var(--accent); color: #fff;
+    background: var(--accent-ink); color: var(--on-accent);
     font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
   }
   .run-btn:active { transform: scale(0.99); }
@@ -257,7 +258,7 @@
     background: var(--accent-soft);
     margin-bottom: 12px;
   }
-  .hero-label { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .hero-label { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
   .hero-num {
     font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
     font-variant-numeric: tabular-nums; word-break: break-all;
@@ -288,7 +289,7 @@
     border-top: 1px dashed var(--line); margin-top: 3px; padding-top: 7px;
     color: var(--ink); font-weight: 700;
   }
-  .compare-row.highlight b { color: var(--accent); }
+  .compare-row.highlight b { color: var(--accent-ink); }
   .compare-row small { font-weight: 600; color: var(--muted); }
   .compare-row.sub { padding: 2px 0 2px 12px; font-size: 12px; }
   .compare-row.sub b { font-size: 12.5px; font-weight: 700; color: var(--ink); }
@@ -330,7 +331,7 @@
     position: absolute; z-index: 5; pointer-events: none;
     background: var(--card); border: 1px solid var(--line);
     border-radius: 10px; padding: 8px 10px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 6px 18px rgba(45, 36, 30, 0.14);
     font-size: 11.5px; min-width: 180px; max-width: 270px;
     font-variant-numeric: tabular-nums;
   }
@@ -381,7 +382,7 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
     border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); color: var(--accent);
+    background: var(--card); color: var(--accent-ink);
     font-size: 14px; font-weight: 700; text-decoration: none;
   }
   .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
@@ -392,7 +393,7 @@
     margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
   }
   .footer-links a { color: var(--muted); text-decoration: none; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
   /* 종목 자동완성 드롭다운 */
@@ -403,10 +404,10 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 12px;
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 10px 28px rgba(45, 36, 30, 0.18);
   }
   @media (prefers-color-scheme: dark) {
-    .ac-list { box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55); }
+    .ac-list { box-shadow: 0 10px 28px rgba(45, 36, 30, 0.55); }
   }
   .ac-item {
     display: flex; flex-direction: column; gap: 1px;
@@ -450,12 +451,12 @@
     padding: 13px 14px; border-radius: 12px;
     background: var(--accent-soft); margin: 12px 0 10px;
   }
-  .sim-hero-k { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .sim-hero-k { font-size: 12px; font-weight: 700; color: var(--accent-ink); }
   .sim-hero-main { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
   .sim-hero-main strong { font-size: 21px; font-variant-numeric: tabular-nums; }
   .sim-hero-sub { font-size: 12px; color: var(--muted); line-height: 1.55; font-variant-numeric: tabular-nums; }
   .sim-hero-diff { font-size: 13px; font-weight: 700; }
-  .sim-hero-diff strong { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .sim-hero-diff strong { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
 
   /* 미래 시나리오 3종 요약 카드 */
   .sim-scen-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
@@ -468,7 +469,7 @@
     display: flex; align-items: center; gap: 5px;
     font-size: 11.5px; font-weight: 800; color: var(--muted);
   }
-  .sim-scen-card.base .sim-scen-head { color: var(--accent); }
+  .sim-scen-card.base .sim-scen-head { color: var(--accent-ink); }
   .sim-scen-head .dot { flex: none; margin-right: 0; }
   .sim-scen-val {
     margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
@@ -495,7 +496,7 @@
   table.sim-table td:first-child { text-align: left; color: var(--muted); font-weight: 600; }
   table.sim-table td strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; }
   table.sim-table td small { display: block; font-size: 10px; line-height: 1.4; margin-top: 1px; }
-  table.sim-table th.sim-col-active { color: var(--accent); }
+  table.sim-table th.sim-col-active { color: var(--accent-ink); }
   table.sim-table td.sim-col-active { background: var(--accent-soft); }
   table.sim-table th.sim-col-active:first-child,
   table.sim-table td.sim-col-active:first-child { background: transparent; }
@@ -1002,7 +1003,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function hexToRgba(hex, alpha) {
     var h = String(hex || "").replace("#", "").trim();
     if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-    if (!/^[0-9a-fA-F]{6}$/.test(h)) return "rgba(37,99,235," + alpha + ")";
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return "rgba(200,109,59," + alpha + ")";
     var r = parseInt(h.slice(0, 2), 16);
     var g = parseInt(h.slice(2, 4), 16);
     var b = parseInt(h.slice(4, 6), 16);
@@ -2364,11 +2365,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     ctx.clearRect(0, 0, cssW, cssH);
 
     var colors = {
-      line: cssVar("--line") || "#e5e7eb",
-      muted: cssVar("--muted") || "#5b6472",
-      ink: cssVar("--ink") || "#111827",
-      card: cssVar("--card") || "#ffffff",
-      accent: cssVar("--accent") || "#2563eb"
+      line: cssVar("--line") || "#e8dfd1",
+      muted: cssVar("--muted") || "#74665b",
+      ink: cssVar("--ink") || "#2d241e",
+      card: cssVar("--card") || "#fffdfa",
+      accent: cssVar("--accent") || "#c86d3b"
     };
     var fontFamily = 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     var series = simChartData.series.filter(function (s) { return !simChartHidden[s.key]; });
@@ -3491,11 +3492,11 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     ctx.clearRect(0, 0, cssW, cssH);
 
     var colors = {
-      line: cssVar("--line") || "#e5e7eb",
-      muted: cssVar("--muted") || "#5b6472",
-      ink: cssVar("--ink") || "#111827",
-      card: cssVar("--card") || "#ffffff",
-      accent: cssVar("--accent") || "#2563eb"
+      line: cssVar("--line") || "#e8dfd1",
+      muted: cssVar("--muted") || "#74665b",
+      ink: cssVar("--ink") || "#2d241e",
+      card: cssVar("--card") || "#fffdfa",
+      accent: cssVar("--accent") || "#c86d3b"
     };
     var fontFamily = 'Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
 

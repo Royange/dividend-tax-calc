@@ -13,7 +13,8 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#2563eb" />
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -32,40 +33,40 @@
 <title>배당·세금·건보료 계산기 (2026)</title>
 <style>
   :root {
-    --bg: #f6f7f9;
-    --card: #ffffff;
-    --ink: #111827;
-    --muted: #5b6472;
-    --line: #e5e7eb;
-    --accent: #2563eb;
-    --accent-soft: #eff6ff;
-    --good: #059669;
-    --good-soft: #ecfdf5;
-    --warn: #d97706;
-    --warn-soft: #fffbeb;
-    --bad: #dc2626;
-    --bad-soft: #fef2f2;
-    --ad-bg: #f1f5f9;
-    --ad-border: #cbd5e1;
+    --bg: #fbf7f0;
+    --card: #fffdfa;
+    --ink: #2d241e;
+    --muted: #74665b;
+    --line: #e8dfd1;
+    --accent: #c86d3b;
+    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --good: #43714f;
+    --good-soft: #eaf3ec;
+    --warn: #9c5a0c;
+    --warn-soft: #fef3c7;
+    --bad: #b83c32;
+    --bad-soft: #fdecec;
+    --ad-bg: #f5efe4;
+    --ad-border: #ddd1bf;
     --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --ink: #f3f4f6;
-      --muted: #9ca3af;
-      --line: #272c36;
-      --accent: #60a5fa;
-      --accent-soft: #172554;
-      --good: #34d399;
-      --good-soft: #064e3b;
-      --warn: #fbbf24;
-      --warn-soft: #451a03;
-      --bad: #f87171;
-      --bad-soft: #450a0a;
-      --ad-bg: #1f2430;
-      --ad-border: #374151;
+      --bg: #1c1714;
+      --card: #26201c;
+      --ink: #f3ece2;
+      --muted: #b2a599;
+      --line: #3e342d;
+      --accent: #e59162;
+      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
+      --good: #7db38c;
+      --good-soft: #213327;
+      --warn: #f0b35f;
+      --warn-soft: #3a2c12;
+      --bad: #f28f84;
+      --bad-soft: #3c2321;
+      --ad-bg: #312924;
+      --ad-border: #4a3e35;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -89,7 +90,7 @@
     display: inline-flex; align-items: center; gap: 4px;
     padding: 4px 10px; border-radius: 999px;
     font-size: 12px; font-weight: 600;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
   }
   .badge.alt { background: var(--good-soft); color: var(--good); }
   h1 {
@@ -110,7 +111,7 @@
   }
   .type-pill {
     font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
   }
   .type-pill.local { background: var(--warn-soft); color: var(--warn); }
 
@@ -121,7 +122,7 @@
     margin-bottom: 6px;
   }
   .field-top label { font-size: 14px; font-weight: 600; }
-  .field-val { font-size: 13px; color: var(--accent); font-weight: 700; }
+  .field-val { font-size: 13px; color: var(--accent-ink); font-weight: 700; }
   .input-row { display: flex; gap: 8px; align-items: center; }
   input[type="number"] {
     flex: 1; min-width: 0;
@@ -157,7 +158,7 @@
     border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px;
   }
   .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-  .lb-title { font-size: 13px; font-weight: 800; color: var(--accent); }
+  .lb-title { font-size: 13px; font-weight: 800; color: var(--accent-ink); }
   .lb-close {
     flex: none; width: 28px; height: 28px; border-radius: 8px; border: 0;
     background: transparent; color: var(--muted); font-size: 16px; font-weight: 700;
@@ -174,14 +175,14 @@
   }
   .lb-chip strong { color: var(--ink); font-weight: 700; }
   .lb-note { margin: 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
-  .lb-note a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .lb-note a { color: var(--accent-ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
 
   /* 모바일 상단 고정 결과 바 */
   .sticky-bar {
     display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     padding: calc(8px + env(safe-area-inset-top)) 16px 8px;
     background: var(--card); border-bottom: 1px solid var(--line);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 14px rgba(45, 36, 30, 0.08);
     min-height: 48px;
     transform: translateY(-110%); transition: transform 0.2s ease;
   }
@@ -192,14 +193,14 @@
   }
   .sb-left { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
   .sb-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .sb-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .sb-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
   .sb-right {
     font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums;
     text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   @media (max-width: 719px) { .sticky-bar { display: block; } }
   @media (prefers-color-scheme: dark) {
-    .sticky-bar { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5); }
+    .sticky-bar { box-shadow: 0 4px 14px rgba(45, 36, 30, 0.5); }
   }
 
   /* 문턱 게이지 */
@@ -211,7 +212,7 @@
   .gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
   .gauge-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
   .gauge-title small { margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
-  .gauge-pct { font-size: 13px; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gauge-pct { font-size: 13px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .gauge-track { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
   .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
   .gauge.warn .gauge-fill { background: var(--warn); }
@@ -244,7 +245,7 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 44px; padding: 10px 14px;
     border: 1px solid var(--accent); border-radius: 12px;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
     font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
   .share-btn:active { transform: scale(0.98); }
@@ -261,7 +262,7 @@
   }
   .chip:active { transform: scale(0.97); }
   .chip.active {
-    background: var(--accent); color: #fff; border-color: var(--accent);
+    background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink);
   }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 
@@ -271,7 +272,7 @@
     background: var(--accent-soft);
     margin-bottom: 12px;
   }
-  .hero-label { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .hero-label { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
   .hero-num {
     font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
@@ -304,7 +305,7 @@
     display: flex; background: var(--line);
   }
   .seg-net { background: var(--good); }
-  .seg-wht { background: #64748b; }
+  .seg-wht { background: #a39080; }
   .seg-add { background: var(--warn); }
   .seg-nhis { background: var(--bad); }
   .legend {
@@ -327,7 +328,7 @@
   .ad-tag {
     display: inline-block; font-size: 10px; font-weight: 700;
     padding: 2px 6px; border-radius: 4px;
-    background: var(--line); color: var(--muted); margin-bottom: 4px;
+    background: var(--line); color: var(--ink); margin-bottom: 4px;
   }
   .ad-text { font-size: 12px; color: var(--muted); margin: 0; }
 
@@ -360,7 +361,7 @@
   }
   .pro-badge {
     font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 6px;
-    background: var(--accent); color: #fff;
+    background: var(--accent-ink); color: var(--on-accent);
   }
   .pro-list { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
   .pro-list li { margin-bottom: 4px; }
@@ -382,7 +383,7 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
     border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); color: var(--accent);
+    background: var(--card); color: var(--accent-ink);
     font-size: 14px; font-weight: 700; text-decoration: none;
   }
   .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
@@ -393,7 +394,7 @@
     margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
   }
   .footer-links a { color: var(--muted); text-decoration: none; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
 
   @media (min-width: 720px) {
     .grid-2 {
@@ -420,7 +421,7 @@
   }
   .top-tabs a:active { transform: scale(0.98); }
   .top-tabs a[aria-current="page"] {
-    background: var(--accent); border-color: var(--accent); color: #fff;
+    background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
   }
 
   /* 로냥랩 추천 도구 카드 */
@@ -451,10 +452,10 @@
     padding: 3px 10px; border-radius: 999px;
     font-size: 11.5px; font-weight: 700; white-space: nowrap;
   }
-  .tool-card-badge { background: var(--accent-soft); color: var(--accent); }
+  .tool-card-badge { background: var(--accent-soft); color: var(--accent-ink); }
   .tool-card-price { background: var(--good-soft); color: var(--good); font-size: 12px; }
   .tool-card .tool-card-lead {
-    margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--accent);
+    margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
   }
   .tool-card .tool-card-title {
     margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.4;
@@ -468,14 +469,72 @@
   .tool-card-cta {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 46px; padding: 11px 14px;
-    border-radius: 12px; background: var(--accent); color: #fff;
+    border-radius: 12px; background: var(--accent-ink); color: var(--on-accent);
     font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center;
   }
   .tool-card-cta:hover { opacity: 0.92; }
   .tool-card-cta:active { transform: scale(0.98); opacity: 0.9; }
   .tool-card-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-color-scheme: dark) {
-    .tool-card-cta { color: #0b1220; }
+    .tool-card-cta { color: #1c1714; }
+  }
+
+  /* 결과 이미지 미리보기 · 저장 모달 (삼성 인터넷 등 blob 다운로드 오류 회피) */
+  html.rl-share-open, html.rl-share-open body { overflow: hidden; }
+  .share-modal {
+    position: fixed; inset: 0; z-index: 2147483300;
+    display: flex; align-items: center; justify-content: center;
+    padding: 14px; padding-bottom: calc(14px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+  .share-modal[hidden] { display: none; }
+  .share-modal-backdrop { position: absolute; inset: 0; background: rgba(45, 36, 30, 0.55); }
+  .share-modal-sheet {
+    position: relative; width: 100%; max-width: 420px; max-height: calc(100vh - 28px);
+    overflow-y: auto; -webkit-overflow-scrolling: touch; box-sizing: border-box;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 18px;
+    padding: 12px 14px 12px; box-shadow: 0 18px 48px rgba(45, 36, 30, 0.34);
+  }
+  .share-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .share-modal-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .share-modal-close {
+    flex: none; width: 40px; height: 40px; min-width: 40px; padding: 0;
+    border: 0; border-radius: 10px; background: transparent; color: var(--muted);
+    font: inherit; font-size: 20px; font-weight: 700; line-height: 1; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .share-modal-close:active { background: var(--accent-soft); }
+  .share-modal-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .share-modal-imgwrap {
+    border-radius: 12px; overflow: hidden;
+    border: 1px solid var(--line); background: var(--soft);
+  }
+  .share-modal-img { display: block; width: 100%; height: auto; -webkit-touch-callout: default; }
+  .share-modal-hint {
+    margin: 10px 0 0; text-align: center; font-size: 12.5px; font-weight: 600;
+    line-height: 1.5; color: var(--muted); word-break: keep-all;
+  }
+  .share-modal-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .share-modal-save {
+    flex: 1 1 auto; min-height: 46px; padding: 10px 14px;
+    border: 1px solid var(--accent-ink); border-radius: 12px;
+    background: var(--accent-ink); color: var(--on-accent);
+    font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .share-modal-save:active { transform: scale(0.98); }
+  .share-modal-save:disabled { opacity: 0.6; }
+  .share-modal-cancel {
+    flex: 0 0 auto; min-height: 46px; padding: 10px 16px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .share-modal-cancel:active { background: var(--accent-soft); }
+  .share-modal-status {
+    margin: 8px 0 0; min-height: 17px; text-align: center;
+    font-size: 12px; line-height: 1.45; color: var(--muted); word-break: keep-all;
   }
 </style>
 </head>
@@ -652,7 +711,7 @@
         </div>
         <div class="legend">
           <span><i class="dot" style="background:var(--good)"></i>실수령</span>
-          <span><i class="dot" style="background:#64748b"></i>원천징수</span>
+          <span><i class="dot" style="background:#a39080"></i>원천징수</span>
           <span><i class="dot" style="background:var(--warn)"></i>추가 세금</span>
           <span><i class="dot" style="background:var(--bad)"></i>추가 건보료</span>
         </div>
@@ -692,7 +751,7 @@
         <button type="button" class="share-btn" id="shareCardBtn">📸 결과 이미지 저장·공유</button>
       </div>
 
-      <details id="breakdownDetails" style="margin-top:12px; border-top:1px solid var(--line, #e2e8f0); padding-top:10px;">
+      <details id="breakdownDetails" style="margin-top:12px; border-top:1px solid var(--line, #e8dfd1); padding-top:10px;">
         <summary style="cursor:pointer; font-size:13px; font-weight:700;">계산 과정 자세히 보기 ▾</summary>
         <div class="detail-body" id="breakdownBody" style="margin-top:8px; font-size:12.5px; line-height:1.6;"></div>
       </details>
@@ -785,6 +844,25 @@
     </nav>
     <div class="footer-note">로냥이 파이어 계산기 · 1차 프로토타입 (기준일 2026-12-23)</div>
   </footer>
+</div>
+
+<div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+  <div class="share-modal-backdrop" id="shareModalBackdrop"></div>
+  <div class="share-modal-sheet" role="document">
+    <div class="share-modal-head">
+      <h2 class="share-modal-title" id="shareModalTitle">결과 이미지 미리보기</h2>
+      <button type="button" class="share-modal-close" id="shareModalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="share-modal-imgwrap">
+      <img id="shareModalImg" class="share-modal-img" alt="로냥랩 배당·세금·건보료 계산기 결과 이미지" decoding="sync" />
+    </div>
+    <p class="share-modal-hint">이미지를 길게 눌러도 갤러리에 저장할 수 있어요.</p>
+    <div class="share-modal-actions">
+      <button type="button" class="share-modal-save" id="shareModalSave">이미지 저장하기</button>
+      <button type="button" class="share-modal-cancel" id="shareModalCancel">닫기</button>
+    </div>
+    <p class="share-modal-status" id="shareModalStatus" role="status"></p>
+  </div>
 </div>
 
 <script>
@@ -1103,13 +1181,13 @@
     var c = document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    var ink = "#111827", muted = "#5b6472", line = "#e5e7eb", accent = "#2563eb";
+    var ink = "#2d241e", muted = "#74665b", line = "#e8dfd1", accent = "#c86d3b";
 
-    ctx.fillStyle = "#f6f7f9";
+    ctx.fillStyle = "#fbf7f0";
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = accent;
     ctx.fillRect(0, 0, W, 14);
-    drawRoundedBox(ctx, 48, 56, W - 96, H - 112, 40, "#ffffff", line, 2);
+    drawRoundedBox(ctx, 48, 56, W - 96, H - 112, 40, "#fffdfa", line, 2);
 
     var L = 104, R = W - 104, CW = R - L;
     ctx.textAlign = "left";
@@ -1135,7 +1213,7 @@
 
     // 핵심 조건
     var condTop = 300, condH = 216;
-    drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#f8fafc", line, 2);
+    drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#f5efe4", line, 2);
     var col1X = L + 32, col2X = L + 32 + 436;
     var typeLabel = divType === "domestic" ? "국내 일반배당 (가산 10%)" : (divType === "mixed" ? "혼합 입력 (ETF+국내배당)" : "이자·국내ETF 등 (가산 없음)");
     var conds = [
@@ -1156,7 +1234,7 @@
 
     // 월 실수령액 히어로
     var heroTop = 540, heroH = 234;
-    drawRoundedBox(ctx, L, heroTop, CW, heroH, 28, "#eff6ff", "#bfdbfe", 2);
+    drawRoundedBox(ctx, L, heroTop, CW, heroH, 28, "#faece2", "#e9c7ac", 2);
     ctx.fillStyle = accent;
     ctx.font = "700 27px " + shareFont;
     ctx.fillText("배당 월 실수령액 (세후·건보 후)", L + 36, heroTop + 52);
@@ -1164,7 +1242,7 @@
     var netText = fmt(r.netMonth);
     fitCanvasFont(ctx, netText, CW - 72, "800", 84, 44);
     ctx.fillText(netText, L + 36, heroTop + 148);
-    ctx.fillStyle = "#475569";
+    ctx.fillStyle = "#74665b";
     ctx.font = "600 30px " + shareFont;
     ctx.fillText("연 실수령 " + fmt(r.netYear), L + 36, heroTop + 204);
 
@@ -1173,12 +1251,12 @@
     var bw = (CW - gap * 2) / 3;
     var kpis = [
       { label: "원천징수 (15.4%)", value: fmt(r.wht), color: ink },
-      { label: "추가 종합소득세", value: r.addTax <= 0 ? "0원" : fmt(r.addTax), color: r.addTax <= 0 ? "#059669" : "#dc2626" },
-      { label: "추가 건보료 (연)", value: r.nhis <= 0 ? "0원" : fmt(r.nhis), color: r.nhis <= 0 ? "#059669" : "#dc2626" }
+      { label: "추가 종합소득세", value: r.addTax <= 0 ? "0원" : fmt(r.addTax), color: r.addTax <= 0 ? "#43714f" : "#b83c32" },
+      { label: "추가 건보료 (연)", value: r.nhis <= 0 ? "0원" : fmt(r.nhis), color: r.nhis <= 0 ? "#43714f" : "#b83c32" }
     ];
     for (var ki = 0; ki < kpis.length; ki++) {
       var kx = L + ki * (bw + gap);
-      drawRoundedBox(ctx, kx, kpiTop, bw, kpiH, 24, "#f8fafc", line, 2);
+      drawRoundedBox(ctx, kx, kpiTop, bw, kpiH, 24, "#f5efe4", line, 2);
       ctx.fillStyle = muted;
       ctx.font = "600 21px " + shareFont;
       ctx.fillText(kpis[ki].label, kx + 22, kpiTop + 54);
@@ -1191,7 +1269,7 @@
     var fin = r.div, finLimit = RATES.finThreshold;
     var finPct = finLimit > 0 ? (fin / finLimit) * 100 : 0;
     var finOver = fin > finLimit;
-    var barColor = finOver ? "#dc2626" : (finPct >= 80 ? "#d97706" : accent);
+    var barColor = finOver ? "#b83c32" : (finPct >= 80 ? "#9c5a0c" : accent);
     var thTop = 984;
     ctx.fillStyle = ink;
     ctx.font = "700 26px " + shareFont;
@@ -1221,58 +1299,103 @@
     ctx.fillStyle = muted;
     ctx.font = "800 27px " + shareFont;
     ctx.fillText("ronyanglab.com · 2026년 기준 간편 추정", W / 2, 1198);
-    ctx.fillStyle = "#94a3b8";
+    ctx.fillStyle = "#9c8b7d";
     ctx.font = "500 21px " + shareFont;
     ctx.fillText("실제 세금·건보료는 개인 조건에 따라 달라질 수 있습니다", W / 2, 1238);
     ctx.textAlign = "left";
     return c;
   }
 
+  /* 결과 공유 카드: PNG data URL -> 미리보기 모달 -> 공유 시트(이미지 파일) 우선, 안 되면 data: 다운로드.
+     삼성 인터넷 일부 버전에서 blob: 다운로드가 "맞지 않는 양식"으로 실패하는 문제를 피하려고
+     blob URL 을 쓰지 않고 data:image/png 와 길게 눌러 저장 안내를 함께 제공합니다. */
+  var SHARE_FILE_NAME = "ronyanglab-dividend-card.png";
+  var lastShareDataUrl = null;
+  var shareModalEl = null, shareModalImgEl = null, shareModalStatusEl = null;
+
+  function setShareStatus(msg) {
+    if (shareModalStatusEl) shareModalStatusEl.textContent = msg || "";
+  }
+  function closeShareModal() {
+    if (!shareModalEl) return;
+    shareModalEl.hidden = true;
+    try { document.documentElement.classList.remove("rl-share-open"); } catch (e) {}
+  }
+  function openShareModal(dataUrl) {
+    if (!shareModalEl || !shareModalImgEl) return;
+    lastShareDataUrl = dataUrl;
+    shareModalImgEl.src = dataUrl;
+    setShareStatus("");
+    shareModalEl.hidden = false;
+    try { document.documentElement.classList.add("rl-share-open"); } catch (e) {}
+    var closeBtn = document.getElementById("shareModalClose");
+    if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function dataUrlToPngFile(dataUrl) {
+    try {
+      var parts = String(dataUrl).split(",");
+      if (parts.length < 2 || !/^data:image\/png;base64$/i.test(parts[0])) return null;
+      var bin = atob(parts[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return new File([arr], SHARE_FILE_NAME, { type: "image/png" });
+    } catch (e) { return null; }
+  }
+  function downloadShareDataUrl() {
+    if (!lastShareDataUrl) return;
+    try {
+      var a = document.createElement("a");
+      a.href = lastShareDataUrl;
+      a.download = SHARE_FILE_NAME;
+      a.rel = "noopener";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setShareStatus("저장을 시도했어요. 저장되지 않으면 이미지를 길게 눌러 저장해 주세요.");
+    } catch (e) {
+      setShareStatus("이미지를 길게 눌러 갤러리에 저장해 주세요.");
+    }
+  }
+  function onShareSaveClick() {
+    if (!lastShareDataUrl) return;
+    var btn = document.getElementById("shareModalSave");
+    var file = dataUrlToPngFile(lastShareDataUrl);
+    var canShareFiles = false;
+    try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
+    if (canShareFiles && navigator.share) {
+      var restore = function () {
+        if (btn) { btn.disabled = false; btn.textContent = "이미지 저장하기"; }
+      };
+      if (btn) { btn.disabled = true; btn.textContent = "공유 창 여는 중…"; }
+      navigator.share({ files: [file], title: "로냥랩 배당·세금 계산기 결과", text: "2026년 기준 간편 추정 결과예요." })
+        .then(function () {
+          restore();
+          setShareStatus("공유 창에서 ‘이미지 저장’을 누르면 갤러리에 저장돼요.");
+        })
+        .catch(function (err) {
+          restore();
+          if (err && err.name === "AbortError") return;
+          downloadShareDataUrl();
+        });
+    } else {
+      downloadShareDataUrl();
+    }
+  }
   function onShareClick() {
     if (!lastResult) return;
-    var btn = document.getElementById("shareCardBtn");
     var canvas = buildShareCanvas(lastResult);
-    if (btn) { btn.disabled = true; btn.textContent = "이미지 만드는 중…"; }
-    function restore() {
-      if (btn) { btn.disabled = false; btn.textContent = "📸 결과 이미지 저장·공유"; }
-    }
-    function fallbackDownload(blob) {
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement("a");
-      a.href = url; a.download = "ronyanglab-dividend-tax-2026.png";
-      document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 5000);
-      if (btn) btn.textContent = "✅ 이미지 저장됨";
-      setTimeout(restore, 1600);
-    }
-    function handleBlob(blob) {
-      if (!blob) { restore(); return; }
-      var file = null;
-      try { file = new File([blob], "ronyanglab-dividend-tax-2026.png", { type: "image/png" }); } catch (e) {}
-      var canShareFiles = false;
-      try { canShareFiles = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (e) {}
-      if (canShareFiles && navigator.share) {
-        navigator.share({ files: [file], title: "로냥랩 배당·세금 계산기 결과", text: "2026년 기준 간편 추정 결과예요." })
-          .then(function () { restore(); })
-          .catch(function (err) {
-            if (err && err.name === "AbortError") { restore(); return; }
-            fallbackDownload(blob);
-          });
-      } else {
-        fallbackDownload(blob);
+    var dataUrl = null;
+    try { dataUrl = canvas.toDataURL("image/png"); } catch (e) { dataUrl = null; }
+    if (!dataUrl || dataUrl.indexOf("data:image/png") !== 0) {
+      var btn = document.getElementById("shareCardBtn");
+      if (btn) {
+        btn.textContent = "이미지를 만들지 못했어요. 다시 시도해 주세요";
+        setTimeout(function () { btn.textContent = "📸 결과 이미지 저장·공유"; }, 1800);
       }
+      return;
     }
-    if (canvas.toBlob) {
-      canvas.toBlob(function (blob) { handleBlob(blob); }, "image/png");
-    } else {
-      try {
-        var dataUrl = canvas.toDataURL("image/png");
-        var bin = atob(dataUrl.split(",")[1]);
-        var arr = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-        handleBlob(new Blob([arr], { type: "image/png" }));
-      } catch (e) { restore(); }
-    }
+    openShareModal(dataUrl);
   }
 
   /* ================================================================
@@ -1638,6 +1761,20 @@
   initStickyBar();
   var shareBtnEl = document.getElementById("shareCardBtn");
   if (shareBtnEl) shareBtnEl.addEventListener("click", onShareClick);
+  shareModalEl = document.getElementById("shareModal");
+  shareModalImgEl = document.getElementById("shareModalImg");
+  shareModalStatusEl = document.getElementById("shareModalStatus");
+  var shareModalCloseBtn = document.getElementById("shareModalClose");
+  if (shareModalCloseBtn) shareModalCloseBtn.addEventListener("click", closeShareModal);
+  var shareModalCancelBtn = document.getElementById("shareModalCancel");
+  if (shareModalCancelBtn) shareModalCancelBtn.addEventListener("click", closeShareModal);
+  var shareModalBackdropEl = document.getElementById("shareModalBackdrop");
+  if (shareModalBackdropEl) shareModalBackdropEl.addEventListener("click", closeShareModal);
+  var shareModalSaveBtn = document.getElementById("shareModalSave");
+  if (shareModalSaveBtn) shareModalSaveBtn.addEventListener("click", onShareSaveClick);
+  document.addEventListener("keydown", function (e) {
+    if ((e.key === "Escape" || e.key === "Esc") && shareModalEl && !shareModalEl.hidden) closeShareModal();
+  });
 })();
 </script>
 <script src="./range-guard.js"></script>

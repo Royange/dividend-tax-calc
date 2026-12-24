@@ -13,7 +13,8 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#2563eb" />
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,17 +34,17 @@
 <title>사이트 소개 · 면책 안내 | 로냥랩</title>
 <style>
   :root {
-    --bg: #f6f7f9; --card: #ffffff; --ink: #111827; --muted: #5b6472;
-    --line: #e5e7eb; --accent: #2563eb; --accent-soft: #eff6ff;
-    --good: #059669; --good-soft: #ecfdf5; --warn: #d97706; --warn-soft: #fffbeb;
-    --bad: #dc2626; --bad-soft: #fef2f2; --radius: 16px;
+    --bg: #fbf7f0; --card: #fffdfa; --ink: #2d241e; --muted: #74665b;
+    --line: #e8dfd1; --accent: #c86d3b; --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --good: #43714f; --good-soft: #eaf3ec; --warn: #9c5a0c; --warn-soft: #fef3c7;
+    --bad: #b83c32; --bad-soft: #fdecec; --radius: 16px;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0f1115; --card: #171a21; --ink: #f3f4f6; --muted: #9ca3af;
-      --line: #272c36; --accent: #60a5fa; --accent-soft: #172554;
-      --good: #34d399; --good-soft: #064e3b; --warn: #fbbf24; --warn-soft: #451a03;
-      --bad: #f87171; --bad-soft: #450a0a;
+      --bg: #1c1714; --card: #26201c; --ink: #f3ece2; --muted: #b2a599;
+      --line: #3e342d; --accent: #e59162; --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
+      --good: #7db38c; --good-soft: #213327; --warn: #f0b35f; --warn-soft: #3a2c12;
+      --bad: #f28f84; --bad-soft: #3c2321;
     }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -53,12 +54,12 @@
     line-height: 1.65;
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
-  a { color: var(--accent); }
+  a { color: var(--accent-ink); }
   .back-link {
     display: inline-flex; align-items: center; gap: 6px; min-height: 40px;
     padding: 6px 12px; margin-bottom: 12px; border-radius: 10px;
     background: var(--card); border: 1px solid var(--line);
-    color: var(--accent); font-size: 13px; font-weight: 700; text-decoration: none;
+    color: var(--accent-ink); font-size: 13px; font-weight: 700; text-decoration: none;
   }
   .back-link:active { transform: scale(0.98); background: var(--accent-soft); }
   .head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
@@ -66,7 +67,7 @@
   .badge {
     display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px;
     border-radius: 999px; font-size: 12px; font-weight: 600;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
   }
   .badge.alt { background: var(--good-soft); color: var(--good); }
   h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
@@ -83,7 +84,7 @@
   .article h2 .num {
     display: inline-flex; align-items: center; justify-content: center;
     width: 24px; height: 24px; margin-right: 8px; border-radius: 8px;
-    background: var(--accent-soft); color: var(--accent);
+    background: var(--accent-soft); color: var(--accent-ink);
     font-size: 12px; font-weight: 800; vertical-align: 1px;
   }
   .article h3 { margin: 18px 0 6px; font-size: 15px; font-weight: 800; }
@@ -110,21 +111,21 @@
     padding: 12px 2px; font-size: 14px; font-weight: 700; text-decoration: none; color: var(--ink);
   }
   .link-list a span.desc { font-size: 12px; font-weight: 400; color: var(--muted); }
-  .link-list a .arrow { color: var(--accent); font-weight: 800; }
+  .link-list a .arrow { color: var(--accent-ink); font-weight: 800; }
   .feedback-btn {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 48px; margin: 12px 0 6px; padding: 12px 14px;
-    border: 0; border-radius: 12px; background: var(--accent); color: #fff;
+    border: 0; border-radius: 12px; background: var(--accent-ink); color: var(--on-accent);
     font-size: 15px; font-weight: 800; text-decoration: none; text-align: center;
   }
   .feedback-btn:active { transform: scale(0.98); opacity: 0.9; }
   .cta-btn {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 48px; margin: 16px 0 4px; padding: 12px 14px;
-    border: 0; border-radius: 12px; background: var(--accent); color: #fff;
+    border: 0; border-radius: 12px; background: var(--accent-ink); color: var(--on-accent);
     font-size: 15px; font-weight: 800; text-decoration: none; text-align: center;
   }
-  .cta-btn.ghost { background: var(--card); color: var(--accent); border: 1px solid var(--line); }
+  .cta-btn.ghost { background: var(--card); color: var(--accent-ink); border: 1px solid var(--line); }
   .cta-btn:active { transform: scale(0.98); opacity: 0.9; }
   .site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
   .footer-links {
@@ -132,7 +133,7 @@
     margin: 0 0 10px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
   }
   .footer-links a { color: var(--muted); text-decoration: none; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent); text-decoration: underline; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
   .disclaimer { font-size: 12px; color: var(--muted); }
   .kv { margin: 0; font-size: 13px; }
@@ -159,7 +160,7 @@
   }
   .top-tabs a:active { transform: scale(0.98); }
   .top-tabs a[aria-current="page"] {
-    background: var(--accent); border-color: var(--accent); color: #fff;
+    background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
   }
 
   /* 로냥랩 추천 도구 카드 */
@@ -190,10 +191,10 @@
     padding: 3px 10px; border-radius: 999px;
     font-size: 11.5px; font-weight: 700; white-space: nowrap;
   }
-  .tool-card-badge { background: var(--accent-soft); color: var(--accent); }
+  .tool-card-badge { background: var(--accent-soft); color: var(--accent-ink); }
   .tool-card-price { background: var(--good-soft); color: var(--good); font-size: 12px; }
   .tool-card .tool-card-lead {
-    margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--accent);
+    margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
   }
   .tool-card .tool-card-title {
     margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.4;
@@ -207,14 +208,14 @@
   .tool-card-cta {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 46px; padding: 11px 14px;
-    border-radius: 12px; background: var(--accent); color: #fff;
+    border-radius: 12px; background: var(--accent-ink); color: var(--on-accent);
     font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center;
   }
   .tool-card-cta:hover { opacity: 0.92; }
   .tool-card-cta:active { transform: scale(0.98); opacity: 0.9; }
   .tool-card-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-color-scheme: dark) {
-    .tool-card-cta { color: #0b1220; }
+    .tool-card-cta { color: #1c1714; }
   }
 </style>
 </head>
