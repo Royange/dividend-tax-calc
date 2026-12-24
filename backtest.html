@@ -31,7 +31,12 @@
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/backtest.html" />
 <meta property="og:site_name" content="로냥랩 배당 연구소" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <title>실제 종목 포트폴리오 백테스트 (배당 재투자·시나리오) | 로냥랩 배당 연구소</title>
 <style>
   :root {
@@ -531,12 +536,59 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/backtest.html#webapp",
+      "name": "포트폴리오 백테스트",
+      "url": "https://ronyanglab.com/dividend-tax-calc/backtest.html",
+      "description": "SCHD·QQQ·SGOV·005930.KS 등 실제 종목 티커를 넣으면 과거 주가와 배당 데이터로 포트폴리오 수익률, CAGR, 최대 낙폭(MDD), 배당 재투자 ON/OFF, 보수적·기본·낙관적 시나리오를 바로 계산해 차트로 보여 줍니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "로냥랩 배당 연구소",
+        "url": "https://ronyanglab.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/backtest.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ronyanglab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "포트폴리오 백테스트",
+          "item": "https://ronyanglab.com/dividend-tax-calc/backtest.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="./home.html">홈</a>
-    <a href="./index.html">세금·건보료</a>
+    <a href="./">세금·건보료</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./allocate.html">계좌 배분</a>
     <a href="./portfolio.html">내 포트폴리오</a>
@@ -4189,8 +4241,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=15" defer></script>
-<script src="./nav-drawer.js?v=15" defer></script>
+<script src="./pwa-banner.js?v=16" defer></script>
+<script src="./nav-drawer.js?v=16" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -31,7 +31,12 @@
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/guide.html" />
 <meta property="og:site_name" content="로냥랩 배당 연구소" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <title>배당·세금·건보료 계산 원리 · FAQ (2026) | 로냥랩 배당 연구소</title>
 <style>
   :root {
@@ -224,12 +229,107 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/guide.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "토스·키움 같은 국내 증권사에서 받은 해외주식 배당도 여기 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네, SCHD·JEPQ·QQQ처럼 국내 증권사(토스·키움 등)에서 받는 미국 주식·ETF 배당도 국내 배당과 똑같이 취급됩니다. 금융소득 합계 연 2,000만 원에 함께 넣어야 하고, 2,000만 원을 넘으면 다른 소득과 합산해 종합과세되며, 건강보험료(보수외소득) 기준에도 같은 금액이 들어갑니다.\n그래서 계산기에서는 이자·국내ETF 등 칸에 해외주식 배당·분배금을 함께 넣어 근사치로 확인하실 수 있습니다. 국내 증권사에서 받는 미국 배당은 현지에서 15% 원천징수된 뒤 국내에서 차액만 차감해 최종 부담이 국내 원천징수율(15.4%)과 거의 같고, 국내 법인 배당과 달리 배당가산(Gross-up)도 없어 이 칸의 계산 방식(가산 없음)과 가장 비슷하기 때문입니다. 입력 칸 안내의 \"해외 직접배당 제외\"는 국내 원천징수가 없는 해외 계좌 직거래 배당을 말하는 것으로, 국내 증권사 해외주식과는 다릅니다.\n다만 금융소득이 2,000만 원을 넘으면 5월 종합소득세 신고에서 미국에서 낸 15%를 돌려받는 외국납부세액공제와 원화 환산을 위한 환율 적용 때문에 실제 세액과 소액 차이가 날 수 있습니다. 또 받은 경로에 따라 신고 의무가 다릅니다.\n• 토스·키움 등 국내 증권사 계좌: 금융소득 합계가 연 2,000만 원 이하면 신고 없이 원천징수로 끝납니다.\n• 해외 증권사·해외 은행 직거래 계좌: 국내 원천징수가 없어 금액과 상관없이 5월 종합소득세 신고 대상입니다(현지에서 낸 세금은 외국납부세액공제 신청).\n해외 배당이 있다면 계산기 근사치에 더해 정확한 금액은 국세청 안내나 세무 전문가 확인을 권합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ISA·연금저축·IRP에서 받은 배당·분배금도 2,000만 원에 합산되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "합산되지 않습니다. ISA에서 발생한 이자는 비과세·분리과세(의무기간·납입 한도 요건)로, 연금저축·IRP는 연금소득으로 과세되어 금융소득 종합과세 기준(2,000만 원) 합산 대상에서 빠집니다. 이 계산기도 ISA·연금계좌는 반영하지 않으므로 일반 계좌에서 받는 배당·이자만 입력해 주세요.\n단, ISA를 의무기간 전에 해지하거나 한도를 넘기면 세제 혜택이 달라질 수 있고, 연금계좌도 인출 요건에 따라 과세가 달라지므로 가입 금융사 안내를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2026년 신설된 '고배당기업 분리과세'를 선택하면 세금과 건보료가 모두 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "고배당기업 배당은 2026년부터 조세특례제한법 제104조의27에 따라, 신청하면 다른 소득과 합산하지 않고 14%~30%(지방세 별도) 세율로 분리과세받을 수 있습니다(2026~2029년 지급분, 2027년 5월 신고부터). 다만 자동 적용이 아니며 종합소득세 신고 때 분리과세 신청서를 제출해야 하고, 분리과세를 선택하면 배당세액공제(가산·공제)는 받을 수 없습니다.\n건강보험료는 \"분리과세로 세금을 냈으니 자동으로 빠진다\"고 단정할 수 없습니다. 법령상으로는 부과 대상이고, 현재는 보건복지부 실무 방침에 따라 제외하는 것으로 운영되고 있어 국민건강보험공단 고지로 확인이 필요합니다. 이 계산기는 고배당 분리과세를 별도로 반영하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "리츠·ETF 분배금·펀드 배당도 '국내 일반배당'으로 넣어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아닙니다. 리츠·펀드·ETF 분배금과 감액배당은 10% 가산·공제 대상에서 제외되므로 이자·국내ETF 등으로 입력하세요. 국내 상장 해외 ETF 분배금은 외국납부세액공제 계산서 첨부 등 별도 절차가 있어 간편 추정과 차이가 날 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입력한 연봉·배당금은 서버에 저장되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "서버에 저장되지 않습니다. 모든 계산은 이용자 브라우저 안에서만 이뤄지고, 연봉·배당금·소득공제 같은 입력값은 서버로 전송·저장되지 않습니다. 편의를 위해 같은 기기의 브라우저 저장소(localStorage)에만 남아 다음에 열 때 불러오며, 브라우저 설정에서 사이트 데이터를 지우거나 시크릿 모드로 이용하면 저장되지 않습니다. 방문 통계는 Google Analytics 4로 익명 수준의 이용 정보만 수집합니다(자세한 내용은 개인정보처리방침)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "연봉을 0원으로 넣었는데 '지역가입자'로 나옵니다. 피부양자면 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기는 연봉 0원을 지역가입자로 가정하기 때문입니다. 실제로는 직장가입자인 배우자·부모의 피부양자이거나 임의계속가입자일 수 있습니다. 피부양자가 소득 합계 2,000만 원을 넘으면 자격을 잃고 지역가입자로 전환되어 소득분 보험료와 재산보험료가 새로 붙을 수 있으니, 자격과 고지액은 국민건강보험공단(1577-1000)에서 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과가 실제로 고지된 세금·건보료와 다른 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "계산기는 2026년 요율과 간단한 가정으로 만든 추정치입니다. 실제 고지액·결정세액과 차이가 나는 주요 이유는 다음과 같습니다.\n• 2026년 금융소득은 2027년 11월 이후 보험료부터 반영됩니다.\n• 직장가입자의 2,000만 원 기준에는 금융소득 외 사업·기타소득 등 다른 보수 외 소득도 합산됩니다.\n• 근로소득세액공제 등 연말정산 개별 공제·세액감면, 다른 소득, 해외납부세액공제는 반영하지 않았습니다.\n• 지역가입자 재산보험료는 반영하지 않았습니다.\n최종 금액은 국세청 홈택스와 국민건강보험공단 고지로 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "2027년에 받는 배당에도 이 계산기를 그대로 쓰면 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "2027년 지급분부터는 그대로 쓰면 안 됩니다. 국내 일반배당 가산율이 2027년 1월 1일 이후 지급분부터 11%로 인상되고(소득세법 제17조 제3항, 법률 제21221호), 건강보험료율·장기요양보험료율·상한도 매년 바뀔 수 있습니다. 계산기의 요율표는 매년 1월 기준으로 업데이트할 예정입니다."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/guide.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ronyanglab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산 원리 · 자주 묻는 질문",
+          "item": "https://ronyanglab.com/dividend-tax-calc/guide.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="./home.html">홈</a>
-    <a href="./index.html">세금·건보료</a>
+    <a href="./">세금·건보료</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./allocate.html">계좌 배분</a>
     <a href="./portfolio.html">내 포트폴리오</a>
@@ -239,7 +339,7 @@
     <a href="./fire.html">파이어 계산</a>
     <a href="./backtest.html">백테스트</a>
   </nav>
-  <a class="back-link" href="./index.html">← 계산기로 돌아가기</a>
+  <a class="back-link" href="./">← 계산기로 돌아가기</a>
 
   <header class="head">
     <div class="badge-row">
@@ -498,7 +598,7 @@
       <p class="disclaimer" style="margin:10px 0 0;">기준일: 2026-12-23 (2026년 지급분 기준). 이 페이지의 내용은 계산 결과를 이해하기 위한 참고용 설명이며 세무·법률 자문이 아닙니다. 최종 신고·납부 전 국세청 홈택스·국민건강보험공단·세무 전문가 기준으로 확인해 주세요.</p>
     </div>
 
-    <a class="cta-btn" href="./index.html">내 조건으로 직접 계산해 보기 →</a>
+    <a class="cta-btn" href="./">내 조건으로 직접 계산해 보기 →</a>
     <a class="cta-btn ghost" href="./cases.html">연봉별 '추가 세금 0원' 한도표 · 월배당 사례집 보기</a>
   </article>
 
@@ -524,8 +624,8 @@
     <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-23</div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=15" defer></script>
-<script src="./nav-drawer.js?v=15" defer></script>
+<script src="./pwa-banner.js?v=16" defer></script>
+<script src="./nav-drawer.js?v=16" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

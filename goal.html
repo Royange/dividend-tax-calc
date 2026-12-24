@@ -18,12 +18,17 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/goal.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="목표 월배당 설계기 — 세후 월 200만 원·300만 원 받으려면? | 로냥랩 배당 연구소" />
+<meta property="og:title" content="목표 월배당 설계 — 월 200만·300만 원 필요 시드 | 로냥랩 배당 연구소" />
 <meta property="og:description" content="목표 월배당을 넣으면 필요한 총 시드, 예상 도달 기간, 배당률별 필요 시드를 한눈에 계산합니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/goal.html" />
 <meta property="og:site_name" content="로냥랩 배당 연구소" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
@@ -31,7 +36,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>목표 월배당 설계기 — 세후 월 200만 원·300만 원 받으려면? | 로냥랩 배당 연구소</title>
+<title>목표 월배당 설계 — 월 200만·300만 원 필요 시드 | 로냥랩 배당 연구소</title>
 <style>
   :root {
     --bg: #fbf7f0;
@@ -458,12 +463,59 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/goal.html#webapp",
+      "name": "목표 월배당 설계기",
+      "url": "https://ronyanglab.com/dividend-tax-calc/goal.html",
+      "description": "세후 월 200만 원·300만 원 배당을 받으려면 시드가 얼마 필요하고 몇 년 모아야 할까요? 목표 월배당·배당수익률·현재 시드·월 적립금을 넣으면 필요한 총 시드, 부족액, 월 복리 기준 예상 도달 기간, 배당률별 비교, 자산 성장 곡선을 바로 계산합니다. 금융소득 2,000만 원 초과 주의 배너 포함.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "로냥랩 배당 연구소",
+        "url": "https://ronyanglab.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/goal.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ronyanglab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "목표 월배당 설계기",
+          "item": "https://ronyanglab.com/dividend-tax-calc/goal.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="./home.html">홈</a>
-    <a href="./index.html">세금·건보료</a>
+    <a href="./">세금·건보료</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./allocate.html">계좌 배분</a>
     <a href="./portfolio.html">내 포트폴리오</a>
@@ -643,11 +695,11 @@
       <p class="wb-title">⚠️ 금융소득 2,000만 원 초과 주의</p>
       <p>목표 세전 연배당이 <strong id="warnGross">—</strong>으로, 종합과세·건강보험료 기준인 <strong>연 2,000만 원</strong>을 넘어요. 초과분에는 6~45% 종합소득세와 추가 건강보험료가 붙을 수 있어요.</p>
       <p class="wb-sub" id="warnLimitNote">—</p>
-      <a class="warn-link" id="warnLink" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
+      <a class="warn-link" id="warnLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
     </div>
 
     <p class="hint" id="resultNote"></p>
-    <a class="calc-link" id="calcLink" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
+    <a class="calc-link" id="calcLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
 
     <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
       <summary>계산 과정 자세히 보기 ▾</summary>
@@ -993,7 +1045,7 @@
     var proj = buildProjection(st.seed, st.monthly, st.growthPct, st.yieldPct, st.reinvest, core.needSeed);
 
     // 배당·세금 계산기로 현재 조건 연동 (?div=세전 연배당 만원&from=goal&...)
-    var calcLinkHref = "./index.html?div=" + round(core.annualGross, 4) +
+    var calcLinkHref = "./?div=" + round(core.annualGross, 4) +
       "&from=goal&goal=" + round(st.goal, 2) +
       "&tax=" + st.taxMode +
       "&need=" + round(core.needSeed, 0) +
@@ -1554,9 +1606,9 @@
   render();
 })();
 </script>
-<script src="./range-guard.js?v=15"></script>
-<script src="./pwa-banner.js?v=15" defer></script>
-<script src="./nav-drawer.js?v=15" defer></script>
+<script src="./range-guard.js?v=16"></script>
+<script src="./pwa-banner.js?v=16" defer></script>
+<script src="./nav-drawer.js?v=16" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

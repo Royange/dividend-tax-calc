@@ -31,7 +31,12 @@
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/portfolio.html" />
 <meta property="og:site_name" content="로냥랩 배당 연구소" />
 <meta property="og:locale" content="ko_KR" />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <title>내 포트폴리오 — 보유 종목·예상 배당·한도 한눈에 | 로냥랩 배당 연구소</title>
 <style>
 
@@ -507,12 +512,59 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/portfolio.html#webapp",
+      "name": "내 포트폴리오",
+      "url": "https://ronyanglab.com/dividend-tax-calc/portfolio.html",
+      "description": "SCHD·JEPI·O 등 보유 종목과 수량만 넣으면 현재 평가액, 예상 연 배당(세전·세후), 배당수익률, 월평균 배당, 금융소득 2,000만 원 문턱 사용률을 자동으로 계산하고 배당 캘린더·세금 계산기·백테스트·ETF 비교로 바로 넘겨 줍니다. 로그인 없이 이 기기 브라우저에만 저장됩니다.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "JavaScript 지원 브라우저",
+      "inLanguage": "ko",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "로냥랩 배당 연구소",
+        "url": "https://ronyanglab.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://ronyanglab.com/dividend-tax-calc/portfolio.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://ronyanglab.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "내 포트폴리오",
+          "item": "https://ronyanglab.com/dividend-tax-calc/portfolio.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="./home.html">홈</a>
-    <a href="./index.html">세금·건보료</a>
+    <a href="./">세금·건보료</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./allocate.html">계좌 배분</a>
     <a href="./portfolio.html" aria-current="page">내 포트폴리오</a>
@@ -595,7 +647,7 @@
     </h2>
     <div class="link-grid">
       <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio">배당 캘린더에서 보기 →<span>종목·수량·환율 그대로 1~12월 배당 달력</span></a>
-      <a class="link-tile" id="linkCalc" href="./index.html?from=portfolio">세금·건보료 계산기 →<span>예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
+      <a class="link-tile" id="linkCalc" href="./?from=portfolio">세금·건보료 계산기 →<span>예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
       <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio">포트폴리오 백테스트 →<span>평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
       <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio">종목 수익률 비교 →<span>비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
       <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio">계좌 배분 최적화 →<span>평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
@@ -1398,9 +1450,9 @@
    * 요약 · 연동 버튼 갱신
    * ================================================================ */
   function calcHref(model) {
-    if (!model || !(model.totalBefore > 0)) return "./index.html?from=portfolio";
+    if (!model || !(model.totalBefore > 0)) return "./?from=portfolio";
     var man = Number((model.totalBefore / 10000).toFixed(4));
-    return "./index.html?from=portfolio&div=" + man;
+    return "./?from=portfolio&div=" + man;
   }
 
   function updateLinks(model) {
@@ -2206,9 +2258,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=15"></script>
-<script src="./pwa-banner.js?v=15" defer></script>
-<script src="./nav-drawer.js?v=15" defer></script>
+<script src="./range-guard.js?v=16"></script>
+<script src="./pwa-banner.js?v=16" defer></script>
+<script src="./nav-drawer.js?v=16" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

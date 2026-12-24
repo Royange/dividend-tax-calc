@@ -63,7 +63,7 @@
     {
       title: "계산·분석 도구",
       items: [
-        ["배당·세금 계산기", "./index.html", "index.html"],
+        ["배당·세금 계산기", "./", "index.html"],
         ["배당 캘린더", "./calendar.html", "calendar.html"],
         ["목표 월배당 설계기", "./goal.html", "goal.html"],
         ["배당 ETF 비교", "./compare.html", "compare.html"],
