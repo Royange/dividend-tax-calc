@@ -378,6 +378,43 @@
   .reason-list li strong { color: var(--ink); }
   .reason-list li .r-rate { display: inline-block; margin-left: 4px; font-weight: 700; color: var(--accent-ink); }
 
+  /* 일반계좌에 남은 국내 상장 해외 ETF 전환 경고 배너 */
+  .aew-warn {
+    border: 1px solid var(--warn);
+    border-left-width: 5px;
+    background: var(--warn-soft);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .aew-warn[hidden] { display: none; }
+  .aew-warn-title { display: block; font-weight: 800; color: var(--warn); margin-bottom: 4px; font-size: 13.5px; }
+  .aew-warn p { margin: 0; }
+
+  /* 월 적립 요약·추천 순서 */
+  .monthly-summary {
+    margin: 0 0 10px; padding: 10px 12px;
+    border-radius: 10px; background: var(--soft);
+    font-size: 12.5px; font-weight: 700; color: var(--ink);
+    word-break: keep-all;
+  }
+  .monthly-summary strong { color: var(--accent-ink); font-weight: 800; }
+  .monthly-guide {
+    margin: 0 0 12px; padding: 11px 12px;
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--bg);
+    font-size: 12px; line-height: 1.6; color: var(--muted);
+    word-break: keep-all;
+  }
+  .monthly-guide[hidden] { display: none; }
+  .monthly-guide strong { color: var(--ink); }
+  .monthly-guide .mg-order { display: block; margin-bottom: 4px; color: var(--ink); font-weight: 600; }
+  .monthly-guide .mg-now { display: block; margin-top: 4px; }
+
   /* 차트 */
   .legend {
     display: flex; flex-wrap: wrap; gap: 6px 12px;
@@ -475,7 +512,7 @@
     <a href="./goal.html">목표 월배당 설계기</a>
     <a href="./compare.html">배당 ETF 비교</a>
     <a href="./fire.html">파이어(은퇴) 계산기</a>
-    <a href="./allocate.html" aria-current="page">계좌 배분</a>
+    <a href="./allocate.html" aria-current="page">계좌 배분 최적화</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./cases.html">한도표·사례집</a>
@@ -541,6 +578,25 @@
         <button type="button" class="chip" data-val="30000">3억</button>
         <button type="button" class="chip" data-val="50000">5억</button>
       </div>
+    </div>
+
+    <div class="field">
+      <div class="field-top">
+        <label for="monthlyInput">월 추가 투자금 (적립)</label>
+        <span class="field-val" id="monthlyLabel">0원</span>
+      </div>
+      <div class="input-row">
+        <input id="monthlyInput" type="number" min="0" max="1000" step="10" value="0" inputmode="numeric" />
+        <span class="unit">만 원</span>
+      </div>
+      <input id="monthlyRange" type="range" min="0" max="500" step="10" value="0" aria-label="월 추가 투자금 슬라이더" />
+      <div class="chip-row" id="monthlyChips" role="group" aria-label="월 추가 투자금 빠른 선택">
+        <button type="button" class="chip active" data-val="0">0원</button>
+        <button type="button" class="chip" data-val="50">50만</button>
+        <button type="button" class="chip" data-val="100">100만</button>
+        <button type="button" class="chip" data-val="200">200만</button>
+      </div>
+      <p class="hint">매월 적립하면 매년 1년치(<strong>월 × 12</strong>)를 연초에 넣는 것으로 단순화해, 해마다 새로 생기는 연간 절세계좌 한도를 반영해요. 0원이면 초기 투자금만 운용해요.</p>
     </div>
 
     <div class="grid-2">
@@ -741,6 +797,9 @@
       </div>
     </div>
 
+    <div class="monthly-summary" id="monthlySummary">—</div>
+    <div class="monthly-guide" id="monthlyGuide" hidden></div>
+
     <div class="th-list">
       <div class="th-badge good" id="badgeFin">—</div>
       <div class="th-badge good" id="badgeLocal">—</div>
@@ -762,8 +821,12 @@
   <section class="card" aria-label="계좌별 배치표">
     <h2 class="card-title">
       <span>⑤ 계좌별 배치표</span>
-      <span class="tsub">금액 단위: 만 원</span>
+      <span class="tsub" id="allocTableSub">금액 단위: 만 원</span>
     </h2>
+    <div class="aew-warn" id="genEtfWarn" role="note" hidden>
+      <span class="aew-warn-title" id="genEtfWarnTitle">💡 일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
+      <p id="genEtfWarnDesc">국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세(15.4%)로 잡혀 금융소득종합과세(2,000만 원)·건보료에 합산돼요. 절세계좌 한도 초과분은 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)되는 미국 직투 ETF로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
+    </div>
     <div class="tbl-wrap">
       <table>
         <thead>
@@ -819,7 +882,8 @@
       <p><strong>중개형 ISA</strong> — 일반형 비과세 200만 원 / 서민형·농어민형 400만 원, 초과분은 9.9% 분리과세. 연 2,000만 원·총 1억 원 납입 한도, 3년 의무가입. 해외 직투 불가(국내 상장 해외 ETF만 가능). 금융소득 2,000만 원·건보료 합산에서 빠져요. 비과세 한도는 3년 만기 기준이라 3년마다 만기 후 재가입하면 새 한도가 적용된다고 가정했어요.</p>
       <p><strong>연금저축 + IRP</strong> — 연 900만 원(연금저축 단독 600만 원) 세액공제. 총급여 5,500만 원 이하 16.5%(지방세 포함), 초과 13.2%. 운용 중 과세이연, 만 55세 이후 연금 수령 시 3.3~5.5% 연금소득세(55~69세 5.5% · 70~79세 4.4% · 80세 이상 3.3%). 사적연금 연 1,500만 원 초과 시 16.5% 분리과세 또는 종합과세 선택. IRP는 위험자산 70% 한도(안전자산 30% 이상). 연금저축 납입 합계는 연 1,800만 원까지이며, 세액공제 받지 않은 납입금은 원금 비과세·운용수익만 과세돼요.</p>
       <p><strong>일반계좌</strong> — 국내 배당·국내 상장 해외 ETF 15.4%(소득세 14% + 지방소득세 1.4%). 해외 직투 배당은 미국 현지 15% 선원천징수(국내 추가 0%, 단 연 금융소득 2,000만 원 초과 시 종합과세·건보료 대상). 직장가입자는 보수 외 소득 2,000만 원 초과분에 추가 건보료(8.1348%), 지역가입자는 금융소득 1,000만 원 초과 시 전액 합산.</p>
-      <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요.</p>
+      <p><strong>국내 상장 해외 ETF vs 미국 직투</strong> — 국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세 15.4%로 잡혀 금융소득종합과세(연 2,000만 원)·건보료에 합산돼요. 미국 직투 ETF는 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)로 종합과세·건보료에 합산되지 않아요. 절세계좌 한도를 넘는 국내 상장 해외 ETF는 미국 직투로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
+      <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요. 월 추가 투자금은 매년 연초에 1년치(월 납입×12)를 넣는 것으로 단순화했고, 2년 차부터는 연간 절세계좌 한도(ISA 2,000만·연금저축 1,800만·IRP 900만)가 새로 생긴다고 봤어요.</p>
       <p class="disclaimer" style="margin:0;">이 페이지는 참고용 시뮬레이션이며 실제 세액·건보료는 개인 상황(총급여·금융소득·가입 연차·인출 방식 등)에 따라 다릅니다. 세무·투자 자문이 아니에요. 최종 판단 전에는 국세청 홈택스·금융사 안내 또는 세무 전문가와 확인해 주세요. (기준일 2026-12-24)</p>
     </div>
   </section>
@@ -918,7 +982,7 @@
   /* ---------- 상태 ---------- */
   function defaultState() {
     return {
-      salary: 5000, total: 10000, yieldPct: 4.0, years: 10,
+      salary: 5000, total: 10000, monthlyMan: 0, yieldPct: 4.0, years: 10,
       useIsa: true, isaType: "general", isaAnnual: 2000, isaTotal: 10000,
       usePension: true, pensionRoom: 600,
       useIrp: true, irpRoom: 300,
@@ -936,6 +1000,7 @@
       var v;
       v = Number(o.salary); if (isFinite(v) && v >= 0 && v <= 20000) state.salary = v;
       v = Number(o.total); if (isFinite(v) && v >= 0 && v <= 100000) state.total = v;
+      v = Number(o.monthlyMan); if (isFinite(v) && v >= 0 && v <= 1000) state.monthlyMan = Math.round(v);
       v = Number(o.yieldPct); if (isFinite(v) && v >= 0.1 && v <= 30) state.yieldPct = v;
       v = Number(o.years); if (isFinite(v) && v >= 1 && v <= 30) state.years = Math.round(v);
       if (typeof o.useIsa === "boolean") state.useIsa = o.useIsa;
@@ -1026,12 +1091,14 @@
     return pCredit + iCredit;
   }
 
-  /* ---------- 추천 배분 (우선순위 그리디) ---------- */
+  /* ---------- 추천 배분 (연도별 우선순위 그리디) ---------- */
   function computeResult(st) {
     var salary = st.salary * 10000;
     var T = st.total * 10000;
     var y = st.yieldPct / 100;
     var N = st.years;
+    var monthlyMan = Math.max(0, Number(st.monthlyMan) || 0);
+    var M = monthlyMan * 120000; // 연 추가 투자금 = 월 적립(만 원) × 12 × 10,000원
 
     var m = [Number(st.mix.a) || 0, Number(st.mix.b) || 0, Number(st.mix.c) || 0, Number(st.mix.d) || 0];
     var ms = m[0] + m[1] + m[2] + m[3];
@@ -1039,130 +1106,211 @@
     if (ms > 0) { w = [m[0] / ms, m[1] / ms, m[2] / ms, m[3] / ms]; }
     var cls = [T * w[0], T * w[1], T * w[2], T * w[3]];
 
-    // 미국 직투(B)는 일반계좌에만 배치
-    var alloc = {
-      general: [0, cls[1], 0, 0],
-      isa: [0, 0, 0, 0],
-      pension: [0, 0, 0, 0],
-      irp: [0, 0, 0, 0]
-    };
-    var rem = [cls[0], 0, cls[2], cls[3]];
-    function av() { return rem[0] + rem[2] + rem[3]; }
-    function take(order, amount) {
-      var got = [0, 0, 0, 0];
-      for (var i = 0; i < order.length && amount > 0; i++) {
-        var c = order[i];
-        var t = Math.min(rem[c], amount);
-        got[c] = t;
-        rem[c] -= t;
-        amount -= t;
+    function sum4(a) { return a[0] + a[1] + a[2] + a[3]; }
+
+    // 계좌별 누적 배치(초기 + N년 월 적립) · 월 적립분만 따로 집계
+    var alloc = { general: [0, 0, 0, 0], isa: [0, 0, 0, 0], pension: [0, 0, 0, 0], irp: [0, 0, 0, 0] };
+    var monthlyAlloc = { general: [0, 0, 0, 0], isa: [0, 0, 0, 0], pension: [0, 0, 0, 0], irp: [0, 0, 0, 0] };
+    var ACC_KEYS = ["general", "isa", "pension", "irp"];
+    var remIsaTotal = st.useIsa ? Math.max(0, Math.min(st.isaTotal * 10000, ISA_TOTAL_LIMIT)) : 0;
+
+    var cumGenDom = 0, cumGenUs = 0, cumIsa = 0, cumPension = 0, cumIrp = 0;
+    var genTaxN = 0, genNhisN = 0, creditBaseTotal = 0;
+    var isaYearSum = 0, pensionYearSum = 0;
+    var genDivSum = 0, genDomDivSum = 0, genUsDivSum = 0, genWhtDomSum = 0, genWhtUsSum = 0, genAddTaxSum = 0, genCompYears = 0;
+    var baseTaxN = 0, baseNhisN = 0, baseCompYears = 0;
+    var genLast = null, nhisLast = 0, baseLast = null, baseNhisLast = 0, baseLastYearDiv = 0;
+    var yearly = [];
+
+    for (var t = 1; t <= N; t++) {
+      // 이 해에 들어오는 금액: 1년 차는 초기 투자금, 모든 해에 월 적립 연간분(월×12)
+      var yr = { general: [0, 0, 0, 0], isa: [0, 0, 0, 0], pension: [0, 0, 0, 0], irp: [0, 0, 0, 0] };
+      var yrMonthly = { general: [0, 0, 0, 0], isa: [0, 0, 0, 0], pension: [0, 0, 0, 0], irp: [0, 0, 0, 0] };
+
+      // 이 해의 연간 한도 (1년 차는 사용자가 남은 한도, 이후 해는 연간 최대 한도가 새로 생김)
+      var isaRoomT = st.useIsa ? Math.max(0, Math.min(t === 1 ? st.isaAnnual * 10000 : ISA_ANNUAL_LIMIT, ISA_ANNUAL_LIMIT, remIsaTotal)) : 0;
+      var penRoomT = st.usePension ? Math.max(0, Math.min(t === 1 ? st.pensionRoom * 10000 : PENSION_ANNUAL_LIMIT, PENSION_ANNUAL_LIMIT)) : 0;
+      var irpRoomT = st.useIrp ? Math.max(0, Math.min(t === 1 ? st.irpRoom * 10000 : IRP_ANNUAL_LIMIT, IRP_ANNUAL_LIMIT)) : 0;
+
+      // 1년 차: 초기 투자금 먼저, 이어서 그 해 월 적립분 → 같은 해 한도를 함께 씀
+      var batches = [];
+      if (t === 1) {
+        batches.push({ cls: [cls[0], cls[1], cls[2], cls[3]], monthly: false });
+        if (M > 0) batches.push({ cls: [M * w[0], M * w[1], M * w[2], M * w[3]], monthly: true });
+      } else if (M > 0) {
+        batches.push({ cls: [M * w[0], M * w[1], M * w[2], M * w[3]], monthly: true });
       }
-      return got;
+
+      for (var bi = 0; bi < batches.length; bi++) {
+        var b = batches[bi];
+        var bc = b.cls;
+        // 미국 직투(B)는 일반계좌에만 배치
+        yr.general[1] += bc[1];
+        if (b.monthly) yrMonthly.general[1] += bc[1];
+        var rem = [bc[0], 0, bc[2], bc[3]];
+
+        function av() { return rem[0] + rem[2] + rem[3]; }
+        function take(order, amount) {
+          var got = [0, 0, 0, 0];
+          for (var i = 0; i < order.length && amount > 0; i++) {
+            var c = order[i];
+            var tt = Math.min(rem[c], amount);
+            got[c] = tt;
+            rem[c] -= tt;
+            amount -= tt;
+          }
+          return got;
+        }
+        function allocTo(acct, order, amount) {
+          if (!(amount > 0)) return;
+          var got = take(order, amount);
+          for (var i = 0; i < 4; i++) {
+            yr[acct][i] += got[i];
+            if (b.monthly) yrMonthly[acct][i] += got[i];
+          }
+        }
+        function fillIrp(amount) {
+          if (!(amount > 0)) return;
+          var riskyAvail = rem[0] + rem[2];
+          var safeAvail = rem[3];
+          var x = Math.min(amount, riskyAvail + safeAvail);
+          if (IRP_SAFE_MIN_RATIO * x > safeAvail) x = safeAvail / IRP_SAFE_MIN_RATIO;
+          if (!(x > 0)) return;
+          var safeIn = Math.max(IRP_SAFE_MIN_RATIO * x, x - riskyAvail);
+          if (safeIn > safeAvail) safeIn = safeAvail;
+          var riskyIn = Math.max(0, x - safeIn);
+          allocTo("irp", [0, 2], riskyIn);
+          allocTo("irp", [3], safeIn);
+        }
+
+        // ① 연금저축 세액공제 한도 (연 600만 원)
+        var step1 = Math.min(Math.max(0, Math.min(penRoomT, PENSION_CREDIT_LIMIT) - sum4(yr.pension)), av());
+        if (step1 > 0) allocTo("pension", [0, 2, 3], step1);
+
+        // ② IRP 세액공제 한도 (연금저축과 합산 900만 원, 안전자산 30% 이상)
+        var pensionCreditUsed = Math.min(sum4(yr.pension), PENSION_CREDIT_LIMIT);
+        var irpCreditTarget = Math.min(Math.max(0, Math.min(irpRoomT, Math.max(0, COMBINED_CREDIT_LIMIT - pensionCreditUsed)) - sum4(yr.irp)), av());
+        fillIrp(irpCreditTarget);
+
+        // ③ 중개형 ISA (연 2,000만 · 총 1억)
+        var isaTarget = Math.min(Math.max(0, isaRoomT - sum4(yr.isa)), av());
+        if (isaTarget > 0) allocTo("isa", [0, 2, 3], isaTarget);
+
+        // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연 — 연 1,800만까지)
+        var penExtra = Math.min(Math.max(0, penRoomT - sum4(yr.pension)), av());
+        if (penExtra > 0) allocTo("pension", [0, 2, 3], penExtra);
+
+        // ⑤ IRP 추가 납입 (세액공제 초과 — 연 900만까지)
+        var irpExtra = Math.min(Math.max(0, irpRoomT - sum4(yr.irp)), av());
+        if (irpExtra > 0) fillIrp(irpExtra);
+
+        // ⑥ 나머지 일반계좌
+        var genDomGot = [rem[0], 0, rem[2], rem[3]];
+        for (var gc = 0; gc < 4; gc++) {
+          yr.general[gc] += genDomGot[gc];
+          if (b.monthly) yrMonthly.general[gc] += genDomGot[gc];
+        }
+        rem[0] = rem[2] = rem[3] = 0;
+      }
+
+      // 이 해 ISA 총 납입 → 총 한도 차감
+      var isaYearUsed = sum4(yr.isa);
+      remIsaTotal = Math.max(0, remIsaTotal - isaYearUsed);
+
+      // 누적 납입(원금) 업데이트
+      for (var ak = 0; ak < 4; ak++) {
+        for (var cc = 0; cc < 4; cc++) {
+          alloc[ACC_KEYS[ak]][cc] += yr[ACC_KEYS[ak]][cc];
+          if (yrMonthly[ACC_KEYS[ak]][cc]) monthlyAlloc[ACC_KEYS[ak]][cc] += yrMonthly[ACC_KEYS[ak]][cc];
+        }
+      }
+      cumGenDom += yr.general[0] + yr.general[2] + yr.general[3];
+      cumGenUs += yr.general[1];
+      cumIsa += isaYearUsed;
+      cumPension += sum4(yr.pension);
+      cumIrp += sum4(yr.irp);
+
+      // 이 해 일반계좌 배당·세금·건보료
+      var gDomDiv = cumGenDom * y;
+      var gUsDiv = cumGenUs * y;
+      var gTax = generalTax(salary, gDomDiv, gUsDiv);
+      var gNhis = calcNhis(salary, gTax.div);
+      genTaxN += gTax.taxTotal;
+      genNhisN += gNhis;
+      genDivSum += gTax.div; genDomDivSum += gDomDiv; genUsDivSum += gUsDiv;
+      genWhtDomSum += gTax.whtDom; genWhtUsSum += gTax.whtUs; genAddTaxSum += gTax.addTax;
+      if (gTax.comprehensive) genCompYears++;
+      genLast = gTax; nhisLast = gNhis;
+
+      // 이 해까지의 누적 투자 원금 기준 배당 (연금·ISA 세금 계산용, 이후 합산)
+      isaYearSum += cumIsa;
+      pensionYearSum += cumPension + cumIrp;
+      creditBaseTotal += creditBaseOf(sum4(yr.pension), sum4(yr.irp));
+
+      // 일반계좌 몰빵 비교 (초기 + 월 적립 모두 일반계좌로)
+      var addCum = M * t;
+      var bCls = [cls[0] + addCum * w[0], cls[1] + addCum * w[1], cls[2] + addCum * w[2], cls[3] + addCum * w[3]];
+      var bDomDiv = (bCls[0] + bCls[2] + bCls[3]) * y;
+      var bUsDiv = bCls[1] * y;
+      var bTax = generalTax(salary, bDomDiv, bUsDiv);
+      var bNhis = calcNhis(salary, bTax.div);
+      baseTaxN += bTax.taxTotal;
+      baseNhisN += bNhis;
+      if (bTax.comprehensive) baseCompYears++;
+      baseLast = bTax; baseNhisLast = bNhis; baseLastYearDiv = bTax.div;
+
+      yearly.push({
+        t: t, cash: (t === 1 ? T : 0) + M, monthlyCash: M,
+        alloc: yr, monthlyAlloc: yrMonthly,
+        cumGenDom: cumGenDom, cumGenUs: cumGenUs, cumIsa: cumIsa, cumPension: cumPension, cumIrp: cumIrp,
+        genDomDiv: gDomDiv, genUsDiv: gUsDiv, genTaxTotal: gTax.taxTotal, genNhis: gNhis,
+        genComprehensive: gTax.comprehensive, creditBase: creditBaseOf(sum4(yr.pension), sum4(yr.irp)),
+        baseDomDiv: bDomDiv, baseUsDiv: bUsDiv, baseTaxTotal: bTax.taxTotal, baseNhis: bNhis
+      });
     }
-    function addTo(dst, got) { for (var i = 0; i < 4; i++) dst[i] += got[i]; }
-
-    var isaCap = 0, penCap = 0, irpCap = 0;
-    if (st.useIsa) isaCap = Math.min(st.isaAnnual * 10000, st.isaTotal * 10000, ISA_ANNUAL_LIMIT, ISA_TOTAL_LIMIT, av());
-    if (st.usePension) penCap = Math.min(st.pensionRoom * 10000, PENSION_ANNUAL_LIMIT, av());
-    if (st.useIrp) irpCap = Math.min(st.irpRoom * 10000, IRP_ANNUAL_LIMIT, av());
-    if (isaCap < 0) isaCap = 0;
-    if (penCap < 0) penCap = 0;
-    if (irpCap < 0) irpCap = 0;
-
-    function fillIrp(target) {
-      if (!(target > 0)) return;
-      var riskyAvail = rem[0] + rem[2];
-      var safeAvail = rem[3];
-      var x = Math.min(target, riskyAvail + safeAvail);
-      if (IRP_SAFE_MIN_RATIO * x > safeAvail) x = safeAvail / IRP_SAFE_MIN_RATIO;
-      if (!(x > 0)) return;
-      var safeIn = Math.max(IRP_SAFE_MIN_RATIO * x, x - riskyAvail);
-      if (safeIn > safeAvail) safeIn = safeAvail;
-      var riskyIn = Math.max(0, x - safeIn);
-      addTo(alloc.irp, take([0, 2], riskyIn));
-      addTo(alloc.irp, take([3], safeIn));
-    }
-
-    // ① 연금저축 세액공제 한도 (연 600만 원)
-    var step1 = Math.min(penCap, PENSION_CREDIT_LIMIT, av());
-    if (step1 > 0) addTo(alloc.pension, take([0, 2, 3], step1));
-
-    // ② IRP 세액공제 한도 (연금저축과 합산 900만 원, 안전자산 30% 이상)
-    var pensionCreditUsed = Math.min(sum4(alloc.pension), PENSION_CREDIT_LIMIT);
-    var irpCreditTarget = Math.min(irpCap, Math.max(0, COMBINED_CREDIT_LIMIT - pensionCreditUsed), av());
-    fillIrp(irpCreditTarget);
-
-    // ③ 중개형 ISA (연 2,000만 · 총 1억)
-    var isaTarget = Math.min(isaCap, av());
-    if (isaTarget > 0) addTo(alloc.isa, take([0, 2, 3], isaTarget));
-
-    // ④ 연금저축 추가 납입 (세액공제 초과, 과세이연 — 연 1,800만까지)
-    var penExtra = Math.min(Math.max(0, penCap - sum4(alloc.pension)), av());
-    if (penExtra > 0) addTo(alloc.pension, take([0, 2, 3], penExtra));
-
-    // ⑤ IRP 추가 납입 (세액공제 초과 — 연 900만까지)
-    var irpExtra = Math.min(Math.max(0, irpCap - sum4(alloc.irp)), av());
-    if (irpExtra > 0) fillIrp(irpExtra);
-
-    // ⑥ 나머지 일반계좌
-    alloc.general[0] = rem[0];
-    alloc.general[2] = rem[2];
-    alloc.general[3] = rem[3];
-    rem[0] = rem[2] = rem[3] = 0;
 
     var isaAmt = sum4(alloc.isa);
     var pensionAmt = sum4(alloc.pension);
     var irpAmt = sum4(alloc.irp);
 
-    /* ----- 추천 배분 세금 ----- */
-    var genDomDiv = (alloc.general[0] + alloc.general[2] + alloc.general[3]) * y;
-    var genUsDiv = alloc.general[1] * y;
-    var gen = generalTax(salary, genDomDiv, genUsDiv);
-    var nhis = calcNhis(salary, gen.div);
+    var gen = genLast;
+    var nhis = nhisLast;
+    var base = baseLast;
+    var baseNhis = baseNhisLast;
 
-    var isaCumDiv = r0(isaAmt * y * N);
+    var isaCumDiv = r0(isaYearSum * y);
     var isaTerms = Math.max(1, Math.floor(N / 3));
     var isaExempt = isaTerms * (st.isaType === "seomin" ? ISA_EXEMPT_SEOMIN : ISA_EXEMPT_GENERAL);
     var isaTax = r0(Math.max(0, isaCumDiv - isaExempt) * ISA_TAX_RATE);
 
-    var creditBaseAmt = creditBaseOf(pensionAmt, irpAmt);
+    var creditBaseAmt = creditBaseTotal;
     var cRate = creditRateOf(salary);
     var credit = r0(creditBaseAmt * cRate);
     var pensionTotal = pensionAmt + irpAmt;
-    var pensionDivCum = r0(pensionTotal * y * N);
+    var pensionDivCum = r0(pensionYearSum * y);
     var pensionTax = r0((creditBaseAmt + pensionDivCum) * PENSION_WITHDRAW_RATE);
 
-    var genTaxN = gen.taxTotal * N;
-    var genNhisN = nhis * N;
     var recTaxPartN = genTaxN + isaTax + pensionTax - credit;
     var recBurdenN = recTaxPartN + genNhisN;
-
-    /* ----- 일반계좌 몰빵 (비교 기준) ----- */
-    var baseDomDiv = (cls[0] + cls[2] + cls[3]) * y;
-    var baseUsDiv = cls[1] * y;
-    var base = generalTax(salary, baseDomDiv, baseUsDiv);
-    var baseNhis = calcNhis(salary, base.div);
-    var baseTaxN = base.taxTotal * N;
-    var baseNhisN = baseNhis * N;
     var baseBurdenN = baseTaxN + baseNhisN;
 
     var savingN = baseBurdenN - recBurdenN;
     var taxSavingN = baseTaxN - recTaxPartN;
     var nhisSavingN = baseNhisN - genNhisN;
 
-    var preTaxAnnual = T * y;
-    var baseAnnualTax = base.taxTotal;
-    var baseAnnualNhis = baseNhis;
+    var totalInvestedN = T + M * N;
+    var preTaxAnnual = T * y + M * y * (N + 1) / 2; // 연 평균 세전 배당
+    var baseAnnualTax = baseTaxN / N;
+    var baseAnnualNhis = baseNhisN / N;
     var baseNetAnnual = preTaxAnnual - baseAnnualTax - baseAnnualNhis;
     var recAnnualTax = recTaxPartN / N;
-    var recAnnualNhis = nhis;
+    var recAnnualNhis = genNhisN / N;
     var recNetAnnual = preTaxAnnual - recAnnualTax - recAnnualNhis;
 
     return {
-      input: { salary: salary, T: T, y: y, N: N },
-      mixW: w, cls: cls, alloc: alloc,
+      input: { salary: salary, T: T, y: y, N: N, M: M, monthlyMan: monthlyMan },
+      mixW: w, cls: cls, alloc: alloc, monthlyAlloc: monthlyAlloc,
       isaAmt: isaAmt, pensionAmt: pensionAmt, irpAmt: irpAmt,
-      isaCap: isaCap, penCap: penCap, irpCap: irpCap,
       gen: gen, nhis: nhis, isaCumDiv: isaCumDiv, isaTerms: isaTerms,
       isaExempt: isaExempt, isaTax: isaTax, creditBaseAmt: creditBaseAmt,
       cRate: cRate, credit: credit, pensionTotal: pensionTotal,
@@ -1175,7 +1323,13 @@
       savingAvg: savingN / N,
       preTaxAnnual: preTaxAnnual,
       baseAnnualTax: baseAnnualTax, baseAnnualNhis: baseAnnualNhis, baseNetAnnual: baseNetAnnual,
-      recAnnualTax: recAnnualTax, recAnnualNhis: recAnnualNhis, recNetAnnual: recNetAnnual
+      recAnnualTax: recAnnualTax, recAnnualNhis: recAnnualNhis, recNetAnnual: recNetAnnual,
+      totalInvestedN: totalInvestedN, totalAddedN: M * N,
+      genDivSum: genDivSum, genDomDivSum: genDomDivSum, genUsDivSum: genUsDivSum,
+      genWhtDomSum: genWhtDomSum, genWhtUsSum: genWhtUsSum, genAddTaxSum: genAddTaxSum,
+      genCompYears: genCompYears, baseCompYears: baseCompYears,
+      baseLastYearDiv: baseLastYearDiv,
+      yearly: yearly
     };
   }
 
@@ -1315,6 +1469,7 @@
   /* ---------- DOM 참조 ---------- */
   var salaryInput = $("salaryInput"), salaryRange = $("salaryRange"), salaryLabel = $("salaryLabel");
   var totalInput = $("totalInput"), totalRange = $("totalRange"), totalLabel = $("totalLabel");
+  var monthlyInput = $("monthlyInput"), monthlyRange = $("monthlyRange"), monthlyLabel = $("monthlyLabel");
   var yieldInput = $("yieldInput"), yieldRange = $("yieldRange"), yieldLabel = $("yieldLabel");
   var yearsInput = $("yearsInput"), yearsRange = $("yearsRange"), yearsLabel = $("yearsLabel");
   var useIsa = $("useIsa"), isaBox = $("isaBox"), isaAnnualInput = $("isaAnnualInput"), isaTotalInput = $("isaTotalInput"), isaTypeNote = $("isaTypeNote");
@@ -1332,6 +1487,9 @@
   var badgeFin = $("badgeFin"), badgeLocal = $("badgeLocal");
   var calcLink = $("calcLink"), goalLink = $("goalLink"), calcLinkHint = $("calcLinkHint");
   var calcBody = $("calcBody");
+  var monthlySummary = $("monthlySummary"), monthlyGuide = $("monthlyGuide");
+  var genEtfWarn = $("genEtfWarn"), genEtfWarnTitle = $("genEtfWarnTitle");
+  var allocTableSub = $("allocTableSub");
   var allocTableBody = $("allocTableBody"), reasonList = $("reasonList");
   var cmpTableBody = $("cmpTableBody"), chartNote = $("chartNote"), chartBadge = $("chartBadge");
   var chartWrap = $("chartWrap"), canvas = $("allocChart");
@@ -1352,6 +1510,8 @@
     salaryLabel.textContent = fmtMan(state.salary * 10000);
     syncNum(totalInput, state.total); syncRange(totalRange, state.total);
     totalLabel.textContent = fmtMan(state.total * 10000);
+    syncNum(monthlyInput, state.monthlyMan); syncRange(monthlyRange, state.monthlyMan);
+    monthlyLabel.textContent = fmtMan(state.monthlyMan * 10000);
     syncNum(yieldInput, state.yieldPct); syncRange(yieldRange, state.yieldPct);
     yieldLabel.textContent = Number(state.yieldPct).toFixed(1) + "%";
     syncNum(yearsInput, state.years); syncRange(yearsRange, state.years);
@@ -1359,6 +1519,7 @@
 
     markChips("salaryChips", function (v) { return v === state.salary; });
     markChips("totalChips", function (v) { return v === state.total; });
+    markChips("monthlyChips", function (v) { return v === state.monthlyMan; });
     markChips("yieldChips", function (v) { return v === state.yieldPct; });
     markChips("yearsChips", function (v) { return v === state.years; });
 
@@ -1418,16 +1579,21 @@
   /* ---------- 결과 렌더 ---------- */
   function renderResult(r) {
     var N = r.input.N;
+    var mm = r.input.monthlyMan;
     resultPill.textContent = N + "년 누적 기준";
     heroSavingLabel.textContent = N + "년 누적 절세액 (세금 + 건보료 − 연금소득세 + 세액공제)";
     heroSaving.textContent = fmtMan(r.savingN);
     var pctText = (r.baseBurdenN >= 100000 && r.baseBurdenN > 0)
-      ? " · 일반계좌 몰빵 대비 " + (Math.round((r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 절감"
+      ? (r.savingN >= 0
+        ? " · 일반계좌 몰빵 대비 " + (Math.round((r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 절감"
+        : " · 일반계좌 몰빵보다 " + (Math.round((-r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 더 부담")
       : "";
     heroSavingSub.textContent = "연 평균 " + fmtMan(r.savingAvg) + pctText +
       " · 세금 " + fmtMan(r.taxSavingN) + " + 건보료 " + fmtMan(r.nhisSavingN);
     heroSavingBox.classList.toggle("done", r.savingN > 0);
 
+    baseBox.querySelector(".k").textContent = "일반계좌 몰빵 · " + N + "년 총 부담";
+    recBox.querySelector(".k").textContent = "추천 배분 · " + N + "년 총 부담";
     baseTotalN.textContent = fmtMan(r.baseBurdenN);
     baseTotalNSub.textContent = "세금 " + fmtMan(r.baseTaxN) + " · 건보료 " + fmtMan(r.baseNhisN);
     recTotalN.textContent = fmtMan(r.recBurdenN);
@@ -1435,25 +1601,49 @@
       (r.recBurdenN < 0 ? " (세액공제가 세금보다 커요)" : "");
     creditVal.textContent = fmtMan(r.credit);
     creditSub.textContent = r.cRate > 0
-      ? "연금계좌 납입 " + fmtMan(r.creditBaseAmt) + " × " + (r.cRate * 100).toFixed(1) + "% (첫 해 1회)"
+      ? (mm > 0
+        ? "월 적립 포함 " + N + "년 세액공제 대상 " + fmtMan(r.creditBaseAmt) + " × " + (r.cRate * 100).toFixed(1) + "%"
+        : "연금계좌 납입 " + fmtMan(r.creditBaseAmt) + " × " + (r.cRate * 100).toFixed(1) + "% (첫 해 1회)")
       : "총급여 0원(무소득·은퇴자) → 세액공제 없음 · 과세이연만";
     creditBox.classList.toggle("good", r.credit > 0);
+
+    // 월 적립 요약 · 추천 순서
+    if (mm > 0) {
+      monthlySummary.innerHTML = "월 적립 반영 시 " + N + "년 총 투자금 <strong>" + fmtMan(r.totalInvestedN) + "</strong> (초기 " + fmtMan(r.input.T) +
+        " + 월 " + fmtMan(mm * 10000) + " × " + (N * 12) + "개월 = " + fmtMan(r.totalAddedN) + ")";
+      var mPen = fmtManNum(sum4(r.monthlyAlloc.pension));
+      var mIrp = fmtManNum(sum4(r.monthlyAlloc.irp));
+      var mIsa = fmtManNum(sum4(r.monthlyAlloc.isa));
+      var mGen = fmtManNum(sum4(r.monthlyAlloc.general));
+      var creditOrder = r.cRate > 0
+        ? "연 600만 원까지 세액공제 " + fmtManNum(PENSION_CREDIT_LIMIT * r.cRate) + "만 원(" + (r.cRate * 100).toFixed(1) + "%)"
+        : "총급여 0원 → 세액공제 없음, 과세이연만";
+      monthlyGuide.hidden = false;
+      monthlyGuide.innerHTML = "<strong>월 적립 추천 순서 — 연간 절세계좌 한도부터</strong>" +
+        '<span class="mg-order">① 연금저축 (' + creditOrder + ') → ② IRP (연금저축과 합산 900만 원, 안전자산 30% 이상) → ③ 중개형 ISA (연 2,000만·총 1억, 비과세 200/400만) → ④ 연금저축 추가 납입 (과세이연, 연 1,800만까지) → ⑤ IRP 추가 납입 (연 900만까지) → ⑥ 남는 금액 일반계좌</span>' +
+        '<span class="mg-now">이 조건에서 월 적립금만 보면 ' + N + '년간 <strong>연금저축 ' + mPen + '만 원 · IRP ' + mIrp + '만 원 · 중개형 ISA ' + mIsa + '만 원 · 일반계좌 ' + mGen + '만 원</strong>에 배치돼요.</span>';
+    } else {
+      monthlySummary.innerHTML = "월 적립 반영 시 " + N + "년 총 투자금 <strong>" + fmtMan(r.totalInvestedN) + "</strong> (초기 " + fmtMan(r.input.T) + " · 월 적립 0원)";
+      monthlyGuide.hidden = true;
+      monthlyGuide.innerHTML = "";
+    }
 
     // 문턱 배지
     var salary = r.input.salary;
     var recFin = r.gen.div, baseFin = r.base.div;
     var finOver = recFin > FIN_THRESHOLD;
+    var peakTag = mm > 0 ? " · 월 적립 반영 " + N + "년 차 최대" : "";
     badgeFin.className = "th-badge " + (finOver ? "warn" : "good");
     var finPct = Math.round((recFin / FIN_THRESHOLD) * 1000) / 10;
     var finLine;
     if (!finOver) {
-      finLine = "✅ 금융소득 2,000만 원 이하 — 종합과세 대상 아님 (일반계좌 연 배당 " + fmtWon(recFin) + " · 한도 사용률 " + finPct.toFixed(1) + "%)";
+      finLine = "✅ 금융소득 2,000만 원 이하 — 종합과세 대상 아님" + peakTag + " (일반계좌 연 배당 " + fmtWon(recFin) + " · 한도 사용률 " + finPct.toFixed(1) + "%)";
     } else {
-      finLine = "⚠️ 금융소득 2,000만 원 초과 — 종합과세·추가 건보료 대상 (일반계좌 연 배당 " + fmtWon(recFin) + " · 초과 " + fmtWon(recFin - FIN_THRESHOLD) + ")";
+      finLine = "⚠️ 금융소득 2,000만 원 초과 — 종합과세·추가 건보료 대상" + peakTag + " (일반계좌 연 배당 " + fmtWon(recFin) + " · 초과 " + fmtWon(recFin - FIN_THRESHOLD) + ")";
     }
     var finSub = baseFin > FIN_THRESHOLD
-      ? "일반계좌 몰빵이면 연 배당 " + fmtWon(baseFin) + " → 한도 초과. 추천 배분으로 " + fmtWon(Math.max(0, baseFin - recFin)) + "을 절세계좌로 옮겼어요."
-      : "일반계좌 몰빵 기준 연 배당 " + fmtWon(baseFin) + "도 2,000만 원 이하예요.";
+      ? "일반계좌 몰빵이면 " + (mm > 0 ? N + "년 차 " : "") + "연 배당 " + fmtWon(baseFin) + " → 한도 초과. 추천 배분으로 " + fmtWon(Math.max(0, baseFin - recFin)) + "을 절세계좌로 옮겼어요."
+      : "일반계좌 몰빵 기준 " + (mm > 0 ? N + "년 차 " : "") + "연 배당 " + fmtWon(baseFin) + "도 2,000만 원 이하예요.";
     badgeFin.innerHTML = finLine + '<span class="th-sub">' + finSub + "</span>";
 
     var localOver = recFin > LOCAL_NHIS_THRESHOLD;
@@ -1462,36 +1652,45 @@
       badgeLocal.innerHTML = (localOver
         ? "⚠️ 지역건보료 1,000만 원 초과 — 금융소득 전액 반영 (일반계좌 연 배당 " + fmtWon(recFin) + " · 연 건보료 " + fmtWon(r.nhis) + ")"
         : "✅ 지역건보료 1,000만 원 이하 — 건보료 0원 (일반계좌 연 배당 " + fmtWon(recFin) + ")") +
-        '<span class="th-sub">지역가입자는 금융소득이 1,000만 원을 넘으면 전액이 건보료 소득에 반영돼요.</span>';
+        '<span class="th-sub">' + (mm > 0 ? "월 적립 반영 " + N + "년 차 최대 기준 · " : "") + "지역가입자는 금융소득이 1,000만 원을 넘으면 전액이 건보료 소득에 반영돼요.</span>";
     } else {
       badgeLocal.className = "th-badge " + (recFin > EMP_NHIS_THRESHOLD ? "warn" : "neutral");
       badgeLocal.innerHTML = (recFin > EMP_NHIS_THRESHOLD
         ? "⚠️ 직장가입자 추가 건보료 2,000만 원 초과 — 초과분에 8.1348% (연 건보료 " + fmtWon(r.nhis) + ")"
         : "직장가입자 — 보수 외 소득 2,000만 원 이하라 추가 건보료 0원 (참고: 지역가입자 전환 시 1,000만 원 문턱)") +
-        '<span class="th-sub">일반계좌 금융소득 ' + fmtWon(recFin) + " · 1,000만 원 " + (localOver ? "초과" : "이하") + "</span>";
+        '<span class="th-sub">' + (mm > 0 ? "월 적립 반영 " + N + "년 차 최대 기준 · " : "") + "일반계좌 금융소득 " + fmtWon(recFin) + " · 1,000만 원 " + (localOver ? "초과" : "이하") + "</span>";
     }
 
     // 연동 링크
     var genDivMan = Math.round((r.gen.div / 10000) * 100) / 100;
     var href = "./index.html?from=allocate&div=" + genDivMan + "&total=" + state.total + "&yield=" + state.yieldPct +
-      "&save=" + Math.round(r.savingN / 10000) + "&years=" + N;
+      "&save=" + Math.round(r.savingN / 10000) + "&years=" + N + (mm > 0 ? "&monthly=" + mm : "");
     calcLink.setAttribute("href", href);
     goalLink.setAttribute("href", "./goal.html");
-    calcLinkHint.innerHTML = "세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전) " + fmtWon(r.gen.div) +
+    calcLinkHint.innerHTML = "세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 " + (mm > 0 ? N + "년 차 " : "") + "예상 연 배당(세전) " + fmtWon(r.gen.div) +
       "</strong>이 자동 입력돼요. ISA·연금계좌 배당은 금융소득 합산에서 빠지니 계산기에 넣지 않아요.";
   }
 
   function renderDetail(r) {
     var N = r.input.N;
+    var mm = r.input.monthlyMan;
     var html = "";
-    html += '<p class="calc-line"><strong>1. 일반계좌</strong> — 배당 ' + fmtWon(r.gen.div) + " (국내 " + fmtWon(r.gen.domDiv) + " × 15.4% = " + fmtWon(r.gen.whtDom) +
-      " · 미국 " + fmtWon(r.gen.usDiv) + " × 15% = " + fmtWon(r.gen.whtUs) + ")";
-    if (r.gen.comprehensive) {
-      html += " → 2,000만 원 초과로 종합과세 추가세 " + fmtWon(r.gen.addTax);
+    if (mm > 0) {
+      html += '<p class="calc-line"><strong>1. 일반계좌</strong> — ' + N + "년 누적 배당 " + fmtWon(r.genDivSum) + " (국내 " + fmtWon(r.genDomDivSum) + " × 15.4% = " + fmtWon(r.genWhtDomSum) +
+        " · 미국 " + fmtWon(r.genUsDivSum) + " × 15% = " + fmtWon(r.genWhtUsSum) + ") → " + N + "년 세금 " + fmtWon(r.genTaxN);
+      if (r.genCompYears > 0) html += " (2,000만 원 초과 " + r.genCompYears + "개년 종합과세 포함)";
+      else html += " (매년 2,000만 원 이하)";
+      html += " + " + N + "년 건보료 " + fmtWon(r.genNhisN) + " → " + N + "년 " + fmtWon(r.genTaxN + r.genNhisN) + "</p>";
     } else {
-      html += " → 2,000만 원 이하라 추가 종합소득세 0원";
+      html += '<p class="calc-line"><strong>1. 일반계좌</strong> — 배당 ' + fmtWon(r.gen.div) + " (국내 " + fmtWon(r.gen.domDiv) + " × 15.4% = " + fmtWon(r.gen.whtDom) +
+        " · 미국 " + fmtWon(r.gen.usDiv) + " × 15% = " + fmtWon(r.gen.whtUs) + ")";
+      if (r.gen.comprehensive) {
+        html += " → 2,000만 원 초과로 종합과세 추가세 " + fmtWon(r.gen.addTax);
+      } else {
+        html += " → 2,000만 원 이하라 추가 종합소득세 0원";
+      }
+      html += " · 연 건보료 " + fmtWon(r.nhis) + " → " + N + "년 " + fmtWon(r.genTaxN + r.genNhisN) + "</p>";
     }
-    html += " · 연 건보료 " + fmtWon(r.nhis) + " → " + N + "년 " + fmtWon(r.genTaxN + r.genNhisN) + "</p>";
 
     html += '<p class="calc-line"><strong>2. 중개형 ISA</strong> — 납입 ' + fmtWon(r.isaAmt) + " · " + N + "년 누적 배당 " + fmtWon(r.isaCumDiv) +
       " · 비과세 한도 " + fmtWon(r.isaExempt) + " (" + r.isaTerms + "회 × " + fmtWon(r.isaTerms > 0 ? r.isaExempt / r.isaTerms : 0) + ") → 과세대상 " +
@@ -1505,13 +1704,32 @@
     html += '<p class="calc-line"><strong>4. 합계</strong> — 추천 배분 ' + N + "년 부담 = 일반계좌 " + fmtWon(r.genTaxN + r.genNhisN) + " + ISA " + fmtWon(r.isaTax) +
       " + 연금소득세 " + fmtWon(r.pensionTax) + " − 세액공제 " + fmtWon(r.credit) + " = " + fmtWon(r.recBurdenN) + "</p>";
 
-    html += '<p class="calc-line"><strong>5. 비교</strong> — 일반계좌 몰빵 ' + N + "년 부담 = (세금 " + fmtWon(r.baseAnnualTax) + " + 건보료 " + fmtWon(r.baseNhis) +
-      ") × " + N + " = " + fmtWon(r.baseBurdenN) + " → <strong>절세액 " + fmtWon(r.savingN) + "</strong> (세금 " + fmtWon(r.taxSavingN) + " + 건보료 " + fmtWon(r.nhisSavingN) + ")</p>";
+    if (mm > 0) {
+      html += '<p class="calc-line"><strong>5. 비교</strong> — 일반계좌 몰빵 ' + N + "년 부담 = " + N + "년 세금 " + fmtWon(r.baseTaxN) + " + 건보료 " + fmtWon(r.baseNhisN) +
+        " = " + fmtWon(r.baseBurdenN) + " → <strong>절세액 " + fmtWon(r.savingN) + "</strong> (세금 " + fmtWon(r.taxSavingN) + " + 건보료 " + fmtWon(r.nhisSavingN) + ")";
+      html += " · " + N + "년 총 투자금 " + fmtWon(r.totalInvestedN) + " (초기 " + fmtWon(r.input.T) + " + 월 적립 " + fmtWon(r.totalAddedN) + ")</p>";
+    } else {
+      html += '<p class="calc-line"><strong>5. 비교</strong> — 일반계좌 몰빵 ' + N + "년 부담 = (세금 " + fmtWon(r.baseAnnualTax) + " + 건보료 " + fmtWon(r.baseNhis) +
+        ") × " + N + " = " + fmtWon(r.baseBurdenN) + " → <strong>절세액 " + fmtWon(r.savingN) + "</strong> (세금 " + fmtWon(r.taxSavingN) + " + 건보료 " + fmtWon(r.nhisSavingN) + ")</p>";
+    }
     calcBody.innerHTML = html;
   }
 
   /* ---------- 배치표 ---------- */
   function renderTable(r) {
+    var mm = r.input.monthlyMan;
+    var N = r.input.N;
+    if (allocTableSub) allocTableSub.textContent = mm > 0 ? "만 원 · " + N + "년 누적(초기+월 적립)" : "금액 단위: 만 원";
+
+    // 일반계좌에 국내 상장 해외주식형 ETF(A)가 남으면 미국 직투 전환 경고 배너
+    var genA = r.alloc.general[0];
+    if (genA > 0.5) {
+      genEtfWarnTitle.textContent = "💡 일반계좌에 남은 국내 상장 해외 ETF " + fmtManNum(genA) + "만 원 → 미국 직투 전환을 고려해 보세요";
+      genEtfWarn.hidden = false;
+    } else {
+      genEtfWarn.hidden = true;
+    }
+
     var html = "";
     var totalAll = 0;
     for (var a = 0; a < ACCOUNTS.length; a++) {
@@ -1537,6 +1755,8 @@
     // 이유 한 줄
     var reasons = [];
     var genTot = sum4(r.alloc.general);
+    var genA2 = r.alloc.general[0];
+    var genOther = r.alloc.general[2] + r.alloc.general[3];
     var genDom = r.alloc.general[0] + r.alloc.general[2] + r.alloc.general[3];
     var genUs = r.alloc.general[1];
     var genReason = "<strong>일반계좌</strong> — ";
@@ -1545,7 +1765,12 @@
     } else {
       var bits = [];
       if (genUs > 0) bits.push("미국 직투 " + fmtManNum(genUs) + "만 원은 ISA·연금에서 살 수 없어 여기만 가능");
-      if (genDom > 0) bits.push("국내 상장 " + fmtManNum(genDom) + "만 원은 절세계좌 한도를 넘겨 남은 금액");
+      if (genA2 > 0) {
+        bits.push("국내 상장 해외 ETF " + fmtManNum(genA2) + "만 원은 절세계좌 한도를 넘겨 남은 금액 · 국내 상장 해외 ETF 초과분은 매매차익 종합과세 주의 — 미국 직투 대체 권장");
+      } else if (genDom > 0) {
+        bits.push("국내 상장 " + fmtManNum(genDom) + "만 원은 절세계좌 한도를 넘겨 남은 금액");
+      }
+      if (genA2 > 0 && genOther > 0) bits.push("국내 고배당·리츠·안전자산 " + fmtManNum(genOther) + "만 원은 절세계좌 한도를 넘겨 남은 금액");
       genReason += bits.join(" · ") + ' <span class="r-rate">적용 세율: 국내 15.4% · 미국 15% / 2,000만 원 초과 시 종합과세·건보료</span>';
     }
     reasons.push(genReason);
@@ -1749,10 +1974,12 @@
 
   bindNumberRange(salaryInput, salaryRange, "salary", 0, 20000, true);
   bindNumberRange(totalInput, totalRange, "total", 0, 100000, true);
+  bindNumberRange(monthlyInput, monthlyRange, "monthlyMan", 0, 1000, true);
   bindNumberRange(yieldInput, yieldRange, "yieldPct", 0.1, 30, false);
   bindNumberRange(yearsInput, yearsRange, "years", 1, 30, true);
   bindChips("salaryChips", "salary", 0, 20000);
   bindChips("totalChips", "total", 0, 100000);
+  bindChips("monthlyChips", "monthlyMan", 0, 1000);
   bindChips("yieldChips", "yieldPct", 0.1, 30);
   bindChips("yearsChips", "years", 1, 30);
 
