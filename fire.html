@@ -13,13 +13,13 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="description" content="생활비와 투자 자산을 넣으면 은퇴 가능 시점과 필요 자산(FIRE Number)을 계산하고, 퇴직 후 지역 건강보험료·장기요양보험료까지 2026년 공식 요율로 함께 보여줍니다. 보수·기본·낙관 자산 추이 차트와 금융소득 2,000만 원 종합과세 주의 안내 포함." />
+<meta name="description" content="생활비와 투자 자산을 넣으면 배당소득세(원천징수 15.4%·금융소득 2,000만 원 초과 종합과세)와 퇴직 후 지역 건강보험료·장기요양보험료까지 반영한 은퇴 가능 시점과 필요 자산(FIRE Number)을 계산합니다. 세금 미반영 비교 모드, 보수·기본·낙관 자산 추이 차트 포함." />
 <meta name="keywords" content="파이어 계산기, 은퇴 계산기, FIRE, FIRE Number, 은퇴 자산, 경제적 자유, 조기 은퇴, 4% 인출률, 안전 인출률, 지역 건보료, 퇴직 후 건강보험료, 장기요양보험료, 국민연금, 배당 파이어" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/fire.html" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="파이어(은퇴) 계산기 — 은퇴 가능 시점·필요 자산·지역 건보료 | 로냥랩 배당 연구소" />
-<meta property="og:description" content="생활비와 자산을 넣으면 은퇴 가능 시점과 필요 자산, 퇴직 후 예상 지역 건강보험료까지 한 번에 계산합니다." />
+<meta property="og:description" content="생활비와 자산을 넣으면 배당소득세·퇴직 후 지역 건보료까지 반영한 은퇴 가능 시점과 필요 자산을 한 번에 계산합니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/fire.html" />
 <meta property="og:site_name" content="로냥랩 배당 연구소" />
 <meta property="og:locale" content="ko_KR" />
@@ -273,6 +273,31 @@
   }
   .hero-main .hero-fire .hf-k { font-size: 12px; font-weight: 700; color: var(--muted); }
   .hero-main .hero-fire strong { font-size: 20px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.02em; word-break: keep-all; }
+  .tax-badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    background: var(--good-soft); color: var(--good); align-self: center;
+  }
+  .tax-badge.off { background: var(--warn-soft); color: var(--warn); }
+  .tax-strip {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (min-width: 640px) { .tax-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tax-strip[hidden] { display: none; }
+  .ts-cell {
+    display: flex; flex-direction: column; gap: 2px; min-width: 0;
+    padding: 10px 11px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg);
+  }
+  .ts-cell .k { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .ts-cell .v {
+    font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.25;
+  }
+  .ts-cell .m { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.4; }
+  .ts-cell.hi { background: var(--accent-soft); border-color: transparent; }
+  .ts-cell.hi .k, .ts-cell.hi .v { color: var(--accent-ink); }
   .hero-main .hero-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.55; }
   .hero-main.done { background: var(--good-soft); }
   .hero-main.done .hero-label, .hero-main.done .hero-fire strong { color: var(--good); }
@@ -547,10 +572,10 @@
   <header class="head">
     <div class="badge-row">
       <span class="badge">2026년 공식 요율</span>
-      <span class="badge alt">퇴직 후 지역 건보료 반영</span>
+      <span class="badge alt">배당세 · 지역 건보료 반영</span>
     </div>
     <h1>파이어(은퇴) 계산기</h1>
-    <p class="sub">생활비와 자산을 넣으면 은퇴 가능 시점과 필요 자산, 퇴직 후 예상 지역 건강보험료까지 한 번에 계산합니다.</p>
+    <p class="sub">생활비와 자산을 넣으면 배당소득세와 퇴직 후 지역 건강보험료까지 반영한 필요 자산과 은퇴 가능 시점을 계산합니다.</p>
   </header>
 
   <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
@@ -694,6 +719,18 @@
       <p class="hint" id="swrHint"><strong>안전 인출률</strong>은 은퇴 자산에서 매년 꺼내 쓰는 비율이에요. 기본 4.0%는 30년 이상 자산을 유지하는 전통적인 기준이고, 낮출수록 필요한 자산은 늘지만 안전해져요.</p>
     </div>
 
+    <div class="field">
+      <div class="field-top">
+        <label>배당소득세 반영</label>
+        <span class="field-val" id="taxModeLabel">반영 · 15.4% + 종합과세</span>
+      </div>
+      <div class="seg" id="taxModeSeg" role="group" aria-label="배당소득세 반영">
+        <button type="button" data-tax="on" class="active">세금 반영</button>
+        <button type="button" data-tax="off">미반영 (비교용)</button>
+      </div>
+      <p class="hint" id="taxModeHint">배당을 세전으로 받아 <strong>원천징수 15.4%</strong>(소득세 14% + 지방소득세 1.4%), 금융소득 <strong>2,000만 원 초과 종합과세</strong>(비교과세), 퇴직 후 지역 건보료까지 빼고도 목표 생활비가 남는 <strong>최소 세전 배당</strong>을 찾아 필요 자산을 계산해요.</p>
+    </div>
+
     <div class="section-divider">
       <span>퇴직 후 지역 건강보험료 옵션</span>
       <span class="sd-pill">근로소득 0원 가정</span>
@@ -821,8 +858,31 @@
     <div class="hero-main" id="fireHero">
       <div class="hero-label" id="heroLabel">은퇴 가능 시점</div>
       <div class="hero-timing" id="retireTiming">—</div>
-      <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong></div>
+      <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong><span class="tax-badge" id="taxBadge">배당세 반영</span></div>
       <div class="hero-sub" id="heroSub">—</div>
+    </div>
+
+    <div class="tax-strip" id="taxStrip">
+      <div class="ts-cell hi">
+        <div class="k">세전 필요 배당 (연)</div>
+        <div class="v num" id="grossNeedVal">—</div>
+        <div class="m" id="grossNeedSub">—</div>
+      </div>
+      <div class="ts-cell">
+        <div class="k">배당소득세 (원천+종합)</div>
+        <div class="v num" id="taxTotalVal">—</div>
+        <div class="m" id="taxTotalSub">—</div>
+      </div>
+      <div class="ts-cell">
+        <div class="k">세후 실수령 (연)</div>
+        <div class="v num" id="netAfterVal">—</div>
+        <div class="m" id="netAfterSub">—</div>
+      </div>
+      <div class="ts-cell">
+        <div class="k">세후·건보 후 월 실수령</div>
+        <div class="v num" id="netMonthlyVal">—</div>
+        <div class="m" id="netMonthlySub">—</div>
+      </div>
     </div>
 
     <div class="hero-grid">
@@ -852,9 +912,9 @@
     </div>
 
     <div class="warn-banner" id="limitWarn" hidden>
-      <p class="wb-title">⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 + 지역 건보료 주의</p>
-      <p>은퇴 후 연 금융소득이 <strong id="warnFinIncome">—</strong>으로, 종합과세 기준인 <strong>2,000만 원</strong>을 넘어요. 초과분에는 6~45% 종합소득세가 붙고, 지역가입자는 금융소득 전액이 건강보험료에 반영돼요.</p>
-      <p class="wb-sub">이 계산기의 필요 자산에는 종합소득세를 반영하지 않았어요. 정확한 세금·건보료를 바로 확인해 보세요.</p>
+      <p class="wb-title" id="warnTitle">⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 + 지역 건보료 주의</p>
+      <p id="warnHead">은퇴 후 연 금융소득이 <strong id="warnFinIncome">—</strong>으로, 종합과세 기준인 <strong>2,000만 원</strong>을 넘어요. <span id="warnMain">초과분에는 6~45% 종합소득세가 붙고, 지역가입자는 금융소득 전액이 건강보험료에 반영돼요.</span></p>
+      <p class="wb-sub" id="warnSub">이 계산기의 필요 자산에는 종합소득세를 반영하지 않았어요. 정확한 세금·건보료를 바로 확인해 보세요.</p>
       <a class="warn-link" id="warnLink" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
     </div>
 
@@ -964,8 +1024,9 @@
       <div class="detail-body">
         <p><strong>건강보험료·장기요양보험료:</strong> 2026년 건강보험료율 <strong>7.19%</strong> + 장기요양보험료율 <strong>0.9448%</strong>(소득 대비, 건강보험료 × 0.9448 ÷ 7.19)를 배당·세금 계산기와 동일하게 적용했습니다. 지역가입자 소득분은 연 금융소득이 <strong>1,000만 원을 1원이라도 넘으면 전액</strong>이 소득월액에 합산되고, 1,000만 원 이하면 0원입니다. 소득월액·지역 건보료 월 상한 <strong>4,591,740원</strong>을 적용합니다.</p>
         <p><strong>재산보험료(선택):</strong> 재산세 과세표준에서 <strong>1억 원을 공제</strong>한 금액을 국민건강보험법 시행령 별표 4의 60개 등급표에 넣어 부과점수를 구하고, <strong>점수 × 211.5원</strong>(10원 미만 절사)을 재산보험료로 더했습니다. 자동차보험료, 임대·전월세, 주택 수·감면·농어촌 경감 등은 반영하지 않으므로 실제 고지액과 다를 수 있습니다.</p>
-        <p><strong>필요 자산(FIRE Number):</strong> (연 생활비 + 연 예상 건보료) ÷ 안전 인출률(또는 배당수익률)로 계산합니다. 국민연금을 입력하면 65세부터 연금만큼 인출이 줄어드는 만큼의 현재가치를 차감합니다. 은퇴 후 자산은 실질수익률로 운용하고, 매달 생활비·건보료·국민연금을 반영해 90세까지 시뮬레이션합니다.</p>
-        <p><strong>단순화한 부분:</strong> 종합소득세(금융소득 2,000만 원 초과 시), 배당가산·세액공제, ISA·연금계좌 과세, 연금소득의 건보료 50% 반영, 피부양자 자격, 물가·수익률 변동, 인출 순서는 반영하지 않았습니다. 금융소득이 2,000만 원을 넘으면 위의 <strong>배당·세금 계산기</strong>에서 정확한 세금·건보료를 확인하세요.</p>
+        <p><strong>배당소득세 반영(기본 ON):</strong> 필요 자산은 “세후·건보 후 실수령 ≥ 목표 연 생활비”가 되는 <strong>최소 세전 배당</strong>을 이분탐색으로 찾아 안전 인출률(또는 배당수익률)로 나눈 금액입니다. 배당소득세는 <strong>배당·세금 계산기</strong>와 같은 공식으로 연봉 0원(지역가입자), 배당 유형 ‘이자·국내ETF 등’(가산 없음), 기본 소득공제 150만 원 기준으로 계산합니다. 15.4%(소득세 14% + 지방소득세 1.4%)를 원천징수하고, 금융소득이 연 2,000만 원을 넘으면 <strong>A안(초과분 종합합산)과 B안(전액 14% 분리과세) 중 큰 금액(비교과세)</strong>을 적용해 추가 종합소득세를 냅니다. ‘미반영(비교용)’으로 바꾸면 기존처럼 (연 생활비 + 연 건보료) ÷ 인출률로 계산하고 결과 옆에 <strong>※ 배당세 미반영</strong> 배지가 표시됩니다.</p>
+        <p><strong>필요 자산(FIRE Number) · 국민연금:</strong> 은퇴 후 자산은 실질수익률로 운용하고, 매달 (세전 필요 배당 ÷ 12 − 65세 이후 국민연금)만큼 인출해 세금·건보료를 내고 생활비로 쓴다고 보고 90세까지 시뮬레이션합니다. 국민연금을 입력하면 65세부터 연금만큼 인출이 줄어드는 만큼의 현재가치를 차감합니다.</p>
+        <p><strong>단순화한 부분:</strong> 배당가산(Gross-up)·배당세액공제(국내 일반배당 선택 시), ISA·연금계좌 과세, 연금소득의 세금·건보료 50% 반영, 피부양자 자격, 물가·수익률 변동, 인출 순서, 월별 세금 정산(연 단위 계산)은 반영하지 않았습니다. 배우자 금융소득은 세대 건보료 합산에만 반영하고 배당소득세는 본인 배당에만 계산합니다.</p>
       </div>
     </details>
   </section>
@@ -1056,6 +1117,7 @@
     living: 250,       // 만 원 / 월
     swrPct: 4.0,       // %
     rateMode: "swr",   // swr | yield
+    taxMode: "on",     // on | off (배당소득세 15.4% 원천징수 + 2,000만 원 초과 종합과세 반영, off는 비교용)
     incomeMode: "auto", // auto | direct
     finIncome: 3000,   // 만 원 / 년 (direct)
     household: "single", // single | couple
@@ -1088,6 +1150,7 @@
       v = Number(o.living); if (isFinite(v) && v >= 0 && v <= 2000) state.living = v;
       v = Number(o.swrPct); if (isFinite(v) && v >= 2 && v <= 8) state.swrPct = v;
       if (o.rateMode === "swr" || o.rateMode === "yield") state.rateMode = o.rateMode;
+      if (o.taxMode === "on" || o.taxMode === "off") state.taxMode = o.taxMode;
       if (o.incomeMode === "auto" || o.incomeMode === "direct") state.incomeMode = o.incomeMode;
       v = Number(o.finIncome); if (isFinite(v) && v >= 0 && v <= 50000) state.finIncome = v;
       if (o.household === "single" || o.household === "couple") state.household = o.household;
@@ -1256,20 +1319,139 @@
     };
   }
 
+  /* ---------- 배당소득세 (index.html compute()와 동일한 공식) ----------
+   * 퇴직 후 연봉 0원(지역가입자), 배당 유형 '이자·국내ETF 등'(15.4% 원천징수, 가산 없음),
+   * 기본 소득공제 150만 원(본인만, 가장 보수적 기준) 기준.
+   *  - 2,000만 원 이하: 14% 원천징수 + 지방소득세 10% = 15.4%
+   *  - 2,000만 원 초과: A안(초과분 종합합산 누진세) vs B안(전액 14% 분리과세) 중 큰 금액(비교과세)
+   */
+  var TAX = {
+    basicDed: 1500000,
+    whtBase: 0.14,
+    localTaxRate: 0.10,
+    taxBrackets: [
+      { min: 0, rate: 0.06, ded: 0 },
+      { min: 14000000, rate: 0.15, ded: 1260000 },
+      { min: 50000000, rate: 0.24, ded: 5760000 },
+      { min: 88000000, rate: 0.35, ded: 15440000 },
+      { min: 150000000, rate: 0.38, ded: 19940000 },
+      { min: 300000000, rate: 0.40, ded: 25940000 },
+      { min: 500000000, rate: 0.42, ded: 35940000 },
+      { min: 1000000000, rate: 0.45, ded: 65940000 }
+    ]
+  };
+  TAX.whtTotal = TAX.whtBase * (1 + TAX.localTaxRate); // 0.154
+
+  function calcProgressiveTax(taxBase) {
+    if (taxBase <= 0) return 0;
+    var row = TAX.taxBrackets[0];
+    for (var i = 0; i < TAX.taxBrackets.length; i++) {
+      if (taxBase >= TAX.taxBrackets[i].min) row = TAX.taxBrackets[i];
+    }
+    return Math.round(taxBase * row.rate - row.ded);
+  }
+
+  function calcDividendTax(div) {
+    var d = Math.max(0, Number(div) || 0);
+    if (d <= 0) {
+      return { div: 0, finUnder: 0, finOver: 0, planABase: 0, planA: 0, planB: 0, appliedPlan: "A", totalNat: 0, divTaxTotal: 0, wht: 0, addTax: 0, taxTotal: 0 };
+    }
+    var finUnder = Math.min(d, RATES.finThreshold);
+    var finOver = Math.max(0, d - RATES.finThreshold);
+    var planABase = Math.max(0, finOver - TAX.basicDed); // 연봉 0원 → 근로소득금액 0
+    var planA = Math.round(finUnder * TAX.whtBase) + calcProgressiveTax(planABase);
+    var planB = Math.round(d * TAX.whtBase); // 근로 산출세액 0
+    var appliedPlan = planA >= planB ? "A" : "B";
+    var totalNat = Math.max(planA, planB);
+    var divTaxTotal = Math.round(totalNat * (1 + TAX.localTaxRate));
+    var wht = Math.round(d * TAX.whtTotal);
+    var addTax = Math.max(0, divTaxTotal - wht);
+    return {
+      div: d, finUnder: finUnder, finOver: finOver, planABase: planABase,
+      planA: planA, planB: planB, appliedPlan: appliedPlan, totalNat: totalNat,
+      divTaxTotal: divTaxTotal, wht: wht, addTax: addTax, taxTotal: wht + addTax
+    };
+  }
+
+  // 세금·건보료를 빼고 실제로 쓸 수 있는 연 금액 (배우자 금융소득은 세대 건보료 합산에만 반영)
+  function netAfterTaxAndNhis(grossDiv, spouseWon, propertyMonthly) {
+    var tax = calcDividendTax(grossDiv);
+    var nhisInfo = calcNhis(grossDiv + spouseWon, propertyMonthly);
+    return { tax: tax, nhis: nhisInfo, net: grossDiv - tax.taxTotal - nhisInfo.annual };
+  }
+
+  // 세후·건보 후 순수령 ≥ targetNet 이 되는 최소 세전 배당(원)을 이분탐색으로 찾는다.
+  // 지역 건보료 1,000만 원 문턱(초과 시 전액 부과)에서 순수령이 한 번 내려가므로,
+  // ① 문턱 이하 구간(건보료 0)에 해가 있으면 그 해를 쓰고, ② 없으면 문턱 초과 구간에서 이분탐색한다.
+  function solveGrossDividend(targetNet, spouseWon, propertyMonthly) {
+    if (!(targetNet > 0)) {
+      return { gross: 0, tax: calcDividendTax(0), nhis: calcNhis(spouseWon, propertyMonthly), net: -calcNhis(spouseWon, propertyMonthly).annual };
+    }
+    var thr = RATES.localNhisThreshold;
+    var atThr = netAfterTaxAndNhis(thr, spouseWon, propertyMonthly);
+    if (atThr.net >= targetNet) {
+      // ① 문턱 이하 구간(건보료 0): 정수 이분탐색으로 조건을 만족하는 가장 작은 세전 배당(원)
+      var lo0 = 0, hi0 = thr;
+      while (lo0 < hi0) {
+        var mid0 = Math.floor((lo0 + hi0) / 2);
+        if (netAfterTaxAndNhis(mid0, spouseWon, propertyMonthly).net >= targetNet) hi0 = mid0; else lo0 = mid0 + 1;
+      }
+      var g0 = lo0;
+      var r0 = netAfterTaxAndNhis(g0, spouseWon, propertyMonthly);
+      return { gross: g0, tax: r0.tax, nhis: r0.nhis, net: r0.net };
+    }
+    // ② 문턱 초과 구간: 순수령은 세전에 대해 단조증가(세율 < 100%, 건보료 고정률·상한)
+    var lo = thr + 1, hi = Math.max(thr + 1, Math.ceil(targetNet * 2));
+    var guard = 0;
+    while (netAfterTaxAndNhis(hi, spouseWon, propertyMonthly).net < targetNet && guard < 80) { hi *= 2; guard++; }
+    // 정수 이분탐색으로 조건을 만족하는 가장 작은 정수 해를 찾는다
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (netAfterTaxAndNhis(mid, spouseWon, propertyMonthly).net >= targetNet) hi = mid; else lo = mid + 1;
+    }
+    var g = lo;
+    var rr = netAfterTaxAndNhis(g, spouseWon, propertyMonthly);
+    return { gross: g, tax: rr.tax, nhis: rr.nhis, net: rr.net };
+  }
+
   function buildResult() {
     var st = state;
+    var taxOn = st.taxMode !== "off";
     var annualLiving = st.living * 10000 * 12; // 원
     var propertyTaxBase = st.propMode === "property" ? st.propertyBase : 0;
     var prop = calcProperty(propertyTaxBase);
     var spouseWon = st.household === "couple" ? st.spouseIncome * 10000 : 0;
 
-    var finIncome = 0;
+    var finIncome = 0;   // 은퇴 후 연 금융소득(세전) — 건보료·종합과세 기준
     var nhis = null;
+    var tax = calcDividendTax(0);
+    var netAfter = 0;    // 세금·건보료 차감 후 실제로 쓸 수 있는 연 금액(필요 배당 기준)
+    var directNet = null; // 직접 입력 모드에서 입력한 세전 금융소득의 세후·건보 후 연 금액
+    var annualNeed = 0;  // 필요 연 인출액(세전 배당)
     if (st.incomeMode === "direct") {
-      finIncome = st.finIncome * 10000 + spouseWon;
+      var directOwn = st.finIncome * 10000;
+      finIncome = directOwn + spouseWon;
       nhis = calcNhis(finIncome, prop.monthly);
+      if (taxOn) {
+        tax = calcDividendTax(directOwn);
+        annualNeed = annualLiving + nhis.annual + tax.taxTotal;
+        netAfter = annualNeed - tax.taxTotal - nhis.annual;
+        directNet = directOwn - tax.taxTotal - nhis.annual;
+      } else {
+        netAfter = annualLiving;
+        directNet = directOwn - nhis.annual;
+        annualNeed = annualLiving + nhis.annual;
+      }
+    } else if (taxOn) {
+      // 기본: 세후·건보 후 순수령 ≥ 목표 연 생활비가 되는 최소 세전 배당을 이분탐색으로 구함
+      var solved = solveGrossDividend(annualLiving, spouseWon, prop.monthly);
+      finIncome = solved.gross + spouseWon;
+      nhis = solved.nhis;
+      tax = solved.tax;
+      netAfter = solved.net;
+      annualNeed = solved.gross;
     } else {
-      // 자동 추정: 연 금융소득 = 연 생활비 + 연 건보료 (고정점 반복)
+      // 세금 미반영(비교용, 기존 방식): 연 금융소득 = 연 생활비 + 연 건보료 (고정점 반복)
       var ownWithdraw = annualLiving;
       for (var i = 0; i < 100; i++) {
         var total = ownWithdraw + spouseWon;
@@ -1280,9 +1462,10 @@
       }
       finIncome = ownWithdraw + spouseWon;
       nhis = calcNhis(finIncome, prop.monthly);
+      netAfter = annualLiving;
+      annualNeed = annualLiving + nhis.annual;
     }
 
-    var annualNeed = annualLiving + nhis.annual;
     var swr = st.swrPct / 100;
     var annualPension = st.pension * 10000 * 12;
 
@@ -1372,6 +1555,10 @@
       annualLiving: annualLiving,
       annualNeed: annualNeed,
       finIncome: finIncome,
+      taxOn: taxOn,
+      tax: tax,
+      netAfter: netAfter,
+      directNet: directNet,
       property: prop,
       nhis: nhis,
       swr: swr,
@@ -1401,6 +1588,13 @@
   var swrInput = $("swrInput"), swrRange = $("swrRange"), swrLabel = $("swrLabel");
   var swrFieldLabel = $("swrFieldLabel"), swrHint = $("swrHint");
   var rateModeSeg = $("rateModeSeg"), incomeModeSeg = $("incomeModeSeg"), householdSeg = $("householdSeg"), propModeSeg = $("propModeSeg");
+  var taxModeSeg = $("taxModeSeg"), taxModeLabel = $("taxModeLabel"), taxModeHint = $("taxModeHint");
+  var taxBadge = $("taxBadge"), taxStrip = $("taxStrip");
+  var grossNeedVal = $("grossNeedVal"), grossNeedSub = $("grossNeedSub");
+  var taxTotalVal = $("taxTotalVal"), taxTotalSub = $("taxTotalSub");
+  var netAfterVal = $("netAfterVal"), netAfterSub = $("netAfterSub");
+  var netMonthlyVal = $("netMonthlyVal"), netMonthlySub = $("netMonthlySub");
+  var warnTitle = $("warnTitle"), warnMain = $("warnMain"), warnSub = $("warnSub");
   var autoIncomeWrap = $("autoIncomeWrap"), autoIncomeVal = $("autoIncomeVal"), autoIncomeHint = $("autoIncomeHint");
   var directIncomeWrap = $("directIncomeWrap"), finIncomeInput = $("finIncomeInput"), finIncomeRange = $("finIncomeRange"), finIncomeChips = $("finIncomeChips");
   var spouseWrap = $("spouseWrap"), spouseInput = $("spouseInput"), spouseLabel = $("spouseLabel");
@@ -1523,6 +1717,7 @@
     }
   }
   bindSeg(rateModeSeg, "data-mode", "rateMode");
+  bindSeg(taxModeSeg, "data-tax", "taxMode");
   bindSeg(incomeModeSeg, "data-mode", "incomeMode");
   bindSeg(householdSeg, "data-household", "household");
   bindSeg(propModeSeg, "data-prop", "propMode");
@@ -1571,6 +1766,7 @@
     markActive(document.querySelectorAll("#pensionChips .chip"), function (b) { return Math.abs(Number(b.getAttribute("data-val")) - st.pension) < 0.001; });
 
     markActive(rateModeSeg.querySelectorAll("button"), function (b) { return b.getAttribute("data-mode") === st.rateMode; });
+    markActive(taxModeSeg.querySelectorAll("button"), function (b) { return b.getAttribute("data-tax") === st.taxMode; });
     markActive(incomeModeSeg.querySelectorAll("button"), function (b) { return b.getAttribute("data-mode") === st.incomeMode; });
     markActive(householdSeg.querySelectorAll("button"), function (b) { return b.getAttribute("data-household") === st.household; });
     markActive(propModeSeg.querySelectorAll("button"), function (b) { return b.getAttribute("data-prop") === st.propMode; });
@@ -1582,6 +1778,15 @@
       : "<strong>안전 인출률</strong>은 은퇴 자산에서 매년 꺼내 쓰는 비율이에요. 기본 4.0%는 30년 이상 자산을 유지하는 전통적인 기준이고, 낮출수록 필요한 자산은 늘지만 안전해져요.";
     modePill.textContent = isYield ? "배당수익률 기준" : "안전 인출률 기준";
     resultPill.textContent = (isYield ? "배당수익률 " : "실질수익률 ") + fmtPct(st.retPct, 1);
+
+    var taxOn = st.taxMode !== "off";
+    taxModeLabel.textContent = taxOn ? "반영 · 15.4% + 종합과세" : "미반영 (비교용)";
+    taxModeHint.innerHTML = taxOn
+      ? "배당을 세전으로 받아 <strong>원천징수 15.4%</strong>(소득세 14% + 지방소득세 1.4%), 금융소득 <strong>2,000만 원 초과 종합과세</strong>(비교과세), 퇴직 후 지역 건보료까지 빼고도 목표 생활비가 남는 <strong>최소 세전 배당</strong>을 찾아 필요 자산을 계산해요. 배당 유형은 '이자·국내ETF 등'(가산 없음), 연봉 0원, 기본 소득공제 150만 원 기준이에요."
+      : "<strong>※ 배당세 미반영 (비교용)</strong> — 15.4% 원천징수와 종합소득세를 빼지 않고 (생활비 + 건보료) ÷ 인출률로 계산해요. 세금 반영 모드와 비교해 보세요.";
+    taxBadge.textContent = taxOn ? "배당세 반영" : "※ 배당세 미반영";
+    taxBadge.className = "tax-badge" + (taxOn ? "" : " off");
+    taxStrip.hidden = !taxOn;
 
     incomeModeLabel.textContent = st.incomeMode === "auto" ? "자동 추정" : "직접 입력";
     autoIncomeWrap.style.display = st.incomeMode === "auto" ? "block" : "none";
@@ -1597,12 +1802,23 @@
     var fire = res.fireNumber;
     var mainProj = res.mainProj;
     var swrPct = st.swrPct;
+    var tax = res.tax;
+    var taxTotal = tax.taxTotal;
+    var netAfterTax = res.annualNeed - taxTotal;               // 세금만 뺀 세후 실수령(연)
+    var netAfterAll = res.annualNeed - taxTotal - nhis.annual; // 세금·건보료를 뺀 순수령(연)
+    var netAfterAllMonthly = Math.round(netAfterAll / 12);
 
     autoIncomeVal.textContent = fmtMan(res.finIncome / 10000) + " / 년";
     if (st.incomeMode === "auto") {
-      autoIncomeHint.innerHTML = st.household === "couple" && res.spouseWon > 0
-        ? "은퇴 첫 해에 필요한 연 인출액(생활비 + 건보료)에 <strong>배우자 금융소득 " + fmtMan(res.spouseWon / 10000) + "</strong>을 더해 추정했어요."
-        : "은퇴 첫 해에 필요한 연 인출액(생활비 + 건보료)을 금융소득으로 봐요. 건보료가 늘면 인출액도 함께 늘어나는 구조를 자동으로 반영합니다.";
+      if (res.taxOn) {
+        autoIncomeHint.innerHTML = st.household === "couple" && res.spouseWon > 0
+          ? "배당세(15.4% 원천징수 + 2,000만 원 초과 종합과세)와 건보료를 뺀 금액이 목표 생활비가 되는 최소 세전 배당에 <strong>배우자 금융소득 " + fmtMan(res.spouseWon / 10000) + "</strong>을 더해 금융소득으로 봐요."
+          : "배당세(15.4% 원천징수 + 2,000만 원 초과 종합과세)와 건보료를 뺀 금액이 목표 생활비 이상이 되는 <strong>최소 세전 배당</strong>을 금융소득으로 봐요. 세금·건보료가 늘면 필요한 세전 배당도 함께 늘어나요.";
+      } else {
+        autoIncomeHint.innerHTML = st.household === "couple" && res.spouseWon > 0
+          ? "은퇴 첫 해에 필요한 연 인출액(생활비 + 건보료)에 <strong>배우자 금융소득 " + fmtMan(res.spouseWon / 10000) + "</strong>을 더해 추정했어요."
+          : "은퇴 첫 해에 필요한 연 인출액(생활비 + 건보료)을 금융소득으로 봐요. 건보료가 늘면 인출액도 함께 늘어나는 구조를 자동으로 반영합니다.";
+      }
     }
 
     // ---- ② 결과 ----
@@ -1618,7 +1834,8 @@
     }
     fireNumberEl.textContent = fmtMan(fire / 10000);
 
-    var fireSub = "연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + (isYield ? "배당수익률 " : "인출률 ") + fmtPct(swrPct, 1);
+    var fireSub = (taxOn ? "세전 필요 배당 " : "연 필요 인출액 ") + fmtMan(res.annualNeed / 10000) + " ÷ " + (isYield ? "배당수익률 " : "인출률 ") + fmtPct(swrPct, 1);
+    if (taxOn) fireSub += " · 세후·건보 후 월 " + fmtWon(netAfterAllMonthly);
     if (res.annualPension > 0) fireSub += " (국민연금 반영)";
     // heroSub: 희망 나이 비교
     if (!reached) {
@@ -1675,10 +1892,39 @@
     progressNow.textContent = "현재 " + fmtMan(st.assets);
     progressPct.textContent = "목표 " + fmtMan(fire / 10000) + " · " + Math.min(9999, pct).toFixed(1) + "%";
 
+    // 세금·세후 실수령 스트립 (세금 반영 모드)
+    if (taxOn) {
+      grossNeedVal.textContent = fmtMan(res.annualNeed / 10000);
+      grossNeedSub.textContent = st.incomeMode === "direct"
+        ? "직접 입력 소득 기준"
+        : ("세후·건보 후 ≥ 월 " + fmtMan(st.living));
+      taxTotalVal.textContent = fmtMan(taxTotal / 10000);
+      taxTotalSub.textContent = tax.addTax > 1
+        ? ("원천 " + fmtWon(tax.wht) + " + 종합 " + fmtWon(tax.addTax))
+        : ("원천 15.4% " + fmtWon(taxTotal) + " · 추가 종합과세 0원");
+      netAfterVal.textContent = fmtMan(netAfterTax / 10000);
+      netAfterSub.textContent = "생활비 + 건보료 " + fmtMan((res.annualLiving + nhis.annual) / 10000) + " 이상";
+      netMonthlyVal.textContent = fmtWon(netAfterAllMonthly);
+      netMonthlySub.textContent = "목표 월 생활비 " + fmtMan(st.living) + " 대비 " + (netAfterAllMonthly >= Math.round(res.annualLiving / 12) ? "충족" : "부족");
+    }
+
     // 2,000만 원 경고 배너 및 계산기 링크
     var over20 = res.finIncome > RATES.finThreshold;
     limitWarn.hidden = !over20;
-    if (over20) warnFinIncome.textContent = fmtMan(res.finIncome / 10000);
+    if (over20) {
+      warnFinIncome.textContent = fmtMan(res.finIncome / 10000);
+      if (taxOn) {
+        warnTitle.textContent = "⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 반영됨" + (tax.addTax > 1
+          ? " (추가 세금 " + (tax.addTax >= 100000 ? fmtMan(tax.addTax / 10000) : fmtWon(tax.addTax)) + ")"
+          : " (추가 세금 0원)");
+        warnMain.innerHTML = "비교과세(A안 종합합산 vs B안 14% 분리과세) 결과 <strong>" + (tax.appliedPlan === "A" ? "A안" : "B안") + "</strong>이 적용되어 추가 종합소득세는 <strong>" + fmtWon(tax.addTax) + "</strong>이고, 원천징수 15.4%·지역 건보료와 함께 필요 자산에 모두 반영했어요.";
+        warnSub.innerHTML = "배당 유형은 '이자·국내ETF 등'(가산 없음), 연봉 0원(지역가입자), 기본 소득공제 150만 원 기준이에요. 배당소득세 계산은 배당·세금 계산기와 같은 공식을 씁니다.";
+      } else {
+        warnTitle.textContent = "⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 + 지역 건보료 주의";
+        warnMain.innerHTML = "초과분에는 6~45% 종합소득세가 붙고, 지역가입자는 금융소득 전액이 건강보험료에 반영돼요.";
+        warnSub.textContent = "이 계산기의 필요 자산에는 종합소득세를 반영하지 않았어요. 정확한 세금·건보료를 바로 확인해 보세요.";
+      }
+    }
     var linkQ = "./index.html?div=" + round(res.finIncome / 10000, 4) +
       "&from=fire&need=" + Math.round(fire / 10000) +
       "&age=" + round(reached ? mainProj.retireAge : MAX_AGE, 2) +
@@ -1688,30 +1934,49 @@
     warnLink.setAttribute("href", linkQ);
     calcLink.style.display = over20 ? "none" : "flex";
 
-    resultNote.textContent = over20
-      ? "연 금융소득이 2,000만 원을 넘어 종합소득세 대상이에요. 위 버튼으로 세금까지 반영한 정확한 금액을 확인해 보세요."
-      : "필요 자산은 연 생활비(세후)와 퇴직 후 예상 지역 건보료를 인출률로 나눈 금액이에요. 종합소득세는 반영하지 않았습니다.";
+    if (taxOn) {
+      resultNote.textContent = over20
+        ? "연 금융소득이 2,000만 원을 넘어 비교과세(종합과세) 대상이에요. 필요 자산은 세금·건보료를 뺀 세후 실수령이 목표 생활비 이상이 되는 최소 세전 배당 기준으로 계산했어요."
+        : "필요 자산은 원천징수 15.4%와 퇴직 후 예상 지역 건보료를 빼고도 목표 생활비가 남는 최소 세전 배당을 인출률로 나눈 금액이에요.";
+    } else {
+      resultNote.textContent = over20
+        ? "연 금융소득이 2,000만 원을 넘어 종합소득세 대상이에요. 위 버튼으로 세금까지 반영한 정확한 금액을 확인해 보세요."
+        : "※ 배당세 미반영: 필요 자산은 연 생활비(세후)와 퇴직 후 예상 지역 건보료를 인출률로 나눈 금액이에요. 종합소득세는 반영하지 않았습니다.";
+    }
 
     // 계산 과정
     var sourceText = st.incomeMode === "auto"
-      ? "은퇴 첫 해 연 인출액(생활비 + 건보료) 기준 자동 추정"
+      ? (taxOn ? "세후·건보 후 목표 생활비를 채우는 최소 세전 배당(이분탐색)" : "은퇴 첫 해 연 인출액(생활비 + 건보료) 기준 자동 추정")
       : "직접 입력";
     if (st.household === "couple" && res.spouseWon > 0) sourceText += " + 배우자 금융소득 " + fmtMan(res.spouseWon / 10000);
     var steps = "";
-    steps += "<p><strong>1. 목표 연생활비 (세후)</strong><br>월 " + fmtMan(st.living) + " × 12개월 = <strong>" + fmtMan(res.annualLiving / 10000) + "</strong></p>";
-    steps += "<p><strong>2. 연 금융소득</strong><br>" + fmtMan(res.finIncome / 10000) + " (" + sourceText + ")</p>";
-    steps += "<p><strong>3. 퇴직 후 지역 건보료 (2026년)</strong><br>" +
-      (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
-      " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
-    steps += "<p><strong>4. 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = <strong>" + fmtMan(fire / 10000) + "</strong>";
+    var stepNo = 1;
+    steps += "<p><strong>" + (stepNo++) + ". 목표 연생활비 (세후)</strong><br>월 " + fmtMan(st.living) + " × 12개월 = <strong>" + fmtMan(res.annualLiving / 10000) + "</strong></p>";
+    if (taxOn) {
+      steps += "<p><strong>" + (stepNo++) + ". 배당소득세 (원천징수 15.4% + 종합과세)</strong><br>세전 배당 " + fmtMan(tax.div / 10000) + " × 15.4% 원천징수 = <strong>" + fmtWon(tax.wht) + "</strong><br>" +
+        (tax.finOver > 0
+          ? ("2,000만 원 초과분 " + fmtMan(tax.finOver / 10000) + " 비교과세: A안(종합합산) " + fmtWon(tax.planA) + " vs B안(전액 14% 분리) " + fmtWon(tax.planB) + " → <strong>" + (tax.appliedPlan === "A" ? "A안" : "B안") + "</strong> 적용 · " + (tax.addTax > 1 ? ("추가 종합소득세 <strong>" + fmtWon(tax.addTax) + "</strong>") : ("추가 종합소득세 없음" + (taxTotal !== tax.wht ? " (원 단위 반올림 차이 " + fmtWon(taxTotal - tax.wht) + ")" : ""))))
+          : "2,000만 원 이하 → 종합과세 없음 (추가 종합소득세 0원)") + "</p>";
+      steps += "<p><strong>" + (stepNo++) + ". 퇴직 후 지역 건보료 (2026년)</strong><br>" +
+        (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
+        " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
+      steps += "<p><strong>" + (stepNo++) + ". 세후·건보 후 실수령 확인</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " − 배당소득세 " + fmtWon(taxTotal) + " − 건보료 " + fmtWon(nhis.annual) + " = <strong>" + fmtMan(netAfterAll / 10000) + "</strong> (월 " + fmtWon(netAfterAllMonthly) + ", 목표 월 " + fmtMan(st.living) + ")</p>";
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = <strong>" + fmtMan(fire / 10000) + "</strong>";
+    } else {
+      steps += "<p><strong>" + (stepNo++) + ". 연 금융소득</strong><br>" + fmtMan(res.finIncome / 10000) + " (" + sourceText + ")</p>";
+      steps += "<p><strong>" + (stepNo++) + ". 퇴직 후 지역 건보료 (2026년)</strong><br>" +
+        (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
+        " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = <strong>" + fmtMan(fire / 10000) + "</strong>";
+    }
     if (res.annualPension > 0) steps += "<br>국민연금 월 " + fmtMan(st.pension) + "(65세 이후) 현재가치 반영";
     steps += "</p>";
-    steps += "<p><strong>5. 은퇴 가능 시점</strong><br>" +
+    steps += "<p><strong>" + (stepNo++) + ". 은퇴 가능 시점</strong><br>" +
       (reached
         ? ("현재 " + fmtMan(st.assets) + " + 월 " + fmtMan(st.monthly) + " × 실질수익률 " + fmtPct(st.retPct, 1) + " 월복리 → " + fmtMonthsPeriod(mainProj.retireMonth) + " 뒤 (" + fmtAge(mainProj.retireAge) + ") 도달")
         : "90세까지 필요 자산에 도달하지 않아요") + "</p>";
     if (res.targetMonthlyNeed !== null) {
-      steps += "<p><strong>6. 희망 은퇴 나이(" + res.targetAge + "세)까지 필요 월 저축</strong><br>월 <strong>" + fmtMan(res.targetMonthlyNeed / 10000) + "</strong> (현재 월 저축 " + fmtMan(st.monthly) + ")</p>";
+      steps += "<p><strong>" + (stepNo++) + ". 희망 은퇴 나이(" + res.targetAge + "세)까지 필요 월 저축</strong><br>월 <strong>" + fmtMan(res.targetMonthlyNeed / 10000) + "</strong> (현재 월 저축 " + fmtMan(st.monthly) + ")</p>";
     }
     calcBody.innerHTML = steps;
 
@@ -1758,6 +2023,14 @@
     if (st.pension > 0) {
       extras.push("국민연금 월 " + fmtMan(st.pension) + "은 필요 자산 계산에만 반영했고, 지역 건보료의 연금소득(50% 반영)은 단순화를 위해 제외했어요.");
     }
+    if (taxOn) {
+      extras.push("배당소득세 " + fmtWon(taxTotal) + " — 원천징수 15.4% " + fmtWon(tax.wht) + (tax.finOver > 0 ? (", 2,000만 원 초과분 종합과세 비교과세 " + (tax.appliedPlan === "A" ? "A안" : "B안") + " 적용 → " + (tax.addTax > 1 ? ("추가 종합소득세 " + fmtWon(tax.addTax)) : "추가 종합소득세 없음")) : ", 2,000만 원 이하라 추가 종합소득세 0원") + " (연봉 0원 · '이자·국내ETF 등' · 기본 소득공제 150만 원 기준).");
+    }
+    if (st.incomeMode === "direct" && res.directNet !== null) {
+      var directMonthlyNet = Math.round(res.directNet / 12);
+      var directShort = Math.round(res.annualLiving / 12) - directMonthlyNet;
+      extras.push("직접 입력한 세전 금융소득 " + fmtMan(st.finIncome) + " 기준: 세금·건보료 차감 후 월 " + fmtWon(directMonthlyNet) + "으로 목표 월 생활비 " + fmtMan(st.living) + (directShort > 0 ? ("보다 월 " + fmtWon(directShort) + " 부족해요.") : "보다 여유가 있어요."));
+    }
     nhisExtraNote.hidden = extras.length === 0;
     nhisExtraNote.className = "nhis-note" + (nhis.isCapped ? " warn" : "");
     nhisExtraNote.innerHTML = extras.join("<br>");
@@ -1803,7 +2076,9 @@
 
     // ---- 차트 ----
     chartBadge.textContent = SCENARIO_RATES.map(function (v) { return v + "%"; }).join(" · ");
-    chartNote.textContent = "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. 세로축은 자산 차이를 한눈에 보려고 로그 눈금으로 표시했어요.";
+    chartNote.textContent = (taxOn
+      ? "은퇴 후에는 매달 (세전 필요 배당 − 65세 이후 국민연금)만큼 인출해 배당소득세·건보료를 내고 생활비로 쓴다고 가정했어요. "
+      : "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. ") + "세로축은 자산 차이를 한눈에 보려고 로그 눈금으로 표시했어요.";
 
     window.__fire = {
       state: (function () { var o = {}; for (var k in state) o[k] = state[k]; return o; })(),
@@ -1811,6 +2086,19 @@
         var out = {
           annualLiving: res.annualLiving,
           annualNeed: res.annualNeed,
+          taxMode: res.taxOn ? "on" : "off",
+          taxOn: res.taxOn,
+          grossDividendWon: res.annualNeed,
+          taxWhtWon: tax.wht,
+          taxAddWon: tax.addTax,
+          taxTotalWon: tax.taxTotal,
+          taxPlan: tax.appliedPlan,
+          taxPlanA: tax.planA,
+          taxPlanB: tax.planB,
+          netAfterTaxWon: netAfterTax,
+          netAfterAllWon: netAfterAll,
+          netMonthlyWon: netAfterAllMonthly,
+          directNetWon: res.directNet,
           finIncomeWon: res.finIncome,
           nhisAnnual: nhis.annual,
           nhisMonthly: round(nhis.totalMonthly, 2),
@@ -2162,9 +2450,9 @@
   render();
 })();
 </script>
-<script src="./range-guard.js?v=14"></script>
-<script src="./pwa-banner.js?v=14" defer></script>
-<script src="./nav-drawer.js?v=14" defer></script>
+<script src="./range-guard.js?v=15"></script>
+<script src="./pwa-banner.js?v=15" defer></script>
+<script src="./nav-drawer.js?v=15" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

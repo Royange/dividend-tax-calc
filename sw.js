@@ -7,7 +7,7 @@
  *  - 오프라인이거나 네트워크가 실패했을 때만 캐시를 반환합니다.
  *  - 외부 도메인(GA4, Cloudflare Worker 등)과 GET 외 요청은 가로채지 않고 그대로 통과시킵니다.
  */
-const CACHE_NAME = 'ronyanglab-shell-v14';
+const CACHE_NAME = 'ronyanglab-shell-v15';
 const OFFLINE_FALLBACK = './index.html';
 const PRECACHE_URLS = [
   './home.html',
@@ -24,10 +24,10 @@ const PRECACHE_URLS = [
   './cases.html',
   './about.html',
   './privacy.html',
-  // HTML의 <script src="...?v=14"> 요청 URL과 같은 문자열이어야 오프라인에서도 caches.match(req)로 잡힙니다.
-  './range-guard.js?v=14',
-  './pwa-banner.js?v=14',
-  './nav-drawer.js?v=14',
+  // HTML의 <script src="...?v=15"> 요청 URL과 같은 문자열이어야 오프라인에서도 caches.match(req)로 잡힙니다.
+  './range-guard.js?v=15',
+  './pwa-banner.js?v=15',
+  './nav-drawer.js?v=15',
   './manifest.webmanifest',
   './icons/ronyangi-logo.png',
   './icons/icon-192.png',

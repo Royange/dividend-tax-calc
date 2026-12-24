@@ -29,7 +29,29 @@
   var BTN_ID = "rlNavBtn";
   var DRAWER_ID = "rlNavDrawer";
   var BACKDROP_ID = "rlNavBackdrop";
-  var ICON_SRC = "./icons/ronyangi-logo.png";
+
+  // 이 스크립트가 /dividend-tax-calc/nav-drawer.js 처럼 하위 경로에서 로드되어도
+  // 도메인 루트(/) 페이지에서 링크·아이콘이 깨지지 않도록 스크립트 경로 기준 베이스를 쓴다.
+  function detectBasePath() {
+    var ss = document.getElementsByTagName("script");
+    for (var i = ss.length - 1; i >= 0; i--) {
+      var src = ss[i].src || "";
+      if (!/nav-drawer\.js(\?|#|$)/.test(src)) continue;
+      try {
+        var u = new URL(src, window.location.href);
+        if (u.protocol === "http:" || u.protocol === "https:") {
+          return u.pathname.replace(/nav-drawer\.js$/, "");
+        }
+        return u.href.replace(/nav-drawer\.js(\?.*)?$/, "");
+      } catch (e) {}
+    }
+    return "./";
+  }
+  var BASE = detectBasePath();
+  function resolveHref(h) {
+    return (typeof h === "string" && h.indexOf("./") === 0) ? (BASE + h.slice(2)) : h;
+  }
+  var ICON_SRC = BASE + "icons/ronyangi-logo.png";
 
   var SECTIONS = [
     {
@@ -205,7 +227,10 @@
   function currentFile() {
     var p = (window.location.pathname || "").split("?")[0].split("#")[0].toLowerCase();
     var seg = p.substring(p.lastIndexOf("/") + 1);
-    if (!seg || seg.indexOf(".") === -1) return "index.html";
+    if (!seg || seg.indexOf(".") === -1) {
+      // 도메인 루트(/)는 home.html 대시보드를 그대로 보여 주므로 '홈'을 현재 페이지로 표시
+      return p === "/" ? "home.html" : "index.html";
+    }
     return seg;
   }
 
@@ -270,7 +295,7 @@
         var item = SECTIONS[s].items[i];
         var a = document.createElement("a");
         a.className = "rl-nav-link" + (item[2] === "home.html" ? " rl-nav-home" : "");
-        a.href = item[1];
+        a.href = resolveHref(item[1]);
         a.textContent = item[0];
         a.setAttribute("data-file", item[2]);
         if (item[3] === "ext") {
@@ -409,7 +434,7 @@
 
     var home = document.createElement("a");
     home.className = "rl-brand-home";
-    home.href = "./home.html";
+    home.href = resolveHref("./home.html");
     home.setAttribute("aria-label", "로냥랩 배당 연구소 홈으로");
 
     var logo = document.createElement("img");
