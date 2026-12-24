@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=19" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=19" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -271,6 +271,32 @@
   }
   .link-tile:active { transform: scale(0.98); background: var(--accent-soft); }
   .link-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sync-lead {
+    margin: 2px 0 10px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all;
+  }
+  .sync-all-btn {
+    width: 100%; min-height: 44px; margin: 0 0 10px; padding: 10px 14px;
+    border: 1px solid #36593f; border-radius: 12px;
+    background: var(--good); color: var(--on-accent);
+    font: inherit; font-size: 13.5px; font-weight: 800; line-height: 1.35;
+    cursor: pointer; word-break: keep-all;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sync-all-btn:active { transform: scale(0.99); filter: brightness(0.95); }
+  .sync-all-btn:focus-visible { outline: 2px solid var(--good); outline-offset: 2px; }
+  .sync-all-btn:disabled { opacity: 0.55; cursor: default; }
+  .sync-all-status {
+    margin: 0 0 10px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid #bfd8c5; background: var(--good-soft); color: var(--good);
+    font-size: 12px; font-weight: 700; line-height: 1.55; word-break: keep-all;
+  }
+  .sync-all-status[hidden] { display: none; }
+  .sync-all-status .sync-msg { display: block; }
+  .sync-all-status .sync-time { display: block; margin-top: 2px; font-size: 11.5px; font-weight: 600; opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    .sync-all-btn { border-color: #9cc8a8; }
+    .sync-all-status { border-color: #3e6b4b; }
+  }
 
   /* ① 보유 종목 */
   .hold-row {
@@ -649,8 +675,14 @@
   <section class="card" aria-label="다른 탭으로 이어서 보기">
     <h2 class="card-title">
       <span>③ 다른 탭으로 이어서 보기</span>
-      <span class="type-pill">원클릭 연동</span>
+      <span class="type-pill">자동 연동</span>
     </h2>
+    <p class="sync-lead">각 탭을 누르면 지금 입력한 종목·금액이 자동 연동되어 바로 열려요.</p>
+    <button type="button" class="sync-all-btn" id="syncAllBtn">🔄 전체 탭 한 번에 연동하기</button>
+    <div class="sync-all-status" id="syncAllStatus" role="status" hidden>
+      <span class="sync-msg" id="syncAllMsg"></span>
+      <span class="sync-time" id="syncAllTime"></span>
+    </div>
     <div class="link-grid">
       <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio">배당 캘린더에서 보기 →<span>종목·수량·환율 그대로 1~12월 배당 달력</span></a>
       <a class="link-tile" id="linkCalc" href="./?from=portfolio">세금·건보료 계산기 →<span>예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
@@ -715,6 +747,7 @@
   var FIN_LIMIT = 20000000;  // 금융소득 종합과세 기준 2,000만 원
   var MAX_ROWS = 10;
   var PORTFOLIO_KEY = "rl_portfolio_v1";
+  var PORTFOLIO_SYNC_KEY = "rl_portfolio_sync_v1";
   var FX_MANUAL_KEY = "rl_portfolio_fx_manual_v1";
   var CAL_STORAGE_KEY = "divcal_state_v1";
   var SYMBOL_PATTERN = /^[A-Z0-9.\-^]{1,15}$/;
@@ -942,6 +975,10 @@
     linkGoal: document.getElementById("linkGoal"),
     linkFire: document.getElementById("linkFire"),
     linkHint: document.getElementById("linkHint"),
+    syncAllBtn: document.getElementById("syncAllBtn"),
+    syncAllStatus: document.getElementById("syncAllStatus"),
+    syncAllMsg: document.getElementById("syncAllMsg"),
+    syncAllTime: document.getElementById("syncAllTime"),
     copyJsonBtn: document.getElementById("copyJsonBtn"),
     restoreBtn: document.getElementById("restoreBtn"),
     restoreBox: document.getElementById("restoreBox"),
@@ -1380,6 +1417,54 @@
       }
       el.statusEl.hidden = false;
     }
+  }
+
+  /* ================================================================
+   * 전체 탭 한 번에 연동 (rl_portfolio_sync_v1 타임스탬프)
+   *   각 탭은 처음 열릴 때 이 타임스탬프가 자기 마지막 적용 시각보다
+   *   새것이면(1회) 자기 포트폴리오 연동 로직을 자동 실행하고
+   *   적용 시각(rl_portfolio_sync_applied_<탭>_v1)을 기록해요.
+   *   → 그 뒤 탭에서 직접 수정한 값은 다시 덮어쓰지 않아요.
+   * ================================================================ */
+  function readSyncAt() {
+    try { return Number(localStorage.getItem(PORTFOLIO_SYNC_KEY)) || 0; } catch (e) { return 0; }
+  }
+
+  function fmtSyncTime(ts) {
+    if (!ts) return "";
+    var diff = Math.max(0, Date.now() - ts);
+    var min = Math.floor(diff / 60000);
+    if (min < 1) return "방금 전";
+    if (min < 60) return min + "분 전";
+    var hr = Math.floor(min / 60);
+    if (hr < 24) return hr + "시간 전";
+    var day = Math.floor(hr / 24);
+    if (day < 7) return day + "일 전";
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+  }
+
+  function renderSyncTime() {
+    var at = readSyncAt();
+    if (els.syncAllTime) els.syncAllTime.textContent = at > 0 ? "마지막 전체 연동: " + fmtSyncTime(at) : "";
+  }
+
+  function renderSyncStatus(justSynced) {
+    if (!els.syncAllStatus) return;
+    var at = readSyncAt();
+    if (!at) { els.syncAllStatus.hidden = true; return; }
+    els.syncAllMsg.textContent = justSynced
+      ? "✅ 7개 탭 전체에 내 포트폴리오가 연동됐어요! 이제 상단 탭에서 바로 이동하셔도 돼요."
+      : "✅ 7개 탭 전체 자동 연동이 설정돼 있어요.";
+    renderSyncTime();
+    els.syncAllStatus.hidden = false;
+  }
+
+  function syncAllTabs() {
+    if (lastSummary) saveState(); // 최신 평가액·연 배당·수익률까지 함께 저장
+    var now = Date.now();
+    try { localStorage.setItem(PORTFOLIO_SYNC_KEY, String(now)); } catch (e) {}
+    renderSyncStatus(true);
   }
 
   /* ================================================================
@@ -2060,6 +2145,7 @@
    * 이벤트 바인딩 · 초기화
    * ================================================================ */
   function bindStaticEvents() {
+    if (els.syncAllBtn) els.syncAllBtn.addEventListener("click", syncAllTabs);
     // 종목 추가
     els.addRowBtn.addEventListener("click", function () {
       if (state.items.length >= MAX_ROWS) return;
@@ -2158,6 +2244,9 @@
 
     if (!state.fxManual) fetchFx();
     refreshNow();
+
+    renderSyncStatus(false);
+    setInterval(function () { if (els.syncAllStatus && !els.syncAllStatus.hidden) renderSyncTime(); }, 30000);
   }
 
   // 자동 검증·디버깅용 훅 (화면 동작에는 영향 없음)
@@ -2193,9 +2282,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=19"></script>
-<script src="./pwa-banner.js?v=19" defer></script>
-<script src="./nav-drawer.js?v=19" defer></script>
+<script src="./range-guard.js?v=20"></script>
+<script src="./pwa-banner.js?v=20" defer></script>
+<script src="./nav-drawer.js?v=20" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
