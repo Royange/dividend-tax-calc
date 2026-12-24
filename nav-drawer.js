@@ -5,7 +5,8 @@
  * 슬라이드되는 전체 메뉴 드로어를 엽니다.
  *  - 상단 .top-tabs 는 핵심 5개 탭(홈/세금·건보료/ETF 랭킹/계좌 배분/내 포트폴리오)으로
  *    다이어트한 상태를 전제로, 5개 탭이 한 줄에 나란히 채워지도록 스타일을 정돈합니다.
- *  - 전체 14개 도구·가이드는 드로어에 홈 / 계산·분석 도구 / 랭킹·가이드 3묶음으로 제공합니다.
+ *  - 전체 14개 도구·가이드는 드로어에 홈 / 계산·분석 도구 / 랭킹·가이드 3묶음으로 제공하고,
+ *    랭킹·가이드 묶음 끝에 공식 네이버 카페(외부 링크)를 둡니다.
  *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
@@ -52,7 +53,8 @@
         ["계산 원리 · FAQ", "./guide.html", "guide.html"],
         ["한도표 · 사례집", "./cases.html", "cases.html"],
         ["사이트 소개 · 면책", "./about.html", "about.html"],
-        ["개인정보처리방침", "./privacy.html", "privacy.html"]
+        ["개인정보처리방침", "./privacy.html", "privacy.html"],
+        ["네이버 카페 (커뮤니티)", "https://cafe.naver.com/ronyanglab", "cafe", "ext"]
       ]
     }
   ];
@@ -148,6 +150,8 @@
     ".rl-nav-link[aria-current=\"page\"],.rl-nav-link.is-current{",
     "background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f);font-weight:800}",
     ".rl-nav-link.rl-nav-home{font-weight:800}",
+    ".rl-nav-link.rl-nav-ext::after{content:\"↗\";margin-left:6px;font-size:12px;",
+    "font-weight:700;color:var(--muted,#74665b)}",
     "/* 하단 PWA 버튼 */",
     ".rl-nav-foot{flex:0 0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));",
     "border-top:1px solid var(--line,#e8dfd1);box-sizing:border-box}",
@@ -258,6 +262,12 @@
         a.href = item[1];
         a.textContent = item[0];
         a.setAttribute("data-file", item[2]);
+        if (item[3] === "ext") {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.classList.add("rl-nav-ext");
+          a.setAttribute("aria-label", item[0] + " (새 창)");
+        }
         if (item[2] === cur) {
           a.setAttribute("aria-current", "page");
           a.classList.add("is-current");
