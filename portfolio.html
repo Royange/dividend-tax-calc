@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=26" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=26" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=27" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=27" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -246,6 +246,20 @@
   .limit-box.over .limit-msg { background: var(--bad-soft); color: var(--bad); }
   .limit-msg a { text-decoration: underline; }
 
+  /* v27: ② 요약 — 계좌별 보유 요약 스트립 (절세계좌 보유분이 있을 때만) */
+  .acct-strip {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
+    margin: -2px 0 10px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg);
+    font-size: 12px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+    font-variant-numeric: tabular-nums;
+  }
+  .acct-strip-tag {
+    flex: 0 0 auto; padding: 1px 7px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .acct-strip .as-muted { color: var(--muted); font-weight: 600; }
+
   .load-error {
     margin-top: 10px; padding: 10px 12px; border-radius: 10px;
     background: var(--warn-soft); color: var(--warn);
@@ -335,6 +349,22 @@
   .hr-name {
     margin: 6px 2px 8px; font-size: 11.5px; color: var(--muted); line-height: 1.4;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  /* v27: 종목별 계좌 태그 (일반 / ISA / 연금저축 / IRP) */
+  .hr-acct { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; min-width: 0; }
+  .hr-acct-label { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--muted); }
+  .acct-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+  .acct-chip {
+    flex: 0 0 auto; min-height: 34px; padding: 5px 10px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .acct-chip:active { transform: scale(0.97); background: var(--accent-soft); color: var(--accent-ink); }
+  .acct-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .acct-chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
+  @media (prefers-color-scheme: dark) {
+    .acct-chip.active { color: #1c1714; }
   }
   .hr-mid { display: flex; align-items: center; gap: 6px; min-width: 0; }
   .hr-qty-label { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: var(--muted); padding-right: 2px; }
@@ -587,7 +617,7 @@
     <div id="holdingList" aria-label="보유 종목 목록"></div>
     <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
     <div class="holdings-foot">
-      <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. 최대 10종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
+      <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. 최대 10종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS) · 종목마다 <strong>계좌(일반·ISA·연금저축·IRP)</strong>를 골라 두면 계좌 배분 최적화에서 절세계좌 보유분을 리밸런싱에서 빼고 계산해요</p>
       <button id="resetBtn" class="link-btn" type="button">초기화 (샘플로 되돌리기)</button>
     </div>
 
@@ -646,6 +676,12 @@
       <div class="hero-label">현재 평가액 (원화 환산)</div>
       <div class="hero-num" id="heroValue">—</div>
       <div class="hero-sub" id="heroSub">보유 종목을 불러오는 중…</div>
+    </div>
+
+    <!-- v27: 계좌별 요약 — 절세계좌 보유분이 1개 이상일 때만 표시 -->
+    <div class="acct-strip" id="acctStrip" hidden aria-label="계좌별 보유 요약">
+      <span class="acct-strip-tag">계좌별</span>
+      <span id="acctStripText"></span>
     </div>
 
     <div class="kpi-grid">
@@ -713,6 +749,7 @@
       <p>· <strong>평가액</strong>: 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량(미국 종목은 원/달러 환율로 환산).</p>
       <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
       <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
+      <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
       <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1)에만 저장되며 서버로 보내지 않아요.</p>
     </div>
   </section>
@@ -784,6 +821,18 @@
     { symbol: "JEPI", name: "JPMorgan Equity Premium Income ETF", shares: 50 },
     { symbol: "O", name: "Realty Income Corporation", shares: 30 }
   ];
+  // v27: 종목별 계좌 태그 — 기본은 일반계좌, 알 수 없는 값·누락은 모두 general로 호환
+  var ACCT_KEYS = ["general", "isa", "pension", "irp"];
+  var ACCT_OPTS = [
+    { key: "general", label: "일반" },
+    { key: "isa", label: "ISA" },
+    { key: "pension", label: "연금저축" },
+    { key: "irp", label: "IRP" }
+  ];
+  function acctOf(raw) {
+    var s = String(raw == null ? "" : raw).trim().toLowerCase();
+    return (s === "isa" || s === "pension" || s === "irp") ? s : "general";
+  }
   var IS_DEMO = !/^https?:\/\//i.test(String(WORKER_BASE_URL || ""));
 
   /* ================================================================
@@ -824,10 +873,19 @@
   function fmtFx(v) {
     return Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 2 });
   }
+  function fmtManShort(n) {
+    var x = Math.round(Number(n) || 0);
+    if (x === 0) return "0원";
+    var man = Math.round(x / 10000);
+    if (man < 1) return fmtWonCompact(x);
+    return man.toLocaleString("ko-KR") + "만";
+  }
 
   /* ================================================================
    * 상태 · 저장 (공통 스키마: rl_portfolio_v1)
-   *   { updatedAt, fxRate, items: [{ symbol, name, shares, weight? }] }
+   *   { updatedAt, fxRate, items: [{ symbol, name, shares, weight?, acct }] }
+   *   v27: acct = "general" | "isa" | "pension" | "irp" (없거나 모르는 값이면 general)
+   *        + byAcct / generalValue / taxFreeValue 집계(선택, 다른 탭이 없어도 동작)
    * ================================================================ */
   function normalizeItem(raw) {
     var sym = String(raw && raw.symbol || "").trim().toUpperCase().slice(0, 15);
@@ -839,12 +897,12 @@
     shares = Math.min(Math.floor(shares), 99999999);
     var w = Number(raw && raw.weight);
     var weight = (isFinite(w) && w > 0 && w <= 100) ? Math.round(w * 100) / 100 : null;
-    return { symbol: sym, name: name, shares: shares, weight: weight };
+    return { symbol: sym, name: name, shares: shares, weight: weight, acct: acctOf(raw && raw.acct) };
   }
 
   function defaultState() {
     return {
-      items: DEFAULT_ITEMS.map(function (h) { return { symbol: h.symbol, name: h.name, shares: h.shares, weight: null }; }),
+      items: DEFAULT_ITEMS.map(function (h) { return { symbol: h.symbol, name: h.name, shares: h.shares, weight: null, acct: "general" }; }),
       fxRate: DEFAULT_FX,
       fxManual: false,
       fxSource: "default",
@@ -882,6 +940,29 @@
   }
 
   var weightsBySym = {};
+  function computeAcctAgg(model) {
+    var agg = {
+      general: { value: 0, annualBefore: 0, count: 0 },
+      isa: { value: 0, annualBefore: 0, count: 0 },
+      pension: { value: 0, annualBefore: 0, count: 0 },
+      irp: { value: 0, annualBefore: 0, count: 0 }
+    };
+    if (model && model.tickers) {
+      for (var i = 0; i < model.tickers.length; i++) {
+        var t = model.tickers[i];
+        var a = acctOf(state.items[t.idx] && state.items[t.idx].acct);
+        agg[a].value += t.valueKrw;
+        agg[a].annualBefore += t.annualBefore;
+        agg[a].count += 1;
+      }
+    }
+    for (var k = 0; k < ACCT_KEYS.length; k++) {
+      var g = agg[ACCT_KEYS[k]];
+      g.value = Math.round(g.value);
+      g.annualBefore = Math.round(g.annualBefore);
+    }
+    return agg;
+  }
   function buildPayload() {
     var items = [];
     for (var i = 0; i < state.items.length; i++) {
@@ -891,7 +972,8 @@
       var item = {
         symbol: sym,
         name: String(h.name || "").trim(),
-        shares: Math.max(0, Math.floor(Number(h.shares) || 0))
+        shares: Math.max(0, Math.floor(Number(h.shares) || 0)),
+        acct: acctOf(h.acct)
       };
       var w = weightsBySym[sym];
       if (isFinite(w) && w > 0) item.weight = Math.round(w * 100) / 100;
@@ -902,6 +984,13 @@
       payload.totalValue = lastSummary.totalValue;
       payload.totalBefore = lastSummary.totalBefore;
       payload.yieldPct = lastSummary.yieldPct;
+    }
+    // v27: 계좌별 집계 — 기존 필드는 그대로 두고 선택 필드만 추가
+    if (currentModel && currentModel.totalValue > 0 && currentModel.tickers && currentModel.tickers.length > 0) {
+      var agg = computeAcctAgg(currentModel);
+      payload.byAcct = agg;
+      payload.generalValue = agg.general.value;
+      payload.taxFreeValue = agg.isa.value + agg.pension.value + agg.irp.value;
     }
     return payload;
   }
@@ -980,6 +1069,8 @@
     calSuggestBtn: document.getElementById("calSuggestBtn"),
     heroValue: document.getElementById("heroValue"),
     heroSub: document.getElementById("heroSub"),
+    acctStrip: document.getElementById("acctStrip"),
+    acctStripText: document.getElementById("acctStripText"),
     kpiAnnualAfter: document.getElementById("kpiAnnualAfter"),
     kpiAnnualAfterSub: document.getElementById("kpiAnnualAfterSub"),
     kpiYield: document.getElementById("kpiYield"),
@@ -1108,6 +1199,41 @@
       nameEl.className = "hr-name";
       nameEl.textContent = h.name || (h.symbol ? h.symbol : "종목명을 입력하면 자동으로 채워져요");
 
+      // v27: 계좌 선택 (일반 / ISA / 연금저축 / IRP) — 알약 칩
+      var acctRow = document.createElement("div");
+      acctRow.className = "hr-acct";
+      var acctLbl = document.createElement("span");
+      acctLbl.className = "hr-acct-label";
+      acctLbl.textContent = "계좌";
+      var acctGroup = document.createElement("div");
+      acctGroup.className = "acct-chips";
+      acctGroup.setAttribute("role", "group");
+      acctGroup.setAttribute("aria-label", (idx + 1) + "번 종목 계좌 선택");
+      acctRow.appendChild(acctLbl);
+      acctRow.appendChild(acctGroup);
+      var curAcct = acctOf(h.acct);
+      ACCT_OPTS.forEach(function (o) {
+        var chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "acct-chip" + (curAcct === o.key ? " active" : "");
+        chip.setAttribute("data-acct", o.key);
+        chip.setAttribute("aria-pressed", curAcct === o.key ? "true" : "false");
+        chip.textContent = o.label;
+        chip.addEventListener("click", function () {
+          if (!state.items[idx]) return;
+          state.items[idx].acct = o.key;
+          saveState();
+          var nodes = acctGroup.querySelectorAll(".acct-chip");
+          for (var c = 0; c < nodes.length; c++) {
+            var on = nodes[c].getAttribute("data-acct") === o.key;
+            nodes[c].classList.toggle("active", on);
+            nodes[c].setAttribute("aria-pressed", on ? "true" : "false");
+          }
+          refreshNow();
+        });
+        acctGroup.appendChild(chip);
+      });
+
       var mid = document.createElement("div");
       mid.className = "hr-mid";
       var qtyLabel = document.createElement("span");
@@ -1170,6 +1296,7 @@
 
       root.appendChild(top);
       root.appendChild(nameEl);
+      root.appendChild(acctRow);
       root.appendChild(mid);
       root.appendChild(stats);
       root.appendChild(statusEl);
@@ -1541,6 +1668,30 @@
       els.heroSub.textContent = sub;
     }
 
+    // v27: 계좌별 보유 요약 스트립 — 절세계좌 보유분이 1개 이상일 때만 표시 (전부 일반계좌면 기존처럼 숨김)
+    if (els.acctStrip) {
+      var agg = computeAcctAgg(model);
+      var tfVal = agg.isa.value + agg.pension.value + agg.irp.value;
+      if (tfVal > 0 && model.totalValue > 0) {
+        var stripBits = [];
+        if (agg.general.value > 0) {
+          stripBits.push("일반계좌 " + fmtManShort(agg.general.value) + " <span class=\"as-muted\">(연 배당 " + fmtManShort(agg.general.annualBefore) + ")</span>");
+        } else {
+          stripBits.push("일반계좌 0원");
+        }
+        var tfBits = [];
+        if (agg.isa.value > 0) tfBits.push("ISA " + fmtManShort(agg.isa.value));
+        if (agg.pension.value > 0) tfBits.push("연금저축 " + fmtManShort(agg.pension.value));
+        if (agg.irp.value > 0) tfBits.push("IRP " + fmtManShort(agg.irp.value));
+        stripBits.push("절세계좌 " + fmtManShort(tfVal) + (tfBits.length ? " <span class=\"as-muted\">(" + tfBits.join(" · ") + ")</span>" : ""));
+        els.acctStripText.innerHTML = stripBits.join(" · ");
+        els.acctStrip.hidden = false;
+      } else {
+        els.acctStrip.hidden = true;
+        els.acctStripText.innerHTML = "";
+      }
+    }
+
     els.kpiAnnualAfter.textContent = fmtWonCompact(model.totalAfter);
     els.kpiAnnualAfterSub.textContent = "세전 " + fmtWonCompact(model.totalBefore);
     els.kpiYield.textContent = (model.totalValue > 0 ? model.yieldPct.toFixed(2) : "0.00") + "%";
@@ -1758,7 +1909,7 @@
         var dup = false;
         for (var j = 0; j < items.length; j++) if (items[j].symbol === sym) dup = true;
         if (dup) continue;
-        items.push({ symbol: sym, name: "", shares: Math.min(Math.floor(qty), 99999999), weight: null });
+        items.push({ symbol: sym, name: "", shares: Math.min(Math.floor(qty), 99999999), weight: null, acct: "general" });
       }
       return items.length ? items : null;
     } catch (e) { return null; }
@@ -2176,7 +2327,7 @@
     // 종목 추가
     els.addRowBtn.addEventListener("click", function () {
       if (state.items.length >= MAX_ROWS) return;
-      state.items.push({ symbol: "", name: "", shares: 0, weight: null });
+      state.items.push({ symbol: "", name: "", shares: 0, weight: null, acct: "general" });
       renderRows();
       refreshNow();
       var last = rowEls[rowEls.length - 1];
@@ -2291,6 +2442,7 @@
         tickers: currentModel.tickers.map(function (t) {
           return {
             sym: t.sym, shares: t.shares, currency: t.currency,
+            acct: acctOf(state.items[t.idx] && state.items[t.idx].acct),
             close: t.close, dps: t.dps, valueKrw: t.valueKrw,
             annualBefore: t.annualBefore, annualAfter: t.annualAfter,
             weight: t.weight, yieldPct: t.yieldPct
@@ -2298,6 +2450,7 @@
         })
       };
     },
+    getAcctAgg: function () { return currentModel ? computeAcctAgg(currentModel) : null; },
     getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice() }; },
     getStorage: function () { try { return JSON.parse(localStorage.getItem(PORTFOLIO_KEY)); } catch (e) { return null; } }
   };
@@ -2309,9 +2462,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=26"></script>
-<script src="./pwa-banner.js?v=26" defer></script>
-<script src="./nav-drawer.js?v=26" defer></script>
+<script src="./range-guard.js?v=27"></script>
+<script src="./pwa-banner.js?v=27" defer></script>
+<script src="./nav-drawer.js?v=27" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
