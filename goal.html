@@ -155,6 +155,17 @@
     width: 100%; height: 28px; margin-top: 6px;
     accent-color: var(--accent);
   }
+  /* 모바일 세로 스크롤 중 슬라이더 오조작 방지 (range-guard.js) */
+  .rg-wrap { position: relative; display: block; width: 100%; line-height: 0; }
+  .rg-wrap > input[type="range"] { display: block; }
+  .rg-guard { display: none; }
+  html.rg-touch .rg-wrap .rg-guard {
+    display: block; position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+    z-index: 2; touch-action: pan-y; -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html.rg-touch .rg-wrap input[type="range"] { pointer-events: none; }
+  html.rg-touch .rg-wrap.rg-dragging input[type="range"] { filter: brightness(0.94); }
   .chip-row {
     display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
   }
@@ -268,6 +279,17 @@
   .warn-link:active { transform: scale(0.98); }
   @media (prefers-color-scheme: dark) {
     .warn-link { color: #1f1300; }
+  }
+  .calc-link {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 44px; margin-top: 10px; padding: 10px 12px;
+    border-radius: 10px; background: var(--accent); color: #fff;
+    font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center;
+    word-break: keep-all;
+  }
+  .calc-link:active { transform: scale(0.98); }
+  @media (prefers-color-scheme: dark) {
+    .calc-link { color: #0b1220; }
   }
 
   details summary {
@@ -416,9 +438,9 @@
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 도구 메뉴">
-    <a href="./index.html">배당·세금 계산기</a>
+    <a href="./index.html" id="navCalcLink">배당·세금 계산기</a>
     <a href="./calendar.html">배당 캘린더</a>
-    <a href="./goal.html" aria-current="page">목표 설계기</a>
+    <a href="./goal.html" aria-current="page">목표 월배당 설계기</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./cases.html">한도표·사례집</a>
     <a href="./guide.html">가이드·FAQ</a>
@@ -587,10 +609,11 @@
       <p class="wb-title">⚠️ 금융소득 2,000만 원 초과 주의</p>
       <p>목표 세전 연배당이 <strong id="warnGross">—</strong>으로, 종합과세·건강보험료 기준인 <strong>연 2,000만 원</strong>을 넘어요. 초과분에는 6~45% 종합소득세와 추가 건강보험료가 붙을 수 있어요.</p>
       <p class="wb-sub" id="warnLimitNote">—</p>
-      <a class="warn-link" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
+      <a class="warn-link" id="warnLink" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
     </div>
 
     <p class="hint" id="resultNote"></p>
+    <a class="calc-link" id="calcLink" href="./index.html">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
 
     <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
       <summary>계산 과정 자세히 보기 ▾</summary>
@@ -687,6 +710,7 @@
 
   function $(id) { return document.getElementById(id); }
 
+  var navCalcLink = $("navCalcLink"), warnLink = $("warnLink"), calcLink = $("calcLink");
   var goalInput = $("goalInput"), goalRange = $("goalRange");
   var yieldInput = $("yieldInput"), yieldRange = $("yieldRange");
   var seedInput = $("seedInput"), seedRange = $("seedRange");
@@ -874,6 +898,18 @@
 
     var core = computeCore(st);
     var proj = buildProjection(st.seed, st.monthly, st.growthPct, st.yieldPct, st.reinvest, core.needSeed);
+
+    // 배당·세금 계산기로 현재 조건 연동 (?div=세전 연배당 만원&from=goal&...)
+    var calcLinkHref = "./index.html?div=" + round(core.annualGross, 4) +
+      "&from=goal&goal=" + round(st.goal, 2) +
+      "&tax=" + st.taxMode +
+      "&need=" + round(core.needSeed, 0) +
+      "&seed=" + round(st.seed, 2) +
+      "&monthly=" + round(st.monthly, 2) +
+      "&yield=" + round(st.yieldPct, 2);
+    if (navCalcLink) navCalcLink.setAttribute("href", calcLinkHref);
+    if (warnLink) warnLink.setAttribute("href", calcLinkHref);
+    if (calcLink) calcLink.setAttribute("href", calcLinkHref);
 
     // ②-1 필요한 총 시드
     needHeroLabel.textContent = "필요한 총 시드 · " + (isNet ? "세후" : "세전") + " 월 " + fmtMan(st.goal) + " 기준";
@@ -1414,6 +1450,7 @@
   render();
 })();
 </script>
+<script src="./range-guard.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
