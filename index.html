@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=23" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=23" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=24" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=24" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -500,6 +500,84 @@
     margin: 8px 0 0; min-height: 17px; text-align: center;
     font-size: 12px; line-height: 1.45; color: var(--muted); word-break: keep-all;
   }
+
+  /* 🚨 건보료 절벽 손익분기점 카드 */
+  .cliff-card { overflow: hidden; }
+  .cliff-badge {
+    flex: none; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    background: var(--bad-soft); color: var(--bad); white-space: nowrap;
+  }
+  .cliff-badge.safe { background: var(--good-soft); color: var(--good); }
+  .cliff-headline {
+    margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em;
+    color: var(--ink); word-break: keep-all;
+  }
+  .cliff-headline strong { color: var(--bad); }
+  .cliff-headline.safe strong { color: var(--good); }
+  .cliff-sub { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .cliff-sub strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cliff-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 12px 0 10px;
+    padding: 4px; border-radius: 12px; background: var(--soft); border: 1px solid var(--line);
+  }
+  .cliff-tab {
+    min-height: 42px; padding: 6px; border: 0; border-radius: 9px; background: transparent;
+    color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .cliff-tab[aria-selected="true"] { background: var(--card); color: var(--bad); box-shadow: 0 1px 4px rgba(45, 36, 30, 0.14); }
+  .cliff-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .cliff-graph { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 8px 6px 6px; }
+  .cliff-svg { display: block; width: 100%; height: auto; max-width: 480px; margin: 0 auto; }
+  .cliff-svg .grid { stroke: var(--line); stroke-width: 1; }
+  .cliff-svg .axis { fill: var(--muted); font-size: 9.5px; font-variant-numeric: tabular-nums; }
+  .cliff-svg .axis-thr { fill: var(--bad); font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cliff-svg .axis-be { fill: var(--good); font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cliff-svg .cap { fill: var(--muted); font-size: 9px; }
+  .cliff-svg .curve { fill: none; stroke: var(--accent-ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .cliff-svg .loss { fill: var(--bad); opacity: 0.2; }
+  .cliff-svg .baseline { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+  .cliff-svg .thr { stroke: var(--bad); stroke-width: 1.2; stroke-dasharray: 2 2; }
+  .cliff-svg .drop-dot { fill: var(--bad); }
+  .cliff-svg .base-dot { fill: var(--accent-ink); }
+  .cliff-svg .be-dot { fill: var(--good); stroke: var(--card); stroke-width: 1.5; }
+  .cliff-svg .be-label { fill: var(--good); font-size: 10px; font-weight: 800; }
+  .cliff-svg .thr-label { fill: var(--bad); font-size: 9.5px; font-weight: 700; }
+  .cliff-graph-cap { margin: 8px 2px 0; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .cliff-graph-cap strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cliff-graph-cap strong.bad { color: var(--bad); }
+  .cliff-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 6px 2px 0; font-size: 11px; color: var(--muted); }
+  .cliff-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+  .cliff-table-wrap { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  table.cliff-table { width: 100%; font-size: 11.5px; table-layout: fixed; }
+  .cliff-table th, .cliff-table td { padding: 7px 5px; border-bottom: 1px solid var(--line); vertical-align: top; white-space: normal; }
+  .cliff-table thead th { font-size: 11px; line-height: 1.3; color: var(--muted); background: var(--bg); text-align: right; }
+  .cliff-table thead th:first-child { text-align: left; padding-left: 8px; vertical-align: bottom; }
+  .cliff-table thead th small { display: block; font-size: 9.5px; font-weight: 600; color: var(--muted); }
+  .cliff-table thead th.on { color: var(--bad); background: var(--bad-soft); }
+  .cliff-table thead th.on small { color: var(--bad); }
+  .cliff-table td { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .cliff-table td:first-child { width: 30%; text-align: left; padding-left: 8px; font-weight: 600; color: var(--muted); font-size: 11px; line-height: 1.35; }
+  .cliff-table td small { display: block; margin-top: 1px; font-size: 9.5px; font-weight: 600; color: var(--muted); }
+  .cliff-table td.bad { color: var(--bad); }
+  .cliff-table td.good { color: var(--good); }
+  .cliff-table td.on { background: var(--accent-soft); }
+  .cliff-table td.bad.on, .cliff-table td.good.on { background: var(--accent-soft); }
+  .cliff-table tbody tr:last-child td { border-bottom: 0; }
+  .cliff-share {
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+    border: 1px dashed var(--accent); background: var(--accent-soft);
+  }
+  .cliff-share-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .cliff-share-k { font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+  .cliff-copy {
+    flex: none; min-height: 32px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--accent); background: var(--card); color: var(--accent-ink);
+    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .cliff-copy:active { transform: scale(0.97); }
+  .cliff-share p { margin: 0; font-size: 12.5px; line-height: 1.55; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .cliff-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -779,6 +857,51 @@
       </details>
     </section>
   </div>
+
+  <section class="card cliff-card" id="cliffCard" aria-label="건보료 절벽 손익분기점">
+    <h2 class="card-title">
+      <span>🚨 건보료 절벽 손익분기점</span>
+      <span class="cliff-badge" id="cliffTypeBadge">직장가입자</span>
+    </h2>
+    <p class="cliff-headline" id="cliffHeadline">—</p>
+    <p class="cliff-sub" id="cliffSub">—</p>
+
+    <div class="cliff-tabs" id="cliffTabs" role="tablist" aria-label="건보료 절벽 구간 선택">
+      <button type="button" class="cliff-tab" role="tab" id="cliffTabRegional" data-cliff="regional" aria-selected="true" aria-controls="cliffGraphBox">지역 1,000만 절벽</button>
+      <button type="button" class="cliff-tab" role="tab" id="cliffTabDependent" data-cliff="dependent" aria-selected="false" aria-controls="cliffGraphBox">피부양자 2,000만 절벽</button>
+    </div>
+
+    <div class="cliff-graph" id="cliffGraphBox" role="tabpanel">
+      <div id="cliffGraphSvg"></div>
+      <div class="cliff-legend">
+        <span><i style="background:var(--bad);opacity:.35"></i>손해 구간 (절벽 ~ 손익분기)</span>
+        <span><i style="background:var(--good);border-radius:50%"></i>손익분기점</span>
+      </div>
+    </div>
+    <p class="cliff-graph-cap" id="cliffGraphCap"></p>
+
+    <div class="cliff-table-wrap">
+      <table class="cliff-table" aria-label="지역가입자 1,000만 원·피부양자 2,000만 원 절벽 비교">
+        <thead>
+          <tr>
+            <th>세후·건보 후</th>
+            <th id="cliffThRegional">지역 1,000만<small>연봉 0 · 지역가입자</small></th>
+            <th id="cliffThDependent">피부양자 2,000만<small>연봉 0 · 피부양자</small></th>
+          </tr>
+        </thead>
+        <tbody id="cliffTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cliff-share">
+      <div class="cliff-share-top">
+        <span class="cliff-share-k">📋 공유용 한 줄</span>
+        <button type="button" class="cliff-copy" id="cliffCopyBtn">복사</button>
+      </div>
+      <p id="cliffShareText">—</p>
+    </div>
+    <p class="cliff-note">※ 재산·다른 소득 요건은 별도예요. 연봉 0원(지역가입자·피부양자) 가정, 현재 입력한 공제·배당 유형과 2026년 요율 기준 추정치예요. (2026년 배당은 2027년 11월경 건보료에 반영)</p>
+  </section>
 
   <section class="card">
     <h2 class="card-title">
@@ -1173,6 +1296,246 @@
     }
   }
 
+  /* ================================================================
+   * 🚨 건보료 절벽 손익분기점 (지역 1,000만 / 피부양자 2,000만)
+   *  - 기존 compute()를 읽기 전용으로 호출해 연 배당금(div)만 바꿔가며 실수령 산출
+   *  - 기존 계산 로직(compute·계산 결과·조견표)은 변경하지 않음
+   * ================================================================ */
+  var cliffTab = "regional";
+  var cliffCache = { key: "", data: null };
+  var cliffEmpCache = { key: "", data: null };
+
+  function cliffNet(scenario, div, ded) {
+    var r = compute(0, div, ded); // 연봉 0원 = 지역가입자 기준
+    if (scenario === "dependent") {
+      // 피부양자: 2,000만 원 이하 건보료 0(유지) / 1원 초과 시 탈락 → 지역가입자 전환(금액 전액)
+      var nhisDep = div > RATES.finThreshold ? r.nhis : 0;
+      return Math.max(0, div - r.wht - r.addTax - nhisDep);
+    }
+    return r.netYear; // 지역가입자: 1,000만 원 초과 시 금액 전액에 건보료
+  }
+
+  function cliffAnalyze(scenario, ded) {
+    var T = scenario === "regional" ? RATES.localNhisThreshold : RATES.finThreshold;
+    var baseNet = cliffNet(scenario, T, ded);
+    var dropNet = cliffNet(scenario, T + 1, ded);
+    var dropR = compute(0, T + 1, ded);
+    var plusNet = cliffNet(scenario, T + 10000, ded);
+    // 손익분기: net(div) >= baseNet 이 되는 가장 작은 div (> T) — 이분탐색 후 1원 단위 보정
+    var hi = T * 2, lo = T + 1;
+    for (var g = 0; g < 12 && cliffNet(scenario, hi, ded) < baseNet; g++) hi *= 2;
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (cliffNet(scenario, mid, ded) >= baseNet) hi = mid; else lo = mid + 1;
+    }
+    var start = Math.max(T + 1, lo - 600), end = lo + 600;
+    var be = end;
+    for (var x = end; x >= start; x--) {
+      if (cliffNet(scenario, x, ded) < baseNet) { be = x + 1; break; }
+    }
+    // 반올림 ±1원 흔들림으로 직후에 잠깐 내려가는 곳이 있으면 그 뒤로 넘긴다
+    for (var t2 = 0; t2 < 4; t2++) {
+      var dip = -1;
+      for (var k = 1; k <= 2000; k++) { if (cliffNet(scenario, be + k, ded) < baseNet) { dip = be + k; break; } }
+      if (dip < 0) break;
+      be = dip + 1;
+    }
+    // 최대 역전 손해: 절벽 직후 500원 구간의 최솟값
+    var minNet = dropNet, minAt = T + 1;
+    for (var x2 = T + 1; x2 <= T + 500; x2++) {
+      var n2 = cliffNet(scenario, x2, ded);
+      if (n2 < minNet) { minNet = n2; minAt = x2; }
+    }
+    return {
+      threshold: T, baseNet: baseNet, dropNet: dropNet, dropAtOne: baseNet - dropNet, nhisAtOne: dropR.nhis,
+      plusNet: plusNet, plusLoss: baseNet - plusNet,
+      breakEven: be, breakEvenNet: cliffNet(scenario, be, ded),
+      maxLoss: baseNet - minNet, maxLossAt: minAt
+    };
+  }
+
+  function cliffEmployee(salary, ded) {
+    var n1999 = compute(salary, 19990000, ded).netYear;
+    var n2000 = compute(salary, 20000000, ded).netYear;
+    var n2001 = compute(salary, 20010000, ded).netYear;
+    var minOver = n2000;
+    for (var d = 20000001; d <= 20000200; d++) { var n = compute(salary, d, ded).netYear; if (n < minOver) minOver = n; }
+    return { net1999: n1999, net2000: n2000, net2001: n2001, delta: n2001 - n1999, cliffDrop: Math.max(0, n2000 - minOver) };
+  }
+
+  function cliffWon(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  function cliffEokMan(n) { return Math.round(n / 10000).toLocaleString("ko-KR") + "만 원"; }
+  function cliffShortMan(n) { return Math.round(n / 10000).toLocaleString("ko-KR") + "만"; }
+
+  function buildCliffSvg(scenario, info, ded) {
+    var W = 326, H = 214, L = 42, R = 10, TOP = 16, BOT = 172;
+    var pw = W - L - R, ph = BOT - TOP;
+    var T = info.threshold, be = info.breakEven;
+    var xMin = scenario === "regional" ? T - 2000000 : T - 3000000;
+    var xMax = scenario === "regional" ? T + 3000000 : T + 6000000;
+    var pts = [], i, d;
+    for (i = 0; i <= 24; i++) { d = Math.round(xMin + (T - 1 - xMin) * i / 24); pts.push([d, cliffNet(scenario, d, ded)]); }
+    pts.push([T, info.baseNet]);
+    pts.push([T + 1, info.dropNet]);
+    for (i = 0; i <= 64; i++) { d = Math.round(T + 1 + (xMax - T - 1) * i / 64); pts.push([d, cliffNet(scenario, d, ded)]); }
+    var yLo = Infinity, yHi = -Infinity;
+    for (i = 0; i < pts.length; i++) { if (pts[i][1] < yLo) yLo = pts[i][1]; if (pts[i][1] > yHi) yHi = pts[i][1]; }
+    var pad = (yHi - yLo) * 0.14;
+    yLo = Math.floor((yLo - pad) / 500000) * 500000;
+    yHi = Math.ceil((yHi + pad) / 500000) * 500000;
+    var stepCands = [250000, 500000, 1000000, 2000000, 5000000];
+    var step = 5000000;
+    for (i = 0; i < stepCands.length; i++) { if ((yHi - yLo) / stepCands[i] <= 6) { step = stepCands[i]; break; } }
+    function X(v) { return L + (v - xMin) / (xMax - xMin) * pw; }
+    function Y(v) { return BOT - (v - yLo) / (yHi - yLo) * ph; }
+    function f1(n) { return n.toFixed(1); }
+    function tMan(v) { return Math.round(v / 10000).toLocaleString("ko-KR"); }
+    var aria = scenario === "regional" ? "지역가입자 1,000만 원 건보료 절벽 손익분기 그래프" : "피부양자 2,000만 원 건보료 절벽 손익분기 그래프";
+    var s = '<svg class="cliff-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + aria + '">';
+    // y 격자·눈금
+    for (var gv = Math.ceil(yLo / step) * step; gv <= yHi + 1; gv += step) {
+      var gy = Y(gv);
+      s += '<line class="grid" x1="' + L + '" y1="' + f1(gy) + '" x2="' + (W - R) + '" y2="' + f1(gy) + '"/>';
+      s += '<text class="axis" x="' + (L - 4) + '" y="' + f1(gy + 3) + '" text-anchor="end">' + tMan(gv) + '</text>';
+    }
+    var yBase = Y(info.baseNet);
+    // 기준선 (절벽 직전 실수령)
+    s += '<line class="baseline" x1="' + f1(X(T)) + '" y1="' + f1(yBase) + '" x2="' + f1(X(xMax)) + '" y2="' + f1(yBase) + '"/>';
+    // 손해 구간 음영 (절벽 ~ 손익분기)
+    var poly = [f1(X(T)) + "," + f1(yBase)];
+    for (i = 0; i <= 28; i++) { d = Math.round(T + 1 + (be - T - 1) * i / 28); poly.push(f1(X(d)) + "," + f1(Y(cliffNet(scenario, d, ded)))); }
+    s += '<polygon class="loss" points="' + poly.join(" ") + '"/>';
+    // 실수령 곡선
+    var cv = [];
+    for (i = 0; i < pts.length; i++) cv.push(f1(X(pts[i][0])) + "," + f1(Y(pts[i][1])));
+    s += '<polyline class="curve" points="' + cv.join(" ") + '"/>';
+    // 절벽 표시
+    s += '<line class="thr" x1="' + f1(X(T)) + '" y1="' + f1(yBase) + '" x2="' + f1(X(T)) + '" y2="' + BOT + '"/>';
+    s += '<circle class="base-dot" cx="' + f1(X(T)) + '" cy="' + f1(yBase) + '" r="2.8"/>';
+    s += '<circle class="drop-dot" cx="' + f1(X(T + 1)) + '" cy="' + f1(Y(info.dropNet)) + '" r="2.5"/>';
+    s += '<text class="thr-label" x="' + f1(X(T) - 6) + '" y="' + f1(yBase - 12) + '" text-anchor="end">절벽 −' + cliffWon(info.maxLoss) + '</text>';
+    // 손익분기점
+    s += '<circle class="be-dot" cx="' + f1(X(be)) + '" cy="' + f1(yBase) + '" r="4.5"/>';
+    s += '<text class="be-label" x="' + f1(X(be) + 6) + '" y="' + f1(yBase + 14) + '">손익분기 ' + cliffShortMan(be) + '</text>';
+    // x축·눈금
+    s += '<line class="grid" x1="' + L + '" y1="' + BOT + '" x2="' + (W - R) + '" y2="' + BOT + '"/>';
+    var ticks = [[xMin, "axis", "start"], [T, "axis-thr", "middle"], [be, "axis-be", "middle"], [xMax, "axis", "end"]];
+    for (i = 0; i < ticks.length; i++) {
+      var tx = X(ticks[i][0]);
+      s += '<line class="grid" x1="' + f1(tx) + '" y1="' + BOT + '" x2="' + f1(tx) + '" y2="' + (BOT + 4) + '"/>';
+      s += '<text class="' + ticks[i][1] + '" x="' + f1(tx) + '" y="' + (BOT + 16) + '" text-anchor="' + ticks[i][2] + '">' + tMan(ticks[i][0]) + '</text>';
+    }
+    s += '<text class="cap" x="' + (W / 2) + '" y="' + (H - 6) + '" text-anchor="middle">가로: 연 배당금(만 원) · 세로: 세후·건보 후 연 실수령(만 원)</text>';
+    s += '</svg>';
+    return s;
+  }
+
+  function updateCliffCard(r, salary, div, ded) {
+    var card = document.getElementById("cliffCard");
+    if (!card) return;
+    var isEmp = r.isEmp;
+    var mixDomVal = (divType === "mixed" && mixDomInput) ? (Number(mixDomInput.value) || 0) : 0;
+    var key = ded + "|" + divType + "|" + mixDomVal;
+    if (cliffCache.key !== key) {
+      cliffCache.key = key;
+      cliffCache.data = { regional: cliffAnalyze("regional", ded), dependent: cliffAnalyze("dependent", ded) };
+    }
+    var reg = cliffCache.data.regional, dep = cliffCache.data.dependent;
+    var emp = null;
+    if (isEmp) {
+      var eKey = salary + "|" + key;
+      if (cliffEmpCache.key !== eKey) { cliffEmpCache.key = eKey; cliffEmpCache.data = cliffEmployee(salary, ded); }
+      emp = cliffEmpCache.data;
+    }
+
+    var badge = document.getElementById("cliffTypeBadge");
+    if (badge) {
+      badge.textContent = isEmp ? "직장가입자" : "지역가입자";
+      badge.className = "cliff-badge" + (isEmp ? " safe" : "");
+    }
+    var hl = document.getElementById("cliffHeadline");
+    var sub = document.getElementById("cliffSub");
+    if (hl && sub) {
+      if (isEmp) {
+        hl.className = "cliff-headline safe";
+        hl.innerHTML = "직장가입자는 2,000만 원 초과분만 붙어 <strong>절벽이 없어요!</strong>";
+        sub.innerHTML = "1,999만 원 → 2,001만 원, 2만 원 더 받으면 실수령도 <strong>+" + cliffWon(emp.delta) + "</strong> 늘어요. 절벽은 <strong>지역가입자(1,000만 원)</strong>와 <strong>피부양자(2,000만 원)</strong>에게만 생겨요. 아래 그래프에서 확인하세요.";
+      } else {
+        hl.className = "cliff-headline";
+        hl.innerHTML = "연 배당 1,000만 원 초과 시, 약 <strong>" + cliffEokMan(reg.breakEven) + "</strong>까지는 1,000만 원 받을 때보다 <strong>오히려 손해예요!</strong>";
+        sub.innerHTML = "1,000만 원(실수령 <strong>" + cliffWon(reg.baseNet) + "</strong>) → 1,001만 원(<strong>" + cliffWon(reg.plusNet) + "</strong>): 1만 원 더 받고 <strong>" + cliffWon(reg.plusLoss) + "</strong> 덜 받아요. 최대 <strong>−" + cliffWon(reg.maxLoss) + "</strong>. 피부양자라면 2,000만 원 절벽에서 약 <strong>" + cliffEokMan(dep.breakEven) + "</strong>까지 손해예요.";
+      }
+    }
+
+    var tabReg = document.getElementById("cliffTabRegional");
+    var tabDep = document.getElementById("cliffTabDependent");
+    if (tabReg) tabReg.setAttribute("aria-selected", cliffTab === "regional" ? "true" : "false");
+    if (tabDep) tabDep.setAttribute("aria-selected", cliffTab === "dependent" ? "true" : "false");
+    var info = cliffTab === "regional" ? reg : dep;
+
+    var svgBox = document.getElementById("cliffGraphSvg");
+    if (svgBox) svgBox.innerHTML = buildCliffSvg(cliffTab, info, ded);
+    var cap = document.getElementById("cliffGraphCap");
+    if (cap) {
+      if (cliffTab === "regional") {
+        cap.innerHTML = "연 배당 <strong>1,000만 원</strong>을 1원만 넘겨도 건보료 <strong class=\"bad\">" + cliffWon(reg.nhisAtOne) + "</strong>이 배당 전액에 붙어, 실수령이 <strong>" + cliffWon(reg.baseNet) + " → " + cliffWon(reg.dropNet) + "</strong>으로 뚝 떨어져요. <strong>" + cliffWon(reg.breakEven) + "</strong>부터 다시 1,000만 원 때를 넘어서요.";
+      } else {
+        cap.innerHTML = "피부양자 소득요건 <strong>2,000만 원</strong>을 1원만 넘기면 탈락 → 지역가입자로 전환돼 건보료 <strong class=\"bad\">" + cliffWon(dep.nhisAtOne) + "</strong>이 전액 붙어요. 실수령이 <strong>" + cliffWon(dep.baseNet) + " → " + cliffWon(dep.dropNet) + "</strong>으로 뚝. <strong>" + cliffWon(dep.breakEven) + "</strong>부터 다시 2,000만 원 때를 넘어서요.";
+      }
+    }
+
+    var thReg = document.getElementById("cliffThRegional"), thDep = document.getElementById("cliffThDependent");
+    if (thReg && thDep) {
+      thReg.className = cliffTab === "regional" ? "on" : "";
+      thDep.className = cliffTab === "dependent" ? "on" : "";
+    }
+    var tbody = document.getElementById("cliffTableBody");
+    if (tbody) {
+      var onR = cliffTab === "regional" ? " on" : "";
+      var onD = cliffTab === "dependent" ? " on" : "";
+      tbody.innerHTML =
+        '<tr>' +
+          '<td>절벽 직전 실수령<small>한도 딱</small></td>' +
+          '<td class="' + onR.replace(" ", "") + '">' + cliffWon(reg.baseNet) + '</td>' +
+          '<td class="' + onD.replace(" ", "") + '">' + cliffWon(dep.baseNet) + '</td>' +
+        '</tr>' +
+        '<tr>' +
+          '<td>1만 원 초과 실수령<small>1,001만 / 2,001만 원</small></td>' +
+          '<td class="bad' + onR + '">' + cliffWon(reg.plusNet) + '<small>−' + cliffWon(reg.plusLoss) + '</small></td>' +
+          '<td class="bad' + onD + '">' + cliffWon(dep.plusNet) + '<small>−' + cliffWon(dep.plusLoss) + '</small></td>' +
+        '</tr>' +
+        '<tr>' +
+          '<td>손익분기 연 배당<small>본전 회복 지점</small></td>' +
+          '<td class="good' + onR + '">' + cliffWon(reg.breakEven) + '<small>약 ' + cliffEokMan(reg.breakEven) + '</small></td>' +
+          '<td class="good' + onD + '">' + cliffWon(dep.breakEven) + '<small>약 ' + cliffEokMan(dep.breakEven) + '</small></td>' +
+        '</tr>' +
+        '<tr>' +
+          '<td>최대 역전 손해<small>절벽 직후 1원</small></td>' +
+          '<td class="bad' + onR + '">−' + cliffWon(reg.maxLoss) + '<small>' + cliffWon(reg.maxLossAt) + '일 때</small></td>' +
+          '<td class="bad' + onD + '">−' + cliffWon(dep.maxLoss) + '<small>' + cliffWon(dep.maxLossAt) + '일 때</small></td>' +
+        '</tr>';
+    }
+
+    var share = document.getElementById("cliffShareText");
+    if (share) {
+      share.textContent = isEmp
+        ? "직장가입자는 2,000만 원 초과분에만 건보료·세금이 붙어 절벽이 없어요. 절벽은 지역가입자 1,000만 원(약 " + cliffEokMan(reg.breakEven) + "까지 손해)·피부양자 2,000만 원(약 " + cliffEokMan(dep.breakEven) + "까지 손해)에게만 생겨요. (2026년 요율 기준)"
+        : "연 배당 1,000만 원을 1원만 넘기면 건보료가 전액 붙어 약 " + cliffEokMan(reg.breakEven) + "이 될 때까지 오히려 손해! 피부양자는 2,000만 원을 넘기면 약 " + cliffEokMan(dep.breakEven) + "까지 손해예요. (2026년 요율 기준)";
+    }
+  }
+
+  function cliffFallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
   /* 결과 공유 카드 (Canvas PNG) */
   var shareFont = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
   function fitCanvasFont(ctx, text, maxW, weight, size, minSize) {
@@ -1355,7 +1718,7 @@
       };
       img.onload = function () { finish(true); };
       img.onerror = function () { finish(false); };
-      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=23";
+      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=24";
       if (img.complete) finish(img.naturalWidth > 0);
       setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 1500);
     });
@@ -2040,6 +2403,7 @@
     updateSticky(r);
     updateGauges(r);
     updateAbTeaser(r, salary, div, ded);
+    updateCliffCard(r, salary, div, ded);
   }
 
   salaryInput.addEventListener("input", function () {
@@ -2116,6 +2480,29 @@
       render();
     });
   }
+
+  var cliffTabBtns = document.querySelectorAll("#cliffTabs .cliff-tab");
+  for (var cti = 0; cti < cliffTabBtns.length; cti++) {
+    cliffTabBtns[cti].addEventListener("click", function () {
+      cliffTab = this.getAttribute("data-cliff") || "regional";
+      render();
+    });
+  }
+  var cliffCopyBtnEl = document.getElementById("cliffCopyBtn");
+  if (cliffCopyBtnEl) cliffCopyBtnEl.addEventListener("click", function () {
+    var shareEl = document.getElementById("cliffShareText");
+    var txt = shareEl ? shareEl.textContent : "";
+    var btn = cliffCopyBtnEl;
+    var done = function (ok) {
+      btn.textContent = ok ? "복사됨 ✓" : "복사 실패";
+      setTimeout(function () { btn.textContent = "복사"; }, 1600);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(cliffFallbackCopy(txt)); });
+      } else done(cliffFallbackCopy(txt));
+    } catch (e) { done(cliffFallbackCopy(txt)); }
+  });
 
   loadSaved();
   applyQueryParams();
@@ -2214,9 +2601,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="./range-guard.js?v=23"></script>
-<script src="./pwa-banner.js?v=23" defer></script>
-<script src="./nav-drawer.js?v=23" defer></script>
+<script src="./range-guard.js?v=24"></script>
+<script src="./pwa-banner.js?v=24" defer></script>
+<script src="./nav-drawer.js?v=24" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
