@@ -186,60 +186,6 @@
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
   }
 
-  /* 로냥랩 배당 연구소 추천 도구 카드 */
-  .tool-card {
-    position: relative;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px 16px 16px 19px;
-    margin: 0 0 12px;
-  }
-  .tool-card::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 16px; bottom: 16px;
-    width: 3px;
-    border-radius: 0 3px 3px 0;
-    background: var(--accent);
-    opacity: 0.85;
-  }
-  .tool-card-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 6px 8px; margin-bottom: 10px;
-  }
-  .tool-card-badge,
-  .tool-card-price {
-    display: inline-flex; align-items: center;
-    padding: 3px 10px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 700; white-space: nowrap;
-  }
-  .tool-card-badge { background: var(--accent-soft); color: var(--accent-ink); }
-  .tool-card-price { background: var(--good-soft); color: var(--good); font-size: 12px; }
-  .tool-card .tool-card-lead {
-    margin: 0 0 4px; font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
-  }
-  .tool-card .tool-card-title {
-    margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.4;
-    letter-spacing: -0.01em; color: var(--ink);
-    word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .tool-card .tool-card-desc {
-    margin: 0 0 14px; font-size: 13px; line-height: 1.6; color: var(--muted);
-    word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .tool-card-cta {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; min-height: 46px; padding: 11px 14px;
-    border-radius: 12px; background: var(--accent-ink); color: var(--on-accent);
-    font-size: 14.5px; font-weight: 800; text-decoration: none; text-align: center;
-  }
-  .tool-card-cta:hover { opacity: 0.92; }
-  .tool-card-cta:active { transform: scale(0.98); opacity: 0.9; }
-  .tool-card-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (prefers-color-scheme: dark) {
-    .tool-card-cta { color: #1c1714; }
-  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -377,16 +323,6 @@
       </dl>
     </div>
 
-    <h2>로냥랩 배당 연구소가 만든 실전 도구</h2>
-    <aside class="tool-card" aria-label="로냥랩 배당 연구소 추천 도구">
-      <div class="tool-card-head">
-        <span class="tool-card-badge">로냥랩 배당 연구소 추천 도구</span>
-        <span class="tool-card-price">12,000원 · 크몽</span>
-      </div>
-      <h3 class="tool-card-title">배당금 금융소득 2천만원 한도 자동계산 트래커</h3>
-      <p class="tool-card-desc">엑셀·구글 스프레드시트 · 월별 배당금·종합과세 한도 사용률 자동 계산 · ISA 제외 · USD 환산 (7개 탭)</p>
-      <a class="tool-card-cta" href="https://kmong.com/gig/932341" target="_blank" rel="noopener noreferrer">자세히 보기 →</a>
-    </aside>
     <h2><span class="num">7</span>최근 업데이트</h2>
     <div class="card">
       <ul class="update-list">
