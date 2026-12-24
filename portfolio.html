@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=27" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=27" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=28" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=28" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -232,6 +232,11 @@
     background: var(--line); margin-top: 6px;
   }
   .limit-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .25s ease; }
+  .limit-basis {
+    margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted);
+    line-height: 1.45; word-break: keep-all; font-variant-numeric: tabular-nums;
+  }
+  .limit-basis strong { color: var(--accent-ink); font-weight: 800; }
   .limit-sub { margin-top: 4px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .limit-msg {
     margin-top: 8px; padding: 9px 10px; border-radius: 10px;
@@ -244,6 +249,7 @@
   .limit-box.over .limit-fill { background: var(--bad); }
   .limit-box.over { border-color: var(--bad); }
   .limit-box.over .limit-msg { background: var(--bad-soft); color: var(--bad); }
+  .limit-box.clear .limit-msg { background: var(--good-soft); color: var(--good); }
   .limit-msg a { text-decoration: underline; }
 
   /* v27: ② 요약 — 계좌별 보유 요약 스트립 (절세계좌 보유분이 있을 때만) */
@@ -280,9 +286,20 @@
     text-decoration: none; word-break: keep-all;
     -webkit-tap-highlight-color: transparent;
   }
-  .link-tile span {
+  .link-tile .lt-title { font-size: 12px; font-weight: 800; line-height: 1.3; color: var(--ink); }
+  .link-tile .lt-desc {
     font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.35; word-break: keep-all;
   }
+  /* v28: 연동 범위 배지 — 일반계좌만(절세계좌 제외) / 전체(절세계좌 포함) */
+  .lt-badge {
+    display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px;
+    align-self: flex-start; max-width: 100%;
+    margin-bottom: 1px; padding: 1px 7px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 800; line-height: 1.55; word-break: keep-all;
+  }
+  .lt-badge em { font-style: normal; font-weight: 600; font-size: 9px; opacity: 0.9; }
+  .lt-badge.lt-gen { background: var(--warn-soft); color: var(--warn); }
+  .lt-badge.lt-all { background: var(--good-soft); color: var(--good); }
   .link-tile:active { transform: scale(0.98); background: var(--accent-soft); }
   .link-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .sync-lead {
@@ -707,14 +724,15 @@
         <span class="limit-title">금융소득 2,000만 원 문턱 대비</span>
         <span class="limit-pct" id="limitPct">0.0%</span>
       </div>
+      <div class="limit-basis" id="limitBasis">일반계좌 기준 · ISA·연금·IRP 제외</div>
       <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="limitFill"></div></div>
-      <div class="limit-sub" id="limitSub">세전 연 배당 0원 / 20,000,000원</div>
+      <div class="limit-sub" id="limitSub">일반계좌 세전 연 배당 0원 / 20,000,000원</div>
       <div class="limit-msg" id="limitMsg" hidden></div>
     </div>
 
     <div class="load-error" id="loadErrorBox" hidden></div>
 
-    <p class="hint"><strong>최근 1년 배당(TTM)</strong> × 수량 · 미국 15% / 국내 15.4% 세후 차감 · 문턱은 <strong>세전 연 배당</strong> 기준</p>
+    <p class="hint"><strong>최근 1년 배당(TTM)</strong> × 수량 · 미국 15% / 국내 15.4% 세후 차감 · 문턱은 <strong>일반계좌 세전 연 배당</strong> 기준</p>
   </section>
 
   <!-- ③ 다른 탭으로 이어서 보기 -->
@@ -730,13 +748,13 @@
       <span class="sync-time" id="syncAllTime"></span>
     </div>
     <div class="link-grid">
-      <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio">배당 캘린더에서 보기 →<span>종목·수량·환율 그대로 1~12월 배당 달력</span></a>
-      <a class="link-tile" id="linkCalc" href="./?from=portfolio">세금·건보료 계산기 →<span>예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
-      <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio">포트폴리오 백테스트 →<span>평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
-      <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio">종목 수익률 비교 →<span>비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
-      <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio">계좌 배분 최적화 →<span>평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
-      <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio">목표 월배당 설계기 →<span>현재 시드(평가액)·배당수익률 그대로</span></a>
-      <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio">파이어(은퇴) 계산기 →<span>투자 자산(평가액)·연 배당금 그대로</span></a>
+      <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio"><span class="lt-badge lt-all">전체 종목·배당<em>절세계좌 포함</em></span><span class="lt-title">배당 캘린더에서 보기 →</span><span class="lt-desc">종목·수량·환율 그대로 1~12월 배당 달력</span></a>
+      <a class="link-tile" id="linkCalc" href="./?from=portfolio"><span class="lt-badge lt-gen">일반계좌 배당만<em>절세계좌 제외</em></span><span class="lt-title">세금·건보료 계산기 →</span><span class="lt-desc">일반계좌 예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
+      <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">포트폴리오 백테스트 →</span><span class="lt-desc">평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
+      <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">종목 수익률 비교 →</span><span class="lt-desc">비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
+      <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio"><span class="lt-badge lt-gen">일반계좌 보유분만<em>절세계좌 제외</em></span><span class="lt-title">계좌 배분 최적화 →</span><span class="lt-desc">일반계좌 평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
+      <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">목표 월배당 설계기 →</span><span class="lt-desc">현재 시드(평가액)·배당수익률 그대로</span></a>
+      <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">파이어(은퇴) 계산기 →</span><span class="lt-desc">투자 자산(평가액)·연 배당금 그대로</span></a>
     </div>
     <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
   </section>
@@ -880,6 +898,15 @@
     if (man < 1) return fmtWonCompact(x);
     return man.toLocaleString("ko-KR") + "만";
   }
+  function fmtManWon(n) {
+    var x = Math.round(Number(n) || 0);
+    if (Math.abs(x) >= 10000) {
+      var man = Math.round(x / 10000);
+      if (man >= 10000) return fmtWonCompact(x);
+      return man.toLocaleString("ko-KR") + "만 원";
+    }
+    return fmtWon(x);
+  }
 
   /* ================================================================
    * 상태 · 저장 (공통 스키마: rl_portfolio_v1)
@@ -963,6 +990,33 @@
     }
     return agg;
   }
+  /* v28: 금융소득 문턱(2,000만 원)·세금 계산기 연동용 계좌 범위 — 일반계좌 보유분/절세계좌 보유분 구분 */
+  function acctScope(model) {
+    var agg = computeAcctAgg(model);
+    var flags = { isa: false, pension: false, irp: false };
+    var generalHeld = 0;
+    if (model && model.tickers) {
+      for (var i = 0; i < model.tickers.length; i++) {
+        var t = model.tickers[i];
+        if (!(t.shares > 0)) continue;
+        var a = acctOf(state.items[t.idx] && state.items[t.idx].acct);
+        if (a === "general") generalHeld++;
+        else flags[a] = true;
+      }
+    }
+    var names = [];
+    if (flags.isa) names.push("ISA");
+    if (flags.pension) names.push("연금저축");
+    if (flags.irp) names.push("IRP");
+    return {
+      agg: agg,
+      genAnnual: agg.general.annualBefore,
+      tfAnnual: agg.isa.annualBefore + agg.pension.annualBefore + agg.irp.annualBefore,
+      tfNames: names,
+      hasTf: names.length > 0,
+      generalHeld: generalHeld
+    };
+  }
   function buildPayload() {
     var items = [];
     for (var i = 0; i < state.items.length; i++) {
@@ -991,6 +1045,8 @@
       payload.byAcct = agg;
       payload.generalValue = agg.general.value;
       payload.taxFreeValue = agg.isa.value + agg.pension.value + agg.irp.value;
+      // v28: 일반계좌 세전 연 배당 — 금융소득 2,000만 원 문턱·세금 계산기 연동에 우선 사용
+      payload.generalBefore = agg.general.annualBefore;
     }
     return payload;
   }
@@ -1078,6 +1134,7 @@
     kpiMonthlySub: document.getElementById("kpiMonthlySub"),
     limitBox: document.getElementById("limitBox"),
     limitPct: document.getElementById("limitPct"),
+    limitBasis: document.getElementById("limitBasis"),
     limitFill: document.getElementById("limitFill"),
     limitSub: document.getElementById("limitSub"),
     limitMsg: document.getElementById("limitMsg"),
@@ -1485,7 +1542,11 @@
     model.yieldPct = model.totalValue > 0 ? (model.totalBefore / model.totalValue) * 100 : 0;
     model.monthlyAfter = model.totalAfter / 12;
     model.monthlyBefore = model.totalBefore / 12;
-    model.limitPct = FIN_LIMIT > 0 ? (model.totalBefore / FIN_LIMIT) * 100 : 0;
+    // v28: 금융소득 2,000만 원 문턱 게이지는 일반계좌 세전 연 배당만 반영 (ISA·연금저축·IRP 분리과세·과세이연 제외)
+    var aggLimit = computeAcctAgg(model);
+    model.generalBefore = aggLimit.general.annualBefore;
+    model.taxFreeBefore = aggLimit.isa.annualBefore + aggLimit.pension.annualBefore + aggLimit.irp.annualBefore;
+    model.limitPct = FIN_LIMIT > 0 ? (model.generalBefore / FIN_LIMIT) * 100 : 0;
     return model;
   }
 
@@ -1625,8 +1686,10 @@
    * 요약 · 연동 버튼 갱신
    * ================================================================ */
   function calcHref(model) {
-    if (!model || !(model.totalBefore > 0)) return "./?from=portfolio";
-    var man = Number((model.totalBefore / 10000).toFixed(4));
+    // v28: 세금·건보료 계산기에는 일반계좌 세전 연 배당만 넘겨요 (ISA·연금저축·IRP 제외)
+    if (!model || !(model.totalValue > 0)) return "./?from=portfolio";
+    var agg = computeAcctAgg(model);
+    var man = Number((agg.general.annualBefore / 10000).toFixed(4));
     return "./?from=portfolio&div=" + man;
   }
 
@@ -1642,8 +1705,18 @@
     if (els.linkGoal) els.linkGoal.setAttribute("href", "./goal.html?from=portfolio");
     if (els.linkFire) els.linkFire.setAttribute("href", "./fire.html?from=portfolio");
     els.linkCalc.setAttribute("href", calcHref(model));
-    if (model && model.totalBefore > 0) {
-      els.linkHint.textContent = "‘세금·건보료 계산기’에는 예상 연 배당(세전) " + fmtWon(model.totalBefore) + "이, 다른 탭에는 평가액 " + fmtWon(totalValue) + "·배당수익률 " + model.yieldPct.toFixed(2) + "%가 자동 입력돼요.";
+    if (model && model.totalValue > 0) {
+      var sc = acctScope(model);
+      var restHint = " 다른 탭에는 평가액 " + fmtWon(totalValue) + "·배당수익률 " + model.yieldPct.toFixed(2) + "%가 자동 입력돼요.";
+      if (sc.hasTf && sc.genAnnual > 0) {
+        els.linkHint.textContent = "‘세금·건보료 계산기’에는 일반계좌 세전 연 배당 " + fmtManWon(sc.genAnnual) + "이 넘어가요 (절세계좌 제외)." + restHint;
+      } else if (sc.hasTf) {
+        els.linkHint.textContent = "‘세금·건보료 계산기’에는 종합과세·건보료 대상인 일반계좌 배당이 0원이에요 (절세계좌 제외)." + restHint;
+      } else if (model.totalBefore > 0) {
+        els.linkHint.textContent = "‘세금·건보료 계산기’에는 예상 연 배당(세전) " + fmtWon(model.totalBefore) + "이, 다른 탭에는 평가액 " + fmtWon(totalValue) + "·배당수익률 " + model.yieldPct.toFixed(2) + "%가 자동 입력돼요.";
+      } else {
+        els.linkHint.textContent = "버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.";
+      }
     } else {
       els.linkHint.textContent = "버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.";
     }
@@ -1698,19 +1771,33 @@
     els.kpiMonthly.textContent = fmtWonCompact(model.monthlyAfter);
     els.kpiMonthlySub.textContent = "세전 " + fmtWonCompact(model.monthlyBefore);
 
-    var pct = model.limitPct;
+    // v28: 금융소득 2,000만 원 문턱 게이지 — 일반계좌 세전 연 배당만 반영 (ISA·연금저축·IRP 분리과세·과세이연 제외)
+    var sc = acctScope(model);
+    var genAnnual = sc.genAnnual;
+    var pct = FIN_LIMIT > 0 ? (genAnnual / FIN_LIMIT) * 100 : 0;
     els.limitPct.textContent = pct.toFixed(1) + "%";
     els.limitFill.style.width = Math.min(100, Math.max(0, pct)) + "%";
-    els.limitSub.textContent = "세전 연 배당 " + fmtWon(model.totalBefore) + " / 20,000,000원";
+    els.limitSub.textContent = "일반계좌 세전 연 배당 " + fmtWon(genAnnual) + " / 20,000,000원";
+    if (els.limitBasis) {
+      if (sc.hasTf) {
+        els.limitBasis.innerHTML = "<strong>일반계좌 배당만 반영</strong> · " + esc(sc.tfNames.join("·")) + "(분리과세·과세이연) " + (sc.tfAnnual > 0 ? esc(fmtManWon(sc.tfAnnual)).replace(/ /g, "&nbsp;") + "&nbsp;제외" : "보유분&nbsp;제외");
+      } else {
+        els.limitBasis.textContent = "일반계좌 기준 · ISA·연금·IRP 제외";
+      }
+    }
 
-    els.limitBox.classList.remove("warn", "over");
+    els.limitBox.classList.remove("warn", "over", "clear");
     var msg = "";
-    if (pct >= 100) {
+    var allTaxFree = sc.hasTf && genAnnual === 0 && sc.generalHeld === 0;
+    if (allTaxFree) {
+      els.limitBox.classList.add("clear");
+      msg = "✅ 보유 종목이 전부 절세계좌라 종합과세·건보료 대상 배당이 0원이에요.";
+    } else if (pct >= 100) {
       els.limitBox.classList.add("over");
       msg = "금융소득 2,000만 원 문턱을 넘었어요. 초과분은 다른 소득과 합산해 종합과세되고, 직장가입자도 건보료가 추가로 붙을 수 있어요. <a href=\"" + calcHref(model) + "\">배당·세금 계산기에서 확인 →</a>";
     } else if (pct >= 80) {
       els.limitBox.classList.add("warn");
-      msg = "문턱의 " + pct.toFixed(0) + "%를 썼어요. 남은 여유 " + fmtWon(Math.max(0, FIN_LIMIT - model.totalBefore)) + " — ISA·연금저축으로 옮기면 이 한도에서 빠져요.";
+      msg = "문턱의 " + pct.toFixed(0) + "%를 썼어요. 남은 여유 " + fmtWon(Math.max(0, FIN_LIMIT - genAnnual)) + " — ISA·연금저축으로 옮기면 이 한도에서 빠져요.";
     }
     if (msg) {
       els.limitMsg.innerHTML = msg;
@@ -2436,6 +2523,8 @@
         totalValue: currentModel.totalValue,
         totalBefore: currentModel.totalBefore,
         totalAfter: currentModel.totalAfter,
+        generalBefore: currentModel.generalBefore,
+        taxFreeBefore: currentModel.taxFreeBefore,
         yieldPct: currentModel.yieldPct,
         limitPct: currentModel.limitPct,
         count: currentModel.count,
@@ -2462,9 +2551,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=27"></script>
-<script src="./pwa-banner.js?v=27" defer></script>
-<script src="./nav-drawer.js?v=27" defer></script>
+<script src="./range-guard.js?v=28"></script>
+<script src="./pwa-banner.js?v=28" defer></script>
+<script src="./nav-drawer.js?v=28" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

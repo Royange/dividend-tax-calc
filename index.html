@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=27" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=27" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=28" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=28" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1678,7 +1678,7 @@
       };
       img.onload = function () { finish(true); };
       img.onerror = function () { finish(false); };
-      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=27";
+      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=28";
       if (img.complete) finish(img.naturalWidth > 0);
       setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 1500);
     });
@@ -2099,6 +2099,8 @@
    * 전체 탭 한 번에 연동 (portfolio.html의 rl_portfolio_sync_v1)
    *   타임스탬프가 아직 적용 전이면 rl_portfolio_v1의 세전 연 배당을
    *   연간 배당·이자(세전) 입력값으로 1회 자동 입력해요.
+   *   v28: generalBefore(일반계좌 세전 연 배당)가 있으면 그 값을 우선 사용해요.
+   *        (ISA·연금저축·IRP는 분리과세·과세이연이라 금융소득 2,000만 원 문턱에서 빠짐)
    * ================================================================ */
   var PORTFOLIO_KEY = "rl_portfolio_v1";
   var PORTFOLIO_SYNC_KEY = "rl_portfolio_sync_v1";
@@ -2115,27 +2117,75 @@
     try { if (syncAt > 0) localStorage.setItem(PORTFOLIO_SYNC_APPLIED_KEY, String(syncAt)); } catch (e) {}
   }
 
+  /* v28: rl_portfolio_v1에서 절세계좌(ISA·연금저축·IRP) 배당 정보를 읽어요 (안내 문구용) */
+  function portfolioTaxFreeMeta(p) {
+    var out = { annual: 0, value: 0, names: [] };
+    var ba = p && p.byAcct;
+    if (!ba || typeof ba !== "object") return out;
+    var accs = [["isa", "ISA"], ["pension", "연금저축"], ["irp", "IRP"]];
+    for (var i = 0; i < accs.length; i++) {
+      var row = ba[accs[i][0]] || {};
+      var ab = Number(row.annualBefore); if (!isFinite(ab) || ab < 0) ab = 0;
+      var vv = Number(row.value); if (!isFinite(vv) || vv < 0) vv = 0;
+      if (ab > 0 || vv > 0) { out.annual += ab; out.value += vv; out.names.push(accs[i][1]); }
+    }
+    return out;
+  }
+
+  /* v28: rl_portfolio_v1의 연동 금액 — generalBefore(숫자, >= 0)가 있으면 일반계좌 배당만 사용 */
+  function readPortfolioForCalc() {
+    try {
+      var raw = localStorage.getItem(PORTFOLIO_KEY);
+      var p = raw ? JSON.parse(raw) : null;
+      if (!p || !Array.isArray(p.items) || !p.items.length) return null;
+      var tv = Number(p.totalValue);
+      var tb = Number(p.totalBefore);
+      var yp = Number(p.yieldPct);
+      var gbRaw = p.generalBefore;
+      var gb = Number(gbRaw);
+      var hasGeneralBefore = gbRaw !== null && gbRaw !== undefined && gbRaw !== "" && isFinite(gb) && gb >= 0;
+      var fallbackWon = (isFinite(tb) && tb > 0) ? tb
+        : ((isFinite(tv) && tv > 0 && isFinite(yp) && yp > 0) ? tv * yp / 100 : 0);
+      var won = hasGeneralBefore ? gb : fallbackWon;
+      var tf = portfolioTaxFreeMeta(p);
+      return {
+        hasGeneralBefore: hasGeneralBefore,
+        generalBefore: hasGeneralBefore ? gb : null,
+        totalBefore: isFinite(tb) ? tb : 0,
+        divWon: won,
+        divMan: Math.round((won / 10000) * 10000) / 10000,
+        taxFreeAnnual: tf.annual,
+        taxFreeValue: tf.value,
+        taxFreeNames: tf.names
+      };
+    } catch (e) { return null; }
+  }
+
   function applyPortfolioSync() {
     var syncAt = getPendingPortfolioSync();
     if (!syncAt) return;
     try {
-      var raw = localStorage.getItem(PORTFOLIO_KEY);
-      var p = raw ? JSON.parse(raw) : null;
-      if (!p || !Array.isArray(p.items) || !p.items.length) { markPortfolioSyncApplied(syncAt); return; }
-      var tb = Number(p.totalBefore);
-      var tv = Number(p.totalValue);
-      var yp = Number(p.yieldPct);
-      var divMan = (isFinite(tb) && tb > 0) ? tb / 10000
-        : ((isFinite(tv) && tv > 0 && isFinite(yp) && yp > 0) ? tv * yp / 100 / 10000 : 0);
-      divMan = Math.round(divMan * 10000) / 10000;
-      if (!isFinite(divMan) || divMan <= 0 || divMan > 50000) { markPortfolioSyncApplied(syncAt); return; }
+      var pf = readPortfolioForCalc();
+      if (!pf) { markPortfolioSyncApplied(syncAt); return; }
+      var divMan = pf.divMan;
+      // v28: generalBefore가 있으면 0원(전부 절세계좌)도 그대로 반영, 구버전은 기존처럼 0원이면 건너뜀
+      if (!isFinite(divMan) || divMan < 0 || divMan > 50000 || (!pf.hasGeneralBefore && divMan <= 0)) {
+        markPortfolioSyncApplied(syncAt); return;
+      }
       // 단일 금액 연동이므로 배당 유형은 '이자·국내ETF 등(가산 없음)'으로 맞춤
       divType = "other";
       saveKey("div_type", divType);
       divInput.value = String(divMan);
       divRange.value = Math.min(15000, Math.max(0, divMan));
       saveKey("div_man", divInput.value);
-      window.__rlPortfolioSync = { divMan: divMan };
+      window.__rlPortfolioSync = {
+        divMan: divMan,
+        hasGeneralBefore: pf.hasGeneralBefore,
+        totalBefore: pf.totalBefore,
+        taxFreeAnnual: pf.taxFreeAnnual,
+        taxFreeNames: pf.taxFreeNames,
+        hasTaxFree: !!(pf.hasGeneralBefore && pf.taxFreeNames.length > 0)
+      };
       markPortfolioSyncApplied(syncAt);
     } catch (e) {}
   }
@@ -2146,8 +2196,24 @@
     if (!qs) return;
     var from = qs.get("from") || "";
     var divRaw = qs.get("div");
-    if (divRaw === null || divRaw === "") return;
-    var divMan = parseFloat(divRaw);
+    var divMan = NaN;
+    var pf = null;
+    if (from === "portfolio") {
+      // v28: 내 포트폴리오 연동은 generalBefore(일반계좌 세전 연 배당) 우선, 없으면 기존 URL div/totalBefore
+      pf = readPortfolioForCalc();
+      if (pf && pf.hasGeneralBefore) {
+        divMan = pf.divMan;
+      } else if (divRaw !== null && divRaw !== "") {
+        divMan = parseFloat(divRaw);
+      } else if (pf && pf.divMan > 0) {
+        divMan = pf.divMan;
+      } else {
+        return;
+      }
+    } else {
+      if (divRaw === null || divRaw === "") return;
+      divMan = parseFloat(divRaw);
+    }
     if (!isFinite(divMan) || divMan < 0 || divMan > 50000) return;
     divMan = Math.round(divMan * 10000) / 10000;
     // 단일 금액 연동이므로 배당 유형은 '이자·국내ETF 등(가산 없음)'으로 맞춤
@@ -2156,6 +2222,16 @@
     divInput.value = String(divMan);
     divRange.value = Math.min(15000, Math.max(0, divMan));
     saveKey("div_man", divInput.value);
+    if (from === "portfolio") {
+      window.__rlPortfolioQuery = {
+        divMan: divMan,
+        hasGeneralBefore: !!(pf && pf.hasGeneralBefore),
+        totalBefore: pf ? pf.totalBefore : 0,
+        taxFreeAnnual: pf ? pf.taxFreeAnnual : 0,
+        taxFreeNames: pf ? pf.taxFreeNames : [],
+        hasTaxFree: !!(pf && pf.hasGeneralBefore && pf.taxFreeNames.length > 0)
+      };
+    }
     if (from === "fire") {
       // 퇴직 후 시나리오이므로 이번 계산은 근로소득 0원(지역가입자)으로 맞춤 (저장된 연봉 값은 유지)
       salaryInput.value = "0";
@@ -2495,11 +2571,11 @@
   try {
     var qs = new URLSearchParams(window.location.search);
     var isPfQuery = qs.get("from") === "portfolio";
-    var syncInfo = !isPfQuery ? window.__rlPortfolioSync : null;
-    if (!isPfQuery && !syncInfo) return;
+    var info = isPfQuery ? window.__rlPortfolioQuery : window.__rlPortfolioSync;
+    if (!info) return;
     var banner = document.getElementById("linkBanner");
     if (!banner) return;
-    var raw = isPfQuery ? parseFloat(qs.get("div")) : Number(syncInfo.divMan);
+    var raw = Number(info.divMan);
     var man = isFinite(raw) ? Math.round(raw * 10) / 10 : 0;
     function fmt(man) {
       if (!man) return "0원";
@@ -2510,11 +2586,26 @@
       }
       return man.toLocaleString("ko-KR") + "만 원";
     }
+    function fmtWonWon(won) {
+      var x = Math.round(Number(won) || 0);
+      if (x === 0) return "0원";
+      if (x < 10000) return x.toLocaleString("ko-KR") + "원";
+      return fmt(Math.round((x / 10000) * 10) / 10);
+    }
     var label = fmt(man);
     document.getElementById("linkBannerTitle").textContent = isPfQuery ? "내 포트폴리오에서 넘어왔어요" : "내 포트폴리오에서 자동 연동됐어요";
-    document.getElementById("linkBannerMain").innerHTML = "내 포트폴리오의 예상 연 배당(세전) <strong>" + label + "</strong>을 연간 배당·이자(세전)에 자동 입력해 바로 계산했어요.";
-    document.getElementById("linkBannerSummary").innerHTML = "<span class='lb-chip'>연간 배당·이자 입력값 <strong>" + label + " (세전)</strong></span>";
-    document.getElementById("linkBannerNote").innerHTML = "내 포트폴리오의 세전 연 배당 합계(원화 환산) 기준이에요. 연봉·소득공제는 저장된 값 그대로 계산했고, 배당 유형은 <strong>이자·국내ETF 등(가산 없음)</strong>으로 맞췄어요. <a href='./portfolio.html'>← 내 포트폴리오로 돌아가기</a>";
+    if (info.hasTaxFree) {
+      // v28: 일반계좌 배당만 반영 — 절세계좌(분리과세·과세이연) 제외 안내 1줄
+      var tfNames = (info.taxFreeNames && info.taxFreeNames.length) ? info.taxFreeNames.join("·") : "ISA·연금저축·IRP";
+      var tfLabel = fmtWonWon(info.taxFreeAnnual);
+      document.getElementById("linkBannerMain").innerHTML = "내 포트폴리오의 <strong>일반계좌</strong> 예상 연 배당(세전) <strong>" + label + "</strong>을 연간 배당·이자(세전)에 자동 입력해 바로 계산했어요.";
+      document.getElementById("linkBannerSummary").innerHTML = "<span class='lb-chip'>연간 배당·이자 입력값 <strong>" + label + " (세전)</strong></span><span class='lb-chip'>일반계좌 배당만 반영</span>";
+      document.getElementById("linkBannerNote").innerHTML = "절세계좌(" + tfNames + " · 분리과세·과세이연) 배당 <strong>" + tfLabel + "</strong>은 금융소득 2,000만 원 문턱·종합과세에서 빠지므로 계산기에 넣지 않았어요. 연봉·소득공제는 저장된 값 그대로 계산했고, 배당 유형은 <strong>이자·국내ETF 등(가산 없음)</strong>으로 맞췄어요. <a href='./portfolio.html'>← 내 포트폴리오로 돌아가기</a>";
+    } else {
+      document.getElementById("linkBannerMain").innerHTML = "내 포트폴리오의 예상 연 배당(세전) <strong>" + label + "</strong>을 연간 배당·이자(세전)에 자동 입력해 바로 계산했어요.";
+      document.getElementById("linkBannerSummary").innerHTML = "<span class='lb-chip'>연간 배당·이자 입력값 <strong>" + label + " (세전)</strong></span>";
+      document.getElementById("linkBannerNote").innerHTML = "내 포트폴리오의 세전 연 배당 합계(원화 환산) 기준이에요. 연봉·소득공제는 저장된 값 그대로 계산했고, 배당 유형은 <strong>이자·국내ETF 등(가산 없음)</strong>으로 맞췄어요. <a href='./portfolio.html'>← 내 포트폴리오로 돌아가기</a>";
+    }
     banner.hidden = false;
     var closeBtn = document.getElementById("linkBannerClose");
     if (closeBtn) closeBtn.addEventListener("click", function () { banner.hidden = true; });
@@ -2561,9 +2652,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="./range-guard.js?v=27"></script>
-<script src="./pwa-banner.js?v=27" defer></script>
-<script src="./nav-drawer.js?v=27" defer></script>
+<script src="./range-guard.js?v=28"></script>
+<script src="./pwa-banner.js?v=28" defer></script>
+<script src="./nav-drawer.js?v=28" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
