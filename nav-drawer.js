@@ -9,6 +9,7 @@
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
  *  - 기존 CSS 변수(--card, --ink, --line, --accent, --accent-soft, --muted)만 사용
+ *  - .rl-tabs-shell 바로 위에 슬림 브랜드 헤더(.rl-brand-bar: 로냥이 로고 + 로냥랩 연구소)를 꾸밈
  */
 (function () {
   "use strict";
@@ -17,9 +18,11 @@
   window.__rlNavDrawerLoaded = true;
 
   var STYLE_ID = "rl-nav-style";
+  var BRAND_ID = "rlBrandBar";
   var BTN_ID = "rlNavBtn";
   var DRAWER_ID = "rlNavDrawer";
   var BACKDROP_ID = "rlNavBackdrop";
+  var ICON_SRC = "./icons/ronyangi-logo.png";
 
   var SECTIONS = [
     {
@@ -45,6 +48,24 @@
   ];
 
   var CSS = [
+    "/* 상단 브랜드 헤더 */",
+    ".rl-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;",
+    "height:42px;min-height:42px;margin:0 0 2px;padding:0;min-width:0;max-width:100%;box-sizing:border-box}",
+    ".rl-brand-home{display:inline-flex;align-items:center;gap:8px;min-width:0;min-height:42px;",
+    "text-decoration:none;color:var(--ink,#111827);border-radius:10px;",
+    "-webkit-tap-highlight-color:transparent}",
+    ".rl-brand-home:active{opacity:.72}",
+    ".rl-brand-home:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}",
+    ".rl-brand-logo{width:30px;height:30px;flex:0 0 auto;display:block;box-sizing:border-box;",
+    "border-radius:50%;border:1px solid var(--line,#e5e7eb);object-fit:cover;",
+    "background:var(--card,#ffffff)}",
+    ".rl-brand-name{font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;",
+    "color:var(--ink,#111827);white-space:nowrap}",
+    ".rl-brand-sub{font-size:11px;font-weight:600;letter-spacing:0.01em;line-height:1.2;",
+    "color:var(--muted,#5b6472);white-space:nowrap}",
+    ".rl-brand-tag{flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;",
+    "color:var(--muted,#5b6472);white-space:nowrap}",
+    "@media (max-width:359px){.rl-brand-tag{display:none}}",
     "/* ☰ 버튼 + 탭 래퍼 */",
     ".rl-tabs-shell{display:flex;align-items:center;gap:8px;margin:0 0 12px;min-width:0;max-width:100%;box-sizing:border-box}",
     ".rl-tabs-shell>.top-tabs{flex:1 1 auto;min-width:0;margin:0}",
@@ -74,8 +95,12 @@
     ".rl-nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;",
     "padding:calc(12px + env(safe-area-inset-top,0px)) 10px 10px 18px;",
     "border-bottom:1px solid var(--line,#e5e7eb)}",
-    ".rl-nav-brand{font-size:17px;font-weight:800;letter-spacing:-0.02em;",
+    ".rl-nav-brand{display:inline-flex;align-items:center;gap:8px;min-width:0;",
+    "font-size:17px;font-weight:800;letter-spacing:-0.02em;",
     "color:var(--ink,#111827);line-height:1.3}",
+    ".rl-nav-brand-logo{width:28px;height:28px;flex:0 0 auto;display:block;box-sizing:border-box;",
+    "border-radius:50%;border:1px solid var(--line,#e5e7eb);object-fit:cover;",
+    "background:var(--card,#ffffff)}",
     ".rl-nav-close{display:inline-flex;align-items:center;justify-content:center;",
     "width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;",
     "border:0;border-radius:10px;background:transparent;color:var(--muted,#5b6472);",
@@ -155,7 +180,7 @@
     drawer.className = "rl-nav-drawer";
     drawer.setAttribute("role", "dialog");
     drawer.setAttribute("aria-modal", "true");
-    drawer.setAttribute("aria-label", "로냥랩 전체 메뉴");
+    drawer.setAttribute("aria-label", "로냥랩 연구소 전체 메뉴");
     drawer.setAttribute("aria-hidden", "true");
     drawer.setAttribute("tabindex", "-1");
 
@@ -164,7 +189,17 @@
 
     var brand = document.createElement("span");
     brand.className = "rl-nav-brand";
-    brand.textContent = "로냥랩";
+    var brandLogo = document.createElement("img");
+    brandLogo.className = "rl-nav-brand-logo";
+    brandLogo.src = ICON_SRC;
+    brandLogo.alt = "";
+    brandLogo.width = 28;
+    brandLogo.height = 28;
+    brand.appendChild(brandLogo);
+    var brandName = document.createElement("span");
+    brandName.className = "rl-nav-brand-name";
+    brandName.textContent = "로냥랩 연구소";
+    brand.appendChild(brandName);
     head.appendChild(brand);
 
     var closeBtn = document.createElement("button");
@@ -317,6 +352,43 @@
     }
   }
 
+  function buildBrandBar() {
+    var bar = document.createElement("header");
+    bar.id = BRAND_ID;
+    bar.className = "rl-brand-bar";
+
+    var home = document.createElement("a");
+    home.className = "rl-brand-home";
+    home.href = "./index.html";
+
+    var logo = document.createElement("img");
+    logo.className = "rl-brand-logo";
+    logo.src = ICON_SRC;
+    logo.alt = "";
+    logo.width = 30;
+    logo.height = 30;
+    logo.decoding = "async";
+    home.appendChild(logo);
+
+    var name = document.createElement("span");
+    name.className = "rl-brand-name";
+    name.textContent = "로냥랩 연구소";
+    home.appendChild(name);
+
+    var sub = document.createElement("span");
+    sub.className = "rl-brand-sub";
+    sub.textContent = "RonyangLab";
+    home.appendChild(sub);
+    bar.appendChild(home);
+
+    var tag = document.createElement("span");
+    tag.className = "rl-brand-tag";
+    tag.textContent = "무료 배당·세금 계산기";
+    bar.appendChild(tag);
+
+    return bar;
+  }
+
   function init() {
     if (!document.body) return;
     var nav = document.querySelector("nav.top-tabs");
@@ -324,6 +396,10 @@
     if (document.getElementById(BTN_ID)) return;
 
     injectStyle();
+
+    if (!document.getElementById(BRAND_ID)) {
+      nav.parentNode.insertBefore(buildBrandBar(), nav);
+    }
 
     var btn = document.createElement("button");
     btn.type = "button";
