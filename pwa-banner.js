@@ -4,8 +4,12 @@
  * 첫 방문자에게 화면 하단에 1줄 설치 안내 바를 띄웁니다.
  *  - 이미 홈 화면 앱(standalone)으로 실행 중이면 표시하지 않음
  *  - × 를 누르면 localStorage(rl_pwa_banner_dismissed_v1)에 저장해 다시 뜨지 않음
- *  - Android Chrome / 삼성 인터넷 등 beforeinstallprompt 지원 환경:
+ *  - Android Chrome 등 beforeinstallprompt 지원 환경:
  *      "앱처럼 사용가능 · 홈 화면에 추가" + [추가] 버튼(deferredPrompt.prompt()) + [×]
+ *  - beforeinstallprompt를 보내지 않는 Android 브라우저(삼성 인터넷 등)·데스크톱:
+ *      1.2초 뒤에도 이벤트가 없으면 fallback 바로 표시
+ *      "앱처럼 사용가능 · 홈 화면에 추가" + [방법] 버튼(안내 모달) + [×]
+ *      (이후 beforeinstallprompt가 늦게 오면 기존 바를 [추가] 버튼 바로 교체)
  *  - iOS Safari(beforeinstallprompt 미지원):
  *      "앱처럼 사용가능 · 홈 화면에 추가" + [방법] 버튼(안내 모달) + [×]
  *  - 카톡·인스타·네이버 등 인앱 브라우저:
@@ -31,6 +35,7 @@
 
   var deferredPrompt = null;
   var barEl = null;
+  var currentMode = null;
   var modalEl = null;
 
   var CSS = [
@@ -187,7 +192,8 @@
           ["주의", "카카오톡·인스타 안에서는 바로 추가가 안 되니 꼭 사파리로 열어 주세요."]
         ]
       : [
-          ["안드로이드(크롬·삼성인터넷)", "오른쪽 위 메뉴(⋮) → ‘홈 화면에 추가’ 또는 ‘앱 설치’를 누르면 끝이에요."],
+          ["크롬(안드로이드)", "오른쪽 위 메뉴(⋮) → ‘홈 화면에 추가’ 또는 ‘앱 설치’를 누르면 끝이에요."],
+          ["삼성 인터넷", "오른쪽 아래 메뉴(≡) → ‘현재 페이지 추가’ → ‘홈 화면’을 눌러 주세요."],
           ["아이폰(사파리)", "아래 공유 버튼(□↑) → ‘홈 화면에 추가’를 눌러 주세요."]
         ];
 
@@ -230,6 +236,7 @@
     closeModal();
     if (barEl && barEl.parentNode) barEl.parentNode.removeChild(barEl);
     barEl = null;
+    currentMode = null;
     try {
       document.body.classList.remove("rl-pwa-open");
     } catch (e) {}
@@ -271,6 +278,7 @@
     var bar = document.createElement("div");
     bar.id = BAR_ID;
     bar.className = "rl-pwa-bar";
+    bar.setAttribute("data-mode", mode);
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "홈 화면에 추가 안내");
 
@@ -320,6 +328,7 @@
     document.body.appendChild(bar);
     document.body.classList.add("rl-pwa-open");
     barEl = bar;
+    currentMode = mode;
   }
 
   function init() {
@@ -328,9 +337,16 @@
       show("inapp");
     } else if (isIOS) {
       show("ios");
+    } else {
+      // Android Chrome 등은 beforeinstallprompt가 오면 [추가] 버튼 바로 띄우고,
+      // 삼성 인터넷처럼 이 이벤트를 보내지 않는 환경은 1.2초 뒤 fallback 바로 표시.
+      window.setTimeout(function () {
+        if (barEl || deferredPrompt) return;
+        if (isStandalone() || isDismissed()) return;
+        if (isInApp || isIOS) return;
+        show("fallback");
+      }, 1200);
     }
-    // 그 외(Android Chrome·삼성 인터넷·데스크톱 Chrome 등)는
-    // beforeinstallprompt 이벤트가 오면 그때 [추가] 버튼이 있는 바로 띄웁니다.
   }
 
   window.addEventListener("beforeinstallprompt", function (e) {
@@ -338,6 +354,10 @@
     if (isInApp || isIOS) return;
     e.preventDefault();
     deferredPrompt = e;
+    // fallback 바가 이미 떠 있으면 [방법] 바를 [추가] 버튼 바로 교체
+    if (barEl && currentMode === "fallback") {
+      hide();
+    }
     show("prompt");
   });
 

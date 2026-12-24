@@ -1,0 +1,362 @@
+/*
+ * 로냥랩 전체 카테고리 메뉴 드로어 (nav-drawer.js)
+ * ------------------------------------------------------------
+ * 상단 탭(.top-tabs) 왼쪽에 ☰ 버튼을 붙이고, 누르면 왼쪽에서 슬라이드되는
+ * 전체 메뉴 드로어를 엽니다.
+ *  - 기존 .top-tabs 가로 스크롤은 그대로 유지하고, ☰ 버튼은 flex 래퍼
+ *    (.rl-tabs-shell) 안에서 스크롤되지 않고 왼쪽에 고정됩니다.
+ *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
+ *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
+ *  - prefers-reduced-motion 존중, safe-area inset 반영
+ *  - 기존 CSS 변수(--card, --ink, --line, --accent, --accent-soft, --muted)만 사용
+ */
+(function () {
+  "use strict";
+
+  if (window.__rlNavDrawerLoaded) return;
+  window.__rlNavDrawerLoaded = true;
+
+  var STYLE_ID = "rl-nav-style";
+  var BTN_ID = "rlNavBtn";
+  var DRAWER_ID = "rlNavDrawer";
+  var BACKDROP_ID = "rlNavBackdrop";
+
+  var SECTIONS = [
+    {
+      title: "계산·분석 도구",
+      items: [
+        ["배당·세금 계산기", "./index.html", "index.html"],
+        ["배당 캘린더", "./calendar.html", "calendar.html"],
+        ["목표 월배당 설계기", "./goal.html", "goal.html"],
+        ["배당 ETF 비교", "./compare.html", "compare.html"],
+        ["파이어(은퇴) 계산기", "./fire.html", "fire.html"],
+        ["포트폴리오 백테스트", "./backtest.html", "backtest.html"]
+      ]
+    },
+    {
+      title: "가이드 · 정보",
+      items: [
+        ["계산 원리 · FAQ", "./guide.html", "guide.html"],
+        ["한도표 · 사례집", "./cases.html", "cases.html"],
+        ["사이트 소개 · 면책", "./about.html", "about.html"],
+        ["개인정보처리방침", "./privacy.html", "privacy.html"]
+      ]
+    }
+  ];
+
+  var CSS = [
+    "/* ☰ 버튼 + 탭 래퍼 */",
+    ".rl-tabs-shell{display:flex;align-items:center;gap:8px;margin:0 0 12px;min-width:0;max-width:100%;box-sizing:border-box}",
+    ".rl-tabs-shell>.top-tabs{flex:1 1 auto;min-width:0;margin:0}",
+    ".rl-nav-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;",
+    "width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;box-sizing:border-box;",
+    "border:1px solid var(--line,#e5e7eb);border-radius:12px;background:var(--card,#ffffff);",
+    "color:var(--ink,#111827);font:inherit;font-size:20px;line-height:1;font-weight:700;",
+    "cursor:pointer;-webkit-tap-highlight-color:transparent;",
+    "transition:background-color .15s ease,transform .12s ease}",
+    ".rl-nav-btn:active{transform:scale(.96);background:var(--accent-soft,#eff6ff)}",
+    ".rl-nav-btn:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}",
+    "/* 드로어 배경 */",
+    ".rl-nav-backdrop{position:fixed;inset:0;z-index:2147483100;background:rgba(15,23,42,0.48);",
+    "opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;",
+    "-webkit-tap-highlight-color:transparent}",
+    ".rl-nav-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .22s ease}",
+    "/* 드로어 패널 */",
+    ".rl-nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:2147483101;",
+    "display:flex;flex-direction:column;width:min(82vw,320px);max-width:calc(100vw - 48px);",
+    "box-sizing:border-box;background:var(--card,#ffffff);color:var(--ink,#111827);",
+    "border-right:1px solid var(--line,#e5e7eb);box-shadow:12px 0 40px rgba(15,23,42,0.24);",
+    "transform:translateX(-100%);visibility:hidden;outline:none;",
+    "transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s;",
+    "font-family:Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    ".rl-nav-drawer.is-open{transform:translateX(0);visibility:visible;",
+    "transition:transform .24s cubic-bezier(.2,.8,.2,1)}",
+    ".rl-nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;",
+    "padding:calc(12px + env(safe-area-inset-top,0px)) 10px 10px 18px;",
+    "border-bottom:1px solid var(--line,#e5e7eb)}",
+    ".rl-nav-brand{font-size:17px;font-weight:800;letter-spacing:-0.02em;",
+    "color:var(--ink,#111827);line-height:1.3}",
+    ".rl-nav-close{display:inline-flex;align-items:center;justify-content:center;",
+    "width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;",
+    "border:0;border-radius:10px;background:transparent;color:var(--muted,#5b6472);",
+    "font:inherit;font-size:24px;line-height:1;font-weight:500;cursor:pointer;",
+    "-webkit-tap-highlight-color:transparent}",
+    ".rl-nav-close:active{background:var(--accent-soft,#eff6ff)}",
+    ".rl-nav-close:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}",
+    "/* 메뉴 목록 */",
+    ".rl-nav-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;",
+    "padding:6px 10px 10px;box-sizing:border-box}",
+    ".rl-nav-sec{margin:12px 10px 6px;font-size:11.5px;font-weight:800;letter-spacing:0.02em;",
+    "color:var(--muted,#5b6472)}",
+    ".rl-nav-link{display:flex;align-items:center;min-height:44px;padding:0 12px;",
+    "border-radius:10px;color:var(--ink,#111827);font-size:14px;font-weight:600;",
+    "line-height:1.3;text-decoration:none;-webkit-tap-highlight-color:transparent}",
+    ".rl-nav-link+.rl-nav-link{margin-top:2px}",
+    ".rl-nav-link:active{background:var(--accent-soft,#eff6ff)}",
+    ".rl-nav-link:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:-2px}",
+    ".rl-nav-link[aria-current=\"page\"],.rl-nav-link.is-current{",
+    "background:var(--accent-soft,#eff6ff);color:var(--accent,#2563eb);font-weight:800}",
+    "/* 하단 PWA 버튼 */",
+    ".rl-nav-foot{flex:0 0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));",
+    "border-top:1px solid var(--line,#e5e7eb);box-sizing:border-box}",
+    ".rl-nav-pwa{display:flex;align-items:center;justify-content:center;width:100%;",
+    "min-height:42px;padding:0 12px;margin:0;box-sizing:border-box;",
+    "border:1px solid var(--line,#e5e7eb);border-radius:10px;background:transparent;",
+    "color:var(--accent,#2563eb);font:inherit;font-size:13px;font-weight:700;",
+    "cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-nav-pwa:active{background:var(--accent-soft,#eff6ff)}",
+    ".rl-nav-pwa:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}",
+    "html.rl-nav-open,html.rl-nav-open body{overflow:hidden}",
+    "@media (prefers-reduced-motion:reduce){",
+    ".rl-nav-btn,.rl-nav-backdrop,.rl-nav-drawer,.rl-nav-backdrop.is-open,.rl-nav-drawer.is-open{",
+    "transition:none}}"
+  ].join("");
+
+  var btnEl = null;
+  var drawerEl = null;
+  var backdropEl = null;
+  var closeBtnEl = null;
+  var isOpen = false;
+  var lastFocus = null;
+
+  function injectStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+    var st = document.createElement("style");
+    st.id = STYLE_ID;
+    st.textContent = CSS;
+    (document.head || document.documentElement).appendChild(st);
+  }
+
+  function prefersReducedMotion() {
+    try {
+      return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function currentFile() {
+    var p = (window.location.pathname || "").split("?")[0].split("#")[0].toLowerCase();
+    var seg = p.substring(p.lastIndexOf("/") + 1);
+    if (!seg || seg.indexOf(".") === -1) return "index.html";
+    return seg;
+  }
+
+  function buildDrawer() {
+    var backdrop = document.createElement("div");
+    backdrop.id = BACKDROP_ID;
+    backdrop.className = "rl-nav-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+    backdrop.addEventListener("click", close);
+    document.body.appendChild(backdrop);
+
+    var drawer = document.createElement("aside");
+    drawer.id = DRAWER_ID;
+    drawer.className = "rl-nav-drawer";
+    drawer.setAttribute("role", "dialog");
+    drawer.setAttribute("aria-modal", "true");
+    drawer.setAttribute("aria-label", "로냥랩 전체 메뉴");
+    drawer.setAttribute("aria-hidden", "true");
+    drawer.setAttribute("tabindex", "-1");
+
+    var head = document.createElement("div");
+    head.className = "rl-nav-head";
+
+    var brand = document.createElement("span");
+    brand.className = "rl-nav-brand";
+    brand.textContent = "로냥랩";
+    head.appendChild(brand);
+
+    var closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "rl-nav-close";
+    closeBtn.setAttribute("aria-label", "메뉴 닫기");
+    closeBtn.textContent = "×";
+    closeBtn.addEventListener("click", close);
+    head.appendChild(closeBtn);
+    drawer.appendChild(head);
+
+    var body = document.createElement("nav");
+    body.className = "rl-nav-body";
+    body.setAttribute("aria-label", "전체 카테고리 메뉴");
+
+    var cur = currentFile();
+    for (var s = 0; s < SECTIONS.length; s++) {
+      var sec = document.createElement("div");
+      sec.className = "rl-nav-sec";
+      sec.textContent = SECTIONS[s].title;
+      body.appendChild(sec);
+
+      for (var i = 0; i < SECTIONS[s].items.length; i++) {
+        var item = SECTIONS[s].items[i];
+        var a = document.createElement("a");
+        a.className = "rl-nav-link";
+        a.href = item[1];
+        a.textContent = item[0];
+        a.setAttribute("data-file", item[2]);
+        if (item[2] === cur) {
+          a.setAttribute("aria-current", "page");
+          a.classList.add("is-current");
+        }
+        a.addEventListener("click", function () {
+          // 이동 자체는 링크가 처리하고, 드로어 상태만 정리
+          close(false);
+        });
+        body.appendChild(a);
+      }
+    }
+    drawer.appendChild(body);
+
+    var foot = document.createElement("div");
+    foot.className = "rl-nav-foot";
+    var pwaBtn = document.createElement("button");
+    pwaBtn.type = "button";
+    pwaBtn.className = "rl-nav-pwa";
+    pwaBtn.textContent = "앱처럼 홈 화면에 추가";
+    pwaBtn.addEventListener("click", onPwaClick);
+    foot.appendChild(pwaBtn);
+    drawer.appendChild(foot);
+
+    document.body.appendChild(drawer);
+
+    return { backdrop: backdrop, drawer: drawer, closeBtn: closeBtn };
+  }
+
+  function onPwaClick() {
+    close(false);
+    // 1) pwa-banner.js 하단 바가 있으면 그 안내/설치 버튼을 활용
+    var barBtn = document.querySelector(
+      "#rlPwaBar .rl-pwa-help, #rlPwaBar .rl-pwa-msg.is-tap, #rlPwaBar .rl-pwa-install"
+    );
+    if (barBtn) {
+      try { barBtn.click(); return; } catch (e) {}
+    }
+    // 2) 기존 접이식 안내(<details> 📱 앱처럼 홈 화면에 추가하는 법) 펼치기
+    var dets = document.querySelectorAll("details");
+    for (var i = 0; i < dets.length; i++) {
+      var summary = dets[i].querySelector("summary");
+      if (summary && /홈 화면에 추가/.test(summary.textContent || "")) {
+        dets[i].open = true;
+        try {
+          dets[i].scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "center"
+          });
+        } catch (e) {
+          try { dets[i].scrollIntoView(); } catch (e2) {}
+        }
+        return;
+      }
+    }
+  }
+
+  function focusables() {
+    if (!drawerEl) return [];
+    var list = drawerEl.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])');
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].offsetParent !== null) out.push(list[i]);
+    }
+    return out;
+  }
+
+  function open() {
+    if (isOpen || !drawerEl) return;
+    isOpen = true;
+    lastFocus = document.activeElement;
+    drawerEl.classList.add("is-open");
+    backdropEl.classList.add("is-open");
+    drawerEl.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("rl-nav-open");
+    if (btnEl) btnEl.setAttribute("aria-expanded", "true");
+    try {
+      closeBtnEl.focus({ preventScroll: true });
+    } catch (e) {
+      try { closeBtnEl.focus(); } catch (e2) {}
+    }
+  }
+
+  function close(restoreFocus) {
+    if (!isOpen) return;
+    isOpen = false;
+    drawerEl.classList.remove("is-open");
+    backdropEl.classList.remove("is-open");
+    drawerEl.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("rl-nav-open");
+    if (btnEl) btnEl.setAttribute("aria-expanded", "false");
+    if (restoreFocus !== false) {
+      var target = lastFocus && lastFocus.focus ? lastFocus : btnEl;
+      try { target.focus({ preventScroll: true }); } catch (e) {
+        try { target.focus(); } catch (e2) {}
+      }
+    }
+  }
+
+  function onKeyDown(e) {
+    if (!isOpen) return;
+    if (e.key === "Escape" || e.key === "Esc") {
+      e.preventDefault();
+      close(true);
+      return;
+    }
+    if (e.key === "Tab") {
+      var f = focusables();
+      if (!f.length) return;
+      var first = f[0];
+      var last = f[f.length - 1];
+      var active = document.activeElement;
+      if (e.shiftKey) {
+        if (active === first || !drawerEl.contains(active)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (active === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  }
+
+  function init() {
+    if (!document.body) return;
+    var nav = document.querySelector("nav.top-tabs");
+    if (!nav || !nav.parentNode) return;
+    if (document.getElementById(BTN_ID)) return;
+
+    injectStyle();
+
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = BTN_ID;
+    btn.className = "rl-nav-btn";
+    btn.setAttribute("aria-label", "전체 메뉴");
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-controls", DRAWER_ID);
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "☰";
+    btn.addEventListener("click", function () {
+      if (isOpen) close(true);
+      else open();
+    });
+    btnEl = btn;
+
+    var shell = document.createElement("div");
+    shell.className = "rl-tabs-shell";
+    nav.parentNode.insertBefore(shell, nav);
+    shell.appendChild(btn);
+    shell.appendChild(nav);
+
+    var parts = buildDrawer();
+    backdropEl = parts.backdrop;
+    drawerEl = parts.drawer;
+    closeBtnEl = parts.closeBtn;
+
+    document.addEventListener("keydown", onKeyDown, true);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
