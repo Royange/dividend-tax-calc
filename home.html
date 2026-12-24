@@ -248,7 +248,8 @@
   .pf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .pf-txt { min-width: 0; }
   .pf-k { font-size: 11px; font-weight: 700; color: var(--muted); }
-  .pf-v { margin-top: 3px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.45; word-break: keep-all; }
+  .pf-v { margin-top: 3px; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.45; }
+  .pf-v .pf-line { display: block; white-space: nowrap; }
   .pf-v b { font-weight: 800; }
   .pf-v .pf-hi { color: var(--accent-ink); font-weight: 800; }
   .pf-go {
@@ -571,7 +572,8 @@
         '<div class="pf-txt">' +
           '<div class="pf-k">내 포트폴리오 · 저장됨</div>' +
           '<div class="pf-v">' +
-            '<b>' + count + '종목</b> · 평가액 <b>' + esc(fmtWonShort(tv)) + '</b> · 월 예상 배당 <span class="pf-hi num">' + (monthlyAfter > 0 ? esc(fmtManWon(monthlyAfter)) : "—") + '</span>' +
+            '<span class="pf-line"><b>' + count + '종목</b> · 평가액 <b>' + esc(fmtWonShort(tv)) + '</b></span>' +
+            '<span class="pf-line">월 예상 배당(세후) <span class="pf-hi num">' + (monthlyAfter > 0 ? esc(fmtManWon(monthlyAfter)) : "—") + '</span></span>' +
           '</div>' +
         '</div>' +
         '<a class="pf-go" href="./portfolio.html">바로 이어 보기 →</a>' +
