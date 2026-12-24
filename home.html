@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=18" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=18" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=19" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=19" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -182,6 +182,40 @@
   .dn-link:active { transform: scale(.98); }
   .dn-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+  /* ①-2 첫 방문 온보딩 (내 포트폴리오에 저장된 종목이 없을 때만 표시) */
+  .onboard {
+    background: linear-gradient(160deg, var(--accent-soft) 0%, var(--card) 72%);
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    padding: 14px 16px 15px;
+    box-shadow: var(--shadow);
+    margin: 0 0 12px;
+  }
+  .onboard[hidden] { display: none; }
+  .ob-kicker {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 800; color: var(--accent-ink);
+    letter-spacing: -0.02em; line-height: 1.3;
+  }
+  .ob-ico {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--card); border: 1px solid var(--line); font-size: 14px; line-height: 1;
+  }
+  .ob-sub {
+    margin: 8px 0 12px; font-size: 12px; color: var(--muted);
+    line-height: 1.5; word-break: keep-all;
+  }
+  .ob-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 100%; min-height: 42px; padding: 0 12px; border-radius: 12px;
+    background: var(--accent-ink); border: 1px solid var(--accent-ink); color: var(--on-accent);
+    font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .ob-cta:active { transform: scale(.98); }
+  .ob-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* ② 오늘의 기준 스트립 */
   .strip {
     display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -251,7 +285,17 @@
   }
   .t3-tag.live { background: var(--good-soft); color: var(--good); }
 
-  /* ④ 도구 모음 2열 그리드 */
+  /* ④ 도구 모음 3그룹 (1. 내 자산 · 2. 세금·배당 확인 · 3. 종목·은퇴 설계) */
+  .tool-group { margin: 0 0 14px; }
+  .tool-group:last-child { margin-bottom: 0; }
+  .tool-group-h {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 2px 6px; font-size: 12.5px; font-weight: 800;
+    letter-spacing: -0.01em; color: var(--accent-ink); line-height: 1.3;
+  }
+  .tool-group-h::before {
+    content: ""; width: 3px; height: 12px; border-radius: 2px; background: var(--accent);
+  }
   .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .tool {
     position: relative; display: flex; flex-direction: column; gap: 6px;
@@ -280,6 +324,7 @@
     background: var(--card); border: 1px solid var(--line); border-radius: 18px;
     box-shadow: var(--shadow); padding: 14px; margin: 0 0 16px;
   }
+  .pf[hidden] { display: none; }
   .pf.is-linked {
     border-color: var(--accent);
     background: linear-gradient(160deg, var(--accent-soft) 0%, var(--card) 70%);
@@ -385,15 +430,15 @@
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="./home.html" aria-current="page">홈</a>
-    <a href="./">세금·건보료</a>
-    <a href="./ranking.html">ETF 랭킹</a>
-    <a href="./allocate.html">계좌 배분</a>
     <a href="./portfolio.html">내 포트폴리오</a>
+    <a href="./">세금·건보료</a>
     <a href="./calendar.html">배당 캘린더</a>
-    <a href="./goal.html">월배당 설계</a>
-    <a href="./compare.html">ETF 비교</a>
-    <a href="./fire.html">파이어 계산</a>
+    <a href="./ranking.html">ETF 랭킹</a>
+    <a href="./compare.html">종목 비교</a>
     <a href="./backtest.html">백테스트</a>
+    <a href="./allocate.html">계좌 배분</a>
+    <a href="./goal.html">목표 월배당</a>
+    <a href="./fire.html">파이어</a>
   </nav>
 
   <!-- ① 히어로 카드 -->
@@ -408,6 +453,13 @@
       <a class="btn primary" href="./">배당·세금 계산하기 →</a>
       <a class="btn ghost" href="./ranking.html">ETF 랭킹 보기 →</a>
     </div>
+  </section>
+
+  <!-- ①-2 첫 방문 온보딩 (보유 종목이 없을 때만 표시) -->
+  <section class="onboard" id="onboardCard" aria-label="내 포트폴리오 입력 안내" hidden>
+    <div class="ob-kicker"><span class="ob-ico" aria-hidden="true">💼</span>① 내 포트폴리오 먼저 입력하기</div>
+    <p class="ob-sub">보유 종목·수량만 한 번 넣으면 세금·건보료·배당 캘린더·백테스트가 모두 자동 연동돼요.</p>
+    <a class="ob-cta" href="./portfolio.html">내 포트폴리오 입력 →</a>
   </section>
 
   <!-- ①-2 이번 달 예상 배당 (내 포트폴리오가 저장돼 있을 때만 표시) -->
@@ -453,57 +505,73 @@
     <p class="sec-note" id="top3Note">Yahoo Finance 최근 1년 실제 지급 배당(TTM) ÷ 현재가 · 미국 배당 15% 원천징수 반영 · 1억 원 투자 가정 · 기준일 2026-12-23 예시값(실시간 시세로 자동 갱신)</p>
   </section>
 
-  <!-- ④ 도구 모음 -->
+  <!-- ④ 도구 모음 (1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계) -->
   <section class="sec" aria-label="도구 모음">
     <div class="sec-head"><h2>도구 모음</h2></div>
-    <div class="tools">
-      <a class="tool" href="./">
-        <span class="tool-ico" aria-hidden="true">🧾</span>
-        <span class="tool-t">세금·건보료</span>
-        <span class="tool-d">2,000만·건보료 한도</span>
-      </a>
-      <a class="tool" href="./allocate.html">
-        <span class="tool-ico" aria-hidden="true">📊</span>
-        <span class="tool-t">계좌 배분</span>
-        <span class="tool-d">ISA·연금 절세 배분</span>
-      </a>
-      <a class="tool" href="./ranking.html">
-        <span class="tool-ico" aria-hidden="true">🏆</span>
-        <span class="tool-t">ETF 랭킹</span>
-        <span class="tool-d">배당수익률 순위 20종</span>
-      </a>
-      <a class="tool" href="./calendar.html">
-        <span class="tool-ico" aria-hidden="true">📅</span>
-        <span class="tool-t">배당 캘린더</span>
-        <span class="tool-d">1~12월 배당 일정</span>
-      </a>
-      <a class="tool" href="./goal.html">
-        <span class="tool-ico" aria-hidden="true">🎯</span>
-        <span class="tool-t">월배당 설계</span>
-        <span class="tool-d">목표까지 필요 시드</span>
-      </a>
-      <a class="tool" href="./compare.html">
-        <span class="tool-ico" aria-hidden="true">⚖️</span>
-        <span class="tool-t">ETF 비교</span>
-        <span class="tool-d">4종목 수익률 비교</span>
-      </a>
-      <a class="tool" href="./fire.html">
-        <span class="tool-ico" aria-hidden="true">🔥</span>
-        <span class="tool-t">파이어 계산</span>
-        <span class="tool-d">은퇴 시점·필요 자산</span>
-      </a>
-      <a class="tool" href="./backtest.html">
-        <span class="tool-ico" aria-hidden="true">📈</span>
-        <span class="tool-t">백테스트</span>
-        <span class="tool-d">과거 성과·미래 복리</span>
-      </a>
-      <a class="tool wide" href="./portfolio.html">
-        <span class="tool-ico" aria-hidden="true">💼</span>
-        <span class="tool-txt">
-          <span class="tool-t">내 포트폴리오</span>
-          <span class="tool-d">보유 종목 평가액·월 배당 한눈에</span>
-        </span>
-      </a>
+
+    <div class="tool-group">
+      <h3 class="tool-group-h">1. 내 자산</h3>
+      <div class="tools">
+        <a class="tool wide" href="./portfolio.html">
+          <span class="tool-ico" aria-hidden="true">💼</span>
+          <span class="tool-txt">
+            <span class="tool-t">내 포트폴리오</span>
+            <span class="tool-d">1회 입력 · 전 탭 연동</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="tool-group">
+      <h3 class="tool-group-h">2. 세금·배당 확인</h3>
+      <div class="tools">
+        <a class="tool" href="./">
+          <span class="tool-ico" aria-hidden="true">🧾</span>
+          <span class="tool-t">세금·건보료</span>
+          <span class="tool-d">2,000만 문턱·건보료</span>
+        </a>
+        <a class="tool" href="./calendar.html">
+          <span class="tool-ico" aria-hidden="true">📅</span>
+          <span class="tool-t">배당 캘린더</span>
+          <span class="tool-d">월별 배당 일정</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="tool-group">
+      <h3 class="tool-group-h">3. 종목·은퇴 설계</h3>
+      <div class="tools">
+        <a class="tool" href="./ranking.html">
+          <span class="tool-ico" aria-hidden="true">🏆</span>
+          <span class="tool-t">ETF 랭킹</span>
+          <span class="tool-d">수익률 순위 20종</span>
+        </a>
+        <a class="tool" href="./compare.html">
+          <span class="tool-ico" aria-hidden="true">⚖️</span>
+          <span class="tool-t">종목 비교</span>
+          <span class="tool-d">4종목 비교</span>
+        </a>
+        <a class="tool" href="./backtest.html">
+          <span class="tool-ico" aria-hidden="true">📈</span>
+          <span class="tool-t">백테스트</span>
+          <span class="tool-d">과거 성과·복리</span>
+        </a>
+        <a class="tool" href="./allocate.html">
+          <span class="tool-ico" aria-hidden="true">📊</span>
+          <span class="tool-t">계좌 배분</span>
+          <span class="tool-d">ISA·연금 절세 배분</span>
+        </a>
+        <a class="tool" href="./goal.html">
+          <span class="tool-ico" aria-hidden="true">🎯</span>
+          <span class="tool-t">목표 월배당</span>
+          <span class="tool-d">목표까지 필요 시드</span>
+        </a>
+        <a class="tool" href="./fire.html">
+          <span class="tool-ico" aria-hidden="true">🔥</span>
+          <span class="tool-t">파이어</span>
+          <span class="tool-d">은퇴 시점·필요 자산</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -645,14 +713,13 @@
     try { p = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { p = null; }
     var items = (p && Array.isArray(p.items)) ? p.items : [];
     if (!items.length) {
+      // 종목이 없을 때는 맨 위 온보딩 카드(#onboardCard)가 안내하므로 요약 바는 숨긴다.
       box.className = "pf";
-      box.innerHTML =
-        '<div class="pf-row">' +
-          '<div class="pf-txt"><div class="pf-k">내 포트폴리오</div><div class="pf-empty">아직 등록한 종목이 없어요</div></div>' +
-          '<a class="pf-go" href="./portfolio.html">내 포트폴리오 등록하기 →</a>' +
-        '</div>';
+      box.innerHTML = "";
+      box.hidden = true;
       return;
     }
+    box.hidden = false;
     var count = items.length;
     var tv = Number(p.totalValue) || 0;
     var tb = Number(p.totalBefore) || 0;
@@ -790,13 +857,16 @@
 
   function renderDivNow() {
     var box = document.getElementById("divNowCard");
+    var onboard = document.getElementById("onboardCard");
     if (!box) return;
     var pf = readDivNowPortfolio();
     if (!pf) {
       divNowItems = [];
       box.hidden = true;
+      if (onboard) onboard.hidden = false;
       return;
     }
+    if (onboard) onboard.hidden = true;
     divNowItems = pf.items;
     divNowTotalBefore = pf.totalBefore;
     divNowPfFx = pf.fxRate;
@@ -933,12 +1003,16 @@
     },
     renderPortfolio: renderPortfolio,
     renderDivNow: renderDivNow,
+    isOnboardVisible: function () {
+      var el = document.getElementById("onboardCard");
+      return !!(el && !el.hidden);
+    },
     getDivNow: function () { return JSON.parse(JSON.stringify(computeDivNow())); }
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=18" defer></script>
-<script src="./nav-drawer.js?v=18" defer></script>
+<script src="./pwa-banner.js?v=19" defer></script>
+<script src="./nav-drawer.js?v=19" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

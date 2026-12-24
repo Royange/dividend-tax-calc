@@ -10,8 +10,8 @@
  *    반쯤 걸쳐(peek) 보여 가로 스크롤을 힌트합니다.
  *  - window.load 시 현재 페이지 탭(aria-current="page")이 가로 스크롤 컨테이너
  *    밖에 있으면 scrollIntoView({inline:'center', block:'nearest'})로 화면 안에 보정합니다.
- *  - 전체 14개 도구·가이드는 드로어에 홈 / 계산·분석 도구 / 랭킹·가이드 3묶음으로 제공하고,
- *    랭킹·가이드 묶음 끝에 공식 네이버 카페(외부 링크)를 둡니다.
+ *  - 전체 14개 도구·가이드는 드로어에 홈 → 1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계
+ *    → 가이드·정보 순으로 제공하고, 맨 아래 가이드·정보 묶음 끝에 공식 네이버 카페(외부 링크)를 둡니다.
  *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
@@ -53,6 +53,8 @@
   }
   var ICON_SRC = BASE + "icons/ronyangi-logo.png";
 
+  // 드로어 메뉴: 홈 → 1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계(입력 → 분석 → 설계) → 가이드·정보
+  // 항목: [표시 이름, 링크, 현재 페이지 판별 파일명, "ext" | "", (선택) 짧은 설명]
   var SECTIONS = [
     {
       title: "",
@@ -61,27 +63,38 @@
       ]
     },
     {
-      title: "계산·분석 도구",
+      title: "1. 내 자산",
       items: [
-        ["배당·세금 계산기", "./", "index.html"],
-        ["배당 캘린더", "./calendar.html", "calendar.html"],
-        ["목표 월배당 설계기", "./goal.html", "goal.html"],
-        ["배당 ETF 비교", "./compare.html", "compare.html"],
-        ["파이어(은퇴) 계산기", "./fire.html", "fire.html"],
-        ["계좌 배분 최적화", "./allocate.html", "allocate.html"],
-        ["포트폴리오 백테스트", "./backtest.html", "backtest.html"],
-        ["내 포트폴리오", "./portfolio.html", "portfolio.html"]
+        ["내 포트폴리오", "./portfolio.html", "portfolio.html", "", "1회 입력 · 전 탭 연동"]
       ]
     },
     {
-      title: "랭킹·가이드",
+      title: "2. 세금·배당 확인",
       items: [
-        ["인기 ETF 랭킹", "./ranking.html", "ranking.html"],
-        ["계산 원리 · FAQ", "./guide.html", "guide.html"],
-        ["한도표 · 사례집", "./cases.html", "cases.html"],
-        ["사이트 소개 · 면책", "./about.html", "about.html"],
-        ["개인정보처리방침", "./privacy.html", "privacy.html"],
-        ["네이버 카페 (커뮤니티)", "https://cafe.naver.com/ronyanglab", "cafe", "ext"]
+        ["세금·건보료", "./", "index.html"],
+        ["배당 캘린더", "./calendar.html", "calendar.html"]
+      ]
+    },
+    {
+      title: "3. 종목·은퇴 설계",
+      items: [
+        ["ETF 랭킹", "./ranking.html", "ranking.html"],
+        ["종목 비교", "./compare.html", "compare.html"],
+        ["백테스트", "./backtest.html", "backtest.html"],
+        ["계좌 배분", "./allocate.html", "allocate.html"],
+        ["목표 월배당", "./goal.html", "goal.html"],
+        ["파이어", "./fire.html", "fire.html"]
+      ]
+    },
+    {
+      title: "가이드·정보",
+      compact: true,
+      items: [
+        ["가이드", "./guide.html", "guide.html"],
+        ["사례집", "./cases.html", "cases.html"],
+        ["소개", "./about.html", "about.html"],
+        ["개인정보", "./privacy.html", "privacy.html"],
+        ["네이버 카페", "https://cafe.naver.com/ronyanglab", "cafe", "ext"]
       ]
     }
   ];
@@ -154,7 +167,7 @@
     ".rl-nav-drawer.is-open{transform:translateX(0);visibility:visible;",
     "transition:transform .24s cubic-bezier(.2,.8,.2,1)}",
     ".rl-nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;",
-    "padding:calc(12px + env(safe-area-inset-top,0px)) 10px 10px 18px;",
+    "padding:calc(8px + env(safe-area-inset-top,0px)) 10px 6px 18px;",
     "border-bottom:1px solid var(--line,#e8dfd1)}",
     ".rl-nav-brand{display:inline-flex;align-items:center;gap:8px;min-width:0;",
     "font-size:17px;font-weight:800;letter-spacing:-0.02em;",
@@ -171,13 +184,21 @@
     ".rl-nav-close:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
     "/* 메뉴 목록 */",
     ".rl-nav-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;",
-    "padding:6px 10px 10px;box-sizing:border-box}",
-    ".rl-nav-sec{margin:12px 10px 6px;font-size:11.5px;font-weight:800;letter-spacing:0.02em;",
-    "color:var(--muted,#74665b)}",
-    ".rl-nav-link{display:flex;align-items:center;min-height:44px;padding:0 12px;",
+    "padding:4px 10px 6px;box-sizing:border-box}",
+    ".rl-nav-sec{margin:8px 10px 3px;font-size:11.5px;font-weight:800;letter-spacing:0.01em;",
+    "color:var(--accent-ink,#a8501f);line-height:1.3}",
+    ".rl-nav-sec.rl-nav-sec-compact{margin-top:10px;padding-top:8px;",
+    "border-top:1px solid var(--line,#e8dfd1);font-size:11px;font-weight:700;",
+    "letter-spacing:0.02em;color:var(--muted,#74665b)}",
+    ".rl-nav-link{display:flex;align-items:center;min-height:40px;padding:0 12px;",
     "border-radius:10px;color:var(--ink,#2d241e);font-size:14px;font-weight:600;",
     "line-height:1.3;text-decoration:none;-webkit-tap-highlight-color:transparent}",
-    ".rl-nav-link+.rl-nav-link{margin-top:2px}",
+    ".rl-nav-link+.rl-nav-link{margin-top:0}",
+    ".rl-nav-link-sub{margin-left:auto;padding-left:8px;font-size:11px;font-weight:600;",
+    "letter-spacing:-0.01em;color:var(--muted,#74665b);white-space:nowrap}",
+    "@media (max-width:339px){.rl-nav-link-sub{display:none}}",
+    ".rl-nav-link.rl-nav-link-compact{min-height:40px;font-size:13px;font-weight:600;",
+    "color:var(--muted,#74665b)}",
     ".rl-nav-link:active{background:var(--accent-soft,#faece2)}",
     ".rl-nav-link:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
     ".rl-nav-link[aria-current=\"page\"],.rl-nav-link.is-current{",
@@ -186,10 +207,10 @@
     ".rl-nav-link.rl-nav-ext::after{content:\"↗\";margin-left:6px;font-size:12px;",
     "font-weight:700;color:var(--muted,#74665b)}",
     "/* 하단 PWA 버튼 */",
-    ".rl-nav-foot{flex:0 0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));",
+    ".rl-nav-foot{flex:0 0 auto;padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));",
     "border-top:1px solid var(--line,#e8dfd1);box-sizing:border-box}",
     ".rl-nav-pwa{display:flex;align-items:center;justify-content:center;width:100%;",
-    "min-height:42px;padding:0 12px;margin:0;box-sizing:border-box;",
+    "min-height:40px;padding:0 12px;margin:0;box-sizing:border-box;",
     "border:1px solid var(--line,#e8dfd1);border-radius:10px;background:transparent;",
     "color:var(--accent-ink,#a8501f);font:inherit;font-size:13px;font-weight:700;",
     "cursor:pointer;-webkit-tap-highlight-color:transparent}",
@@ -284,9 +305,10 @@
 
     var cur = currentFile();
     for (var s = 0; s < SECTIONS.length; s++) {
+      var isCompact = !!SECTIONS[s].compact;
       if (SECTIONS[s].title) {
         var sec = document.createElement("div");
-        sec.className = "rl-nav-sec";
+        sec.className = "rl-nav-sec" + (isCompact ? " rl-nav-sec-compact" : "");
         sec.textContent = SECTIONS[s].title;
         body.appendChild(sec);
       }
@@ -294,9 +316,16 @@
       for (var i = 0; i < SECTIONS[s].items.length; i++) {
         var item = SECTIONS[s].items[i];
         var a = document.createElement("a");
-        a.className = "rl-nav-link" + (item[2] === "home.html" ? " rl-nav-home" : "");
+        a.className = "rl-nav-link" + (item[2] === "home.html" ? " rl-nav-home" : "") +
+          (isCompact ? " rl-nav-link-compact" : "");
         a.href = resolveHref(item[1]);
         a.textContent = item[0];
+        if (item[4]) {
+          var sub = document.createElement("span");
+          sub.className = "rl-nav-link-sub";
+          sub.textContent = item[4];
+          a.appendChild(sub);
+        }
         a.setAttribute("data-file", item[2]);
         if (item[3] === "ext") {
           a.target = "_blank";
