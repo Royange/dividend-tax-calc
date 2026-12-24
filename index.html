@@ -557,6 +557,7 @@
     <a href="./compare.html">배당 ETF 비교</a>
     <a href="./fire.html">파이어(은퇴) 계산기</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
+    <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./cases.html">한도표·사례집</a>
     <a href="./guide.html">가이드·FAQ</a>
   </nav>
@@ -1779,6 +1780,36 @@
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && shareModalEl && !shareModalEl.hidden) closeShareModal();
   });
+})();
+</script>
+<script>
+/* 내 포트폴리오(portfolio.html)에서 넘어온 경우 안내 배너 (계산 로직 스크립트와 분리) */
+(function () {
+  try {
+    var qs = new URLSearchParams(window.location.search);
+    if (qs.get("from") !== "portfolio") return;
+    var banner = document.getElementById("linkBanner");
+    if (!banner) return;
+    var raw = parseFloat(qs.get("div"));
+    var man = isFinite(raw) ? Math.round(raw * 10) / 10 : 0;
+    function fmt(man) {
+      if (!man) return "0원";
+      if (man >= 10000) {
+        var eok = Math.floor(man / 10000);
+        var rest = Math.round((man % 10000) * 10) / 10;
+        return rest ? (eok + "억 " + rest.toLocaleString("ko-KR") + "만 원") : (eok + "억 원");
+      }
+      return man.toLocaleString("ko-KR") + "만 원";
+    }
+    var label = fmt(man);
+    document.getElementById("linkBannerTitle").textContent = "내 포트폴리오에서 넘어왔어요";
+    document.getElementById("linkBannerMain").innerHTML = "내 포트폴리오의 예상 연 배당(세전) <strong>" + label + "</strong>을 연간 배당·이자(세전)에 자동 입력해 바로 계산했어요.";
+    document.getElementById("linkBannerSummary").innerHTML = "<span class='lb-chip'>연간 배당·이자 입력값 <strong>" + label + " (세전)</strong></span>";
+    document.getElementById("linkBannerNote").innerHTML = "내 포트폴리오의 세전 연 배당 합계(원화 환산) 기준이에요. 연봉·소득공제는 저장된 값 그대로 계산했고, 배당 유형은 <strong>이자·국내ETF 등(가산 없음)</strong>으로 맞췄어요. <a href='./portfolio.html'>← 내 포트폴리오로 돌아가기</a>";
+    banner.hidden = false;
+    var closeBtn = document.getElementById("linkBannerClose");
+    if (closeBtn) closeBtn.addEventListener("click", function () { banner.hidden = true; });
+  } catch (e) {}
 })();
 </script>
 <script src="./range-guard.js"></script>

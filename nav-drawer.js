@@ -33,7 +33,8 @@
         ["목표 월배당 설계기", "./goal.html", "goal.html"],
         ["배당 ETF 비교", "./compare.html", "compare.html"],
         ["파이어(은퇴) 계산기", "./fire.html", "fire.html"],
-        ["포트폴리오 백테스트", "./backtest.html", "backtest.html"]
+        ["포트폴리오 백테스트", "./backtest.html", "backtest.html"],
+        ["내 포트폴리오", "./portfolio.html", "portfolio.html"]
       ]
     },
     {
