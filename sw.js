@@ -14,6 +14,7 @@ const PRECACHE_URLS = [
   './calendar.html',
   './backtest.html',
   './goal.html',
+  './compare.html',
   './guide.html',
   './cases.html',
   './about.html',

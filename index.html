@@ -491,6 +491,7 @@
     <a href="./index.html" aria-current="page">배당·세금 계산기</a>
     <a href="./calendar.html">배당 캘린더</a>
     <a href="./goal.html">목표 월배당 설계기</a>
+    <a href="./compare.html">배당 ETF 비교</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./cases.html">한도표·사례집</a>
     <a href="./guide.html">가이드·FAQ</a>
@@ -1308,6 +1309,12 @@
       main.innerHTML = "배당 캘린더의 세전 연 예상 배당 <strong>" + amountText + "</strong>을 연간 배당·이자(세전)에 자동 입력해 바로 계산했어요.";
       summary.innerHTML = "<span class='lb-chip'>연간 배당·이자 입력값 <strong>" + divLabel + " (세전)</strong></span>";
       note.innerHTML = "종목별 세전 배당 합계(원화 환산) 기준이에요. 연봉·소득공제는 저장된 값 그대로 계산했고, 배당 유형은 <strong>이자·국내ETF 등(가산 없음)</strong>으로 맞췄어요. <a href='./calendar.html'>← 배당 캘린더로 돌아가기</a>";
+    } else if (from === "compare") {
+      var cmpTicker = String(qs.get("ticker") || "").toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
+      title.textContent = "배당 ETF 비교에서 넘어왔어요";
+      main.innerHTML = "배당 ETF 비교의 " + (cmpTicker ? "<strong>" + cmpTicker + "</strong> " : "") + "세전 연 예상 배당 <strong>" + divLabel + "</strong>을 연간 배당·이자(세전)에 자동 입력해 바로 계산했어요.";
+      summary.innerHTML = "<span class='lb-chip'>연간 배당·이자 입력값 <strong>" + divLabel + " (세전)</strong></span>";
+      note.innerHTML = "최근 1년 실제 배당(TTM) × 투자금 기준 세전 금액이에요. 연봉·소득공제는 저장된 값 그대로 계산했고, 배당 유형은 <strong>이자·국내ETF 등(가산 없음)</strong>으로 맞췄어요. <a href='./compare.html'>← 배당 ETF 비교로 돌아가기</a>";
     } else {
       return;
     }
@@ -1330,7 +1337,7 @@
     divInput.value = String(divMan);
     divRange.value = Math.min(15000, Math.max(0, divMan));
     saveKey("div_man", divInput.value);
-    if (from === "goal" || from === "calendar") showLinkBanner(qs, from, divMan);
+    if (from === "goal" || from === "calendar" || from === "compare") showLinkBanner(qs, from, divMan);
     var closeBtn = document.getElementById("linkBannerClose");
     if (closeBtn) closeBtn.addEventListener("click", function () {
       var b = document.getElementById("linkBanner");
