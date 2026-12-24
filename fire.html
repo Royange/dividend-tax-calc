@@ -32,7 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=17" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=17" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -306,6 +307,37 @@
   .hero-main .hero-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.55; }
   .hero-main.done { background: var(--good-soft); }
   .hero-main.done .hero-label, .hero-main.done .hero-fire strong { color: var(--good); }
+
+  /* 파이어 D-데이 카드 */
+  .dday-card {
+    margin-bottom: 10px; padding: 15px 16px 14px;
+    border-radius: 14px; border: 1px solid var(--line);
+    background: linear-gradient(135deg, var(--accent-soft) 0%, var(--soft) 100%);
+  }
+  .dd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .dd-kicker { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); }
+  .dd-when { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dd-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
+  .dd-prefix { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .dd-num {
+    font-size: clamp(30px, 9.4vw, 40px); font-weight: 900; letter-spacing: -0.03em;
+    line-height: 1.12; color: var(--accent-ink); font-variant-numeric: tabular-nums;
+  }
+  .dd-num.done { color: var(--good); font-size: clamp(22px, 6.4vw, 28px); letter-spacing: -0.02em; }
+  .dd-num.warn { color: var(--warn); font-size: clamp(21px, 6.2vw, 27px); letter-spacing: -0.02em; }
+  .dd-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  .dd-opts { display: grid; gap: 6px; margin-top: 10px; }
+  .dd-opts[hidden] { display: none; }
+  .dd-opt {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px;
+    padding: 9px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--line);
+  }
+  .dd-opt-k { font-size: 12.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
+  .dd-opt-v { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .dd-opt-v strong { font-size: 15px; font-weight: 900; color: var(--good); letter-spacing: -0.02em; }
+  .dd-opt.alt .dd-opt-v strong { color: var(--accent-ink); }
+  .dd-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .dd-note:empty { display: none; }
 
   .hero-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -857,6 +889,29 @@
       <div class="hero-timing" id="retireTiming">—</div>
       <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong><span class="tax-badge" id="taxBadge">배당세 반영</span></div>
       <div class="hero-sub" id="heroSub">—</div>
+    </div>
+
+    <div class="dday-card" id="ddayCard" aria-label="파이어 D-데이 카드">
+      <div class="dd-top">
+        <span class="dd-kicker">🔥 파이어 D-데이</span>
+        <span class="dd-when" id="ddayWhen">—</span>
+      </div>
+      <div class="dd-big">
+        <span class="dd-prefix" id="ddayPrefix">파이어까지</span>
+        <span class="dd-num" id="ddayNum">—</span>
+      </div>
+      <p class="dd-sub" id="ddaySub">—</p>
+      <div class="dd-opts" id="ddayOpts">
+        <div class="dd-opt" id="ddayOpt10">
+          <span class="dd-opt-k">월 +10만 원 더 모으면</span>
+          <span class="dd-opt-v" id="ddayVal10">—</span>
+        </div>
+        <div class="dd-opt alt" id="ddayOpt30">
+          <span class="dd-opt-k">월 +30만 원 더 모으면</span>
+          <span class="dd-opt-v" id="ddayVal30">—</span>
+        </div>
+      </div>
+      <p class="dd-note" id="ddayNote"></p>
     </div>
 
     <div class="tax-strip" id="taxStrip">
@@ -1603,6 +1658,9 @@
   var nhisBasisNote = $("nhisBasisNote"), nhisExtraNote = $("nhisExtraNote"), healthDetailBody = $("healthDetailBody");
 
   var scenarioBody = $("scenarioBody"), scenarioNote = $("scenarioNote");
+  var ddayWhen = $("ddayWhen"), ddayPrefix = $("ddayPrefix"), ddayNum = $("ddayNum"), ddaySub = $("ddaySub");
+  var ddayOpts = $("ddayOpts"), ddayVal10 = $("ddayVal10"), ddayVal30 = $("ddayVal30"), ddayNote = $("ddayNote");
+  var lastDday = null;
   var chartBadge = $("chartBadge"), chartNote = $("chartNote"), chartWrap = $("chartWrap"), canvas = $("fireChart"), chartTooltip = $("chartTooltip");
 
   /* ---------- 입력 동기화 ---------- */
@@ -1715,6 +1773,79 @@
   });
 
   /* ---------- 렌더 ---------- */
+  /* ---------- 파이어 D-데이 카드 ----------
+   * 1개월 = 365.25 ÷ 12 = 30.4375일(4년 윤년 주기 평균)로 환산해 D-데이 일수를 구한다.
+   * 월 +10·+30만 원 단축 일수는 같은 buildResult() 시뮬레이션에서 state.monthly만 늘려 다시 돌린
+   * retireMonth에서 나온 일수 차이를 그대로 쓴다(어림셈 없음). */
+  var DAYS_PER_MONTH = 365.25 / 12;
+  function monthsToDays(m) { return Math.round(m * DAYS_PER_MONTH); }
+  function retireMonthsWithMonthlyExtra(extraMan) {
+    var orig = state.monthly;
+    state.monthly = orig + extraMan;
+    var r2 = buildResult();
+    state.monthly = orig;
+    return r2.mainProj.retireMonth;
+  }
+  function fmtDaysNum(d) { return d.toLocaleString("ko-KR"); }
+  function fillDdayOptSaved(el, d0, m1, d1) {
+    if (m1 < 0 || d1 == null) { el.textContent = "90세까지는 아직 어려워요"; return; }
+    if (m1 === 0) { el.innerHTML = "<strong>" + fmtDaysNum(d0) + "일</strong> 단축! (지금 바로 가능)"; return; }
+    el.innerHTML = "<strong>" + fmtDaysNum(d0 - d1) + "일</strong> 단축!";
+  }
+  function fillDdayOptUnreach(el, m1, d1) {
+    if (m1 < 0 || d1 == null) { el.textContent = "90세까지는 아직 어려워요"; return; }
+    if (m1 === 0) { el.innerHTML = "지금 바로 파이어 가능! <strong>🎉</strong>"; return; }
+    el.innerHTML = "<strong>D-" + fmtDaysNum(d1) + "일</strong> · 90세 이전 가능!";
+  }
+  function updateDdayCard(st, res, mainProj) {
+    var m0 = mainProj.retireMonth;
+    var m10 = retireMonthsWithMonthlyExtra(10);
+    var m30 = retireMonthsWithMonthlyExtra(30);
+    var d0 = m0 >= 0 ? monthsToDays(m0) : null;
+    var d10 = m10 >= 0 ? monthsToDays(m10) : null;
+    var d30 = m30 >= 0 ? monthsToDays(m30) : null;
+    lastDday = {
+      retireMonths: m0, retireDays: d0,
+      plus10Months: m10, plus10Days: d10, plus10SavedDays: (m0 >= 0 && m10 >= 0) ? (d0 - d10) : null,
+      plus30Months: m30, plus30Days: d30, plus30SavedDays: (m0 >= 0 && m30 >= 0) ? (d0 - d30) : null,
+      monthlySaveMan: st.monthly, daysPerMonth: DAYS_PER_MONTH
+    };
+
+    ddayNum.classList.remove("done", "warn");
+    ddayPrefix.hidden = false;
+    ddayOpts.hidden = false;
+
+    if (m0 === 0) {
+      ddayWhen.textContent = "지금";
+      ddayPrefix.hidden = true;
+      ddayNum.classList.add("done");
+      ddayNum.textContent = "🎉 이미 파이어 달성 가능!";
+      ddaySub.textContent = "현재 순자산 " + fmtMan(st.assets) + "만으로 필요 자산 " + fmtMan(res.fireNumber / 10000) + "을 채웠어요.";
+      ddayOpts.hidden = true;
+      ddayNote.textContent = "";
+      return;
+    }
+
+    if (m0 < 0) {
+      ddayWhen.textContent = "90세 기준";
+      ddayPrefix.hidden = true;
+      ddayNum.classList.add("warn");
+      ddayNum.textContent = "90세까지 도달 어려움";
+      ddaySub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · " + (st.rateMode === "yield" ? "배당수익률 " : "실질수익률 ") + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요.";
+      fillDdayOptUnreach(ddayVal10, m10, d10);
+      fillDdayOptUnreach(ddayVal30, m30, d30);
+      ddayNote.textContent = "월 +10·+30만 원은 지금 조건에서 월 저축만 늘려 같은 시뮬레이션으로 다시 계산한 값이에요.";
+      return;
+    }
+
+    ddayWhen.textContent = dateAfterMonths(m0);
+    ddayNum.textContent = "D-" + fmtDaysNum(d0) + "일";
+    ddaySub.textContent = fmtMonthsPeriod(m0) + " 뒤 · " + fmtAge(mainProj.retireAge);
+    fillDdayOptSaved(ddayVal10, d0, m10, d10);
+    fillDdayOptSaved(ddayVal30, d0, m30, d30);
+    ddayNote.textContent = "1개월 = 30.4375일 환산 · 월 +10·+30만 원은 월 저축만 늘려 같은 시뮬레이션으로 다시 계산했어요.";
+  }
+
   function render() {
     var st = state;
     if (st.targetAge < st.age) st.targetAge = st.age;
@@ -1877,6 +2008,9 @@
     seedProgress.classList.toggle("done", pct >= 100);
     progressNow.textContent = "현재 " + fmtMan(st.assets);
     progressPct.textContent = "목표 " + fmtMan(fire / 10000) + " · " + Math.min(9999, pct).toFixed(1) + "%";
+
+    // ---- 파이어 D-데이 카드 ----
+    updateDdayCard(st, res, mainProj);
 
     // 세금·세후 실수령 스트립 (세금 반영 모드)
     if (taxOn) {
@@ -2098,6 +2232,7 @@
           fireNumberWon: fire,
           retireMonths: res.retireMonth,
           retireAge: res.retireAge,
+          dday: lastDday,
           reached: reached,
           targetAge: res.targetAge,
           targetFireWon: res.targetFire,
@@ -2436,9 +2571,9 @@
   render();
 })();
 </script>
-<script src="./range-guard.js?v=16"></script>
-<script src="./pwa-banner.js?v=16" defer></script>
-<script src="./nav-drawer.js?v=16" defer></script>
+<script src="./range-guard.js?v=17"></script>
+<script src="./pwa-banner.js?v=17" defer></script>
+<script src="./nav-drawer.js?v=17" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
