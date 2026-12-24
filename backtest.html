@@ -540,6 +540,7 @@
     <a href="./goal.html">목표 월배당 설계기</a>
     <a href="./compare.html">배당 ETF 비교</a>
     <a href="./fire.html">파이어(은퇴) 계산기</a>
+    <a href="./allocate.html">계좌 배분</a>
     <a href="./backtest.html" aria-current="page">포트폴리오 백테스트</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./cases.html">한도표·사례집</a>
@@ -1756,12 +1757,49 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     } catch (e) { return null; }
   }
 
+  function portfolioSummary() {
+    try {
+      var raw = localStorage.getItem(PORTFOLIO_KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      if (!p) return null;
+      var totalValue = Number(p.totalValue);
+      if (!isFinite(totalValue) || totalValue <= 0) return null;
+      var totalBefore = Number(p.totalBefore);
+      var yieldPct = Number(p.yieldPct);
+      return {
+        totalValue: totalValue,
+        totalBefore: (isFinite(totalBefore) && totalBefore > 0) ? totalBefore : 0,
+        yieldPct: (isFinite(yieldPct) && yieldPct > 0) ? yieldPct : 0
+      };
+    } catch (e) { return null; }
+  }
+
+  // 내 포트폴리오 평가액 → 초기 투자금(만 원)
+  var pfInitMan = 0;
+  function applyPortfolioInit(initFromUrl) {
+    var man = NaN;
+    if (initFromUrl != null && initFromUrl !== "") man = Number(initFromUrl);
+    if (!isFinite(man) || man <= 0) {
+      var sum = portfolioSummary();
+      if (sum) man = Math.round(sum.totalValue / 10000);
+    }
+    if (!isFinite(man) || man <= 0) return 0;
+    var clamped = clampNum(Math.round(man), 0, 1000000);
+    if (!(clamped > 0)) return 0;
+    state.initialMan = clamped;
+    if (!state.simInitialTouched) state.simInitialMan = clamped;
+    pfInitMan = clamped;
+    saveState();
+    return clamped;
+  }
+
   function setPfBar(linked, count, missing) {
     var bar = document.getElementById("pfBar");
     var msg = document.getElementById("pfBarMsg");
     if (!bar || !msg) return;
     bar.classList.toggle("is-linked", !!linked);
-    if (linked) msg.textContent = "내 포트폴리오 연동됨 · " + count + "종목 (비중 자동)";
+    if (linked) msg.textContent = "내 포트폴리오 연동됨 · " + count + "종목 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본 조합으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
     else if (count > 0) msg.textContent = "저장된 내 포트폴리오 " + count + "종목을 불러올 수 있어요";
     else msg.textContent = "기기에 저장된 내 포트폴리오가 없어요 — 내 포트폴리오에서 종목을 추가해 보세요";
@@ -1771,8 +1809,13 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var rows = portfolioToRows();
     if (!rows) { setPfBar(false, 0); return false; }
     state.portfolio = rows;
+    var initParam = null;
+    try { initParam = new URLSearchParams(window.location.search).get("init"); } catch (e) {}
+    applyPortfolioInit(initParam);
     saveState();
     setPfBar(true, rows.length);
+    syncMoneyUI();
+    syncSimInputsUI();
     renderRows();
     scheduleRun(30);
     return true;
@@ -4065,9 +4108,15 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function init() {
     loadState();
     var fromPortfolio = false;
-    try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
+    var qsInit = null;
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      fromPortfolio = qs.get("from") === "portfolio";
+      qsInit = qs.get("init");
+    } catch (e) {}
     if (fromPortfolio) {
       var pfRows = portfolioToRows();
+      applyPortfolioInit(qsInit);
       if (pfRows) {
         state.portfolio = pfRows;
         saveState();
@@ -4129,8 +4178,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js" defer></script>
-<script src="./nav-drawer.js" defer></script>
+<script src="./pwa-banner.js?v=10" defer></script>
+<script src="./nav-drawer.js?v=10" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

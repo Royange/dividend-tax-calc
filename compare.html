@@ -511,6 +511,7 @@
     <a href="./goal.html">목표 월배당 설계기</a>
     <a href="./compare.html" aria-current="page">배당 ETF 비교</a>
     <a href="./fire.html">파이어(은퇴) 계산기</a>
+    <a href="./allocate.html">계좌 배분</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./cases.html">한도표·사례집</a>
@@ -946,12 +947,53 @@
     } catch (e) { return null; }
   }
 
+  // 내 포트폴리오에 함께 저장된 평가액·배당수익률·환율 (rl_portfolio_v1)
+  var pfInvestMan = 0;
+  var pfFxRate = 0;
+  function portfolioMeta() {
+    try {
+      var raw = localStorage.getItem(PORTFOLIO_KEY);
+      if (!raw) return null;
+      var p = JSON.parse(raw);
+      if (!p) return null;
+      var tv = Number(p.totalValue);
+      var yp = Number(p.yieldPct);
+      var fx = Number(p.fxRate);
+      return {
+        totalValue: (isFinite(tv) && tv > 0) ? tv : 0,
+        yieldPct: (isFinite(yp) && yp > 0) ? yp : 0,
+        fxRate: (isFinite(fx) && fx >= 500 && fx <= 3000) ? Math.round(fx * 100) / 100 : 0
+      };
+    } catch (e) { return null; }
+  }
+
+  function applyPortfolioMeta(initParam, fxParam) {
+    var meta = portfolioMeta();
+    var man = NaN;
+    if (initParam != null && initParam !== "") man = Number(initParam);
+    if ((!isFinite(man) || man <= 0) && meta && meta.totalValue > 0) man = Math.round(meta.totalValue / 10000);
+    if (isFinite(man) && man > 0) {
+      var v = clampNum(Math.round(man), 100, 500000);
+      if (v > 0) { state.investMan = v; pfInvestMan = v; }
+    }
+    var fx = NaN;
+    if (fxParam != null && fxParam !== "") fx = Number(fxParam);
+    if ((!isFinite(fx) || fx < 500 || fx > 3000) && meta && meta.fxRate > 0) fx = meta.fxRate;
+    if (isFinite(fx) && fx >= 500 && fx <= 3000) {
+      state.fxRate = Math.round(fx * 100) / 100;
+      state.fxManual = true;
+      state.fxSource = "manual";
+      pfFxRate = state.fxRate;
+    }
+    saveState();
+  }
+
   function setPfBar(linked, count, missing) {
     var bar = document.getElementById("pfBar");
     var msg = document.getElementById("pfBarMsg");
     if (!bar || !msg) return;
     bar.classList.toggle("is-linked", !!linked);
-    if (linked) msg.textContent = "내 포트폴리오 연동됨 · 상위 " + count + "종목";
+    if (linked) msg.textContent = "내 포트폴리오 연동됨 · 상위 " + count + "종목" + (pfInvestMan > 0 ? " · 투자금 " + fmtMan(pfInvestMan) : "") + (pfFxRate > 0 ? " · 환율 " + pfFxRate.toLocaleString("ko-KR") + "원" : "");
     else if (missing === "short") msg.textContent = "내 포트폴리오에 1종목만 있어요 — 비교하려면 2종목 이상이 필요해요";
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본 종목으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
     else if (count > 0) msg.textContent = "저장된 내 포트폴리오 종목을 불러올 수 있어요";
@@ -963,7 +1005,15 @@
     if (!syms) { setPfBar(false, 0); return false; }
     if (syms.length < MIN_TICKERS) { setPfBar(false, 0, "short"); return false; }
     state.tickers = syms.slice();
-    saveState();
+    var initParam = null, fxParam = null;
+    try {
+      var qs = new URLSearchParams(window.location.search);
+      initParam = qs.get("init");
+      fxParam = qs.get("fx");
+    } catch (e) {}
+    applyPortfolioMeta(initParam, fxParam);
+    syncInvestUI();
+    syncFxInput();
     setPfBar(true, syms.length);
     renderRows();
     syncPresetChips();
@@ -2736,7 +2786,10 @@
       var pfSyms = portfolioToTickers();
       if (pfSyms && pfSyms.length >= MIN_TICKERS) {
         state.tickers = pfSyms.slice();
-        saveState();
+        try {
+          var qsPf = new URLSearchParams(window.location.search);
+          applyPortfolioMeta(qsPf.get("init"), qsPf.get("fx"));
+        } catch (e) {}
         setPfBar(true, pfSyms.length);
       } else {
         setPfBar(false, 0, pfSyms ? "short" : true);
@@ -2811,9 +2864,9 @@
   init();
 })();
 </script>
-<script src="./range-guard.js"></script>
-<script src="./pwa-banner.js" defer></script>
-<script src="./nav-drawer.js" defer></script>
+<script src="./range-guard.js?v=10"></script>
+<script src="./pwa-banner.js?v=10" defer></script>
+<script src="./nav-drawer.js?v=10" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

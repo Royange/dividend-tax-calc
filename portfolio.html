@@ -516,6 +516,7 @@
     <a href="./goal.html">목표 월배당 설계기</a>
     <a href="./compare.html">배당 ETF 비교</a>
     <a href="./fire.html">파이어(은퇴) 계산기</a>
+    <a href="./allocate.html">계좌 배분</a>
     <a href="./backtest.html">포트폴리오 백테스트</a>
     <a href="./portfolio.html" aria-current="page">내 포트폴리오</a>
     <a href="./cases.html">한도표·사례집</a>
@@ -593,10 +594,13 @@
       <span class="type-pill">원클릭 연동</span>
     </h2>
     <div class="link-grid">
-      <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio">배당 캘린더에서 보기 →<span>종목·수량 그대로 1~12월 배당 달력</span></a>
+      <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio">배당 캘린더에서 보기 →<span>종목·수량·환율 그대로 1~12월 배당 달력</span></a>
       <a class="link-tile" id="linkCalc" href="./index.html?from=portfolio">세금·건보료 계산기 →<span>예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
-      <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio">포트폴리오 백테스트 →<span>평가액 비중 그대로 과거 성과로</span></a>
-      <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio">종목 수익률 비교 →<span>비중 큰 상위 4종목 나란히 비교</span></a>
+      <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio">포트폴리오 백테스트 →<span>평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
+      <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio">종목 수익률 비교 →<span>비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
+      <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio">계좌 배분 최적화 →<span>평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
+      <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio">목표 월배당 설계기 →<span>현재 시드(평가액)·배당수익률 그대로</span></a>
+      <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio">파이어(은퇴) 계산기 →<span>투자 자산(평가액)·연 배당금 그대로</span></a>
     </div>
     <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
   </section>
@@ -632,24 +636,25 @@
     <hr class="divider" />
 
     <div class="backup-row">
-      <button type="button" class="link-btn" id="copyJsonBtn">JSON 복사</button>
-      <button type="button" class="link-btn" id="restoreBtn">붙여넣기 복원</button>
+      <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
+      <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
     </div>
+    <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요.</p>
     <div class="backup-msg" id="backupMsg" role="status"></div>
 
     <div class="backup-box" id="copyBox" hidden>
       <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
-      <textarea id="copyInput" readonly aria-label="포트폴리오 JSON 백업 내용"></textarea>
+      <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
       <div class="backup-actions">
         <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
       </div>
     </div>
 
     <div class="backup-box" id="restoreBox" hidden>
-      <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘JSON 복사’로 백업한 내용을 그대로 붙여넣고 복원을 눌러 주세요.</p>
-      <textarea id="restoreInput" placeholder='{"updatedAt":"...","fxRate":1338.7,"items":[{"symbol":"SCHD","name":"...","shares":100}]}' aria-label="복원할 포트폴리오 JSON"></textarea>
+      <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
+      <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
       <div class="backup-actions">
-        <button type="button" class="btn-primary" id="restoreApplyBtn">복원하기</button>
+        <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
         <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
       </div>
       <div class="backup-msg" id="restoreMsg" role="status"></div>
@@ -843,7 +848,13 @@
       if (isFinite(w) && w > 0) item.weight = Math.round(w * 100) / 100;
       items.push(item);
     }
-    return { updatedAt: new Date().toISOString(), fxRate: state.fxRate, items: items };
+    var payload = { updatedAt: new Date().toISOString(), fxRate: state.fxRate, items: items };
+    if (lastSummary && lastSummary.totalValue > 0) {
+      payload.totalValue = lastSummary.totalValue;
+      payload.totalBefore = lastSummary.totalBefore;
+      payload.yieldPct = lastSummary.yieldPct;
+    }
+    return payload;
   }
 
   function saveState() {
@@ -938,6 +949,9 @@
     linkCalc: document.getElementById("linkCalc"),
     linkBacktest: document.getElementById("linkBacktest"),
     linkCompare: document.getElementById("linkCompare"),
+    linkAllocate: document.getElementById("linkAllocate"),
+    linkGoal: document.getElementById("linkGoal"),
+    linkFire: document.getElementById("linkFire"),
     linkHint: document.getElementById("linkHint"),
     copyJsonBtn: document.getElementById("copyJsonBtn"),
     restoreBtn: document.getElementById("restoreBtn"),
@@ -1237,6 +1251,7 @@
   }
 
   var currentModel = null;
+  var lastSummary = null; // 마지막으로 계산된 평가액·연 배당·배당수익률 (다른 탭 연동용으로 rl_portfolio_v1에 함께 저장)
 
   function buildModel(rows) {
     var model = {
@@ -1388,12 +1403,19 @@
   }
 
   function updateLinks(model) {
-    els.linkCalendar.setAttribute("href", "./calendar.html?from=portfolio");
-    els.linkBacktest.setAttribute("href", "./backtest.html?from=portfolio");
-    els.linkCompare.setAttribute("href", "./compare.html?from=portfolio");
+    var totalValue = model && model.totalValue > 0 ? model.totalValue : 0;
+    var initMan = totalValue > 0 ? Math.round(totalValue / 10000) : 0;
+    var initQuery = initMan > 0 ? "&init=" + initMan : "";
+    var fxQuery = state.fxRate ? "&fx=" + state.fxRate : "";
+    els.linkCalendar.setAttribute("href", "./calendar.html?from=portfolio" + fxQuery);
+    els.linkBacktest.setAttribute("href", "./backtest.html?from=portfolio" + initQuery);
+    els.linkCompare.setAttribute("href", "./compare.html?from=portfolio" + initQuery + fxQuery);
+    if (els.linkAllocate) els.linkAllocate.setAttribute("href", "./allocate.html?from=portfolio");
+    if (els.linkGoal) els.linkGoal.setAttribute("href", "./goal.html?from=portfolio");
+    if (els.linkFire) els.linkFire.setAttribute("href", "./fire.html?from=portfolio");
     els.linkCalc.setAttribute("href", calcHref(model));
     if (model && model.totalBefore > 0) {
-      els.linkHint.textContent = "‘세금·건보료 계산기’로 예상 연 배당(세전) " + fmtWon(model.totalBefore) + "이 자동 입력돼요.";
+      els.linkHint.textContent = "‘세금·건보료 계산기’에는 예상 연 배당(세전) " + fmtWon(model.totalBefore) + "이, 다른 탭에는 평가액 " + fmtWon(totalValue) + "·배당수익률 " + model.yieldPct.toFixed(2) + "%가 자동 입력돼요.";
     } else {
       els.linkHint.textContent = "버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.";
     }
@@ -1476,6 +1498,13 @@
     }
     var model = buildModel(rows);
     currentModel = model;
+    if (model.totalValue > 0) {
+      lastSummary = {
+        totalValue: Math.round(model.totalValue),
+        totalBefore: Math.round(model.totalBefore),
+        yieldPct: Math.round(model.yieldPct * 100) / 100
+      };
+    }
     updateRowUI(rows, model);
     renderSummary(model, rows);
     updateLinks(model);
@@ -1549,7 +1578,7 @@
     function done(ok) {
       if (ok) {
         els.copyBox.hidden = true;
-        els.backupMsg.textContent = "JSON을 복사했어요. 다른 기기의 ‘붙여넣기 복원’에 그대로 붙여넣으면 옮겨져요.";
+        els.backupMsg.textContent = "백업 코드를 복사했어요. 다른 기기의 ‘백업 불러오기’에 그대로 붙여넣으면 옮겨져요.";
       } else {
         openCopyBox(text, "자동 복사가 막혀 있어요. 아래 칸의 글자를 길게 눌러 전체 복사해 주세요.");
       }
@@ -1572,17 +1601,17 @@
   function applyRestore() {
     var raw = String(els.restoreInput.value || "").trim();
     if (!raw) {
-      els.restoreMsg.textContent = "붙여넣은 내용이 비어 있어요. 먼저 ‘JSON 복사’로 백업한 내용을 붙여넣어 주세요.";
+      els.restoreMsg.textContent = "붙여넣은 내용이 비어 있어요. 먼저 ‘백업 코드 복사’로 저장한 내용을 붙여넣어 주세요.";
       return;
     }
     var p = null;
     try { p = JSON.parse(raw); } catch (e) {
-      els.restoreMsg.textContent = "JSON 형식이 아니에요. ‘JSON 복사’로 만든 내용을 그대로 붙여넣어 주세요.";
+      els.restoreMsg.textContent = "백업 코드 형식이 아니에요. ‘백업 코드 복사’로 만든 내용을 그대로 붙여넣어 주세요.";
       return;
     }
     var srcItems = Array.isArray(p) ? p : (p && Array.isArray(p.items) ? p.items : null);
     if (!srcItems) {
-      els.restoreMsg.textContent = "items 목록을 찾지 못했어요. ‘JSON 복사’로 만든 내용을 그대로 붙여넣어 주세요.";
+      els.restoreMsg.textContent = "포트폴리오 목록을 찾지 못했어요. ‘백업 코드 복사’로 만든 내용을 그대로 붙여넣어 주세요.";
       return;
     }
     var items = [];
@@ -1595,7 +1624,7 @@
       items.push(it);
     }
     if (!items.length) {
-      els.restoreMsg.textContent = "복원할 수 있는 종목이 없어요. symbol·shares가 들어 있는지 확인해 주세요.";
+      els.restoreMsg.textContent = "불러올 수 있는 종목이 없어요. 백업 코드가 온전한지 확인해 주세요.";
       return;
     }
     state.items = items;
@@ -1606,7 +1635,7 @@
     els.restoreBox.hidden = true;
     els.restoreInput.value = "";
     els.restoreMsg.textContent = "";
-    els.backupMsg.textContent = "포트폴리오 " + items.length + "종목을 복원했어요.";
+    els.backupMsg.textContent = "포트폴리오 " + items.length + "종목을 불러왔어요.";
     syncFxInput();
     renderRows();
     refreshNow();
@@ -2176,9 +2205,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js"></script>
-<script src="./pwa-banner.js" defer></script>
-<script src="./nav-drawer.js" defer></script>
+<script src="./range-guard.js?v=10"></script>
+<script src="./pwa-banner.js?v=10" defer></script>
+<script src="./nav-drawer.js?v=10" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
