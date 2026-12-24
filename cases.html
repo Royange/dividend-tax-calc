@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=21" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=21" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -205,7 +205,7 @@
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
-    <a href="./home.html">홈</a>
+    <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금·건보료</a>
     <a href="./calendar.html">배당 캘린더</a>
@@ -229,7 +229,7 @@
 
   <section class="card" aria-label="계산 조건">
     <p class="disclaimer" style="margin:0 0 6px;"><strong>공통 계산 조건</strong> — 2026년 지급분 · 2026년 공식 요율 기준 · 기본 소득공제 150만 원(본인만, 계산기 기본값) · 배당 유형은 <strong>이자·국내ETF 등</strong>(15.4% 원천징수, 가산 없음). 각 항목에 <strong>국내 일반배당</strong>(2026년 가산율 10%) 기준 결과를 따로 적었습니다.</p>
-    <p class="disclaimer" style="margin:0;">이 페이지의 모든 수치는 이 사이트 계산기(<a href="./">index.html</a>)에 구현된 2026년 계산 로직을 그대로 옮긴 프로그램으로 1만 원 단위까지 전수 계산했고, 계산기 원본 JavaScript와 1,107개 입력 조합을 대조해 <strong>불일치 0건</strong>을 확인했습니다. (기준일 2026-12-23)</p>
+    <p class="disclaimer" style="margin:0;">이 페이지의 모든 수치는 이 사이트 계산기(<a href="./">배당소득세·건보료 계산기</a>)에 구현된 2026년 계산 로직을 그대로 옮긴 프로그램으로 1만 원 단위까지 전수 계산했고, 계산기 원본 JavaScript와 1,107개 입력 조합을 대조해 <strong>불일치 0건</strong>을 확인했습니다. (기준일 2026-12-23)</p>
   </section>
 
   <nav class="card" aria-label="목차">
@@ -532,7 +532,7 @@
     <div class="card">
       <ul>
         <li><strong>2026년 공식 요율</strong>: 건강보험료율 7.19%, 장기요양보험료율 0.9448%(소득 대비, 합계 8.1348%), 소득월액·지역 건보료 월 상한 4,591,740원(건강보험료 본분 기준), 금융소득 종합과세 2,000만 원, 직장가입자 보수 외 소득 2,000만 원, 지역가입자 1,000만 원, 원천징수 15.4%(소득세 14% + 지방소득세 1.4%), 국내 일반배당 가산율 10%(2026년 지급분).</li>
-        <li><strong>계산 방식</strong>: 계산기(<a href="./">index.html</a>)의 2026년 계산 로직과 동일합니다. — 6~45% 8단계 누진세율과 근로소득공제표(제47조), 비교과세(A안 종합합산 vs B안 14% 분리과세 중 큰 쪽), 배당세액공제 min(가산액, A안−B안), 추가 건보료 = ((초과분 ÷ 12) × 7.19% + 장기요양) × 12, 월 상한 적용.</li>
+        <li><strong>계산 방식</strong>: 계산기(<a href="./">배당소득세·건보료 계산기</a>)의 2026년 계산 로직과 동일합니다. — 6~45% 8단계 누진세율과 근로소득공제표(제47조), 비교과세(A안 종합합산 vs B안 14% 분리과세 중 큰 쪽), 배당세액공제 min(가산액, A안−B안), 추가 건보료 = ((초과분 ÷ 12) × 7.19% + 장기요양) × 12, 월 상한 적용.</li>
         <li><strong>가정</strong>: 기본 소득공제 150만 원(본인만, 계산기 기본값), 연봉 0원은 지역가입자, 연봉 &gt; 0은 직장가입자. 근로소득세액공제 등 세액공제는 반영하지 않아 추가 종소세는 보수적(많게) 추정입니다.</li>
         <li><strong>검증</strong>: 이 페이지의 모든 수치는 계산기 로직을 그대로 옮긴 프로그램으로 1만 원 단위까지 계산했고, 계산기 원본 JavaScript와 1,107개 입력 조합을 대조해 불일치 0건을 확인했습니다. 페이지 작성 후에도 같은 방식으로 재검증했습니다.</li>
       </ul>
@@ -555,8 +555,8 @@
     <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-23</div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=20" defer></script>
-<script src="./nav-drawer.js?v=20" defer></script>
+<script src="./pwa-banner.js?v=21" defer></script>
+<script src="./nav-drawer.js?v=21" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

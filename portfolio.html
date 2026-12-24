@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=21" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=21" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -483,6 +483,16 @@
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
+
+  /* 계산 방법 · 예시 · FAQ (정적 설명) */
+  .seo-guide h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; }
+  .seo-guide h3:first-of-type { margin-top: 0; }
+  .seo-guide p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .seo-guide p strong { color: var(--ink); }
+  .seo-guide .faq-q { margin: 10px 0 2px; font-weight: 700; color: var(--ink); }
+  .seo-guide .seo-links { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+  .seo-guide a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+  .seo-guide a:hover { text-decoration: underline; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -537,7 +547,7 @@
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
-    <a href="./home.html">홈</a>
+    <a href="/">홈</a>
     <a href="./portfolio.html" aria-current="page">내 포트폴리오</a>
     <a href="./">세금·건보료</a>
     <a href="./calendar.html">배당 캘린더</a>
@@ -705,6 +715,23 @@
       <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
       <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1)에만 저장되며 서버로 보내지 않아요.</p>
     </div>
+  </section>
+
+  <!-- 계산 방법 · 간단 예시 · 자주 묻는 질문 (정적 HTML · JS 없이도 읽힘) -->
+  <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
+    <h2 class="card-title"><span>계산 방법 · 간단 예시 · 자주 묻는 질문</span></h2>
+    <h3>계산 방법</h3>
+    <p>평가액은 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량이며, 미국 종목은 원/달러 환율로 환산해요. 연 배당은 최근 1년 실제 지급된 주당 배당(TTM) × 수량으로 구하고, 세후 금액은 미국 배당 <strong>15%</strong>, 국내 배당 <strong>15.4%</strong>를 차감해요. 세전 연 배당이 <strong>2,000만 원</strong>을 넘으면 금융소득 종합과세·건보료 문턱에 닿고, 입력값은 이 브라우저(localStorage)에만 저장돼요.</p>
+    <h3>간단 예시</h3>
+    <p>미국 ETF 1,000만 원(배당수익률 4%)이면 연 세전 배당 40만 원, 15% 차감 후 약 34만 원이에요. 세전 연 배당이 2,000만 원을 넘으면 초과분이 5월 종합소득세와 건보료(직장가입자 2,000만 원 초과분 소득월액, 지역가입자 1,000만 원 초과 시 전체 합산)에 반영될 수 있어요.</p>
+    <h3>자주 묻는 질문</h3>
+    <p class="faq-q">Q. 종목·수량을 바꾸면 바로 반영되나요?</p>
+    <p>네. 입력이 끝나면 자동으로 저장되고 평가액·예상 배당·한도 게이지가 다시 계산돼요.</p>
+    <p class="faq-q">Q. '전체 탭 한 번에 연동하기'는 어떤 기능인가요?</p>
+    <p>지금 포트폴리오를 배당 캘린더·세금·건보료 계산기·백테스트·종목 비교·계좌 배분·목표 월배당·파이어 계산기에 한 번씩 자동으로 채워 주는 버튼이에요. 각 탭의 다른 설정은 그대로 두고 종목·금액만 갱신해요.</p>
+    <p class="faq-q">Q. 입력한 정보는 서버로 전송되나요?</p>
+    <p>아니에요. 모든 계산은 브라우저 안에서만 이뤄지고 서버에 저장하지 않아요.</p>
+    <p class="seo-links">세율과 건보료 기준은 <a href="./guide.html">계산 원리 · FAQ</a>, 연봉별 사례는 <a href="./cases.html">한도표 · 사례집</a>에서 확인하세요.</p>
   </section>
 
   <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
@@ -2282,9 +2309,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=20"></script>
-<script src="./pwa-banner.js?v=20" defer></script>
-<script src="./nav-drawer.js?v=20" defer></script>
+<script src="./range-guard.js?v=21"></script>
+<script src="./pwa-banner.js?v=21" defer></script>
+<script src="./nav-drawer.js?v=21" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

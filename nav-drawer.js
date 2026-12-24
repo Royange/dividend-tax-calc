@@ -16,7 +16,8 @@
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
  *  - 기존 CSS 변수(--card, --ink, --line, --accent, --accent-soft, --muted)만 사용
- *  - 브랜드 바 로고/이름 클릭 시 ./home.html(홈 대시보드)로 이동
+ *  - 브랜드 바 로고/이름 클릭 시 /(홈 대시보드)로 이동
+ *  - 헤더 로고는 96×96 경량 아이콘(icons/ronyangi-logo-96.png) 사용
  */
 (function () {
   "use strict";
@@ -51,7 +52,7 @@
   function resolveHref(h) {
     return (typeof h === "string" && h.indexOf("./") === 0) ? (BASE + h.slice(2)) : h;
   }
-  var ICON_SRC = BASE + "icons/ronyangi-logo.png";
+  var ICON_SRC = BASE + "icons/ronyangi-logo-96.png"; // 헤더용 96×96 경량 로고(원본 256px는 별도 유지)
 
   // 드로어 메뉴: 홈 → 1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계(입력 → 분석 → 설계) → 가이드·정보
   // 항목: [표시 이름, 링크, 현재 페이지 판별 파일명, "ext" | "", (선택) 짧은 설명]
@@ -59,7 +60,7 @@
     {
       title: "",
       items: [
-        ["홈", "./home.html", "home.html"]
+        ["홈", "/", "home.html"]
       ]
     },
     {
@@ -463,7 +464,7 @@
 
     var home = document.createElement("a");
     home.className = "rl-brand-home";
-    home.href = resolveHref("./home.html");
+    home.href = "/";
     home.setAttribute("aria-label", "로냥랩 배당 연구소 홈으로");
 
     var logo = document.createElement("img");

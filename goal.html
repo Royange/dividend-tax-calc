@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=20" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=20" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=21" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=21" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -406,6 +406,16 @@
   .footer-links a { color: var(--muted); text-decoration: none; }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  /* 계산 방법 · 예시 · FAQ (정적 설명) */
+  .seo-guide h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; }
+  .seo-guide h3:first-of-type { margin-top: 0; }
+  .seo-guide p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .seo-guide p strong { color: var(--ink); }
+  .seo-guide .faq-q { margin: 10px 0 2px; font-weight: 700; color: var(--ink); }
+  .seo-guide .seo-links { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
+  .seo-guide a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
+  .seo-guide a:hover { text-decoration: underline; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -460,7 +470,7 @@
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
-    <a href="./home.html">홈</a>
+    <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금·건보료</a>
     <a href="./calendar.html">배당 캘린더</a>
@@ -691,6 +701,23 @@
       <div class="tooltip" id="chartTooltip" hidden></div>
     </div>
     <p class="hint" id="chartNote"></p>
+  </section>
+
+  <!-- 계산 방법 · 간단 예시 · 자주 묻는 질문 (정적 HTML · JS 없이도 읽힘) -->
+  <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
+    <h2 class="card-title"><span>계산 방법 · 간단 예시 · 자주 묻는 질문</span></h2>
+    <h3>계산 방법</h3>
+    <p>목표 월배당(세후)을 연 금액으로 바꾼 뒤 원천징수율 <strong>15.4%</strong>를 나눠 <strong>세전 연배당</strong>을 구하고, 예상 배당수익률로 나눠 필요 시드를 계산해요. 현재 시드·월 적립금·주가 상승률·배당 재투자를 반영해 도달 기간을 구하고, 세전 연배당이 <strong>2,000만 원</strong>을 넘으면 금융소득 종합과세·건강보험료 경고를 띄워요.</p>
+    <h3>간단 예시</h3>
+    <p>세후 월 200만 원(연 2,400만 원)·배당수익률 4.0%면 세전 연배당 약 2,837만 원, 필요한 총 시드는 약 <strong>7억 922만 원</strong>이에요. 현재 시드 3,000만 원·월 100만 원 적립·재투자 ON이면 약 18년 5개월이 걸려요.</p>
+    <h3>자주 묻는 질문</h3>
+    <p class="faq-q">Q. 세후 15.4%는 어떤 기준인가요?</p>
+    <p>일반계좌에서 배당·분배금을 받을 때 미리 떼는 원천징수율이에요. 미국 주식 배당은 현지에서 15%를 먼저 떼고, 국내 주식·국내 상장 해외 ETF 분배금은 15.4%를 원천징수해요. ISA·연금계좌는 과세가 다르니 '세전' 기준으로 비교하세요.</p>
+    <p class="faq-q">Q. 금융소득 2,000만 원을 넘으면 어떻게 되나요?</p>
+    <p>초과분이 다른 소득과 합산돼 5월 종합소득세 신고 대상이 되고, 건보료도 직장가입자는 2,000만 원 초과분 소득월액, 지역가입자는 1,000만 원 초과 시 전체 금액에 붙어요.</p>
+    <p class="faq-q">Q. 배당 재투자 ON/OFF는 뭐가 다른가요?</p>
+    <p>ON이면 받은 배당을 재투자해 복리로 시드가 늘고, OFF면 배당은 생활비로 쓰고 시드는 주가 상승률만큼만 커져요.</p>
+    <p class="seo-links">계산 원리와 세율표는 <a href="./guide.html">계산 원리 · FAQ</a>, 연봉별 사례는 <a href="./cases.html">한도표 · 사례집</a>에서 더 자세히 볼 수 있어요.</p>
   </section>
 
   <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
@@ -1556,9 +1583,9 @@
   render();
 })();
 </script>
-<script src="./range-guard.js?v=20"></script>
-<script src="./pwa-banner.js?v=20" defer></script>
-<script src="./nav-drawer.js?v=20" defer></script>
+<script src="./range-guard.js?v=21"></script>
+<script src="./pwa-banner.js?v=21" defer></script>
+<script src="./nav-drawer.js?v=21" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
