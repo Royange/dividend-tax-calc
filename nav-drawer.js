@@ -1,10 +1,15 @@
 /*
  * 로냥랩 배당 연구소 전체 메뉴 드로어 (nav-drawer.js)
  * ------------------------------------------------------------
- * 상단 브랜드 바(.rl-brand-bar) 오른쪽에 ☰ 버튼을 붙이고, 누르면 왼쪽에서
+ * 상단 브랜드 바(.rl-brand-bar) 오른쪽에 ☰ 메뉴 버튼을 붙이고, 누르면 왼쪽에서
  * 슬라이드되는 전체 메뉴 드로어를 엽니다.
- *  - 상단 .top-tabs 는 핵심 5개 탭(홈/세금·건보료/ETF 랭킹/계좌 배분/내 포트폴리오)으로
- *    다이어트한 상태를 전제로, 5개 탭이 한 줄에 나란히 채워지도록 스타일을 정돈합니다.
+ *  - ☰ 버튼은 아이콘 + '메뉴' 짧은 글자를 함께 표시해 처음 온 사용자도
+ *    전체 메뉴가 있음을 바로 알 수 있게 합니다(터치 높이 40px).
+ *  - 상단 .top-tabs 는 핵심 10개 탭을 가로로 슬라이드(터치 스크롤)하며,
+ *    깔끔한 웜톤 알약/세그먼트 스타일을 유지합니다. 모바일에서는 오른쪽 끝 탭이
+ *    반쯤 걸쳐(peek) 보여 가로 스크롤을 힌트합니다.
+ *  - window.load 시 현재 페이지 탭(aria-current="page")이 가로 스크롤 컨테이너
+ *    밖에 있으면 scrollIntoView({inline:'center', block:'nearest'})로 화면 안에 보정합니다.
  *  - 전체 14개 도구·가이드는 드로어에 홈 / 계산·분석 도구 / 랭킹·가이드 3묶음으로 제공하고,
  *    랭킹·가이드 묶음 끝에 공식 네이버 카페(외부 링크)를 둡니다.
  *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
@@ -63,15 +68,16 @@
     "/* 상단 브랜드 헤더 */",
     ".rl-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;",
     "height:44px;min-height:44px;margin:0 0 8px;padding:0;min-width:0;max-width:100%;box-sizing:border-box}",
-    ".rl-brand-home{display:inline-flex;align-items:center;gap:8px;min-width:0;min-height:44px;",
-    "text-decoration:none;color:var(--ink,#2d241e);border-radius:10px;",
-    "-webkit-tap-highlight-color:transparent}",
+    ".rl-brand-home{display:inline-flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;",
+    "min-height:44px;overflow:hidden;text-decoration:none;color:var(--ink,#2d241e);",
+    "border-radius:10px;-webkit-tap-highlight-color:transparent}",
     ".rl-brand-home:active{opacity:.72}",
     ".rl-brand-home:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
     ".rl-brand-logo{width:32px;height:32px;flex:0 0 auto;display:block;box-sizing:border-box;",
     "border-radius:50%;border:1px solid var(--line,#e8dfd1);object-fit:cover;",
     "background:var(--card,#fffdfa)}",
-    ".rl-brand-name{font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;",
+    ".rl-brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;",
+    "font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;",
     "color:var(--ink,#2d241e);white-space:nowrap}",
     ".rl-brand-sub{font-size:11px;font-weight:600;letter-spacing:0.01em;line-height:1.2;",
     "color:var(--muted,#74665b);white-space:nowrap}",
@@ -80,31 +86,36 @@
     "color:var(--muted,#74665b);white-space:nowrap}",
     "@media (max-width:640px){.rl-brand-sub{display:none}}",
     "@media (max-width:520px){.rl-brand-tag{display:none}}",
-    "/* ☰ 버튼 */",
-    ".rl-nav-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;",
-    "width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;box-sizing:border-box;",
+    "/* ☰ 메뉴 버튼 (아이콘 + 짧은 글자) */",
+    ".rl-nav-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;",
+    "height:40px;min-height:40px;padding:0 12px;margin:0;box-sizing:border-box;",
     "border:1px solid var(--line,#e8dfd1);border-radius:12px;background:var(--card,#fffdfa);",
-    "color:var(--ink,#2d241e);font:inherit;font-size:20px;line-height:1;font-weight:700;",
-    "cursor:pointer;-webkit-tap-highlight-color:transparent;",
+    "color:var(--ink,#2d241e);font:inherit;font-size:13px;line-height:1;font-weight:800;",
+    "letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;",
     "transition:background-color .15s ease,transform .12s ease}",
+    ".rl-nav-btn-icon{display:inline-block;font-size:17px;line-height:1;font-weight:700}",
+    ".rl-nav-btn-label{display:inline-block;line-height:1}",
     ".rl-nav-btn:active{transform:scale(.96);background:var(--accent-soft,#faece2)}",
     ".rl-nav-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    "/* 핵심 5개 상단 탭 — 한 줄에 나란히 채워지는 세그먼트형 */",
+    "/* 핵심 10개 상단 탭 — 가로 슬라이드(터치 스크롤) 세그먼트형 */",
     ".rl-tabs-shell{display:block;margin:0 0 14px;min-width:0;max-width:100%;box-sizing:border-box}",
     ".rl-tabs-shell>.top-tabs{display:flex;gap:6px;margin:0;padding:0;overflow-x:auto;",
-    "-webkit-overflow-scrolling:touch;scrollbar-width:none}",
+    "overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;",
+    "touch-action:pan-x pan-y;scrollbar-width:none}",
     ".rl-tabs-shell>.top-tabs::-webkit-scrollbar{display:none}",
-    ".rl-tabs-shell>.top-tabs a{flex:1 1 auto;justify-content:center;min-width:0;min-height:40px;",
-    "padding:0 6px;border:1px solid var(--line,#e8dfd1);border-radius:12px;",
+    ".rl-tabs-shell>.top-tabs a{flex:0 0 auto;display:inline-flex;align-items:center;",
+    "justify-content:center;min-height:40px;padding:0 12px;",
+    "border:1px solid var(--line,#e8dfd1);border-radius:12px;",
     "background:var(--card,#fffdfa);color:var(--muted,#74665b);",
     "font-size:12.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;",
-    "text-align:center;white-space:nowrap;text-decoration:none}",
+    "text-align:center;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}",
     ".rl-tabs-shell>.top-tabs a:active{transform:scale(.98)}",
+    ".rl-tabs-shell>.top-tabs a:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
     ".rl-tabs-shell>.top-tabs a[aria-current=\"page\"]{",
     "background:var(--accent-ink,#a8501f);border-color:var(--accent-ink,#a8501f);color:var(--on-accent,#fffdfa)}",
     "@media (prefers-color-scheme:dark){",
     ".rl-tabs-shell>.top-tabs a[aria-current=\"page\"]{color:#1c1714}}",
-    "@media (max-width:374px){.rl-tabs-shell>.top-tabs a{font-size:11.5px;padding:0 4px;border-radius:10px}}",
+    "@media (max-width:374px){.rl-tabs-shell>.top-tabs a{font-size:12px;padding:0 10px;border-radius:10px}}",
     "/* 드로어 배경 */",
     ".rl-nav-backdrop{position:fixed;inset:0;z-index:2147483100;background:rgba(45,36,30,0.48);",
     "opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;",
@@ -455,7 +466,15 @@
     btn.setAttribute("aria-haspopup", "dialog");
     btn.setAttribute("aria-controls", DRAWER_ID);
     btn.setAttribute("aria-expanded", "false");
-    btn.textContent = "☰";
+    var btnIcon = document.createElement("span");
+    btnIcon.className = "rl-nav-btn-icon";
+    btnIcon.setAttribute("aria-hidden", "true");
+    btnIcon.textContent = "☰";
+    var btnLabel = document.createElement("span");
+    btnLabel.className = "rl-nav-btn-label";
+    btnLabel.textContent = "메뉴";
+    btn.appendChild(btnIcon);
+    btn.appendChild(btnLabel);
     btn.addEventListener("click", function () {
       if (isOpen) close(true);
       else open();
@@ -475,6 +494,29 @@
     closeBtnEl = parts.closeBtn;
 
     document.addEventListener("keydown", onKeyDown, true);
+
+    if (document.readyState === "complete") revealActiveTab();
+    else window.addEventListener("load", revealActiveTab);
+  }
+
+  // 현재 페이지 탭이 가로 스크롤 컨테이너 밖에 있으면 가운데로 부드럽게 보정
+  function revealActiveTab() {
+    try {
+      var nav = document.querySelector(".rl-tabs-shell > nav.top-tabs, nav.top-tabs");
+      if (!nav) return;
+      var cur = nav.querySelector('a[aria-current="page"]');
+      if (!cur) return;
+      cur.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest"
+      });
+    } catch (e) {
+      try {
+        var cur2 = document.querySelector('nav.top-tabs a[aria-current="page"]');
+        if (cur2) cur2.scrollIntoView();
+      } catch (e2) {}
+    }
   }
 
   if (document.readyState === "loading") {
