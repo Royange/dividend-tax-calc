@@ -535,16 +535,11 @@
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
-    <a href="./index.html">배당·세금 계산기</a>
-    <a href="./calendar.html">배당 캘린더</a>
-    <a href="./goal.html">목표 월배당 설계기</a>
-    <a href="./compare.html">배당 ETF 비교</a>
-    <a href="./fire.html">파이어(은퇴) 계산기</a>
-    <a href="./allocate.html">계좌 배분 최적화</a>
-    <a href="./backtest.html" aria-current="page">포트폴리오 백테스트</a>
+    <a href="./home.html">홈</a>
+    <a href="./index.html">세금·건보료</a>
+    <a href="./ranking.html">ETF 랭킹</a>
+    <a href="./allocate.html">계좌 배분</a>
     <a href="./portfolio.html">내 포트폴리오</a>
-    <a href="./cases.html">한도표·사례집</a>
-    <a href="./guide.html">가이드·FAQ</a>
   </nav>
 
   <header class="head">
@@ -4127,6 +4122,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     } else {
       var pfProbe = portfolioToRows();
       setPfBar(false, pfProbe ? pfProbe.length : 0);
+      // ETF 랭킹에서 넘어온 종목(?s=SYM)을 100% 비중 1종목으로 미리 채움
+      var qsSym = null;
+      try { qsSym = qs.get("s"); } catch (e) {}
+      if (qsSym) {
+        var symIn = String(qsSym).trim().toUpperCase();
+        if (/^[A-Z0-9.\-^]{1,15}$/.test(symIn)) {
+          state.portfolio = [{ symbol: symIn, weight: 100 }];
+          saveState();
+        }
+      }
     }
     elDemoNotice.hidden = !IS_DEMO;
     if (IS_DEMO) {
@@ -4178,8 +4183,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=10" defer></script>
-<script src="./nav-drawer.js?v=10" defer></script>
+<script src="./pwa-banner.js?v=12" defer></script>
+<script src="./nav-drawer.js?v=12" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

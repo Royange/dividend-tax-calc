@@ -1,15 +1,16 @@
 /*
- * 로냥랩 배당 연구소 전체 카테고리 메뉴 드로어 (nav-drawer.js)
+ * 로냥랩 배당 연구소 전체 메뉴 드로어 (nav-drawer.js)
  * ------------------------------------------------------------
- * 상단 탭(.top-tabs) 왼쪽에 ☰ 버튼을 붙이고, 누르면 왼쪽에서 슬라이드되는
- * 전체 메뉴 드로어를 엽니다.
- *  - 기존 .top-tabs 가로 스크롤은 그대로 유지하고, ☰ 버튼은 flex 래퍼
- *    (.rl-tabs-shell) 안에서 스크롤되지 않고 왼쪽에 고정됩니다.
+ * 상단 브랜드 바(.rl-brand-bar) 오른쪽에 ☰ 버튼을 붙이고, 누르면 왼쪽에서
+ * 슬라이드되는 전체 메뉴 드로어를 엽니다.
+ *  - 상단 .top-tabs 는 핵심 5개 탭(홈/세금·건보료/ETF 랭킹/계좌 배분/내 포트폴리오)으로
+ *    다이어트한 상태를 전제로, 5개 탭이 한 줄에 나란히 채워지도록 스타일을 정돈합니다.
+ *  - 전체 14개 도구·가이드는 드로어에 홈 / 계산·분석 도구 / 랭킹·가이드 3묶음으로 제공합니다.
  *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
  *  - 기존 CSS 변수(--card, --ink, --line, --accent, --accent-soft, --muted)만 사용
- *  - .rl-tabs-shell 바로 위에 슬림 브랜드 헤더(.rl-brand-bar: 로냥이 로고 + 로냥랩 배당 연구소)를 꾸밈
+ *  - 브랜드 바 로고/이름 클릭 시 ./home.html(홈 대시보드)로 이동
  */
 (function () {
   "use strict";
@@ -26,6 +27,12 @@
 
   var SECTIONS = [
     {
+      title: "",
+      items: [
+        ["홈", "./home.html", "home.html"]
+      ]
+    },
+    {
       title: "계산·분석 도구",
       items: [
         ["배당·세금 계산기", "./index.html", "index.html"],
@@ -39,8 +46,9 @@
       ]
     },
     {
-      title: "가이드 · 정보",
+      title: "랭킹·가이드",
       items: [
+        ["인기 ETF 랭킹", "./ranking.html", "ranking.html"],
         ["계산 원리 · FAQ", "./guide.html", "guide.html"],
         ["한도표 · 사례집", "./cases.html", "cases.html"],
         ["사이트 소개 · 면책", "./about.html", "about.html"],
@@ -51,27 +59,26 @@
 
   var CSS = [
     "/* 상단 브랜드 헤더 */",
-    ".rl-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;",
-    "height:42px;min-height:42px;margin:0 0 2px;padding:0;min-width:0;max-width:100%;box-sizing:border-box}",
-    ".rl-brand-home{display:inline-flex;align-items:center;gap:8px;min-width:0;min-height:42px;",
+    ".rl-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;",
+    "height:44px;min-height:44px;margin:0 0 8px;padding:0;min-width:0;max-width:100%;box-sizing:border-box}",
+    ".rl-brand-home{display:inline-flex;align-items:center;gap:8px;min-width:0;min-height:44px;",
     "text-decoration:none;color:var(--ink,#2d241e);border-radius:10px;",
     "-webkit-tap-highlight-color:transparent}",
     ".rl-brand-home:active{opacity:.72}",
     ".rl-brand-home:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    ".rl-brand-logo{width:30px;height:30px;flex:0 0 auto;display:block;box-sizing:border-box;",
+    ".rl-brand-logo{width:32px;height:32px;flex:0 0 auto;display:block;box-sizing:border-box;",
     "border-radius:50%;border:1px solid var(--line,#e8dfd1);object-fit:cover;",
     "background:var(--card,#fffdfa)}",
-    ".rl-brand-name{font-size:15px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;",
+    ".rl-brand-name{font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;",
     "color:var(--ink,#2d241e);white-space:nowrap}",
     ".rl-brand-sub{font-size:11px;font-weight:600;letter-spacing:0.01em;line-height:1.2;",
     "color:var(--muted,#74665b);white-space:nowrap}",
-    ".rl-brand-tag{flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;",
+    ".rl-brand-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}",
+    ".rl-brand-tag{flex:0 0 auto;font-size:11.5px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;",
     "color:var(--muted,#74665b);white-space:nowrap}",
-    "@media (max-width:374px){.rl-brand-sub{display:none}}",
-    "@media (max-width:359px){.rl-brand-tag{display:none}}",
-    "/* ☰ 버튼 + 탭 래퍼 */",
-    ".rl-tabs-shell{display:flex;align-items:center;gap:8px;margin:0 0 12px;min-width:0;max-width:100%;box-sizing:border-box}",
-    ".rl-tabs-shell>.top-tabs{flex:1 1 auto;min-width:0;margin:0}",
+    "@media (max-width:640px){.rl-brand-sub{display:none}}",
+    "@media (max-width:520px){.rl-brand-tag{display:none}}",
+    "/* ☰ 버튼 */",
     ".rl-nav-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;",
     "width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;box-sizing:border-box;",
     "border:1px solid var(--line,#e8dfd1);border-radius:12px;background:var(--card,#fffdfa);",
@@ -80,6 +87,22 @@
     "transition:background-color .15s ease,transform .12s ease}",
     ".rl-nav-btn:active{transform:scale(.96);background:var(--accent-soft,#faece2)}",
     ".rl-nav-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    "/* 핵심 5개 상단 탭 — 한 줄에 나란히 채워지는 세그먼트형 */",
+    ".rl-tabs-shell{display:block;margin:0 0 14px;min-width:0;max-width:100%;box-sizing:border-box}",
+    ".rl-tabs-shell>.top-tabs{display:flex;gap:6px;margin:0;padding:0;overflow-x:auto;",
+    "-webkit-overflow-scrolling:touch;scrollbar-width:none}",
+    ".rl-tabs-shell>.top-tabs::-webkit-scrollbar{display:none}",
+    ".rl-tabs-shell>.top-tabs a{flex:1 1 auto;justify-content:center;min-width:0;min-height:40px;",
+    "padding:0 6px;border:1px solid var(--line,#e8dfd1);border-radius:12px;",
+    "background:var(--card,#fffdfa);color:var(--muted,#74665b);",
+    "font-size:12.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;",
+    "text-align:center;white-space:nowrap;text-decoration:none}",
+    ".rl-tabs-shell>.top-tabs a:active{transform:scale(.98)}",
+    ".rl-tabs-shell>.top-tabs a[aria-current=\"page\"]{",
+    "background:var(--accent-ink,#a8501f);border-color:var(--accent-ink,#a8501f);color:var(--on-accent,#fffdfa)}",
+    "@media (prefers-color-scheme:dark){",
+    ".rl-tabs-shell>.top-tabs a[aria-current=\"page\"]{color:#1c1714}}",
+    "@media (max-width:374px){.rl-tabs-shell>.top-tabs a{font-size:11.5px;padding:0 4px;border-radius:10px}}",
     "/* 드로어 배경 */",
     ".rl-nav-backdrop{position:fixed;inset:0;z-index:2147483100;background:rgba(45,36,30,0.48);",
     "opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;",
@@ -124,6 +147,7 @@
     ".rl-nav-link:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
     ".rl-nav-link[aria-current=\"page\"],.rl-nav-link.is-current{",
     "background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f);font-weight:800}",
+    ".rl-nav-link.rl-nav-home{font-weight:800}",
     "/* 하단 PWA 버튼 */",
     ".rl-nav-foot{flex:0 0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));",
     "border-top:1px solid var(--line,#e8dfd1);box-sizing:border-box}",
@@ -220,15 +244,17 @@
 
     var cur = currentFile();
     for (var s = 0; s < SECTIONS.length; s++) {
-      var sec = document.createElement("div");
-      sec.className = "rl-nav-sec";
-      sec.textContent = SECTIONS[s].title;
-      body.appendChild(sec);
+      if (SECTIONS[s].title) {
+        var sec = document.createElement("div");
+        sec.className = "rl-nav-sec";
+        sec.textContent = SECTIONS[s].title;
+        body.appendChild(sec);
+      }
 
       for (var i = 0; i < SECTIONS[s].items.length; i++) {
         var item = SECTIONS[s].items[i];
         var a = document.createElement("a");
-        a.className = "rl-nav-link";
+        a.className = "rl-nav-link" + (item[2] === "home.html" ? " rl-nav-home" : "");
         a.href = item[1];
         a.textContent = item[0];
         a.setAttribute("data-file", item[2]);
@@ -362,14 +388,15 @@
 
     var home = document.createElement("a");
     home.className = "rl-brand-home";
-    home.href = "./index.html";
+    home.href = "./home.html";
+    home.setAttribute("aria-label", "로냥랩 배당 연구소 홈으로");
 
     var logo = document.createElement("img");
     logo.className = "rl-brand-logo";
     logo.src = ICON_SRC;
     logo.alt = "";
-    logo.width = 30;
-    logo.height = 30;
+    logo.width = 32;
+    logo.height = 32;
     logo.decoding = "async";
     home.appendChild(logo);
 
@@ -384,10 +411,13 @@
     home.appendChild(sub);
     bar.appendChild(home);
 
+    var right = document.createElement("div");
+    right.className = "rl-brand-right";
     var tag = document.createElement("span");
     tag.className = "rl-brand-tag";
     tag.textContent = "무료 배당·세금 계산기";
-    bar.appendChild(tag);
+    right.appendChild(tag);
+    bar.appendChild(right);
 
     return bar;
   }
@@ -400,9 +430,12 @@
 
     injectStyle();
 
-    if (!document.getElementById(BRAND_ID)) {
-      nav.parentNode.insertBefore(buildBrandBar(), nav);
+    var bar = document.getElementById(BRAND_ID);
+    if (!bar) {
+      bar = buildBrandBar();
+      nav.parentNode.insertBefore(bar, nav);
     }
+    var right = bar.querySelector(".rl-brand-right");
 
     var btn = document.createElement("button");
     btn.type = "button";
@@ -418,11 +451,12 @@
       else open();
     });
     btnEl = btn;
+    if (right) right.appendChild(btn);
+    else bar.appendChild(btn);
 
     var shell = document.createElement("div");
     shell.className = "rl-tabs-shell";
     nav.parentNode.insertBefore(shell, nav);
-    shell.appendChild(btn);
     shell.appendChild(nav);
 
     var parts = buildDrawer();

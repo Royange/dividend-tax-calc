@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J96D86H5EG');
+</script>
+<meta charset="utf-8" />
+<meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
+<meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="description" content="로냥랩 배당 연구소 홈. 배당·세금·건보료 계산기, 인기 배당 ETF 랭킹, 배당 캘린더, 목표 월배당 설계기, 계좌 배분 최적화, 내 포트폴리오까지 무료로 한곳에서. 오늘의 USD/KRW 환율과 인기 배당 ETF TOP 3 수익률을 바로 확인하세요." />
+<meta name="keywords" content="로냥랩 배당 연구소, 배당 ETF 랭킹, SCHD JEPI JEPQ, 배당수익률 순위, 배당금 세금 계산기, 금융소득 2000만원, 건강보험료, 배당 ETF, 절세 계좌, 배당 캘린더" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/home.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="로냥랩 배당 연구소 — 배당·세금·ETF 랭킹 한곳에서" />
+<meta property="og:description" content="인기 배당 ETF 랭킹, 세금·건보료 계산기, 배당 캘린더, 목표 월배당 설계까지 무료로 한곳에서." />
+<meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/home.html" />
+<meta property="og:site_name" content="로냥랩 배당 연구소" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>로냥랩 배당 연구소 — 배당·세금·ETF 랭킹 한곳에서</title>
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --card: #fffdfa;
+    --ink: #2d241e;
+    --muted: #74665b;
+    --line: #e8dfd1;
+    --accent: #c86d3b;
+    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --good: #43714f;
+    --good-soft: #eaf3ec;
+    --warn: #9c5a0c;
+    --warn-soft: #fef3c7;
+    --bad: #b83c32;
+    --bad-soft: #fdecec;
+    --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1714;
+      --card: #26201c;
+      --ink: #f3ece2;
+      --muted: #b2a599;
+      --line: #3e342d;
+      --accent: #e59162;
+      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
+      --good: #7db38c;
+      --good-soft: #213327;
+      --warn: #f0b35f;
+      --warn-soft: #3a2c12;
+      --bad: #f28f84;
+      --bad-soft: #3c2321;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .num { font-variant-numeric: tabular-nums; }
+  a { -webkit-tap-highlight-color: transparent; }
+
+  /* 상단 탭 (기본 정의 — nav-drawer.js가 5개 탭 세그먼트 스타일로 정돈) */
+  .top-tabs {
+    display: flex; gap: 6px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 0 14px; padding: 0;
+    scrollbar-width: none;
+  }
+  .top-tabs::-webkit-scrollbar { display: none; }
+  .top-tabs a {
+    flex: 1 1 auto; justify-content: center;
+    display: inline-flex; align-items: center;
+    min-height: 40px; padding: 0 6px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card); color: var(--muted);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .top-tabs a[aria-current="page"] {
+    background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .top-tabs a[aria-current="page"] { color: #1c1714; }
+  }
+
+  /* ① 히어로 카드 */
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, var(--accent-soft) 0%, var(--card) 62%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 20px 18px 18px;
+    box-shadow: var(--shadow);
+    margin: 0 0 12px;
+    overflow: hidden;
+  }
+  .hero-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .hero-avatar {
+    width: 46px; height: 46px; flex: 0 0 auto;
+    border-radius: 50%; border: 1px solid var(--line);
+    background: var(--card); object-fit: cover;
+  }
+  .hero-kicker { font-size: 12px; font-weight: 700; color: var(--accent-ink); letter-spacing: -0.01em; }
+  .hero h1 {
+    margin: 0 0 6px; font-size: 25px; line-height: 1.28;
+    font-weight: 800; letter-spacing: -0.03em; word-break: keep-all;
+  }
+  .hero-sub { margin: 0 0 16px; font-size: 13px; color: var(--muted); word-break: keep-all; }
+  .hero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 46px; padding: 0 10px; border-radius: 14px;
+    font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+    text-decoration: none; white-space: nowrap;
+    transition: transform .12s ease, background-color .15s ease;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn.primary { background: var(--accent-ink); color: var(--on-accent); border: 1px solid var(--accent-ink); }
+  .btn.ghost { background: var(--card); color: var(--accent-ink); border: 1px solid var(--line); }
+
+  /* ② 오늘의 기준 스트립 */
+  .strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow); margin: 0 0 16px; overflow: hidden;
+  }
+  .strip-cell { padding: 12px 8px 12px 13px; min-width: 0; }
+  .strip-cell + .strip-cell { border-left: 1px solid var(--line); }
+  .strip-k {
+    font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em;
+    line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .strip-v {
+    margin-top: 4px; font-size: 17px; font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.2; color: var(--ink); white-space: nowrap;
+  }
+  .strip-m {
+    margin-top: 2px; font-size: 10px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  /* 섹션 */
+  .sec { margin: 0 0 16px; }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 0 2px 8px;
+  }
+  .sec h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .sec-more { font-size: 12px; font-weight: 700; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
+  .sec-note { margin: 8px 2px 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+
+  /* ③ 인기 배당 ETF TOP 3 */
+  .top3 { display: flex; flex-direction: column; gap: 8px; }
+  .t3 {
+    display: block; background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 13px 14px;
+    text-decoration: none; color: inherit; box-shadow: var(--shadow);
+    transition: transform .12s ease;
+  }
+  .t3:active { transform: scale(.99); }
+  .t3:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .t3-top { display: flex; align-items: center; gap: 10px; }
+  .t3-rank {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .t3-id { flex: 1 1 auto; min-width: 0; }
+  .t3-tkr { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+  .t3-name {
+    font-size: 11.5px; color: var(--muted); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .t3-y { flex: 0 0 auto; text-align: right; }
+  .t3-yv { font-size: 19px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.02em; line-height: 1.15; }
+  .t3-yl { font-size: 10px; color: var(--muted); font-weight: 600; }
+  .t3-bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line);
+  }
+  .t3-pay { font-size: 12.5px; font-weight: 600; color: var(--ink); min-width: 0; }
+  .t3-pay b { font-weight: 800; color: var(--good); }
+  .t3-tag {
+    flex: 0 0 auto; font-size: 10px; font-weight: 700; padding: 2px 7px;
+    border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap;
+  }
+  .t3-tag.live { background: var(--good-soft); color: var(--good); }
+
+  /* ④ 도구 모음 2열 그리드 */
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tool {
+    position: relative; display: flex; flex-direction: column; gap: 6px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 13px 13px 12px; min-height: 86px;
+    text-decoration: none; color: inherit; box-shadow: var(--shadow);
+    transition: transform .12s ease;
+  }
+  .tool:active { transform: scale(.985); }
+  .tool:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .tool-ico {
+    width: 30px; height: 30px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); font-size: 15px; line-height: 1;
+  }
+  .tool-t { font-size: 14px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .tool-d {
+    font-size: 11px; color: var(--muted); line-height: 1.35;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .tool.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; min-height: 0; padding: 13px 14px; }
+  .tool.wide .tool-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+
+  /* ⑤ 내 포트폴리오 요약 바 */
+  .pf {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 14px; margin: 0 0 16px;
+  }
+  .pf.is-linked {
+    border-color: var(--accent);
+    background: linear-gradient(160deg, var(--accent-soft) 0%, var(--card) 70%);
+  }
+  .pf-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pf-txt { min-width: 0; }
+  .pf-k { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .pf-v { margin-top: 3px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.45; word-break: keep-all; }
+  .pf-v b { font-weight: 800; }
+  .pf-v .pf-hi { color: var(--accent-ink); font-weight: 800; }
+  .pf-go {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid var(--accent-ink); background: var(--card); color: var(--accent-ink);
+    font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .pf-go:active { transform: scale(.97); background: var(--accent-soft); }
+  .pf-empty { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+  /* ⑥ 접이식 안내 · 크몽 배너 · 푸터 */
+  details.pwa {
+    margin: 0 0 12px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+    font-size: 12.5px; color: var(--muted);
+  }
+  details.pwa summary { cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+  details.pwa summary::-webkit-details-marker { display: none; }
+  details.pwa .pwa-body { margin-top: 8px; line-height: 1.65; font-size: 12px; }
+  details.pwa p { margin: 0 0 4px; }
+  details.pwa strong { color: var(--ink); }
+
+  .kmong {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 11px 13px; margin: 0 0 14px; text-decoration: none; color: inherit;
+  }
+  .kmong:active { transform: scale(.99); }
+  .kmong-badge {
+    flex: 0 0 auto; font-size: 10px; font-weight: 800; padding: 3px 7px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+  }
+  .kmong-txt { flex: 1 1 auto; min-width: 0; }
+  .kmong-t {
+    font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kmong-s {
+    font-size: 10.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kmong-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+
+  .site-footer { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .footer-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+    margin: 0 0 8px; padding: 0; list-style: none; font-size: 12px; font-weight: 600;
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--muted); }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
+    <a href="./home.html" aria-current="page">홈</a>
+    <a href="./index.html">세금·건보료</a>
+    <a href="./ranking.html">ETF 랭킹</a>
+    <a href="./allocate.html">계좌 배분</a>
+    <a href="./portfolio.html">내 포트폴리오</a>
+  </nav>
+
+  <!-- ① 히어로 카드 -->
+  <section class="hero" aria-label="로냥랩 배당 연구소">
+    <div class="hero-top">
+      <img class="hero-avatar" src="./icons/ronyangi-logo.png" alt="로냥이" width="46" height="46" />
+      <div class="hero-kicker">로냥랩 배당 연구소</div>
+    </div>
+    <h1>내 배당·세금·은퇴,<br>한곳에서 깔끔하게</h1>
+    <p class="hero-sub">오늘 환율과 인기 배당 ETF 수익률부터 세금·건보료 계산까지 무료로.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="./index.html">배당·세금 계산하기 →</a>
+      <a class="btn ghost" href="./ranking.html">ETF 랭킹 보기 →</a>
+    </div>
+  </section>
+
+  <!-- ② 오늘의 기준 스트립 -->
+  <section class="strip" aria-label="오늘의 기준">
+    <div class="strip-cell">
+      <div class="strip-k">USD/KRW 환율</div>
+      <div class="strip-v num" id="fxVal">—</div>
+      <div class="strip-m" id="fxMeta">ECB 기준 불러오는 중</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-k">금융소득 종합과세</div>
+      <div class="strip-v num">2,000만</div>
+      <div class="strip-m">초과 시 5월 신고</div>
+    </div>
+    <div class="strip-cell">
+      <div class="strip-k">지역건보료</div>
+      <div class="strip-v num">1,000만</div>
+      <div class="strip-m">금융소득 기준</div>
+    </div>
+  </section>
+
+  <!-- ③ 인기 배당 ETF TOP 3 -->
+  <section class="sec" aria-label="인기 배당 ETF TOP 3">
+    <div class="sec-head">
+      <h2>인기 배당 ETF TOP 3</h2>
+      <a class="sec-more" href="./ranking.html">전체 랭킹 →</a>
+    </div>
+    <div class="top3" id="top3"></div>
+    <p class="sec-note" id="top3Note">Yahoo Finance 최근 1년 실제 지급 배당(TTM) ÷ 현재가 · 미국 배당 15% 원천징수 반영 · 1억 원 투자 가정</p>
+  </section>
+
+  <!-- ④ 도구 모음 -->
+  <section class="sec" aria-label="도구 모음">
+    <div class="sec-head"><h2>도구 모음</h2></div>
+    <div class="tools">
+      <a class="tool" href="./index.html">
+        <span class="tool-ico" aria-hidden="true">🧾</span>
+        <span class="tool-t">세금·건보료</span>
+        <span class="tool-d">2,000만·건보료 한도</span>
+      </a>
+      <a class="tool" href="./allocate.html">
+        <span class="tool-ico" aria-hidden="true">📊</span>
+        <span class="tool-t">계좌 배분</span>
+        <span class="tool-d">ISA·연금 절세 배분</span>
+      </a>
+      <a class="tool" href="./ranking.html">
+        <span class="tool-ico" aria-hidden="true">🏆</span>
+        <span class="tool-t">ETF 랭킹</span>
+        <span class="tool-d">배당수익률 순위 20종</span>
+      </a>
+      <a class="tool" href="./calendar.html">
+        <span class="tool-ico" aria-hidden="true">📅</span>
+        <span class="tool-t">배당 캘린더</span>
+        <span class="tool-d">1~12월 배당 일정</span>
+      </a>
+      <a class="tool" href="./goal.html">
+        <span class="tool-ico" aria-hidden="true">🎯</span>
+        <span class="tool-t">월배당 설계</span>
+        <span class="tool-d">목표까지 필요 시드</span>
+      </a>
+      <a class="tool" href="./compare.html">
+        <span class="tool-ico" aria-hidden="true">⚖️</span>
+        <span class="tool-t">ETF 비교</span>
+        <span class="tool-d">4종목 수익률 비교</span>
+      </a>
+      <a class="tool" href="./fire.html">
+        <span class="tool-ico" aria-hidden="true">🔥</span>
+        <span class="tool-t">파이어 계산</span>
+        <span class="tool-d">은퇴 시점·필요 자산</span>
+      </a>
+      <a class="tool" href="./backtest.html">
+        <span class="tool-ico" aria-hidden="true">📈</span>
+        <span class="tool-t">백테스트</span>
+        <span class="tool-d">과거 성과·미래 복리</span>
+      </a>
+      <a class="tool wide" href="./portfolio.html">
+        <span class="tool-ico" aria-hidden="true">💼</span>
+        <span class="tool-txt">
+          <span class="tool-t">내 포트폴리오</span>
+          <span class="tool-d">보유 종목 평가액·월 배당 한눈에</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ⑤ 내 포트폴리오 요약 바 -->
+  <section class="pf" id="pfBox" aria-label="내 포트폴리오 요약"></section>
+
+  <!-- ⑥ 앱처럼 홈 화면에 추가 -->
+  <details class="pwa">
+    <summary>📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
+    <div class="pwa-body">
+      <p>바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong>카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
+      <p>· <strong>크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
+      <p>· <strong>삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
+      <p>· <strong>사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
+    </div>
+  </details>
+
+  <a class="kmong" href="https://kmong.com/gig/932341" target="_blank" rel="noopener noreferrer">
+    <span class="kmong-badge">추천</span>
+    <span class="kmong-txt">
+      <span class="kmong-t">배당금 2천만원 한도 자동계산 트래커</span>
+      <span class="kmong-s">엑셀·구글시트 · 12,000원 · 크몽</span>
+    </span>
+    <span class="kmong-go">보기 →</span>
+  </a>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-24</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
+  var FX_API_URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW";
+  var DEFAULT_FX = 1350;
+  var TAX_RATE_USD = 0.15;
+  var INVEST_WON = 100000000; // 1억 원
+  var TOP3 = ["SCHD", "JEPI", "JEPQ"];
+  var NAMES = {
+    "SCHD": "Schwab 미국 배당주 ETF",
+    "JEPI": "JPMorgan 미국 주식 커버드콜",
+    "JEPQ": "JPMorgan 나스닥 커버드콜"
+  };
+  // 실시간 조회 실패 시에도 화면이 깨지지 않도록 넣어 둔 기준일 예시 (2026-12-24 조회)
+  var FALLBACK = {"asOf":"2026-12-24","rows":{"SCHD":{"y":3.0629,"r":28.9414,"d":1.057,"c":4,"p":34.51,"asOf":"2026-12-23","cur":"USD"},"JEPI":{"y":8.1064,"r":6.0487,"d":4.602,"c":12,"p":56.77,"asOf":"2026-12-23","cur":"USD"},"JEPQ":{"y":12.7022,"r":5.3064,"d":7.037,"c":12,"p":55.4,"asOf":"2026-12-23","cur":"USD"}}};
+
+  var data = {};
+  var fxState = { rate: DEFAULT_FX, source: "default", date: "" };
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(tSec) {
+    var d = new Date(Number(tSec) * 1000);
+    var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function fmtManWon(won) {
+    var man = Number(won) / 10000;
+    if (!isFinite(man)) return "—";
+    if (man >= 1000) return Math.round(man).toLocaleString("ko-KR") + "만 원";
+    return (Math.round(man * 10) / 10).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "만 원";
+  }
+  function fmtWonShort(won) {
+    var man = Math.round(Number(won) / 10000);
+    if (!isFinite(man) || man <= 0) return "—";
+    if (man >= 10000) {
+      var eok = Math.floor(man / 10000), rest = man % 10000;
+      return eok + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만" : "") + " 원";
+    }
+    return man.toLocaleString("ko-KR") + "만 원";
+  }
+  function freqLabel(n) {
+    if (n >= 7) return "월배당";
+    if (n === 6) return "격월배당";
+    if (n >= 4) return "분기배당";
+    if (n === 3) return "연 3회";
+    if (n === 2) return "반기배당";
+    if (n === 1) return "연배당";
+    return "—";
+  }
+
+  /* ---------- 기준값(폴백) 준비 ---------- */
+  for (var i = 0; i < TOP3.length; i++) {
+    var sym = TOP3[i], f = FALLBACK.rows[sym];
+    data[sym] = {
+      y: Number(f.y) || 0, r: Number(f.r) || 0, d: Number(f.d) || 0, c: Number(f.c) || 0,
+      p: Number(f.p) || 0, asOf: f.asOf || FALLBACK.asOf, cur: f.cur || "USD", live: false
+    };
+  }
+
+  /* ---------- TOP 3 렌더 ---------- */
+  function renderTop3() {
+    var box = document.getElementById("top3");
+    if (!box) return;
+    var html = "";
+    for (var k = 0; k < TOP3.length; k++) {
+      var s = TOP3[k], d = data[s];
+      var monthly = Math.round(INVEST_WON * (d.y / 100) * (1 - TAX_RATE_USD) / 12);
+      var tagCls = d.live ? "t3-tag live" : "t3-tag";
+      var tagTxt = d.live ? "실시간" : "기준일 예시";
+      html +=
+        '<a class="t3" href="./ranking.html" data-sym="' + esc(s) + '" aria-label="' + esc(s) + ' 랭킹에서 보기">' +
+          '<div class="t3-top">' +
+            '<span class="t3-rank num">' + (k + 1) + '</span>' +
+            '<span class="t3-id">' +
+              '<span class="t3-tkr">' + esc(s) + '</span>' +
+              '<div class="t3-name">' + esc(NAMES[s] || s) + '</div>' +
+            '</span>' +
+            '<span class="t3-y">' +
+              '<div class="t3-yv num">' + d.y.toFixed(2) + '%</div>' +
+              '<div class="t3-yl">연 배당수익률</div>' +
+            '</span>' +
+          '</div>' +
+          '<div class="t3-bottom">' +
+            '<span class="t3-pay num">1억 투자 시 월 세후 <b>' + esc(fmtManWon(monthly)) + '</b></span>' +
+            '<span class="' + tagCls + '">' + tagTxt + '</span>' +
+          '</div>' +
+        '</a>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ---------- 내 포트폴리오 요약 ---------- */
+  function renderPortfolio() {
+    var box = document.getElementById("pfBox");
+    if (!box) return;
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { p = null; }
+    var items = (p && Array.isArray(p.items)) ? p.items : [];
+    if (!items.length) {
+      box.className = "pf";
+      box.innerHTML =
+        '<div class="pf-row">' +
+          '<div class="pf-txt"><div class="pf-k">내 포트폴리오</div><div class="pf-empty">아직 등록한 종목이 없어요</div></div>' +
+          '<a class="pf-go" href="./portfolio.html">내 포트폴리오 등록하기 →</a>' +
+        '</div>';
+      return;
+    }
+    var count = items.length;
+    var tv = Number(p.totalValue) || 0;
+    var tb = Number(p.totalBefore) || 0;
+    if (!(tb > 0) && tv > 0 && Number(p.yieldPct) > 0) tb = tv * Number(p.yieldPct) / 100;
+    var monthlyAfter = tb > 0 ? tb * (1 - 0.15) / 12 : 0;
+    box.className = "pf is-linked";
+    box.innerHTML =
+      '<div class="pf-row">' +
+        '<div class="pf-txt">' +
+          '<div class="pf-k">내 포트폴리오 · 저장됨</div>' +
+          '<div class="pf-v">' +
+            '<b>' + count + '종목</b> · 평가액 <b>' + esc(fmtWonShort(tv)) + '</b> · 월 예상 배당 <span class="pf-hi num">' + (monthlyAfter > 0 ? esc(fmtManWon(monthlyAfter)) : "—") + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<a class="pf-go" href="./portfolio.html">바로 이어 보기 →</a>' +
+      '</div>';
+  }
+
+  /* ---------- 환율 ---------- */
+  function renderFx() {
+    var v = document.getElementById("fxVal"), m = document.getElementById("fxMeta");
+    if (!v || !m) return;
+    v.textContent = Number(fxState.rate).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "원";
+    if (fxState.source === "auto") {
+      m.textContent = "ECB · " + (fxState.date ? fxState.date.slice(5) + " 기준" : "자동");
+    } else if (fxState.source === "loading") {
+      m.textContent = "ECB 기준 불러오는 중";
+    } else {
+      m.textContent = "기본값 (불러오기 실패)";
+    }
+  }
+  function fetchFx() {
+    if (!window.fetch) { renderFx(); return; }
+    fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        var r = j && j.rates && Number(j.rates.KRW);
+        if (isFinite(r) && r >= 500 && r <= 3000) {
+          fxState.rate = Math.round(r * 100) / 100;
+          fxState.source = "auto";
+          fxState.date = String(j.date || "");
+        } else {
+          fxState.source = "default";
+        }
+        renderFx();
+      })
+      .catch(function () { fxState.source = "default"; renderFx(); });
+  }
+
+  /* ---------- 실시간 TOP 3 ---------- */
+  function computeFromSeries(raw) {
+    if (!raw || raw.error) return null;
+    var ts = raw.timestamps, cl = raw.closes, adj = raw.adjcloses, divs = raw.dividends || [];
+    if (!Array.isArray(ts) || !ts.length || !Array.isArray(cl) || !cl.length) return null;
+    var lastT = Number(ts[ts.length - 1]);
+    var price = Number(cl[cl.length - 1]);
+    if (!(price > 0)) return null;
+    var ttmSum = 0, ttmCount = 0;
+    for (var i = 0; i < divs.length; i++) {
+      var dv = divs[i] || {};
+      var t = Number(dv.t), amt = Number(dv.amount);
+      if (isFinite(t) && isFinite(amt) && amt > 0 && t > lastT - 365 * 86400 && t <= lastT) {
+        ttmSum += amt; ttmCount++;
+      }
+    }
+    var target = lastT - 365 * 86400, idx = 0, best = Infinity;
+    for (var j = 0; j < ts.length; j++) {
+      var diff = Math.abs(Number(ts[j]) - target);
+      if (diff < best) { best = diff; idx = j; }
+    }
+    var a0 = Number(adj && adj[idx]) > 0 ? Number(adj[idx]) : Number(cl[idx]);
+    var a1 = Number(adj && adj[ts.length - 1]) > 0 ? Number(adj[ts.length - 1]) : price;
+    if (!(a0 > 0) || !(a1 > 0)) return null;
+    return {
+      y: ttmSum / price * 100,
+      r: (a1 / a0 - 1) * 100,
+      d: ttmSum, c: ttmCount, p: price,
+      asOf: fmtDate(lastT),
+      cur: String(raw.currency || "USD").toUpperCase(),
+      live: true
+    };
+  }
+
+  function fetchTicker(s) {
+    var url = WORKER_BASE_URL + "/?symbol=" + encodeURIComponent(s) + "&range=3y&interval=1wk";
+    return fetch(url, { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.text(); })
+      .then(function (txt) {
+        var body = null;
+        try { body = JSON.parse(txt); } catch (e) { return; }
+        var r = computeFromSeries(body);
+        if (!r) return;
+        data[s] = r;
+        renderTop3();
+      })
+      .catch(function () { /* 폴백 유지 */ });
+  }
+
+  renderTop3();
+  renderPortfolio();
+  renderFx();
+  fetchFx();
+  for (var t = 0; t < TOP3.length; t++) fetchTicker(TOP3[t]);
+
+  // 검증용 훅
+  window.__home = {
+    getData: function () { return JSON.parse(JSON.stringify(data)); },
+    getFx: function () { return JSON.parse(JSON.stringify(fxState)); },
+    monthlyAfter: function (sym, investWon) {
+      var d = data[sym];
+      return Math.round((investWon || INVEST_WON) * (d.y / 100) * (1 - TAX_RATE_USD) / 12);
+    },
+    renderPortfolio: renderPortfolio
+  };
+})();
+</script>
+<script src="./pwa-banner.js?v=12" defer></script>
+<script src="./nav-drawer.js?v=12" defer></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>

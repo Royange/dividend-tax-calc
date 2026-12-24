@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J96D86H5EG');
+</script>
+<meta charset="utf-8" />
+<meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
+<meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="description" content="인기 배당 ETF 20종(SCHD·JEPI·JEPQ·VOO·TIGER 미국배당다우존스 등)의 최근 1년 배당수익률·1년 수익률·배당주기를 한눈에. 투자금(1,000만·5,000만·1억·3억)을 고르면 미국 직투 15%·국내 15.4% 세후 예상 월 배당금을 바로 계산합니다." />
+<meta name="keywords" content="배당 ETF 랭킹, 배당수익률 순위, SCHD JEPI JEPQ 배당수익률, 고배당 ETF, 월배당 ETF, TIGER 미국배당다우존스, KODEX 미국배당커버드콜, SOL 미국배당다우존스, SGOV TLT, 배당투자" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/ranking.html" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="인기 배당 ETF 랭킹 — 배당수익률·1년 수익률·월 세후 배당 순위 | 로냥랩 배당 연구소" />
+<meta property="og:description" content="인기 배당 ETF 20종을 배당수익률순·1년 수익률순으로 비교하고, 투자금별 예상 월 세후 배당금을 바로 확인하세요." />
+<meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/ranking.html" />
+<meta property="og:site_name" content="로냥랩 배당 연구소" />
+<meta property="og:locale" content="ko_KR" />
+<meta name="twitter:card" content="summary" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>인기 배당 ETF 랭킹 — 배당수익률·1년 수익률·월 세후 배당 순위 | 로냥랩 배당 연구소</title>
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --card: #fffdfa;
+    --ink: #2d241e;
+    --muted: #74665b;
+    --line: #e8dfd1;
+    --accent: #c86d3b;
+    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --good: #43714f;
+    --good-soft: #eaf3ec;
+    --warn: #9c5a0c;
+    --warn-soft: #fef3c7;
+    --bad: #b83c32;
+    --bad-soft: #fdecec;
+    --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1714;
+      --card: #26201c;
+      --ink: #f3ece2;
+      --muted: #b2a599;
+      --line: #3e342d;
+      --accent: #e59162;
+      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
+      --good: #7db38c;
+      --good-soft: #213327;
+      --warn: #f0b35f;
+      --warn-soft: #3a2c12;
+      --bad: #f28f84;
+      --bad-soft: #3c2321;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 14px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* 상단 탭 (기본 정의 — nav-drawer.js가 5개 탭 세그먼트 스타일로 정돈) */
+  .top-tabs {
+    display: flex; gap: 6px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    margin: 0 0 14px; padding: 0;
+    scrollbar-width: none;
+  }
+  .top-tabs::-webkit-scrollbar { display: none; }
+  .top-tabs a {
+    flex: 1 1 auto; justify-content: center;
+    display: inline-flex; align-items: center;
+    min-height: 40px; padding: 0 6px;
+    border: 1px solid var(--line); border-radius: 12px;
+    background: var(--card); color: var(--muted);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .top-tabs a[aria-current="page"] {
+    background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    .top-tabs a[aria-current="page"] { color: #1c1714; }
+  }
+
+  /* 헤더 */
+  .head { display: flex; flex-direction: column; gap: 6px; margin: 0 2px 10px; }
+  h1 { margin: 0; font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; }
+  .sub { margin: 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+
+  /* 실시간 기준 바 */
+  .livebar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 9px 12px; margin: 0 0 10px;
+    font-size: 11.5px; color: var(--muted); font-weight: 600; line-height: 1.35;
+  }
+  .live-dot {
+    flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted); opacity: .7;
+  }
+  .livebar.is-live .live-dot { background: var(--good); opacity: 1; }
+  .livebar.is-partial .live-dot { background: var(--warn); opacity: 1; }
+  .livebar.is-off .live-dot { background: var(--bad); opacity: 1; }
+  .live-text { flex: 1 1 auto; min-width: 0; word-break: keep-all; }
+
+  /* 조건 선택 */
+  .ctl {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow); padding: 4px 13px 8px; margin: 0 0 12px;
+  }
+  .ctl-row { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; }
+  .ctl-row + .ctl-row { border-top: 1px solid var(--line); }
+  .ctl-k {
+    flex: 0 0 42px; font-size: 11px; font-weight: 700; color: var(--muted);
+    padding-top: 10px; line-height: 1.2; letter-spacing: -0.01em;
+  }
+  .chips { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 0 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; white-space: nowrap;
+    transition: transform .1s ease, background-color .15s ease;
+  }
+  .chip:active { transform: scale(.97); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip.is-on { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
+  @media (prefers-color-scheme: dark) { .chip.is-on { color: #1c1714; } }
+  .ctl-note {
+    margin: 2px 0 4px; padding-top: 8px; border-top: 1px solid var(--line);
+    font-size: 10.5px; color: var(--muted); line-height: 1.45; word-break: keep-all;
+  }
+
+  /* 목록 상단 라벨 */
+  .list-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 0 2px 8px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  }
+  .list-head strong { color: var(--ink); font-weight: 800; }
+
+  /* 랭킹 카드 리스트 */
+  .rlist { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .rc {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 13px 14px 12px;
+  }
+  .rc-top { display: flex; align-items: center; gap: 10px; }
+  .rc-rank {
+    flex: 0 0 auto; width: 28px; height: 28px; border-radius: 10px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 12.5px; font-weight: 800;
+    background: var(--soft); color: var(--muted);
+  }
+  .rc.top3 .rc-rank { background: var(--accent-soft); color: var(--accent-ink); }
+  .rc-id { flex: 1 1 auto; min-width: 0; }
+  .rc-line1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .rc-tkr { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; white-space: nowrap; }
+  .rc-badge {
+    flex: 0 0 auto; font-size: 10px; font-weight: 700; padding: 2px 6px;
+    border-radius: 999px; white-space: nowrap; line-height: 1.35;
+  }
+  .rc-badge.us { background: var(--accent-soft); color: var(--accent-ink); }
+  .rc-badge.kr { background: var(--good-soft); color: var(--good); }
+  .rc-badge.fb { background: var(--warn-soft); color: var(--warn); }
+  .rc-name {
+    font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 1px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rc-y { flex: 0 0 auto; text-align: right; }
+  .rc-yv { font-size: 20px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.02em; line-height: 1.15; }
+  .rc-yl { font-size: 10px; color: var(--muted); font-weight: 600; }
+
+  .rc-grid {
+    display: grid; grid-template-columns: 0.9fr 0.9fr 1.25fr; gap: 6px;
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+  }
+  .rc-cell { min-width: 0; }
+  .rc-k {
+    font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rc-val { margin-top: 2px; font-size: 13px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; white-space: nowrap; }
+  .rc-val.is-up { color: var(--good); }
+  .rc-val.is-down { color: var(--bad); }
+  .rc-cell-main .rc-val { color: var(--accent-ink); font-size: 14.5px; }
+  .rc-cell-main .rc-k { color: var(--ink); }
+
+  .rc-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line);
+  }
+  .rc-meta {
+    flex: 1 1 auto; min-width: 0; font-size: 10.5px; color: var(--muted);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .rc-acts { flex: 0 0 auto; display: flex; gap: 6px; }
+  .rc-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 36px; padding: 0 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--accent-ink);
+    font-size: 11.5px; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .rc-btn:active { transform: scale(.97); background: var(--accent-soft); }
+  .rc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .disclaimer {
+    margin: 0 2px 14px; font-size: 11px; color: var(--muted); line-height: 1.5; word-break: keep-all;
+  }
+
+  details.pwa {
+    margin: 0 0 12px; padding: 10px 14px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+    font-size: 12.5px; color: var(--muted);
+  }
+  details.pwa summary { cursor: pointer; font-weight: 700; color: var(--ink); list-style: none; }
+  details.pwa summary::-webkit-details-marker { display: none; }
+  details.pwa .pwa-body { margin-top: 8px; line-height: 1.65; font-size: 12px; }
+  details.pwa p { margin: 0 0 4px; }
+  details.pwa strong { color: var(--ink); }
+
+  .kmong {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 11px 13px; margin: 0 0 14px; text-decoration: none; color: inherit;
+  }
+  .kmong:active { transform: scale(.99); }
+  .kmong-badge {
+    flex: 0 0 auto; font-size: 10px; font-weight: 800; padding: 3px 7px;
+    border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+  }
+  .kmong-txt { flex: 1 1 auto; min-width: 0; }
+  .kmong-t {
+    font-size: 12.5px; font-weight: 700; line-height: 1.3;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kmong-s { font-size: 10.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kmong-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+
+  .site-footer { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .footer-links {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
+    margin: 0 0 8px; padding: 0; list-style: none; font-size: 12px; font-weight: 600;
+  }
+  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
+  .footer-note { text-align: center; font-size: 11px; color: var(--muted); }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
+    <a href="./home.html">홈</a>
+    <a href="./index.html">세금·건보료</a>
+    <a href="./ranking.html" aria-current="page">ETF 랭킹</a>
+    <a href="./allocate.html">계좌 배분</a>
+    <a href="./portfolio.html">내 포트폴리오</a>
+  </nav>
+
+  <header class="head">
+    <h1>인기 배당 ETF 랭킹</h1>
+    <p class="sub">많이 찾는 배당 ETF 20종 — 최근 1년 배당수익률과 1년 수익률, 투자금별 예상 월 세후 배당금을 한눈에.</p>
+  </header>
+
+  <div class="livebar" id="liveBar" role="status" aria-live="polite">
+    <span class="live-dot" aria-hidden="true"></span>
+    <span class="live-text" id="liveText">실시간 시세 불러오는 중…</span>
+  </div>
+
+  <section class="ctl" aria-label="조건 선택">
+    <div class="ctl-row">
+      <div class="ctl-k" id="lblInvest">투자금</div>
+      <div class="chips" id="investChips" role="group" aria-labelledby="lblInvest">
+        <button type="button" class="chip" data-invest="1000" aria-pressed="false">1,000만</button>
+        <button type="button" class="chip" data-invest="5000" aria-pressed="false">5,000만</button>
+        <button type="button" class="chip is-on" data-invest="10000" aria-pressed="true">1억</button>
+        <button type="button" class="chip" data-invest="30000" aria-pressed="false">3억</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <div class="ctl-k" id="lblCat">분류</div>
+      <div class="chips" id="catChips" role="group" aria-labelledby="lblCat">
+        <button type="button" class="chip is-on" data-cat="all" aria-pressed="true">전체</button>
+        <button type="button" class="chip" data-cat="us" aria-pressed="false">미국 직투</button>
+        <button type="button" class="chip" data-cat="kr" aria-pressed="false">국내 상장</button>
+        <button type="button" class="chip" data-cat="highdiv" aria-pressed="false">고배당·월배당</button>
+        <button type="button" class="chip" data-cat="bond" aria-pressed="false">채권·안전자산</button>
+      </div>
+    </div>
+    <div class="ctl-row">
+      <div class="ctl-k" id="lblSort">정렬</div>
+      <div class="chips" id="sortChips" role="group" aria-labelledby="lblSort">
+        <button type="button" class="chip is-on" data-sort="yield" aria-pressed="true">배당수익률순</button>
+        <button type="button" class="chip" data-sort="ret" aria-pressed="false">1년 수익률순</button>
+        <button type="button" class="chip" data-sort="name" aria-pressed="false">티커 이름순</button>
+      </div>
+    </div>
+    <p class="ctl-note">미국 직투는 15% 선원천징수, 국내 상장은 15.4%를 반영한 세후 추정치예요. 1년 수익률은 배당 재투자 기준.</p>
+  </section>
+
+  <div class="list-head">
+    <span><strong id="listCount">20</strong>종</span>
+    <span id="investLabel">1억 기준 · 월 세후 배당</span>
+  </div>
+
+  <ol class="rlist" id="rankList" aria-label="배당 ETF 랭킹"></ol>
+  <noscript><p class="disclaimer">이 랭킹은 JavaScript로 실시간 시세를 불러옵니다. 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+
+  <p class="disclaimer">
+    참고용 시뮬레이션이며 실제 세액·분배금은 달라질 수 있어요. 배당수익률은 최근 1년 실제 지급 배당(TTM) ÷ 현재가, 1년 수익률은 최근 1년 수익률(배당 재투자) 기준이며, 조회 실패 시 마지막 조회 기준일 예시값으로 표시합니다. 환율 변동·수수료·세금은 반영하지 않았습니다.
+  </p>
+
+  <details class="pwa">
+    <summary>📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
+    <div class="pwa-body">
+      <p>바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong>카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
+      <p>· <strong>크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
+      <p>· <strong>삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
+      <p>· <strong>사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
+    </div>
+  </details>
+
+  <a class="kmong" href="https://kmong.com/gig/932341" target="_blank" rel="noopener noreferrer">
+    <span class="kmong-badge">추천</span>
+    <span class="kmong-txt">
+      <span class="kmong-t">배당금 2천만원 한도 자동계산 트래커</span>
+      <span class="kmong-s">엑셀·구글시트 · 12,000원 · 크몽</span>
+    </span>
+    <span class="kmong-go">보기 →</span>
+  </a>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-24</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
+  var FX_API_URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW";
+  var DEFAULT_FX = 1350;
+  var TAX_RATE_USD = 0.15;   // 미국 직투 15% 선원천징수
+  var TAX_RATE_KRW = 0.154;  // 국내 상장 14% + 지방소득세 1.4%
+
+  var UNIVERSE = [
+    { sym: "SCHD", name: "Schwab 미국 배당주 ETF", market: "us", tags: [] },
+    { sym: "JEPI", name: "JPMorgan 미국 주식 커버드콜", market: "us", tags: ["highdiv"] },
+    { sym: "JEPQ", name: "JPMorgan 나스닥 커버드콜", market: "us", tags: ["highdiv"] },
+    { sym: "VOO", name: "Vanguard S&P 500", market: "us", tags: [] },
+    { sym: "VYM", name: "Vanguard 고배당주", market: "us", tags: ["highdiv"] },
+    { sym: "DGRO", name: "iShares 배당성장주", market: "us", tags: [] },
+    { sym: "SPYD", name: "SPDR S&P 500 고배당", market: "us", tags: ["highdiv"] },
+    { sym: "HDV", name: "iShares 미국 대형 고배당", market: "us", tags: ["highdiv"] },
+    { sym: "O", name: "Realty Income 리츠", market: "us", tags: ["highdiv"] },
+    { sym: "SGOV", name: "iShares 0~3개월 미 국채", market: "us", tags: ["bond"] },
+    { sym: "TLT", name: "iShares 20년+ 미 장기국채", market: "us", tags: ["bond"] },
+    { sym: "458730.KS", name: "TIGER 미국배당다우존스", market: "kr", tags: ["highdiv"] },
+    { sym: "441640.KS", name: "KODEX 미국배당커버드콜액티브", market: "kr", tags: ["highdiv"] },
+    { sym: "446720.KS", name: "SOL 미국배당다우존스", market: "kr", tags: ["highdiv"] },
+    { sym: "360750.KS", name: "TIGER 미국S&P500", market: "kr", tags: [] },
+    { sym: "379810.KS", name: "KODEX 미국나스닥100", market: "kr", tags: [] },
+    { sym: "459580.KS", name: "KODEX CD금리액티브(합성)", market: "kr", tags: ["bond"] },
+    { sym: "161510.KS", name: "PLUS 고배당주", market: "kr", tags: ["highdiv"] },
+    { sym: "329200.KS", name: "TIGER 리츠부동산인프라", market: "kr", tags: ["highdiv"] },
+    { sym: "088980.KS", name: "맥쿼리인프라", market: "kr", tags: ["highdiv"] }
+  ];
+
+  // 실시간 조회 실패 시에도 화면이 깨지지 않도록 넣어 둔 기준일 예시 (2026-12-24 조회 · Yahoo Finance 최근 3년 주봉)
+  var FALLBACK = {"asOf":"2026-12-24","rows":{"SCHD":{"y":3.0629,"r":28.9414,"d":1.057,"c":4,"p":34.51,"asOf":"2026-12-23","cur":"USD"},"JEPI":{"y":8.1064,"r":6.0487,"d":4.602,"c":12,"p":56.77,"asOf":"2026-12-23","cur":"USD"},"JEPQ":{"y":12.7022,"r":5.3064,"d":7.037,"c":12,"p":55.4,"asOf":"2026-12-23","cur":"USD"},"VOO":{"y":1.1402,"r":7.6373,"d":7.701,"c":4,"p":675.39,"asOf":"2026-12-23","cur":"USD"},"VYM":{"y":1.7058,"r":12.218,"d":2.729,"c":3,"p":159.98,"asOf":"2026-12-23","cur":"USD"},"DGRO":{"y":2.0,"r":14.6492,"d":1.576,"c":4,"p":78.8,"asOf":"2026-12-23","cur":"USD"},"SPYD":{"y":4.5793,"r":13.9089,"d":2.166,"c":4,"p":47.3,"asOf":"2026-12-23","cur":"USD"},"HDV":{"y":3.0276,"r":27.4487,"d":0.9116,"c":8,"p":30.11,"asOf":"2026-12-23","cur":"USD"},"O":{"y":5.5059,"r":9.986,"d":3.254,"c":12,"p":59.1,"asOf":"2026-12-23","cur":"USD"},"SGOV":{"y":3.6569,"r":3.7071,"d":3.669,"c":12,"p":100.33,"asOf":"2026-12-23","cur":"USD"},"TLT":{"y":4.8792,"r":-4.6095,"d":3.898,"c":12,"p":79.89,"asOf":"2026-12-23","cur":"USD"},"458730.KS":{"y":2.93,"r":18.2648,"d":431,"c":12,"p":14710,"asOf":"2026-12-24","cur":"KRW"},"441640.KS":{"y":10.3394,"r":-2.4782,"d":1173,"c":12,"p":11345,"asOf":"2026-12-24","cur":"KRW"},"446720.KS":{"y":2.9451,"r":17.518,"d":397,"c":12,"p":13480,"asOf":"2026-12-24","cur":"KRW"},"360750.KS":{"y":1.0327,"r":-0.3962,"d":253,"c":4,"p":24500,"asOf":"2026-12-24","cur":"KRW"},"379810.KS":{"y":1.1767,"r":1.2836,"d":290,"c":4,"p":24645,"asOf":"2026-12-24","cur":"KRW"},"459580.KS":{"y":2.9409,"r":3.0014,"d":31641,"c":12,"p":1075880,"asOf":"2026-12-24","cur":"KRW"},"161510.KS":{"y":5.0375,"r":7.9199,"d":1109,"c":12,"p":22015,"asOf":"2026-12-24","cur":"KRW"},"329200.KS":{"y":10.5882,"r":-7.6116,"d":396,"c":12,"p":3740,"asOf":"2026-12-24","cur":"KRW"},"088980.KS":{"y":7.5569,"r":-9.9984,"d":730,"c":2,"p":9660,"asOf":"2026-12-24","cur":"KRW"}}};
+
+  var state = { investMan: 10000, cat: "all", sort: "yield" };
+  var data = {};
+  var fxState = { rate: DEFAULT_FX, source: "loading", date: "" };
+  var fetched = { done: 0, live: 0, total: UNIVERSE.length };
+
+  var listEl = document.getElementById("rankList");
+  var liveBar = document.getElementById("liveBar");
+  var liveText = document.getElementById("liveText");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function fmtDate(tSec) {
+    var d = new Date(Number(tSec) * 1000);
+    var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function nowLabel() {
+    var d = new Date();
+    var m = d.getMonth() + 1, day = d.getDate(), h = d.getHours(), mi = d.getMinutes();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day + " " +
+      (h < 10 ? "0" : "") + h + ":" + (mi < 10 ? "0" : "") + mi;
+  }
+  function fmtManWon(won) {
+    var man = Number(won) / 10000;
+    if (!isFinite(man)) return "—";
+    if (man >= 1000) return Math.round(man).toLocaleString("ko-KR") + "만 원";
+    return (Math.round(man * 10) / 10).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "만 원";
+  }
+  function investLabelText(man) {
+    if (man === 1000) return "1,000만";
+    if (man === 5000) return "5,000만";
+    if (man === 10000) return "1억";
+    if (man === 30000) return "3억";
+    return Number(man).toLocaleString("ko-KR") + "만";
+  }
+  function freqLabel(n) {
+    if (n >= 7) return "월배당";
+    if (n === 6) return "격월배당";
+    if (n >= 4) return "분기배당";
+    if (n === 3) return "연 3회";
+    if (n === 2) return "반기배당";
+    if (n === 1) return "연배당";
+    return "—";
+  }
+  function fmtDivAmt(v, cur) {
+    var x = Number(v) || 0;
+    if (cur === "USD") return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
+    return Math.round(x).toLocaleString("ko-KR") + "원";
+  }
+  function fmtPrice(v, cur) {
+    var x = Number(v) || 0;
+    if (cur === "USD") return "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return (Math.round(x * 100) / 100).toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원";
+  }
+  function displayTicker(sym) {
+    return String(sym).replace(/\.(KS|KQ)$/i, "");
+  }
+  function taxRateOf(it) {
+    return it.market === "us" ? TAX_RATE_USD : TAX_RATE_KRW;
+  }
+  /** 세후 예상 월 배당금(원) — 투자금(원) × 배당수익률 × (1 − 세율) ÷ 12, 원 단위 반올림 */
+  function monthlyAfterWon(investWon, yieldPct, taxRate) {
+    return Math.round(investWon * (yieldPct / 100) * (1 - taxRate) / 12);
+  }
+
+  /* ---------- 기준값(폴백) 준비 ---------- */
+  for (var i = 0; i < UNIVERSE.length; i++) {
+    var u = UNIVERSE[i], f = FALLBACK.rows[u.sym] || {};
+    data[u.sym] = {
+      y: Number(f.y) || 0, r: Number(f.r) || 0, d: Number(f.d) || 0, c: Number(f.c) || 0,
+      p: Number(f.p) || 0, asOf: f.asOf || FALLBACK.asOf, cur: f.cur || (u.market === "us" ? "USD" : "KRW"),
+      live: false
+    };
+  }
+
+  /* ---------- 필터 · 정렬 ---------- */
+  function matchCat(it, cat) {
+    if (cat === "all") return true;
+    if (cat === "us") return it.market === "us";
+    if (cat === "kr") return it.market === "kr";
+    return it.tags.indexOf(cat) !== -1;
+  }
+  function visibleList() {
+    var arr = [];
+    for (var k = 0; k < UNIVERSE.length; k++) {
+      if (matchCat(UNIVERSE[k], state.cat)) arr.push(UNIVERSE[k]);
+    }
+    arr.sort(function (a, b) {
+      var da = data[a.sym], db = data[b.sym];
+      if (state.sort === "ret") {
+        if (db.r !== da.r) return db.r - da.r;
+      } else if (state.sort === "name") {
+        if (a.sym !== b.sym) return a.sym < b.sym ? -1 : 1;
+      } else {
+        if (db.y !== da.y) return db.y - da.y;
+      }
+      if (db.y !== da.y) return db.y - da.y;
+      return a.sym < b.sym ? -1 : (a.sym > b.sym ? 1 : 0);
+    });
+    return arr;
+  }
+
+  /* ---------- 렌더 ---------- */
+  function cardHtml(it, rank, investWon) {
+    var d = data[it.sym];
+    var tax = taxRateOf(it);
+    var monthly = monthlyAfterWon(investWon, d.y, tax);
+    var isUs = it.market === "us";
+    var cur = isUs ? "USD" : "KRW";
+    var badge = isUs
+      ? '<span class="rc-badge us">미국 직투</span>'
+      : '<span class="rc-badge kr">국내 상장</span>';
+    var fb = d.live ? "" : '<span class="rc-badge fb">기준일 예시</span>';
+    var retCls = d.r >= 0 ? "is-up" : "is-down";
+    var retTxt = (d.r >= 0 ? "+" : "") + d.r.toFixed(2) + "%";
+    var investTxt = investLabelText(state.investMan);
+
+    return (
+      '<li class="rc' + (rank <= 3 ? " top3" : "") + '" data-sym="' + esc(it.sym) + '">' +
+        '<div class="rc-top">' +
+          '<span class="rc-rank num">' + rank + '</span>' +
+          '<div class="rc-id">' +
+            '<div class="rc-line1"><span class="rc-tkr">' + esc(displayTicker(it.sym)) + '</span>' + badge + fb + '</div>' +
+            '<div class="rc-name">' + esc(it.name) + '</div>' +
+          '</div>' +
+          '<div class="rc-y">' +
+            '<div class="rc-yv num">' + d.y.toFixed(2) + '%</div>' +
+            '<div class="rc-yl">연 배당수익률</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rc-grid">' +
+          '<div class="rc-cell">' +
+            '<div class="rc-k">배당주기</div>' +
+            '<div class="rc-val">' + esc(freqLabel(d.c)) + '</div>' +
+          '</div>' +
+          '<div class="rc-cell">' +
+            '<div class="rc-k">1년 수익률</div>' +
+            '<div class="rc-val num ' + retCls + '">' + retTxt + '</div>' +
+          '</div>' +
+          '<div class="rc-cell rc-cell-main">' +
+            '<div class="rc-k">' + esc(investTxt) + ' 기준 월 세후</div>' +
+            '<div class="rc-val num">' + esc(fmtManWon(monthly)) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rc-foot">' +
+          '<span class="rc-meta num">TTM ' + esc(fmtDivAmt(d.d, cur)) + ' · 주가 ' + esc(fmtPrice(d.p, cur)) + ' · ' + esc(String(d.asOf).slice(5)) + ' 기준</span>' +
+          '<span class="rc-acts">' +
+            '<a class="rc-btn" href="./compare.html?s=' + encodeURIComponent(it.sym) + '">비교 →</a>' +
+            '<a class="rc-btn" href="./backtest.html?s=' + encodeURIComponent(it.sym) + '">백테스트 →</a>' +
+          '</span>' +
+        '</div>' +
+      '</li>'
+    );
+  }
+
+  function render() {
+    if (!listEl) return;
+    var list = visibleList();
+    var investWon = state.investMan * 10000;
+    var html = "";
+    for (var k = 0; k < list.length; k++) html += cardHtml(list[k], k + 1, investWon);
+    listEl.innerHTML = html;
+    var c = document.getElementById("listCount");
+    if (c) c.textContent = String(list.length);
+    var il = document.getElementById("investLabel");
+    if (il) il.textContent = investLabelText(state.investMan) + " 기준 · 월 세후 배당";
+  }
+
+  function syncChips() {
+    var sets = [
+      ["investChips", "data-invest", String(state.investMan)],
+      ["catChips", "data-cat", state.cat],
+      ["sortChips", "data-sort", state.sort]
+    ];
+    for (var s = 0; s < sets.length; s++) {
+      var box = document.getElementById(sets[s][0]);
+      if (!box) continue;
+      var btns = box.querySelectorAll("button");
+      for (var b = 0; b < btns.length; b++) {
+        var on = btns[b].getAttribute(sets[s][1]) === sets[s][2];
+        btns[b].classList.toggle("is-on", on);
+        btns[b].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+  }
+
+  /* ---------- 실시간 기준 바 ---------- */
+  function latestAsOf() {
+    var best = "";
+    for (var sym in data) {
+      if (Object.prototype.hasOwnProperty.call(data, sym) && data[sym].asOf > best) best = data[sym].asOf;
+    }
+    return best || FALLBACK.asOf;
+  }
+  function fxLabel() {
+    if (fxState.source === "auto") {
+      return fxState.rate.toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "원 (ECB" + (fxState.date ? " " + fxState.date.slice(5) : "") + ")";
+    }
+    return null;
+  }
+  function updateLiveBar() {
+    if (!liveBar || !liveText) return;
+    liveBar.classList.remove("is-live", "is-partial", "is-off");
+    var fxl = fxLabel();
+    var fxPart = fxl ? " · 환율 " + fxl : "";
+    if (fetched.done < fetched.total) {
+      liveText.textContent = "실시간 시세 불러오는 중… (" + fetched.done + "/" + fetched.total + ")";
+      return;
+    }
+    if (fetched.live === fetched.total) {
+      liveBar.classList.add("is-live");
+      liveText.textContent = "실시간 기준 · Yahoo Finance · " + latestAsOf() + " 시세" + fxPart + " · 조회 " + nowLabel();
+    } else if (fetched.live > 0) {
+      liveBar.classList.add("is-partial");
+      liveText.textContent = "실시간 " + fetched.live + "종 · 기준일 예시 " + (fetched.total - fetched.live) + "종 (" + FALLBACK.asOf + ") · Yahoo Finance" + fxPart;
+    } else {
+      liveBar.classList.add("is-off");
+      liveText.textContent = "실시간 조회 실패 — " + FALLBACK.asOf + " 기준값 예시로 표시 중" + fxPart;
+    }
+  }
+
+  /* ---------- 환율 ---------- */
+  function fetchFx() {
+    if (!window.fetch) { updateLiveBar(); return; }
+    fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.json(); })
+      .then(function (j) {
+        var r = j && j.rates && Number(j.rates.KRW);
+        if (isFinite(r) && r >= 500 && r <= 3000) {
+          fxState.rate = Math.round(r * 100) / 100;
+          fxState.source = "auto";
+          fxState.date = String(j.date || "");
+        } else {
+          fxState.source = "default";
+        }
+        updateLiveBar();
+      })
+      .catch(function () { fxState.source = "default"; updateLiveBar(); });
+  }
+
+  /* ---------- 종목 데이터 ---------- */
+  function computeFromSeries(raw) {
+    if (!raw || raw.error) return null;
+    var ts = raw.timestamps, cl = raw.closes, adj = raw.adjcloses, divs = raw.dividends || [];
+    if (!Array.isArray(ts) || !ts.length || !Array.isArray(cl) || !cl.length) return null;
+    var lastT = Number(ts[ts.length - 1]);
+    var price = Number(cl[cl.length - 1]);
+    if (!(price > 0)) return null;
+    var ttmSum = 0, ttmCount = 0;
+    for (var i = 0; i < divs.length; i++) {
+      var dv = divs[i] || {};
+      var t = Number(dv.t), amt = Number(dv.amount);
+      if (isFinite(t) && isFinite(amt) && amt > 0 && t > lastT - 365 * 86400 && t <= lastT) {
+        ttmSum += amt; ttmCount++;
+      }
+    }
+    var target = lastT - 365 * 86400, idx = 0, best = Infinity;
+    for (var j = 0; j < ts.length; j++) {
+      var diff = Math.abs(Number(ts[j]) - target);
+      if (diff < best) { best = diff; idx = j; }
+    }
+    var a0 = Number(adj && adj[idx]) > 0 ? Number(adj[idx]) : Number(cl[idx]);
+    var a1 = Number(adj && adj[ts.length - 1]) > 0 ? Number(adj[ts.length - 1]) : price;
+    if (!(a0 > 0) || !(a1 > 0)) return null;
+    return {
+      y: ttmSum / price * 100,
+      r: (a1 / a0 - 1) * 100,
+      d: ttmSum, c: ttmCount, p: price,
+      asOf: fmtDate(lastT),
+      cur: String(raw.currency || "USD").toUpperCase(),
+      live: true
+    };
+  }
+
+  function fetchOne(sym) {
+    var url = WORKER_BASE_URL + "/?symbol=" + encodeURIComponent(sym) + "&range=3y&interval=1wk";
+    return fetch(url, { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.text(); })
+      .then(function (txt) {
+        var body = null;
+        try { body = JSON.parse(txt); } catch (e) { body = null; }
+        var r = computeFromSeries(body);
+        if (r) {
+          data[sym] = r;
+          fetched.live++;
+        }
+      })
+      .catch(function () { /* 폴백 유지 */ })
+      .then(function () {
+        fetched.done++;
+        updateLiveBar();
+        render();
+      });
+  }
+
+  function fetchAll() {
+    var queue = UNIVERSE.map(function (it) { return it.sym; });
+    var LANES = 4;
+    function lane() {
+      if (!queue.length) return Promise.resolve();
+      var sym = queue.shift();
+      return fetchOne(sym).then(lane);
+    }
+    var lanes = [];
+    for (var l = 0; l < LANES; l++) lanes.push(lane());
+    return Promise.all(lanes);
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bindEvents() {
+    var ic = document.getElementById("investChips");
+    if (ic) ic.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-invest]") : null;
+      if (!b) return;
+      state.investMan = Number(b.getAttribute("data-invest")) || 10000;
+      syncChips();
+      render();
+    });
+    var cc = document.getElementById("catChips");
+    if (cc) cc.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-cat]") : null;
+      if (!b) return;
+      state.cat = b.getAttribute("data-cat") || "all";
+      syncChips();
+      render();
+    });
+    var sc = document.getElementById("sortChips");
+    if (sc) sc.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("button[data-sort]") : null;
+      if (!b) return;
+      state.sort = b.getAttribute("data-sort") || "yield";
+      syncChips();
+      render();
+    });
+  }
+
+  /* ---------- 시작 ---------- */
+  syncChips();
+  render();
+  updateLiveBar();
+  bindEvents();
+  fetchFx();
+  fetchAll();
+
+  // 검증용 훅
+  window.__ranking = {
+    getState: function () { return JSON.parse(JSON.stringify(state)); },
+    setState: function (patch) {
+      if (patch && patch.investMan) state.investMan = Number(patch.investMan);
+      if (patch && patch.cat) state.cat = String(patch.cat);
+      if (patch && patch.sort) state.sort = String(patch.sort);
+      syncChips(); render();
+    },
+    getData: function () { return JSON.parse(JSON.stringify(data)); },
+    getFetched: function () { return JSON.parse(JSON.stringify(fetched)); },
+    getVisible: function () { return visibleList().map(function (it) { return it.sym; }); },
+    monthlyAfterWon: monthlyAfterWon,
+    monthlyFromParts: function (ttmSum, price, investWon, taxRate) {
+      return monthlyAfterWon(investWon, ttmSum / price * 100, taxRate);
+    },
+    universe: UNIVERSE.map(function (it) { return { sym: it.sym, market: it.market, tags: it.tags.slice() }; })
+  };
+})();
+</script>
+<script src="./pwa-banner.js?v=12" defer></script>
+<script src="./nav-drawer.js?v=12" defer></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
+</script>
+</body>
+</html>
