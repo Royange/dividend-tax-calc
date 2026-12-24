@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=17" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=17" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=18" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=18" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -430,6 +430,28 @@
     .calc-link { color: #1c1714; }
   }
 
+  /* ③-2 휴대폰 캘린더 내보내기 (.ics) */
+  .ics-box {
+    margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line);
+  }
+  .ics-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; min-height: 46px; padding: 0 14px;
+    border: 1px solid var(--accent-ink); border-radius: 14px;
+    background: var(--accent-ink); color: var(--on-accent);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  .ics-btn:active { transform: scale(0.98); }
+  .ics-btn:disabled { opacity: 0.5; cursor: default; }
+  .ics-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-color-scheme: dark) {
+    .ics-btn { color: #1c1714; }
+  }
+  .ics-note {
+    margin: 7px 2px 0; font-size: 11.5px; color: var(--muted);
+    text-align: center; line-height: 1.45; word-break: keep-all;
+  }
+
   .feedback-btn {
     display: flex; align-items: center; justify-content: center; gap: 6px;
     width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
@@ -680,6 +702,11 @@
     </div>
 
     <div class="month-grid" id="monthGrid"></div>
+
+    <div class="ics-box">
+      <button type="button" class="ics-btn" id="icsBtn" disabled>📅 휴대폰 캘린더에 추가 (.ics)</button>
+      <p class="ics-note">다운로드한 .ics 파일을 누르면 삼성/구글/아이폰 캘린더에 바로 등록돼요</p>
+    </div>
 
     <p class="hint">막대에 마우스를 올리거나 눌러 그 달의 종목별 내역을 볼 수 있어요. <strong>월배당 종목은 최근 1년 총 배당을 12개월로 나눠</strong> 넣고, 분기·반기·연 배당 종목은 지난 1년 배당락월에 넣었습니다. 0원인 달은 지급 예상이 없는 달이에요.</p>
   </section>
@@ -1939,6 +1966,7 @@
     renderMonthGrid(model);
     renderDetail(rows, model);
     resizeChart();
+    updateIcsButton(model);
     if (selectedMonth >= 0 && currentModel.months[selectedMonth]) positionTip(selectedMonth);
   }
 
@@ -2400,6 +2428,117 @@
   }
 
   /* ================================================================
+   * 휴대폰 캘린더 내보내기 (.ics, RFC 5545)
+   * ================================================================ */
+  function icsEsc(s) {
+    return String(s == null ? "" : s)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+  }
+  // RFC 5545: 줄당 75옥텟 이하, 넘으면 CRLF + 공백으로 접기(UTF-8 문자 중간은 자르지 않음)
+  function icsFold(line) {
+    var out = "", part = "", bytes = 0;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line.charAt(i);
+      var code = line.charCodeAt(i);
+      var bl = code < 0x80 ? 1 : (code < 0x800 ? 2 : 3);
+      if (bytes + bl > 75) {
+        out += part + "\r\n ";
+        part = "";
+        bytes = 1; // 접기 공백 1옥텟
+      }
+      part += ch;
+      bytes += bl;
+    }
+    return out + part;
+  }
+  function icsPad2(n) { return (n < 10 ? "0" : "") + n; }
+  function icsDateOnly(y, m, d) { return y + icsPad2(m + 1) + icsPad2(d); }
+  function icsStampUtc(d) {
+    return d.getUTCFullYear() + icsPad2(d.getUTCMonth() + 1) + icsPad2(d.getUTCDate()) +
+      "T" + icsPad2(d.getUTCHours()) + icsPad2(d.getUTCMinutes()) + icsPad2(d.getUTCSeconds()) + "Z";
+  }
+
+  function buildDividendIcs(model) {
+    if (!model || !Array.isArray(model.months)) return { text: "", count: 0 };
+    var now = new Date();
+    var stamp = icsStampUtc(now);
+    var after = state.taxMode !== "before";
+    var modeText = after ? "세후" : "세전";
+    var baseY = now.getFullYear(), baseM = now.getMonth();
+    var lines = [];
+    lines.push("BEGIN:VCALENDAR");
+    lines.push("VERSION:2.0");
+    lines.push("PRODID:-//RonyangLab//Dividend Calendar//KO");
+    lines.push("CALSCALE:GREGORIAN");
+    lines.push("METHOD:PUBLISH");
+    lines.push("X-WR-CALNAME:" + icsEsc("로냥랩 예상 배당 캘린더"));
+    lines.push("X-WR-CALDESC:" + icsEsc("최근 1년 실제 지급 내역 기반 향후 12개월 예상 배당 일정 (" + modeText + " 기준)"));
+
+    var count = 0;
+    for (var k = 0; k < 12; k++) {
+      var d = new Date(baseY, baseM + k, 1);
+      var y = d.getFullYear(), m = d.getMonth();
+      var mo = model.months[m];
+      if (!mo || !(mo.total > 0)) continue;
+      var endD = new Date(y, m + 1, 1);
+      var startTxt = icsDateOnly(y, m, 1);
+      var endTxt = icsDateOnly(endD.getFullYear(), endD.getMonth(), endD.getDate());
+      var summary = "예상 배당금 약 " + Math.round(mo.total).toLocaleString("ko-KR") + "원 (로냥랩)";
+      var itemsTxt = [];
+      for (var i = 0; i < mo.items.length; i++) {
+        itemsTxt.push(mo.items[i].symbol + " " + fmtWon(mo.items[i].amount));
+      }
+      var desc = y + "년 " + (m + 1) + "월 예상 배당금 (" + modeText + " 기준 · 최근 1년 지급월 기반)\n" +
+        "합계 약 " + fmtWon(mo.total) + "\n" +
+        (itemsTxt.length ? "종목별: " + itemsTxt.join(" · ") + "\n" : "") +
+        "지급월 기준 예상 일정이며 실제 지급일은 종목마다 다를 수 있어요.\n" +
+        "https://ronyanglab.com/dividend-tax-calc/calendar.html";
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:ronyanglab-dividend-" + y + icsPad2(m + 1) + "@ronyanglab.com");
+      lines.push("DTSTAMP:" + stamp);
+      lines.push("DTSTART;VALUE=DATE:" + startTxt);
+      lines.push("DTEND;VALUE=DATE:" + endTxt);
+      lines.push("SUMMARY:" + icsEsc(summary));
+      lines.push("DESCRIPTION:" + icsEsc(desc));
+      lines.push("TRANSP:TRANSPARENT");
+      lines.push("END:VEVENT");
+      count++;
+    }
+    lines.push("END:VCALENDAR");
+
+    var out = "";
+    for (var j = 0; j < lines.length; j++) out += icsFold(lines[j]) + "\r\n";
+    return { text: out, count: count };
+  }
+
+  function downloadDividendIcs() {
+    if (!currentModel || !(currentModel.total > 0)) return;
+    var built = buildDividendIcs(currentModel);
+    if (!built.count) return;
+    var blob = new Blob([built.text], { type: "text/calendar;charset=utf-8" });
+    var url = (window.URL || window.webkitURL).createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "ronyanglab-dividend-calendar.ics";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { document.body.removeChild(a); } catch (e) {}
+      try { (window.URL || window.webkitURL).revokeObjectURL(url); } catch (e) {}
+    }, 1500);
+  }
+
+  function updateIcsButton(model) {
+    var btn = document.getElementById("icsBtn");
+    if (!btn) return;
+    btn.disabled = !(model && model.total > 0);
+  }
+
+  /* ================================================================
    * 이벤트 바인딩 · 초기화
    * ================================================================ */
   function syncTaxChips() {
@@ -2416,6 +2555,10 @@
     // 내 포트폴리오 불러오기
     var pfBtn = document.getElementById("pfLoadBtn");
     if (pfBtn) pfBtn.addEventListener("click", function () { applySavedPortfolio(); });
+
+    // 휴대폰 캘린더 내보내기 (.ics)
+    var icsBtn = document.getElementById("icsBtn");
+    if (icsBtn) icsBtn.addEventListener("click", downloadDividendIcs);
 
     // 세금 토글
     els.taxModeChips.addEventListener("click", function (e) {
@@ -2548,6 +2691,19 @@
 
     refreshNow();
     if (!state.fxManual) fetchFx();
+
+    // 검증용 훅
+    window.__calendar = {
+      buildIcs: function () { return buildDividendIcs(currentModel); },
+      getModel: function () {
+        if (!currentModel) return null;
+        return {
+          total: currentModel.total, totalBefore: currentModel.totalBefore, totalAfter: currentModel.totalAfter,
+          count: currentModel.count,
+          months: currentModel.months.map(function (m) { return { total: m.total, items: m.items }; })
+        };
+      }
+    };
   }
 
   if (document.readyState === "loading") {
@@ -2557,8 +2713,8 @@
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=17" defer></script>
-<script src="./nav-drawer.js?v=17" defer></script>
+<script src="./pwa-banner.js?v=18" defer></script>
+<script src="./nav-drawer.js?v=18" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

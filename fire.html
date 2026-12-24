@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=17" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=17" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=18" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=18" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -214,6 +214,31 @@
   }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
   .hint strong { color: var(--ink); }
+
+  /* ⓘ 접이식 보조 설명 (기본 접힘 · 터치 36px · 대비 4.5:1 이상) */
+  details.info-tip { margin: 6px 0 0; }
+  details.info-tip > summary {
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; min-width: 36px; padding: 0 11px 0 9px;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--muted);
+    font-size: 12px; font-weight: 700; line-height: 1;
+    cursor: pointer; list-style: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  details.info-tip > summary::-webkit-details-marker { display: none; }
+  details.info-tip > summary .info-ico { font-size: 15px; line-height: 1; }
+  details.info-tip > summary .info-close { display: none; }
+  details.info-tip > summary:hover { color: var(--accent-ink); border-color: var(--accent); }
+  details.info-tip > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  details.info-tip[open] > summary { color: var(--accent-ink); border-color: var(--accent); background: var(--accent-soft); }
+  details.info-tip[open] > summary .info-open { display: none; }
+  details.info-tip[open] > summary .info-close { display: inline; }
+  details.info-tip > .hint {
+    margin: 6px 0 0; padding: 8px 10px;
+    border-left: 2px solid var(--line); border-radius: 0 8px 8px 0;
+    background: var(--bg);
+  }
 
   .field-pair { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
   @media (min-width: 560px) {
@@ -642,7 +667,10 @@
           <span class="unit">세</span>
         </div>
         <input id="targetAgeRange" type="range" min="20" max="90" step="1" value="50" />
-        <p class="hint">은퇴 가능 시점은 자동 계산하고, 희망 나이와 비교해 부족한 저축액을 알려드려요.</p>
+        <details class="info-tip">
+          <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+          <p class="hint">은퇴 가능 시점은 자동 계산하고, 희망 나이와 비교해 부족한 저축액을 알려드려요.</p>
+        </details>
       </div>
     </div>
 
@@ -664,7 +692,10 @@
         <button type="button" class="chip" data-val="30000">3억</button>
         <button type="button" class="chip" data-val="50000">5억</button>
       </div>
-      <p class="hint">집·예금·연금계좌·주식 중 <strong>은퇴 후 생활비로 쓸 수 있는 금융자산</strong>을 넣어 주세요. 거주하는 집은 제외합니다.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint">집·예금·연금계좌·주식 중 <strong>은퇴 후 생활비로 쓸 수 있는 금융자산</strong>을 넣어 주세요. 거주하는 집은 제외합니다.</p>
+      </details>
     </div>
 
     <div class="field">
@@ -702,7 +733,10 @@
         <button type="button" class="chip" data-val="6">기본 6%</button>
         <button type="button" class="chip" data-val="8">낙관 8%</button>
       </div>
-      <p class="hint">물가 상승을 뺀 <strong>실질수익률</strong> 기준이에요. 보수 4% · 기본 6% · 낙관 8%로 비교합니다.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint">물가 상승을 뺀 <strong>실질수익률</strong> 기준이에요. 보수 4% · 기본 6% · 낙관 8%로 비교합니다.</p>
+      </details>
     </div>
 
     <div class="field">
@@ -723,7 +757,10 @@
         <button type="button" class="chip" data-val="400">400</button>
         <button type="button" class="chip" data-val="500">500</button>
       </div>
-      <p class="hint">세금과 건보료를 <strong>빼고 실제로 쓰고 싶은</strong> 월 생활비예요.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint">세금과 건보료를 <strong>빼고 실제로 쓰고 싶은</strong> 월 생활비예요.</p>
+      </details>
     </div>
 
     <div class="field">
@@ -745,7 +782,10 @@
         <button type="button" class="chip" data-val="4">4.0%</button>
         <button type="button" class="chip" data-val="5">5.0%</button>
       </div>
-      <p class="hint" id="swrHint"><strong>안전 인출률</strong>은 은퇴 자산에서 매년 꺼내 쓰는 비율이에요. 기본 4.0%는 30년 이상 자산을 유지하는 전통적인 기준이고, 낮출수록 필요한 자산은 늘지만 안전해져요.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint" id="swrHint"><strong>안전 인출률</strong>은 은퇴 자산에서 매년 꺼내 쓰는 비율이에요. 기본 4.0%는 30년 이상 자산을 유지하는 전통적인 기준이고, 낮출수록 필요한 자산은 늘지만 안전해져요.</p>
+      </details>
     </div>
 
     <div class="field">
@@ -757,7 +797,10 @@
         <button type="button" data-tax="on" class="active">세금 반영</button>
         <button type="button" data-tax="off">미반영 (비교용)</button>
       </div>
-      <p class="hint" id="taxModeHint">배당을 세전으로 받아 <strong>원천징수 15.4%</strong>(소득세 14% + 지방소득세 1.4%), 금융소득 <strong>2,000만 원 초과 종합과세</strong>(비교과세), 퇴직 후 지역 건보료까지 빼고도 목표 생활비가 남는 <strong>최소 세전 배당</strong>을 찾아 필요 자산을 계산해요.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint" id="taxModeHint">배당을 세전으로 받아 <strong>원천징수 15.4%</strong>(소득세 14% + 지방소득세 1.4%), 금융소득 <strong>2,000만 원 초과 종합과세</strong>(비교과세), 퇴직 후 지역 건보료까지 빼고도 목표 생활비가 남는 <strong>최소 세전 배당</strong>을 찾아 필요 자산을 계산해요.</p>
+      </details>
     </div>
 
     <div class="section-divider">
@@ -779,7 +822,10 @@
           <span class="ai-k">자동 추정 연 금융소득</span>
           <strong class="ai-v" id="autoIncomeVal">—</strong>
         </div>
-        <p class="hint" id="autoIncomeHint">은퇴 첫 해에 필요한 연 인출액(생활비 + 건보료)을 금융소득으로 봐요. 건보료가 늘면 인출액도 함께 늘어나는 구조를 자동으로 반영합니다.</p>
+        <details class="info-tip">
+          <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+          <p class="hint" id="autoIncomeHint">은퇴 첫 해에 필요한 연 인출액(생활비 + 건보료)을 금융소득으로 봐요. 건보료가 늘면 인출액도 함께 늘어나는 구조를 자동으로 반영합니다.</p>
+        </details>
       </div>
       <div id="directIncomeWrap" style="display:none;">
         <div class="input-row">
@@ -794,7 +840,10 @@
           <button type="button" class="chip" data-val="3000">3천</button>
           <button type="button" class="chip" data-val="5000">5천</button>
         </div>
-        <p class="hint" id="finIncomeHint">이자·배당 등 <strong>금융소득</strong>을 직접 넣어요. 지역가입자는 연 1,000만 원을 넘으면 전액이 건보료 소득에 반영됩니다.</p>
+        <details class="info-tip">
+          <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+          <p class="hint" id="finIncomeHint">이자·배당 등 <strong>금융소득</strong>을 직접 넣어요. 지역가입자는 연 1,000만 원을 넘으면 전액이 건보료 소득에 반영됩니다.</p>
+        </details>
       </div>
     </div>
 
@@ -816,7 +865,10 @@
           <input id="spouseInput" type="number" min="0" max="50000" step="100" value="0" inputmode="numeric" />
           <span class="unit">만 원 / 년</span>
         </div>
-        <p class="hint">지역가입자는 세대 단위로 소득을 합산해요. 배우자도 지역가입자라면 금융소득을 함께 넣어 주세요.</p>
+        <details class="info-tip">
+          <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+          <p class="hint">지역가입자는 세대 단위로 소득을 합산해요. 배우자도 지역가입자라면 금융소득을 함께 넣어 주세요.</p>
+        </details>
       </div>
     </div>
 
@@ -846,9 +898,15 @@
           <button type="button" class="chip" data-val="30000">3억</button>
           <button type="button" class="chip" data-val="50000">5억</button>
         </div>
-        <p class="hint">공시가격이 아니라 <strong>재산세 고지서의 과세표준</strong>을 넣어요. 공시가격만 알면 <strong>× 공정시장가액비율</strong>(주택 60%, 1세대 1주택은 43~45%)로 대략 환산해 주세요. 과세표준 1억 원까지는 공제되어 재산보험료가 0원이에요.</p>
+        <details class="info-tip">
+          <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+          <p class="hint">공시가격이 아니라 <strong>재산세 고지서의 과세표준</strong>을 넣어요. 공시가격만 알면 <strong>× 공정시장가액비율</strong>(주택 60%, 1세대 1주택은 43~45%)로 대략 환산해 주세요. 과세표준 1억 원까지는 공제되어 재산보험료가 0원이에요.</p>
+        </details>
       </div>
-      <p class="hint">기본 <strong>간이 모드</strong>는 소득분만 계산해 배당·세금 계산기와 같은 기준이에요. <strong>재산 포함</strong>을 고르면 재산세 과세표준으로 재산보험료도 더해요.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint">기본 <strong>간이 모드</strong>는 소득분만 계산해 배당·세금 계산기와 같은 기준이에요. <strong>재산 포함</strong>을 고르면 재산세 과세표준으로 재산보험료도 더해요.</p>
+      </details>
     </div>
 
     <div class="field">
@@ -868,7 +926,10 @@
         <button type="button" class="chip" data-val="150">150</button>
         <button type="button" class="chip" data-val="200">200</button>
       </div>
-      <p class="hint">입력하면 65세 이후 연금만큼 인출 부담이 줄어드는 것을 반영해 <strong>필요 자산을 낮춰</strong> 계산해요.</p>
+      <details class="info-tip">
+        <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
+        <p class="hint">입력하면 65세 이후 연금만큼 인출 부담이 줄어드는 것을 반영해 <strong>필요 자산을 낮춰</strong> 계산해요.</p>
+      </details>
     </div>
 
     <div class="reset-row">
@@ -2571,9 +2632,9 @@
   render();
 })();
 </script>
-<script src="./range-guard.js?v=17"></script>
-<script src="./pwa-banner.js?v=17" defer></script>
-<script src="./nav-drawer.js?v=17" defer></script>
+<script src="./range-guard.js?v=18"></script>
+<script src="./pwa-banner.js?v=18" defer></script>
+<script src="./nav-drawer.js?v=18" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
