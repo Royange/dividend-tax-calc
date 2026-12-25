@@ -15,11 +15,13 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -80,7 +82,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -891,6 +893,259 @@
   @media (prefers-color-scheme: dark) {
     .hr-stat b.hr-w-badge, .wc-pct { filter: brightness(1.22); }
   }
+  /* ================= v39: 내 자산(포트폴리오) — 토스·도미노급 초심플 ================= */
+  .v39pf {
+    --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #7a6b5d; --v-faint: #a99a8b;
+    --v-line: #ece3d4; --v-accent: #9b4f2b; --v-accent-ink: #8a4423; --v-accent-soft: #f7ece0;
+    --v-soft: #f6efe4; --v-good: #3c7a55; --v-bad: #b84a3c; --v-track: #ece1cf;
+  }
+  @media (prefers-color-scheme: dark) {
+    .v39pf {
+      --v-card: #26201c; --v-ink: #f3ece2; --v-muted: #b2a599; --v-faint: #9d9084;
+      --v-line: #3e342d; --v-accent: #e59162; --v-accent-ink: #e59162; --v-accent-soft: #3f2b20;
+      --v-soft: #312924; --v-good: #7db38c; --v-bad: #f28f84; --v-track: #3e342d;
+    }
+  }
+  /* 세그먼트 탭을 v39 컴팩트 알약 스위치로 */
+  .seg-tabs { padding: 4px; gap: 4px; margin: 0 0 10px; border: 0; border-radius: 999px; background: var(--soft, #f5efe4); }
+  .seg-tab { min-height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--muted, #7a6b5d); font-size: 13px; box-shadow: none; }
+  .seg-tab[aria-selected="true"] { background: #fff; color: #2a2119; box-shadow: 0 1px 3px rgba(42,33,25,.14); }
+  @media (prefers-color-scheme: dark) {
+    .seg-tab[aria-selected="true"] { background: #3e342d; color: #f3ece2; }
+    .seg-tab .tab-badge { background: #3e342d; }
+    .seg-tab[aria-selected="true"] .tab-badge { background: #e59162; color: #1c1714; box-shadow: none; }
+  }
+  body.rl-ledger-tab .seg-tabs { margin-bottom: 8px; }
+  /* v39: 자산 상단 서브탭(내 포트폴리오 · 배당 기록장 · 배당 캘린더)이 전환을 담당하므로 페이지 안 세그먼트 탭 줄은 감춤 (버튼은 DOM에 유지) */
+  .seg-tabs { display: none; }
+  /* v39: 내 자산 화면에서는 큰 페이지 제목을 감춰 계좌 칩이 첫 줄에 오도록 (h1 은 DOM에 유지) */
+  body:not(.rl-ledger-tab) .head { display: none; }
+
+  /* 계좌 필터 칩 */
+  .pf39-chips { display: flex; gap: 6px; padding: 4px 0 0; overflow-x: auto; scrollbar-width: none; }
+  .pf39-chips::-webkit-scrollbar { display: none; }
+  .pf39-chip {
+    flex: 0 0 auto; height: 34px; padding: 0 14px; border: 0; border-radius: 999px;
+    background: var(--v-soft); color: var(--v-muted); font: inherit; font-size: 13.5px; font-weight: 600;
+    letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .pf39-chip.on { background: var(--v-ink); color: var(--v-bg, #fbf7f0); font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .pf39-chip.on { color: #1c1714; } }
+
+  /* 히어로 */
+  .pf39-hero { padding: 18px 0 0; }
+  .pf39-k { margin: 0; display: flex; align-items: baseline; gap: 6px; font-size: 14px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; }
+  .pf39-cnt { font-size: 11.5px; font-weight: 700; color: var(--v-faint); }
+  .pf39-big {
+    margin: 1px 0 0; font-size: 38px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
+    color: var(--v-ink); white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .pf39-big .u { font-size: 26px; font-weight: 800; margin-left: 2px; letter-spacing: -0.03em; }
+  @media (max-width: 359px) { .pf39-big { font-size: 32px; } .pf39-big .u { font-size: 22px; } }
+  .pf39-sub { margin: 6px 0 0; font-size: 13px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
+  .pf39-sub b { font-weight: 700; color: var(--v-ink); }
+  .pf39-sub b.up { color: var(--v-good); }
+  .pf39-sub b.dn { color: var(--v-bad); }
+  .pf39-sub .sep { color: var(--v-faint); margin: 0 4px; }
+  .pf39-sub .pf39-hint { font-size: 11px; color: var(--v-faint); margin-left: 3px; }
+  .pf39-sub [hidden] { display: none !important; }
+
+  /* 정렬 · 토글 */
+  .pf39-tools { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 18px 0 0; }
+  .pf39-sort {
+    height: 34px; padding: 0 9px 0 12px; border: 0; border-radius: 999px; background: var(--v-soft);
+    display: inline-flex; align-items: center; gap: 2px; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--v-ink); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .pf39-sort svg { width: 16px; height: 16px; color: var(--v-muted); }
+  .pf39-tools-r { display: flex; align-items: center; gap: 6px; }
+  .pf39-seg { height: 34px; padding: 3px; border-radius: 999px; background: var(--v-soft); display: inline-flex; align-items: center; }
+  .pf39-seg button {
+    height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent;
+    font: inherit; font-size: 12.5px; font-weight: 600; color: var(--v-muted); white-space: nowrap;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .pf39-seg.cur button { padding: 0 9px; }
+  .pf39-seg button.on { background: #fff; color: var(--v-ink); font-weight: 800; box-shadow: 0 1px 3px rgba(42,33,25,.14); }
+  @media (prefers-color-scheme: dark) { .pf39-seg button.on { background: #3e342d; } }
+  .pf39-sortmenu {
+    position: absolute; left: 0; top: 56px; z-index: 20; min-width: 170px; padding: 6px;
+    border-radius: 16px; background: var(--v-card); box-shadow: 0 10px 28px rgba(42,33,25,.18), 0 0 0 1px var(--v-line);
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .pf39-sortmenu[hidden] { display: none; }
+  .pf39-sortmenu button {
+    height: 38px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; text-align: left;
+    font: inherit; font-size: 13px; font-weight: 600; color: var(--v-ink); cursor: pointer; white-space: nowrap;
+  }
+  .pf39-sortmenu button[aria-selected="true"] { background: var(--v-accent-soft); color: var(--v-accent-ink); font-weight: 800; }
+
+  /* 종목 리스트 */
+  .pf39-list { list-style: none; margin: 10px 0 0; padding: 0; }
+  .pf39-row { display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 8px 0; border-bottom: 1px solid var(--v-line); }
+  .pf39-row:last-child { border-bottom: 0; }
+  .pf39-mono {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    color: #fff; font-size: 13px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .pf39-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .pf39-name b { font-size: 15px; font-weight: 700; letter-spacing: -0.025em; color: var(--v-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pf39-name small { font-size: 12px; font-weight: 500; color: var(--v-muted); margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pf39-val { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; }
+  .pf39-val b { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf39-val span { font-size: 12px; font-weight: 500; color: var(--v-muted); margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf39-val em { font-style: normal; font-weight: 700; }
+  .pf39-val em.up { color: var(--v-good); }
+  .pf39-val em.dn { color: var(--v-bad); }
+  .pf39-row.is-loading .pf39-val b { color: var(--v-faint); font-weight: 600; }
+  .pf39-empty { margin: 16px 0 0; padding: 20px 16px; border-radius: 18px; background: var(--v-card); text-align: center; font-size: 13px; color: var(--v-muted); line-height: 1.6; }
+  .pf39-empty b { color: var(--v-ink); }
+  .pf39-empty small { display: inline-block; margin-top: 4px; font-size: 11.5px; color: var(--v-faint); }
+  .pf39-empty[hidden] { display: none; }
+
+  /* 컬러 스택 비중 바 + 도넛(details) */
+  details.pf39-wbar {
+    margin: 14px 0 0; padding: 0; border: 0; border-radius: 16px; background: transparent; overflow: visible;
+  }
+  details.pf39-wbar > summary {
+    list-style: none; cursor: pointer; padding: 4px 0 6px; -webkit-tap-highlight-color: transparent;
+  }
+  details.pf39-wbar > summary::-webkit-details-marker { display: none; }
+  .pf39-wtrack { display: flex; gap: 2px; height: 8px; }
+  .pf39-wtrack i { display: block; height: 100%; border-radius: 99px; min-width: 3px; }
+  .pf39-wcap { margin-top: 7px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 500; color: var(--v-muted); }
+  .pf39-wcap b { color: var(--v-ink); font-weight: 700; }
+  details.pf39-wbar > .wc-body { padding: 8px 0 4px; border-top: 1px dashed var(--v-line); }
+  details.pf39-wbar:not([open]) > .wc-body { display: none; }
+  .pf39-wmore { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--v-faint); }
+  details.pf39-wbar[open] .pf39-wmore { color: var(--v-accent-ink); }
+
+  /* 관리 / 자산 추가 버튼 */
+  .pf39-acts { display: flex; gap: 8px; padding: 18px 0 0; }
+  .pf39-act {
+    flex: 1 1 0; height: 48px; border: 0; border-radius: 999px; background: var(--v-soft); color: var(--v-ink);
+    font: inherit; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pf39-act:active { transform: scale(.985); }
+  .pf39-act svg { width: 18px; height: 18px; }
+  .pf39-act.pri { flex: 1.55; background: var(--v-accent); color: #fffdfa; box-shadow: 0 8px 18px rgba(155,79,43,.26); }
+  @media (prefers-color-scheme: dark) { .pf39-act.pri { color: #1c1714; box-shadow: none; } }
+  .pf39-act.pri svg { stroke-width: 2.4; }
+
+  /* 접힌 상세 (예상 배당·한도 / 다른 탭 / 환율·백업) */
+  details.pf39-fold { margin: 14px 0 0; padding: 0; border: 1px solid var(--v-line); border-radius: 18px; background: var(--v-card); overflow: hidden; }
+  details.pf39-fold > summary {
+    list-style: none; cursor: pointer; padding: 15px 16px; font-size: 14px; font-weight: 800; letter-spacing: -0.02em;
+    color: var(--v-ink); display: flex; align-items: center; justify-content: space-between; -webkit-tap-highlight-color: transparent;
+  }
+  details.pf39-fold > summary::-webkit-details-marker { display: none; }
+  details.pf39-fold > summary::after { content: "▾"; color: var(--v-faint); font-weight: 700; transition: transform .15s; }
+  details.pf39-fold[open] > summary::after { transform: rotate(180deg); }
+  details.pf39-fold > .aux-body { padding: 0 14px 14px; border-top: 1px dashed var(--v-line); }
+  details.pf39-fold .card { box-shadow: none; border: 0; padding: 12px 0 0; margin: 0; background: transparent; }
+  details.pf39-fold .card + .card { border-top: 1px dashed var(--v-line); margin-top: 12px; }
+
+  /* ===== 바텀 시트 (자산 추가 · 검색 · CSV · 캡처 · 관리) ===== */
+  .pf39-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(30,21,14,.32); }
+  .pf39-scrim[hidden] { display: none; }
+  html.pf39-open, html.pf39-open body { overflow: hidden; }
+  .pf39-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; max-height: 88vh; overflow-y: auto;
+    -webkit-overflow-scrolling: touch; box-sizing: border-box;
+    background: var(--v-card, #fff); color: var(--v-ink, #2a2119);
+    border-radius: 28px 28px 0 0; padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -14px 44px rgba(32,23,15,.24);
+  }
+  @media (min-width: 768px) { .pf39-sheet { left: 50%; right: auto; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); } }
+  .pf39-sheet[hidden] { display: none; }
+  .pf39-handle { width: 40px; height: 4px; border-radius: 99px; background: #e7dccb; margin: 0 auto 14px; }
+  @media (prefers-color-scheme: dark) { .pf39-handle { background: #5a4d43; } }
+  .pf39-shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pf39-shead h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.035em; }
+  .pf39-shead .pf39-beta { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--v-accent-soft, #f7ece0); color: var(--v-accent-ink, #8a4423); font-size: 11px; font-weight: 800; vertical-align: middle; }
+  .pf39-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--v-soft, #f6efe4); color: var(--v-muted, #7a6b5d); display: grid; place-items: center; font-size: 14px; cursor: pointer; }
+  .pf39-opts { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .pf39-opt { display: flex; align-items: center; gap: 14px; padding: 14px; border: 0; border-radius: 20px; background: var(--bg, #fbf7f0); text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  @media (prefers-color-scheme: dark) { .pf39-opt { background: #312924; } }
+  .pf39-opt:active { transform: scale(.99); }
+  .pf39-opt-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--v-card, #fff); display: grid; place-items: center; color: var(--v-accent, #9b4f2b); }
+  .pf39-opt-ic svg { width: 22px; height: 22px; }
+  .pf39-opt-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.32; }
+  .pf39-opt-tx b { font-size: 15.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--v-ink, #2a2119); }
+  .pf39-opt-tx span { font-size: 12px; font-weight: 500; color: var(--v-muted, #7a6b5d); margin-top: 4px; letter-spacing: -0.02em; }
+  .pf39-go { flex: none; width: 18px; height: 18px; color: var(--v-faint, #a99a8b); font-size: 20px; line-height: 1; }
+  .pf39-sheet-note { margin: 16px 0 0; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--v-faint, #a99a8b); letter-spacing: -0.01em; }
+
+  .pf39-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted, #7a6b5d); margin: 14px 0 6px; }
+  .pf39-input, .pf39-sheet input[type="number"], .pf39-sheet input[type="text"] {
+    width: 100%; height: 46px; padding: 0 13px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4);
+    background: var(--bg, #fbf7f0); color: var(--v-ink, #2a2119); font: inherit; font-size: 15px; font-weight: 700;
+  }
+  .pf39-sheet input:focus { outline: 2px solid var(--v-accent, #9b4f2b); outline-offset: -1px; }
+  .pf39-search { position: relative; }
+  .pf39-sugg { list-style: none; margin: 6px 0 0; padding: 4px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); max-height: 232px; overflow-y: auto; }
+  .pf39-sugg li { display: flex; align-items: center; gap: 8px; padding: 9px 8px; border-radius: 10px; cursor: pointer; }
+  .pf39-sugg li:hover, .pf39-sugg li:active { background: var(--v-accent-soft, #f7ece0); }
+  .pf39-sugg li b { font-size: 13.5px; font-weight: 800; color: var(--v-ink, #2a2119); white-space: nowrap; }
+  .pf39-sugg li span { flex: 1 1 auto; min-width: 0; font-size: 12px; color: var(--v-muted, #7a6b5d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pf39-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pf39-accchips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .pf39-accchips button { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); color: var(--v-muted, #7a6b5d); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .pf39-accchips button.on { background: var(--v-ink, #2a2119); border-color: var(--v-ink, #2a2119); color: var(--v-bg, #fbf7f0); font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .pf39-accchips button.on { color: #1c1714; } }
+  .pf39-hint { margin: 8px 0 0; font-size: 12px; font-weight: 500; color: var(--v-muted, #7a6b5d); line-height: 1.55; word-break: keep-all; }
+  .pf39-hint b { color: var(--v-ink, #2a2119); }
+  .pf39-msg { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: var(--v-bad, #b84a3c); min-height: 0; }
+  .pf39-msg:empty { display: none; }
+  .pf39-msg.ok { color: var(--v-good, #3c7a55); }
+  .pf39-primary {
+    width: 100%; height: 50px; margin-top: 16px; border: 0; border-radius: 999px;
+    background: var(--v-accent, #9b4f2b); color: #fffdfa; font: inherit; font-size: 15px; font-weight: 800;
+    letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 8px 18px rgba(155,79,43,.26);
+  }
+  @media (prefers-color-scheme: dark) { .pf39-primary { color: #1c1714; box-shadow: none; } }
+  .pf39-primary:disabled { opacity: .45; box-shadow: none; cursor: default; }
+  .pf39-primary[hidden] { display: none; }
+  .pf39-back { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--v-muted, #7a6b5d); cursor: pointer; }
+  .pf39-filebtn {
+    display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; margin-top: 12px;
+    border-radius: 14px; border: 1px dashed var(--v-accent, #9b4f2b); background: var(--v-accent-soft, #f7ece0);
+    color: var(--v-accent-ink, #8a4423); font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: center;
+  }
+  .pf39-preview { margin-top: 10px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4); background: var(--bg, #fbf7f0); }
+  .pf39-preview[hidden] { display: none; }
+  .pf39-preview ul { list-style: none; margin: 0; padding: 0; }
+  .pf39-preview li { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px dashed var(--v-line, #ece3d4); font-size: 12.5px; }
+  .pf39-preview li:first-child { border-top: 0; }
+  .pf39-preview li b { font-size: 13px; font-weight: 800; color: var(--v-ink, #2a2119); }
+  .pf39-preview li span { flex: 1 1 auto; min-width: 0; color: var(--v-muted, #7a6b5d); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf39-preview li em { flex: none; font-style: normal; font-size: 11px; font-weight: 800; color: var(--v-accent-ink, #8a4423); white-space: nowrap; }
+  .pf39-preview img { display: block; max-width: 100%; max-height: 240px; margin: 8px auto; border-radius: 10px; }
+  .pf39-preview .pf39-skipped { padding: 8px 0 4px; font-size: 11.5px; color: var(--v-faint, #a99a8b); }
+  .pf39-sheet-tall { max-height: 90vh; }
+  .pf39-manage-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--v-line, #ece3d4); }
+  /* 관리 시트 안 기존 행 카드 보정 */
+  .pf39-sheet #holdingList { margin-top: 10px; }
+  .pf39-sheet .hold-row { border-radius: 16px; background: var(--bg, #fbf7f0); }
+  .pf39-sheet .add-row-btn { margin-top: 10px; }
+  /* 관리 행에 추가한 평단 입력 */
+  .hr-avg { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+  .hr-avg label { font-size: 11.5px; font-weight: 700; color: var(--muted, #7a6b5d); white-space: nowrap; }
+  .hr-avg input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ece3d4); background: var(--card, #fffdfa); color: var(--ink, #2a2119); font: inherit; font-size: 13px; font-weight: 700; text-align: right; }
+
+  /* 토스트 */
+  .pf39-toast {
+    position: fixed; left: 50%; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    z-index: 2147480012; max-width: calc(100% - 40px); padding: 10px 16px; border-radius: 999px;
+    background: #2a2119; color: #fffdfa; font-size: 13px; font-weight: 700; letter-spacing: -0.02em;
+    box-shadow: 0 10px 24px rgba(42,33,25,.28); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .pf39-toast[hidden] { display: none; }
+  /* 관리 시트 안 종목 자동완성이 시트 위로 보이도록 */
+  .ac-box { z-index: 2147480013 !important; }
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -962,76 +1217,75 @@
     <p class="sub">보유 종목과 받은 배당을 한곳에. 이 기기에만 저장 · 전 탭 자동 연동.</p>
   </header>
 
-  <!-- 상단 요약 헤더: 총 평가액 · 올해 실수령 배당 · 남은 안전 한도 -->
-  <section class="card sumhead" id="sumHead" aria-label="내 자산 요약">
-    <div class="sum-hero">
-      <div class="sum-k">총 평가액 <span class="type-pill" id="summaryPill">3종목</span></div>
-      <div class="sum-v num" id="heroValue">—</div>
-      <div class="sum-m" id="heroSub">보유 종목을 불러오는 중…</div>
-    </div>
-    <div class="sum-2">
-      <button type="button" class="sum-cell" id="sumYearCell" aria-label="올해 실수령 배당 — 배당 기록장 열기">
-        <span class="sum-k2"><span>올해 실수령 배당</span><span class="sum-go" id="sumYearGo">기록 →</span></span>
-        <span class="sum-v2 num" id="sumYearAfter">0원</span>
-        <span class="sum-m2" id="sumYearSub">기록 0건</span>
-      </button>
-      <button type="button" class="sum-cell" id="sumLimitCell" aria-label="남은 안전 한도 — 실수령 한도 트래커 열기">
-        <span class="sum-k2"><span>남은 안전 한도</span><span class="basis-pill is-actual" id="sumLimitBasis">실수령 기준</span></span>
-        <span class="sum-v2 num" id="sumLimitLeft">—</span>
-        <span class="sum-m2" id="sumLimitSub">—</span>
-      </button>
-    </div>
-    <div class="sum-gauge" aria-hidden="true"><div class="bar-track"><div class="limit-fill" id="sumLimitFill"></div></div></div>
-    <button type="button" class="basis-switch-hint" id="sumBasisHint" hidden>예상 기준 · 배당 기록장 탭에서 입력하면 실수령 기준으로 전환돼요 →</button>
-    <div class="dc-warn" id="sumLimitWarn" role="status" hidden></div>
-    <!-- v32: 실수령 기준 + 포트폴리오 일반계좌 예상 기준 80% 이상일 때 연말 예상 예고 배너 -->
-    <div class="dc-forecast" id="sumLimitForecast" role="status" hidden></div>
-    <!-- v27: 계좌별 요약 — 절세계좌 보유분이 1개 이상일 때만 표시 -->
-    <div class="acct-strip" id="acctStrip" hidden aria-label="계좌별 보유 요약">
-      <span class="acct-strip-tag">계좌별</span>
-      <span id="acctStripText"></span>
-    </div>
-    <div class="load-error" id="loadErrorBox" hidden></div>
-  </section>
-
   <!-- 세그먼트 탭: 📊 보유 종목 / 📝 배당 기록장 (v32) -->
   <div class="seg-tabs" role="tablist" aria-label="내 포트폴리오 영역">
     <button type="button" role="tab" id="tabHoldings" class="seg-tab" aria-selected="true" aria-controls="panelHoldings" data-tab="holdings"><span aria-hidden="true">📊</span> 보유 종목</button>
     <button type="button" role="tab" id="tabLedger" class="seg-tab" aria-selected="false" aria-controls="panelLedger" data-tab="ledger"><span aria-hidden="true">📝</span> 배당 기록장 <span class="tab-badge" id="tabLedgerBadge">입력</span></button>
   </div>
 
-  <!-- ============ 패널 1: 보유 종목 ============ -->
-  <div class="tab-panel" id="panelHoldings" role="tabpanel" aria-labelledby="tabHoldings">
+  <!-- ============ 패널 1: 보유 종목 (v39 초심플 자산 화면) ============ -->
+  <div class="tab-panel v39pf" id="panelHoldings" role="tabpanel" aria-labelledby="tabHoldings">
 
     <!-- 배당 캘린더에 저장된 종목이 있을 때만 보이는 제안 -->
     <div class="pf-suggest" id="calSuggest" hidden role="status">
-      <span id="calSuggestMsg">배당 캘린더에 저장된 종목이 있어요.</span>
-      <span class="pf-suggest-actions">
-        <button type="button" id="calSuggestBtn">배당 캘린더 값 불러오기</button>
-        <button type="button" id="calSuggestKeep" class="ghost">샘플 유지</button>
-      </span>
+    <span id="calSuggestMsg">배당 캘린더에 저장된 종목이 있어요.</span>
+    <span class="pf-suggest-actions">
+    <button type="button" id="calSuggestBtn">배당 캘린더 값 불러오기</button>
+    <button type="button" id="calSuggestKeep" class="ghost">샘플 유지</button>
+    </span>
     </div>
 
-    <!-- ① 보유 종목 · 수량 -->
-    <section class="card" aria-label="보유 종목과 수량 관리">
-      <h2 class="card-title">
-        <span>보유 종목 · 수량</span>
-        <span class="type-pill" id="holdingCountPill">0종목</span>
-      </h2>
+    <!-- v39: 계좌 필터 칩 -->
+    <div class="pf39-chips" id="acctChips" role="group" aria-label="계좌 필터">
+      <button type="button" class="pf39-chip on" data-acct-filter="all" aria-pressed="true">전체</button>
+      <button type="button" class="pf39-chip" data-acct-filter="general" aria-pressed="false">일반</button>
+      <button type="button" class="pf39-chip" data-acct-filter="isa" aria-pressed="false">ISA</button>
+      <button type="button" class="pf39-chip" data-acct-filter="taxfree" aria-pressed="false">연금·IRP</button>
+    </div>
 
-      <div id="holdingList" aria-label="보유 종목 목록"></div>
-      <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
-      <div class="holdings-foot">
-        <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. 최대 10종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS) · 종목마다 <strong>계좌(일반·ISA·연금저축·IRP)</strong>를 골라 두면 계좌 배분 최적화에서 절세계좌 보유분을 리밸런싱에서 빼고 계산해요</p>
-        <button id="resetBtn" class="link-btn" type="button">초기화 (샘플로 되돌리기)</button>
-      </div>
+    <!-- v39: 내 투자 히어로 -->
+    <section class="pf39-hero" aria-label="내 투자">
+      <p class="pf39-k"><span>내 투자</span><span class="pf39-cnt" id="pfCount">0종목</span></p>
+      <p class="pf39-big num"><span id="pfTotal">—</span><span class="u" id="pfTotalUnit">원</span></p>
+      <p class="pf39-sub">
+        <span id="pfProfitWrap" hidden><b id="pfProfit" class="num">—</b></span>
+        <span id="pfProfitSep" class="sep" hidden>·</span>
+        <span>연 세후 배당 <b id="pfAnnualAfter" class="num">—</b></span>
+      </p>
     </section>
 
-    <!-- v38: 📊 보유 비중 확인하기 (도넛 차트 + 종목별 비중 리스트 · 기본 펼침) -->
-    <details class="card weight-card" id="weightCard" open aria-label="보유 비중 확인하기">
-      <summary class="wc-summary">
-        <span class="wc-title"><span aria-hidden="true">📊</span> 보유 비중 확인하기</span>
-        <span class="wc-sub" id="wcSub">평가액 기준</span>
+    <!-- v39: 정렬 · 현재가/평가금 · $/원 토글 -->
+    <div class="pf39-tools">
+      <button type="button" class="pf39-sort" id="sortBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortMenu">
+        <span id="sortLabel">평가금 높은 순</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="pf39-tools-r">
+        <div class="pf39-seg" id="valModeSeg" role="group" aria-label="금액 기준">
+          <button type="button" data-val="price" aria-pressed="false">현재가</button>
+          <button type="button" data-val="value" class="on" aria-pressed="true">평가금</button>
+        </div>
+        <div class="pf39-seg cur" id="curModeSeg" role="group" aria-label="통화">
+          <button type="button" data-cur="usd" aria-pressed="false">$</button>
+          <button type="button" data-cur="krw" class="on" aria-pressed="true">원</button>
+        </div>
+      </div>
+      <div class="pf39-sortmenu" id="sortMenu" role="listbox" aria-label="정렬 기준" hidden>
+        <button type="button" role="option" data-sort="value_desc" aria-selected="true">평가금 높은 순</button>
+        <button type="button" role="option" data-sort="value_asc" aria-selected="false">평가금 낮은 순</button>
+        <button type="button" role="option" data-sort="return_desc" aria-selected="false">수익률 높은 순</button>
+        <button type="button" role="option" data-sort="name_asc" aria-selected="false">이름순</button>
+      </div>
+    </div>
+
+    <!-- v39: 깔끔한 종목 리스트 (박스 없는 얇은 구분선) -->
+    <ul class="pf39-list" id="assetList" aria-label="보유 종목"></ul>
+    <p class="pf39-empty" id="assetEmpty" hidden>아직 등록한 종목이 없어요. 아래 <b>+ 자산 추가</b>로 종목을 넣어 보세요.<br><small>배당이 없는 성장주(VOO·삼성전자 등)도 비중에는 들어가고 배당·세금엔 0원으로 계산돼요.</small></p>
+
+    <!-- v39: 컬러 스택 비중 바 ▸ 누르면 도넛·비중 목록 펼침 -->
+    <details class="pf39-wbar" id="weight" aria-label="보유 비중">
+      <summary>
+        <span class="pf39-wtrack" id="wbTrack" aria-hidden="true"></span>
+        <span class="pf39-wcap"><span>비중 <b id="wbCap">—</b></span><span class="pf39-wmore">도넛 보기 ▾</span></span>
       </summary>
       <div class="wc-body">
         <div class="wc-donut-wrap">
@@ -1040,62 +1294,101 @@
         </div>
         <ul class="wc-list" id="wcList" aria-label="종목별 비중 목록"></ul>
         <p class="wc-empty" id="wcEmpty" hidden>보유 종목을 불러오면 평가금액 비중이 여기에 표시돼요.</p>
-        <p class="wc-note">비중 = 종목 평가금액 ÷ 총 평가액 · 평가액이 큰 순서 · 합계 100%</p>
+        <p class="wc-note"><span id="wcSub">평가액 기준</span> · 비중 = 종목 평가금액 ÷ 총 평가액 · 합계 100%</p>
       </div>
     </details>
 
-    <!-- ② 예상 배당 요약 -->
-    <section class="card" aria-label="예상 배당 요약">
-      <h2 class="card-title">
+    <!-- v39: [관리] [+ 자산 추가] -->
+    <div class="pf39-acts">
+      <button type="button" class="pf39-act" id="manageBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>관리</button>
+      <button type="button" class="pf39-act pri" id="addAssetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>자산 추가</button>
+    </div>
+
+    <!-- 접힌 상세 ① 예상 배당 · 한도 자세히 (기존 요약 카드 그대로 이동) -->
+    <details class="pf39-fold" id="pfKpiFold">
+      <summary>예상 배당 · 한도 자세히</summary>
+      <div class="aux-body">
+        <section class="card sumhead" id="sumHead" aria-label="내 자산 요약">
+        <div class="sum-hero">
+        <div class="sum-k">총 평가액 <span class="type-pill" id="summaryPill">3종목</span></div>
+        <div class="sum-v num" id="heroValue">—</div>
+        <div class="sum-m" id="heroSub">보유 종목을 불러오는 중…</div>
+        </div>
+        <div class="sum-2">
+        <button type="button" class="sum-cell" id="sumYearCell" aria-label="올해 실수령 배당 — 배당 기록장 열기">
+        <span class="sum-k2"><span>올해 실수령 배당</span><span class="sum-go" id="sumYearGo">기록 →</span></span>
+        <span class="sum-v2 num" id="sumYearAfter">0원</span>
+        <span class="sum-m2" id="sumYearSub">기록 0건</span>
+        </button>
+        <button type="button" class="sum-cell" id="sumLimitCell" aria-label="남은 안전 한도 — 실수령 한도 트래커 열기">
+        <span class="sum-k2"><span>남은 안전 한도</span><span class="basis-pill is-actual" id="sumLimitBasis">실수령 기준</span></span>
+        <span class="sum-v2 num" id="sumLimitLeft">—</span>
+        <span class="sum-m2" id="sumLimitSub">—</span>
+        </button>
+        </div>
+        <div class="sum-gauge" aria-hidden="true"><div class="bar-track"><div class="limit-fill" id="sumLimitFill"></div></div></div>
+        <button type="button" class="basis-switch-hint" id="sumBasisHint" hidden>예상 기준 · 배당 기록장 탭에서 입력하면 실수령 기준으로 전환돼요 →</button>
+        <div class="dc-warn" id="sumLimitWarn" role="status" hidden></div>
+        <!-- v32: 실수령 기준 + 포트폴리오 일반계좌 예상 기준 80% 이상일 때 연말 예상 예고 배너 -->
+        <div class="dc-forecast" id="sumLimitForecast" role="status" hidden></div>
+        <!-- v27: 계좌별 요약 — 절세계좌 보유분이 1개 이상일 때만 표시 -->
+        <div class="acct-strip" id="acctStrip" hidden aria-label="계좌별 보유 요약">
+        <span class="acct-strip-tag">계좌별</span>
+        <span id="acctStripText"></span>
+        </div>
+        <div class="load-error" id="loadErrorBox" hidden></div>
+        </section>
+        <section class="card" aria-label="예상 배당 요약">
+        <h2 class="card-title">
         <span>예상 배당 요약</span>
         <span class="cs-sub">최근 1년 배당(TTM) 기준</span>
-      </h2>
+        </h2>
 
-      <div class="kpi-grid">
+        <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-k">연 배당(세후)</div>
-          <div class="kpi-v" id="kpiAnnualAfter">—</div>
-          <div class="kpi-m" id="kpiAnnualAfterSub">세전 —</div>
+        <div class="kpi-k">연 배당(세후)</div>
+        <div class="kpi-v" id="kpiAnnualAfter">—</div>
+        <div class="kpi-m" id="kpiAnnualAfterSub">세전 —</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">배당수익률</div>
-          <div class="kpi-v" id="kpiYield">—</div>
-          <div class="kpi-m">연 배당 ÷ 평가액</div>
+        <div class="kpi-k">배당수익률</div>
+        <div class="kpi-v" id="kpiYield">—</div>
+        <div class="kpi-m">연 배당 ÷ 평가액</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">월평균(세후)</div>
-          <div class="kpi-v" id="kpiMonthly">—</div>
-          <div class="kpi-m" id="kpiMonthlySub">세전 —</div>
+        <div class="kpi-k">월평균(세후)</div>
+        <div class="kpi-v" id="kpiMonthly">—</div>
+        <div class="kpi-m" id="kpiMonthlySub">세전 —</div>
         </div>
-      </div>
+        </div>
 
-      <div class="limit-box" id="limitBox">
+        <div class="limit-box" id="limitBox">
         <div class="limit-top">
-          <span class="limit-title">예상 연 배당 · 금융소득 2,000만 원 문턱 대비</span>
-          <span class="limit-pct" id="limitPct">0.0%</span>
+        <span class="limit-title">예상 연 배당 · 금융소득 2,000만 원 문턱 대비</span>
+        <span class="limit-pct" id="limitPct">0.0%</span>
         </div>
         <div class="limit-basis" id="limitBasis">일반계좌 기준 · ISA·연금·IRP 제외</div>
         <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="limitFill"></div></div>
         <div class="limit-sub" id="limitSub">일반계좌 세전 연 배당 0원 / 20,000,000원</div>
         <div class="limit-msg" id="limitMsg" hidden></div>
+        </div>
+
+        <p class="hint"><strong>최근 1년 배당(TTM)</strong> × 수량 · 미국 15% / 국내 15.4% 세후 차감 · 문턱은 <strong>일반계좌 세전 연 배당</strong> 기준 · 올해 실제 수령액 기준 한도는 위 ‘남은 안전 한도’</p>
+        </section>
       </div>
+    </details>
 
-      <p class="hint"><strong>최근 1년 배당(TTM)</strong> × 수량 · 미국 15% / 국내 15.4% 세후 차감 · 문턱은 <strong>일반계좌 세전 연 배당</strong> 기준 · 올해 실제 수령액 기준 한도는 위 ‘남은 안전 한도’</p>
-    </section>
-
-    <!-- ③ 다른 탭으로 이어서 보기 -->
-    <section class="card" aria-label="다른 탭으로 이어서 보기">
-      <h2 class="card-title">
+    <!-- 접힌 상세 ② 다른 탭으로 이어서 보기 · 전체 연동 -->
+    <details class="pf39-fold" id="pfLinksFold">
+      <summary>다른 탭으로 이어서 보기 · 전체 연동</summary>
+      <div class="aux-body">
+        <section class="card" aria-label="다른 탭으로 이어서 보기">
+        <h2 class="card-title">
         <span>다른 탭으로 이어서 보기</span>
         <span class="type-pill">자동 연동</span>
-      </h2>
-      <p class="sync-lead">각 탭을 누르면 지금 입력한 종목·금액이 자동 연동되어 바로 열려요.</p>
-      <button type="button" class="sync-all-btn" id="syncAllBtn">🔄 전체 탭 한 번에 연동하기</button>
-      <div class="sync-all-status" id="syncAllStatus" role="status" hidden>
-        <span class="sync-msg" id="syncAllMsg"></span>
-        <span class="sync-time" id="syncAllTime"></span>
-      </div>
-      <div class="link-grid">
+        </h2>
+        <p class="sync-lead">각 탭을 누르면 지금 입력한 종목·금액이 자동 연동되어 바로 열려요. 전체 연동 버튼은 <b>[관리]</b> 시트에 있어요.</p>
+        <div class="link-grid">
         <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio"><span class="lt-badge lt-all">전체 종목·배당<em>절세계좌 포함</em></span><span class="lt-title">배당 캘린더에서 보기 →</span><span class="lt-desc">종목·수량·환율 그대로 1~12월 배당 달력</span></a>
         <a class="link-tile" id="linkCalc" href="./?from=portfolio"><span class="lt-badge lt-gen">일반계좌 배당만<em>절세계좌 제외</em></span><span class="lt-title">세금·건보료 계산기 →</span><span class="lt-desc">일반계좌 예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
         <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">포트폴리오 백테스트 →</span><span class="lt-desc">평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
@@ -1103,72 +1396,191 @@
         <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio"><span class="lt-badge lt-gen">일반계좌 보유분만<em>절세계좌 제외</em></span><span class="lt-title">계좌 배분 최적화 →</span><span class="lt-desc">일반계좌 평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
         <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">목표 월배당 설계기 →</span><span class="lt-desc">현재 시드(평가액)·배당수익률 그대로</span></a>
         <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">파이어(은퇴) 계산기 →</span><span class="lt-desc">투자 자산(평가액)·연 배당금 그대로</span></a>
+        </div>
+        <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
+        </section>
       </div>
-      <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
-    </section>
+    </details>
 
     <!-- 보조 기능: 환율 · 백업 · 복원 (접이식) -->
     <details class="aux" id="auxHoldings">
-      <summary>⚙ 환율 · 백업 · 복원</summary>
-      <div class="aux-body">
-        <div class="field">
-          <div class="field-top">
-            <label for="fxInput">적용 환율 (원/달러)</label>
-            <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
-          </div>
-          <div class="input-row">
-            <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
-            <span class="unit">원</span>
-          </div>
-          <p class="hint">ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용해요. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
-        </div>
+    <summary>⚙ 환율 · 백업 · 복원</summary>
+    <div class="aux-body">
+    <div class="field">
+    <div class="field-top">
+    <label for="fxInput">적용 환율 (원/달러)</label>
+    <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
+    </div>
+    <div class="input-row">
+    <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
+    <span class="unit">원</span>
+    </div>
+    <p class="hint">ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용해요. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
+    </div>
 
-        <hr class="divider" />
+    <hr class="divider" />
 
-        <div class="backup-row">
-          <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
-          <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
-        </div>
-        <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요. 배당 기록장도 함께 백업돼요.</p>
-        <div class="backup-msg" id="backupMsg" role="status"></div>
+    <div class="backup-row">
+    <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
+    <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
+    </div>
+    <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요. 배당 기록장도 함께 백업돼요.</p>
+    <div class="backup-msg" id="backupMsg" role="status"></div>
 
-        <div class="backup-box" id="copyBox" hidden>
-          <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
-          <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
-          <div class="backup-actions">
-            <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
-          </div>
-        </div>
+    <div class="backup-box" id="copyBox" hidden>
+    <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
+    <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
+    <div class="backup-actions">
+    <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
+    </div>
+    </div>
 
-        <div class="backup-box" id="restoreBox" hidden>
-          <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
-          <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
-          <div class="backup-actions">
-            <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
-            <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
-          </div>
-          <div class="backup-msg" id="restoreMsg" role="status"></div>
-        </div>
+    <div class="backup-box" id="restoreBox" hidden>
+    <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
+    <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
+    <div class="backup-actions">
+    <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
+    <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
+    </div>
+    <div class="backup-msg" id="restoreMsg" role="status"></div>
+    </div>
 
-        <p class="device-note" id="privacyNote">🔒 이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
-      </div>
+    <p class="device-note" id="privacyNote">🔒 이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
+    </div>
     </details>
 
     <!-- 계산 기준 · 한계 (접이식) -->
     <details class="aux" id="auxNotes">
-      <summary>계산 기준 · 한계</summary>
-      <div class="aux-body">
-        <div class="limit-note">
-          <p><strong>Yahoo Finance의 최근 1년 시세·배당 내역으로 계산한 참고용 금액입니다.</strong> 실제 배당 확정액·환율·세율과 차이가 있을 수 있고, 세무 신고용이 아닙니다.</p>
-          <p>· <strong>평가액</strong>: 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량(미국 종목은 원/달러 환율로 환산).</p>
-          <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
-          <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
-          <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
-          <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1 · 배당 기록장 rl_dividend_log_v1)에만 저장되며 서버로 보내지 않아요.</p>
-        </div>
-      </div>
+    <summary>계산 기준 · 한계</summary>
+    <div class="aux-body">
+    <div class="limit-note">
+    <p><strong>Yahoo Finance의 최근 1년 시세·배당 내역으로 계산한 참고용 금액입니다.</strong> 실제 배당 확정액·환율·세율과 차이가 있을 수 있고, 세무 신고용이 아닙니다.</p>
+    <p>· <strong>평가액</strong>: 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량(미국 종목은 원/달러 환율로 환산).</p>
+    <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
+    <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
+    <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
+    <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1 · 배당 기록장 rl_dividend_log_v1)에만 저장되며 서버로 보내지 않아요.</p>
+    </div>
+    </div>
     </details>
   </div>
+
+  <!-- ============ v39 바텀 시트: 자산 추가 · 검색 · CSV · 잔고 캡처 · 관리 ============ -->
+  <div class="pf39-scrim" id="sheetScrim" hidden></div>
+
+  <section class="pf39-sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="addSheetTitle">자산 추가</h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <div class="pf39-opts">
+      <button type="button" class="pf39-opt" id="optSearch">
+        <span class="pf39-opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20.2 20.2-3.8-3.8"/></svg></span>
+        <span class="pf39-opt-tx"><b>직접 검색해서 추가</b><span>종목명/티커 검색 + 수량 · 평단가 · 계좌 입력</span></span>
+        <span class="pf39-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="pf39-opt" id="optCsv">
+        <span class="pf39-opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 12.5h7"/><path d="M8.5 16h7"/></svg></span>
+        <span class="pf39-opt-tx"><b>CSV · 엑셀 불러오기</b><span>증권사 파일로 한 번에 등록 (100% 무료 · 브라우저에서만 처리)</span></span>
+        <span class="pf39-go" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="pf39-opt" id="optCapture">
+        <span class="pf39-opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.4" cy="9.6" r="1.6"/><path d="m21 15.3-4.6-4.6L6 21"/></svg></span>
+        <span class="pf39-opt-tx"><b>잔고 캡처 올리기</b><span>스크린샷으로 간편 등록 (준비 중)</span></span>
+        <span class="pf39-go" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="pf39-sheet-note">🔒 입력값은 이 기기에만 안전하게 저장됩니다</p>
+  </section>
+
+  <section class="pf39-sheet" id="searchSheet" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="searchSheetTitle">직접 검색해서 추가</h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <div class="pf39-search">
+      <label class="pf39-lbl" for="addSearchInput">종목명 · 티커</label>
+      <input id="addSearchInput" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="예: SCHD · 삼성전자 · VOO" />
+      <ul class="pf39-sugg" id="addSearchSugg" role="listbox" aria-label="검색 결과" hidden></ul>
+    </div>
+    <div class="pf39-two">
+      <div>
+        <label class="pf39-lbl" for="addQtyInput">수량 (주)</label>
+        <input id="addQtyInput" type="number" min="0" step="1" inputmode="numeric" placeholder="0" />
+      </div>
+      <div>
+        <label class="pf39-lbl" for="addAvgInput">평단가 (선택)</label>
+        <input id="addAvgInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 28.5" />
+      </div>
+    </div>
+    <p class="pf39-hint" id="addAvgHint">평단가를 넣으면 수익금·수익률이 표시돼요 · 달러 종목은 달러로, 국내 종목은 원으로 입력</p>
+    <span class="pf39-lbl">계좌</span>
+    <div class="pf39-accchips" id="addAcctChips" role="group" aria-label="계좌 선택">
+      <button type="button" data-acct="general" class="on" aria-pressed="true">일반</button>
+      <button type="button" data-acct="isa" aria-pressed="false">ISA</button>
+      <button type="button" data-acct="pension" aria-pressed="false">연금저축</button>
+      <button type="button" data-acct="irp" aria-pressed="false">IRP</button>
+    </div>
+    <p class="pf39-msg" id="addSearchMsg" role="status"></p>
+    <button type="button" class="pf39-primary" id="addSearchSubmit">추가</button>
+    <button type="button" class="pf39-back" data-back-add>← 자산 추가로 돌아가기</button>
+  </section>
+
+  <section class="pf39-sheet" id="csvSheet" role="dialog" aria-modal="true" aria-labelledby="csvSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="csvSheetTitle">CSV · 엑셀 불러오기</h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <p class="pf39-hint">증권사 앱·홈페이지에서 내려받은 <b>CSV · TSV · TXT</b> 파일을 고르면 종목 · 수량 · 평단가(선택) · 계좌(선택)를 자동으로 읽어요. <b>파일은 서버로 전송되지 않고 이 브라우저에서만 처리</b>돼요. (100% 무료)</p>
+    <label class="pf39-filebtn" for="csvFileInput">📄 파일 선택 (CSV · TSV · TXT)</label>
+    <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden />
+    <p class="pf39-hint">예: <b>종목(또는 티커) · 수량 · 평단가(선택) · 계좌(선택)</b> 열이 있으면 자동으로 맞춰요. 엑셀은 [다른 이름으로 저장 → CSV] 로 저장해 주세요.</p>
+    <div class="pf39-preview" id="csvPreview" hidden></div>
+    <p class="pf39-msg" id="csvMsg" role="status"></p>
+    <button type="button" class="pf39-primary" id="csvApplyBtn" hidden>종목 추가</button>
+    <button type="button" class="pf39-back" data-back-add>← 자산 추가로 돌아가기</button>
+  </section>
+
+  <section class="pf39-sheet" id="captureSheet" role="dialog" aria-modal="true" aria-labelledby="captureSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="captureSheetTitle">잔고 캡처 올리기<span class="pf39-beta">준비 중</span></h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <p class="pf39-hint">증권사 잔고 화면을 캡처해 올리면 종목·수량을 자동으로 읽어오는 기능을 준비 중이에요. 그동안에는 <b>CSV · 엑셀 불러오기</b>나 <b>직접 검색해서 추가</b>를 쓰면 몇 번 만에 똑같이 넣을 수 있어요.</p>
+    <p class="pf39-hint">고른 이미지는 <b>업로드되지 않고 이 기기 안에서만</b> 미리 보여요.</p>
+    <label class="pf39-filebtn" for="captureFileInput">🖼 잔고 캡처 미리 보기 (베타)</label>
+    <input type="file" id="captureFileInput" accept="image/*" hidden />
+    <div class="pf39-preview" id="capturePreview" hidden></div>
+    <button type="button" class="pf39-primary" id="captureToCsv">CSV · 엑셀 불러오기로 이동</button>
+    <button type="button" class="pf39-back" data-back-add>← 자산 추가로 돌아가기</button>
+  </section>
+
+  <section class="pf39-sheet pf39-sheet-tall" id="manageSheet" role="dialog" aria-modal="true" aria-labelledby="manageSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="manageSheetTitle">관리</h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <p class="pf39-hint">티커를 바꾸거나 수량 −/＋, 계좌 · 평단가를 고치면 바로 저장되고 다른 탭에도 자동 연동돼요. 최대 10종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
+    <div id="holdingList" aria-label="보유 종목 목록"></div>
+    <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
+    <div class="pf39-manage-tools">
+      <button id="resetBtn" class="link-btn" type="button">초기화 (샘플로 되돌리기)</button>
+      <button type="button" class="link-btn" id="syncAllBtn">🔄 전체 탭 한 번에 연동하기</button>
+    </div>
+    <div class="sync-all-status" id="syncAllStatus" role="status" hidden>
+      <span class="sync-msg" id="syncAllMsg"></span>
+      <span class="sync-time" id="syncAllTime"></span>
+    </div>
+    <p class="pf39-sheet-note">🔒 입력값은 이 기기에만 저장 · 서버 전송 없음</p>
+  </section>
+
+  <div class="pf39-toast" id="pfToast" role="status" hidden></div>
+
 
   <!-- ============ 패널 2: 배당 수령 기록장 ============ -->
   <div class="tab-panel" id="panelLedger" role="tabpanel" aria-labelledby="tabLedger" hidden>
@@ -1384,7 +1796,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=38"></script>
+<script src="./rl-ledger.js?v=39"></script>
 <script>
 (function () {
   "use strict";
@@ -1497,12 +1909,15 @@
     shares = Math.min(Math.floor(shares), 99999999);
     var w = Number(raw && raw.weight);
     var weight = (isFinite(w) && w > 0 && w <= 100) ? Math.round(w * 100) / 100 : null;
-    return { symbol: sym, name: name, shares: shares, weight: weight, acct: acctOf(raw && raw.acct) };
+    var apRaw = raw ? (raw.avgPrice != null ? raw.avgPrice : (raw.avg != null ? raw.avg : raw.purchasePrice)) : 0;
+    var ap = Number(apRaw);
+    var avgPrice = (isFinite(ap) && ap > 0) ? Math.round(ap * 10000) / 10000 : null;
+    return { symbol: sym, name: name, shares: shares, weight: weight, acct: acctOf(raw && raw.acct), avgPrice: avgPrice };
   }
 
   function defaultState() {
     return {
-      items: DEFAULT_ITEMS.map(function (h) { return { symbol: h.symbol, name: h.name, shares: h.shares, weight: null, acct: "general" }; }),
+      items: DEFAULT_ITEMS.map(function (h) { return { symbol: h.symbol, name: h.name, shares: h.shares, weight: null, acct: "general", avgPrice: null }; }),
       fxRate: DEFAULT_FX,
       fxManual: false,
       fxSource: "default",
@@ -1619,6 +2034,8 @@
         shares: Math.max(0, Math.floor(Number(h.shares) || 0)),
         acct: acctOf(h.acct)
       };
+      var apv = Number(h.avgPrice);
+      if (isFinite(apv) && apv > 0) item.avgPrice = Math.round(apv * 10000) / 10000;
       var w = weightsBySym[sym];
       if (isFinite(w) && w > 0) item.weight = Math.round(w * 100) / 100;
       items.push(item);
@@ -1729,7 +2146,7 @@
     holdingList: document.getElementById("holdingList"),
     addRowBtn: document.getElementById("addRowBtn"),
     resetBtn: document.getElementById("resetBtn"),
-    holdingCountPill: document.getElementById("holdingCountPill"),
+    holdingCountPill: document.getElementById("pfCount"),
     summaryPill: document.getElementById("summaryPill"),
     calSuggest: document.getElementById("calSuggest"),
     calSuggestMsg: document.getElementById("calSuggestMsg"),
@@ -1847,7 +2264,52 @@
     lgCsvBtn: document.getElementById("lgCsvBtn"),
     lgJsonBtn: document.getElementById("lgJsonBtn"),
     lgImportBtn: document.getElementById("lgImportBtn"),
-    lgImportFile: document.getElementById("lgImportFile")
+    lgImportFile: document.getElementById("lgImportFile"),
+    // v39: 새 자산 화면 · 바텀 시트
+    pfCount: document.getElementById("pfCount"),
+    pfTotal: document.getElementById("pfTotal"),
+    pfTotalUnit: document.getElementById("pfTotalUnit"),
+    pfProfitWrap: document.getElementById("pfProfitWrap"),
+    pfProfit: document.getElementById("pfProfit"),
+    pfProfitSep: document.getElementById("pfProfitSep"),
+    pfAnnualAfter: document.getElementById("pfAnnualAfter"),
+    acctChips: document.getElementById("acctChips"),
+    sortBtn: document.getElementById("sortBtn"),
+    sortLabel: document.getElementById("sortLabel"),
+    sortMenu: document.getElementById("sortMenu"),
+    valModeSeg: document.getElementById("valModeSeg"),
+    curModeSeg: document.getElementById("curModeSeg"),
+    assetList: document.getElementById("assetList"),
+    assetEmpty: document.getElementById("assetEmpty"),
+    wbTrack: document.getElementById("wbTrack"),
+    wbCap: document.getElementById("wbCap"),
+    manageBtn: document.getElementById("manageBtn"),
+    addAssetBtn: document.getElementById("addAssetBtn"),
+    sheetScrim: document.getElementById("sheetScrim"),
+    addSheet: document.getElementById("addSheet"),
+    searchSheet: document.getElementById("searchSheet"),
+    csvSheet: document.getElementById("csvSheet"),
+    captureSheet: document.getElementById("captureSheet"),
+    manageSheet: document.getElementById("manageSheet"),
+    optSearch: document.getElementById("optSearch"),
+    optCsv: document.getElementById("optCsv"),
+    optCapture: document.getElementById("optCapture"),
+    addSearchInput: document.getElementById("addSearchInput"),
+    addSearchSugg: document.getElementById("addSearchSugg"),
+    addQtyInput: document.getElementById("addQtyInput"),
+    addAvgInput: document.getElementById("addAvgInput"),
+    addAvgHint: document.getElementById("addAvgHint"),
+    addAcctChips: document.getElementById("addAcctChips"),
+    addSearchMsg: document.getElementById("addSearchMsg"),
+    addSearchSubmit: document.getElementById("addSearchSubmit"),
+    csvFileInput: document.getElementById("csvFileInput"),
+    csvPreview: document.getElementById("csvPreview"),
+    csvMsg: document.getElementById("csvMsg"),
+    csvApplyBtn: document.getElementById("csvApplyBtn"),
+    captureFileInput: document.getElementById("captureFileInput"),
+    capturePreview: document.getElementById("capturePreview"),
+    captureToCsv: document.getElementById("captureToCsv"),
+    pfToast: document.getElementById("pfToast")
   };
 
   var rowEls = []; // index -> { root, tickerInput, ccyBadge, nameEl, qtyInput, delBtn, valueEl, annualEl, weightEl, statusEl, lastStatusKey }
@@ -2065,10 +2527,41 @@
       statusEl.className = "hr-status";
       statusEl.hidden = true;
 
+      // v39: 평단가(선택) 입력 — 수익금·수익률 계산용 (달러 종목은 달러, 국내 종목은 원)
+      var avgRow = document.createElement("div");
+      avgRow.className = "hr-avg";
+      var avgLbl = document.createElement("label");
+      avgLbl.textContent = "평단가 (선택)";
+      var avgInput = document.createElement("input");
+      avgInput.type = "number";
+      avgInput.min = "0";
+      avgInput.step = "0.01";
+      avgInput.inputMode = "decimal";
+      avgInput.placeholder = "달러 종목은 달러 · 국내는 원";
+      avgInput.value = (Number(h.avgPrice) > 0) ? String(h.avgPrice) : "";
+      avgInput.setAttribute("aria-label", (idx + 1) + "번 종목 평단가(선택)");
+      avgInput.addEventListener("input", function () {
+        var v = Number(avgInput.value);
+        if (avgInput.value === "" || !isFinite(v) || v <= 0) {
+          if (state.items[idx].avgPrice != null) { state.items[idx].avgPrice = null; markUserSaved(); saveState(); scheduleRefresh(150); }
+        } else {
+          v = Math.round(v * 10000) / 10000;
+          if (state.items[idx].avgPrice !== v) { state.items[idx].avgPrice = v; markUserSaved(); saveState(); scheduleRefresh(150); }
+        }
+      });
+      avgInput.addEventListener("blur", function () {
+        var v = Number(state.items[idx].avgPrice);
+        avgInput.value = (isFinite(v) && v > 0) ? String(v) : "";
+        scheduleRefresh(30);
+      });
+      avgRow.appendChild(avgLbl);
+      avgRow.appendChild(avgInput);
+
       root.appendChild(top);
       root.appendChild(nameEl);
       root.appendChild(acctRow);
       root.appendChild(mid);
+      root.appendChild(avgRow);
       root.appendChild(stats);
       root.appendChild(statusEl);
       els.holdingList.appendChild(root);
@@ -2076,7 +2569,7 @@
       var rowEl = {
         root: root, tickerInput: tInput, ccyBadge: badge, nameEl: nameEl,
         qtyInput: qInput, delBtn: del, valueEl: valueEl, annualEl: annualEl, weightEl: weightEl,
-        weightBadge: weightBadge, weightFill: weightFill,
+        weightBadge: weightBadge, weightFill: weightFill, avgInput: avgInput,
         statusEl: statusEl, lastStatusKey: ""
       };
       rowEls.push(rowEl);
@@ -2235,6 +2728,12 @@
       var annualBefore = d.dps * r.shares * rate;
       var annualAfter = annualBefore * (1 - taxRate);
       var yieldPct = valueKrw > 0 ? (annualBefore / valueKrw) * 100 : 0;
+      var itemRef = state.items[r.idx] || {};
+      var avgPrice = Number(itemRef.avgPrice);
+      if (!isFinite(avgPrice) || avgPrice <= 0) avgPrice = 0;
+      var costKrw = avgPrice > 0 ? avgPrice * r.shares * rate : 0;
+      var profitKrw = costKrw > 0 ? (valueKrw - costKrw) : null;
+      var returnPct = costKrw > 0 ? ((valueKrw - costKrw) / costKrw * 100) : null;
 
       var tk = {
         idx: r.idx, sym: r.sym, shares: r.shares,
@@ -2242,7 +2741,9 @@
         close: d.close, dps: d.dps, divCount: d.divCount,
         priceKrw: priceKrw, valueKrw: valueKrw,
         annualBefore: annualBefore, annualAfter: annualAfter,
-        yieldPct: yieldPct, weight: 0
+        yieldPct: yieldPct, weight: 0,
+        avgPrice: avgPrice, costKrw: costKrw, profitKrw: profitKrw, returnPct: returnPct,
+        acct: acctOf(itemRef.acct), mono: monogramOf(r.sym, d.name, d.currency), monoColor: monoColorOf(r.sym)
       };
       model.tickers.push(tk);
       model.totalValue += valueKrw;
@@ -2323,6 +2824,13 @@
       else if (state.items[r.idx] && state.items[r.idx].name) nm = state.items[r.idx].name;
       else nm = r.sym || "종목명을 입력하면 자동으로 채워져요";
       if (el.nameEl.textContent !== nm) el.nameEl.textContent = nm;
+
+      // v39: 평단 입력 칸 placeholder (통화 단위)
+      if (el.avgInput) {
+        var ph = "평단가 (선택)";
+        if (r.status === "ok" && r.data) ph = (r.data.currency === "KRW" ? "원 (예: 72000)" : "달러 (예: 28.5)");
+        if (el.avgInput.placeholder !== ph) el.avgInput.placeholder = ph;
+      }
 
       // 평가액 · 연 배당 · 비중
       var t = tBySym[r.sym];
@@ -2607,6 +3115,8 @@
     updateRowUI(rows, model);
     renderSummary(model, rows);
     renderWeightCard(model);
+    renderAssetList(model, rows);
+    renderWeightBar(model);
     updateLinks(model);
     saveState();
     renderLedger();
@@ -3284,6 +3794,682 @@
     }
   }
 
+
+  /* ================================================================
+   * v39: 초심플 자산 화면 — 계좌 필터 · 정렬 · 현재가/평가금 · $/원 · 관리/자산 추가 시트
+   * ================================================================ */
+  var pfView = { acct: "all", sort: "value_desc", valMode: "value", curMode: "krw" };
+  var MONOGRAM_COLORS = ["#3f6b8f", "#b0473c", "#b5763a", "#2f6f6a", "#6b5f8a", "#9b4f2b", "#2b4c8c", "#8a5a44"];
+  var SORT_LABELS = { value_desc: "평가금 높은 순", value_asc: "평가금 낮은 순", return_desc: "수익률 높은 순", name_asc: "이름순" };
+  var currentSheet = null;
+  var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet"];
+
+  function monogramOf(sym, name, currency) {
+    var nm = String(name || "").trim();
+    var s0 = String(sym || "").trim();
+    if (currency === "KRW") return (nm || s0 || "?").charAt(0);
+    return (s0 || nm || "?").charAt(0).toUpperCase();
+  }
+  function monoColorOf(sym) {
+    var t = String(sym || ""), h = 0;
+    for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
+    return MONOGRAM_COLORS[h % MONOGRAM_COLORS.length];
+  }
+  function acctLabelOf(a) {
+    var k = acctOf(a);
+    return k === "isa" ? "ISA" : (k === "pension" ? "연금저축" : (k === "irp" ? "IRP" : "일반"));
+  }
+  function acctFilterLabel(f) {
+    if (f === "general") return "일반";
+    if (f === "isa") return "ISA";
+    if (f === "taxfree") return "연금·IRP";
+    return "전체";
+  }
+  function acctFilterMatch(acct, filter) {
+    var a = acctOf(acct);
+    if (filter === "general") return a === "general";
+    if (filter === "isa") return a === "isa";
+    if (filter === "taxfree") return a === "pension" || a === "irp";
+    return true;
+  }
+  function pfUsd(krw) { return (Number(krw) || 0) / (state.fxRate || DEFAULT_FX); }
+  function fmtUsdMoney(usd) {
+    var v = Number(usd) || 0;
+    var dec = Math.abs(v) < 100 ? 2 : 0;
+    return "$" + v.toLocaleString("en-US", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  }
+  /* 원 → "1억 4,280만" (단위 '원'은 따로 붙임) */
+  function fmtBigKrw(won) {
+    var x = Math.round(Number(won) || 0);
+    if (!isFinite(x) || x <= 0) return "0";
+    if (x >= 1e8) {
+      var eok = Math.floor(x / 1e8), man = Math.round((x % 1e8) / 1e4);
+      if (man >= 10000) { eok += 1; man = 0; }
+      return eok.toLocaleString("ko-KR") + "억" + (man > 0 ? " " + man.toLocaleString("ko-KR") + "만" : "");
+    }
+    if (x >= 1e4) return Math.round(x / 1e4).toLocaleString("ko-KR") + "만";
+    return x.toLocaleString("ko-KR");
+  }
+  function fmtMoneyMode(won) {
+    var x = Math.round(Number(won) || 0);
+    if (pfView.curMode === "usd") return fmtUsdMoney(pfUsd(x));
+    var body = fmtBigKrw(x);
+    return Math.abs(x) < 10000 ? body + "원" : body + " 원";
+  }
+  function fmtPriceMode(t) {
+    if (pfView.curMode === "usd") return fmtUsdMoney(pfUsd(t.priceKrw));
+    var p = Number(t.priceKrw) || 0;
+    if (p >= 1000) return Math.round(p).toLocaleString("ko-KR") + "원";
+    return (Math.round(p * 100) / 100).toLocaleString("ko-KR") + "원";
+  }
+  function fmtSignedMan(won, pct) {
+    var x = Math.round(Number(won) || 0);
+    var sign = x > 0 ? "+" : (x < 0 ? "-" : "");
+    var absW = Math.abs(x);
+    var body = pfView.curMode === "usd" ? fmtUsdMoney(pfUsd(absW)) : (fmtBigKrw(absW) + (absW < 10000 ? "원" : " 원"));
+    var out = sign + body;
+    if (pct != null && isFinite(pct)) out += " (" + (pct > 0 ? "+" : "") + pct.toFixed(1) + "%)";
+    return out;
+  }
+  function sortedVisible(model) {
+    var arr = [];
+    if (!model) return arr;
+    for (var i = 0; i < model.tickers.length; i++) {
+      var t = model.tickers[i];
+      if (acctFilterMatch(t.acct, pfView.acct)) arr.push(t);
+    }
+    if (pfView.sort === "value_asc") arr.sort(function (a, b) { return (a.valueKrw - b.valueKrw) || (a.idx - b.idx); });
+    else if (pfView.sort === "return_desc") arr.sort(function (a, b) {
+      var ra = (a.returnPct == null) ? -Infinity : a.returnPct, rb = (b.returnPct == null) ? -Infinity : b.returnPct;
+      return (rb - ra) || (b.valueKrw - a.valueKrw);
+    });
+    else if (pfView.sort === "name_asc") arr.sort(function (a, b) { return String(a.name || a.sym).localeCompare(String(b.name || b.sym), "ko"); });
+    else arr.sort(function (a, b) { return (b.valueKrw - a.valueKrw) || (a.idx - b.idx); });
+    return arr;
+  }
+
+  function renderAssetList(model, rows) {
+    if (!els.assetList) return;
+    var vis = sortedVisible(model);
+    var totalValue = 0, totalAfter = 0, totalProfit = 0, totalCost = 0, hasCost = false;
+    for (var i = 0; i < vis.length; i++) {
+      var t = vis[i];
+      totalValue += t.valueKrw;
+      totalAfter += t.annualAfter;
+      if (t.profitKrw != null) { totalProfit += t.profitKrw; totalCost += t.costKrw; hasCost = true; }
+    }
+    var totalReturnPct = (hasCost && totalCost > 0) ? (totalProfit / totalCost * 100) : null;
+
+    if (els.pfTotal) {
+      if (pfView.curMode === "usd") {
+        els.pfTotal.textContent = fmtUsdMoney(pfUsd(totalValue));
+        if (els.pfTotalUnit) els.pfTotalUnit.textContent = "";
+      } else {
+        els.pfTotal.textContent = fmtBigKrw(totalValue);
+        if (els.pfTotalUnit) els.pfTotalUnit.textContent = " 원";
+      }
+    }
+    if (els.pfProfitWrap) {
+      if (hasCost) {
+        els.pfProfitWrap.hidden = false;
+        if (els.pfProfitSep) els.pfProfitSep.hidden = false;
+        if (els.pfProfit) {
+          els.pfProfit.textContent = fmtSignedMan(totalProfit, totalReturnPct);
+          els.pfProfit.className = "num " + (totalProfit > 0 ? "up" : (totalProfit < 0 ? "dn" : ""));
+        }
+      } else {
+        els.pfProfitWrap.hidden = true;
+        if (els.pfProfitSep) els.pfProfitSep.hidden = true;
+      }
+    }
+    if (els.pfAnnualAfter) els.pfAnnualAfter.textContent = fmtMoneyMode(totalAfter);
+    if (els.pfCount) els.pfCount.textContent = vis.length + "종목" + (pfView.acct === "all" ? "" : " · " + acctFilterLabel(pfView.acct));
+
+    var html = "";
+    for (var k = 0; k < vis.length; k++) {
+      var tk = vis[k];
+      var mainVal = pfView.valMode === "price" ? fmtPriceMode(tk) : fmtMoneyMode(tk.valueKrw);
+      var sec = "";
+      if (tk.returnPct != null) {
+        var up = tk.returnPct >= 0;
+        sec += '<em class="' + (up ? "up" : "dn") + '">' + (up ? "+" : "") + tk.returnPct.toFixed(1) + "%</em> · ";
+      }
+      var wPct = isFinite(tk.weightAdj) ? tk.weightAdj : 0;
+      sec += '<span>' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
+      var title = tk.sym;
+      if (tk.currency === "KRW") title = catalogNameOf(tk.sym) || tk.name || tk.sym;
+      var sub = tk.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(tk.acct);
+      html +=
+        '<li class="pf39-row" data-sym="' + esc(tk.sym) + '" data-idx="' + tk.idx + '">' +
+          '<span class="pf39-mono" style="background:' + esc(tk.monoColor) + '" aria-hidden="true">' + esc(tk.mono) + '</span>' +
+          '<span class="pf39-name"><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span>' +
+          '<span class="pf39-val"><b class="num">' + esc(mainVal) + '</b><span>' + sec + '</span></span>' +
+        '</li>';
+    }
+    // 아직 불러오는 중(또는 실패)인 종목 — 스켈레톤 행
+    if (rows && rows.length) {
+      for (var r = 0; r < rows.length; r++) {
+        var rw = rows[r];
+        if (rw.status !== "loading" && rw.status !== "error") continue;
+        var itm = state.items[rw.idx] || {};
+        if (!acctFilterMatch(itm.acct, pfView.acct)) continue;
+        var cc = /\.(KS|KQ)$/i.test(rw.sym) ? "KRW" : "USD";
+        html +=
+          '<li class="pf39-row is-loading" data-sym="' + esc(rw.sym) + '" data-idx="' + rw.idx + '">' +
+            '<span class="pf39-mono" style="background:' + esc(monoColorOf(rw.sym)) + '" aria-hidden="true">' + esc(monogramOf(rw.sym, itm.name, cc)) + '</span>' +
+            '<span class="pf39-name"><b>' + esc(rw.sym || "종목") + '</b><small>' + esc((Math.floor(Number(itm.shares) || 0)).toLocaleString("ko-KR") + "주 · " + acctLabelOf(itm.acct)) + '</small></span>' +
+            '<span class="pf39-val"><b class="num">' + (rw.status === "loading" ? "…" : "—") + '</b><span>' + (rw.status === "error" ? "불러오지 못함" : "불러오는 중") + '</span></span>' +
+          '</li>';
+      }
+    }
+    els.assetList.innerHTML = html;
+    els.assetList.hidden = !html;
+    if (els.assetEmpty) {
+      if (!html) {
+        els.assetEmpty.hidden = false;
+        if (!state.items.length) {
+          els.assetEmpty.innerHTML = "아직 등록한 종목이 없어요. 아래 <b>+ 자산 추가</b>로 종목을 넣어 보세요.<br><small>배당이 없는 성장주(VOO·삼성전자 등)도 비중에는 들어가고 배당·세금엔 0원으로 계산돼요.</small>";
+        } else {
+          els.assetEmpty.innerHTML = "「" + esc(acctFilterLabel(pfView.acct)) + "」 계좌에 등록된 종목이 없어요.<br><small>위 계좌 칩에서 <b>전체</b>를 눌러 보세요.</small>";
+        }
+      } else {
+        els.assetEmpty.hidden = true;
+      }
+    }
+  }
+
+  function renderWeightBar(model) {
+    var track = els.wbTrack;
+    var cap = els.wbCap;
+    if (!track) return;
+    var items = (model && Array.isArray(model.weightOrder)) ? model.weightOrder : [];
+    if (!items.length) {
+      track.innerHTML = '<i style="flex:1;background:var(--v-track)"></i>';
+      if (cap) cap.textContent = "종목을 추가하면 비중이 여기에 표시돼요";
+      return;
+    }
+    var html = "", used = 0, topN = 7;
+    for (var i = 0; i < items.length && i < topN; i++) {
+      var ten = Math.round(items[i].weightAdj * 10);
+      if (ten <= 0) continue;
+      used += ten;
+      html += '<i style="flex:' + ten + ';background:' + items[i].color + '"></i>';
+    }
+    if (items.length > topN) {
+      var restTen = Math.max(1, 1000 - used);
+      html += '<i style="flex:' + restTen + ';background:' + WEIGHT_OTHER + '"></i>';
+    }
+    track.innerHTML = html;
+    if (cap) {
+      var top2 = 0;
+      for (var k = 0; k < items.length && k < 2; k++) top2 += Number(items[k].weightAdj) || 0;
+      cap.innerHTML = items.length === 1 ? "1종목 · 100%" : "상위 2종목 " + Math.round(top2) + "%";
+    }
+  }
+
+  /* ---------- 바텀 시트 공통 ---------- */
+  function openSheet(name) {
+    for (var i = 0; i < SHEET_IDS.length; i++) {
+      var el = els[SHEET_IDS[i]];
+      if (el) el.hidden = SHEET_IDS[i] !== name;
+    }
+    if (els.sheetScrim) els.sheetScrim.hidden = !name;
+    currentSheet = name || null;
+    document.documentElement.classList.toggle("pf39-open", !!name);
+    if (name === "searchSheet") { resetSearchForm(); try { els.addSearchInput.focus(); } catch (e) {} }
+    if (name === "csvSheet" && els.csvMsg) { els.csvMsg.textContent = ""; els.csvMsg.className = "pf39-msg"; }
+  }
+  function closeSheets() { openSheet(null); }
+  function toast(msg) {
+    if (!els.pfToast) return;
+    els.pfToast.textContent = msg;
+    els.pfToast.hidden = false;
+    if (toast._t) clearTimeout(toast._t);
+    toast._t = setTimeout(function () { els.pfToast.hidden = true; }, 2800);
+  }
+
+  /* ---------- 직접 검색해서 추가 ---------- */
+  var addForm = { acct: "general", symbol: "", name: "" };
+  var suggSeq = 0, suggTimer = null;
+
+  function syncAddAcctChips() {
+    var nodes = els.addAcctChips ? els.addAcctChips.querySelectorAll("button[data-acct]") : [];
+    for (var i = 0; i < nodes.length; i++) {
+      var on = nodes[i].getAttribute("data-acct") === addForm.acct;
+      nodes[i].classList.toggle("on", on);
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function resetSearchForm() {
+    addForm = { acct: "general", symbol: "", name: "" };
+    if (els.addSearchInput) els.addSearchInput.value = "";
+    if (els.addQtyInput) els.addQtyInput.value = "";
+    if (els.addAvgInput) { els.addAvgInput.value = ""; els.addAvgInput.placeholder = "예: 28.5"; }
+    if (els.addSearchMsg) { els.addSearchMsg.textContent = ""; els.addSearchMsg.className = "pf39-msg"; }
+    if (els.addSearchSugg) { els.addSearchSugg.hidden = true; els.addSearchSugg.innerHTML = ""; }
+    if (els.addAvgHint) els.addAvgHint.textContent = "평단가를 넣으면 수익금·수익률이 표시돼요 · 달러 종목은 달러로, 국내 종목은 원으로 입력";
+    syncAddAcctChips();
+  }
+  function catalogNameOf(sym) {
+    for (var i = 0; i < TICKER_CATALOG.length; i++) if (TICKER_CATALOG[i].symbol === sym) return TICKER_CATALOG[i].name;
+    return "";
+  }
+  function resolveSymbolInput(raw) {
+    var v = String(raw || "").trim();
+    if (!v) return null;
+    var lower = v.toLowerCase();
+    for (var i = 0; i < TICKER_CATALOG.length; i++) {
+      var it = TICKER_CATALOG[i];
+      if (String(it.symbol).toLowerCase() === lower) return { symbol: it.symbol, name: it.name };
+      if (String(it.name || "").toLowerCase() === lower) return { symbol: it.symbol, name: it.name };
+      if (String(it.ko || "").toLowerCase() === lower) return { symbol: it.symbol, name: it.name };
+      if (it.aliases) for (var a = 0; a < it.aliases.length; a++) if (String(it.aliases[a]).toLowerCase() === lower) return { symbol: it.symbol, name: it.name };
+    }
+    var up = v.toUpperCase().replace(/\s+/g, "");
+    if (/^\d{6}$/.test(up)) up += ".KS";
+    if (SYMBOL_PATTERN.test(up)) return { symbol: up, name: "" };
+    return null;
+  }
+  function localCatalogSearch(q) {
+    var query = String(q || "").trim().toLowerCase();
+    var out = [];
+    if (!query) return out;
+    for (var i = 0; i < TICKER_CATALOG.length; i++) {
+      var it = TICKER_CATALOG[i];
+      var hay = (it.symbol + " " + it.name + " " + (it.ko || "") + " " + (it.aliases ? it.aliases.join(" ") : "")).toLowerCase();
+      if (hay.indexOf(query) !== -1) out.push({ symbol: it.symbol, name: it.name });
+      if (out.length >= 8) break;
+    }
+    return out;
+  }
+  function renderAddSugg(list) {
+    if (!els.addSearchSugg) return;
+    if (!list || !list.length) { els.addSearchSugg.hidden = true; els.addSearchSugg.innerHTML = ""; return; }
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      html += '<li role="option" data-sym="' + esc(list[i].symbol) + '" data-name="' + esc(list[i].name || "") + '"><b>' + esc(list[i].symbol) + '</b><span>' + esc(list[i].name || "") + '</span></li>';
+    }
+    els.addSearchSugg.innerHTML = html;
+    els.addSearchSugg.hidden = false;
+  }
+  function fetchAddSearchRemote(q) {
+    var seq = ++suggSeq;
+    fetch(WORKER_BASE_URL + "/?search=" + encodeURIComponent(q), { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (body) {
+        if (seq !== suggSeq) return;
+        if (!body || !Array.isArray(body.results)) return;
+        var local = localCatalogSearch(q), seen = {}, merged = [];
+        for (var i = 0; i < local.length; i++) { if (!seen[local[i].symbol]) { seen[local[i].symbol] = true; merged.push(local[i]); } }
+        for (var j = 0; j < body.results.length && merged.length < 8; j++) {
+          var r = body.results[j] || {};
+          var sym = String(r.symbol || "").toUpperCase();
+          if (!sym || seen[sym] || !SYMBOL_PATTERN.test(sym)) continue;
+          seen[sym] = true;
+          merged.push({ symbol: sym, name: String(r.name || "") });
+        }
+        if (merged.length) renderAddSugg(merged);
+      })
+      .catch(function () {});
+  }
+  function onAddSymbolChosen(sym, name) {
+    addForm.symbol = sym;
+    addForm.name = name || catalogNameOf(sym);
+    if (els.addSearchInput) els.addSearchInput.value = sym;
+    if (els.addSearchSugg) { els.addSearchSugg.hidden = true; els.addSearchSugg.innerHTML = ""; }
+    if (els.addSearchMsg) { els.addSearchMsg.textContent = ""; els.addSearchMsg.className = "pf39-msg"; }
+    var krw = /\.(KS|KQ)$/i.test(sym);
+    if (els.addAvgInput) els.addAvgInput.placeholder = krw ? "원 (예: 72000)" : "달러 (예: 28.5)";
+    if (els.addAvgHint) els.addAvgHint.textContent = krw ? "국내 종목 평단가는 원으로 입력해요." : "달러 종목 평단가는 달러($)로 입력해요.";
+    try { els.addQtyInput.focus(); } catch (e) {}
+  }
+  function addOrMergeHolding(it) {
+    var sym = String(it.symbol || "").toUpperCase();
+    if (!SYMBOL_PATTERN.test(sym)) return { ok: false, message: "티커 형식이 올바르지 않아요." };
+    var existing = null;
+    for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === sym) { existing = state.items[i]; break; }
+    var addSh = Math.max(1, Math.floor(Number(it.shares) || 0));
+    var newAvg = Number(it.avgPrice) > 0 ? Number(it.avgPrice) : 0;
+    if (existing) {
+      var oldSh = Math.max(0, Math.floor(Number(existing.shares) || 0));
+      var oldAvg = Number(existing.avgPrice) > 0 ? Number(existing.avgPrice) : 0;
+      if (newAvg > 0 && oldAvg > 0 && oldSh > 0) existing.avgPrice = Math.round(((oldAvg * oldSh + newAvg * addSh) / (oldSh + addSh)) * 10000) / 10000;
+      else if (newAvg > 0) existing.avgPrice = newAvg;
+      existing.shares = oldSh + addSh;
+      markUserSaved();
+      saveState();
+      renderRows();
+      refreshNow();
+      return { ok: true, merged: true, message: sym + " 기존 종목에 " + addSh.toLocaleString("ko-KR") + "주를 합쳤어요" };
+    }
+    if (state.items.length >= MAX_ROWS) return { ok: false, message: "최대 " + MAX_ROWS + "종목까지 넣을 수 있어요." };
+    state.items.push({
+      symbol: sym, name: String(it.name || catalogNameOf(sym) || ""), shares: addSh, weight: null,
+      acct: acctOf(it.acct), avgPrice: newAvg > 0 ? Math.round(newAvg * 10000) / 10000 : null
+    });
+    markUserSaved();
+    saveState();
+    renderRows();
+    refreshNow();
+    return { ok: true, merged: false, message: sym + " " + addSh.toLocaleString("ko-KR") + "주를 추가했어요" };
+  }
+  function submitAddSearch() {
+    var raw = els.addSearchInput ? els.addSearchInput.value : "";
+    var picked = null;
+    if (addForm.symbol && String(raw).trim().toUpperCase() === addForm.symbol) picked = { symbol: addForm.symbol, name: addForm.name };
+    if (!picked) picked = resolveSymbolInput(raw);
+    if (!picked || !picked.symbol) {
+      if (els.addSearchMsg) els.addSearchMsg.textContent = "종목을 찾지 못했어요. 티커(예: SCHD)나 종목명을 다시 확인해 주세요.";
+      return;
+    }
+    var qty = Math.floor(Number(String(els.addQtyInput.value || "").replace(/,/g, "")));
+    if (!isFinite(qty) || qty <= 0) {
+      if (els.addSearchMsg) els.addSearchMsg.textContent = "수량을 1주 이상 넣어 주세요.";
+      try { els.addQtyInput.focus(); } catch (e) {}
+      return;
+    }
+    var avgRaw = String(els.addAvgInput.value || "").replace(/,/g, "").replace(/[$원\s]/g, "");
+    var avg = avgRaw === "" ? 0 : Number(avgRaw);
+    if (avgRaw !== "" && (!isFinite(avg) || avg < 0)) {
+      if (els.addSearchMsg) els.addSearchMsg.textContent = "평단가는 0 이상의 숫자로 넣어 주세요.";
+      return;
+    }
+    var res = addOrMergeHolding({
+      symbol: picked.symbol, name: picked.name || catalogNameOf(picked.symbol), shares: qty,
+      avgPrice: avg > 0 ? avg : null, acct: addForm.acct
+    });
+    if (!res.ok) {
+      if (els.addSearchMsg) els.addSearchMsg.textContent = res.message;
+      return;
+    }
+    closeSheets();
+    toast(res.message);
+  }
+
+  /* ---------- CSV · 엑셀 불러오기 (100% 로컬 파싱) ---------- */
+  var csvParsed = [];
+  function parseNumberCell(v) {
+    var s0 = String(v == null ? "" : v).replace(/[,$₩원\s]/g, "").replace(/^["']|["']$/g, "");
+    if (s0 === "" || s0 === "-" || s0 === "—") return NaN;
+    if (/^[0-9]+(\.[0-9]+)?$/.test(s0)) return Number(s0);
+    return NaN;
+  }
+  function splitCsvLine(line, delim) {
+    var out = [], cur = "", inQ = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (inQ) {
+        if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else inQ = false; }
+        else cur += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === delim) { out.push(cur); cur = ""; }
+        else cur += ch;
+      }
+    }
+    out.push(cur);
+    return out;
+  }
+  function detectDelimiter(lines) {
+    var cands = [",", "\t", ";"], best = ",", bestScore = -1;
+    for (var c = 0; c < cands.length; c++) {
+      var score = 0;
+      for (var i = 0; i < Math.min(lines.length, 5); i++) if (lines[i].indexOf(cands[c]) !== -1) score++;
+      if (score > bestScore) { bestScore = score; best = cands[c]; }
+    }
+    return best;
+  }
+  function parseAcctCell(v) {
+    var t = String(v || "").trim().toLowerCase();
+    if (!t) return "general";
+    if (t.indexOf("irp") !== -1) return "irp";
+    if (t.indexOf("isa") !== -1) return "isa";
+    if (t.indexOf("연금") !== -1 || t.indexOf("pension") !== -1) return "pension";
+    return "general";
+  }
+  function parseHoldingsCsv(text) {
+    var clean = String(text || "").replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").replace(/\n+$/, "");
+    var lines = clean.split("\n").filter(function (ln) { return ln.trim() !== ""; });
+    if (!lines.length) return { rows: [], skipped: 0, hadHeader: false };
+    var delim = detectDelimiter(lines);
+    var firstCells = splitCsvLine(lines[0], delim).map(function (x) { return x.trim().toLowerCase().replace(/^["']|["']$/g, ""); });
+    var HDR = {
+      acct: /(계좌|account|acct|구분)/,
+      qty: /(수량|qty|quantity|잔고|보유|주수|shares|count)/,
+      avg: /(평단|평균|단가|매입가|매수가|avg|average|price|unit)/,
+      sym: /(종목코드|종목|티커|심볼|symbol|ticker|code|종목명|name)/,
+      name: /(종목명|name|이름)/
+    };
+    var hasHeader = false, key;
+    for (key in HDR) {
+      if (!HDR.hasOwnProperty(key)) continue;
+      for (var c0 = 0; c0 < firstCells.length; c0++) if (HDR[key].test(firstCells[c0])) { hasHeader = true; break; }
+    }
+    var col = { sym: -1, name: -1, qty: -1, avg: -1, acct: -1 };
+    var startRow = 0;
+    if (hasHeader) {
+      startRow = 1;
+      for (var ci = 0; ci < firstCells.length; ci++) {
+        var cell = firstCells[ci];
+        if (col.acct === -1 && HDR.acct.test(cell)) { col.acct = ci; continue; }
+        if (col.qty === -1 && HDR.qty.test(cell)) { col.qty = ci; continue; }
+        if (col.avg === -1 && HDR.avg.test(cell)) { col.avg = ci; continue; }
+        if (col.name === -1 && HDR.name.test(cell)) { col.name = ci; continue; }
+        if (col.sym === -1 && HDR.sym.test(cell)) { col.sym = ci; continue; }
+      }
+      if (col.sym === -1 && col.name !== -1) col.sym = col.name;
+    }
+    var rows = [], skipped = 0;
+    for (var li = startRow; li < lines.length; li++) {
+      var cells = splitCsvLine(lines[li], delim).map(function (x) { return x.trim().replace(/^["']|["']$/g, ""); });
+      if (!cells.length || cells.every(function (x) { return x === ""; })) continue;
+      var symRaw = col.sym >= 0 ? (cells[col.sym] || "") : "";
+      var nameRaw = col.name >= 0 ? (cells[col.name] || "") : "";
+      var qtyVal = col.qty >= 0 ? parseNumberCell(cells[col.qty]) : NaN;
+      var avgVal = col.avg >= 0 ? parseNumberCell(cells[col.avg]) : NaN;
+      var acctVal = col.acct >= 0 ? parseAcctCell(cells[col.acct]) : "general";
+      if (!hasHeader) {
+        for (var z = 0; z < cells.length; z++) {
+          var cellT = cells[z];
+          if (!cellT) continue;
+          var num = parseNumberCell(cellT);
+          var rr0 = resolveSymbolInput(cellT);
+          var isSymLike = /^[A-Za-z][A-Za-z0-9.\-^]{0,14}$/.test(cellT) || /^\d{6}(\.K[QS])?$/i.test(cellT);
+          if (!symRaw && rr0 && rr0.symbol && (!isFinite(num) || /[A-Za-z]/.test(cellT)) && (isSymLike || /[가-힣]/.test(cellT))) { symRaw = cellT; continue; }
+          if (isFinite(num)) {
+            if (!isFinite(qtyVal) && num > 0 && Math.floor(num) === num) { qtyVal = num; continue; }
+            if (!isFinite(avgVal) && num > 0) { avgVal = num; continue; }
+          }
+          if (parseAcctCell(cellT) !== "general") acctVal = parseAcctCell(cellT);
+        }
+      }
+      var resolved = resolveSymbolInput(symRaw) || resolveSymbolInput(nameRaw);
+      if ((!resolved || !resolved.symbol) && !hasHeader) {
+        for (var z2 = 0; z2 < cells.length && (!resolved || !resolved.symbol); z2++) {
+          var rr = resolveSymbolInput(cells[z2]);
+          if (rr && rr.symbol && !isFinite(parseNumberCell(cells[z2]))) resolved = rr;
+        }
+      }
+      if (!resolved || !resolved.symbol || !isFinite(qtyVal) || qtyVal <= 0) { skipped++; continue; }
+      rows.push({
+        symbol: resolved.symbol,
+        name: resolved.name || catalogNameOf(resolved.symbol) || "",
+        shares: Math.floor(qtyVal),
+        avgPrice: (isFinite(avgVal) && avgVal > 0) ? Math.round(avgVal * 10000) / 10000 : null,
+        acct: acctVal
+      });
+    }
+    return { rows: rows, skipped: skipped, hadHeader: hasHeader };
+  }
+  function onCsvFileChosen() {
+    var f = els.csvFileInput && els.csvFileInput.files && els.csvFileInput.files[0];
+    csvParsed = [];
+    if (els.csvApplyBtn) els.csvApplyBtn.hidden = true;
+    if (els.csvPreview) { els.csvPreview.hidden = true; els.csvPreview.innerHTML = ""; }
+    if (els.csvMsg) { els.csvMsg.textContent = ""; els.csvMsg.className = "pf39-msg"; }
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = parseHoldingsCsv(String(reader.result || ""));
+      csvParsed = res.rows;
+      if (!csvParsed.length) {
+        if (els.csvMsg) els.csvMsg.textContent = "읽을 수 있는 종목이 없어요. 파일에 종목(또는 티커)과 수량 열이 있는지 확인해 주세요.";
+        return;
+      }
+      var html = "<ul>";
+      for (var i = 0; i < csvParsed.length && i < 12; i++) {
+        var it = csvParsed[i], exists = false;
+        for (var k = 0; k < state.items.length; k++) if (String(state.items[k].symbol || "").toUpperCase() === it.symbol) exists = true;
+        html += '<li><b>' + esc(it.symbol) + '</b><span>' + esc(it.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(it.acct) + (it.avgPrice ? " · 평단 " + it.avgPrice.toLocaleString("ko-KR") : "")) + '</span><em>' + (exists ? "기존에 합산" : "추가") + '</em></li>';
+      }
+      html += "</ul>";
+      if (csvParsed.length > 12) html += '<div class="pf39-skipped">외 ' + (csvParsed.length - 12) + '종목</div>';
+      if (res.skipped > 0) html += '<div class="pf39-skipped">해석하지 못한 ' + res.skipped + '줄은 건너뛰어요</div>';
+      if (els.csvPreview) { els.csvPreview.innerHTML = html; els.csvPreview.hidden = false; }
+      if (els.csvApplyBtn) {
+        els.csvApplyBtn.hidden = false;
+        els.csvApplyBtn.textContent = csvParsed.length + "종목 한 번에 추가";
+      }
+    };
+    reader.onerror = function () { if (els.csvMsg) els.csvMsg.textContent = "파일을 읽지 못했어요."; };
+    reader.readAsText(f, "utf-8");
+  }
+  function applyCsvImport() {
+    if (!csvParsed.length) return;
+    var ok = 0, merged = 0, fail = 0;
+    for (var i = 0; i < csvParsed.length; i++) {
+      var res = addOrMergeHolding(csvParsed[i]);
+      if (res.ok) { ok++; if (res.merged) merged++; } else { fail++; }
+    }
+    closeSheets();
+    toast(ok + "종목 처리" + (merged > 0 ? " (기존 " + merged + "종목 합산)" : "") + (fail > 0 ? " · " + fail + "종목은 건너뜀" : ""));
+  }
+  function onCaptureFileChosen() {
+    var f = els.captureFileInput && els.captureFileInput.files && els.captureFileInput.files[0];
+    if (!els.capturePreview) return;
+    if (!f) { els.capturePreview.hidden = true; els.capturePreview.innerHTML = ""; return; }
+    var url = URL.createObjectURL(f);
+    els.capturePreview.innerHTML = '<img alt="잔고 캡처 미리 보기" src="' + url + '"><div class="pf39-skipped">미리 보기만 돼요 — 자동 인식은 준비 중이라 지금은 CSV 불러오기나 직접 검색으로 넣어 주세요.</div>';
+    els.capturePreview.hidden = false;
+  }
+
+  function bindV39() {
+    if (els.acctChips) els.acctChips.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-acct-filter]") : null;
+      if (!b) return;
+      var f = b.getAttribute("data-acct-filter");
+      if (f !== "all" && f !== "general" && f !== "isa" && f !== "taxfree") return;
+      pfView.acct = f;
+      var nodes = els.acctChips.querySelectorAll("button[data-acct-filter]");
+      for (var i = 0; i < nodes.length; i++) {
+        var on = nodes[i].getAttribute("data-acct-filter") === f;
+        nodes[i].classList.toggle("on", on);
+        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      renderAssetList(currentModel, currentRows());
+    });
+    if (els.sortBtn && els.sortMenu) {
+      els.sortBtn.addEventListener("click", function (ev) {
+        ev.stopPropagation();
+        var open = els.sortMenu.hidden;
+        els.sortMenu.hidden = !open;
+        els.sortBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      els.sortMenu.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest("button[data-sort]") : null;
+        if (!b) return;
+        var v = b.getAttribute("data-sort");
+        if (!SORT_LABELS[v]) return;
+        pfView.sort = v;
+        if (els.sortLabel) els.sortLabel.textContent = SORT_LABELS[v];
+        var opts = els.sortMenu.querySelectorAll("button[data-sort]");
+        for (var i = 0; i < opts.length; i++) opts[i].setAttribute("aria-selected", opts[i].getAttribute("data-sort") === v ? "true" : "false");
+        els.sortMenu.hidden = true;
+        els.sortBtn.setAttribute("aria-expanded", "false");
+        renderAssetList(currentModel, currentRows());
+      });
+      document.addEventListener("click", function (ev) {
+        if (els.sortMenu.hidden) return;
+        if (els.sortMenu.contains(ev.target) || els.sortBtn.contains(ev.target)) return;
+        els.sortMenu.hidden = true;
+        els.sortBtn.setAttribute("aria-expanded", "false");
+      });
+    }
+    if (els.valModeSeg) els.valModeSeg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-val]") : null;
+      if (!b) return;
+      pfView.valMode = b.getAttribute("data-val") === "price" ? "price" : "value";
+      var nodes = els.valModeSeg.querySelectorAll("button[data-val]");
+      for (var i = 0; i < nodes.length; i++) {
+        var on = nodes[i].getAttribute("data-val") === pfView.valMode;
+        nodes[i].classList.toggle("on", on);
+        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      renderAssetList(currentModel, currentRows());
+    });
+    if (els.curModeSeg) els.curModeSeg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-cur]") : null;
+      if (!b) return;
+      pfView.curMode = b.getAttribute("data-cur") === "usd" ? "usd" : "krw";
+      var nodes = els.curModeSeg.querySelectorAll("button[data-cur]");
+      for (var i = 0; i < nodes.length; i++) {
+        var on = nodes[i].getAttribute("data-cur") === pfView.curMode;
+        nodes[i].classList.toggle("on", on);
+        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      renderAssetList(currentModel, currentRows());
+    });
+    if (els.manageBtn) els.manageBtn.addEventListener("click", function () { openSheet("manageSheet"); });
+    if (els.addAssetBtn) els.addAssetBtn.addEventListener("click", function () { openSheet("addSheet"); });
+    document.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest("[data-close-sheet]")) { closeSheets(); return; }
+      if (t.closest("[data-back-add]")) { openSheet("addSheet"); return; }
+      var opts = t.closest(".pf39-opt");
+      if (opts) {
+        if (opts.id === "optSearch") openSheet("searchSheet");
+        else if (opts.id === "optCsv") openSheet("csvSheet");
+        else if (opts.id === "optCapture") openSheet("captureSheet");
+      }
+    });
+    if (els.sheetScrim) els.sheetScrim.addEventListener("click", closeSheets);
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && currentSheet) closeSheets(); });
+
+    if (els.addAcctChips) els.addAcctChips.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-acct]") : null;
+      if (!b) return;
+      addForm.acct = acctOf(b.getAttribute("data-acct"));
+      syncAddAcctChips();
+    });
+    if (els.addSearchInput) els.addSearchInput.addEventListener("input", function () {
+      addForm.symbol = ""; addForm.name = "";
+      var q = String(els.addSearchInput.value || "").trim();
+      if (!q) { renderAddSugg([]); return; }
+      renderAddSugg(localCatalogSearch(q));
+      if (suggTimer) clearTimeout(suggTimer);
+      suggTimer = setTimeout(function () { if (q.length >= 2 && /[A-Za-z가-힣]/.test(q)) fetchAddSearchRemote(q); }, 250);
+    });
+    if (els.addSearchInput) els.addSearchInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") {
+        ev.preventDefault();
+        var first = els.addSearchSugg && !els.addSearchSugg.hidden ? els.addSearchSugg.querySelector("li") : null;
+        if (first && !addForm.symbol) { onAddSymbolChosen(first.getAttribute("data-sym"), first.getAttribute("data-name")); return; }
+        submitAddSearch();
+      }
+    });
+    if (els.addSearchSugg) els.addSearchSugg.addEventListener("click", function (ev) {
+      var li = ev.target && ev.target.closest ? ev.target.closest("li[data-sym]") : null;
+      if (!li) return;
+      onAddSymbolChosen(li.getAttribute("data-sym"), li.getAttribute("data-name"));
+    });
+    if (els.addSearchSubmit) els.addSearchSubmit.addEventListener("click", submitAddSearch);
+    if (els.csvFileInput) els.csvFileInput.addEventListener("change", onCsvFileChosen);
+    if (els.csvApplyBtn) els.csvApplyBtn.addEventListener("click", applyCsvImport);
+    if (els.captureFileInput) els.captureFileInput.addEventListener("change", onCaptureFileChosen);
+    if (els.captureToCsv) els.captureToCsv.addEventListener("click", function () { openSheet("csvSheet"); });
+  }
+
   /* ================================================================
    * 이벤트 바인딩 · 초기화
    * ================================================================ */
@@ -3392,6 +4578,7 @@
 
     renderRows();
     bindStaticEvents();
+    bindV39();
     syncFxInput();
     updateFxLabel(false);
     window.addEventListener("scroll", scheduleAcPosition, true);
@@ -3403,6 +4590,19 @@
     resetLedgerForm();
     fillSymbolDatalist();
     setTabFromUrl();
+    if (location.hash === "#weight") {
+      var wdEl = document.getElementById("weight");
+      if (wdEl) {
+        wdEl.open = true;
+        setTimeout(function () { try { wdEl.scrollIntoView({ block: "start" }); } catch (e) {} }, 150);
+      }
+    }
+    window.addEventListener("hashchange", function () {
+      if (location.hash === "#weight") {
+        var w = document.getElementById("weight");
+        if (w) { w.open = true; try { w.scrollIntoView({ block: "start" }); } catch (e) {} }
+      }
+    });
 
     renderSyncStatus(false);
     setInterval(function () { if (els.syncAllStatus && !els.syncAllStatus.hidden) renderSyncTime(); }, 30000);
@@ -3701,7 +4901,7 @@
         c.fill();
       }
       c.fillStyle = (m === curMonth) ? ink : muted;
-      c.font = (m === curMonth ? "700 " : "600 ") + "10px Pretendard, -apple-system, sans-serif";
+      c.font = (m === curMonth ? "700 " : "600 ") + "10px Pretendard Variable, Pretendard, -apple-system, sans-serif";
       c.textAlign = "center";
       c.textBaseline = "top";
       c.fillText(String(m + 1), x + bw / 2, baseY + 5);
@@ -3710,7 +4910,7 @@
     if (maxV > 0 && maxIdx >= 0) {
       var barH2 = Math.max(3, (maxV / maxV) * (baseY - padT));
       c.fillStyle = ink;
-      c.font = "700 10px Pretendard, -apple-system, sans-serif";
+      c.font = "700 10px Pretendard Variable, Pretendard, -apple-system, sans-serif";
       c.textAlign = "center";
       c.textBaseline = "bottom";
       var lx = padL + maxIdx * slot + slot / 2;
@@ -3718,7 +4918,7 @@
       c.fillText(L.fmtManWon(maxV), lx, baseY - barH2 - 3);
     } else {
       c.fillStyle = muted;
-      c.font = "600 11px Pretendard, -apple-system, sans-serif";
+      c.font = "600 11px Pretendard Variable, Pretendard, -apple-system, sans-serif";
       c.textAlign = "center";
       c.textBaseline = "middle";
       c.fillText("올해 기록이 없어요", w / 2, (baseY + padT) / 2);
@@ -4095,6 +5295,9 @@
     },
     getAcctAgg: function () { return currentModel ? computeAcctAgg(currentModel) : null; },
     getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice() }; },
+    getView: function () { return JSON.parse(JSON.stringify(pfView)); },
+    getSheet: function () { return currentSheet; },
+    parseCsvText: parseHoldingsCsv,
     getStorage: function () { try { return JSON.parse(localStorage.getItem(PORTFOLIO_KEY)); } catch (e) { return null; } },
     // v30: 배당 가계부 · 한도 트래커 검증용
     getLedger: function () { return { entries: JSON.parse(JSON.stringify(ledgerEntries)), prefs: JSON.parse(JSON.stringify(limitPrefs)) }; },
@@ -4112,9 +5315,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=38"></script>
-<script src="./pwa-banner.js?v=38" defer></script>
-<script src="./nav-drawer.js?v=38" defer></script>
+<script src="./range-guard.js?v=39"></script>
+<script src="./pwa-banner.js?v=39" defer></script>
+<script src="./nav-drawer.js?v=39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

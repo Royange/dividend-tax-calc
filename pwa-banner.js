@@ -32,7 +32,7 @@
     ".rl-pwa-backdrop{position:fixed;inset:0;z-index:2147483001;background:rgba(45,36,30,0.48);",
     "display:flex;align-items:flex-end;justify-content:center;padding:12px;",
     "padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));box-sizing:border-box;",
-    "font-family:Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    "font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
     ".rl-pwa-sheet{width:100%;max-width:460px;background:var(--card,#fffdfa);",
     "color:var(--ink,var(--text,#2d241e));border-radius:16px;",
     "border:1px solid var(--line,var(--border,#e8dfd1));",

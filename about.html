@@ -15,11 +15,13 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -58,7 +60,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.65;
   }
   .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
@@ -330,6 +332,7 @@
     <h2 id="changelog-title"><span class="num">7</span>최근 업데이트</h2>
     <div class="card">
       <ul class="update-list">
+        <li><span class="update-date">2026-12-27</span><span class="update-text">v39 — <b>토스·도미노급 초심플 리디자인</b>: <b>Pretendard</b> 웹폰트 적용 · 홈을 <b>이번 달 실수령 배당(세후) 큰 숫자</b> + <b>올해 목표 진행 바(연 배당·투자 자산·절세계좌 납입 목표 3종)</b> + <b>2,000만 문턱(세전·일반계좌)</b> 한 줄 + <b>오리지널 라인 아이콘 5개</b> + <b>이번 주 배당</b> + <b>월별 배당 막대</b>로 정리하고 중복 카드(상황별 시작·도구 모음·TOP 3·공지)를 걷어냄 · <b>내 자산(내 포트폴리오)</b>을 계좌 칩(전체·일반·ISA·연금·IRP) + <b>내 투자 큰 숫자</b>(수익금·수익률·연 세후 배당) + 정렬/현재가·평가금/$·원 토글 + 깔끔한 종목 리스트(평단가·수익률·비중) + 컬러 스택 비중 바 + <b>[관리]</b>·<b>[+ 자산 추가]</b>(직접 검색·CSV/엑셀 불러오기·잔고 캡처)로 개편 · <b>배당 캘린더</b>는 연간 예상 배당(세후)·월평균·세후/세전 토글·1~12월 막대·다가오는 배당 일정을 첫 화면에 바로 표시하고 종목·환율 설정은 접음 · <b>세금·건보료 계산기</b>는 내 포트폴리오 자동 연동 시 <b>실수령액·추가 종소세·추가 건보료</b> 요약을 최상단에 표시 · 하단 5탭 바 플로팅 라운드 스타일</span></li>
         <li><span class="update-date">2026-12-26</span><span class="update-text">v38 — <b>전 탭 포트폴리오 자동 연동</b>: 내 포트폴리오에 종목을 저장해 두면 <b>배당 캘린더 · 세금·건보료 계산기 · 계좌 배분 · 목표 월배당 · 파이어 · 백테스트 · 종목 비교</b>를 열자마자 버튼 없이 내 종목·수량·일반계좌 예상 연 배당·비중이 자동 반영(직접 수정한 값은 존중) · <b>내 포트폴리오 종목 비중(%)</b> 뱃지·미니 바와 <b>📊 보유 비중 확인하기</b> 도넛 차트 카드 추가 · 홈·목표 월배당에 <b>🎯 올해 배당 목표</b> 카드(실수령 누적/예상 배당 기준 진행률 · 매달 필요 금액 1줄 안내) · 홈 화면 세로 고정(<code>orientation: portrait</code>)</span></li>
         <li><span class="update-date">2026-12-25</span><span class="update-text">v37 — 전 페이지에 업비트식 <b>하단 고정 5탭 바</b>(홈 · 자산 · 계산 · 종목 · 더보기)와 상단 브랜드 헤더 · 그룹별 <b>상단 서브탭</b> 적용 · <b>더보기</b>는 블러 배경 위로 올라오는 바텀 시트(공지·업데이트 최근 3줄 · 전체 업데이트 보기 · 네이버 카페 · 가이드·정보 2×2 타일 · 앱처럼 홈 화면에 추가) · 기존 상단 10탭 가로 스크롤과 ☰ 메뉴 드로어 · 하단 PWA 설치 바 정리 · 내 포트폴리오의 <b>배당 기록장</b>·<b>배당 캘린더</b>를 자산 서브탭으로 연결</span></li>
         <li><span class="update-date">2026-12-25</span><span class="update-text">v36 — 홈 하단 <b>공지 · 업데이트</b>의 <b>전체 업데이트 보기 →</b>를 누르면 <b>사이트 소개·면책</b> 맨 위가 아니라 <b>최근 업데이트</b> 섹션으로 바로 이동하도록 앵커 연결(<code>about.html#changelog</code> · <code>scroll-margin-top</code>) · <code>☰ 메뉴</code> 드로어 맨 아래 <b>네이버 카페 (질문·요청)</b> 링크 문구 명확화</span></li>
@@ -375,8 +378,8 @@
     <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-23</div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=38" defer></script>
-<script src="./nav-drawer.js?v=38" defer></script>
+<script src="./pwa-banner.js?v=39" defer></script>
+<script src="./nav-drawer.js?v=39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

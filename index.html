@@ -15,11 +15,13 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -79,7 +81,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -576,6 +578,52 @@
   }
   .pab-toggle:active { transform: scale(0.97); }
   .pf-auto-badge.is-manual { border-style: dashed; }
+  /* ================= v39: 세금·건보료 계산기 — 자동 연동 시 결과 요약 최상단 ================= */
+  .c39s {
+    margin: 4px 0 12px; padding: 18px 18px 14px; border-radius: 24px;
+    background: #ffffff; box-shadow: 0 1px 3px rgba(42,33,25,.06); color: #2a2119;
+  }
+  @media (prefers-color-scheme: dark) { .c39s { background: #26201c; color: #f3ece2; } }
+  .c39s[hidden] { display: none; }
+  .c39s-k { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
+  .c39s-k b { color: inherit; font-weight: 800; }
+  .c39s-k em { font-style: normal; color: var(--muted); opacity: .75; }
+  .c39s-big {
+    margin: 2px 0 0; font-size: 40px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .c39s-big .u { font-size: 27px; font-weight: 800; margin-left: 3px; letter-spacing: -0.03em; }
+  @media (max-width: 359px) { .c39s-big { font-size: 34px; } .c39s-big .u { font-size: 23px; } }
+  .c39s-sub { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
+  .c39s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .c39s-cell { padding: 12px 13px; border-radius: 16px; background: var(--soft, #f5efe4); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  @media (prefers-color-scheme: dark) { .c39s-cell { background: #312924; } }
+  .c39s-ck { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+  .c39s-cell b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c39s-cell b.good { color: var(--good, #3c7a55); }
+  .c39s-cell b.bad { color: var(--bad, #b84a3c); }
+  .c39s-cell small { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c39s-note { margin: 10px 0 0; font-size: 10.5px; font-weight: 500; color: var(--muted); opacity: .8; letter-spacing: -0.01em; word-break: keep-all; }
+
+  /* 자동 연동 시 입력 칸은 접힘 카드로 */
+  details.c39s-fold { border: 0; padding: 0; margin: 0; }
+  details.c39s-fold > summary { display: none; }
+  body.rl-calc-auto details.c39s-fold {
+    border-radius: 20px; background: var(--card, #fffdfa); overflow: hidden;
+    border: 1px solid var(--line, #e8dfd1);
+  }
+  body.rl-calc-auto details.c39s-fold > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 14px 16px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 800;
+    letter-spacing: -0.02em; color: var(--ink); -webkit-tap-highlight-color: transparent;
+  }
+  body.rl-calc-auto details.c39s-fold > summary::-webkit-details-marker { display: none; }
+  body.rl-calc-auto details.c39s-fold > summary::after { content: "▾"; color: var(--muted); font-weight: 700; transition: transform .15s; }
+  body.rl-calc-auto details.c39s-fold[open] > summary::after { transform: rotate(180deg); }
+  .c39s-foldhint { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-left: auto; padding-right: 6px; }
+  body.rl-calc-auto details.c39s-fold > .card { box-shadow: none; border: 0; border-radius: 0; padding-top: 4px; margin: 0; }
+  body.rl-calc-auto details.c39s-fold[open] > summary { border-bottom: 1px solid var(--line); }
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -673,8 +721,30 @@
     <button type="button" class="pab-toggle" id="calcPfToggle">직접 입력으로 전환</button>
   </div>
 
+  <!-- v39: 내 포트폴리오 자동 연동 시 계산 결과 요약을 화면 최상단에 바로 -->
+  <section class="c39s" id="v39CalcSummary" aria-label="내 포트폴리오 계산 결과 요약" hidden>
+    <p class="c39s-k">내 배당 <b>월 실수령액</b> <em>(세후·건보 후)</em></p>
+    <p class="c39s-big num"><span id="c39sNetMonthly">—</span><span class="u">원</span></p>
+    <p class="c39s-sub" id="c39sNetYearly">연 실수령 —</p>
+    <div class="c39s-grid">
+      <div class="c39s-cell">
+        <span class="c39s-ck">추가 종합소득세 (연)</span>
+        <b class="num" id="c39sAddTax">—</b>
+        <small id="c39sAddTaxSub">—</small>
+      </div>
+      <div class="c39s-cell">
+        <span class="c39s-ck">추가 건보료 (연)</span>
+        <b class="num" id="c39sNhis">—</b>
+        <small id="c39sNhisSub">—</small>
+      </div>
+    </div>
+    <p class="c39s-note">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 입력 기준 · 아래 [연봉 · 배당 입력값 직접 바꾸기]에서 직접 고칠 수 있어요</p>
+  </section>
+
   <div class="grid-2">
-    <section class="card" aria-label="입력">
+    <details class="c39s-fold" id="v39InputFold" open>
+      <summary><span>연봉 · 배당 입력값 직접 바꾸기</span><span class="c39s-foldhint">자동 연동 중 · 누르면 펼침</span></summary>
+      <section class="card" aria-label="입력">
       <h2 class="card-title">
         <span>① 내 조건 입력</span>
         <span id="typePill" class="type-pill">직장가입자</span>
@@ -775,6 +845,7 @@
         <p class="hint" id="typeHint">연봉 &gt; 0 → 직장가입자 보수외소득 기준 (금융소득 2,000만 원 초과분에 건보료)</p>
       </div>
     </section>
+    </details>
 
     <section class="card" aria-label="계산 결과">
       <h2 class="card-title">
@@ -1525,7 +1596,7 @@
   }
 
   /* 결과 공유 카드 (Canvas PNG) */
-  var shareFont = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
+  var shareFont = '"Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif';
   function fitCanvasFont(ctx, text, maxW, weight, size, minSize) {
     var s = size;
     var min = minSize || 14;
@@ -1706,7 +1777,7 @@
       };
       img.onload = function () { finish(true); };
       img.onerror = function () { finish(false); };
-      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=38";
+      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=39";
       if (img.complete) finish(img.naturalWidth > 0);
       setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 1500);
     });
@@ -2246,6 +2317,39 @@
     return (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만 원";
   }
 
+  /* v39: 최상단 결과 요약(실수령액 · 추가 종소세 · 추가 건보료) — render()가 계산한 r 값을 그대로 표시 */
+  function syncV39CalcSummary(r) {
+    var box = document.getElementById("v39CalcSummary");
+    if (!box) return;
+    var show = document.body.classList.contains("rl-calc-auto");
+    box.hidden = !show;
+    if (!show || !r) return;
+    function setT(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
+    setT("c39sNetMonthly", Math.round(Number(r.netMonth) || 0).toLocaleString("ko-KR"));
+    setT("c39sNetYearly", "연 실수령 " + fmt(r.netYear));
+    setT("c39sAddTax", r.addTax <= 0 ? "없음" : fmt(r.addTax));
+    setT("c39sAddTaxSub", r.addTax <= 0 ? "추가 납부 없음" : ("월 약 " + fmt(r.addTax / 12)));
+    setT("c39sNhis", r.nhis <= 0 ? "없음" : fmt(r.nhis));
+    setT("c39sNhisSub", r.nhis <= 0 ? "추가 건보료 0원" : ("월 " + fmt(r.nhis / 12)));
+    var aEl = document.getElementById("c39sAddTax");
+    if (aEl) aEl.className = "num " + (r.addTax <= 0 ? "good" : "bad");
+    var nEl = document.getElementById("c39sNhis");
+    if (nEl) nEl.className = "num " + (r.nhis <= 0 ? "good" : "bad");
+  }
+
+  /* v39: 자동 연동 상태면 요약 카드 표시 + 입력칸 접힘, 직접 입력이면 입력칸 펼침 */
+  function setCalcAutoUI(on) {
+    document.body.classList.toggle("rl-calc-auto", !!on);
+    var fold = document.getElementById("v39InputFold");
+    if (fold) fold.open = !on;
+    var box = document.getElementById("v39CalcSummary");
+    if (box && !on) box.hidden = true;
+    if (on) {
+      var manualHint = document.querySelector(".c39s-foldhint");
+      if (manualHint) manualHint.textContent = "자동 연동 중 · 누르면 펼침";
+    }
+  }
+
   function renderCalcPfBadge(linked, info) {
     var badge = document.getElementById("calcPfBadge");
     var msg = document.getElementById("calcPfBadgeMsg");
@@ -2273,13 +2377,14 @@
   }
 
   function applyPortfolioAutoLink() {
-    if (queryFromParam()) return false; // ?from=... 로 넘어온 경우는 기존 배너·연동 로직이 처리
-    if (isCalcManual()) { renderCalcPfBadge(false, null); return false; }
+    if (queryFromParam()) { setCalcAutoUI(false); return false; } // ?from=... 로 넘어온 경우는 기존 배너·연동 로직이 처리
+    if (isCalcManual()) { renderCalcPfBadge(false, null); setCalcAutoUI(false); return false; }
     var pf = readPortfolioForCalc();
-    if (!pf) { renderCalcPfBadge(false, null); return false; }
+    if (!pf) { renderCalcPfBadge(false, null); setCalcAutoUI(false); return false; }
     var divMan = pf.divMan;
     if (!isFinite(divMan) || divMan < 0 || divMan > 50000 || (!pf.hasGeneralBefore && divMan <= 0)) {
       renderCalcPfBadge(false, null);
+      setCalcAutoUI(false);
       return false;
     }
     // 단일 금액 연동이므로 배당 유형은 '이자·국내ETF 등(가산 없음)'으로 맞춤
@@ -2297,6 +2402,7 @@
       hasTaxFree: !!(pf.hasGeneralBefore && pf.taxFreeNames.length > 0)
     };
     renderCalcPfBadge(true, window.__rlPortfolioAuto);
+    setCalcAutoUI(true);
     return true;
   }
 
@@ -2478,6 +2584,7 @@
     nhisEl.textContent = r.nhis <= 0 ? "없음" : fmt(r.nhis);
     nhisEl.className = r.nhis <= 0 ? "kpi-v good" : "kpi-v bad";
     document.getElementById("nhisMonthly").textContent = r.nhis <= 0 ? "추가 건보료 0원" : ("월 " + fmt(r.nhis / 12));
+    syncV39CalcSummary(r);
 
     var denom = div > 0 ? div : 1;
     document.getElementById("segNet").style.width = (div > 0 ? (r.netYear / denom * 100) : 100).toFixed(1) + "%";
@@ -2672,6 +2779,7 @@
     } else {
       setCalcManual();
       renderCalcPfBadge(false, null);
+      setCalcAutoUI(false);
       try { divInput.focus(); } catch (e) {}
     }
     render();
@@ -2790,9 +2898,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="./range-guard.js?v=38"></script>
-<script src="./pwa-banner.js?v=38" defer></script>
-<script src="./nav-drawer.js?v=38" defer></script>
+<script src="./range-guard.js?v=39"></script>
+<script src="./pwa-banner.js?v=39" defer></script>
+<script src="./nav-drawer.js?v=39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

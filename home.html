@@ -15,6 +15,8 @@
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <meta name="description" content="로냥랩 배당 연구소 홈. 배당소득세·건보료 계산기, 인기 배당 ETF 랭킹, 배당 캘린더, 목표 월배당 설계기, 계좌 배분 최적화, 내 포트폴리오까지 무료로 한곳에서. 오늘의 USD/KRW 환율과 인기 배당 ETF TOP 3 배당수익률을 바로 확인하세요." />
 <meta name="keywords" content="배당소득세, 배당소득세 계산기, 로냥랩 배당 연구소, 배당 ETF 랭킹, SCHD JEPI JEPQ, 배당수익률 순위, 배당금 세금 계산기, 금융소득 2000만원, 건강보험료, 배당 ETF, 절세 계좌, 배당 캘린더" />
 <meta name="robots" content="index, follow" />
@@ -34,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -79,7 +81,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -698,9 +700,188 @@
   ]
 }
 </script>
+<style>
+  /* ================= v39: 홈 — 토스·도미노급 초심플 (웜톤 유지) ================= */
+  .v39 {
+    --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #7a6b5d; --v-faint: #a99a8b;
+    --v-line: #ece3d4; --v-accent: #9b4f2b; --v-accent-ink: #8a4423; --v-accent-soft: #f7ece0;
+    --v-soft: #f6efe4; --v-bar: #eee4d3; --v-track: #ece1cf; --v-good: #3c7a55;
+  }
+  @media (prefers-color-scheme: dark) {
+    .v39 {
+      --v-card: #26201c; --v-ink: #f3ece2; --v-muted: #b2a599; --v-faint: #9d9084;
+      --v-line: #3e342d; --v-accent: #e59162; --v-accent-ink: #e59162; --v-accent-soft: #3f2b20;
+      --v-soft: #312924; --v-bar: #3e342d; --v-track: #3e342d; --v-good: #7db38c;
+    }
+  }
+  .wrap.v39 { padding: 0 0 22px; }
+  .v39 .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  .v39 a { -webkit-tap-highlight-color: transparent; }
+
+  /* 샘플 체험 배너 */
+  .v39-demo {
+    margin: 10px 20px 0; display: flex; align-items: center; gap: 8px;
+    padding: 9px 12px; border-radius: 14px; background: var(--v-accent-soft); color: var(--v-accent-ink);
+    font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em;
+  }
+  .v39-demo[hidden] { display: none; }
+  .v39-demo .dm-txt { flex: 1 1 auto; min-width: 0; }
+  .v39-demo a { color: inherit; font-weight: 800; text-decoration: underline; white-space: nowrap; }
+  .v39-demo button {
+    flex: 0 0 auto; border: 0; background: var(--v-card); color: var(--v-accent-ink);
+    font: inherit; font-size: 11.5px; font-weight: 800; padding: 5px 9px; border-radius: 999px; cursor: pointer;
+  }
+
+  /* 히어로 */
+  .h39 { padding: 16px 20px 0; }
+  .h39-k { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; }
+  .h39-k em { font-style: normal; color: var(--v-faint); font-weight: 600; }
+  .h39-big {
+    margin: 2px 0 0; font-size: 42px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
+    color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .h39-big .u { font-size: 28px; font-weight: 800; margin-left: 3px; letter-spacing: -0.03em; }
+  @media (max-width: 359px) { .h39-big { font-size: 36px; } .h39-big .u { font-size: 24px; } }
+  .h39-goal {
+    display: flex; align-items: center; gap: 8px; width: 100%; margin: 8px 0 0; padding: 0;
+    border: 0; background: none; text-align: left; font: inherit; cursor: pointer; color: var(--v-muted);
+  }
+  .h39-meta { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
+  .h39-meta b { color: var(--v-ink); font-weight: 700; }
+  .h39-meta b.ac { color: var(--v-accent-ink); font-weight: 800; }
+  .h39-caret { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--v-faint); white-space: nowrap; }
+  .h39-bar { height: 4px; border-radius: 99px; background: var(--v-bar); overflow: hidden; margin-top: 10px; }
+  .h39-bar i { display: block; height: 100%; border-radius: 99px; background: var(--v-accent); transition: width .25s ease; }
+  .h39-foot { margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
+  .h39-foot b { color: var(--v-ink); font-weight: 700; }
+  .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: 0 1px 2px rgba(42,33,25,.05); }
+  .h39-edit[hidden] { display: none; }
+  .h39-edit label { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted); }
+  .h39-edit-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+  .h39-edit-row input {
+    flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px; border-radius: 12px;
+    border: 1px solid var(--v-line); background: var(--bg); font: inherit; font-size: 15px;
+    font-weight: 700; color: var(--v-ink);
+  }
+  .h39-edit-row .unit { font-size: 13px; font-weight: 600; color: var(--v-muted); }
+  .h39-save {
+    height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--v-accent);
+    color: #fffdfa; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { .h39-save { color: #1c1714; } }
+  .h39-edit-msg { margin: 6px 0 0; font-size: 11.5px; font-weight: 600; color: var(--bad); }
+  .h39-edit-msg:empty { display: none; }
+  .h39-tabs { display: flex; gap: 6px; }
+  .h39-tab {
+    flex: 1 1 0; min-width: 0; height: 34px; padding: 0 4px; border-radius: 999px;
+    border: 1px solid var(--v-line); background: var(--bg); color: var(--v-muted);
+    font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer;
+    white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-bg); font-weight: 800; }
+  @media (prefers-color-scheme: dark) { .h39-tab.on { color: #1c1714; } }
+  .h39-tabs + label { margin-top: 10px; }
+  .h39-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .h39-presets[hidden] { display: none; }
+  .h39-preset {
+    height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--v-line);
+    background: var(--v-card); color: var(--v-muted); font: inherit; font-size: 11.5px; font-weight: 700;
+    letter-spacing: -0.02em; cursor: pointer;
+  }
+  .h39-hint { margin: 6px 0 0; font-size: 11px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; word-break: keep-all; }
+
+  /* 첫 방문 온보딩 카드 */
+  .ob39 {
+    margin-top: 2px; padding: 22px 20px 14px; border-radius: 24px;
+    background: var(--v-card); box-shadow: 0 1px 3px rgba(42,33,25,.05);
+  }
+  .ob39-badge {
+    display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+    background: var(--v-accent-soft); color: var(--v-accent-ink); font-size: 11.5px; font-weight: 800;
+  }
+  .ob39-title { margin: 10px 0 0; font-size: 24px; font-weight: 800; line-height: 1.32; letter-spacing: -0.04em; }
+  .ob39-sub { margin: 8px 0 0; font-size: 13px; color: var(--v-muted); line-height: 1.55; word-break: keep-all; }
+  .ob39-cta {
+    display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; margin-top: 16px;
+    border-radius: 999px; background: var(--v-accent); color: #fffdfa; font-size: 15px; font-weight: 800;
+    text-decoration: none; letter-spacing: -0.02em; box-shadow: 0 8px 18px rgba(155,79,43,.24);
+  }
+  @media (prefers-color-scheme: dark) { .ob39-cta { color: #1c1714; box-shadow: none; } }
+  .ob39-cta:active { filter: brightness(.96); }
+  .ob39-cta svg { width: 18px; height: 18px; }
+  .ob39-demo {
+    display: block; width: 100%; margin-top: 6px; padding: 10px; border: 0; background: none;
+    font: inherit; font-size: 12.5px; font-weight: 700; color: var(--v-muted); text-decoration: underline; cursor: pointer;
+  }
+
+  /* 퀵 아이콘 5개 */
+  .q39 { display: grid; grid-template-columns: repeat(5, 1fr); padding: 24px 12px 0; }
+  .q39 a {
+    display: flex; flex-direction: column; align-items: center; gap: 7px;
+    font-size: 12.5px; font-weight: 600; color: var(--v-ink); text-decoration: none; letter-spacing: -0.02em;
+  }
+  .q39 a:active .q39-ic { transform: scale(.94); }
+  .q39-ic {
+    width: 46px; height: 46px; border-radius: 16px; background: var(--v-soft);
+    display: grid; place-items: center; color: var(--v-accent); transition: transform .12s ease;
+  }
+  .q39-ic svg { width: 22px; height: 22px; display: block; }
+
+  /* 섹션 헤더 */
+  .s39-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .s39-h h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+  .s39-all { font-size: 12px; font-weight: 700; color: var(--v-muted); text-decoration: none; white-space: nowrap; }
+  .s39-all:active { opacity: .7; }
+
+  /* 이번 주 배당 */
+  .wk39 { padding: 28px 20px 0; }
+  .wk39[hidden] { display: none; }
+  .wk39 ul { list-style: none; margin: 4px 0 0; padding: 0; }
+  .wk39 li {
+    display: flex; align-items: flex-start; min-height: 56px; padding: 11px 0 0;
+    border-bottom: 1px solid var(--v-line);
+  }
+  .wk39 li:last-child { border-bottom: 0; }
+  .wd39 { flex: none; width: 52px; display: flex; flex-direction: column; }
+  .wd39 b { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .wd39 em { font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 15px; color: var(--v-accent); margin-top: 2px; }
+  .wn39 { flex: 1 1 auto; min-width: 0; padding-right: 8px; display: flex; flex-direction: column; }
+  .wn39 b { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wn39 small { font-size: 11.5px; font-weight: 500; color: var(--v-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wa39 {
+    flex: none; display: flex; flex-direction: column; align-items: flex-end;
+    font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .wa39 small { font-size: 10.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.01em; }
+  .wk39-note { margin: 8px 0 0; font-size: 10.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; word-break: keep-all; }
+  .wk39-empty { padding: 14px 0; font-size: 13px; color: var(--v-muted); }
+  .wk39-empty a { color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
+
+  /* 월별 배당 미니 차트 */
+  .mc39 {
+    margin: 24px 20px 0; background: var(--v-card); border-radius: 24px;
+    padding: 18px 18px 12px; box-shadow: 0 1px 3px rgba(42,33,25,.05);
+  }
+  .mc39[hidden] { display: none; }
+  .mc39-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .mc39-h h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; }
+  .mc39-h span { font-size: 11.5px; font-weight: 500; color: var(--v-faint); white-space: nowrap; }
+  .mc39-chart { margin-top: 12px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; }
+  .mc39 .bcol { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+  .mc39 .val { height: 17px; font-size: 10.5px; font-weight: 800; color: var(--v-accent); line-height: 17px; letter-spacing: -0.02em; white-space: nowrap; }
+  .mc39 .bar { display: block; width: 100%; max-width: 22px; border-radius: 4px; background: var(--v-track); }
+  .mc39 .bcol.now .bar { background: var(--v-accent); }
+  .mc39 .mo { height: 18px; line-height: 18px; font-size: 10.5px; font-weight: 500; color: var(--v-faint); font-variant-numeric: tabular-nums; }
+  .mc39 .bcol.now .mo { color: var(--v-accent); font-weight: 800; }
+  .mc39-foot { margin: 8px 0 0; font-size: 10.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; }
+</style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap v39">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="/" aria-current="page">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
@@ -714,340 +895,101 @@
     <a href="./fire.html">파이어</a>
   </nav>
 
-  <!-- ① 히어로 (간결) -->
-  <section class="hero" aria-label="로냥랩 배당 연구소">
-    <div class="hero-top">
-      <img class="hero-avatar" src="./icons/ronyangi-logo-96.png" alt="로냥이" width="40" height="40" />
-      <div>
-        <div class="hero-kicker">로냥랩 배당 연구소</div>
-        <h1>배당소득세·건보료 계산기</h1>
-      </div>
-    </div>
-    <p class="hero-sub">오늘 환율부터 다가오는 배당·내 실수령 한도까지 무료로 한눈에.</p>
-    <!-- v35: NEW 업데이트 소식 띠 (누르면 하단 공지·업데이트로 이동) -->
-    <a class="news-strip" id="rlNewsStrip" href="#rl-updates" aria-label="최신 업데이트 소식 — 공지·업데이트로 이동">
-      <span class="news-badge" aria-hidden="true">NEW</span>
-      <span class="news-txt"><b>v38</b> · 전 탭 포트폴리오 자동 연동 · 종목 비중 표시</span>
-      <span class="news-arrow" aria-hidden="true">→</span>
-    </a>
-    <div class="hero-cta">
-      <a class="btn primary" href="./">배당·세금 계산하기 →</a>
-      <a class="btn ghost" href="./ranking.html">ETF 랭킹 보기 →</a>
-    </div>
-  </section>
+  <h1 class="sr-only">로냥랩 배당 연구소 — 이번 달 배당·세금 한눈에</h1>
 
-  <!-- v32: 체험 중 인라인 배너 (샘플 체험 중일 때만) -->
-  <div class="demo-banner" id="demoBanner" role="status" hidden>
-    <span class="demo-txt"><b>체험 중이에요</b></span>
-    <span class="demo-dot" aria-hidden="true">·</span>
-    <a class="demo-link" href="./portfolio.html">내 종목 넣기 →</a>
-    <span class="demo-sep" aria-hidden="true">|</span>
-    <button type="button" class="demo-end" id="demoEndBtn">체험 끝내기</button>
+  <!-- 샘플 체험 중 배너 (v32 기능 유지 · 얇게) -->
+  <div class="v39-demo" id="demoBanner" role="status" hidden>
+    <span class="dm-txt">샘플 포트폴리오 체험 중이에요</span>
+    <a href="./portfolio.html">내 종목 넣기 →</a>
+    <button type="button" id="demoEndBtn">체험 끝내기</button>
   </div>
 
-  <!-- v32: 상황별 3가지 시작 버튼 (첫 방문자에게만 펼쳐 표시) -->
-  <section class="qs" id="quickStart" aria-label="상황별 시작">
-    <div class="qs-head">
-      <h2>어디서부터 해볼까요?</h2>
-      <span>내 상황에 맞게 시작</span>
-    </div>
-    <div class="qs-list">
-      <a class="qs-card" href="./portfolio.html">
-        <span class="qs-num" aria-hidden="true">①</span>
-        <span class="qs-txt">
-          <span class="qs-title">보유 종목 있어요</span>
-          <span class="qs-desc">한 번 입력하면 세금·달력·한도 자동</span>
-        </span>
-        <span class="qs-cta">내 포트폴리오 →</span>
-      </a>
-      <a class="qs-card" href="./">
-        <span class="qs-num" aria-hidden="true">②</span>
-        <span class="qs-txt">
-          <span class="qs-title">세금·건보료만 궁금해요</span>
-          <span class="qs-desc">종목 없이 연봉·배당액만 바로 계산</span>
-        </span>
-        <span class="qs-cta">배당·세금 계산기 →</span>
-      </a>
-      <a class="qs-card" href="./ranking.html">
-        <span class="qs-num" aria-hidden="true">③</span>
-        <span class="qs-txt">
-          <span class="qs-title">종목부터 찾는 중이에요</span>
-          <span class="qs-desc">대표 배당 ETF 20종 수익률 비교</span>
-        </span>
-        <span class="qs-cta">인기 ETF 랭킹 →</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- v32: 단골용 컴팩트 바로가기 (접힌 상태로만 노출) -->
-  <details class="qs-fold" id="quickStartFold" hidden>
-    <summary><b>상황별 바로가기</b> 보유 종목 · 세금·건보료 · ETF 랭킹 <span class="qs-fold-arrow" aria-hidden="true">▾</span></summary>
-    <div class="qs-fold-list">
-      <a href="./portfolio.html"><span>①</span><span>보유 종목 있어요</span><b>내 포트폴리오 →</b></a>
-      <a href="./"><span>②</span><span>세금·건보료만 궁금해요</span><b>배당·세금 계산기 →</b></a>
-      <a href="./ranking.html"><span>③</span><span>종목부터 찾는 중이에요</span><b>인기 ETF 랭킹 →</b></a>
-    </div>
-  </details>
-
-  <!-- ② 오늘의 대시보드: 예상 배당 일정 · 이번 달 실수령 · 실수령 한도 트래커 -->
-  <section class="dash" id="dashSection" aria-label="오늘의 배당 대시보드">
-    <div class="dash-head" id="dashHead">
-      <h2 class="dash-title">오늘의 대시보드</h2>
-      <span class="fx-inline" aria-label="오늘의 USD/KRW 환율"><span>USD/KRW</span> <b class="num" id="fxVal">—</b> <span class="fx-m" id="fxMeta">불러오는 중</span></span>
-    </div>
-
-    <!-- v32: 첫 방문 시작 카드 (첫 방문자에게만, 빈 0원·0.0% 카드 대신) -->
-    <div class="start-card" id="firstStartCard" hidden>
-      <div class="start-kicker">처음 오셨나요?</div>
-      <h3 class="start-title">1분 만에 내 배당 한눈에 보기</h3>
-      <p class="start-sub">보유 종목·수량만 넣으면 이번 달 예상 배당과 세금·한도까지 자동으로 계산돼요.</p>
-      <div class="start-actions">
-        <button type="button" class="btn primary" id="demoStartBtn">샘플로 3초 체험하기</button>
-        <a class="btn ghost" href="./portfolio.html">내 종목 넣기 →</a>
-      </div>
-      <p class="start-note">SCHD 100 · JEPI 50 · O 30 샘플 · 환율 1,350원 기준 예시</p>
-    </div>
-
-    <!-- ②-1 이번 주·이번 달 예상 배당 일정 (누르면 배당 캘린더) -->
-    <a class="dc dc-sched" id="schedCard" href="./calendar.html" aria-label="이번 주·이번 달 예상 배당 일정 — 배당 캘린더로 이동">
-      <div class="dc-head">
-        <span class="dc-title" id="schedTitle"><span aria-hidden="true">📅</span> 이번 주·이번 달 예상 배당</span>
-        <span class="dc-more">캘린더 →</span>
-      </div>
-      <div class="sched-list" id="schedList"><div class="sched-empty">예상 배당 일정을 불러오는 중…</div></div>
-      <div class="sched-badge" id="schedBadge">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</div>
-    </a>
-
-    <div class="dash-2" id="dashCards">
-      <!-- ②-2 이번 달 실수령 배당 (배당 기록장) -->
-      <div class="dc" id="divNowCard" aria-label="이번 달 실수령 배당">
-        <div class="dc-head">
-          <span class="dc-title" id="dnTitle">이번 달 실수령</span>
-          <span class="dc-more" id="dnMonthTag">—</span>
+  <!-- ① 히어로: 저장된 포트폴리오가 있으면 큰 숫자 / 첫 방문이면 온보딩 카드 -->
+  <section class="h39" aria-label="이번 달 실수령 배당">
+    <div id="heroSaved" hidden>
+      <p class="h39-k" id="heroLabel">이번 달 실수령 배당 <em>(세후)</em></p>
+      <p class="h39-big num"><span id="heroAmount">0</span><span class="u">원</span></p>
+      <button type="button" class="h39-goal" id="heroGoalBtn" aria-controls="heroGoalEdit" aria-expanded="false" aria-label="올해 배당 목표 설정">
+        <span class="h39-meta" id="heroMeta">올해 예상 0원 · 목표 1,200만 원의 0%</span>
+        <span class="h39-caret">목표 설정</span>
+      </button>
+      <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
+      <p class="h39-foot" id="heroFoot">2,000만 문턱(세전·일반계좌)까지 — 남음</p>
+      <div class="h39-edit" id="heroGoalEdit" hidden>
+        <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류">
+          <button type="button" class="h39-tab on" role="tab" data-goal-type="dividend" aria-selected="true">연 배당 목표</button>
+          <button type="button" class="h39-tab" role="tab" data-goal-type="asset" aria-selected="false">투자 자산 목표</button>
+          <button type="button" class="h39-tab" role="tab" data-goal-type="taxfree" aria-selected="false">절세계좌 납입</button>
         </div>
-        <div class="dc-num hi num" id="dnAmount">—</div>
-        <div class="dc-sub" id="dnSub">배당 기록장을 불러오는 중…</div>
-        <a class="dc-link" href="./portfolio.html?tab=ledger">배당 기록장 →</a>
-      </div>
-
-      <!-- ②-3 실수령 한도 트래커 (일반계좌 배당만 합산 · 기록 없으면 포트폴리오 예상치 기준) -->
-      <div class="dc dc-limit" id="limitCard" aria-label="실수령 한도 트래커">
-        <div class="dc-head">
-          <span class="dc-title">실수령 한도 트래커</span>
-        </div>
-        <div class="dc-basis-row">
-          <span class="basis-pill is-actual" id="homeLimitBasis">실수령 기준</span>
-          <span class="seg-mini" role="group" aria-label="가입 유형 선택">
-            <button type="button" data-insured="employee" aria-pressed="true">직장</button>
-            <button type="button" data-insured="regional" aria-pressed="false">지역</button>
-          </span>
-        </div>
-        <div class="dc-num num" id="homeLimitPct">0.0%</div>
-        <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="homeLimitFill"></div></div>
-        <div class="dc-sub" id="homeLimitSub">남은 안전 한도 —</div>
-        <div class="dc-note" id="homeLimitNote" hidden></div>
-        <div class="dc-links">
-          <a class="dc-link" id="homeLimitInputLink" href="./portfolio.html?tab=ledger">내 포트폴리오에서 입력 →</a>
-          <a class="dc-link secondary" id="homeLimitOtherLink" href="./portfolio.html?tab=ledger">기타 금융소득 추가 →</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- v38: 🎯 올해 배당 목표 카드 (기록 있으면 실수령 누적 · 없으면 포트폴리오 예상 연 배당 기준) -->
-    <div class="goal-card-box" id="agCard" aria-label="올해 배당 목표">
-      <div class="goal-head">
-        <span class="goal-title"><span aria-hidden="true">🎯</span> 올해 배당 목표</span>
-        <span class="goal-head-right">
-          <span class="goal-basis" id="agBasis">예상</span>
-          <button type="button" class="goal-edit-btn" id="agEditBtn">목표 설정</button>
-        </span>
-      </div>
-      <div class="goal-now-row">
-        <span class="goal-now num" id="agNow">0만 원</span>
-        <span class="goal-sep" aria-hidden="true">/</span>
-        <span class="goal-target num" id="agTarget">1,200만 원</span>
-        <span class="goal-pct num" id="agPct">0%</span>
-      </div>
-      <div class="goal-bar" aria-hidden="true"><div class="goal-fill" id="agFill"></div></div>
-      <p class="goal-hint" id="agHint">월 배당 목표 달성까지 매달 약 0만 원씩!</p>
-      <div class="goal-edit-row" id="agEditRow" hidden>
-        <label for="agAnnualInput">올해 배당 목표 (연 배당, 세후 기준)</label>
-        <div class="goal-edit-line">
-          <input id="agAnnualInput" type="number" min="0" max="100000" step="50" inputmode="numeric" placeholder="예: 1200" />
+        <label for="heroGoalInput" id="heroGoalLabel">올해 연 배당 목표 (세후)</label>
+        <div class="h39-edit-row">
+          <input id="heroGoalInput" type="number" min="0" max="100000" step="50" inputmode="numeric" placeholder="예: 1200" />
           <span class="unit">만 원</span>
-          <button type="button" class="goal-save-btn" id="agSaveBtn">저장</button>
+          <button type="button" class="h39-save" id="heroGoalSave">저장</button>
         </div>
-        <p class="goal-edit-msg" id="agEditMsg" role="status"></p>
+        <div class="h39-presets" id="heroGoalPresets" hidden>
+          <button type="button" class="h39-preset" data-preset="600">연금저축 600</button>
+          <button type="button" class="h39-preset" data-preset="900">연금+IRP 900</button>
+          <button type="button" class="h39-preset" data-preset="2000">ISA 2,000</button>
+        </div>
+        <p class="h39-hint" id="heroGoalHint">올해 받은(또는 예상) 세후 배당과 비교해요</p>
+        <p class="h39-edit-msg" id="heroGoalMsg" role="status"></p>
       </div>
-      <p class="goal-note">내가 세운 올해 목표 달성률 · 2,000만 원 종합과세 문턱을 감시하는 <b>실수령 한도 트래커</b>와는 별개예요</p>
     </div>
 
-    <!-- ②-4 한도의 80% 이상일 때만 보이는 얇은 인라인 경고 배너 (팝업 없음) -->
-    <div class="dc-warn" id="homeLimitWarn" role="status" hidden></div>
+    <div id="heroOnboard" hidden>
+      <div class="ob39">
+        <span class="ob39-badge">종목 1개면 충분해요</span>
+        <p class="ob39-title">종목 1개만 넣으면<br>이번 달 배당·세금이 한눈에</p>
+        <p class="ob39-sub">보유 종목과 수량을 등록하면 이번 달 배당, 올해 목표, 2,000만 원 세금 문턱, 월별 배당 캘린더가 자동으로 채워져요.</p>
+        <a class="ob39-cta" href="./portfolio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>내 종목 등록하기</a>
+        <button type="button" class="ob39-demo" id="demoStartBtn">샘플로 체험하기</button>
+      </div>
+    </div>
+  </section>
 
-    <!-- v32: 실수령 기준 + 포트폴리오 일반계좌 예상 기준 80% 이상일 때 연말 예상 예고 배너 -->
-    <div class="dc-forecast" id="homeLimitForecast" role="status" hidden></div>
-
-    <p class="dash-note" id="dashNote">한도 합산은 <b>일반계좌 배당(세전)만</b> · ISA·연금저축·IRP 제외 · 올해 기록이 없으면 <b>내 포트폴리오 예상 배당</b> 기준</p>
-
-    <!-- ②-5 첫 방문: 내 포트폴리오 입력 안내 (저장된 포트폴리오가 없을 때만) -->
-    <a class="ob-bar" id="onboardCard" href="./portfolio.html" aria-label="내 포트폴리오 입력 안내" hidden>
-      <span class="ob-ico" aria-hidden="true">💼</span>
-      <span class="ob-txt">내 포트폴리오를 넣으면 예상 배당이 자동으로<small>종목·수량 한 번 입력 · 세금·캘린더·백테스트까지 연동</small></span>
-      <span class="ob-go">입력하기 →</span>
+  <!-- ② 퀵 아이콘 5개 (로냥랩 오리지널 라인 아이콘 — %·¥ 없음) -->
+  <nav class="q39" aria-label="빠른 메뉴">
+    <a href="./">
+      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.3 4.5 5.2v6.8c0 5.7 7.5 9.5 7.5 9.5z"/><path d="m9 11.8 2.1 2.1 4-4.2"/></svg></span>
+      세금
     </a>
+    <a href="./portfolio.html#ledger">
+      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.2" width="18" height="13" rx="3"/><path d="M3 9.8V6.6A2.2 2.2 0 0 1 5.2 4.4h10.6"/><path d="M20.4 12h-3.2a2 2 0 0 0 0 4h3.2"/></svg></span>
+      배당
+    </a>
+    <a href="./calendar.html">
+      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.8" width="17" height="15.8" rx="2.8"/><path d="M8 2.8v4"/><path d="M16 2.8v4"/><path d="M3.5 9.6h17"/><path d="M8 13.4h2.2"/><path d="M13.8 13.4H16"/></svg></span>
+      캘린더
+    </a>
+    <a href="./portfolio.html#weight">
+      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 3.3a8.8 8.8 0 1 0 9.5 9.5h-9.5z"/><path d="M14.6 3.8a8.8 8.8 0 0 1 5.6 5.6h-5.6z"/></svg></span>
+      비중
+    </a>
+    <a href="./fire.html">
+      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2c3.6 0 6.4-2.7 6.4-6.2 0-3.3-2.6-5-4-8.2-.5-1.1-.8-2.3-.9-3.5-2.4 1.5-4.5 4-4.5 6.6 0 1 .3 1.8.8 2.5-1.4-.3-2.4-1.4-2.9-2.8-1 1.5-1.3 3-1.3 4.8 0 4 2.9 6.8 6.4 6.8z"/></svg></span>
+      파이어
+    </a>
+  </nav>
+
+  <!-- ③ 이번 주 배당 (박스 없는 얇은 선 리스트 · 최대 3줄) -->
+  <section class="wk39" id="weekSec" aria-label="이번 주 배당" hidden>
+    <div class="s39-h">
+      <h2 id="weekTitle">이번 주 배당</h2>
+      <a class="s39-all" href="./calendar.html">전체 →</a>
+    </div>
+    <ul id="weekList"></ul>
+    <p class="wk39-note" id="weekNote">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</p>
   </section>
 
-  <!-- ②-6 내 포트폴리오 요약 바 (저장된 포트폴리오가 있을 때만) -->
-  <section class="pf" id="pfBox" aria-label="내 포트폴리오 요약" hidden></section>
-
-  <!-- ③ 인기 배당 ETF TOP 3 -->
-  <section class="sec" aria-label="인기 배당 ETF TOP 3">
-    <div class="sec-head">
-      <h2>인기 배당 ETF TOP 3</h2>
-      <a class="sec-more" href="./ranking.html">전체 랭킹 →</a>
+  <!-- ④ 월별 배당 미니 막대 차트 -->
+  <section class="mc39" id="monthCard" aria-label="월별 배당" hidden>
+    <div class="mc39-h">
+      <h3>월별 배당</h3>
+      <span id="mcSub">2026년 · 예상 (세후) · 만 원</span>
     </div>
-    <div class="top3" id="top3"><a class="t3" href="./ranking.html" data-sym="SCHD" aria-label="SCHD 랭킹에서 보기"><div class="t3-top"><span class="t3-rank num">1</span><span class="t3-id"><span class="t3-tkr">SCHD</span><div class="t3-name">Schwab 미국 배당주 ETF</div></span><span class="t3-y"><div class="t3-yv num">3.06%</div><div class="t3-yl">연 배당수익률</div></span></div><div class="t3-bottom"><span class="t3-pay num">1억 투자 시 월 세후 <b>21.7만 원</b></span><span class="t3-tag">기준일 예시</span></div></a><a class="t3" href="./ranking.html" data-sym="JEPI" aria-label="JEPI 랭킹에서 보기"><div class="t3-top"><span class="t3-rank num">2</span><span class="t3-id"><span class="t3-tkr">JEPI</span><div class="t3-name">JPMorgan 미국 주식 커버드콜</div></span><span class="t3-y"><div class="t3-yv num">8.11%</div><div class="t3-yl">연 배당수익률</div></span></div><div class="t3-bottom"><span class="t3-pay num">1억 투자 시 월 세후 <b>57.4만 원</b></span><span class="t3-tag">기준일 예시</span></div></a><a class="t3" href="./ranking.html" data-sym="JEPQ" aria-label="JEPQ 랭킹에서 보기"><div class="t3-top"><span class="t3-rank num">3</span><span class="t3-id"><span class="t3-tkr">JEPQ</span><div class="t3-name">JPMorgan 나스닥 커버드콜</div></span><span class="t3-y"><div class="t3-yv num">12.70%</div><div class="t3-yl">연 배당수익률</div></span></div><div class="t3-bottom"><span class="t3-pay num">1억 투자 시 월 세후 <b>90.0만 원</b></span><span class="t3-tag">기준일 예시</span></div></a></div>
-    <p class="sec-note" id="top3Note">Yahoo Finance 최근 1년 실제 지급 배당(TTM) ÷ 현재가 · 미국 배당 15% 원천징수 반영 · 1억 원 투자 가정 · 기준일 2026-12-23 예시값(실시간 시세로 자동 갱신)</p>
-  </section>
-
-  <!-- ④ 도구 모음 (1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계) -->
-  <section class="sec" aria-label="도구 모음">
-    <div class="sec-head"><h2>도구 모음</h2></div>
-
-    <div class="tool-group">
-      <h3 class="tool-group-h">1. 내 자산</h3>
-      <div class="tools">
-        <a class="tool" href="./portfolio.html">
-          <span class="tool-ico" aria-hidden="true">💼</span>
-          <span class="tool-txt">
-            <span class="tool-t">내 포트폴리오</span>
-            <span class="tool-d">보유 종목 · 한도</span>
-          </span>
-        </a>
-        <a class="tool" href="./portfolio.html?tab=ledger">
-          <span class="tool-ico" aria-hidden="true">📒</span>
-          <span class="tool-txt">
-            <span class="tool-t">배당 기록장</span>
-            <span class="tool-d">받은 배당 기록</span>
-          </span>
-        </a>
-      </div>
-    </div>
-
-    <div class="tool-group">
-      <h3 class="tool-group-h">2. 세금·배당 확인</h3>
-      <div class="tools">
-        <a class="tool" href="./">
-          <span class="tool-ico" aria-hidden="true">🧾</span>
-          <span class="tool-txt">
-            <span class="tool-t">세금·건보료</span>
-            <span class="tool-d">2,000만 문턱·건보료</span>
-          </span>
-        </a>
-        <a class="tool" href="./calendar.html">
-          <span class="tool-ico" aria-hidden="true">📅</span>
-          <span class="tool-txt">
-            <span class="tool-t">배당 캘린더</span>
-            <span class="tool-d">월별 배당 일정</span>
-          </span>
-        </a>
-      </div>
-    </div>
-
-    <div class="tool-group">
-      <h3 class="tool-group-h">3. 종목·은퇴 설계</h3>
-      <div class="tools">
-        <a class="tool" href="./ranking.html">
-          <span class="tool-ico" aria-hidden="true">🏆</span>
-          <span class="tool-txt">
-            <span class="tool-t">ETF 랭킹</span>
-            <span class="tool-d">수익률 순위 20종</span>
-          </span>
-        </a>
-        <a class="tool" href="./compare.html">
-          <span class="tool-ico" aria-hidden="true">⚖️</span>
-          <span class="tool-txt">
-            <span class="tool-t">종목 비교</span>
-            <span class="tool-d">4종목 비교</span>
-          </span>
-        </a>
-        <a class="tool" href="./backtest.html">
-          <span class="tool-ico" aria-hidden="true">📈</span>
-          <span class="tool-txt">
-            <span class="tool-t">백테스트</span>
-            <span class="tool-d">과거 성과·복리</span>
-          </span>
-        </a>
-        <a class="tool" href="./allocate.html">
-          <span class="tool-ico" aria-hidden="true">📊</span>
-          <span class="tool-txt">
-            <span class="tool-t">계좌 배분</span>
-            <span class="tool-d">ISA·연금 절세 배분</span>
-          </span>
-        </a>
-        <a class="tool" href="./goal.html">
-          <span class="tool-ico" aria-hidden="true">🎯</span>
-          <span class="tool-txt">
-            <span class="tool-t">목표 월배당</span>
-            <span class="tool-d">목표까지 필요 시드</span>
-          </span>
-        </a>
-        <a class="tool" href="./fire.html">
-          <span class="tool-ico" aria-hidden="true">🔥</span>
-          <span class="tool-txt">
-            <span class="tool-t">파이어</span>
-            <span class="tool-d">은퇴 시점·필요 자산</span>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ⑥ 앱처럼 홈 화면에 추가 -->
-  <details class="pwa">
-    <summary>📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div class="pwa-body">
-      <p class="pwa-easy"><strong>가장 쉬운 방법: 하단 [더보기] → [앱처럼 홈 화면에 추가] 버튼 누르기</strong> <em>(안드로이드·아이폰 공통)</em></p>
-      <p>바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong>카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p>· <strong>크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p>· <strong>삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p>· <strong>사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <!-- v35: 공지 · 업데이트 / 네이버 카페 · 질문/요청 2칸 카드 (푸터 바로 위) -->
-  <section class="rl-info" aria-label="공지·업데이트와 네이버 카페 안내">
-    <div class="rl-info-card" id="rl-updates">
-      <div class="rl-info-head">
-        <h2><span aria-hidden="true">📢</span> 공지 · 업데이트</h2>
-        <a class="rl-info-more" href="./about.html#changelog">전체 업데이트 보기 →</a>
-      </div>
-      <ul class="rl-upd-list">
-        <li>
-          <span class="rl-upd-ver">v38</span>
-          <span class="rl-upd-text">전 탭 포트폴리오 자동 연동 · 종목 비중 표시</span>
-          <span class="rl-upd-date">2026-12-26</span>
-        </li>
-        <li>
-          <span class="rl-upd-ver">v37</span>
-          <span class="rl-upd-text">업비트식 하단 5탭 · 더보기 시트</span>
-          <span class="rl-upd-date">2026-12-25</span>
-        </li>
-        <li>
-          <span class="rl-upd-ver">v36</span>
-          <span class="rl-upd-text">전체 업데이트 직행 · 메뉴 카페 안내</span>
-          <span class="rl-upd-date">2026-12-25</span>
-        </li>
-      </ul>
-    </div>
-    <div class="rl-info-card rl-cafe-card">
-      <div class="rl-info-head">
-        <h2><span aria-hidden="true">💬</span> 네이버 카페 · 질문/요청</h2>
-      </div>
-      <p class="rl-cafe-desc">계산 질문, 새 기능 요청, 버그 제보는 네이버 카페에 편하게 남겨 주세요!</p>
-      <a class="rl-cafe-btn" href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener">카페 바로가기 →</a>
-    </div>
+    <div class="mc39-chart" id="homeChart" role="img" aria-label="1월부터 12월까지 월별 배당 막대 차트"></div>
+    <p class="mc39-foot" id="mcFoot">최근 1년 실제 지급 월 기준 예상치 · 세후</p>
   </section>
 
   <footer class="site-footer">
@@ -1059,11 +1001,11 @@
       <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
     </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-25</div>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-26</div>
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=38"></script>
+<script src="./rl-ledger.js?v=39"></script>
 <script>
 (function () {
   "use strict";
@@ -1073,51 +1015,104 @@
   var FX_API_URL = "https://api.frankfurter.dev/v1/latest?base=USD&symbols=KRW";
   var DEFAULT_FX = 1350;
   var TAX_RATE_USD = 0.15;
-  var INVEST_WON = 100000000; // 1억 원
-  var TOP3 = ["SCHD", "JEPI", "JEPQ"];
-  var NAMES = {
-    "SCHD": "Schwab 미국 배당주 ETF",
-    "JEPI": "JPMorgan 미국 주식 커버드콜",
-    "JEPQ": "JPMorgan 나스닥 커버드콜"
-  };
-  // 실시간 조회 실패 시에도 화면이 깨지지 않도록 넣어 둔 기준일 예시 (2026-12-24 조회)
-  var FALLBACK = {"asOf":"2026-12-24","rows":{"SCHD":{"y":3.0629,"r":28.9414,"d":1.057,"c":4,"p":34.51,"asOf":"2026-12-23","cur":"USD"},"JEPI":{"y":8.1064,"r":6.0487,"d":4.602,"c":12,"p":56.77,"asOf":"2026-12-23","cur":"USD"},"JEPQ":{"y":12.7022,"r":5.3064,"d":7.037,"c":12,"p":55.4,"asOf":"2026-12-23","cur":"USD"}}};
-
-  var data = {};
-  var fxState = { rate: DEFAULT_FX, source: "default", date: "" };
+  var TAX_RATE_KRW = 0.154;
+  var FIN_LIMIT = 20000000; // 금융소득 종합과세 2,000만 원 문턱
+  var GOAL_KEY = "rl_goal_annual_v1";
+  var GOAL_DEFAULT_MAN = 1200;
+  var GOAL_TYPE_KEY = "rl_goal_type_v1";
+  var GOAL_ASSET_KEY = "rl_goal_asset_v1";
+  var GOAL_TAXFREE_KEY = "rl_goal_taxfree_v1";
+  var GOAL_DEFAULT_ASSET_MAN = 20000;   // 2억 원
+  var GOAL_DEFAULT_TAXFREE_MAN = 900;   // 연금+IRP 900만 원
+  var VERSION = "v39";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  function fmtDate(tSec) {
-    var d = new Date(Number(tSec) * 1000);
-    var m = d.getUTCMonth() + 1, day = d.getUTCDate();
-    return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  function fmtDigits(n) {
+    var x = Math.round(Number(n) || 0);
+    if (!isFinite(x)) x = 0;
+    return x.toLocaleString("ko-KR");
   }
-  function fmtManWon(won) {
-    var man = Number(won) / 10000;
-    if (!isFinite(man)) return "—";
-    if (man >= 1000) return Math.round(man).toLocaleString("ko-KR") + "만 원";
-    return (Math.round(man * 10) / 10).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "만 원";
-  }
-  function fmtWonShort(won) {
-    var man = Math.round(Number(won) / 10000);
-    if (!isFinite(man) || man <= 0) return "—";
+  /* 12,390,000 → "1,239만 원" · 123,900,000 → "1억 2,390만 원" */
+  function fmtMan(won) {
+    var x = Math.max(0, Math.round(Number(won) || 0));
+    if (x < 10000) return x.toLocaleString("ko-KR") + "원";
+    var man = Math.round(x / 10000);
     if (man >= 10000) {
       var eok = Math.floor(man / 10000), rest = man % 10000;
-      return eok + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만" : "") + " 원";
+      return eok.toLocaleString("ko-KR") + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만 원" : " 원");
     }
     return man.toLocaleString("ko-KR") + "만 원";
   }
-  function fmtWonFull(n) {
-    var x = Math.round(Number(n) || 0);
-    if (!isFinite(x)) x = 0;
-    return x.toLocaleString("ko-KR") + "원";
+  function fmtGoalAmt(man) {
+    var x = Number(man) || 0;
+    if (x >= 10000) {
+      var eok = Math.floor(x / 10000), rest = Math.round((x % 10000) * 10) / 10;
+      return eok.toLocaleString("ko-KR") + "억" + (rest > 0 ? " " + rest.toLocaleString("ko-KR") + "만 원" : " 원");
+    }
+    var v = x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
+    return v.toLocaleString("ko-KR") + "만 원";
+  }
+  function fmtPct(pct) {
+    var p = Number(pct) || 0;
+    if (p <= 0) return "0%";
+    if (p >= 1000) return Math.round(p).toLocaleString("ko-KR") + "%";
+    if (p < 10) return (Math.round(p * 10) / 10) + "%";
+    return Math.round(p) + "%";
+  }
+  function fmtChartVal(krw) {
+    var man = Number(krw) / 10000;
+    if (!(man > 0)) return "";
+    if (man >= 1) return Math.round(man).toLocaleString("ko-KR") + "만";
+    return (Math.round(man * 10) / 10) + "만";
   }
 
-  /* ---------- v32: 첫 방문 판별 · 샘플 3초 체험 ---------- */
+  var els = {
+    demoBanner: document.getElementById("demoBanner"),
+    heroSaved: document.getElementById("heroSaved"),
+    heroOnboard: document.getElementById("heroOnboard"),
+    heroLabel: document.getElementById("heroLabel"),
+    heroAmount: document.getElementById("heroAmount"),
+    heroMeta: document.getElementById("heroMeta"),
+    heroGoalBtn: document.getElementById("heroGoalBtn"),
+    heroGoalBar: document.getElementById("heroGoalBar"),
+    heroFoot: document.getElementById("heroFoot"),
+    heroGoalEdit: document.getElementById("heroGoalEdit"),
+    heroGoalInput: document.getElementById("heroGoalInput"),
+    heroGoalSave: document.getElementById("heroGoalSave"),
+    heroGoalMsg: document.getElementById("heroGoalMsg"),
+    heroGoalTabs: document.getElementById("heroGoalTabs"),
+    heroGoalLabel: document.getElementById("heroGoalLabel"),
+    heroGoalPresets: document.getElementById("heroGoalPresets"),
+    heroGoalHint: document.getElementById("heroGoalHint"),
+    demoStartBtn: document.getElementById("demoStartBtn"),
+    demoEndBtn: document.getElementById("demoEndBtn"),
+    weekSec: document.getElementById("weekSec"),
+    weekTitle: document.getElementById("weekTitle"),
+    weekList: document.getElementById("weekList"),
+    weekNote: document.getElementById("weekNote"),
+    monthCard: document.getElementById("monthCard"),
+    mcSub: document.getElementById("mcSub"),
+    homeChart: document.getElementById("homeChart"),
+    mcFoot: document.getElementById("mcFoot")
+  };
+
+  /* ---------- 저장된 내 포트폴리오 판별 (v33 autoSeed 가드 유지) ---------- */
+  function rawPortfolio() {
+    try { return JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { return null; }
+  }
+  function hasUserPortfolio() {
+    var raw = rawPortfolio();
+    // v33: portfolio.html을 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음
+    if (raw && raw.autoSeed === true) return false;
+    var pf = readDivNowPortfolio();
+    return !!(pf && pf.items.length > 0);
+  }
+
+  /* ---------- 샘플 3초 체험 (v32 기능 유지) ---------- */
   var DEMO_KEY = "rl_demo_preview_v1";
   var DEMO_SAMPLE = {
     fxRate: 1350,
@@ -1126,8 +1121,8 @@
       { symbol: "JEPI", name: "JPMorgan Equity Premium Income ETF", shares: 50, acct: "general" },
       { symbol: "O", name: "Realty Income Corporation", shares: 30, acct: "general" }
     ],
-    totalValue: 10979415,   // SCHD 100 · JEPI 50 · O 30 × 기준가 × 1,350원
-    totalBefore: 585117,    // 연 예상 배당(세전) — SCHD 1.057 · JEPI 4.602 · O 3.254
+    totalValue: 10979415,
+    totalBefore: 585117,
     yieldPct: 5.33
   };
   var visitState = { first: false, demo: false };
@@ -1167,65 +1162,18 @@
   function isDemoActive() {
     var flag = readDemoFlag();
     if (!flag || flag.active !== true) return false;
-    var pf = null;
-    try { pf = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { pf = null; }
+    var pf = rawPortfolio();
     if (!isDemoPortfolio(pf)) {
-      // 사용자가 직접 수정·저장한 경우 → 체험 플래그만 내리고 데이터는 유지
       writeDemoFlag(null);
       return false;
     }
     return true;
-  }
-  function hasUserPortfolio() {
-    var raw = null;
-    try { raw = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { raw = null; }
-    // v33: portfolio.html을 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음
-    if (raw && raw.autoSeed === true) return false;
-    var pf = readDivNowPortfolio();
-    return !!(pf && pf.items.length > 0);
   }
   function isFirstVisit() {
     if (isDemoActive()) return false;
     if (hasUserPortfolio()) return false;
     var sum = L.summarize(L.loadLog(), { fxRate: effectiveFx() });
     return sum.yearCount === 0;
-  }
-  function applyVisitMode() {
-    var demo = isDemoActive();
-    var first = isFirstVisit();
-    visitState = { first: first, demo: demo };
-    var qs = document.getElementById("quickStart");
-    var fold = document.getElementById("quickStartFold");
-    var banner = document.getElementById("demoBanner");
-    var startCard = document.getElementById("firstStartCard");
-    var dashHead = document.getElementById("dashHead");
-    var dashCards = document.getElementById("dashCards");
-    var dashNote = document.getElementById("dashNote");
-    var warn = document.getElementById("homeLimitWarn");
-    var schedTitle = document.getElementById("schedTitle");
-    var schedCard = document.getElementById("schedCard");
-    var dashSection = document.getElementById("dashSection");
-    if (qs) qs.hidden = !first;
-    if (fold) fold.hidden = first;
-    if (banner) banner.hidden = !demo;
-    if (startCard) startCard.hidden = !first;
-    var onboard = document.getElementById("onboardCard");
-    if (onboard && first) onboard.hidden = true; // v32: 첫 방문은 시작 카드로 대신
-    if (dashHead) dashHead.hidden = first;
-    if (dashCards) dashCards.hidden = first;
-    if (dashNote) dashNote.hidden = first;
-    if (warn && first) warn.hidden = true;
-    if (dashSection) dashSection.setAttribute("aria-label", first ? "배당 시작하기" : "오늘의 배당 대시보드");
-    if (schedTitle) {
-      schedTitle.innerHTML = first
-        ? '<span aria-hidden="true">📅</span> 예상 배당 일정 <span class="sched-first-tag">(인기 ETF 기준)</span>'
-        : '<span aria-hidden="true">📅</span> 이번 주·이번 달 예상 배당';
-    }
-    if (schedCard) {
-      schedCard.setAttribute("aria-label", first
-        ? "예상 배당 일정(인기 ETF 기준) — 배당 캘린더로 이동"
-        : "이번 주·이번 달 예상 배당 일정 — 배당 캘린더로 이동");
-    }
   }
   function buildDemoPayload() {
     var items = [];
@@ -1246,106 +1194,44 @@
       }
     };
   }
-  function refreshHomeView() {
-    applyVisitMode();
-    renderFx();
-    renderMonthCard();
-    renderLimitCard();
-    renderPortfolio();
-    renderGoalCard();
-    loadSchedule();
-  }
   function startDemo() {
-    // 첫 방문자일 때만 · 이미 내 종목이나 올해 기록이 있으면 덮어쓰지 않음
     if (hasUserPortfolio() || !isFirstVisit()) return false;
     var payload = buildDemoPayload();
     try {
       localStorage.setItem("rl_portfolio_v1", JSON.stringify(payload));
       localStorage.setItem(DEMO_KEY, JSON.stringify({ v: 1, active: true, startedAt: Date.now(), sample: { items: sampleItemsOf(payload) } }));
     } catch (e) { return false; }
-    refreshHomeView();
+    applyVisitMode();
+    renderAll();
+    loadSchedule();
     return true;
   }
   function endDemo() {
-    var cur = null;
-    try { cur = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { cur = null; }
-    // 샘플과 똑같을 때만 비움 — 사용자가 직접 수정·저장했으면 그대로 둠
+    var cur = rawPortfolio();
     if (cur && isDemoPortfolio(cur)) {
       try { localStorage.removeItem("rl_portfolio_v1"); } catch (e) {}
     }
     writeDemoFlag(null);
-    refreshHomeView();
+    applyVisitMode();
+    renderAll();
+    loadSchedule();
     return true;
   }
 
-  /* ---------- 기준값(폴백) 준비 ---------- */
-  for (var i = 0; i < TOP3.length; i++) {
-    var sym = TOP3[i], f = FALLBACK.rows[sym];
-    data[sym] = {
-      y: Number(f.y) || 0, r: Number(f.r) || 0, d: Number(f.d) || 0, c: Number(f.c) || 0,
-      p: Number(f.p) || 0, asOf: f.asOf || FALLBACK.asOf, cur: f.cur || "USD", live: false
-    };
-  }
-
-  /* ---------- TOP 3 렌더 ---------- */
-  function renderTop3() {
-    var box = document.getElementById("top3");
-    if (!box) return;
-    var html = "";
-    for (var k = 0; k < TOP3.length; k++) {
-      var s = TOP3[k], d = data[s];
-      var monthly = Math.round(INVEST_WON * (d.y / 100) * (1 - TAX_RATE_USD) / 12);
-      var tagCls = d.live ? "t3-tag live" : "t3-tag";
-      var tagTxt = d.live ? "실시간" : "기준일 예시";
-      html +=
-        '<a class="t3" href="./ranking.html" data-sym="' + esc(s) + '" aria-label="' + esc(s) + ' 랭킹에서 보기">' +
-          '<div class="t3-top">' +
-            '<span class="t3-rank num">' + (k + 1) + '</span>' +
-            '<span class="t3-id">' +
-              '<span class="t3-tkr">' + esc(s) + '</span>' +
-              '<div class="t3-name">' + esc(NAMES[s] || s) + '</div>' +
-            '</span>' +
-            '<span class="t3-y">' +
-              '<div class="t3-yv num">' + d.y.toFixed(2) + '%</div>' +
-              '<div class="t3-yl">연 배당수익률</div>' +
-            '</span>' +
-          '</div>' +
-          '<div class="t3-bottom">' +
-            '<span class="t3-pay num">1억 투자 시 월 세후 <b>' + esc(fmtManWon(monthly)) + '</b></span>' +
-            '<span class="' + tagCls + '">' + tagTxt + '</span>' +
-          '</div>' +
-        '</a>';
-    }
-    box.innerHTML = html;
-  }
-
-  /* ---------- 환율 (적용 환율: 내 포트폴리오에 저장된 환율 우선 → 없으면 ECB 실시간) ---------- */
+  /* ---------- 환율 (내 포트폴리오 저장 환율 우선 → ECB 실시간) ---------- */
+  var fxState = { rate: DEFAULT_FX, source: "default", date: "" };
   function effectiveFx() {
     var pf = L.readPortfolio();
     if (pf && pf.fxRate) return pf.fxRate;
     return (fxState.rate && fxState.rate >= 500 && fxState.rate <= 3000) ? fxState.rate : DEFAULT_FX;
   }
-
-  function renderFx() {
-    var v = document.getElementById("fxVal"), m = document.getElementById("fxMeta");
-    if (!v || !m) return;
-    var pf = L.readPortfolio();
-    if (pf && pf.fxRate) {
-      v.textContent = Number(pf.fxRate).toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원";
-      m.textContent = "내 포트폴리오 적용";
-      return;
-    }
-    v.textContent = Number(fxState.rate).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "원";
-    if (fxState.source === "auto") {
-      m.textContent = "ECB · " + (fxState.date ? fxState.date.slice(5) + " 기준" : "자동");
-    } else if (fxState.source === "loading") {
-      m.textContent = "불러오는 중";
-    } else {
-      m.textContent = "기본값";
-    }
+  function updateTopMeta() {
+    var rate = effectiveFx();
+    window.__rlTopMeta = "USD " + Number(rate).toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원 · " + VERSION;
+    try { document.dispatchEvent(new Event("rl-topmeta")); } catch (e) {}
   }
   function fetchFx() {
-    if (!window.fetch) { renderFx(); return; }
+    if (!window.fetch) return;
     fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" } })
       .then(function (res) { return res.json(); })
       .then(function (j) {
@@ -1354,19 +1240,13 @@
           fxState.rate = Math.round(r * 100) / 100;
           fxState.source = "auto";
           fxState.date = String(j.date || "");
-        } else {
-          fxState.source = "default";
         }
-        renderFx();
-        renderMonthCard();
-        renderLimitCard();
-        renderPortfolio();
-        renderGoalCard();
+        renderAll();
       })
-      .catch(function () { fxState.source = "default"; renderFx(); });
+      .catch(function () { /* 기본값 유지 */ });
   }
 
-  /* ---------- ②-2 이번 달 실수령(배당 기록장) + 이번 달 예상 배당(TTM) ---------- */
+  /* ---------- 내 포트폴리오 월별 예상 배당 (최근 1년 지급 내역 TTM 기준, 세후) ---------- */
   var divEventCache = {}; // sym -> { status: "loading"|"done"|"error", currency, events }
   var divNowItems = [];
   var divNowTotalBefore = 0;
@@ -1374,8 +1254,7 @@
   var divNowMonth = new Date().getMonth();
 
   function readDivNowPortfolio() {
-    var p = null;
-    try { p = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { p = null; }
+    var p = rawPortfolio();
     if (!p || !Array.isArray(p.items)) return null;
     var items = [];
     for (var i = 0; i < p.items.length; i++) {
@@ -1421,7 +1300,7 @@
         }
       })
       .catch(function () { divEventCache[sym] = { status: "error", currency: "", events: [] }; })
-      .then(function () { renderMonthCard(); });
+      .then(function () { renderAll(); });
   }
 
   function utcMonthOf(tSec) {
@@ -1449,7 +1328,7 @@
       var ev = c.events, n = ev.length, dps = 0;
       for (var j = 0; j < n; j++) dps += ev[j].amount;
       var rate = (c.currency === "USD") ? fx : 1;
-      var taxRate = (c.currency === "KRW") ? 0.154 : TAX_RATE_USD;
+      var taxRate = (c.currency === "KRW") ? TAX_RATE_KRW : TAX_RATE_USD;
       var arr;
       if (n >= 10 && n <= 13) {
         arr = distributeEvenDiv(Math.round(dps * it.shares * rate * (1 - taxRate)));
@@ -1463,245 +1342,72 @@
     }
     var annualAfter = 0;
     for (var s = 0; s < 12; s++) annualAfter += months[s];
-    var nextOffset = -1, nextAmount = 0;
-    for (var d = 1; d <= 12; d++) {
-      var mm = (divNowMonth + d) % 12;
-      if (months[mm] > 0) { nextOffset = d; nextAmount = months[mm]; break; }
-    }
-    return {
-      months: months, done: done, failed: failed, pending: pending,
-      monthAmount: months[divNowMonth], annualAfter: annualAfter,
-      nextOffset: nextOffset, nextAmount: nextAmount
-    };
+    return { months: months, done: done, failed: failed, pending: pending, monthAmount: months[divNowMonth], annualAfter: annualAfter };
   }
 
-  function renderMonthCard() {
-    var box = document.getElementById("divNowCard");
-    var titleEl = document.getElementById("dnTitle");
-    var tagEl = document.getElementById("dnMonthTag");
-    var amtEl = document.getElementById("dnAmount");
-    var subEl = document.getElementById("dnSub");
-    var onboard = document.getElementById("onboardCard");
-    if (!box || !titleEl || !amtEl || !subEl) return;
-
-    var log = L.loadLog();
+  function homeDivCompute() {
     var pf = readDivNowPortfolio();
-    var fx = effectiveFx();
-    var sum = L.summarize(log, { fxRate: fx });
-    var hasPf = !!pf;
-
-    if (tagEl) tagEl.textContent = (sum.month + 1) + "월";
-    if (onboard) onboard.hidden = hasPf || visitState.first;
-
-    var r = null;
-    if (pf) {
-      divNowItems = pf.items;
-      divNowTotalBefore = pf.totalBefore;
-      divNowPfFx = pf.fxRate;
-      for (var i = 0; i < divNowItems.length; i++) {
-        if (!divEventCache[divNowItems[i].symbol]) fetchDivEvents(divNowItems[i].symbol);
-      }
-      r = computeDivNow();
-    } else {
-      divNowItems = [];
+    divNowItems = []; divNowTotalBefore = 0; divNowPfFx = 0;
+    if (!pf) return null;
+    divNowItems = pf.items;
+    divNowTotalBefore = pf.totalBefore;
+    divNowPfFx = pf.fxRate;
+    for (var i = 0; i < divNowItems.length; i++) {
+      if (!divEventCache[divNowItems[i].symbol]) fetchDivEvents(divNowItems[i].symbol);
     }
-
-    if (sum.monthCount > 0) {
-      // 이번 달 실제 수령 기록이 있으면 실수령액이 메인 숫자
-      titleEl.textContent = "이번 달 실수령";
-      amtEl.textContent = fmtWonFull(sum.monthAfter);
-      var bits = ["기록 " + sum.monthCount + "건", "올해 " + L.fmtManWon(sum.yearAfter)];
-      if (r && r.done > 0 && r.pending === 0 && r.monthAmount > 0) bits.push("예상 " + fmtWonFull(r.monthAmount));
-      subEl.textContent = bits.join(" · ");
-      return;
-    }
-
-    if (hasPf) {
-      titleEl.textContent = "이번 달 예상 배당";
-      var baseMeta = sum.year + "년 " + (divNowMonth + 1) + "월 · 보유 " + divNowItems.length + "종목";
-      if (r.done > 0 && r.pending === 0) {
-        amtEl.textContent = fmtWonFull(r.monthAmount);
-        var sub = baseMeta + " · 최근 1년 지급월 기준";
-        if (r.failed > 0) sub += " · 일부 종목 제외";
-        subEl.textContent = sub;
-      } else if (r.done > 0) {
-        amtEl.textContent = fmtWonFull(r.monthAmount);
-        subEl.textContent = baseMeta + " · 최근 1년 지급월 기준 (일부 종목 불러오는 중…)";
-      } else if (r.pending > 0) {
-        amtEl.textContent = divNowTotalBefore > 0 ? fmtWonFull(Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12)) : "—";
-        subEl.textContent = baseMeta + " · 연 예상 ÷ 12 (지급월 데이터 불러오는 중…)";
-      } else if (divNowTotalBefore > 0) {
-        amtEl.textContent = fmtWonFull(Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12));
-        subEl.textContent = baseMeta + " · 연 예상 ÷ 12 기준 (지급월 데이터를 불러오지 못했어요)";
-      } else {
-        amtEl.textContent = "—";
-        subEl.textContent = baseMeta + " · 연 예상 배당을 불러오지 못했어요";
-      }
-      return;
-    }
-
-    titleEl.textContent = "이번 달 실수령";
-    amtEl.textContent = "0원";
-    subEl.textContent = "아직 기록이 없어요 · 받은 배당을 적어보세요";
+    return computeDivNow();
   }
 
-  /* ---------- ②-6 내 포트폴리오 요약 바 ---------- */
-  function renderPortfolio() {
-    var box = document.getElementById("pfBox");
-    if (!box) return;
-    var pf = L.readPortfolio();
-    if (!pf || !pf.items.length) {
-      box.className = "pf";
-      box.innerHTML = "";
-      box.hidden = true;
-      return;
-    }
-    box.hidden = false;
-    var count = pf.items.length;
-    var tv = pf.totalValue || 0;
-    var tb = pf.totalBefore || 0;
-    if (!(tb > 0) && tv > 0 && pf.yieldPct > 0) tb = tv * pf.yieldPct / 100;
-    var monthlyAfter = tb > 0 ? tb * (1 - TAX_RATE_USD) / 12 : 0;
-    var sum = L.summarize(L.loadLog(), { fxRate: effectiveFx() });
-    box.className = "pf is-linked";
-    box.innerHTML =
-      '<div class="pf-txt">' +
-        '<div class="pf-k">내 포트폴리오 · ' + count + '종목</div>' +
-        '<div class="pf-v">평가액 <b>' + esc(fmtWonShort(tv)) + '</b> · 월 세후 <span class="pf-hi num">' + (monthlyAfter > 0 ? esc(fmtManWon(monthlyAfter)) : "—") + '</span></div>' +
-        '<div class="pf-v">이번 달 실수령 <b class="num">' + esc(fmtWonFull(sum.monthAfter)) + '</b> · 올해 <b class="num">' + esc(L.fmtManWon(sum.yearAfter)) + '</b></div>' +
-      '</div>' +
-      '<div class="pf-links">' +
-        '<a class="pf-go" href="./portfolio.html">포트폴리오 →</a>' +
-        '<a class="pf-go ghost" href="./portfolio.html?tab=ledger">기록장 →</a>' +
-      '</div>';
-  }
-
-  /* ---------- ②-3 실수령 한도 트래커 (일반계좌 배당만 · 기록 없으면 포트폴리오 예상 기준) ---------- */
-  var limitPrefs = L.loadPrefs();
-
-  function basisClassOf(basis) {
-    if (basis === "actual") return "is-actual";
-    if (basis === "portfolio") return "is-estimated";
-    return basis === "other" ? "is-other" : "is-none";
-  }
-
-  function applyForecastBanner(el, lim, href) {
-    if (!el) return;
-    if (!lim || !lim.forecastShow) {
-      el.hidden = true;
-      el.className = "dc-forecast";
-      el.innerHTML = "";
-      return;
-    }
-    var pctTxt = Math.round(lim.forecastPct);
-    var amtTxt = esc(L.fmtManWon(lim.forecastTotal));
-    el.className = "dc-forecast" + (lim.forecastLevel === "over" ? " over" : "");
-    el.innerHTML = lim.forecastLevel === "over"
-      ? "⚠️ 이대로 가면 연말엔 한도 초과(약 " + pctTxt + "%, " + amtTxt + ") 위험이에요! · <a href=\"" + esc(href) + "\">세금·건보료 확인 →</a>"
-      : "💡 이대로 가면 연말엔 약 " + pctTxt + "% (" + amtTxt + ") 예상돼요 — 한도 주의 · <a href=\"" + esc(href) + "\">계산기 확인 →</a>";
-    el.hidden = false;
-  }
-
-  function renderLimitCard() {
-    var card = document.getElementById("limitCard");
-    var pctEl = document.getElementById("homeLimitPct");
-    var fill = document.getElementById("homeLimitFill");
-    var sub = document.getElementById("homeLimitSub");
-    var warn = document.getElementById("homeLimitWarn");
-    var forecastEl = document.getElementById("homeLimitForecast");
-    var basisEl = document.getElementById("homeLimitBasis");
-    var noteEl = document.getElementById("homeLimitNote");
-    var inputLink = document.getElementById("homeLimitInputLink");
-    if (!card || !pctEl || !fill || !sub || !warn) return null;
-    var lim = L.computeLimit(L.loadLog(), limitPrefs, { fxRate: effectiveFx() });
-    pctEl.textContent = lim.pct.toFixed(1) + "%";
-    fill.style.width = Math.min(100, Math.max(0, lim.pct)) + "%";
-    card.classList.remove("warn", "over");
-    if (lim.level === "warn") card.classList.add("warn");
-    if (lim.level === "over") card.classList.add("over");
-    if (lim.level === "over") {
-      sub.innerHTML = "한도 초과 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> · " + esc(lim.thresholdNote);
-    } else {
-      sub.innerHTML = "남은 안전 한도 <b>" + esc(L.fmtManWon(lim.remaining)) + "</b> · " + esc(lim.thresholdNote);
-    }
-    if (basisEl) {
-      basisEl.textContent = lim.basisLabel;
-      basisEl.className = "basis-pill " + basisClassOf(lim.basis);
-    }
-    if (noteEl) {
-      noteEl.textContent = lim.basisNote || "";
-      noteEl.hidden = !lim.basisNote;
-    }
-    if (inputLink) {
-      inputLink.textContent = lim.basis === "actual" ? "내 포트폴리오 기록장 →" : "내 포트폴리오에서 입력 →";
-    }
-    var btns = card.querySelectorAll(".seg-mini button");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-insured") === lim.insured ? "true" : "false");
-    }
-    if (lim.level === "ok") {
-      warn.hidden = true;
-      warn.className = "dc-warn";
-      warn.innerHTML = "";
-    } else {
-      warn.className = "dc-warn" + (lim.level === "over" ? " over" : "");
-      warn.innerHTML = lim.level === "over"
-        ? "⚠️ 금융소득 한도를 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> 넘었어요. 종합과세·건보료 대상이에요. <a href=\"./?from=ledger\">세금·건보료 계산기에서 확인 →</a>"
-        : "⚠️ 금융소득 한도의 " + lim.pct.toFixed(0) + "%를 썼어요. 남은 한도 " + esc(L.fmtManWon(lim.remaining)) + ". <a href=\"./?from=ledger\">세금·건보료 계산기에서 확인 →</a>";
-      warn.hidden = false;
-    }
-    applyForecastBanner(forecastEl, lim, "./?from=ledger");
-    if (visitState.first) {
-      warn.hidden = true; warn.innerHTML = ""; // v32: 첫 방문 시작 화면에서는 숨김
-      if (forecastEl) { forecastEl.hidden = true; forecastEl.innerHTML = ""; }
-    }
-    return lim;
-  }
-
-  function bindLimitToggle() {
-    var card = document.getElementById("limitCard");
-    if (!card) return;
-    var seg = card.querySelector(".seg-mini");
-    if (!seg) return;
-    seg.addEventListener("click", function (ev) {
-      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-insured]") : null;
-      if (!b) return;
-      var target = b.getAttribute("data-insured");
-      if (target !== "employee" && target !== "regional") return;
-      limitPrefs = L.savePrefs({ insured: target, otherIncome: limitPrefs.otherIncome });
-      renderLimitCard();
-    });
-  }
-
-  /* ---------- v38: 🎯 올해 배당 목표 카드 (home.html · goal.html 공통 저장값 rl_goal_annual_v1) ---------- */
-  var GOAL_KEY = "rl_goal_annual_v1";
-  var GOAL_DEFAULT_MAN = 1200;
-  function readGoalMan() {
+  /* ---------- 올해 배당 목표 (rl_goal_annual_v1 — goal.html·v38 홈과 공유) ----------
+   * v39: 목표 종류 3가지 — 연 배당 목표(기본) · 투자 자산 목표 · 절세계좌 납입 목표 */
+  function readManKey(key, def) {
     try {
-      var raw = localStorage.getItem(GOAL_KEY);
-      if (raw == null || raw === "") return GOAL_DEFAULT_MAN;
+      var raw = localStorage.getItem(key);
+      if (raw == null || raw === "") return def;
       var n = NaN;
       if (raw.charAt(0) === "{") { var o = JSON.parse(raw); n = Number(o && o.goalMan); }
       else n = Number(raw);
-      if (!isFinite(n) || n < 0 || n > 100000) return GOAL_DEFAULT_MAN;
+      if (!isFinite(n) || n < 0 || n > 1000000) return def;
       return Math.round(n * 10) / 10;
-    } catch (e) { return GOAL_DEFAULT_MAN; }
+    } catch (e) { return def; }
   }
-  function writeGoalMan(man) {
-    try { localStorage.setItem(GOAL_KEY, JSON.stringify({ goalMan: man, updatedAt: new Date().toISOString() })); } catch (e) {}
+  function writeManKey(key, man) {
+    try { localStorage.setItem(key, JSON.stringify({ goalMan: man, updatedAt: new Date().toISOString() })); } catch (e) {}
   }
-  function fmtGoalAmt(man) {
-    var x = Number(man) || 0;
-    if (x >= 10000) {
-      var eok = Math.floor(x / 10000), rest = Math.round((x % 10000) * 10) / 10;
-      return eok.toLocaleString("ko-KR") + "억" + (rest > 0 ? " " + rest.toLocaleString("ko-KR") + "만 원" : " 원");
+  function readGoalMan() { return readManKey(GOAL_KEY, GOAL_DEFAULT_MAN); }
+  function writeGoalMan(man) { writeManKey(GOAL_KEY, man); }
+  function readGoalType() {
+    try {
+      var t = localStorage.getItem(GOAL_TYPE_KEY);
+      return (t === "asset" || t === "taxfree") ? t : "dividend";
+    } catch (e) { return "dividend"; }
+  }
+  function writeGoalType(t) { try { localStorage.setItem(GOAL_TYPE_KEY, t); } catch (e) {} }
+  function goalOfType(type) {
+    if (type === "asset") return { type: type, man: readManKey(GOAL_ASSET_KEY, GOAL_DEFAULT_ASSET_MAN), label: "투자 자산 목표", unit: "만 원" };
+    if (type === "taxfree") return { type: type, man: readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN), label: "절세계좌 납입 목표", unit: "만 원" };
+    return { type: "dividend", man: readGoalMan(), label: "올해 연 배당 목표 (세후)", unit: "만 원" };
+  }
+  /* 포트폴리오 전체 평가액 · 절세계좌 보유 평가액 (투자 자산/절세계좌 목표의 현재값) */
+  function portfolioValueSummary() {
+    var p = rawPortfolio();
+    if (!p || Array.isArray(p.items) === false || !p.items.length || p.autoSeed === true) return null;
+    var tv = Number(p.totalValue) || 0;
+    var tf = Number(p.taxFreeValue);
+    if (!isFinite(tf) || tf < 0) {
+      tf = 0;
+      if (p.byAcct && typeof p.byAcct === "object") {
+        var keys = ["isa", "pension", "irp"];
+        for (var i = 0; i < keys.length; i++) {
+          var g = p.byAcct[keys[i]];
+          if (g && isFinite(Number(g.value)) && Number(g.value) > 0) tf += Number(g.value);
+        }
+      }
     }
-    var v = x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
-    return v.toLocaleString("ko-KR") + "만 원";
+    return { totalValue: tv, taxFreeValue: tf || 0 };
   }
   function readGoalPortfolio() {
-    var p = null;
-    try { p = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { p = null; }
+    var p = rawPortfolio();
     if (!p || !Array.isArray(p.items) || p.autoSeed === true) return null;
     var count = 0;
     for (var i = 0; i < p.items.length; i++) if (String((p.items[i] || {}).symbol || "").trim()) count++;
@@ -1711,104 +1417,177 @@
     if (!(tb > 0)) return null;
     return { count: count, totalBefore: tb };
   }
-  function renderGoalCard() {
-    var card = document.getElementById("agCard");
-    if (!card) return;
-    if (typeof visitState !== "undefined" && visitState.first) { card.hidden = true; return; }
-    card.hidden = false;
-    var goalMan = readGoalMan();
-    var cur = goalCurrentState();
-    var pct = goalMan > 0 ? (cur.man / goalMan) * 100 : 0;
-    var nowEl = document.getElementById("agNow");
-    var tgtEl = document.getElementById("agTarget");
-    var pctEl = document.getElementById("agPct");
-    var fillEl = document.getElementById("agFill");
-    var basisEl = document.getElementById("agBasis");
-    var hintEl = document.getElementById("agHint");
-    if (nowEl) nowEl.textContent = fmtGoalAmt(cur.man);
-    if (tgtEl) tgtEl.textContent = fmtGoalAmt(goalMan);
-    if (pctEl) pctEl.textContent = pct <= 0 ? "0%" : ((pct >= 1000 ? Math.round(pct) : pct.toFixed(1)) + "%");
-    if (fillEl) fillEl.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
-    card.classList.toggle("is-done", pct >= 100);
-    if (basisEl) {
-      basisEl.textContent = cur.label;
-      basisEl.className = "goal-basis" + (cur.basis === "actual" ? " is-actual" : (cur.basis === "none" ? " is-none" : ""));
-    }
-    var remaining = Math.max(0, goalMan - cur.man);
-    var monthsLeft = Math.max(1, 12 - (new Date().getMonth() + 1));
-    if (hintEl) {
-      if (goalMan <= 0) hintEl.textContent = "‘목표 설정’을 눌러 올해 배당 목표를 정해 보세요.";
-      else if (remaining <= 0) hintEl.textContent = "🎉 올해 배당 목표 달성! 지금 흐름이면 목표를 넘어요.";
-      else {
-        var monthlyNeed = Math.ceil(remaining / monthsLeft);
-        hintEl.textContent = "월 배당 목표 달성까지 매달 약 " + monthlyNeed.toLocaleString("ko-KR") + "만 원씩! (남은 " + monthsLeft + "개월 · 남은 목표 " + fmtGoalAmt(remaining) + ")";
-      }
-    }
-  }
-  function bindGoalCard() {
-    var btn = document.getElementById("agEditBtn");
-    var row = document.getElementById("agEditRow");
-    var input = document.getElementById("agAnnualInput");
-    var save = document.getElementById("agSaveBtn");
-    var msg = document.getElementById("agEditMsg");
-    if (!btn || !row || !input || !save) return;
-    function doSave() {
-      var v = Number(String(input.value).replace(/,/g, ""));
-      if (!isFinite(v) || v < 0 || v > 100000) { if (msg) msg.textContent = "0 ~ 100,000만 원 사이로 넣어 주세요."; return; }
-      writeGoalMan(Math.round(v));
-      row.hidden = true;
-      renderGoalCard();
-    }
-    btn.addEventListener("click", function () {
-      if (row.hidden) {
-        row.hidden = false;
-        input.value = String(readGoalMan());
-        if (msg) msg.textContent = "";
-        try { input.focus(); input.select(); } catch (e) {}
-      } else {
-        row.hidden = true;
-      }
-    });
-    save.addEventListener("click", doSave);
-    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doSave(); } });
-  }
-
-  function goalCurrentState() {
-    var sum = L.summarize(L.loadLog(), { fxRate: effectiveFx() });
-    if (sum.yearCount > 0) return { man: sum.yearAfter / 10000, basis: "actual", label: "실수령" };
+  function goalCurrentState(sumOpt) {
+    var sum = sumOpt || L.summarize(L.loadLog(), { fxRate: effectiveFx() });
+    if (sum.yearCount > 0) return { man: sum.yearAfter / 10000, basis: "actual", label: "누적" };
     var pf = readGoalPortfolio();
     if (pf) return { man: (pf.totalBefore * (1 - TAX_RATE_USD)) / 10000, basis: "portfolio", label: "예상" };
     return { man: 0, basis: "none", label: "예상" };
   }
 
-  /* ---------- ②-1 이번 주·이번 달 예상 배당 일정 (지급 주기 기반 추정) ---------- */
-  var SCHED_MAX = 4;
-  var schedToken = 0;
-  var schedState = { items: [], source: "", note: "", settled: false };
+  /* ---------- 히어로 렌더 ---------- */
+  function renderHero(sumOpt, rOpt) {
+    if (!els.heroSaved) return;
+    if (visitState.first) {
+      els.heroSaved.hidden = true;
+      els.heroOnboard.hidden = false;
+      return;
+    }
+    els.heroSaved.hidden = false;
+    els.heroOnboard.hidden = true;
 
-  function schedRowHtml(it) {
+    var fx = effectiveFx();
+    var log = L.loadLog();
+    var sum = sumOpt || L.summarize(log, { fxRate: fx });
+    var r = (rOpt !== undefined) ? rOpt : homeDivCompute();
+
+    var actual = sum.monthCount > 0;
+    var monthAmt = 0, loading = false;
+    if (actual) monthAmt = sum.monthAfter;
+    else if (r) {
+      if (r.done > 0) monthAmt = r.monthAmount;
+      else if (divNowTotalBefore > 0) monthAmt = Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12);
+      else if (r.pending > 0) loading = true;
+    }
+    els.heroLabel.innerHTML = actual ? "이번 달 실수령 배당 <em>(세후)</em>" : "이번 달 예상 배당 <em>(세후)</em>";
+    els.heroAmount.textContent = loading ? "…" : fmtDigits(monthAmt);
+
+    var goalMan = readGoalMan();
+    var cur = goalCurrentState(sum);
+    var gType = readGoalType();
+    var gCurMan = cur.man, gGoalMan = goalMan, gNowLabel = "올해 " + cur.label;
+    if (gType === "asset") {
+      var pvA = portfolioValueSummary();
+      gGoalMan = readManKey(GOAL_ASSET_KEY, GOAL_DEFAULT_ASSET_MAN);
+      gCurMan = pvA ? pvA.totalValue / 10000 : 0;
+      gNowLabel = "내 투자";
+    } else if (gType === "taxfree") {
+      var pvT = portfolioValueSummary();
+      gGoalMan = readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN);
+      gCurMan = pvT ? pvT.taxFreeValue / 10000 : 0;
+      gNowLabel = "절세계좌 보유";
+    }
+    var pct = gGoalMan > 0 ? (gCurMan / gGoalMan) * 100 : 0;
+    els.heroMeta.innerHTML =
+      gNowLabel + " <b>" + esc(fmtGoalAmt(gCurMan)) + "</b>" +
+      " · 목표 " + esc(fmtGoalAmt(gGoalMan)) + "의 <b class=\"ac\">" + esc(fmtPct(pct)) + "</b>";
+    els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
+
+    var lim = L.computeLimit(log, L.loadPrefs(), { fxRate: fx });
+    var preTax = lim.total; // 일반계좌 배당(세전) + 기타 금융소득
+    if (preTax > FIN_LIMIT) {
+      els.heroFoot.innerHTML = "2,000만 문턱(세전·일반계좌) <b>초과 " + esc(fmtMan(preTax - FIN_LIMIT)) + "</b>";
+    } else {
+      els.heroFoot.innerHTML = "2,000만 문턱(세전·일반계좌)까지 <b>" + esc(fmtMan(FIN_LIMIT - preTax)) + "</b> 남음";
+    }
+  }
+
+  /* ---------- 월별 배당 미니 막대 차트 ---------- */
+  function renderChart(sumOpt, rOpt) {
+    if (!els.monthCard) return;
+    if (visitState.first) { els.monthCard.hidden = true; return; }
+
+    var fx = effectiveFx();
+    var log = L.loadLog();
+    var sum = sumOpt || L.summarize(log, { fxRate: fx });
+    var r = (rOpt !== undefined) ? rOpt : homeDivCompute();
+
+    var months12 = null, sub = "", foot = "";
+    if (sum.yearCount > 0) {
+      months12 = sum.byMonth;
+      sub = sum.year + "년 · 올해 실수령 (세후) · 만 원";
+      foot = "배당 기록장에 적은 올해 실수령 금액 기준";
+    } else if (r) {
+      months12 = r.months;
+      sub = new Date().getFullYear() + "년 · 예상 (세후) · 만 원";
+      foot = "최근 1년 실제 지급 월 기준 예상치 · 세후";
+    }
+    if (!months12) { els.monthCard.hidden = true; return; }
+    els.monthCard.hidden = false;
+    els.mcSub.textContent = sub;
+
+    var maxV = 0;
+    for (var i = 0; i < 12; i++) if ((months12[i] || 0) > maxV) maxV = months12[i];
+    var nowM = new Date().getMonth();
+    var html = "";
+    for (var m = 0; m < 12; m++) {
+      var v = months12[m] || 0;
+      var h = maxV > 0 ? Math.max(3, Math.round(v / maxV * 58)) : 3;
+      var val = (m === nowM && v > 0) ? fmtChartVal(v) : "";
+      html +=
+        '<div class="bcol' + (m === nowM ? " now" : "") + '">' +
+          '<span class="val">' + esc(val) + '</span>' +
+          '<i class="bar" style="height:' + h + 'px"></i>' +
+          '<span class="mo">' + (m + 1) + '</span>' +
+        '</div>';
+    }
+    els.homeChart.innerHTML = html;
+    if (maxV > 0) els.mcFoot.textContent = foot;
+    else if (r && r.pending > 0) els.mcFoot.textContent = "배당 지급월 데이터를 불러오는 중…";
+    else els.mcFoot.textContent = foot;
+  }
+
+  /* ---------- 이번 주 배당 (지급 주기 기반 추정 · 최대 3줄) ---------- */
+  var SCHED_MAX = 3;
+  var schedToken = 0;
+  var schedState = { items: [], source: "", note: "", settled: false, mode: "week" };
+
+  function sharesMap() {
+    var pf = L.readPortfolio();
+    var out = {};
+    if (pf && pf.items) {
+      for (var i = 0; i < pf.items.length; i++) {
+        if (pf.items[i].shares > 0) out[pf.items[i].symbol] = pf.items[i].shares;
+      }
+    }
+    return out;
+  }
+
+  function schedRowHtml(it, shares, fx) {
     var mm = 0, dd = 0;
     var p = L.parseYMD(it.date);
     if (p) { mm = p.m + 1; dd = p.d; }
-    var soon = it.daysUntil <= 7;
     var dday = it.daysUntil === 0 ? "오늘" : "D-" + it.daysUntil;
     var kr = L.shortNameOf(it.symbol);
-    var nm = kr || it.name || "";
-    return '<div class="sc-row">' +
-      '<span class="sc-date"><b>' + mm + '/' + dd + '</b><span>' + (soon ? '이번 주' : '예정') + '</span></span>' +
-      '<span class="sc-main">' +
-        '<span class="sc-sym">' + esc(it.symbol) + (nm ? '<small>' + esc(nm) + '</small>' : '') + '</span>' +
-        '<span class="sc-sub">배당락 추정 · ' + esc(it.freqLabel) + '</span>' +
-      '</span>' +
-      '<span class="sc-dday' + (soon ? ' soon' : '') + '">' + dday + '</span>' +
-    '</div>';
+    var nm = (it.name && it.name !== it.symbol) ? it.name : (kr || "");
+    var amtHtml = "";
+    var sh = shares[it.symbol] || 0;
+    if (sh > 0 && it.avgAmount > 0) {
+      var rate = it.currency === "USD" ? fx : 1;
+      var tax = it.currency === "USD" ? TAX_RATE_USD : TAX_RATE_KRW;
+      var won = it.avgAmount * sh * rate * (1 - tax);
+      amtHtml = '<span class="wa39"><b>' + fmtDigits(won) + '원</b><small>예상·세후</small></span>';
+    }
+    return '<li>' +
+      '<span class="wd39"><b>' + mm + '/' + dd + '</b><em>' + dday + '</em></span>' +
+      '<span class="wn39"><b>' + esc(it.symbol) + '</b>' + (nm ? '<small>' + esc(nm) + '</small>' : '') + '</span>' +
+      amtHtml +
+    '</li>';
   }
 
-  var SCHED_BADGE = "지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인";
-  function setSchedBadge(note) {
-    var el = document.getElementById("schedBadge");
-    if (!el) return;
-    el.textContent = (note ? note + " · " : "") + SCHED_BADGE;
+  function renderSched(list, source, settled, note) {
+    if (!els.weekSec) return;
+    if (visitState.first) { els.weekSec.hidden = true; return; }
+    els.weekSec.hidden = false;
+    var shares = sharesMap();
+    var fx = effectiveFx();
+    var all = list || [];
+    var thisWeek = [];
+    for (var i = 0; i < all.length; i++) if (all[i].daysUntil <= 7) thisWeek.push(all[i]);
+    var mode = thisWeek.length ? "week" : "soon";
+    var show = (thisWeek.length ? thisWeek : all).slice(0, SCHED_MAX);
+    els.weekTitle.textContent = mode === "week" ? "이번 주 배당" : "다가오는 배당";
+    if (show.length) {
+      var html = "";
+      for (var k = 0; k < show.length; k++) html += schedRowHtml(show[k], shares, fx);
+      els.weekList.innerHTML = html;
+    } else if (settled) {
+      els.weekList.innerHTML = '<li class="wk39-empty">30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html">배당 캘린더에서 전체 일정 보기 →</a></li>';
+    } else {
+      els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
+    }
+    if (els.weekNote) els.weekNote.hidden = show.length === 0;
+    schedState = { items: show, source: source, note: note || "", settled: !!settled, mode: mode };
   }
 
   function fetchSchedEvents(sym) {
@@ -1835,61 +1614,42 @@
     });
   }
 
-  function renderSched(list, source, settled, note) {
-    var box = document.getElementById("schedList");
-    if (!box) return;
-    var srcNote = note || (source === "holdings" ? "보유 종목 기준" : "인기 ETF 기준");
-    setSchedBadge(srcNote);
-    if (list && list.length) {
-      var html = "";
-      for (var i = 0; i < list.length; i++) html += schedRowHtml(list[i]);
-      box.innerHTML = html;
-    } else if (settled) {
-      box.innerHTML = '<div class="sched-empty">향후 30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html">배당 캘린더에서 전체 일정 보기 →</a></div>';
-    } else {
-      box.innerHTML = '<div class="sched-empty">예상 배당 일정을 불러오지 못했어요. <a href="./calendar.html">배당 캘린더에서 확인 →</a></div>';
-    }
-    schedState = { items: list || [], source: source, note: note || "", settled: !!settled };
-  }
-
   function loadSchedule() {
     var token = ++schedToken;
+    if (visitState.first) { if (els.weekSec) els.weekSec.hidden = true; return; }
     var pf = L.readPortfolio();
     var held = [];
     if (pf && pf.items.length) {
       for (var i = 0; i < pf.items.length; i++) if (pf.items[i].shares > 0) held.push(pf.items[i].symbol);
     }
     var source = held.length ? "holdings" : "popular";
-    var symbols = held.length ? held.slice(0, 6) : L.POPULAR.map(function (p) { return p.symbol; });
+    var symbols = held.length ? held.slice(0, 10) : L.POPULAR.slice(0, 6).map(function (p) { return p.symbol; });
     var fb = L.fallbackMap(symbols);
 
-    // 빠른 첫 렌더: 폴백 이력으로 먼저 그려 두고, Worker 응답이 오면 최신 이력으로 다시 계산
-    var quick = L.estimateUpcoming(fb, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: SCHED_MAX });
-    if (quick.length) renderSched(quick, source, false, source === "holdings" ? "보유 종목 기준 (저장된 이력)" : "인기 ETF 기준 (저장된 이력)");
-    else renderSched([], source, false, "");
+    // 저장된 이력으로 먼저 그리고, Worker 응답으로 최신 이력이 오면 다시 계산
+    var quick = L.estimateUpcoming(fb, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
+    renderSched(quick, source, false, "");
 
     Promise.all(symbols.map(function (sym) {
       return fetchSchedEvents(sym).then(function (res) { return { sym: sym, res: res }; }, function () { return { sym: sym, res: null }; });
     })).then(function (arr) {
       if (token !== schedToken) return;
-      var map = {};
-      var okCount = 0;
-      for (var i = 0; i < arr.length; i++) {
-        var a = arr[i];
+      var map = {}, okCount = 0;
+      for (var j = 0; j < arr.length; j++) {
+        var a = arr[j];
         if (a.res && a.res.events && a.res.events.length) {
           map[a.sym] = { currency: a.res.currency, name: a.res.name, events: a.res.events };
           okCount += 1;
         } else if (fb[a.sym]) {
-          map[a.sym] = fb[a.sym]; // 오프라인/오류 → 로컬 폴백 이력
+          map[a.sym] = fb[a.sym];
           okCount += 1;
         }
       }
-      var list = L.estimateUpcoming(map, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: SCHED_MAX });
+      var list = L.estimateUpcoming(map, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
       var note = "";
       if (!list.length && source === "holdings") {
-        // 보유 종목에 30일 내 일정이 없으면 인기 ETF 일정으로 카드를 채웁니다.
         var fball = L.fallbackMap();
-        list = L.estimateUpcoming(fball, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: SCHED_MAX });
+        list = L.estimateUpcoming(fball, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
         if (list.length) {
           note = okCount === 0 ? "보유 종목 일정을 불러오지 못해 인기 ETF 기준" : "보유 종목은 30일 내 예정 없음 · 인기 ETF 기준";
           renderSched(list, "popular", true, note);
@@ -1900,94 +1660,144 @@
     });
   }
 
-  /* ---------- 실시간 TOP 3 ---------- */
-  function computeFromSeries(raw) {
-    if (!raw || raw.error) return null;
-    var ts = raw.timestamps, cl = raw.closes, adj = raw.adjcloses, divs = raw.dividends || [];
-    if (!Array.isArray(ts) || !ts.length || !Array.isArray(cl) || !cl.length) return null;
-    var lastT = Number(ts[ts.length - 1]);
-    var price = Number(cl[cl.length - 1]);
-    if (!(price > 0)) return null;
-    var ttmSum = 0, ttmCount = 0;
-    for (var i = 0; i < divs.length; i++) {
-      var dv = divs[i] || {};
-      var t = Number(dv.t), amt = Number(dv.amount);
-      if (isFinite(t) && isFinite(amt) && amt > 0 && t > lastT - 365 * 86400 && t <= lastT) {
-        ttmSum += amt; ttmCount++;
-      }
-    }
-    var target = lastT - 365 * 86400, idx = 0, best = Infinity;
-    for (var j = 0; j < ts.length; j++) {
-      var diff = Math.abs(Number(ts[j]) - target);
-      if (diff < best) { best = diff; idx = j; }
-    }
-    var a0 = Number(adj && adj[idx]) > 0 ? Number(adj[idx]) : Number(cl[idx]);
-    var a1 = Number(adj && adj[ts.length - 1]) > 0 ? Number(adj[ts.length - 1]) : price;
-    if (!(a0 > 0) || !(a1 > 0)) return null;
-    return {
-      y: ttmSum / price * 100,
-      r: (a1 / a0 - 1) * 100,
-      d: ttmSum, c: ttmCount, p: price,
-      asOf: fmtDate(lastT),
-      cur: String(raw.currency || "USD").toUpperCase(),
-      live: true
-    };
+  /* ---------- 방문 모드 ---------- */
+  function applyVisitMode() {
+    var demo = isDemoActive();
+    var first = isFirstVisit();
+    visitState = { first: first, demo: demo };
+    if (els.demoBanner) els.demoBanner.hidden = !demo;
+    if (els.heroSaved) els.heroSaved.hidden = first;
+    if (els.heroOnboard) els.heroOnboard.hidden = !first;
+    if (els.weekSec) els.weekSec.hidden = first;
+    if (els.monthCard) els.monthCard.hidden = first;
   }
 
-  function fetchTicker(s) {
-    var url = WORKER_BASE_URL + "/?symbol=" + encodeURIComponent(s) + "&range=3y&interval=1wk";
-    return fetch(url, { method: "GET", headers: { "Accept": "application/json" } })
-      .then(function (res) { return res.text(); })
-      .then(function (txt) {
-        var body = null;
-        try { body = JSON.parse(txt); } catch (e) { return; }
-        var r = computeFromSeries(body);
-        if (!r) return;
-        data[s] = r;
-        renderTop3();
-      })
-      .catch(function () { /* 폴백 유지 */ });
+  function renderAll() {
+    updateTopMeta();
+    var fx = effectiveFx();
+    var log = L.loadLog();
+    var sum = L.summarize(log, { fxRate: fx });
+    var r = homeDivCompute();
+    renderHero(sum, r);
+    renderChart(sum, r);
+  }
+
+  /* ---------- 목표 설정 인라인 시트 (목표 종류 3개 · 숫자 1칸 · 저장) ---------- */
+  function bindGoal() {
+    if (!els.heroGoalBtn || !els.heroGoalEdit || !els.heroGoalInput || !els.heroGoalSave) return;
+    var editType = readGoalType();
+
+    function syncGoalForm() {
+      var g = goalOfType(editType);
+      if (els.heroGoalLabel) els.heroGoalLabel.textContent = g.label;
+      els.heroGoalInput.value = String(g.man);
+      els.heroGoalInput.setAttribute("max", editType === "asset" ? "1000000" : "100000");
+      if (els.heroGoalPresets) els.heroGoalPresets.hidden = editType !== "taxfree";
+      if (els.heroGoalHint) {
+        els.heroGoalHint.textContent = editType === "asset"
+          ? "내 투자 총 평가액과 비교해요 (만 원)"
+          : editType === "taxfree"
+            ? "절세계좌(ISA·연금저축·IRP) 보유 평가액과 비교해요 · 연금 600 / 연금+IRP 900 / ISA 2,000 만 원"
+            : "올해 받은(또는 예상) 세후 배당과 비교해요";
+      }
+      var tabs = els.heroGoalTabs ? els.heroGoalTabs.querySelectorAll(".h39-tab") : [];
+      for (var i = 0; i < tabs.length; i++) {
+        var on = tabs[i].getAttribute("data-goal-type") === editType;
+        tabs[i].classList.toggle("on", on);
+        tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+      }
+      if (els.heroGoalMsg) els.heroGoalMsg.textContent = "";
+    }
+    function openEdit(open) {
+      els.heroGoalEdit.hidden = !open;
+      els.heroGoalBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        editType = readGoalType();
+        syncGoalForm();
+        try { els.heroGoalInput.focus(); els.heroGoalInput.select(); } catch (e) {}
+      }
+    }
+    function doSave() {
+      var v = Number(String(els.heroGoalInput.value).replace(/,/g, ""));
+      var maxV = editType === "asset" ? 1000000 : 100000;
+      if (!isFinite(v) || v < 0 || v > maxV) {
+        if (els.heroGoalMsg) els.heroGoalMsg.textContent = "0 ~ " + maxV.toLocaleString("ko-KR") + "만 원 사이로 넣어 주세요.";
+        return;
+      }
+      var val = Math.round(v);
+      if (editType === "asset") writeManKey(GOAL_ASSET_KEY, val);
+      else if (editType === "taxfree") writeManKey(GOAL_TAXFREE_KEY, val);
+      else writeGoalMan(val);
+      writeGoalType(editType);
+      openEdit(false);
+      renderAll();
+    }
+    els.heroGoalBtn.addEventListener("click", function () { openEdit(els.heroGoalEdit.hidden); });
+    els.heroGoalSave.addEventListener("click", doSave);
+    els.heroGoalInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doSave(); } });
+    if (els.heroGoalTabs) {
+      els.heroGoalTabs.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest(".h39-tab") : null;
+        if (!b) return;
+        var t = b.getAttribute("data-goal-type");
+        if (t !== "dividend" && t !== "asset" && t !== "taxfree") return;
+        editType = t;
+        syncGoalForm();
+      });
+    }
+    if (els.heroGoalPresets) {
+      els.heroGoalPresets.addEventListener("click", function (ev) {
+        var b = ev.target && ev.target.closest ? ev.target.closest(".h39-preset") : null;
+        if (!b) return;
+        els.heroGoalInput.value = String(b.getAttribute("data-preset") || "");
+        if (els.heroGoalMsg) els.heroGoalMsg.textContent = "";
+        try { els.heroGoalInput.focus(); } catch (e) {}
+      });
+    }
+  }
+
+  function bindDemo() {
+    if (els.demoStartBtn) els.demoStartBtn.addEventListener("click", function () { startDemo(); });
+    if (els.demoEndBtn) els.demoEndBtn.addEventListener("click", function () { endDemo(); });
   }
 
   applyVisitMode();
-  renderTop3();
-  renderPortfolio();
-  renderMonthCard();
-  renderLimitCard();
-  renderGoalCard();
-  renderFx();
-  bindLimitToggle();
-  bindGoalCard();
+  bindGoal();
+  bindDemo();
+  renderAll();
   loadSchedule();
   fetchFx();
-  for (var t = 0; t < TOP3.length; t++) fetchTicker(TOP3[t]);
-
-  // v32: 샘플 3초 체험 시작 · 체험 끝내기
-  var demoStartBtn = document.getElementById("demoStartBtn");
-  if (demoStartBtn) demoStartBtn.addEventListener("click", function () { startDemo(); });
-  var demoEndBtn = document.getElementById("demoEndBtn");
-  if (demoEndBtn) demoEndBtn.addEventListener("click", function () { endDemo(); });
 
   // 검증용 훅
   window.__home = {
-    getData: function () { return JSON.parse(JSON.stringify(data)); },
     getFx: function () { return JSON.parse(JSON.stringify(fxState)); },
-    monthlyAfter: function (sym, investWon) {
-      var d = data[sym];
-      return Math.round((investWon || INVEST_WON) * (d.y / 100) * (1 - TAX_RATE_USD) / 12);
+    getEffectiveFx: effectiveFx,
+    renderDivNow: renderAll,
+    renderLimitCard: renderAll,
+    renderGoalCard: renderAll,
+    renderPortfolio: renderAll,
+    getGoal: function () {
+      return {
+        goalMan: readGoalMan(), current: goalCurrentState(),
+        type: readGoalType(),
+        assetMan: readManKey(GOAL_ASSET_KEY, GOAL_DEFAULT_ASSET_MAN),
+        taxfreeMan: readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN)
+      };
     },
-    renderPortfolio: renderPortfolio,
-    renderDivNow: renderMonthCard,
-    renderLimitCard: renderLimitCard,
-    renderGoalCard: renderGoalCard,
-    getGoal: function () { return { goalMan: readGoalMan(), current: goalCurrentState() }; },
-    isOnboardVisible: function () {
-      var el = document.getElementById("onboardCard");
-      return !!(el && !el.hidden);
+    isOnboardVisible: function () { return !!(els.heroOnboard && !els.heroOnboard.hidden); },
+    isHeroSavedVisible: function () { return !!(els.heroSaved && !els.heroSaved.hidden); },
+    getHero: function () {
+      return {
+        label: els.heroLabel ? els.heroLabel.textContent : "",
+        amount: els.heroAmount ? els.heroAmount.textContent : "",
+        meta: els.heroMeta ? els.heroMeta.textContent : "",
+        foot: els.heroFoot ? els.heroFoot.textContent : "",
+        barWidth: els.heroGoalBar ? els.heroGoalBar.style.width : ""
+      };
     },
     getDivNow: function () { return JSON.parse(JSON.stringify(computeDivNow())); },
     getLedgerSummary: function () { return L.summarize(L.loadLog(), { fxRate: effectiveFx() }); },
-    getLimit: function () { return L.computeLimit(L.loadLog(), limitPrefs, { fxRate: effectiveFx() }); },
+    getLimit: function () { return L.computeLimit(L.loadLog(), L.loadPrefs(), { fxRate: effectiveFx() }); },
     getSchedule: function () { return JSON.parse(JSON.stringify(schedState)); },
     reloadSchedule: loadSchedule,
     isDemoActive: isDemoActive,
@@ -1999,8 +1809,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=38" defer></script>
-<script src="./nav-drawer.js?v=38" defer></script>
+<script src="./pwa-banner.js?v=39" defer></script>
+<script src="./nav-drawer.js?v=39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

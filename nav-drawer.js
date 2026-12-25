@@ -1,5 +1,7 @@
 /*
- * 로냥랩 배당 연구소 v38 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ * 로냥랩 배당 연구소 v39 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v39: 플로팅 라운드 하단 5탭 바(흰 카드·라운드 31px)·얇은 상단 헤더(홈 '로냥랩' + 우측 USD 환율·v39 메타)·
+ *        Pretendard Variable 폰트·활성 홈 아이콘(채움) 적용
  * ------------------------------------------------------------
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
  *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
@@ -108,9 +110,9 @@
   };
 
   var UPDATES = [
+    { ver: "v39", text: "초심플 리디자인 · Pretendard 폰트 · 새 자산 화면", date: "2026-12-26" },
     { ver: "v38", text: "전 탭 포트폴리오 자동 연동 · 종목 비중 표시", date: "2026-12-26" },
-    { ver: "v37", text: "업비트식 하단 5탭 · 더보기 시트", date: "2026-12-25" },
-    { ver: "v36", text: "전체 업데이트 직행 · 메뉴 카페 안내", date: "2026-12-25" }
+    { ver: "v37", text: "업비트식 하단 5탭 · 더보기 시트", date: "2026-12-25" }
   ];
 
   var GUIDE_TILES = [
@@ -123,6 +125,7 @@
   /* ---------- SVG 선 아이콘 ---------- */
   var ICONS = {
     "i-home": '<path d="M3.2 10.4a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6a2 2 0 0 1 .71 1.53V19a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>',
+    "i-home-solid": '<path fill="currentColor" stroke="none" d="M3.2 10.4a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6a2 2 0 0 1 .71 1.53V19a2 2 0 0 1-2 2h-3.5a1 1 0 0 1-1-1v-5.1a1 1 0 0 0-1-1h-3.4a1 1 0 0 0-1 1V20a1 1 0 0 1-1 1H5.2a2 2 0 0 1-2-2z"/>',
     "i-asset": '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
     "i-calc": '<rect x="4" y="2" width="16" height="20" rx="2.6"/><path d="M8 6.5h8"/><path d="M16 10.5h.01"/><path d="M12 10.5h.01"/><path d="M8 10.5h.01"/><path d="M16 14h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M16 17.5h.01"/><path d="M12 17.5h.01"/><path d="M8 17.5h.01"/>',
     "i-stocks": '<rect x="4.5" y="13.5" width="4" height="7" rx="1.2"/><rect x="10" y="9" width="4" height="11.5" rx="1.2"/><rect x="15.5" y="4.5" width="4" height="16" rx="1.2"/>',
@@ -148,31 +151,34 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
-    ":root{--rl-nav-h:62px;--rl-tab:#9b4f2b;--rl-tab-off:#9d9084;--rl-sub-off:#8f8174;",
-    "--rl-top-bg:rgba(251,247,240,.94);--rl-bar-bg:rgba(255,253,250,.96);--rl-scrim:rgba(45,36,30,.46);}",
+    ":root{--rl-nav-h:62px;--rl-tab:#9b4f2b;--rl-tab-off:#a99a8b;--rl-sub-off:#8f8174;",
+    "--rl-top-bg:rgba(251,247,240,.94);--rl-bar-bg:rgba(255,255,255,.97);--rl-scrim:rgba(30,21,14,.30);}",
     "@media (prefers-color-scheme:dark){:root{--rl-tab:#e59162;--rl-tab-off:#a99c8f;--rl-sub-off:#a99c8f;",
-    "--rl-top-bg:rgba(28,23,20,.94);--rl-bar-bg:rgba(38,32,28,.96);--rl-scrim:rgba(0,0,0,.56);}}",
+    "--rl-top-bg:rgba(28,23,20,.94);--rl-bar-bg:rgba(38,32,28,.97);--rl-scrim:rgba(0,0,0,.56);}}",
 
     "/* 기존 10탭 가로 스크롤은 SEO 링크만 남기고 숨김 */",
     "nav.top-tabs{display:none!important}",
     "html.rl-more-open,html.rl-more-open body{overflow:hidden}",
-    "body{padding-bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px) + 14px)!important}",
+    "body{padding-bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px) + 28px)!important}",
 
-    "/* 상단 브랜드 헤더 */",
+    "/* 상단 얇은 브랜드 헤더 */",
     ".rl-top{position:sticky;top:0;z-index:45;background:var(--rl-top-bg);",
     "-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);",
-    "border-bottom:1px solid rgba(232,223,209,.75);box-sizing:border-box}",
-    "@media (prefers-color-scheme:dark){.rl-top{border-bottom-color:var(--line,#3e342d)}}",
+    "border-bottom:1px solid rgba(232,223,209,.55);box-sizing:border-box}",
+    "@media (prefers-color-scheme:dark){.rl-top{border-bottom-color:rgba(62,52,45,.7)}}",
     ".rl-top-in{max-width:720px;margin:0 auto;height:calc(56px + env(safe-area-inset-top,0px));",
-    "padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:10px;box-sizing:border-box}",
-    ".rl-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;min-height:44px;",
-    "text-decoration:none;color:var(--ink,#2d241e);border-radius:10px;-webkit-tap-highlight-color:transparent}",
+    "padding:env(safe-area-inset-top,0px) 20px 0;display:flex;align-items:center;gap:10px;box-sizing:border-box}",
+    ".rl-brand{display:inline-flex;align-items:center;gap:9px;min-width:0;min-height:44px;",
+    "text-decoration:none;color:var(--ink,#2a2119);border-radius:10px;-webkit-tap-highlight-color:transparent}",
     ".rl-brand:active{opacity:.72}",
-    ".rl-brand:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    ".rl-brand-logo{width:34px;height:34px;flex:0 0 auto;display:block;border-radius:50%;object-fit:cover;",
-    "border:1px solid var(--line,#e8dfd1);background:#fff;box-sizing:border-box}",
-    ".rl-brand-name{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.2;",
+    ".rl-brand:focus-visible{outline:2px solid var(--accent,#9b4f2b);outline-offset:2px}",
+    ".rl-brand-logo{width:32px;height:32px;flex:0 0 auto;display:block;border-radius:50%;object-fit:cover;",
+    "border:1px solid var(--line,#ece3d4);background:#fff;box-sizing:border-box}",
+    ".rl-brand-name{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.2;",
     "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".rl-top-meta{margin-left:auto;flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--muted,#7a6b5d);",
+    "letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}",
+    ".rl-top-meta[hidden]{display:none}",
 
     "/* 상단 서브탭 (그룹 페이지 전용) */",
     ".rl-subtabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:44;",
@@ -189,32 +195,33 @@
     "width:30px;height:3px;border-radius:3px 3px 0 0;background:var(--rl-tab)}",
     "@media (max-width:359px){.rl-subtab{font-size:12.2px;letter-spacing:-.04em}}",
 
-    "/* 하단 고정 5탭 바 */",
-    ".rl-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:2147480003;",
-    "height:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px));",
-    "padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;",
+    "/* 하단 플로팅 라운드 5탭 바 (v39) */",
+    ".rl-tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147480003;",
+    "height:var(--rl-nav-h);border-radius:31px;box-sizing:border-box;",
     "background:var(--rl-bar-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);",
-    "border-top:1px solid var(--line,#e8dfd1);box-shadow:0 -8px 24px rgba(45,36,30,.05);",
-    "font-family:Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    "box-shadow:0 10px 30px rgba(42,33,25,.14),0 1px 3px rgba(42,33,25,.06);",
+    "font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    "@media (prefers-color-scheme:dark){.rl-tabbar{box-shadow:0 10px 30px rgba(0,0,0,.42),0 0 0 1px #3e342d}}",
     ".rl-tabbar-in{max-width:720px;margin:0 auto;height:var(--rl-nav-h);display:grid;",
-    "grid-template-columns:repeat(5,1fr)}",
+    "grid-template-columns:repeat(5,1fr);padding:0 6px}",
     ".rl-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;",
     "gap:3px;padding:2px 0 0;margin:0;border:0;background:transparent;color:var(--rl-tab-off);",
-    "font:inherit;font-size:11px;font-weight:600;letter-spacing:-.02em;line-height:1.2;",
+    "font:inherit;font-size:10.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2;",
     "text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rl-tab:active{opacity:.68}",
-    ".rl-tab:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-4px;border-radius:10px}",
+    ".rl-tab:focus-visible{outline:2px solid var(--accent,#9b4f2b);outline-offset:-4px;border-radius:10px}",
     ".rl-tab svg{width:24px;height:24px;display:block;stroke-width:1.7;flex:0 0 auto}",
+    ".rl-tab .rl-ic-on{display:none}",
     ".rl-tab.is-active{color:var(--rl-tab);font-weight:800}",
     ".rl-tab.is-active svg{stroke-width:2.15}",
+    ".rl-tab.is-active .rl-ic-on{display:block}",
+    ".rl-tab.is-active .rl-ic-off{display:none}",
 
     "/* PC(>=768px): 560px 중앙 정렬 플로팅 도크 */",
     "@media (min-width:768px){",
-    "body{padding-bottom:calc(var(--rl-nav-h) + 34px)!important}",
+    "body{padding-bottom:calc(var(--rl-nav-h) + 44px)!important}",
     ".rl-tabbar{left:50%;right:auto;bottom:14px;width:min(560px,calc(100% - 32px));",
-    "transform:translateX(-50%);height:var(--rl-nav-h);padding-bottom:0;",
-    "border:1px solid var(--line,#e8dfd1);border-radius:20px;",
-    "box-shadow:0 10px 30px rgba(45,36,30,.14);overflow:hidden}",
+    "transform:translateX(-50%);overflow:hidden}",
     "}",
 
     "/* 더보기 바텀 시트 */",
@@ -222,15 +229,15 @@
     "opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;",
     "-webkit-tap-highlight-color:transparent}",
     ".rl-more-scrim.is-open{opacity:1;visibility:visible;transition:opacity .22s ease}",
-    ".rl-more-sheet{position:fixed;left:0;right:0;bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px));",
-    "z-index:2147480002;max-height:calc(100vh - var(--rl-nav-h) - 36px);",
+    ".rl-more-sheet{position:fixed;left:0;right:0;bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px) + 10px);",
+    "z-index:2147480002;max-height:calc(100vh - var(--rl-nav-h) - 46px);",
     "display:flex;flex-direction:column;box-sizing:border-box;",
     "background:var(--bg,#fbf7f0);color:var(--ink,#2d241e);",
     "border-radius:24px 24px 0 0;box-shadow:0 -14px 40px rgba(45,36,30,.28);",
     "padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));",
     "transform:translateY(105%);visibility:hidden;outline:none;",
     "transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s;",
-    "font-family:Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    "font-family:\"Pretendard Variable\",Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
     ".rl-more-sheet.is-open{transform:translateY(0);visibility:visible;",
     "transition:transform .26s cubic-bezier(.2,.8,.2,1)}",
     "@media (min-width:768px){.rl-more-sheet{left:50%;right:auto;width:min(560px,calc(100% - 32px));",
@@ -322,17 +329,29 @@
   }
   var GROUP = groupOf(CUR);
 
-  /* ---------- 상단 브랜드 헤더 ---------- */
+  /* ---------- 상단 브랜드 헤더 (+ 홈 우측 메타: USD 환율 · 버전) ---------- */
+  function refreshTopMeta() {
+    var el = document.getElementById("rlTopMeta");
+    if (!el) return;
+    var v = window.__rlTopMeta;
+    if (typeof v === "function") { try { v = v(); } catch (e) { v = ""; } }
+    var txt = (v == null) ? "" : String(v);
+    if (el.textContent !== txt) el.textContent = txt;
+    el.hidden = !txt;
+  }
+
   function buildTop() {
+    var isHome = CUR === "home.html";
     var h = document.createElement("header");
     h.id = TOP_ID;
     h.className = "rl-top";
     h.innerHTML =
       '<div class="rl-top-in">' +
         '<a class="rl-brand" href="/" aria-label="로냥랩 배당 연구소 홈으로">' +
-          '<img class="rl-brand-logo" src="' + LOGO_SRC + '" alt="" width="34" height="34" decoding="async" />' +
-          '<span class="rl-brand-name">로냥랩 배당 연구소</span>' +
+          '<img class="rl-brand-logo" src="' + LOGO_SRC + '" alt="" width="32" height="32" decoding="async" />' +
+          '<span class="rl-brand-name">' + (isHome ? "로냥랩" : "로냥랩 배당 연구소") + "</span>" +
         "</a>" +
+        '<span class="rl-top-meta" id="rlTopMeta" hidden></span>' +
       "</div>";
     return h;
   }
@@ -457,7 +476,11 @@
       }
       el.className = "rl-tab" + (isActive ? " is-active" : "");
       el.setAttribute("data-tab", t.id);
-      el.innerHTML = svgIcon(t.icon) + "<span>" + t.label + "</span>";
+      if (ICONS[t.icon + "-solid"]) {
+        el.innerHTML = svgIcon(t.icon, "rl-ic-off") + svgIcon(t.icon + "-solid", "rl-ic-on") + "<span>" + t.label + "</span>";
+      } else {
+        el.innerHTML = svgIcon(t.icon) + "<span>" + t.label + "</span>";
+      }
       inner.appendChild(el);
     }
     nav.appendChild(inner);
@@ -658,9 +681,11 @@
     buildMoreSheet();
     markSubtabs();
     bindPortfolioSync();
+    refreshTopMeta();
+    document.addEventListener("rl-topmeta", refreshTopMeta);
     // portfolio.html 내부 스크립트의 init(DOMContentLoaded) 뒤 실제 탭 상태로 한 번 더 맞춤
     document.addEventListener("DOMContentLoaded", markSubtabs);
-    window.addEventListener("load", markSubtabs);
+    window.addEventListener("load", function () { markSubtabs(); refreshTopMeta(); });
     document.addEventListener("keydown", onKeyDown, true);
   }
 
