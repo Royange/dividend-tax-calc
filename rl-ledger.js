@@ -1,5 +1,5 @@
 /*
- * 로냥랩 배당 연구소 — v30 공용 로직 (배당 가계부 · 금융소득 한도 트래커 · 예상 배당 일정)
+ * 로냥랩 배당 연구소 — v31 공용 로직 (배당 가계부 · 실수령 한도 트래커 · 예상 배당 일정)
  * ------------------------------------------------------------------------------------
  * home.html 과 portfolio.html 이 "같은 계산 로직 · 같은 저장값"을 쓰도록 한 파일로 모았습니다.
  *  - 배당 수령 기록장 저장: localStorage `rl_dividend_log_v1`  ({ v: 1, entries: [...] })
@@ -10,6 +10,12 @@
  *  - 금융소득 종합과세 2,000만 원 / 지역가입자 건보료 1,000만 원 문턱은 "일반계좌 배당"만 합산.
  *    ISA·연금저축·IRP 는 분리과세·과세이연이라 합산에서 빠집니다(화면에 한 줄로 명시).
  *  - 문턱 계산은 세전(배당소득금액) 기준. 세후로 적은 기록은 원천징수율(미국 15% · 국내 15.4%)로 세전 환산.
+ *
+ * v31 — 한도 트래커 기준 자동 전환
+ *  - 올해 배당 수령 기록(rl_dividend_log_v1)이 1건 이상: 실수령 기준(기존).
+ *  - 올해 기록이 0건이고 내 포트폴리오(rl_portfolio_v1)에 일반계좌 보유 종목이 있으면:
+ *      포트폴리오 일반계좌 예상 연 배당(세전) + 기타 금융소득 → 예상 기준 (ISA·연금저축·IRP 제외).
+ *  - 둘 다 없으면 기타 금융소득만(없으면 0%).
  *
  * 브라우저에서는 window.RLLedger, Node 테스트에서는 module.exports 로 같은 객체를 내보냅니다.
  */
@@ -79,7 +85,7 @@
 
   function getStorage(s) {
     if (s) return s;
-    try { return (typeof localStorage !== "undefined") ? localStorage : null; } catch (e) { return null; }
+    try { return (typeof localStorage !== "undefined" && localStorage) ? localStorage : null; } catch (e) { return null; }
   }
   function readJSON(storage, key) {
     try {
@@ -310,8 +316,81 @@
   }
 
   /* ----------------------------------------------------------------
-   * 연간 금융소득 한도 트래커 (일반계좌 배당만 반영)
+   * 포트폴리오(rl_portfolio_v1) 예상 연 배당 — 계좌 분리 (일반계좌만 합산)
+   *   저장된 byAcct.general.annualBefore(세전·원화)를 우선 사용하고,
+   *   구버전 저장값은 totalBefore × (일반계좌 평가액 비율)로 추정합니다.
+   *   ISA·연금저축·IRP 는 합산에서 제외합니다(v28 원칙).
+   * ---------------------------------------------------------------- */
+  function portfolioExpected(raw) {
+    var p = raw;
+    if (p === undefined) p = readJSON(null, KEYS.PORTFOLIO);
+    if (typeof p === "string") { try { p = JSON.parse(p); } catch (e) { p = null; } }
+    if (!p || !Array.isArray(p.items) || !p.items.length) return null;
+
+    var generalHeld = 0, taxFreeHeld = 0;
+    for (var i = 0; i < p.items.length; i++) {
+      var it = p.items[i] || {};
+      var sym = String(it.symbol || "").trim().toUpperCase();
+      if (!/^[A-Z0-9.\-^]{1,15}$/.test(sym)) continue;
+      var shares = Number(it.shares);
+      if (!(shares > 0)) continue;
+      if (acctOf(it.acct) === "general") generalHeld += 1;
+      else taxFreeHeld += 1;
+    }
+    var heldCount = generalHeld + taxFreeHeld;
+    if (heldCount === 0) return null;
+
+    var general = 0, taxFree = 0;
+    var ba = (p.byAcct && typeof p.byAcct === "object") ? p.byAcct : null;
+    var hasByAcct = false;
+    if (ba && ba.general && ba.general.annualBefore !== undefined && ba.general.annualBefore !== null) {
+      var bg = Number(ba.general.annualBefore);
+      if (isFinite(bg) && bg >= 0) {
+        hasByAcct = true;
+        general = bg;
+        var tfKeys = ["isa", "pension", "irp"];
+        for (var k = 0; k < tfKeys.length; k++) {
+          var tfa = ba[tfKeys[k]] ? Number(ba[tfKeys[k]].annualBefore) : 0;
+          if (isFinite(tfa) && tfa > 0) taxFree += tfa;
+        }
+      }
+    }
+    if (!hasByAcct && p.generalBefore !== undefined && p.generalBefore !== null) {
+      var gb = Number(p.generalBefore);
+      if (isFinite(gb) && gb >= 0) {
+        hasByAcct = true;
+        general = gb;
+        var tb0 = Number(p.totalBefore);
+        if (isFinite(tb0) && tb0 > general) taxFree = tb0 - general;
+      }
+    }
+    if (!hasByAcct) {
+      var tv = Number(p.totalValue), tb = Number(p.totalBefore), yp = Number(p.yieldPct);
+      if (!isFinite(tb) || !(tb > 0)) tb = (isFinite(tv) && tv > 0 && isFinite(yp) && yp > 0) ? tv * yp / 100 : 0;
+      if (tb > 0) {
+        var gv = Number(p.generalValue);
+        if (generalHeld > 0 && taxFreeHeld === 0) { general = tb; taxFree = 0; }
+        else if (generalHeld === 0) { general = 0; taxFree = tb; }
+        else if (isFinite(tv) && tv > 0 && isFinite(gv) && gv >= 0) {
+          general = tb * Math.min(1, gv / tv);
+          taxFree = tb - general;
+        }
+        // 계좌 분리가 불가능하면 보수적으로 일반계좌 합산 0
+      }
+    }
+    return {
+      generalAnnual: Math.round(general),
+      taxFreeAnnual: Math.round(taxFree),
+      generalHeld: generalHeld, taxFreeHeld: taxFreeHeld, heldCount: heldCount,
+      totalAnnual: Math.round(general + taxFree)
+    };
+  }
+
+  /* ----------------------------------------------------------------
+   * 실수령 한도 트래커 (일반계좌 배당만 반영 · v31 포트폴리오 예상치 폴백)
    * prefs = { insured: "employee" | "regional", otherIncome: 원 }
+   * opts  = { year, fxRate, portfolio: rl_portfolio_v1 객체(또는 문자열) }
+   *   opts.portfolio 를 생략하면 localStorage 의 rl_portfolio_v1 을 읽습니다.
    * ---------------------------------------------------------------- */
   function normalizePrefs(raw) {
     raw = raw || {};
@@ -346,6 +425,30 @@
       if (e.acct === "general") { generalGross += g; generalCount += 1; }
       else { taxFreeGross += g; taxFreeCount += 1; }
     }
+    var recordCount = generalCount + taxFreeCount;
+
+    /* v31: 올해 실수령 기록이 0건이면 내 포트폴리오 일반계좌 예상 연 배당(세전)으로 계산 */
+    var pe = null;
+    if (recordCount === 0) {
+      var pfRaw = Object.prototype.hasOwnProperty.call(opts, "portfolio") ? opts.portfolio : undefined;
+      pe = portfolioExpected(pfRaw);
+    }
+    var fromPortfolio = false;
+    if (recordCount === 0 && pe) {
+      generalGross = pe.generalAnnual;
+      taxFreeGross = pe.taxFreeAnnual;
+      fromPortfolio = pe.generalAnnual > 0;
+    }
+
+    var basis, basisLabel;
+    if (recordCount > 0) { basis = "actual"; basisLabel = "실수령 기준"; }
+    else if (fromPortfolio) { basis = "portfolio"; basisLabel = "예상 기준"; }
+    else if (pr.otherIncome > 0) { basis = "other"; basisLabel = "기타 금융소득 기준"; }
+    else { basis = "none"; basisLabel = "기록 없음"; }
+    var basisNote = "";
+    if (basis === "portfolio") basisNote = "기록장 입력 시 실수령 기준으로 자동 전환";
+    else if (basis === "other" || basis === "none") basisNote = "배당 기록장에 입력하면 실수령 기준으로 바뀌어요";
+
     var threshold = pr.insured === "regional" ? LIMITS.REGIONAL_HEALTH : LIMITS.FIN;
     var total = generalGross + pr.otherIncome;
     var pct = threshold > 0 ? (total / threshold * 100) : 0;
@@ -356,7 +459,7 @@
       thresholdLabel: pr.insured === "regional" ? "지역가입자 건보료 1,000만 원 문턱" : "금융소득 종합과세 2,000만 원 문턱",
       thresholdNote: pr.insured === "regional" ? "건보 1,000만 · 종합과세 2,000만" : "종합과세 2,000만",
       generalGross: Math.round(generalGross), taxFreeGross: Math.round(taxFreeGross),
-      generalCount: generalCount, taxFreeCount: taxFreeCount,
+      generalCount: generalCount, taxFreeCount: taxFreeCount, recordCount: recordCount,
       otherIncome: pr.otherIncome,
       total: Math.round(total),
       pct: pct,
@@ -367,7 +470,15 @@
       finThreshold: LIMITS.FIN,
       finPct: total / LIMITS.FIN * 100,
       finRemaining: Math.max(0, Math.round(LIMITS.FIN - total)),
-      hasAny: generalCount > 0 || taxFreeCount > 0 || pr.otherIncome > 0
+      /* v31: 계산 출처 — actual(실수령) / portfolio(포트폴리오 예상) / other(기타 금융소득) / none */
+      basis: basis, basisLabel: basisLabel, basisNote: basisNote,
+      fromPortfolio: fromPortfolio,
+      portfolioGeneral: pe ? pe.generalAnnual : 0,
+      portfolioTaxFree: pe ? pe.taxFreeAnnual : 0,
+      portfolioGeneralCount: pe ? pe.generalHeld : 0,
+      portfolioTaxFreeCount: pe ? pe.taxFreeHeld : 0,
+      portfolioHeldCount: pe ? pe.heldCount : 0,
+      hasAny: recordCount > 0 || fromPortfolio || pr.otherIncome > 0
     };
   }
 
@@ -534,12 +645,17 @@
     var fx = toNum(p.fxRate);
     if (!isFinite(fx) || fx < 500 || fx > 3000) fx = 0;
     var tv = toNum(p.totalValue), tb = toNum(p.totalBefore), yp = toNum(p.yieldPct);
+    var exp = portfolioExpected(p);
     return {
       items: items,
       fxRate: fx ? Math.round(fx * 100) / 100 : 0,
       totalValue: (isFinite(tv) && tv > 0) ? tv : 0,
       totalBefore: (isFinite(tb) && tb > 0) ? tb : 0,
-      yieldPct: (isFinite(yp) && yp > 0) ? yp : 0
+      yieldPct: (isFinite(yp) && yp > 0) ? yp : 0,
+      generalBefore: exp ? exp.generalAnnual : 0,
+      taxFreeBefore: exp ? exp.taxFreeAnnual : 0,
+      generalHeld: exp ? exp.generalHeld : 0,
+      taxFreeHeld: exp ? exp.taxFreeHeld : 0
     };
   }
 
@@ -553,7 +669,8 @@
     loadLog: loadLog, saveLog: saveLog,
     taxRateOf: taxRateOf, afterOf: afterOf, grossOf: grossOf, toKrw: toKrw,
     summarize: summarize,
-    normalizePrefs: normalizePrefs, loadPrefs: loadPrefs, savePrefs: savePrefs, computeLimit: computeLimit,
+    normalizePrefs: normalizePrefs, loadPrefs: loadPrefs, savePrefs: savePrefs,
+    portfolioExpected: portfolioExpected, computeLimit: computeLimit,
     estimateNext: estimateNext, estimateUpcoming: estimateUpcoming, fallbackMap: fallbackMap, shortNameOf: shortNameOf,
     demoEntries: demoEntries, readPortfolio: readPortfolio,
     fmtWon: fmtWon, fmtManWon: fmtManWon, fmtSignedWon: fmtSignedWon,
