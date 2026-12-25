@@ -427,12 +427,10 @@
     }
     var recordCount = generalCount + taxFreeCount;
 
-    /* v31: 올해 실수령 기록이 0건이면 내 포트폴리오 일반계좌 예상 연 배당(세전)으로 계산 */
-    var pe = null;
-    if (recordCount === 0) {
-      var pfRaw = Object.prototype.hasOwnProperty.call(opts, "portfolio") ? opts.portfolio : undefined;
-      pe = portfolioExpected(pfRaw);
-    }
+    /* v31: 올해 실수령 기록이 0건이면 내 포트폴리오 일반계좌 예상 연 배당(세전)으로 계산
+       v32: 실수령 기준일 때도 연말 예상(포트폴리오 일반계좌 예상 연 배당 + 기타 금융소득) 예고를 위해 항상 읽습니다. */
+    var pfRaw = Object.prototype.hasOwnProperty.call(opts, "portfolio") ? opts.portfolio : undefined;
+    var pe = portfolioExpected(pfRaw);
     var fromPortfolio = false;
     if (recordCount === 0 && pe) {
       generalGross = pe.generalAnnual;
@@ -453,6 +451,18 @@
     var total = generalGross + pr.otherIncome;
     var pct = threshold > 0 ? (total / threshold * 100) : 0;
     var level = total >= threshold ? "over" : (pct >= WARN_PCT ? "warn" : "ok");
+
+    /* v32: 실수령 기준 — 내 포트폴리오 일반계좌 예상 연 배당(세전) + 기타 금융소득이
+       선택한 문턱의 80% 이상/초과라면 연말 예상 예고 배너를 보여줍니다.
+       ISA·연금저축·IRP 는 합산 제외(portfolioExpected.generalAnnual 만 사용).
+       현재 실수령 기준 경고가 이미 더 심한 상태(레벨이 더 높거나 예상%가 더 낮음)면 띄우지 않습니다. */
+    var forecastGeneral = pe ? pe.generalAnnual : 0;
+    var forecastTotal = forecastGeneral + pr.otherIncome;
+    var forecastPct = threshold > 0 ? (forecastTotal / threshold * 100) : 0;
+    var forecastLevel = forecastTotal >= threshold ? "over" : (forecastPct >= WARN_PCT ? "warn" : "ok");
+    var sev = { ok: 0, warn: 1, over: 2 };
+    var forecastShow = basis === "actual" && forecastGeneral > 0 && forecastLevel !== "ok" &&
+      sev[level] <= sev[forecastLevel] && forecastPct > pct;
     return {
       year: year, insured: pr.insured,
       threshold: threshold,
@@ -478,6 +488,14 @@
       portfolioGeneralCount: pe ? pe.generalHeld : 0,
       portfolioTaxFreeCount: pe ? pe.taxFreeHeld : 0,
       portfolioHeldCount: pe ? pe.heldCount : 0,
+      /* v32: 연말 예상 예고 (실수령 기준일 때 포트폴리오 일반계좌 예상 연 배당 + 기타 금융소득) */
+      forecastGeneral: Math.round(forecastGeneral),
+      forecastTotal: Math.round(forecastTotal),
+      forecastPct: forecastPct,
+      forecastLevel: forecastLevel,
+      forecastShow: forecastShow,
+      forecastRemaining: Math.max(0, Math.round(threshold - forecastTotal)),
+      forecastOverBy: Math.max(0, Math.round(forecastTotal - threshold)),
       hasAny: recordCount > 0 || fromPortfolio || pr.otherIncome > 0
     };
   }

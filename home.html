@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=31" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=31" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=32" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=32" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -263,6 +263,16 @@
   .dc-warn[hidden] { display: none; }
   .dc-warn a { color: inherit; font-weight: 800; text-decoration: underline; }
 
+  /* v32: 실수령 기준일 때 연말 예상 예고 배너 (80% 이상 · 포트폴리오 일반계좌 예상 기준) */
+  .dc-forecast {
+    margin-top: 8px; padding: 8px 11px; border-radius: 11px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 11.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+  }
+  .dc-forecast.over { background: var(--bad-soft); color: var(--bad); }
+  .dc-forecast[hidden] { display: none; }
+  .dc-forecast a { color: inherit; font-weight: 800; text-decoration: underline; }
+
   .dash-note { margin: 7px 2px 0; font-size: 10px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
   .dash-note b { font-weight: 700; color: var(--muted); }
 
@@ -423,6 +433,104 @@
   @media (max-width:374px) { .cafe-txt { font-size: 11px; letter-spacing: -0.03em; } }
   @media (max-width:339px) { .cafe-ico { display: none; } }
 
+  /* v32: 상황별 3가지 시작 버튼 */
+  .qs { margin: 0 0 12px; }
+  .qs[hidden] { display: none; }
+  .qs-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 2px 7px; }
+  .qs-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+  .qs-head span { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+  .qs-list { display: grid; grid-template-columns: 1fr; gap: 7px; }
+  .qs-card {
+    display: flex; align-items: center; gap: 9px; min-width: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px 12px; text-decoration: none; color: inherit; box-shadow: var(--shadow);
+    transition: transform .12s ease, border-color .15s ease;
+  }
+  .qs-card:active { transform: scale(.99); }
+  .qs-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .qs-num {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 14px; font-weight: 800; line-height: 1;
+  }
+  .qs-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .qs-title { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; word-break: keep-all; }
+  .qs-desc { font-size: 10.5px; color: var(--muted); line-height: 1.35; word-break: keep-all; }
+  .qs-cta { flex: 0 0 auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+  @media (min-width: 600px) {
+    .qs-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .qs-card { align-items: flex-start; flex-wrap: wrap; gap: 4px 8px; padding: 12px; }
+    .qs-txt { flex: 1 1 calc(100% - 40px); }
+    .qs-cta { margin-left: 34px; }
+  }
+
+  /* v32: 단골용 컴팩트 접이식 바로가기 */
+  details.qs-fold {
+    margin: 0 0 10px; padding: 0 12px;
+    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+  }
+  details.qs-fold[hidden] { display: none; }
+  details.qs-fold summary {
+    cursor: pointer; list-style: none; display: flex; align-items: center; gap: 6px;
+    padding: 8px 0; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em;
+  }
+  details.qs-fold summary::-webkit-details-marker { display: none; }
+  details.qs-fold summary b { color: var(--ink); font-weight: 800; }
+  .qs-fold-arrow { margin-left: auto; font-size: 10px; color: var(--accent-ink); }
+  details.qs-fold[open] .qs-fold-arrow { transform: rotate(180deg); }
+  .qs-fold-list { display: flex; flex-direction: column; gap: 5px; padding: 0 0 9px; }
+  .qs-fold-list a {
+    display: flex; align-items: center; gap: 7px; min-width: 0;
+    padding: 7px 9px; border-radius: 10px; background: var(--soft);
+    text-decoration: none; color: var(--ink); font-size: 11.5px; font-weight: 700;
+    letter-spacing: -0.01em; line-height: 1.3;
+  }
+  .qs-fold-list a span:first-child { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; }
+  .qs-fold-list a span:nth-child(2) { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qs-fold-list a b { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; white-space: nowrap; }
+
+  /* v32: 첫 방문 시작 카드 */
+  .start-card {
+    background: linear-gradient(160deg, var(--accent-soft) 0%, var(--card) 72%);
+    border: 1px solid var(--accent); border-radius: 18px;
+    padding: 14px 15px 13px; margin: 0 0 10px; box-shadow: var(--shadow);
+  }
+  .start-card[hidden] { display: none; }
+  .start-kicker { font-size: 10.5px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; }
+  .start-title { margin: 2px 0 0; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; word-break: keep-all; }
+  .start-sub { margin: 6px 0 10px; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .start-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .start-actions .btn { width: 100%; }
+  .start-note { margin: 8px 0 0; font-size: 10px; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  @media (max-width: 359px) { .start-actions { grid-template-columns: 1fr; } }
+
+  /* v32: 첫 방문에서는 대시보드 카드·제목 대신 시작 카드와 일정만 */
+  .dash-head[hidden], .dash-2[hidden], .dash-note[hidden] { display: none; }
+  .sched-first-tag { font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+  /* v32: 체험 중 인라인 배너 */
+  .demo-banner {
+    display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+    margin: 0 0 10px; padding: 7px 11px;
+    border: 1px dashed var(--accent); border-radius: 12px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 11.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em;
+  }
+  .demo-banner[hidden] { display: none; }
+  .demo-txt { flex: 0 0 auto; white-space: nowrap; }
+  .demo-txt b { font-weight: 800; }
+  .demo-dot { flex: 0 0 auto; color: var(--muted); }
+  .demo-link { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; text-decoration: underline; white-space: nowrap; }
+  .demo-sep { flex: 0 0 auto; color: var(--muted); }
+  .demo-end {
+    flex: 0 0 auto; margin-left: auto; border: 1px solid var(--accent); border-radius: 999px;
+    background: var(--card); color: var(--accent-ink); font: inherit; font-size: 11px; font-weight: 800;
+    padding: 4px 10px; cursor: pointer; white-space: nowrap;
+  }
+  .demo-end:active { transform: scale(.97); }
+  .demo-end:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
   /* ⑥ 접이식 안내 · 푸터 */
   details.pwa {
     margin: 0 0 12px; padding: 10px 14px;
@@ -509,24 +617,89 @@
     </div>
   </section>
 
+  <!-- v32: 체험 중 인라인 배너 (샘플 체험 중일 때만) -->
+  <div class="demo-banner" id="demoBanner" role="status" hidden>
+    <span class="demo-txt"><b>체험 중이에요</b></span>
+    <span class="demo-dot" aria-hidden="true">·</span>
+    <a class="demo-link" href="./portfolio.html">내 종목 넣기 →</a>
+    <span class="demo-sep" aria-hidden="true">|</span>
+    <button type="button" class="demo-end" id="demoEndBtn">체험 끝내기</button>
+  </div>
+
+  <!-- v32: 상황별 3가지 시작 버튼 (첫 방문자에게만 펼쳐 표시) -->
+  <section class="qs" id="quickStart" aria-label="상황별 시작">
+    <div class="qs-head">
+      <h2>어디서부터 해볼까요?</h2>
+      <span>내 상황에 맞게 시작</span>
+    </div>
+    <div class="qs-list">
+      <a class="qs-card" href="./portfolio.html">
+        <span class="qs-num" aria-hidden="true">①</span>
+        <span class="qs-txt">
+          <span class="qs-title">보유 종목 있어요</span>
+          <span class="qs-desc">한 번 입력하면 세금·달력·한도 자동</span>
+        </span>
+        <span class="qs-cta">내 포트폴리오 →</span>
+      </a>
+      <a class="qs-card" href="./">
+        <span class="qs-num" aria-hidden="true">②</span>
+        <span class="qs-txt">
+          <span class="qs-title">세금·건보료만 궁금해요</span>
+          <span class="qs-desc">종목 없이 연봉·배당액만 바로 계산</span>
+        </span>
+        <span class="qs-cta">배당·세금 계산기 →</span>
+      </a>
+      <a class="qs-card" href="./ranking.html">
+        <span class="qs-num" aria-hidden="true">③</span>
+        <span class="qs-txt">
+          <span class="qs-title">종목부터 찾는 중이에요</span>
+          <span class="qs-desc">대표 배당 ETF 20종 수익률 비교</span>
+        </span>
+        <span class="qs-cta">인기 ETF 랭킹 →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- v32: 단골용 컴팩트 바로가기 (접힌 상태로만 노출) -->
+  <details class="qs-fold" id="quickStartFold" hidden>
+    <summary><b>상황별 바로가기</b> 보유 종목 · 세금·건보료 · ETF 랭킹 <span class="qs-fold-arrow" aria-hidden="true">▾</span></summary>
+    <div class="qs-fold-list">
+      <a href="./portfolio.html"><span>①</span><span>보유 종목 있어요</span><b>내 포트폴리오 →</b></a>
+      <a href="./"><span>②</span><span>세금·건보료만 궁금해요</span><b>배당·세금 계산기 →</b></a>
+      <a href="./ranking.html"><span>③</span><span>종목부터 찾는 중이에요</span><b>인기 ETF 랭킹 →</b></a>
+    </div>
+  </details>
+
   <!-- ② 오늘의 대시보드: 예상 배당 일정 · 이번 달 실수령 · 실수령 한도 트래커 -->
-  <section class="dash" aria-label="오늘의 배당 대시보드">
-    <div class="dash-head">
+  <section class="dash" id="dashSection" aria-label="오늘의 배당 대시보드">
+    <div class="dash-head" id="dashHead">
       <h2 class="dash-title">오늘의 대시보드</h2>
       <span class="fx-inline" aria-label="오늘의 USD/KRW 환율"><span>USD/KRW</span> <b class="num" id="fxVal">—</b> <span class="fx-m" id="fxMeta">불러오는 중</span></span>
+    </div>
+
+    <!-- v32: 첫 방문 시작 카드 (첫 방문자에게만, 빈 0원·0.0% 카드 대신) -->
+    <div class="start-card" id="firstStartCard" hidden>
+      <div class="start-kicker">처음 오셨나요?</div>
+      <h3 class="start-title">1분 만에 내 배당 한눈에 보기</h3>
+      <p class="start-sub">보유 종목·수량만 넣으면 이번 달 예상 배당과 세금·한도까지 자동으로 계산돼요.</p>
+      <div class="start-actions">
+        <button type="button" class="btn primary" id="demoStartBtn">샘플로 3초 체험하기</button>
+        <a class="btn ghost" href="./portfolio.html">내 종목 넣기 →</a>
+      </div>
+      <p class="start-note">SCHD 100 · JEPI 50 · O 30 샘플 · 환율 1,350원 기준 예시</p>
     </div>
 
     <!-- ②-1 이번 주·이번 달 예상 배당 일정 (누르면 배당 캘린더) -->
     <a class="dc dc-sched" id="schedCard" href="./calendar.html" aria-label="이번 주·이번 달 예상 배당 일정 — 배당 캘린더로 이동">
       <div class="dc-head">
-        <span class="dc-title"><span aria-hidden="true">📅</span> 이번 주·이번 달 예상 배당</span>
+        <span class="dc-title" id="schedTitle"><span aria-hidden="true">📅</span> 이번 주·이번 달 예상 배당</span>
         <span class="dc-more">캘린더 →</span>
       </div>
       <div class="sched-list" id="schedList"><div class="sched-empty">예상 배당 일정을 불러오는 중…</div></div>
       <div class="sched-badge" id="schedBadge">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</div>
     </a>
 
-    <div class="dash-2">
+    <div class="dash-2" id="dashCards">
       <!-- ②-2 이번 달 실수령 배당 (배당 기록장) -->
       <div class="dc" id="divNowCard" aria-label="이번 달 실수령 배당">
         <div class="dc-head">
@@ -564,7 +737,10 @@
     <!-- ②-4 한도의 80% 이상일 때만 보이는 얇은 인라인 경고 배너 (팝업 없음) -->
     <div class="dc-warn" id="homeLimitWarn" role="status" hidden></div>
 
-    <p class="dash-note">한도 합산은 <b>일반계좌 배당(세전)만</b> · ISA·연금저축·IRP 제외 · 올해 기록이 없으면 <b>내 포트폴리오 예상 배당</b> 기준</p>
+    <!-- v32: 실수령 기준 + 포트폴리오 일반계좌 예상 기준 80% 이상일 때 연말 예상 예고 배너 -->
+    <div class="dc-forecast" id="homeLimitForecast" role="status" hidden></div>
+
+    <p class="dash-note" id="dashNote">한도 합산은 <b>일반계좌 배당(세전)만</b> · ISA·연금저축·IRP 제외 · 올해 기록이 없으면 <b>내 포트폴리오 예상 배당</b> 기준</p>
 
     <!-- ②-5 첫 방문: 내 포트폴리오 입력 안내 (저장된 포트폴리오가 없을 때만) -->
     <a class="ob-bar" id="onboardCard" href="./portfolio.html" aria-label="내 포트폴리오 입력 안내" hidden>
@@ -710,7 +886,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=31"></script>
+<script src="./rl-ledger.js?v=32"></script>
 <script>
 (function () {
   "use strict";
@@ -762,6 +938,162 @@
     var x = Math.round(Number(n) || 0);
     if (!isFinite(x)) x = 0;
     return x.toLocaleString("ko-KR") + "원";
+  }
+
+  /* ---------- v32: 첫 방문 판별 · 샘플 3초 체험 ---------- */
+  var DEMO_KEY = "rl_demo_preview_v1";
+  var DEMO_SAMPLE = {
+    fxRate: 1350,
+    items: [
+      { symbol: "SCHD", name: "Schwab U.S. Dividend Equity ETF", shares: 100, acct: "general" },
+      { symbol: "JEPI", name: "JPMorgan Equity Premium Income ETF", shares: 50, acct: "general" },
+      { symbol: "O", name: "Realty Income Corporation", shares: 30, acct: "general" }
+    ],
+    totalValue: 10979415,   // SCHD 100 · JEPI 50 · O 30 × 기준가 × 1,350원
+    totalBefore: 585117,    // 연 예상 배당(세전) — SCHD 1.057 · JEPI 4.602 · O 3.254
+    yieldPct: 5.33
+  };
+  var visitState = { first: false, demo: false };
+
+  function readDemoFlag() {
+    try { return JSON.parse(localStorage.getItem(DEMO_KEY) || "null"); } catch (e) { return null; }
+  }
+  function writeDemoFlag(flag) {
+    try {
+      if (flag) localStorage.setItem(DEMO_KEY, JSON.stringify(flag));
+      else localStorage.removeItem(DEMO_KEY);
+    } catch (e) {}
+  }
+  function sampleItemsOf(raw) {
+    if (!raw || !Array.isArray(raw.items)) return [];
+    var out = [];
+    for (var i = 0; i < raw.items.length; i++) {
+      var it = raw.items[i] || {};
+      var sym = String(it.symbol || "").trim().toUpperCase();
+      var sh = Math.floor(Number(it.shares) || 0);
+      var acct = String(it.acct || "general").toLowerCase();
+      if (acct !== "isa" && acct !== "pension" && acct !== "irp") acct = "general";
+      out.push(sym + "|" + sh + "|" + acct);
+    }
+    return out;
+  }
+  function sameSampleItems(a, b) {
+    if (a.length !== b.length) return false;
+    var x = a.slice().sort(), y = b.slice().sort();
+    for (var i = 0; i < x.length; i++) if (x[i] !== y[i]) return false;
+    return true;
+  }
+  function isDemoPortfolio(raw) {
+    if (!raw || !Array.isArray(raw.items)) return false;
+    return sameSampleItems(sampleItemsOf(raw), sampleItemsOf(DEMO_SAMPLE));
+  }
+  function isDemoActive() {
+    var flag = readDemoFlag();
+    if (!flag || flag.active !== true) return false;
+    var pf = null;
+    try { pf = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { pf = null; }
+    if (!isDemoPortfolio(pf)) {
+      // 사용자가 직접 수정·저장한 경우 → 체험 플래그만 내리고 데이터는 유지
+      writeDemoFlag(null);
+      return false;
+    }
+    return true;
+  }
+  function hasUserPortfolio() {
+    var pf = readDivNowPortfolio();
+    return !!(pf && pf.items.length > 0);
+  }
+  function isFirstVisit() {
+    if (isDemoActive()) return false;
+    if (hasUserPortfolio()) return false;
+    var sum = L.summarize(L.loadLog(), { fxRate: effectiveFx() });
+    return sum.yearCount === 0;
+  }
+  function applyVisitMode() {
+    var demo = isDemoActive();
+    var first = isFirstVisit();
+    visitState = { first: first, demo: demo };
+    var qs = document.getElementById("quickStart");
+    var fold = document.getElementById("quickStartFold");
+    var banner = document.getElementById("demoBanner");
+    var startCard = document.getElementById("firstStartCard");
+    var dashHead = document.getElementById("dashHead");
+    var dashCards = document.getElementById("dashCards");
+    var dashNote = document.getElementById("dashNote");
+    var warn = document.getElementById("homeLimitWarn");
+    var schedTitle = document.getElementById("schedTitle");
+    var schedCard = document.getElementById("schedCard");
+    var dashSection = document.getElementById("dashSection");
+    if (qs) qs.hidden = !first;
+    if (fold) fold.hidden = first;
+    if (banner) banner.hidden = !demo;
+    if (startCard) startCard.hidden = !first;
+    var onboard = document.getElementById("onboardCard");
+    if (onboard && first) onboard.hidden = true; // v32: 첫 방문은 시작 카드로 대신
+    if (dashHead) dashHead.hidden = first;
+    if (dashCards) dashCards.hidden = first;
+    if (dashNote) dashNote.hidden = first;
+    if (warn && first) warn.hidden = true;
+    if (dashSection) dashSection.setAttribute("aria-label", first ? "배당 시작하기" : "오늘의 배당 대시보드");
+    if (schedTitle) {
+      schedTitle.innerHTML = first
+        ? '<span aria-hidden="true">📅</span> 예상 배당 일정 <span class="sched-first-tag">(인기 ETF 기준)</span>'
+        : '<span aria-hidden="true">📅</span> 이번 주·이번 달 예상 배당';
+    }
+    if (schedCard) {
+      schedCard.setAttribute("aria-label", first
+        ? "예상 배당 일정(인기 ETF 기준) — 배당 캘린더로 이동"
+        : "이번 주·이번 달 예상 배당 일정 — 배당 캘린더로 이동");
+    }
+  }
+  function buildDemoPayload() {
+    var items = [];
+    for (var i = 0; i < DEMO_SAMPLE.items.length; i++) {
+      var s = DEMO_SAMPLE.items[i];
+      items.push({ symbol: s.symbol, name: s.name, shares: s.shares, acct: s.acct });
+    }
+    return {
+      updatedAt: new Date().toISOString(), fxRate: DEMO_SAMPLE.fxRate, demoPreview: true,
+      items: items,
+      totalValue: DEMO_SAMPLE.totalValue, totalBefore: DEMO_SAMPLE.totalBefore, yieldPct: DEMO_SAMPLE.yieldPct,
+      generalValue: DEMO_SAMPLE.totalValue, taxFreeValue: 0, generalBefore: DEMO_SAMPLE.totalBefore,
+      byAcct: {
+        general: { value: DEMO_SAMPLE.totalValue, annualBefore: DEMO_SAMPLE.totalBefore, count: 3 },
+        isa: { value: 0, annualBefore: 0, count: 0 },
+        pension: { value: 0, annualBefore: 0, count: 0 },
+        irp: { value: 0, annualBefore: 0, count: 0 }
+      }
+    };
+  }
+  function refreshHomeView() {
+    applyVisitMode();
+    renderFx();
+    renderMonthCard();
+    renderLimitCard();
+    renderPortfolio();
+    loadSchedule();
+  }
+  function startDemo() {
+    // 첫 방문자일 때만 · 이미 내 종목이나 올해 기록이 있으면 덮어쓰지 않음
+    if (hasUserPortfolio() || !isFirstVisit()) return false;
+    var payload = buildDemoPayload();
+    try {
+      localStorage.setItem("rl_portfolio_v1", JSON.stringify(payload));
+      localStorage.setItem(DEMO_KEY, JSON.stringify({ v: 1, active: true, startedAt: Date.now(), sample: { items: sampleItemsOf(payload) } }));
+    } catch (e) { return false; }
+    refreshHomeView();
+    return true;
+  }
+  function endDemo() {
+    var cur = null;
+    try { cur = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { cur = null; }
+    // 샘플과 똑같을 때만 비움 — 사용자가 직접 수정·저장했으면 그대로 둠
+    if (cur && isDemoPortfolio(cur)) {
+      try { localStorage.removeItem("rl_portfolio_v1"); } catch (e) {}
+    }
+    writeDemoFlag(null);
+    refreshHomeView();
+    return true;
   }
 
   /* ---------- 기준값(폴백) 준비 ---------- */
@@ -976,7 +1308,7 @@
     var hasPf = !!pf;
 
     if (tagEl) tagEl.textContent = (sum.month + 1) + "월";
-    if (onboard) onboard.hidden = hasPf;
+    if (onboard) onboard.hidden = hasPf || visitState.first;
 
     var r = null;
     if (pf) {
@@ -1070,12 +1402,30 @@
     return basis === "other" ? "is-other" : "is-none";
   }
 
+  function applyForecastBanner(el, lim, href) {
+    if (!el) return;
+    if (!lim || !lim.forecastShow) {
+      el.hidden = true;
+      el.className = "dc-forecast";
+      el.innerHTML = "";
+      return;
+    }
+    var pctTxt = Math.round(lim.forecastPct);
+    var amtTxt = esc(L.fmtManWon(lim.forecastTotal));
+    el.className = "dc-forecast" + (lim.forecastLevel === "over" ? " over" : "");
+    el.innerHTML = lim.forecastLevel === "over"
+      ? "⚠️ 이대로 가면 연말엔 한도 초과(약 " + pctTxt + "%, " + amtTxt + ") 위험이에요! · <a href=\"" + esc(href) + "\">세금·건보료 확인 →</a>"
+      : "💡 이대로 가면 연말엔 약 " + pctTxt + "% (" + amtTxt + ") 예상돼요 — 한도 주의 · <a href=\"" + esc(href) + "\">계산기 확인 →</a>";
+    el.hidden = false;
+  }
+
   function renderLimitCard() {
     var card = document.getElementById("limitCard");
     var pctEl = document.getElementById("homeLimitPct");
     var fill = document.getElementById("homeLimitFill");
     var sub = document.getElementById("homeLimitSub");
     var warn = document.getElementById("homeLimitWarn");
+    var forecastEl = document.getElementById("homeLimitForecast");
     var basisEl = document.getElementById("homeLimitBasis");
     var noteEl = document.getElementById("homeLimitNote");
     var inputLink = document.getElementById("homeLimitInputLink");
@@ -1116,6 +1466,11 @@
         ? "⚠️ 금융소득 한도를 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> 넘었어요. 종합과세·건보료 대상이에요. <a href=\"./?from=ledger\">세금·건보료 계산기에서 확인 →</a>"
         : "⚠️ 금융소득 한도의 " + lim.pct.toFixed(0) + "%를 썼어요. 남은 한도 " + esc(L.fmtManWon(lim.remaining)) + ". <a href=\"./?from=ledger\">세금·건보료 계산기에서 확인 →</a>";
       warn.hidden = false;
+    }
+    applyForecastBanner(forecastEl, lim, "./?from=ledger");
+    if (visitState.first) {
+      warn.hidden = true; warn.innerHTML = ""; // v32: 첫 방문 시작 화면에서는 숨김
+      if (forecastEl) { forecastEl.hidden = true; forecastEl.innerHTML = ""; }
     }
     return lim;
   }
@@ -1303,6 +1658,7 @@
       .catch(function () { /* 폴백 유지 */ });
   }
 
+  applyVisitMode();
   renderTop3();
   renderPortfolio();
   renderMonthCard();
@@ -1312,6 +1668,12 @@
   loadSchedule();
   fetchFx();
   for (var t = 0; t < TOP3.length; t++) fetchTicker(TOP3[t]);
+
+  // v32: 샘플 3초 체험 시작 · 체험 끝내기
+  var demoStartBtn = document.getElementById("demoStartBtn");
+  if (demoStartBtn) demoStartBtn.addEventListener("click", function () { startDemo(); });
+  var demoEndBtn = document.getElementById("demoEndBtn");
+  if (demoEndBtn) demoEndBtn.addEventListener("click", function () { endDemo(); });
 
   // 검증용 훅
   window.__home = {
@@ -1332,12 +1694,18 @@
     getLedgerSummary: function () { return L.summarize(L.loadLog(), { fxRate: effectiveFx() }); },
     getLimit: function () { return L.computeLimit(L.loadLog(), limitPrefs, { fxRate: effectiveFx() }); },
     getSchedule: function () { return JSON.parse(JSON.stringify(schedState)); },
-    reloadSchedule: loadSchedule
+    reloadSchedule: loadSchedule,
+    isDemoActive: isDemoActive,
+    isFirstVisit: isFirstVisit,
+    getVisitMode: function () { return JSON.parse(JSON.stringify(visitState)); },
+    getDemoFlag: function () { return readDemoFlag(); },
+    startDemo: startDemo,
+    endDemo: endDemo
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=31" defer></script>
-<script src="./nav-drawer.js?v=31" defer></script>
+<script src="./pwa-banner.js?v=32" defer></script>
+<script src="./nav-drawer.js?v=32" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=31" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=31" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=32" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=32" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -600,25 +600,68 @@
   .dc-warn[hidden] { display: none; }
   .dc-warn.over { background: var(--bad-soft); color: var(--bad); }
   .dc-warn a { color: inherit; font-weight: 800; text-decoration: underline; }
+  /* v32: 실수령 기준일 때 연말 예상 예고 배너 (80% 이상 · 포트폴리오 일반계좌 예상 기준) */
+  .dc-forecast {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 11.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+  }
+  .dc-forecast[hidden] { display: none; }
+  .dc-forecast.over { background: var(--bad-soft); color: var(--bad); }
+  .dc-forecast a { color: inherit; font-weight: 800; text-decoration: underline; }
   .sumhead .acct-strip { margin: 10px 0 0; }
   .sumhead .load-error { margin-top: 10px; }
 
-  /* 세그먼트 탭 */
+  /* 세그먼트 탭 (v32: 활성/비활성 대비 강화 · 아이콘 · 건수 배지) */
   .seg-tabs {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
-    padding: 4px; margin: 0 0 12px;
-    border: 1px solid var(--line); border-radius: 14px; background: var(--soft);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+    padding: 5px; margin: 0 0 12px;
+    border: 1px solid #d8c7b2; border-radius: 14px; background: var(--soft);
   }
   .seg-tab {
-    min-height: 40px; padding: 0 8px; border: 1px solid transparent; border-radius: 10px;
-    background: transparent; color: var(--muted);
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    min-height: 44px; padding: 0 8px; border: 1px solid #cdb79f; border-radius: 10px;
+    background: var(--card); color: var(--ink);
     font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
     cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
   .seg-tab:active { transform: scale(0.99); }
   .seg-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .seg-tab[aria-selected="true"] { background: var(--card); border-color: var(--line); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(45,36,30,0.06); }
+  .seg-tab[aria-selected="true"] {
+    background: #9b4f2b; border-color: #9b4f2b; color: #fffdfa;
+    box-shadow: 0 2px 8px rgba(155, 79, 43, 0.28);
+  }
+  .seg-tab .tab-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; padding: 1px 6px; border-radius: 999px;
+    background: var(--accent-ink); color: var(--on-accent);
+    font-size: 10px; font-weight: 800; line-height: 1.5; letter-spacing: 0;
+  }
+  .seg-tab .tab-badge.has { background: var(--good); color: #fffdfa; }
+  .seg-tab[aria-selected="true"] .tab-badge,
+  .seg-tab[aria-selected="true"] .tab-badge.has {
+    background: rgba(255, 253, 250, 0.24); color: #fffdfa;
+    box-shadow: inset 0 0 0 1px rgba(255, 253, 250, 0.45);
+  }
+  @media (prefers-color-scheme: dark) {
+    .seg-tabs { border-color: #4a3c33; }
+    .seg-tab { background: var(--card); border-color: #5a4a3e; color: var(--ink); }
+    .seg-tab[aria-selected="true"] { background: #e59162; border-color: #e59162; color: #1c1714; box-shadow: none; }
+    .seg-tab .tab-badge { background: #e59162; color: #1c1714; }
+    .seg-tab .tab-badge.has { background: var(--good); color: #1c1714; }
+    .seg-tab[aria-selected="true"] .tab-badge,
+    .seg-tab[aria-selected="true"] .tab-badge.has {
+      background: rgba(28, 23, 20, 0.14); color: #1c1714;
+      box-shadow: inset 0 0 0 1px rgba(28, 23, 20, 0.35);
+    }
+  }
   .tab-panel[hidden] { display: none; }
+  /* v32: 상단 '올해 실수령 배당' 셀 기록장 이동 힌트 */
+  .sum-go {
+    display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 9.5px; font-weight: 800; line-height: 1.5; letter-spacing: -0.01em; white-space: nowrap;
+  }
 
   /* 접이식 보조 기능 (환율 · 백업 · 계산 기준) */
   details.aux {
@@ -860,8 +903,8 @@
       <div class="sum-m" id="heroSub">보유 종목을 불러오는 중…</div>
     </div>
     <div class="sum-2">
-      <button type="button" class="sum-cell" id="sumYearCell" aria-label="올해 실수령 배당 — 배당 수령 기록장 열기">
-        <span class="sum-k2">올해 실수령 배당</span>
+      <button type="button" class="sum-cell" id="sumYearCell" aria-label="올해 실수령 배당 — 배당 기록장 열기">
+        <span class="sum-k2"><span>올해 실수령 배당</span><span class="sum-go" id="sumYearGo">기록 →</span></span>
         <span class="sum-v2 num" id="sumYearAfter">0원</span>
         <span class="sum-m2" id="sumYearSub">기록 0건</span>
       </button>
@@ -872,8 +915,10 @@
       </button>
     </div>
     <div class="sum-gauge" aria-hidden="true"><div class="bar-track"><div class="limit-fill" id="sumLimitFill"></div></div></div>
-    <button type="button" class="basis-switch-hint" id="sumBasisHint" hidden>예상 기준 · 배당 수령 기록장 탭에서 입력하면 실수령 기준으로 전환돼요 →</button>
+    <button type="button" class="basis-switch-hint" id="sumBasisHint" hidden>예상 기준 · 배당 기록장 탭에서 입력하면 실수령 기준으로 전환돼요 →</button>
     <div class="dc-warn" id="sumLimitWarn" role="status" hidden></div>
+    <!-- v32: 실수령 기준 + 포트폴리오 일반계좌 예상 기준 80% 이상일 때 연말 예상 예고 배너 -->
+    <div class="dc-forecast" id="sumLimitForecast" role="status" hidden></div>
     <!-- v27: 계좌별 요약 — 절세계좌 보유분이 1개 이상일 때만 표시 -->
     <div class="acct-strip" id="acctStrip" hidden aria-label="계좌별 보유 요약">
       <span class="acct-strip-tag">계좌별</span>
@@ -882,10 +927,10 @@
     <div class="load-error" id="loadErrorBox" hidden></div>
   </section>
 
-  <!-- 세그먼트 탭: 보유 종목 / 배당 수령 기록장 -->
+  <!-- 세그먼트 탭: 📊 보유 종목 / 📝 배당 기록장 (v32) -->
   <div class="seg-tabs" role="tablist" aria-label="내 포트폴리오 영역">
-    <button type="button" role="tab" id="tabHoldings" class="seg-tab" aria-selected="true" aria-controls="panelHoldings" data-tab="holdings">보유 종목</button>
-    <button type="button" role="tab" id="tabLedger" class="seg-tab" aria-selected="false" aria-controls="panelLedger" data-tab="ledger">배당 수령 기록장</button>
+    <button type="button" role="tab" id="tabHoldings" class="seg-tab" aria-selected="true" aria-controls="panelHoldings" data-tab="holdings"><span aria-hidden="true">📊</span> 보유 종목</button>
+    <button type="button" role="tab" id="tabLedger" class="seg-tab" aria-selected="false" aria-controls="panelLedger" data-tab="ledger"><span aria-hidden="true">📝</span> 배당 기록장 <span class="tab-badge" id="tabLedgerBadge">입력</span></button>
   </div>
 
   <!-- ============ 패널 1: 보유 종목 ============ -->
@@ -1078,13 +1123,14 @@
         </div>
 
         <div class="dc-warn" id="ledgerLimitWarn" role="status" hidden></div>
+        <div class="dc-forecast" id="ledgerLimitForecast" role="status" hidden></div>
       </div>
     </section>
 
-    <!-- 배당 수령 기록장 -->
-    <section class="card" aria-label="배당 수령 기록장">
+    <!-- 📝 배당 기록장 -->
+    <section class="card" aria-label="배당 기록장">
       <h2 class="card-title">
-        <span>배당 수령 기록장</span>
+        <span>📝 배당 기록장</span>
         <span class="type-pill" id="ledgerCountPill">0건</span>
       </h2>
 
@@ -1249,7 +1295,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=31"></script>
+<script src="./rl-ledger.js?v=32"></script>
 <script>
 (function () {
   "use strict";
@@ -1639,11 +1685,14 @@
     sumLimitSub: document.getElementById("sumLimitSub"),
     sumLimitFill: document.getElementById("sumLimitFill"),
     sumLimitWarn: document.getElementById("sumLimitWarn"),
+    sumLimitForecast: document.getElementById("sumLimitForecast"),
     sumGauge: document.querySelector(".sum-gauge"),
     sumLimitBasis: document.getElementById("sumLimitBasis"),
     sumBasisHint: document.getElementById("sumBasisHint"),
     tabHoldings: document.getElementById("tabHoldings"),
     tabLedger: document.getElementById("tabLedger"),
+    tabLedgerBadge: document.getElementById("tabLedgerBadge"),
+    sumYearGo: document.getElementById("sumYearGo"),
     panelHoldings: document.getElementById("panelHoldings"),
     panelLedger: document.getElementById("panelLedger"),
     ledgerLimitBox: document.getElementById("ledgerLimitBox"),
@@ -1653,6 +1702,7 @@
     ledgerLimitSub: document.getElementById("ledgerLimitSub"),
     ledgerLimitDetail: document.getElementById("ledgerLimitDetail"),
     ledgerLimitWarn: document.getElementById("ledgerLimitWarn"),
+    ledgerLimitForecast: document.getElementById("ledgerLimitForecast"),
     ledgerLimitBasis: document.getElementById("ledgerLimitBasis"),
     ledgerLimitBasisNote: document.getElementById("ledgerLimitBasisNote"),
     otherIncomeInput: document.getElementById("otherIncomeInput"),
@@ -3123,6 +3173,23 @@
       : "⚠️ 금융소득 한도의 " + lim.pct.toFixed(0) + "%를 썼어요. 남은 한도 " + esc(L.fmtManWon(lim.remaining)) + ". <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>";
     el.hidden = false;
   }
+  /* v32: 실수령 기준 + 포트폴리오 일반계좌 예상 연 배당(세전) + 기타 금융소득이 80% 이상/초과일 때 연말 예상 예고 */
+  function applyForecastBanner(el, lim, href) {
+    if (!el) return;
+    if (!lim || !lim.forecastShow) {
+      el.hidden = true;
+      el.className = "dc-forecast";
+      el.innerHTML = "";
+      return;
+    }
+    var pctTxt = Math.round(lim.forecastPct);
+    var amtTxt = esc(L.fmtManWon(lim.forecastTotal));
+    el.className = "dc-forecast" + (lim.forecastLevel === "over" ? " over" : "");
+    el.innerHTML = lim.forecastLevel === "over"
+      ? "⚠️ 이대로 가면 연말엔 한도 초과(약 " + pctTxt + "%, " + amtTxt + ") 위험이에요! · <a href=\"" + esc(href) + "\">세금·건보료 확인 →</a>"
+      : "💡 이대로 가면 연말엔 약 " + pctTxt + "% (" + amtTxt + ") 예상돼요 — 한도 주의 · <a href=\"" + esc(href) + "\">계산기 확인 →</a>";
+    el.hidden = false;
+  }
 
   function renderLedger() {
     if (!els.lgYearAfter) return;
@@ -3156,6 +3223,7 @@
     }
     updateSumBasisHint(lim);
     applyWarnBanner(els.sumLimitWarn, lim, calcHrefLedger);
+    applyForecastBanner(els.sumLimitForecast, lim, calcHrefLedger);
 
     /* ---- 연간 실수령 한도 트래커 카드 ---- */
     els.ledgerLimitTitle.textContent = lim.thresholdLabel;
@@ -3179,8 +3247,14 @@
     for (var bi = 0; bi < insBtns.length; bi++) insBtns[bi].setAttribute("aria-pressed", insBtns[bi].getAttribute("data-insured") === lim.insured ? "true" : "false");
     if (document.activeElement !== els.otherIncomeInput) els.otherIncomeInput.value = limitPrefs.otherIncome > 0 ? String(limitPrefs.otherIncome) : "";
     applyWarnBanner(els.ledgerLimitWarn, lim, calcHrefLedger);
+    applyForecastBanner(els.ledgerLimitForecast, lim, calcHrefLedger);
 
     /* ---- 기록장 요약 ---- */
+    if (els.tabLedgerBadge) {
+      els.tabLedgerBadge.textContent = sum.yearCount > 0 ? sum.yearCount + "건" : "입력";
+      els.tabLedgerBadge.className = "tab-badge" + (sum.yearCount > 0 ? " has" : "");
+    }
+    if (els.sumYearGo) els.sumYearGo.textContent = sum.yearCount > 0 ? "보기 →" : "기록 →";
     els.ledgerCountPill.textContent = ledgerEntries.length + "건";
     els.lgYearAfter.textContent = L.fmtWon(sum.yearAfter);
     els.lgYearSub.textContent = sum.yearCount > 0 ? ("세전 환산 " + L.fmtManWon(sum.yearGross) + " · 기록 " + sum.yearCount + "건") : "기록 0건";
@@ -3739,9 +3813,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=31"></script>
-<script src="./pwa-banner.js?v=31" defer></script>
-<script src="./nav-drawer.js?v=31" defer></script>
+<script src="./range-guard.js?v=32"></script>
+<script src="./pwa-banner.js?v=32" defer></script>
+<script src="./nav-drawer.js?v=32" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
