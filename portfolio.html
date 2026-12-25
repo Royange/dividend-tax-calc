@@ -1455,6 +1455,17 @@
       generalHeld: generalHeld
     };
   }
+  /* v31: 시세·배당을 아직 못 불러왔을 때(로딩·실패) 직전 저장 집계를 유지할지 — 종목·수량·계좌 구성이 같을 때만 */
+  function sameItemSet(a, b) {
+    if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      var x = a[i] || {}, y = b[i] || {};
+      if (String(x.symbol || "").toUpperCase() !== String(y.symbol || "").toUpperCase()) return false;
+      if (Math.floor(Number(x.shares) || 0) !== Math.floor(Number(y.shares) || 0)) return false;
+      if (acctOf(x.acct) !== acctOf(y.acct)) return false;
+    }
+    return true;
+  }
   function buildPayload() {
     var items = [];
     for (var i = 0; i < state.items.length; i++) {
@@ -1472,19 +1483,35 @@
       items.push(item);
     }
     var payload = { updatedAt: new Date().toISOString(), fxRate: state.fxRate, items: items };
-    if (lastSummary && lastSummary.totalValue > 0) {
-      payload.totalValue = lastSummary.totalValue;
-      payload.totalBefore = lastSummary.totalBefore;
-      payload.yieldPct = lastSummary.yieldPct;
-    }
-    // v27: 계좌별 집계 — 기존 필드는 그대로 두고 선택 필드만 추가
-    if (currentModel && currentModel.totalValue > 0 && currentModel.tickers && currentModel.tickers.length > 0) {
+    var liveAgg = !!(currentModel && currentModel.totalValue > 0 && currentModel.tickers && currentModel.tickers.length > 0);
+    if (liveAgg) {
+      if (lastSummary && lastSummary.totalValue > 0) {
+        payload.totalValue = lastSummary.totalValue;
+        payload.totalBefore = lastSummary.totalBefore;
+        payload.yieldPct = lastSummary.yieldPct;
+      }
+      // v27: 계좌별 집계 — 기존 필드는 그대로 두고 선택 필드만 추가
       var agg = computeAcctAgg(currentModel);
       payload.byAcct = agg;
       payload.generalValue = agg.general.value;
       payload.taxFreeValue = agg.isa.value + agg.pension.value + agg.irp.value;
       // v28: 일반계좌 세전 연 배당 — 금융소득 2,000만 원 문턱·세금 계산기 연동에 우선 사용
       payload.generalBefore = agg.general.annualBefore;
+    } else {
+      // v31: 시세를 불러오는 중이거나 실패했을 때 — 같은 종목 구성·환율이면 직전 저장 집계를 지우지 않고 유지
+      var prev = null;
+      try { prev = JSON.parse(localStorage.getItem(PORTFOLIO_KEY) || "null"); } catch (e2) { prev = null; }
+      if (prev && prev.byAcct && sameItemSet(prev.items, items) && Number(prev.fxRate) === Number(state.fxRate)) {
+        if (prev.totalValue > 0) { payload.totalValue = prev.totalValue; payload.totalBefore = prev.totalBefore; payload.yieldPct = prev.yieldPct; }
+        payload.byAcct = prev.byAcct;
+        payload.generalValue = prev.generalValue;
+        payload.taxFreeValue = prev.taxFreeValue;
+        payload.generalBefore = prev.generalBefore;
+      } else if (lastSummary && lastSummary.totalValue > 0) {
+        payload.totalValue = lastSummary.totalValue;
+        payload.totalBefore = lastSummary.totalBefore;
+        payload.yieldPct = lastSummary.yieldPct;
+      }
     }
     return payload;
   }
