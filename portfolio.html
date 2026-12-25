@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=29" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=29" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=30" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=30" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -540,6 +540,226 @@
   .seo-guide .seo-links { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
   .seo-guide a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
   .seo-guide a:hover { text-decoration: underline; }
+
+  /* ================= v30: 상단 요약 헤더 · 세그먼트 탭 · 배당 기록장 ================= */
+  .sumhead { padding: 13px 13px 12px; }
+  .sum-hero { padding: 0 2px 10px; border-bottom: 1px solid var(--line); }
+  .sum-k { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: var(--accent-ink); line-height: 1.3; }
+  .sum-k .type-pill { font-size: 10.5px; padding: 2px 8px; }
+  .sum-v {
+    margin-top: 3px; font-size: 27px; font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.15; font-variant-numeric: tabular-nums; word-break: keep-all;
+  }
+  .sum-m { margin-top: 3px; font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .sum-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .sum-cell {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px;
+    min-width: 0; padding: 9px 10px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--bg);
+    color: inherit; font: inherit; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .sum-cell:active { transform: scale(0.99); background: var(--accent-soft); }
+  .sum-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sum-k2 { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  .sum-v2 {
+    font-size: 16px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25;
+    font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .sum-m2 { font-size: 10.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .sum-cell.warn .sum-v2 { color: var(--warn); }
+  .sum-cell.over { border-color: var(--bad); }
+  .sum-cell.over .sum-v2 { color: var(--bad); }
+  .sum-gauge { margin-top: 8px; }
+  .sum-gauge .bar-track { height: 7px; margin-top: 0; }
+  .sum-gauge.warn .limit-fill { background: var(--warn); }
+  .sum-gauge.over .limit-fill { background: var(--bad); }
+  .dc-warn {
+    margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+    background: var(--warn-soft); color: var(--warn);
+    font-size: 11.5px; font-weight: 700; line-height: 1.5; word-break: keep-all;
+  }
+  .dc-warn[hidden] { display: none; }
+  .dc-warn.over { background: var(--bad-soft); color: var(--bad); }
+  .dc-warn a { color: inherit; font-weight: 800; text-decoration: underline; }
+  .sumhead .acct-strip { margin: 10px 0 0; }
+  .sumhead .load-error { margin-top: 10px; }
+
+  /* 세그먼트 탭 */
+  .seg-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    padding: 4px; margin: 0 0 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--soft);
+  }
+  .seg-tab {
+    min-height: 40px; padding: 0 8px; border: 1px solid transparent; border-radius: 10px;
+    background: transparent; color: var(--muted);
+    font: inherit; font-size: 13.5px; font-weight: 800; letter-spacing: -0.02em;
+    cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .seg-tab:active { transform: scale(0.99); }
+  .seg-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .seg-tab[aria-selected="true"] { background: var(--card); border-color: var(--line); color: var(--accent-ink); box-shadow: 0 1px 2px rgba(45,36,30,0.06); }
+  .tab-panel[hidden] { display: none; }
+
+  /* 접이식 보조 기능 (환율 · 백업 · 계산 기준) */
+  details.aux {
+    margin: 0 0 12px; padding: 11px 13px;
+    border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
+  }
+  details.aux > summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 800; color: var(--ink); }
+  details.aux > summary::-webkit-details-marker { display: none; }
+  details.aux > summary::after { content: " ▾"; color: var(--muted); font-weight: 700; }
+  details.aux[open] > summary::after { content: " ▴"; }
+  details.aux .aux-body { margin-top: 10px; }
+
+  /* 가입 유형 토글 (한도 트래커 · 홈과 같은 저장값 rl_limit_prefs_v1) */
+  .seg-mini { flex: 0 0 auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg-mini button {
+    border: 0; background: var(--card); color: var(--muted);
+    font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2;
+    padding: 5px 9px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .seg-mini button + button { border-left: 1px solid var(--line); }
+  .seg-mini button[aria-pressed="true"] { background: var(--accent-ink); color: var(--on-accent); }
+  .seg-mini button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
+  @media (prefers-color-scheme: dark) { .seg-mini button[aria-pressed="true"] { color: #1c1714; } }
+
+  /* 연간 금융소득 한도 트래커 */
+  .lt-box { padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
+  .lt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .lt-title { font-size: 12.5px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
+  .lt-pct { flex: 0 0 auto; font-size: 17px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+  .lt-sub { margin-top: 4px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .lt-sub b { color: var(--ink); font-weight: 800; }
+  .lt-detail { margin-top: 4px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .lt-note { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .lt-note strong { color: var(--accent-ink); font-weight: 800; }
+  .lt-other { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+  .lt-other label { display: block; margin-bottom: 5px; font-size: 12px; font-weight: 700; }
+  .lt-box.warn .lt-pct { color: var(--warn); }
+  .lt-box.warn .limit-fill { background: var(--warn); }
+  .lt-box.over { border-color: var(--bad); }
+  .lt-box.over .lt-pct { color: var(--bad); }
+  .lt-box.over .limit-fill { background: var(--bad); }
+  .lt-box.ok .lt-pct { color: var(--accent-ink); }
+
+  /* 배당 기록장 */
+  .lg-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lg-sum-cell { padding: 10px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+  .lg-k { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; }
+  .lg-v { margin-top: 2px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lg-m { margin-top: 2px; font-size: 10.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lg-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .lg-cmp-item {
+    font-size: 11px; font-weight: 700; color: var(--muted);
+    padding: 4px 8px; border-radius: 999px; background: var(--soft); line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+  .lg-cmp-item.up { color: var(--good); background: var(--good-soft); }
+  .lg-cmp-item.down { color: var(--bad); background: var(--bad-soft); }
+
+  .lg-acct { margin-top: 11px; }
+  .lg-acct-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); }
+  .lg-acct-gen { display: block; height: 100%; width: 0%; background: var(--accent); transition: width .25s ease; }
+  .lg-acct-tf { display: block; height: 100%; width: 0%; background: var(--good); transition: width .25s ease; }
+  .lg-acct-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .lg-acct-legend b { color: var(--ink); font-weight: 800; }
+  .lg-acct-legend em { font-style: normal; opacity: 0.9; }
+  .lg-acct-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; }
+  .lg-acct-legend .dot.gen { background: var(--accent); }
+  .lg-acct-legend .dot.tf { background: var(--good); }
+
+  .lg-chart-wrap { margin-top: 10px; padding: 8px 6px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  #lgChart { display: block; width: 100%; height: 168px; }
+
+  .lg-empty { margin-top: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
+  .lg-empty[hidden] { display: none; }
+  .lg-empty p { margin: 0 0 6px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+
+  details.lg-form-wrap { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  details.lg-form-wrap > summary { cursor: pointer; list-style: none; font-size: 13px; font-weight: 800; color: var(--accent-ink); }
+  details.lg-form-wrap > summary::-webkit-details-marker { display: none; }
+  details.lg-form-wrap > summary::after { content: " ▾"; color: var(--muted); }
+  details.lg-form-wrap[open] > summary::after { content: " ▴"; }
+  .lg-form { margin-top: 10px; }
+  .lg-form .field { margin-bottom: 10px; }
+  .lg-form label, .lg-lbl { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; color: var(--ink); }
+  .lg-req { font-size: 10.5px; font-weight: 800; color: var(--accent-ink); margin-left: 3px; }
+  .lg-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .lg-form input[type="date"], .lg-form input[type="text"] {
+    width: 100%; min-width: 0; height: 42px; padding: 0 10px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font-size: 15px; font-weight: 600; font-family: inherit;
+  }
+  .lg-form input[type="date"]:focus, .lg-form input[type="text"]:focus,
+  .lg-form input[type="number"]:focus, #otherIncomeInput:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .lg-form input[type="number"] {
+    width: 100%; min-width: 0; height: 42px; padding: 0 10px;
+    border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+    font-size: 16px;
+  }
+  .lg-row2 .field { min-width: 0; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip {
+    flex: 0 0 auto; min-height: 34px; padding: 5px 11px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
+  @media (prefers-color-scheme: dark) { .chip.active { color: #1c1714; } }
+  .lg-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .lg-form-actions .backup-msg { margin-top: 0; }
+
+  .lg-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 6px; }
+  .lg-list-head h3 { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); }
+  .lg-list-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+  .lg-list { display: flex; flex-direction: column; gap: 6px; }
+  .lg-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 9px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg);
+  }
+  .lg-item.editing { border-color: var(--accent); background: var(--accent-soft); }
+  .lg-item-main { flex: 1 1 auto; min-width: 0; }
+  .lg-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+  .lg-item-date { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .lg-tag {
+    display: inline-flex; align-items: center; padding: 1px 6px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; line-height: 1.5; white-space: nowrap;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .lg-tag.tf { background: var(--good-soft); color: var(--good); }
+  .lg-tag.demo { background: var(--soft); color: var(--muted); }
+  .lg-item-sym { font-size: 12px; font-weight: 700; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lg-item-sym small { font-size: 10.5px; font-weight: 600; color: var(--muted); margin-left: 3px; }
+  .lg-item-amt { margin-top: 3px; font-size: 12.5px; font-weight: 700; font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .lg-item-amt b { font-weight: 800; }
+  .lg-item-amt span { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .lg-item-memo { margin-top: 2px; font-size: 11px; color: var(--muted); line-height: 1.4; word-break: break-word; }
+  .lg-item-actions { flex: 0 0 auto; display: flex; flex-direction: column; gap: 4px; }
+  .lg-act {
+    min-height: 28px; padding: 2px 8px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font: inherit; font-size: 10.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+  }
+  .lg-act:active { transform: scale(0.96); }
+  .lg-act.danger { background: var(--bad); border-color: var(--bad); color: #fffdfa; }
+  @media (prefers-color-scheme: dark) { .lg-act.danger { color: #1c1714; } }
+  .lg-list-empty { padding: 10px 2px; font-size: 12px; color: var(--muted); }
+  .lg-demo-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
+    margin-top: 10px; padding: 8px 10px; border-radius: 10px;
+    background: var(--soft); border: 1px solid var(--line);
+    font-size: 11.5px; font-weight: 700; color: var(--muted);
+  }
+  .lg-demo-bar[hidden] { display: none; }
+  .lg-backup { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .lg-backup .backup-msg { margin-top: 0; }
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -607,170 +827,359 @@
   </nav>
 
   <header class="head">
-    <div class="badge-row">
-      <span class="badge">이 기기에만 저장</span>
-      <span class="badge alt">전 탭 자동 연동</span>
-    </div>
     <h1>내 포트폴리오</h1>
-    <p class="sub">보유 종목·수량을 넣으면 평가액·예상 배당·2,000만 원 문턱 사용률을 자동 계산하고, 4개 탭으로 그대로 넘겨요.</p>
+    <p class="sub">보유 종목과 받은 배당을 한곳에. 이 기기에만 저장 · 전 탭 자동 연동.</p>
   </header>
 
-  <!-- 배당 캘린더에 저장된 종목이 있을 때만 보이는 제안 -->
-  <div class="pf-suggest" id="calSuggest" hidden role="status">
-    <span id="calSuggestMsg">배당 캘린더에 저장된 종목이 있어요.</span>
-    <span class="pf-suggest-actions">
-      <button type="button" id="calSuggestBtn">배당 캘린더 값 불러오기</button>
-      <button type="button" id="calSuggestKeep" class="ghost">샘플 유지</button>
-    </span>
-  </div>
-
-  <!-- ① 보유 종목 · 수량 -->
-  <section class="card" aria-label="보유 종목과 수량 관리">
-    <h2 class="card-title">
-      <span>① 보유 종목 · 수량</span>
-      <span class="type-pill" id="holdingCountPill">0종목</span>
-    </h2>
-
-    <div id="holdingList" aria-label="보유 종목 목록"></div>
-    <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
-    <div class="holdings-foot">
-      <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. 최대 10종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS) · 종목마다 <strong>계좌(일반·ISA·연금저축·IRP)</strong>를 골라 두면 계좌 배분 최적화에서 절세계좌 보유분을 리밸런싱에서 빼고 계산해요</p>
-      <button id="resetBtn" class="link-btn" type="button">초기화 (샘플로 되돌리기)</button>
+  <!-- 상단 요약 헤더: 총 평가액 · 올해 실수령 배당 · 남은 안전 한도 -->
+  <section class="card sumhead" id="sumHead" aria-label="내 자산 요약">
+    <div class="sum-hero">
+      <div class="sum-k">총 평가액 <span class="type-pill" id="summaryPill">3종목</span></div>
+      <div class="sum-v num" id="heroValue">—</div>
+      <div class="sum-m" id="heroSub">보유 종목을 불러오는 중…</div>
     </div>
-
-    <hr class="divider" />
-
-    <div class="field">
-      <div class="field-top">
-        <label for="fxInput">적용 환율 (원/달러)</label>
-        <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
-      </div>
-      <div class="input-row">
-        <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
-        <span class="unit">원</span>
-      </div>
-      <p class="hint">ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용해요. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
+    <div class="sum-2">
+      <button type="button" class="sum-cell" id="sumYearCell" aria-label="올해 실수령 배당 — 배당 수령 기록장 열기">
+        <span class="sum-k2">올해 실수령 배당</span>
+        <span class="sum-v2 num" id="sumYearAfter">0원</span>
+        <span class="sum-m2" id="sumYearSub">기록 0건</span>
+      </button>
+      <button type="button" class="sum-cell" id="sumLimitCell" aria-label="남은 안전 한도 — 금융소득 한도 트래커 열기">
+        <span class="sum-k2">남은 안전 한도</span>
+        <span class="sum-v2 num" id="sumLimitLeft">—</span>
+        <span class="sum-m2" id="sumLimitSub">—</span>
+      </button>
     </div>
-
-    <hr class="divider" />
-
-    <div class="backup-row">
-      <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
-      <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
-    </div>
-    <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요.</p>
-    <div class="backup-msg" id="backupMsg" role="status"></div>
-
-    <div class="backup-box" id="copyBox" hidden>
-      <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
-      <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
-      <div class="backup-actions">
-        <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
-      </div>
-    </div>
-
-    <div class="backup-box" id="restoreBox" hidden>
-      <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
-      <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
-      <div class="backup-actions">
-        <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
-        <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
-      </div>
-      <div class="backup-msg" id="restoreMsg" role="status"></div>
-    </div>
-
-    <p class="device-note" id="privacyNote">🔒 이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
-  </section>
-
-  <!-- ② 포트폴리오 요약 -->
-  <section class="card" aria-label="내 포트폴리오 요약">
-    <h2 class="card-title">
-      <span>② 포트폴리오 요약</span>
-      <span class="type-pill" id="summaryPill">3종목</span>
-    </h2>
-
-    <div class="hero">
-      <div class="hero-label">현재 평가액 (원화 환산)</div>
-      <div class="hero-num" id="heroValue">—</div>
-      <div class="hero-sub" id="heroSub">보유 종목을 불러오는 중…</div>
-    </div>
-
+    <div class="sum-gauge" aria-hidden="true"><div class="bar-track"><div class="limit-fill" id="sumLimitFill"></div></div></div>
+    <div class="dc-warn" id="sumLimitWarn" role="status" hidden></div>
     <!-- v27: 계좌별 요약 — 절세계좌 보유분이 1개 이상일 때만 표시 -->
     <div class="acct-strip" id="acctStrip" hidden aria-label="계좌별 보유 요약">
       <span class="acct-strip-tag">계좌별</span>
       <span id="acctStripText"></span>
     </div>
-
-    <div class="kpi-grid">
-      <div class="kpi">
-        <div class="kpi-k">연 배당(세후)</div>
-        <div class="kpi-v" id="kpiAnnualAfter">—</div>
-        <div class="kpi-m" id="kpiAnnualAfterSub">세전 —</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-k">배당수익률</div>
-        <div class="kpi-v" id="kpiYield">—</div>
-        <div class="kpi-m">연 배당 ÷ 평가액</div>
-      </div>
-      <div class="kpi">
-        <div class="kpi-k">월평균(세후)</div>
-        <div class="kpi-v" id="kpiMonthly">—</div>
-        <div class="kpi-m" id="kpiMonthlySub">세전 —</div>
-      </div>
-    </div>
-
-    <div class="limit-box" id="limitBox">
-      <div class="limit-top">
-        <span class="limit-title">금융소득 2,000만 원 문턱 대비</span>
-        <span class="limit-pct" id="limitPct">0.0%</span>
-      </div>
-      <div class="limit-basis" id="limitBasis">일반계좌 기준 · ISA·연금·IRP 제외</div>
-      <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="limitFill"></div></div>
-      <div class="limit-sub" id="limitSub">일반계좌 세전 연 배당 0원 / 20,000,000원</div>
-      <div class="limit-msg" id="limitMsg" hidden></div>
-    </div>
-
     <div class="load-error" id="loadErrorBox" hidden></div>
-
-    <p class="hint"><strong>최근 1년 배당(TTM)</strong> × 수량 · 미국 15% / 국내 15.4% 세후 차감 · 문턱은 <strong>일반계좌 세전 연 배당</strong> 기준</p>
   </section>
 
-  <!-- ③ 다른 탭으로 이어서 보기 -->
-  <section class="card" aria-label="다른 탭으로 이어서 보기">
-    <h2 class="card-title">
-      <span>③ 다른 탭으로 이어서 보기</span>
-      <span class="type-pill">자동 연동</span>
-    </h2>
-    <p class="sync-lead">각 탭을 누르면 지금 입력한 종목·금액이 자동 연동되어 바로 열려요.</p>
-    <button type="button" class="sync-all-btn" id="syncAllBtn">🔄 전체 탭 한 번에 연동하기</button>
-    <div class="sync-all-status" id="syncAllStatus" role="status" hidden>
-      <span class="sync-msg" id="syncAllMsg"></span>
-      <span class="sync-time" id="syncAllTime"></span>
-    </div>
-    <div class="link-grid">
-      <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio"><span class="lt-badge lt-all">전체 종목·배당<em>절세계좌 포함</em></span><span class="lt-title">배당 캘린더에서 보기 →</span><span class="lt-desc">종목·수량·환율 그대로 1~12월 배당 달력</span></a>
-      <a class="link-tile" id="linkCalc" href="./?from=portfolio"><span class="lt-badge lt-gen">일반계좌 배당만<em>절세계좌 제외</em></span><span class="lt-title">세금·건보료 계산기 →</span><span class="lt-desc">일반계좌 예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
-      <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">포트폴리오 백테스트 →</span><span class="lt-desc">평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
-      <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">종목 수익률 비교 →</span><span class="lt-desc">비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
-      <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio"><span class="lt-badge lt-gen">일반계좌 보유분만<em>절세계좌 제외</em></span><span class="lt-title">계좌 배분 최적화 →</span><span class="lt-desc">일반계좌 평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
-      <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">목표 월배당 설계기 →</span><span class="lt-desc">현재 시드(평가액)·배당수익률 그대로</span></a>
-      <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">파이어(은퇴) 계산기 →</span><span class="lt-desc">투자 자산(평가액)·연 배당금 그대로</span></a>
-    </div>
-    <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
-  </section>
+  <!-- 세그먼트 탭: 보유 종목 / 배당 수령 기록장 -->
+  <div class="seg-tabs" role="tablist" aria-label="내 포트폴리오 영역">
+    <button type="button" role="tab" id="tabHoldings" class="seg-tab" aria-selected="true" aria-controls="panelHoldings" data-tab="holdings">보유 종목</button>
+    <button type="button" role="tab" id="tabLedger" class="seg-tab" aria-selected="false" aria-controls="panelLedger" data-tab="ledger">배당 수령 기록장</button>
+  </div>
 
-  <!-- ④ 계산 기준 · 한계 -->
-  <section class="card" aria-label="계산 기준과 한계">
-    <h2 class="card-title"><span>④ 계산 기준 · 한계</span></h2>
-    <div class="limit-note">
-      <p><strong>Yahoo Finance의 최근 1년 시세·배당 내역으로 계산한 참고용 금액입니다.</strong> 실제 배당 확정액·환율·세율과 차이가 있을 수 있고, 세무 신고용이 아닙니다.</p>
-      <p>· <strong>평가액</strong>: 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량(미국 종목은 원/달러 환율로 환산).</p>
-      <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
-      <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
-      <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
-      <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1)에만 저장되며 서버로 보내지 않아요.</p>
+  <!-- ============ 패널 1: 보유 종목 ============ -->
+  <div class="tab-panel" id="panelHoldings" role="tabpanel" aria-labelledby="tabHoldings">
+
+    <!-- 배당 캘린더에 저장된 종목이 있을 때만 보이는 제안 -->
+    <div class="pf-suggest" id="calSuggest" hidden role="status">
+      <span id="calSuggestMsg">배당 캘린더에 저장된 종목이 있어요.</span>
+      <span class="pf-suggest-actions">
+        <button type="button" id="calSuggestBtn">배당 캘린더 값 불러오기</button>
+        <button type="button" id="calSuggestKeep" class="ghost">샘플 유지</button>
+      </span>
     </div>
-  </section>
+
+    <!-- ① 보유 종목 · 수량 -->
+    <section class="card" aria-label="보유 종목과 수량 관리">
+      <h2 class="card-title">
+        <span>보유 종목 · 수량</span>
+        <span class="type-pill" id="holdingCountPill">0종목</span>
+      </h2>
+
+      <div id="holdingList" aria-label="보유 종목 목록"></div>
+      <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
+      <div class="holdings-foot">
+        <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. 최대 10종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS) · 종목마다 <strong>계좌(일반·ISA·연금저축·IRP)</strong>를 골라 두면 계좌 배분 최적화에서 절세계좌 보유분을 리밸런싱에서 빼고 계산해요</p>
+        <button id="resetBtn" class="link-btn" type="button">초기화 (샘플로 되돌리기)</button>
+      </div>
+    </section>
+
+    <!-- ② 예상 배당 요약 -->
+    <section class="card" aria-label="예상 배당 요약">
+      <h2 class="card-title">
+        <span>예상 배당 요약</span>
+        <span class="cs-sub">최근 1년 배당(TTM) 기준</span>
+      </h2>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-k">연 배당(세후)</div>
+          <div class="kpi-v" id="kpiAnnualAfter">—</div>
+          <div class="kpi-m" id="kpiAnnualAfterSub">세전 —</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-k">배당수익률</div>
+          <div class="kpi-v" id="kpiYield">—</div>
+          <div class="kpi-m">연 배당 ÷ 평가액</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-k">월평균(세후)</div>
+          <div class="kpi-v" id="kpiMonthly">—</div>
+          <div class="kpi-m" id="kpiMonthlySub">세전 —</div>
+        </div>
+      </div>
+
+      <div class="limit-box" id="limitBox">
+        <div class="limit-top">
+          <span class="limit-title">예상 연 배당 · 금융소득 2,000만 원 문턱 대비</span>
+          <span class="limit-pct" id="limitPct">0.0%</span>
+        </div>
+        <div class="limit-basis" id="limitBasis">일반계좌 기준 · ISA·연금·IRP 제외</div>
+        <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="limitFill"></div></div>
+        <div class="limit-sub" id="limitSub">일반계좌 세전 연 배당 0원 / 20,000,000원</div>
+        <div class="limit-msg" id="limitMsg" hidden></div>
+      </div>
+
+      <p class="hint"><strong>최근 1년 배당(TTM)</strong> × 수량 · 미국 15% / 국내 15.4% 세후 차감 · 문턱은 <strong>일반계좌 세전 연 배당</strong> 기준 · 올해 실제 수령액 기준 한도는 위 ‘남은 안전 한도’</p>
+    </section>
+
+    <!-- ③ 다른 탭으로 이어서 보기 -->
+    <section class="card" aria-label="다른 탭으로 이어서 보기">
+      <h2 class="card-title">
+        <span>다른 탭으로 이어서 보기</span>
+        <span class="type-pill">자동 연동</span>
+      </h2>
+      <p class="sync-lead">각 탭을 누르면 지금 입력한 종목·금액이 자동 연동되어 바로 열려요.</p>
+      <button type="button" class="sync-all-btn" id="syncAllBtn">🔄 전체 탭 한 번에 연동하기</button>
+      <div class="sync-all-status" id="syncAllStatus" role="status" hidden>
+        <span class="sync-msg" id="syncAllMsg"></span>
+        <span class="sync-time" id="syncAllTime"></span>
+      </div>
+      <div class="link-grid">
+        <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio"><span class="lt-badge lt-all">전체 종목·배당<em>절세계좌 포함</em></span><span class="lt-title">배당 캘린더에서 보기 →</span><span class="lt-desc">종목·수량·환율 그대로 1~12월 배당 달력</span></a>
+        <a class="link-tile" id="linkCalc" href="./?from=portfolio"><span class="lt-badge lt-gen">일반계좌 배당만<em>절세계좌 제외</em></span><span class="lt-title">세금·건보료 계산기 →</span><span class="lt-desc">일반계좌 예상 연 배당(세전) 만 원 단위 자동 입력</span></a>
+        <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">포트폴리오 백테스트 →</span><span class="lt-desc">평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
+        <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">종목 수익률 비교 →</span><span class="lt-desc">비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
+        <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio"><span class="lt-badge lt-gen">일반계좌 보유분만<em>절세계좌 제외</em></span><span class="lt-title">계좌 배분 최적화 →</span><span class="lt-desc">일반계좌 평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
+        <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">목표 월배당 설계기 →</span><span class="lt-desc">현재 시드(평가액)·배당수익률 그대로</span></a>
+        <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">파이어(은퇴) 계산기 →</span><span class="lt-desc">투자 자산(평가액)·연 배당금 그대로</span></a>
+      </div>
+      <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
+    </section>
+
+    <!-- 보조 기능: 환율 · 백업 · 복원 (접이식) -->
+    <details class="aux" id="auxHoldings">
+      <summary>⚙ 환율 · 백업 · 복원</summary>
+      <div class="aux-body">
+        <div class="field">
+          <div class="field-top">
+            <label for="fxInput">적용 환율 (원/달러)</label>
+            <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
+          </div>
+          <div class="input-row">
+            <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
+            <span class="unit">원</span>
+          </div>
+          <p class="hint">ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용해요. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
+        </div>
+
+        <hr class="divider" />
+
+        <div class="backup-row">
+          <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
+          <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
+        </div>
+        <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요. 배당 기록장도 함께 백업돼요.</p>
+        <div class="backup-msg" id="backupMsg" role="status"></div>
+
+        <div class="backup-box" id="copyBox" hidden>
+          <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
+          <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
+          <div class="backup-actions">
+            <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
+          </div>
+        </div>
+
+        <div class="backup-box" id="restoreBox" hidden>
+          <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
+          <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
+          <div class="backup-actions">
+            <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
+            <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
+          </div>
+          <div class="backup-msg" id="restoreMsg" role="status"></div>
+        </div>
+
+        <p class="device-note" id="privacyNote">🔒 이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
+      </div>
+    </details>
+
+    <!-- 계산 기준 · 한계 (접이식) -->
+    <details class="aux" id="auxNotes">
+      <summary>계산 기준 · 한계</summary>
+      <div class="aux-body">
+        <div class="limit-note">
+          <p><strong>Yahoo Finance의 최근 1년 시세·배당 내역으로 계산한 참고용 금액입니다.</strong> 실제 배당 확정액·환율·세율과 차이가 있을 수 있고, 세무 신고용이 아닙니다.</p>
+          <p>· <strong>평가액</strong>: 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량(미국 종목은 원/달러 환율로 환산).</p>
+          <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
+          <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
+          <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
+          <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1 · 배당 기록장 rl_dividend_log_v1)에만 저장되며 서버로 보내지 않아요.</p>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <!-- ============ 패널 2: 배당 수령 기록장 ============ -->
+  <div class="tab-panel" id="panelLedger" role="tabpanel" aria-labelledby="tabLedger" hidden>
+
+    <!-- 연간 금융소득 한도 트래커 (일반계좌 배당만 반영) -->
+    <section class="card" aria-label="연간 금융소득 한도 트래커">
+      <h2 class="card-title">
+        <span>연간 금융소득 한도</span>
+        <span class="seg-mini" role="group" aria-label="가입 유형 선택">
+          <button type="button" data-insured="employee" aria-pressed="true">직장가입자</button>
+          <button type="button" data-insured="regional" aria-pressed="false">지역가입자</button>
+        </span>
+      </h2>
+
+      <div class="lt-box" id="ledgerLimitBox">
+        <div class="lt-top">
+          <span class="lt-title" id="ledgerLimitTitle">금융소득 종합과세 2,000만 원 문턱</span>
+          <span class="lt-pct num" id="ledgerLimitPct">0.0%</span>
+        </div>
+        <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="ledgerLimitFill"></div></div>
+        <div class="lt-sub" id="ledgerLimitSub">남은 안전 한도 —</div>
+        <div class="lt-detail" id="ledgerLimitDetail"></div>
+        <p class="lt-note"><strong>일반계좌 배당만 합산</strong> · ISA·연금저축·IRP는 분리과세·과세이연이라 제외</p>
+
+        <div class="lt-other">
+          <label for="otherIncomeInput">올해 기타 금융소득 직접 추가</label>
+          <div class="input-row">
+            <input id="otherIncomeInput" type="number" min="0" step="10000" inputmode="numeric" placeholder="0" />
+            <span class="unit">원</span>
+          </div>
+          <p class="hint">예: 예금 이자, 기록하기 전에 이미 받은 배당. 입력하면 바로 한도에 더해져요.</p>
+        </div>
+
+        <div class="dc-warn" id="ledgerLimitWarn" role="status" hidden></div>
+      </div>
+    </section>
+
+    <!-- 배당 수령 기록장 -->
+    <section class="card" aria-label="배당 수령 기록장">
+      <h2 class="card-title">
+        <span>배당 수령 기록장</span>
+        <span class="type-pill" id="ledgerCountPill">0건</span>
+      </h2>
+
+      <div class="lg-sum">
+        <div class="lg-sum-cell">
+          <div class="lg-k">올해 누적 실수령</div>
+          <div class="lg-v num" id="lgYearAfter">0원</div>
+          <div class="lg-m" id="lgYearSub">기록 0건</div>
+        </div>
+        <div class="lg-sum-cell">
+          <div class="lg-k">이번 달 실수령</div>
+          <div class="lg-v num" id="lgMonthAfter">0원</div>
+          <div class="lg-m" id="lgMonthSub">—</div>
+        </div>
+      </div>
+
+      <div class="lg-cmp" id="lgCompare">
+        <span class="lg-cmp-item" id="lgCmpPrev">전월 대비 —</span>
+        <span class="lg-cmp-item" id="lgCmpPrevYear">전년 동월 대비 —</span>
+      </div>
+
+      <div class="lg-acct">
+        <div class="lg-acct-bar" aria-hidden="true"><span class="lg-acct-gen" id="lgAcctGenBar"></span><span class="lg-acct-tf" id="lgAcctTfBar"></span></div>
+        <div class="lg-acct-legend">
+          <span><i class="dot gen"></i>일반 <b class="num" id="lgAcctGen">0%</b> <em class="num" id="lgAcctGenAmt"></em></span>
+          <span><i class="dot tf"></i>절세 <b class="num" id="lgAcctTf">0%</b> <em class="num" id="lgAcctTfAmt"></em></span>
+        </div>
+      </div>
+
+      <div class="lg-chart-wrap">
+        <canvas id="lgChart" height="168" role="img" aria-label="올해 월별 실수령 배당 막대 그래프"></canvas>
+      </div>
+
+      <!-- 빈 상태 -->
+      <div class="lg-empty" id="lgEmpty" hidden>
+        <p>아직 배당 기록이 없어요. 받은 배당을 한 줄씩 적어 두면 올해 누적·월별 흐름·한도 사용률이 자동으로 쌓여요.</p>
+        <button type="button" class="link-btn" id="lgDemoBtn">예시 데이터로 미리 체험해 보기 →</button>
+      </div>
+
+      <!-- 기록 추가·수정 폼 -->
+      <details class="lg-form-wrap" id="lgFormWrap" open>
+        <summary id="lgFormSummary">＋ 배당 기록 추가</summary>
+        <form id="lgForm" class="lg-form" novalidate>
+          <div class="lg-row2">
+            <div class="field">
+              <label for="lgDate">지급일</label>
+              <input id="lgDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="lgAmount">금액 <span class="lg-req" id="lgCcyLabel">KRW</span></label>
+              <input id="lgAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
+            </div>
+          </div>
+          <div class="field">
+            <label for="lgSymbol">종목 · 티커</label>
+            <input id="lgSymbol" type="text" list="lgSymbolList" autocomplete="off" autocapitalize="characters" placeholder="예: SCHD · 458730.KS · 자유 입력" maxlength="30" />
+            <datalist id="lgSymbolList"></datalist>
+          </div>
+          <div class="field">
+            <span class="lg-lbl">계좌</span>
+            <div class="chip-row" id="lgAcctChips" role="group" aria-label="계좌 선택">
+              <button type="button" class="chip active" data-acct="general" aria-pressed="true">일반</button>
+              <button type="button" class="chip" data-acct="isa" aria-pressed="false">ISA</button>
+              <button type="button" class="chip" data-acct="pension" aria-pressed="false">연금저축</button>
+              <button type="button" class="chip" data-acct="irp" aria-pressed="false">IRP</button>
+            </div>
+          </div>
+          <div class="lg-row2">
+            <div class="field">
+              <span class="lg-lbl">통화</span>
+              <div class="chip-row" id="lgCcyChips" role="group" aria-label="통화 선택">
+                <button type="button" class="chip active" data-ccy="KRW" aria-pressed="true">KRW</button>
+                <button type="button" class="chip" data-ccy="USD" aria-pressed="false">USD</button>
+              </div>
+            </div>
+            <div class="field">
+              <span class="lg-lbl">입력 금액 기준</span>
+              <div class="chip-row" id="lgTypeChips" role="group" aria-label="세후·세전 선택">
+                <button type="button" class="chip active" data-type="after" aria-pressed="true">세후 실수령</button>
+                <button type="button" class="chip" data-type="before" aria-pressed="false">세전</button>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="lgMemo">메모 (선택)</label>
+            <input id="lgMemo" type="text" maxlength="120" placeholder="예: 12월 분기 배당" />
+          </div>
+          <p class="hint" id="lgFormHint">받은 금액(세후 실수령)을 그대로 적으면 돼요. 세전으로 적으면 미국 15% · 국내 15.4% 원천징수를 빼서 세후를 계산해요.</p>
+          <div class="lg-form-actions">
+            <button type="submit" class="btn-primary" id="lgSaveBtn">기록 저장</button>
+            <button type="button" class="link-btn" id="lgCancelBtn" hidden>수정 취소</button>
+            <span class="backup-msg" id="lgFormMsg" role="status"></span>
+          </div>
+        </form>
+      </details>
+
+      <!-- 기록 목록 -->
+      <div class="lg-list-head">
+        <h3>기록 목록</h3>
+        <span class="lg-list-sub" id="lgListSub">최신순</span>
+      </div>
+      <div id="lgList" class="lg-list"></div>
+
+      <!-- 예시 데이터 표시줄 -->
+      <div class="lg-demo-bar" id="lgDemoBar" hidden>
+        <span id="lgDemoMsg">예시 데이터가 들어 있어요.</span>
+        <button type="button" class="link-btn" id="lgDemoClearBtn">예시 데이터 삭제</button>
+      </div>
+
+      <!-- 백업 -->
+      <div class="lg-backup">
+        <button type="button" class="link-btn" id="lgCsvBtn">CSV 내보내기</button>
+        <button type="button" class="link-btn" id="lgJsonBtn">JSON 내보내기</button>
+        <button type="button" class="link-btn" id="lgImportBtn">JSON 불러오기</button>
+        <input type="file" id="lgImportFile" accept="application/json,.json" hidden />
+      </div>
+      <div class="backup-msg" id="lgBackupMsg" role="status"></div>
+      <p class="device-note">🔒 기록은 이 기기 브라우저(localStorage · rl_dividend_log_v1)에만 저장돼요. USD 기록은 적용 환율로 원화 환산해 집계합니다.</p>
+    </section>
+  </div>
+
 
   <!-- 계산 방법 · 간단 예시 · 자주 묻는 질문 (정적 HTML · JS 없이도 읽힘) -->
   <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
@@ -810,13 +1219,16 @@
       <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
     </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-24</div>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-25</div>
   </footer>
 </div>
 
+<script src="./rl-ledger.js?v=30"></script>
 <script>
 (function () {
   "use strict";
+
+  var L = window.RLLedger;
 
   /* ================================================================
    * 설정 · 상수
@@ -1164,7 +1576,71 @@
     copyBox: document.getElementById("copyBox"),
     copyInput: document.getElementById("copyInput"),
     copyCloseBtn: document.getElementById("copyCloseBtn"),
-    backupMsg: document.getElementById("backupMsg")
+    backupMsg: document.getElementById("backupMsg"),
+    // v30: 상단 요약 헤더 · 세그먼트 탭 · 배당 기록장
+    sumYearCell: document.getElementById("sumYearCell"),
+    sumLimitCell: document.getElementById("sumLimitCell"),
+    sumYearAfter: document.getElementById("sumYearAfter"),
+    sumYearSub: document.getElementById("sumYearSub"),
+    sumLimitLeft: document.getElementById("sumLimitLeft"),
+    sumLimitSub: document.getElementById("sumLimitSub"),
+    sumLimitFill: document.getElementById("sumLimitFill"),
+    sumLimitWarn: document.getElementById("sumLimitWarn"),
+    sumGauge: document.querySelector(".sum-gauge"),
+    tabHoldings: document.getElementById("tabHoldings"),
+    tabLedger: document.getElementById("tabLedger"),
+    panelHoldings: document.getElementById("panelHoldings"),
+    panelLedger: document.getElementById("panelLedger"),
+    ledgerLimitBox: document.getElementById("ledgerLimitBox"),
+    ledgerLimitTitle: document.getElementById("ledgerLimitTitle"),
+    ledgerLimitPct: document.getElementById("ledgerLimitPct"),
+    ledgerLimitFill: document.getElementById("ledgerLimitFill"),
+    ledgerLimitSub: document.getElementById("ledgerLimitSub"),
+    ledgerLimitDetail: document.getElementById("ledgerLimitDetail"),
+    ledgerLimitWarn: document.getElementById("ledgerLimitWarn"),
+    otherIncomeInput: document.getElementById("otherIncomeInput"),
+    ledgerCountPill: document.getElementById("ledgerCountPill"),
+    lgYearAfter: document.getElementById("lgYearAfter"),
+    lgYearSub: document.getElementById("lgYearSub"),
+    lgMonthAfter: document.getElementById("lgMonthAfter"),
+    lgMonthSub: document.getElementById("lgMonthSub"),
+    lgCmpPrev: document.getElementById("lgCmpPrev"),
+    lgCmpPrevYear: document.getElementById("lgCmpPrevYear"),
+    lgAcctGenBar: document.getElementById("lgAcctGenBar"),
+    lgAcctTfBar: document.getElementById("lgAcctTfBar"),
+    lgAcctGen: document.getElementById("lgAcctGen"),
+    lgAcctGenAmt: document.getElementById("lgAcctGenAmt"),
+    lgAcctTf: document.getElementById("lgAcctTf"),
+    lgAcctTfAmt: document.getElementById("lgAcctTfAmt"),
+    lgChart: document.getElementById("lgChart"),
+    lgEmpty: document.getElementById("lgEmpty"),
+    lgDemoBtn: document.getElementById("lgDemoBtn"),
+    lgDemoBar: document.getElementById("lgDemoBar"),
+    lgDemoMsg: document.getElementById("lgDemoMsg"),
+    lgDemoClearBtn: document.getElementById("lgDemoClearBtn"),
+    lgFormWrap: document.getElementById("lgFormWrap"),
+    lgFormSummary: document.getElementById("lgFormSummary"),
+    lgForm: document.getElementById("lgForm"),
+    lgDate: document.getElementById("lgDate"),
+    lgAmount: document.getElementById("lgAmount"),
+    lgCcyLabel: document.getElementById("lgCcyLabel"),
+    lgSymbol: document.getElementById("lgSymbol"),
+    lgSymbolList: document.getElementById("lgSymbolList"),
+    lgAcctChips: document.getElementById("lgAcctChips"),
+    lgCcyChips: document.getElementById("lgCcyChips"),
+    lgTypeChips: document.getElementById("lgTypeChips"),
+    lgMemo: document.getElementById("lgMemo"),
+    lgFormHint: document.getElementById("lgFormHint"),
+    lgSaveBtn: document.getElementById("lgSaveBtn"),
+    lgCancelBtn: document.getElementById("lgCancelBtn"),
+    lgFormMsg: document.getElementById("lgFormMsg"),
+    lgList: document.getElementById("lgList"),
+    lgListSub: document.getElementById("lgListSub"),
+    lgBackupMsg: document.getElementById("lgBackupMsg"),
+    lgCsvBtn: document.getElementById("lgCsvBtn"),
+    lgJsonBtn: document.getElementById("lgJsonBtn"),
+    lgImportBtn: document.getElementById("lgImportBtn"),
+    lgImportFile: document.getElementById("lgImportFile")
   };
 
   var rowEls = []; // index -> { root, tickerInput, ccyBadge, nameEl, qtyInput, delBtn, valueEl, annualEl, weightEl, statusEl, lastStatusKey }
@@ -1848,6 +2324,7 @@
     renderSummary(model, rows);
     updateLinks(model);
     saveState();
+    renderLedger();
   }
 
   /* ================================================================
@@ -1913,7 +2390,10 @@
   }
 
   function onCopyJson() {
-    var text = JSON.stringify(buildPayload(), null, 2);
+    var payload = buildPayload();
+    // v30: 백업 코드에 배당 기록장(rl_dividend_log_v1)도 함께 담아요 (rl_portfolio_v1 저장 구조는 그대로)
+    payload.dividendLog = ledgerEntries;
+    var text = JSON.stringify(payload, null, 2);
     function done(ok) {
       if (ok) {
         els.copyBox.hidden = true;
@@ -1971,10 +2451,12 @@
       var fx = Number(p.fxRate);
       if (isFinite(fx) && fx >= 500 && fx <= 3000) state.fxRate = Math.round(fx * 100) / 100;
     }
+    var addedLog = 0;
+    if (p && !Array.isArray(p) && Array.isArray(p.dividendLog)) addedLog = mergeLedgerFromBackup(p.dividendLog);
     els.restoreBox.hidden = true;
     els.restoreInput.value = "";
     els.restoreMsg.textContent = "";
-    els.backupMsg.textContent = "포트폴리오 " + items.length + "종목을 불러왔어요.";
+    els.backupMsg.textContent = "포트폴리오 " + items.length + "종목을 불러왔어요." + (addedLog > 0 ? (" 배당 기록 " + addedLog + "건도 함께 불러왔어요.") : "");
     syncFxInput();
     renderRows();
     refreshNow();
@@ -2477,11 +2959,15 @@
       els.restoreMsg.textContent = "";
     });
     els.copyCloseBtn.addEventListener("click", function () { els.copyBox.hidden = true; });
+
+    bindLedgerEvents();
   }
 
   function init() {
     var saved = loadState();
     state = saved || defaultState();
+    ledgerEntries = L.loadLog();
+    limitPrefs = L.loadPrefs();
 
     // 처음 여는 경우: 배당 캘린더에 저장된 종목이 있으면 초기 불러오기 제안
     if (!saved) {
@@ -2510,8 +2996,615 @@
     if (!state.fxManual) fetchFx();
     refreshNow();
 
+    resetLedgerForm();
+    fillSymbolDatalist();
+    setTabFromUrl();
+
     renderSyncStatus(false);
     setInterval(function () { if (els.syncAllStatus && !els.syncAllStatus.hidden) renderSyncTime(); }, 30000);
+  }
+
+  /* ================================================================
+   * v30: 배당 수령 기록장 + 연간 금융소득 한도 트래커
+   *   - 저장: localStorage rl_dividend_log_v1 (배당 기록) · rl_limit_prefs_v1 (가입 유형 · 기타 금융소득)
+   *   - rl_portfolio_v1 구조는 그대로 두고, 적용 환율(state.fxRate)만 빌려 원화 환산에 씁니다.
+   *   - 계산 규칙은 rl-ledger.js(window.RLLedger) — home.html 과 같은 로직·같은 저장값.
+   * ================================================================ */
+  var ledgerEntries = [];
+  var ledgerEditingId = null;
+  var ledgerPendingDel = "";
+  var ledgerPendingDelTimer = null;
+  var ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
+  var limitPrefs = L.loadPrefs();
+  var ledgerChartInfo = { byMonth: null, drawn: false, max: 0 };
+  var ledgerTabParam = null;
+
+  function fmtCur(amount, currency) {
+    var a = Number(amount) || 0;
+    if (currency === "USD") return "$" + a.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Math.round(a).toLocaleString("ko-KR") + "원";
+  }
+  function todayIso() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+  function ledgerFx() { return state.fxRate; }
+  function ledgerModel() {
+    var fx = ledgerFx();
+    return {
+      sum: L.summarize(ledgerEntries, { fxRate: fx }),
+      lim: L.computeLimit(ledgerEntries, limitPrefs, { fxRate: fx })
+    };
+  }
+  function ledgerCalcHref(lim) {
+    if (!lim || !(lim.total > 0)) return "./?from=portfolio";
+    return "./?from=portfolio&div=" + Number((lim.total / 10000).toFixed(4));
+  }
+  function applyWarnBanner(el, lim, href) {
+    if (!el) return;
+    if (lim.level === "ok") {
+      el.hidden = true;
+      el.className = "dc-warn";
+      el.innerHTML = "";
+      return;
+    }
+    el.className = "dc-warn" + (lim.level === "over" ? " over" : "");
+    el.innerHTML = lim.level === "over"
+      ? "⚠️ 금융소득 한도를 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> 넘었어요. 종합과세·건보료 대상이에요. <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>"
+      : "⚠️ 금융소득 한도의 " + lim.pct.toFixed(0) + "%를 썼어요. 남은 한도 " + esc(L.fmtManWon(lim.remaining)) + ". <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>";
+    el.hidden = false;
+  }
+
+  function renderLedger() {
+    if (!els.lgYearAfter) return;
+    var m = ledgerModel();
+    var sum = m.sum, lim = m.lim;
+    var calcHrefLedger = ledgerCalcHref(lim);
+
+    /* ---- 상단 요약 헤더 2지표 (총 평가액은 renderSummary) ---- */
+    els.sumYearAfter.textContent = L.fmtWon(sum.yearAfter);
+    els.sumYearSub.textContent = sum.yearCount > 0 ? (sum.yearCount + "건 · 세전 " + L.fmtManWon(sum.yearGross)) : "기록 0건";
+    if (lim.level === "over") {
+      els.sumLimitLeft.textContent = "초과 " + L.fmtManWon(lim.overBy);
+      els.sumLimitSub.textContent = lim.insured === "regional" ? "지역 · 건보 1,000만 기준" : "직장 · 종합과세 2,000만 기준";
+    } else {
+      els.sumLimitLeft.textContent = L.fmtManWon(lim.remaining);
+      els.sumLimitSub.textContent = lim.insured === "regional" ? "지역 · 건보 1,000만 기준" : "직장 · 종합과세 2,000만 기준";
+    }
+    els.sumLimitFill.style.width = Math.min(100, Math.max(0, lim.pct)) + "%";
+    if (els.sumGauge) {
+      els.sumGauge.classList.remove("warn", "over");
+      if (lim.level !== "ok") els.sumGauge.classList.add(lim.level);
+    }
+    if (els.sumLimitCell) {
+      els.sumLimitCell.classList.remove("warn", "over");
+      if (lim.level !== "ok") els.sumLimitCell.classList.add(lim.level);
+    }
+    applyWarnBanner(els.sumLimitWarn, lim, calcHrefLedger);
+
+    /* ---- 연간 금융소득 한도 트래커 카드 ---- */
+    els.ledgerLimitTitle.textContent = lim.thresholdLabel;
+    els.ledgerLimitPct.textContent = lim.pct.toFixed(1) + "%";
+    els.ledgerLimitFill.style.width = Math.min(100, Math.max(0, lim.pct)) + "%";
+    els.ledgerLimitBox.classList.remove("warn", "over", "ok");
+    els.ledgerLimitBox.classList.add(lim.level);
+    if (lim.level === "over") els.ledgerLimitSub.innerHTML = "한도 초과 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> · 남은 한도 0원";
+    else els.ledgerLimitSub.innerHTML = "남은 안전 한도 <b>" + esc(L.fmtManWon(lim.remaining)) + "</b>";
+    els.ledgerLimitDetail.textContent = "일반계좌 배당 " + L.fmtWon(lim.generalGross) + " + 기타 " + L.fmtWon(lim.otherIncome) + " = " + L.fmtWon(lim.total) + " / " + L.fmtWon(lim.threshold) +
+      (lim.taxFreeGross > 0 ? " · 절세계좌 " + L.fmtWon(lim.taxFreeGross) + " 제외" : "");
+    var insBtns = document.querySelectorAll("#panelLedger .seg-mini button[data-insured]");
+    for (var bi = 0; bi < insBtns.length; bi++) insBtns[bi].setAttribute("aria-pressed", insBtns[bi].getAttribute("data-insured") === lim.insured ? "true" : "false");
+    if (document.activeElement !== els.otherIncomeInput) els.otherIncomeInput.value = limitPrefs.otherIncome > 0 ? String(limitPrefs.otherIncome) : "";
+    applyWarnBanner(els.ledgerLimitWarn, lim, calcHrefLedger);
+
+    /* ---- 기록장 요약 ---- */
+    els.ledgerCountPill.textContent = ledgerEntries.length + "건";
+    els.lgYearAfter.textContent = L.fmtWon(sum.yearAfter);
+    els.lgYearSub.textContent = sum.yearCount > 0 ? ("세전 환산 " + L.fmtManWon(sum.yearGross) + " · 기록 " + sum.yearCount + "건") : "기록 0건";
+    els.lgMonthAfter.textContent = L.fmtWon(sum.monthAfter);
+    els.lgMonthSub.textContent = (sum.month + 1) + "월 · " + sum.monthCount + "건";
+
+    function cmpSet(el, prefix, c) {
+      if (!el) return;
+      el.classList.remove("up", "down");
+      if (!c.has) {
+        el.textContent = prefix + " · 기록이 쌓이면 자동 비교";
+        return;
+      }
+      var pctTxt = (c.pct != null) ? " (" + (c.pct > 0 ? "+" : "") + c.pct.toFixed(0) + "%)" : "";
+      el.textContent = prefix + " " + L.fmtSignedWon(c.diff) + pctTxt;
+      if (c.diff > 0) el.classList.add("up");
+      else if (c.diff < 0) el.classList.add("down");
+    }
+    cmpSet(els.lgCmpPrev, sum.prevMonth.has ? ("전월(" + sum.prevMonth.label + ") 대비") : "전월 대비", sum.prevMonth);
+    cmpSet(els.lgCmpPrevYear, sum.prevYearMonth.has ? ("전년 동월(" + sum.prevYearMonth.label + ") 대비") : "전년 동월 대비", sum.prevYearMonth);
+
+    /* ---- 계좌별 비중 (일반 vs 절세) ---- */
+    els.lgAcctGenBar.style.width = sum.generalSharePct.toFixed(1) + "%";
+    els.lgAcctTfBar.style.width = sum.taxFreeSharePct.toFixed(1) + "%";
+    els.lgAcctGen.textContent = sum.generalSharePct.toFixed(0) + "%";
+    els.lgAcctTf.textContent = sum.taxFreeSharePct.toFixed(0) + "%";
+    els.lgAcctGenAmt.textContent = sum.yearAfter > 0 ? "· " + L.fmtManWon(sum.generalAfterYear) : "";
+    els.lgAcctTfAmt.textContent = sum.yearAfter > 0 ? "· " + L.fmtManWon(sum.taxFreeAfterYear) : "";
+
+    /* ---- 목록 · 빈 상태 · 예시 데이터 바 ---- */
+    renderLedgerList();
+    els.lgEmpty.hidden = ledgerEntries.length > 0;
+    var demoCount = 0;
+    for (var di = 0; di < ledgerEntries.length; di++) if (ledgerEntries[di].demo) demoCount++;
+    els.lgDemoBar.hidden = demoCount === 0;
+    if (demoCount > 0) els.lgDemoMsg.textContent = "예시 데이터 " + demoCount + "건이 들어 있어요 (실제 기록이 아니에요).";
+    els.lgListSub.textContent = ledgerEntries.length ? ledgerEntries.length + "건 · 최신순" : "최신순";
+
+    drawLedgerChart(sum.byMonth, sum.month);
+  }
+
+  function renderLedgerList() {
+    var box = els.lgList;
+    if (!box) return;
+    if (!ledgerEntries.length) { box.innerHTML = ""; return; }
+    var fx = ledgerFx();
+    var list = ledgerEntries.slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      var after = L.afterOf(e);
+      var afterKrw = Math.round(L.toKrw(after, e.currency, fx));
+      var amtHtml;
+      if (e.amountType === "before") {
+        amtHtml = "<b>" + esc(fmtCur(e.amount, e.currency)) + "</b> 세전 → 세후 " + esc(fmtCur(after, e.currency)) +
+          (e.currency === "USD" ? " <span>(≈ " + esc(L.fmtWon(afterKrw)) + ")</span>" : "");
+      } else {
+        amtHtml = "<b>" + esc(fmtCur(e.amount, e.currency)) + "</b> 세후 실수령" +
+          (e.currency === "USD" ? " <span>(≈ " + esc(L.fmtWon(afterKrw)) + ")</span>" : "");
+      }
+      var isTf = e.acct !== "general";
+      var sym = e.symbol || "(종목 없음)";
+      var nameTxt = (e.name && e.name !== e.symbol) ? "<small>" + esc(e.name) + "</small>" : "";
+      var pendingDel = ledgerPendingDel === e.id;
+      html +=
+        '<div class="lg-item' + (ledgerEditingId === e.id ? " editing" : "") + '" data-id="' + esc(e.id) + '">' +
+          '<div class="lg-item-main">' +
+            '<div class="lg-item-top">' +
+              '<span class="lg-item-date">' + esc(e.date) + '</span>' +
+              '<span class="lg-tag' + (isTf ? " tf" : "") + '">' + esc(L.acctLabel(e.acct)) + '</span>' +
+              (e.demo ? '<span class="lg-tag demo">예시</span>' : '') +
+              '<span class="lg-item-sym">' + esc(sym) + nameTxt + '</span>' +
+            '</div>' +
+            '<div class="lg-item-amt num">' + amtHtml + '</div>' +
+            (e.memo ? '<div class="lg-item-memo">' + esc(e.memo) + '</div>' : '') +
+          '</div>' +
+          '<div class="lg-item-actions">' +
+            '<button type="button" class="lg-act" data-act="edit">수정</button>' +
+            '<button type="button" class="lg-act' + (pendingDel ? " danger" : "") + '" data-act="del">' + (pendingDel ? "삭제할까요?" : "삭제") + '</button>' +
+          '</div>' +
+        '</div>';
+    }
+    box.innerHTML = html;
+  }
+
+  /* ---------- 월별 막대 그래프 (Canvas · 1~12월) ---------- */
+  function pfCssVar(name, fallback) {
+    try {
+      var v = getComputedStyle(document.documentElement).getPropertyValue(name);
+      return (v && v.trim()) ? v.trim() : fallback;
+    } catch (e) { return fallback; }
+  }
+  function pfRoundRect(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    if (h <= 0) return;
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function drawLedgerChart(byMonth, curMonth) {
+    var cv = els.lgChart;
+    if (!cv || !cv.getContext) return;
+    var w = cv.clientWidth;
+    if (!w) return; // 숨겨진 탭에서는 폭이 0이라 그리지 않고, 탭을 열 때 다시 그립니다.
+    var h = cv.clientHeight || 168;
+    var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    var c = cv.getContext("2d");
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, w, h);
+
+    var accent = pfCssVar("--accent", "#c86d3b");
+    var ink = pfCssVar("--ink", "#2d241e");
+    var muted = pfCssVar("--muted", "#74665b");
+    var line = pfCssVar("--line", "#e8dfd1");
+    var padT = 18, padB = 20, padL = 2, padR = 2;
+    var baseY = h - padB;
+    var maxV = 0, maxIdx = -1;
+    for (var i = 0; i < 12; i++) {
+      if (byMonth[i] > maxV) { maxV = byMonth[i]; maxIdx = i; }
+    }
+    var slot = (w - padL - padR) / 12;
+    var bw = Math.max(8, Math.min(18, slot * 0.56));
+
+    c.strokeStyle = line;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(padL, baseY + 0.5);
+    c.lineTo(w - padR, baseY + 0.5);
+    c.stroke();
+
+    for (var m = 0; m < 12; m++) {
+      var x = padL + m * slot + (slot - bw) / 2;
+      var val = byMonth[m] || 0;
+      if (val > 0 && maxV > 0) {
+        var barH = Math.max(3, (val / maxV) * (baseY - padT));
+        c.fillStyle = (m === curMonth) ? accent : (accent + "99");
+        pfRoundRect(c, x, baseY - barH, bw, barH, 4);
+        c.fill();
+      }
+      c.fillStyle = (m === curMonth) ? ink : muted;
+      c.font = (m === curMonth ? "700 " : "600 ") + "10px Pretendard, -apple-system, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "top";
+      c.fillText(String(m + 1), x + bw / 2, baseY + 5);
+    }
+
+    if (maxV > 0 && maxIdx >= 0) {
+      var barH2 = Math.max(3, (maxV / maxV) * (baseY - padT));
+      c.fillStyle = ink;
+      c.font = "700 10px Pretendard, -apple-system, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "bottom";
+      var lx = padL + maxIdx * slot + slot / 2;
+      lx = Math.max(28, Math.min(w - 28, lx));
+      c.fillText(L.fmtManWon(maxV), lx, baseY - barH2 - 3);
+    } else {
+      c.fillStyle = muted;
+      c.font = "600 11px Pretendard, -apple-system, sans-serif";
+      c.textAlign = "center";
+      c.textBaseline = "middle";
+      c.fillText("올해 기록이 없어요", w / 2, (baseY + padT) / 2);
+    }
+    ledgerChartInfo = { byMonth: byMonth.slice(), drawn: true, max: maxV, curMonth: curMonth };
+  }
+
+  /* ---------- 폼 ---------- */
+  function setChipGroup(groupEl, attr, value) {
+    if (!groupEl) return;
+    var chips = groupEl.querySelectorAll(".chip");
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute("data-" + attr) === value;
+      chips[i].classList.toggle("active", on);
+      chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function syncLedgerFormChips() {
+    setChipGroup(els.lgAcctChips, "acct", ledgerForm.acct);
+    setChipGroup(els.lgCcyChips, "ccy", ledgerForm.currency);
+    setChipGroup(els.lgTypeChips, "type", ledgerForm.amountType);
+    if (els.lgCcyLabel) els.lgCcyLabel.textContent = ledgerForm.currency === "USD" ? "USD" : "KRW";
+    if (els.lgFormHint) {
+      els.lgFormHint.textContent = ledgerForm.amountType === "before"
+        ? "세전 지급액을 적으면 원천징수(미국 15% · 국내 15.4%)를 빼서 세후 실수령액을 계산해요."
+        : "받은 금액(세후 실수령)을 그대로 적으면 돼요. 세전으로 적으려면 ‘세전’을 골라 주세요.";
+    }
+  }
+  function resetLedgerForm() {
+    ledgerEditingId = null;
+    if (els.lgForm) els.lgForm.reset();
+    if (els.lgDate) els.lgDate.value = todayIso();
+    ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
+    syncLedgerFormChips();
+    if (els.lgFormSummary) els.lgFormSummary.textContent = "＋ 배당 기록 추가";
+    if (els.lgSaveBtn) els.lgSaveBtn.textContent = "기록 저장";
+    if (els.lgCancelBtn) els.lgCancelBtn.hidden = true;
+    if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+  }
+  function submitLedgerForm(ev) {
+    if (ev) ev.preventDefault();
+    var date = String(els.lgDate.value || "").trim();
+    var amt = Number(els.lgAmount.value);
+    var msg = els.lgFormMsg;
+    if (!L.parseYMD(date)) {
+      if (msg) msg.textContent = "지급일을 먼저 골라 주세요 (YYYY-MM-DD).";
+      try { els.lgDate.focus(); } catch (e) {}
+      return;
+    }
+    if (!isFinite(amt) || amt <= 0) {
+      if (msg) msg.textContent = "금액을 0보다 크게 입력해 주세요.";
+      try { els.lgAmount.focus(); } catch (e2) {}
+      return;
+    }
+    var sym = String(els.lgSymbol.value || "").trim().slice(0, 30);
+    var upper = sym.toUpperCase();
+    var orig = null;
+    if (ledgerEditingId) {
+      for (var i = 0; i < ledgerEntries.length; i++) if (ledgerEntries[i].id === ledgerEditingId) orig = ledgerEntries[i];
+    }
+    var entry = L.normalizeEntry({
+      id: ledgerEditingId || L.makeId(),
+      date: date, symbol: sym, name: L.shortNameOf(upper) || (orig && orig.symbol === sym ? orig.name : ""),
+      acct: ledgerForm.acct, currency: ledgerForm.currency,
+      amount: amt, amountType: ledgerForm.amountType, memo: els.lgMemo.value || "",
+      demo: orig ? !!orig.demo : false,
+      createdAt: orig ? orig.createdAt : Date.now()
+    });
+    var savedMsg;
+    if (ledgerEditingId && orig) {
+      for (var k = 0; k < ledgerEntries.length; k++) if (ledgerEntries[k].id === ledgerEditingId) { ledgerEntries[k] = entry; break; }
+      savedMsg = "수정했어요.";
+    } else {
+      ledgerEntries.push(entry);
+      savedMsg = "저장했어요.";
+    }
+    ledgerEntries = L.saveLog(ledgerEntries);
+    resetLedgerForm();
+    if (els.lgFormMsg) els.lgFormMsg.textContent = savedMsg;
+    renderLedger();
+  }
+  function startEditLedger(id) {
+    var e = null;
+    for (var i = 0; i < ledgerEntries.length; i++) if (ledgerEntries[i].id === id) e = ledgerEntries[i];
+    if (!e) return;
+    ledgerEditingId = id;
+    ledgerPendingDel = "";
+    if (els.lgFormWrap) els.lgFormWrap.open = true;
+    els.lgDate.value = e.date;
+    els.lgAmount.value = String(e.amount);
+    els.lgSymbol.value = e.symbol || "";
+    els.lgMemo.value = e.memo || "";
+    ledgerForm = { acct: e.acct, currency: e.currency, amountType: e.amountType };
+    syncLedgerFormChips();
+    if (els.lgFormSummary) els.lgFormSummary.textContent = "✏️ 배당 기록 수정";
+    if (els.lgSaveBtn) els.lgSaveBtn.textContent = "수정 저장";
+    if (els.lgCancelBtn) els.lgCancelBtn.hidden = false;
+    if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    renderLedgerList();
+    try { els.lgFormWrap.scrollIntoView({ block: "nearest" }); } catch (err) {}
+  }
+  function onLedgerListClick(ev) {
+    var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-act]") : null;
+    if (!btn) return;
+    var item = btn.closest(".lg-item");
+    var id = item ? item.getAttribute("data-id") : "";
+    if (!id) return;
+    var act = btn.getAttribute("data-act");
+    if (act === "edit") { startEditLedger(id); return; }
+    if (act === "del") {
+      if (ledgerPendingDel !== id) {
+        ledgerPendingDel = id;
+        renderLedgerList();
+        if (ledgerPendingDelTimer) clearTimeout(ledgerPendingDelTimer);
+        ledgerPendingDelTimer = setTimeout(function () { ledgerPendingDel = ""; ledgerPendingDelTimer = null; renderLedgerList(); }, 4000);
+        return;
+      }
+      ledgerEntries = ledgerEntries.filter(function (e) { return e.id !== id; });
+      ledgerEntries = L.saveLog(ledgerEntries);
+      ledgerPendingDel = "";
+      if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
+      if (ledgerEditingId === id) resetLedgerForm();
+      renderLedger();
+    }
+  }
+
+  /* ---------- 예시 데이터 (누를 때만 저장) ---------- */
+  function onLedgerDemo() {
+    var demo = L.demoEntries();
+    var have = {};
+    for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
+    for (var j = 0; j < demo.length; j++) if (!have[demo[j].id]) ledgerEntries.push(demo[j]);
+    ledgerEntries = L.saveLog(ledgerEntries);
+    resetLedgerForm();
+    if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    renderLedger();
+  }
+  function onLedgerDemoClear() {
+    ledgerEntries = L.saveLog(ledgerEntries.filter(function (e) { return !e.demo; }));
+    ledgerPendingDel = "";
+    renderLedger();
+  }
+
+  /* ---------- CSV · JSON 내보내기 / JSON 불러오기 ---------- */
+  function downloadText(filename, text, mime) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {}
+    }, 1500);
+  }
+  function csvCell(v) {
+    var s = String(v == null ? "" : v);
+    if (/[",\n\r]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function dateStamp() {
+    var d = new Date();
+    return d.getFullYear() + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+  }
+  function ledgerCsv() {
+    var fx = ledgerFx();
+    var rows = [["지급일", "종목", "계좌", "통화", "금액", "금액기준", "세후(통화)", "세전(통화)", "원화환산(세후)", "메모"]];
+    var list = ledgerEntries.slice().sort(function (a, b) { return a.date < b.date ? -1 : (a.date > b.date ? 1 : 0); });
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      var after = L.afterOf(e), gross = L.grossOf(e);
+      rows.push([
+        e.date, e.symbol, L.acctLabel(e.acct), e.currency, e.amount,
+        e.amountType === "before" ? "세전" : "세후",
+        Math.round(after * 100) / 100, Math.round(gross * 100) / 100,
+        Math.round(L.toKrw(after, e.currency, fx)), e.memo
+      ]);
+    }
+    return rows.map(function (r) { return r.map(csvCell).join(","); }).join("\n");
+  }
+  function ledgerJsonText() {
+    return JSON.stringify({ v: 1, exportedAt: new Date().toISOString(), fxRate: ledgerFx(), entries: ledgerEntries }, null, 2);
+  }
+  function exportLedgerCsv() {
+    if (!ledgerEntries.length) { els.lgBackupMsg.textContent = "내보낼 기록이 없어요."; return; }
+    var name = "ronyanglab-dividend-log-" + dateStamp() + ".csv";
+    downloadText(name, "\ufeff" + ledgerCsv(), "text/csv;charset=utf-8");
+    els.lgBackupMsg.textContent = "CSV 파일을 내려받았어요 (" + ledgerEntries.length + "건 · " + name + ").";
+  }
+  function exportLedgerJson() {
+    if (!ledgerEntries.length) { els.lgBackupMsg.textContent = "내보낼 기록이 없어요."; return; }
+    var name = "ronyanglab-dividend-log-" + dateStamp() + ".json";
+    downloadText(name, ledgerJsonText(), "application/json");
+    els.lgBackupMsg.textContent = "JSON 파일을 내려받았어요 (" + ledgerEntries.length + "건 · " + name + ").";
+  }
+  function importLedgerJsonText(text) {
+    var p = null;
+    try { p = JSON.parse(String(text || "")); } catch (e) { p = null; }
+    var raw = Array.isArray(p) ? p : (p && Array.isArray(p.entries) ? p.entries : null);
+    if (!raw) { els.lgBackupMsg.textContent = "JSON 형식이 아니에요. ‘JSON 내보내기’로 저장한 파일을 골라 주세요."; return 0; }
+    var clean = L.normalizeLog(raw);
+    var have = {};
+    for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
+    var added = 0, skipped = 0;
+    for (var j = 0; j < clean.length; j++) {
+      if (have[clean[j].id]) { skipped++; continue; }
+      have[clean[j].id] = true;
+      clean[j].demo = false;
+      ledgerEntries.push(clean[j]);
+      added++;
+    }
+    ledgerEntries = L.saveLog(ledgerEntries);
+    renderLedger();
+    els.lgBackupMsg.textContent = added > 0
+      ? (added + "건을 불러왔어요" + (skipped ? " (이미 있는 기록 " + skipped + "건 건너뜀)" : "") + ".")
+      : ("새로 추가할 기록이 없어요" + (skipped ? " (이미 있는 기록 " + skipped + "건)" : "") + ".");
+    return added;
+  }
+  function mergeLedgerFromBackup(rawList) {
+    var clean = L.normalizeLog(rawList);
+    var have = {};
+    for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
+    var added = 0;
+    for (var j = 0; j < clean.length; j++) {
+      if (have[clean[j].id]) continue;
+      have[clean[j].id] = true;
+      ledgerEntries.push(clean[j]);
+      added++;
+    }
+    ledgerEntries = L.saveLog(ledgerEntries);
+    renderLedger();
+    return added;
+  }
+  function fillSymbolDatalist() {
+    var dl = els.lgSymbolList;
+    if (!dl) return;
+    var seen = {}, html = "";
+    function add(sym, label) {
+      if (!sym || seen[sym]) return;
+      seen[sym] = true;
+      html += '<option value="' + esc(sym) + '">' + esc(label || sym) + '</option>';
+    }
+    for (var i = 0; i < L.POPULAR.length; i++) add(L.POPULAR[i].symbol, L.POPULAR[i].name);
+    for (var j = 0; j < TICKER_CATALOG.length; j++) add(TICKER_CATALOG[j].symbol, TICKER_CATALOG[j].name);
+    for (var k = 0; k < state.items.length; k++) if (state.items[k].symbol) add(state.items[k].symbol, state.items[k].name);
+    dl.innerHTML = html;
+  }
+
+  /* ---------- 세그먼트 탭 전환 ---------- */
+  function setTab(tab, opts) {
+    var isLedger = tab === "ledger";
+    if (els.tabHoldings) els.tabHoldings.setAttribute("aria-selected", isLedger ? "false" : "true");
+    if (els.tabLedger) els.tabLedger.setAttribute("aria-selected", isLedger ? "true" : "false");
+    if (els.panelHoldings) els.panelHoldings.hidden = isLedger;
+    if (els.panelLedger) els.panelLedger.hidden = !isLedger;
+    if (opts && opts.updateUrl) {
+      try { history.replaceState(null, "", location.pathname + (isLedger ? "?tab=ledger" : "")); } catch (e) {}
+    }
+    if (isLedger) renderLedger();
+  }
+  function setTabFromUrl() {
+    var want = ledgerTabParam;
+    try {
+      var q = new URLSearchParams(location.search || "");
+      if (q.get("tab") === "ledger") want = "ledger";
+    } catch (e) {}
+    if (location.hash === "#ledger") want = "ledger";
+    setTab(want === "ledger" ? "ledger" : "holdings");
+  }
+
+  function bindLedgerEvents() {
+    if (els.tabHoldings) els.tabHoldings.addEventListener("click", function () { setTab("holdings", { updateUrl: true }); });
+    if (els.tabLedger) els.tabLedger.addEventListener("click", function () { setTab("ledger", { updateUrl: true }); });
+    if (els.sumYearCell) els.sumYearCell.addEventListener("click", function () {
+      setTab("ledger", { updateUrl: true });
+      try { els.panelLedger.scrollIntoView({ block: "start" }); } catch (e) {}
+    });
+    if (els.sumLimitCell) els.sumLimitCell.addEventListener("click", function () {
+      setTab("ledger", { updateUrl: true });
+      try { els.ledgerLimitBox.scrollIntoView({ block: "center" }); } catch (e) {}
+    });
+
+    var insWrap = document.querySelector("#panelLedger .seg-mini");
+    if (insWrap) insWrap.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-insured]") : null;
+      if (!b) return;
+      var target = b.getAttribute("data-insured");
+      if (target !== "employee" && target !== "regional") return;
+      limitPrefs = L.savePrefs({ insured: target, otherIncome: limitPrefs.otherIncome });
+      renderLedger();
+    });
+
+    if (els.otherIncomeInput) {
+      els.otherIncomeInput.addEventListener("input", function () {
+        var v = Number(els.otherIncomeInput.value);
+        if (els.otherIncomeInput.value === "" || !isFinite(v)) v = 0;
+        v = Math.max(0, Math.min(1e12, Math.round(v)));
+        if (limitPrefs.otherIncome !== v) {
+          limitPrefs = L.savePrefs({ insured: limitPrefs.insured, otherIncome: v });
+          renderLedger();
+        }
+      });
+      els.otherIncomeInput.addEventListener("blur", function () {
+        els.otherIncomeInput.value = limitPrefs.otherIncome > 0 ? String(limitPrefs.otherIncome) : "";
+      });
+    }
+
+    if (els.lgForm) {
+      els.lgForm.addEventListener("click", function (ev) {
+        var chip = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
+        if (!chip) return;
+        if (chip.hasAttribute("data-acct")) ledgerForm.acct = chip.getAttribute("data-acct");
+        else if (chip.hasAttribute("data-ccy")) ledgerForm.currency = chip.getAttribute("data-ccy");
+        else if (chip.hasAttribute("data-type")) ledgerForm.amountType = chip.getAttribute("data-type");
+        syncLedgerFormChips();
+      });
+      els.lgForm.addEventListener("submit", submitLedgerForm);
+    }
+    if (els.lgCancelBtn) els.lgCancelBtn.addEventListener("click", function () { resetLedgerForm(); renderLedgerList(); });
+    if (els.lgList) els.lgList.addEventListener("click", onLedgerListClick);
+    if (els.lgDemoBtn) els.lgDemoBtn.addEventListener("click", onLedgerDemo);
+    if (els.lgDemoClearBtn) els.lgDemoClearBtn.addEventListener("click", onLedgerDemoClear);
+    if (els.lgCsvBtn) els.lgCsvBtn.addEventListener("click", exportLedgerCsv);
+    if (els.lgJsonBtn) els.lgJsonBtn.addEventListener("click", exportLedgerJson);
+    if (els.lgImportBtn && els.lgImportFile) {
+      els.lgImportBtn.addEventListener("click", function () { els.lgImportFile.value = ""; els.lgImportFile.click(); });
+      els.lgImportFile.addEventListener("change", function () {
+        var f = els.lgImportFile.files && els.lgImportFile.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () { importLedgerJsonText(String(reader.result || "")); };
+        reader.onerror = function () { els.lgBackupMsg.textContent = "파일을 읽지 못했어요."; };
+        reader.readAsText(f);
+      });
+    }
+    window.addEventListener("resize", function () {
+      if (els.panelLedger && !els.panelLedger.hidden) renderLedger();
+    });
   }
 
   // 자동 검증·디버깅용 훅 (화면 동작에는 영향 없음)
@@ -2541,7 +3634,14 @@
     },
     getAcctAgg: function () { return currentModel ? computeAcctAgg(currentModel) : null; },
     getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice() }; },
-    getStorage: function () { try { return JSON.parse(localStorage.getItem(PORTFOLIO_KEY)); } catch (e) { return null; } }
+    getStorage: function () { try { return JSON.parse(localStorage.getItem(PORTFOLIO_KEY)); } catch (e) { return null; } },
+    // v30: 배당 가계부 · 한도 트래커 검증용
+    getLedger: function () { return { entries: JSON.parse(JSON.stringify(ledgerEntries)), prefs: JSON.parse(JSON.stringify(limitPrefs)) }; },
+    getLedgerModel: function () { return JSON.parse(JSON.stringify(ledgerModel())); },
+    getLedgerChart: function () { return JSON.parse(JSON.stringify(ledgerChartInfo)); },
+    setTab: setTab,
+    csvText: ledgerCsv,
+    importLedgerJsonText: importLedgerJsonText
   };
 
   if (document.readyState === "loading") {
@@ -2551,9 +3651,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=29"></script>
-<script src="./pwa-banner.js?v=29" defer></script>
-<script src="./nav-drawer.js?v=29" defer></script>
+<script src="./range-guard.js?v=30"></script>
+<script src="./pwa-banner.js?v=30" defer></script>
+<script src="./nav-drawer.js?v=30" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

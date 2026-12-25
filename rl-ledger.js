@@ -1,0 +1,562 @@
+/*
+ * 로냥랩 배당 연구소 — v30 공용 로직 (배당 가계부 · 금융소득 한도 트래커 · 예상 배당 일정)
+ * ------------------------------------------------------------------------------------
+ * home.html 과 portfolio.html 이 "같은 계산 로직 · 같은 저장값"을 쓰도록 한 파일로 모았습니다.
+ *  - 배당 수령 기록장 저장: localStorage `rl_dividend_log_v1`  ({ v: 1, entries: [...] })
+ *  - 한도 트래커 설정      : localStorage `rl_limit_prefs_v1`    ({ insured, otherIncome })
+ *  - 기존 포트폴리오 키 `rl_portfolio_v1` / `rl_portfolio_fx_manual_v1` 는 건드리지 않고 읽기만 합니다.
+ *
+ * 세법 규칙(v28 원칙)
+ *  - 금융소득 종합과세 2,000만 원 / 지역가입자 건보료 1,000만 원 문턱은 "일반계좌 배당"만 합산.
+ *    ISA·연금저축·IRP 는 분리과세·과세이연이라 합산에서 빠집니다(화면에 한 줄로 명시).
+ *  - 문턱 계산은 세전(배당소득금액) 기준. 세후로 적은 기록은 원천징수율(미국 15% · 국내 15.4%)로 세전 환산.
+ *
+ * 브라우저에서는 window.RLLedger, Node 테스트에서는 module.exports 로 같은 객체를 내보냅니다.
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === "object" && module.exports) module.exports = api;
+  if (root) root.RLLedger = api;
+})(typeof window !== "undefined" ? window : (typeof globalThis !== "undefined" ? globalThis : null), function () {
+  "use strict";
+
+  /* ----------------------------------------------------------------
+   * 상수
+   * ---------------------------------------------------------------- */
+  var KEYS = {
+    LOG: "rl_dividend_log_v1",
+    PREFS: "rl_limit_prefs_v1",
+    PORTFOLIO: "rl_portfolio_v1",
+    FX_MANUAL: "rl_portfolio_fx_manual_v1"
+  };
+  var ACCOUNTS = [
+    { key: "general", label: "일반" },
+    { key: "isa", label: "ISA" },
+    { key: "pension", label: "연금저축" },
+    { key: "irp", label: "IRP" }
+  ];
+  var ACCT_KEYS = ["general", "isa", "pension", "irp"];
+  var TAX = { USD: 0.15, KRW: 0.154 }; // 미국 원천징수 15% · 국내 15.4%(소득세 14% + 지방소득세 1.4%)
+  var LIMITS = {
+    FIN: 20000000,          // 금융소득 종합과세 기준
+    REGIONAL_HEALTH: 10000000 // 지역가입자 건보료 피부양자 기준(금융소득)
+  };
+  var WARN_PCT = 80;        // 문턱의 80% 이상이면 얇은 인라인 경고
+  var HORIZON_DAYS = 30;    // 예상 배당 일정 카드: 다가오는 30일
+  var DEFAULT_FX = 1350;
+
+  var POPULAR = [
+    { symbol: "SCHD", name: "Schwab 미국 배당주 ETF" },
+    { symbol: "JEPI", name: "JPMorgan 미국 주식 커버드콜" },
+    { symbol: "JEPQ", name: "JPMorgan 나스닥 커버드콜" },
+    { symbol: "O", name: "리얼티인컴 (월배당)" },
+    { symbol: "VYM", name: "Vanguard 고배당 ETF" },
+    { symbol: "VOO", name: "Vanguard S&P 500 ETF" },
+    { symbol: "458730.KS", name: "TIGER 미국배당다우존스" },
+    { symbol: "489250.KS", name: "KODEX 미국배당다우존스" }
+  ];
+
+  // 오프라인·Worker 오류 시에도 카드가 깨지지 않도록 넣어 둔 최근 1년 배당 이력 스냅샷(2026-12-25 조회).
+  // [배당락일 unix초, 주당 배당금] — 최근 지급 주기(간격)를 추정해 다음 배당락일을 계산합니다.
+  var FALLBACK_EVENTS = {
+    "SCHD": { currency: "USD", name: "Schwab 미국 배당주 ETF", events: [[1774445400, 0.257], [1782307800, 0.253], [1790170200, 0.267], [1796826600, 0.28]] },
+    "JEPI": { currency: "USD", name: "JPMorgan 미국 주식 커버드콜", events: [[1767191400, 0.427], [1770042600, 0.344], [1772461800, 0.351], [1775050200, 0.421], [1777642200, 0.448], [1780320600, 0.389], [1782912600, 0.387], [1785763800, 0.367], [1788269400, 0.371], [1790861400, 0.341], [1793629800, 0.347], [1796135400, 0.409]] },
+    "JEPQ": { currency: "USD", name: "JPMorgan 나스닥 커버드콜", events: [[1767191400, 0.576], [1770042600, 0.466], [1772461800, 0.509], [1775050200, 0.559], [1777642200, 0.591], [1780320600, 0.564], [1782912600, 0.637], [1785763800, 0.705], [1788269400, 0.683], [1790861400, 0.567], [1793629800, 0.54], [1796135400, 0.64]] },
+    "O": { currency: "USD", name: "리얼티인컴 (월배당)", events: [[1767191400, 0.27], [1769749800, 0.27], [1772183400, 0.27], [1774913400, 0.271], [1777501800, 0.271], [1780021800, 0.271], [1782786600, 0.271], [1785450600, 0.271], [1788114600, 0.271], [1790778600, 0.272], [1793356200, 0.272], [1796029800, 0.274]] },
+    "VYM": { currency: "USD", name: "Vanguard 고배당 ETF", events: [[1773963000, 0.862], [1781746200, 0.98], [1789666200, 0.887]] },
+    "VOO": { currency: "USD", name: "Vanguard S&P 500 ETF", events: [[1774571400, 1.872], [1782447000, 1.962], [1790542200, 1.823], [1797821400, 2.044]] },
+    "458730.KS": { currency: "KRW", name: "TIGER 미국배당다우존스", events: [[1766993400, 40], [1769671800, 32], [1772098200, 38], [1774744200, 36], [1777422600, 33], [1780007400, 36], [1782661800, 45], [1785340200, 37], [1787845800, 30], [1790596200, 39], [1793212200, 35], [1795710600, 30]] },
+    "489250.KS": { currency: "KRW", name: "KODEX 미국배당다우존스", events: [[1768354200, 34], [1770859800, 28], [1773268200, 32], [1776036600, 33], [1778707800, 26], [1781213400, 29], [1783968600, 40], [1786565400, 37], [1789248600, 24], [1791912600, 37], [1794325800, 27], [1796981400, 25]] }
+  };
+
+  /* ----------------------------------------------------------------
+   * 작은 유틸
+   * ---------------------------------------------------------------- */
+  function isFiniteNum(v) { return typeof v === "number" && isFinite(v); }
+  function toNum(v) { var n = Number(v); return isFinite(n) ? n : NaN; }
+  function round2(n) { return Math.round((Number(n) || 0) * 100) / 100; }
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function getStorage(s) {
+    if (s) return s;
+    try { return (typeof localStorage !== "undefined") ? localStorage : null; } catch (e) { return null; }
+  }
+  function readJSON(storage, key) {
+    try {
+      var st = getStorage(storage);
+      if (!st) return null;
+      var raw = st.getItem(key);
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) { return null; }
+  }
+  function writeJSON(storage, key, value) {
+    try {
+      var st = getStorage(storage);
+      if (!st) return false;
+      st.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function validFx(v) {
+    var n = toNum(v);
+    if (!isFinite(n) || n < 500 || n > 3000) return DEFAULT_FX;
+    return Math.round(n * 100) / 100;
+  }
+
+  /* "YYYY-MM-DD" → { y, m(0~11), d } | null */
+  function parseYMD(str) {
+    var mt = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str == null ? "" : str));
+    if (!mt) return null;
+    var y = Number(mt[1]), mo = Number(mt[2]), d = Number(mt[3]);
+    if (y < 1970 || y > 2200 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    var dim = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    if (d > dim) return null;
+    return { y: y, m: mo - 1, d: d };
+  }
+  function ymdOfSec(sec) {
+    var d = new Date(Number(sec) * 1000);
+    return d.getUTCFullYear() + "-" + pad2(d.getUTCMonth() + 1) + "-" + pad2(d.getUTCDate());
+  }
+  function monthKey(y, m) { return y + "-" + pad2(m + 1); }
+  function addMonths(y, m, delta) {
+    var t = y * 12 + m + delta;
+    return { y: Math.floor(t / 12), m: ((t % 12) + 12) % 12 };
+  }
+  function monthLabel(y, m, baseYear) {
+    return (y === baseYear ? "" : y + "년 ") + (m + 1) + "월";
+  }
+
+  /* ----------------------------------------------------------------
+   * 표시용 숫자 포맷 (home · portfolio 공용)
+   * ---------------------------------------------------------------- */
+  function fmtWon(n) {
+    var x = Math.round(Number(n) || 0);
+    return (x < 0 ? "-" : "") + Math.abs(x).toLocaleString("ko-KR") + "원";
+  }
+  function fmtManWon(n) {
+    var x = Math.round(Number(n) || 0);
+    var sign = x < 0 ? "-" : "";
+    x = Math.abs(x);
+    if (x >= 1e8) {
+      var eok = Math.floor(x / 1e8), man = Math.round((x % 1e8) / 1e4);
+      if (man >= 10000) { eok += 1; man = 0; }
+      return sign + eok.toLocaleString("ko-KR") + "억" + (man > 0 ? " " + man.toLocaleString("ko-KR") + "만" : "") + " 원";
+    }
+    if (x >= 1e4) return sign + Math.round(x / 1e4).toLocaleString("ko-KR") + "만 원";
+    return sign + x.toLocaleString("ko-KR") + "원";
+  }
+  /* signed: +34,000원 / -12,000원 / 0원 */
+  function fmtSignedWon(n) {
+    var x = Math.round(Number(n) || 0);
+    if (x === 0) return "0원";
+    return (x > 0 ? "+" : "-") + Math.abs(x).toLocaleString("ko-KR") + "원";
+  }
+
+  /* ----------------------------------------------------------------
+   * 배당 수령 기록장 — 항목 정규화 · 저장
+   * entry = { id, date:"YYYY-MM-DD", symbol, name, acct, currency, amount, amountType, memo, demo, createdAt }
+   * ---------------------------------------------------------------- */
+  function acctOf(raw) {
+    var s = String(raw == null ? "" : raw).trim().toLowerCase();
+    return (s === "isa" || s === "pension" || s === "irp") ? s : "general";
+  }
+  function acctLabel(key) {
+    for (var i = 0; i < ACCOUNTS.length; i++) if (ACCOUNTS[i].key === key) return ACCOUNTS[i].label;
+    return "일반";
+  }
+  function makeId() {
+    return "d_" + Date.now().toString(36) + "_" + Math.floor(Math.random() * 1e6).toString(36);
+  }
+  function normalizeEntry(raw) {
+    raw = raw || {};
+    var date = String(raw.date || "").trim();
+    if (!parseYMD(date)) date = "";
+    var symbol = String(raw.symbol || "").trim().slice(0, 30);
+    if (/^[a-zA-Z0-9.\-^]+$/.test(symbol)) symbol = symbol.toUpperCase();
+    var name = String(raw.name || "").trim().slice(0, 80);
+    var currency = String(raw.currency || "").trim().toUpperCase() === "USD" ? "USD" : "KRW";
+    var amount = toNum(raw.amount);
+    if (!isFinite(amount) || amount < 0) amount = 0;
+    amount = currency === "USD" ? round2(amount) : Math.round(amount);
+    var amountType = String(raw.amountType || "").trim().toLowerCase() === "before" ? "before" : "after";
+    var memo = String(raw.memo || "").trim().slice(0, 120);
+    var id = String(raw.id || "").trim().slice(0, 60) || makeId();
+    var createdAt = toNum(raw.createdAt);
+    if (!isFinite(createdAt) || createdAt <= 0) createdAt = Date.now();
+    return {
+      id: id, date: date, symbol: symbol, name: name, acct: acctOf(raw.acct),
+      currency: currency, amount: amount, amountType: amountType, memo: memo,
+      demo: raw.demo === true, createdAt: Math.round(createdAt)
+    };
+  }
+  function normalizeLog(raw) {
+    var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.entries) ? raw.entries : []);
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var e = normalizeEntry(list[i]);
+      if (!e.date || !(e.amount > 0)) continue;
+      out.push(e);
+    }
+    return out;
+  }
+  function loadLog(storage) {
+    return normalizeLog(readJSON(storage, KEYS.LOG));
+  }
+  function saveLog(entries, storage) {
+    var clean = normalizeLog(entries);
+    writeJSON(storage, KEYS.LOG, { v: 1, entries: clean });
+    return clean;
+  }
+
+  /* 세율 · 세후 · 세전 */
+  function taxRateOf(currency) { return String(currency).toUpperCase() === "USD" ? TAX.USD : TAX.KRW; }
+  function afterOf(e) {
+    var a = Number(e.amount) || 0;
+    if (e.amountType === "before") return a * (1 - taxRateOf(e.currency));
+    return a;
+  }
+  function grossOf(e) {
+    var a = Number(e.amount) || 0;
+    if (e.amountType === "after") return a / (1 - taxRateOf(e.currency));
+    return a;
+  }
+  function toKrw(amount, currency, fxRate) {
+    var a = Number(amount) || 0;
+    return String(currency).toUpperCase() === "USD" ? a * validFx(fxRate) : a;
+  }
+
+  /* ----------------------------------------------------------------
+   * 월별 · 연간 집계 (배당 가계부 요약)
+   * ---------------------------------------------------------------- */
+  function summarize(entries, opts) {
+    opts = opts || {};
+    var now = opts.now ? new Date(opts.now) : new Date();
+    var year = opts.year != null ? Number(opts.year) : now.getFullYear();
+    var month = opts.month != null ? Number(opts.month) : now.getMonth();
+    var fxRate = validFx(opts.fxRate);
+    var list = normalizeLog(entries);
+
+    var byMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var byMonthGross = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var byAcct = { general: 0, isa: 0, pension: 0, irp: 0 };
+    var byAcctGross = { general: 0, isa: 0, pension: 0, irp: 0 };
+    var yearAfter = 0, yearGross = 0, monthAfter = 0, monthGross = 0;
+    var yearCount = 0, monthCount = 0;
+    var monthly = {}; // "YYYY-MM" → { after, count }
+
+    var pm = addMonths(year, month, -1);
+    var prevKey = monthKey(pm.y, pm.m);
+    var prevYearKey = monthKey(year - 1, month);
+
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      var p = parseYMD(e.date);
+      if (!p) continue;
+      var afterK = toKrw(afterOf(e), e.currency, fxRate);
+      var grossK = toKrw(grossOf(e), e.currency, fxRate);
+      var k = monthKey(p.y, p.m);
+      if (!monthly[k]) monthly[k] = { after: 0, count: 0 };
+      monthly[k].after += afterK;
+      monthly[k].count += 1;
+      if (p.y === year) {
+        byMonth[p.m] += afterK;
+        byMonthGross[p.m] += grossK;
+        byAcct[e.acct] += afterK;
+        byAcctGross[e.acct] += grossK;
+        yearAfter += afterK; yearGross += grossK; yearCount += 1;
+        if (p.m === month) { monthAfter += afterK; monthGross += grossK; monthCount += 1; }
+      }
+    }
+
+    var prevM = monthly[prevKey] || { after: 0, count: 0 };
+    var prevYM = monthly[prevYearKey] || { after: 0, count: 0 };
+    var taxFreeAfter = byAcct.isa + byAcct.pension + byAcct.irp;
+    var monthsWithData = 0;
+    for (var m = 0; m < 12; m++) if (byMonth[m] > 0) monthsWithData += 1;
+
+    function cmp(cur, base) {
+      var has = base.count > 0;
+      var diff = has ? Math.round(cur - base.after) : null;
+      var pct = (has && base.after > 0) ? (cur - base.after) / base.after * 100 : null;
+      return { has: has, amount: Math.round(base.after), diff: diff, pct: pct };
+    }
+    var cPrev = cmp(monthAfter, prevM);
+    var cPrevY = cmp(monthAfter, prevYM);
+
+    return {
+      year: year, month: month, fxRate: fxRate,
+      yearAfter: Math.round(yearAfter), yearGross: Math.round(yearGross),
+      monthAfter: Math.round(monthAfter), monthGross: Math.round(monthGross),
+      yearCount: yearCount, monthCount: monthCount,
+      byMonth: byMonth.map(Math.round), byMonthGross: byMonthGross.map(Math.round),
+      byAcct: { general: Math.round(byAcct.general), isa: Math.round(byAcct.isa), pension: Math.round(byAcct.pension), irp: Math.round(byAcct.irp) },
+      byAcctGross: { general: Math.round(byAcctGross.general), isa: Math.round(byAcctGross.isa), pension: Math.round(byAcctGross.pension), irp: Math.round(byAcctGross.irp) },
+      generalAfterYear: Math.round(byAcct.general),
+      taxFreeAfterYear: Math.round(taxFreeAfter),
+      generalSharePct: yearAfter > 0 ? (byAcct.general / yearAfter * 100) : 0,
+      taxFreeSharePct: yearAfter > 0 ? (taxFreeAfter / yearAfter * 100) : 0,
+      monthsWithData: monthsWithData,
+      prevMonth: {
+        key: prevKey, year: pm.y, month: pm.m, label: monthLabel(pm.y, pm.m, year),
+        has: cPrev.has, amount: cPrev.amount, diff: cPrev.diff, pct: cPrev.pct
+      },
+      prevYearMonth: {
+        key: prevYearKey, year: year - 1, month: month, label: monthLabel(year - 1, month, year),
+        has: cPrevY.has, amount: cPrevY.amount, diff: cPrevY.diff, pct: cPrevY.pct
+      }
+    };
+  }
+
+  /* ----------------------------------------------------------------
+   * 연간 금융소득 한도 트래커 (일반계좌 배당만 반영)
+   * prefs = { insured: "employee" | "regional", otherIncome: 원 }
+   * ---------------------------------------------------------------- */
+  function normalizePrefs(raw) {
+    raw = raw || {};
+    var insured = String(raw.insured || "").trim().toLowerCase() === "regional" ? "regional" : "employee";
+    var other = toNum(raw.otherIncome);
+    if (!isFinite(other) || other < 0) other = 0;
+    if (other > 1e12) other = 1e12;
+    return { insured: insured, otherIncome: Math.round(other) };
+  }
+  function loadPrefs(storage) {
+    return normalizePrefs(readJSON(storage, KEYS.PREFS));
+  }
+  function savePrefs(prefs, storage) {
+    var p = normalizePrefs(prefs);
+    writeJSON(storage, KEYS.PREFS, p);
+    return p;
+  }
+  function computeLimit(entries, prefs, opts) {
+    opts = opts || {};
+    var now = opts.now ? new Date(opts.now) : new Date();
+    var year = opts.year != null ? Number(opts.year) : now.getFullYear();
+    var fxRate = validFx(opts.fxRate);
+    var pr = normalizePrefs(prefs);
+    var list = normalizeLog(entries);
+
+    var generalGross = 0, taxFreeGross = 0, generalCount = 0, taxFreeCount = 0;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      var p = parseYMD(e.date);
+      if (!p || p.y !== year) continue;
+      var g = toKrw(grossOf(e), e.currency, fxRate);
+      if (e.acct === "general") { generalGross += g; generalCount += 1; }
+      else { taxFreeGross += g; taxFreeCount += 1; }
+    }
+    var threshold = pr.insured === "regional" ? LIMITS.REGIONAL_HEALTH : LIMITS.FIN;
+    var total = generalGross + pr.otherIncome;
+    var pct = threshold > 0 ? (total / threshold * 100) : 0;
+    var level = total >= threshold ? "over" : (pct >= WARN_PCT ? "warn" : "ok");
+    return {
+      year: year, insured: pr.insured,
+      threshold: threshold,
+      thresholdLabel: pr.insured === "regional" ? "지역가입자 건보료 1,000만 원 문턱" : "금융소득 종합과세 2,000만 원 문턱",
+      thresholdNote: pr.insured === "regional" ? "건보 1,000만 · 종합과세 2,000만" : "종합과세 2,000만",
+      generalGross: Math.round(generalGross), taxFreeGross: Math.round(taxFreeGross),
+      generalCount: generalCount, taxFreeCount: taxFreeCount,
+      otherIncome: pr.otherIncome,
+      total: Math.round(total),
+      pct: pct,
+      warnPct: WARN_PCT,
+      level: level,
+      remaining: Math.max(0, Math.round(threshold - total)),
+      overBy: Math.max(0, Math.round(total - threshold)),
+      finThreshold: LIMITS.FIN,
+      finPct: total / LIMITS.FIN * 100,
+      finRemaining: Math.max(0, Math.round(LIMITS.FIN - total)),
+      hasAny: generalCount > 0 || taxFreeCount > 0 || pr.otherIncome > 0
+    };
+  }
+
+  /* ----------------------------------------------------------------
+   * 다가오는 예상 배당락 일정 (지급 주기 기반 추정)
+   *   Yahoo 최근 1년 배당 이력의 배당락일 간격(중앙값)으로 다음 배당락일을 계산합니다.
+   *   확정 공시가 아니므로 화면에 "지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인" 배지를 붙입니다.
+   * ---------------------------------------------------------------- */
+  function freqOfDays(ivDays) {
+    if (ivDays <= 40) return { key: "monthly", label: "월배당" };
+    if (ivDays <= 110) return { key: "quarterly", label: "분기배당" };
+    if (ivDays <= 200) return { key: "semiannual", label: "반기배당" };
+    return { key: "annual", label: "연배당" };
+  }
+  function localDaySec(d) {
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 1000;
+  }
+  function estimateNext(events, today) {
+    if (!Array.isArray(events) || !events.length) return null;
+    var evs = [];
+    for (var i = 0; i < events.length; i++) {
+      var ev = events[i] || {};
+      var t = Number(ev.t), amt = Number(ev.amount);
+      if (isFinite(t) && t > 0) evs.push({ t: t, amount: (isFinite(amt) && amt > 0) ? amt : 0 });
+    }
+    if (!evs.length) return null;
+    evs.sort(function (a, b) { return a.t - b.t; });
+    var n = evs.length;
+
+    var diffs = [];
+    for (var k = Math.max(1, n - 6); k < n; k++) diffs.push((evs[k].t - evs[k - 1].t) / 86400);
+    var ivDays;
+    if (!diffs.length) ivDays = 365;
+    else {
+      diffs.sort(function (a, b) { return a - b; });
+      ivDays = diffs[Math.floor(diffs.length / 2)];
+    }
+    if (!(ivDays > 0)) ivDays = 365;
+    if (ivDays < 20) ivDays = 30;
+    else if (ivDays > 400) ivDays = 365;
+
+    var now = today ? new Date(today) : new Date();
+    var todaySec = localDaySec(now);
+    var lastDaySec = Math.floor(evs[n - 1].t / 86400) * 86400;
+    var next = lastDaySec + ivDays * 86400;
+    var guard = 0;
+    while (next < todaySec && guard < 600) { next += ivDays * 86400; guard += 1; }
+    var daysUntil = Math.round((next - todaySec) / 86400);
+
+    var recent = evs.slice(-Math.min(4, n)), sum = 0;
+    for (var r = 0; r < recent.length; r++) sum += recent[r].amount;
+    var f = freqOfDays(ivDays);
+    return {
+      t: next, date: ymdOfSec(next), daysUntil: daysUntil,
+      freqKey: f.key, freqLabel: f.label,
+      intervalDays: Math.round(ivDays * 10) / 10,
+      avgAmount: recent.length ? sum / recent.length : 0,
+      lastDate: ymdOfSec(lastDaySec), eventCount: n
+    };
+  }
+  function shortNameOf(sym) {
+    for (var i = 0; i < POPULAR.length; i++) if (POPULAR[i].symbol === sym) return POPULAR[i].name;
+    return "";
+  }
+  /* map: { SYM: { currency, name, events:[{t, amount}] } } */
+  function estimateUpcoming(map, opts) {
+    opts = opts || {};
+    var today = opts.today ? new Date(opts.today) : new Date();
+    var horizon = opts.horizonDays != null ? Number(opts.horizonDays) : HORIZON_DAYS;
+    var out = [];
+    if (!map) return out;
+    for (var sym in map) {
+      if (!Object.prototype.hasOwnProperty.call(map, sym)) continue;
+      var m = map[sym];
+      if (!m) continue;
+      var est = estimateNext(m.events, today);
+      if (!est) continue;
+      if (est.daysUntil < 0 || est.daysUntil > horizon) continue;
+      out.push({
+        symbol: sym,
+        name: m.name || shortNameOf(sym) || sym,
+        currency: m.currency || "USD",
+        date: est.date, daysUntil: est.daysUntil,
+        freqKey: est.freqKey, freqLabel: est.freqLabel,
+        avgAmount: est.avgAmount, eventCount: est.eventCount,
+        fromFallback: !!m.fromFallback
+      });
+    }
+    out.sort(function (a, b) {
+      if (a.daysUntil !== b.daysUntil) return a.daysUntil - b.daysUntil;
+      return a.symbol < b.symbol ? -1 : (a.symbol > b.symbol ? 1 : 0);
+    });
+    if (opts.maxItems) out = out.slice(0, opts.maxItems);
+    return out;
+  }
+  /* 오프라인 폴백용: FALLBACK_EVENTS 를 map 형태로 복사 */
+  function fallbackMap(symbols) {
+    var out = {};
+    var list = symbols && symbols.length ? symbols : POPULAR.map(function (p) { return p.symbol; });
+    for (var i = 0; i < list.length; i++) {
+      var sym = list[i];
+      var f = FALLBACK_EVENTS[sym];
+      if (!f) continue;
+      out[sym] = {
+        currency: f.currency, name: f.name, fromFallback: true,
+        events: f.events.map(function (e) { return { t: e[0], amount: e[1] }; })
+      };
+    }
+    return out;
+  }
+
+  /* ----------------------------------------------------------------
+   * 예시 데이터 (사용자가 '예시 데이터 체험'을 누를 때만 저장)
+   * ---------------------------------------------------------------- */
+  function demoEntries(year) {
+    var y = year || new Date().getFullYear();
+    function iso(yy, mm, dd) { return yy + "-" + pad2(mm) + "-" + pad2(dd); }
+    var rows = [
+      [iso(y - 1, 12, 11), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 12.30, "after", "예시 · 작년 12월 (전년 동월 비교용)"],
+      [iso(y, 1, 15), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 18.40, "after", "예시 · 분기 배당"],
+      [iso(y, 2, 2), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 16.10, "after", "예시 · 월배당"],
+      [iso(y, 3, 25), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 19.60, "after", "예시 · 분기 배당"],
+      [iso(y, 4, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "isa", "USD", 14.80, "after", "예시 · ISA 계좌"],
+      [iso(y, 5, 15), "458730.KS", "TIGER 미국배당다우존스", "pension", "KRW", 38000, "after", "예시 · 연금저축"],
+      [iso(y, 6, 24), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 15.90, "after", "예시 · 분기 배당"],
+      [iso(y, 7, 31), "O", "리얼티인컴 (월배당)", "general", "USD", 7.90, "after", "예시 · 월배당"],
+      [iso(y, 8, 3), "JEPQ", "JPMorgan 나스닥 커버드콜", "isa", "USD", 22.50, "after", "예시 · ISA 계좌"],
+      [iso(y, 9, 23), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 17.20, "after", "예시 · 분기 배당"],
+      [iso(y, 10, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 15.30, "after", "예시 · 월배당"],
+      [iso(y, 11, 2), "JEPQ", "JPMorgan 나스닥 커버드콜", "general", "USD", 24.60, "after", "예시 · 월배당"],
+      [iso(y, 12, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 16.80, "after", "예시 · 월배당"],
+      [iso(y, 12, 9), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 20.50, "before", "예시 · 세전으로 적은 기록"],
+      [iso(y, 12, 15), "458730.KS", "TIGER 미국배당다우존스", "pension", "KRW", 37500, "after", "예시 · 연금저축"]
+    ];
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      out.push(normalizeEntry({
+        id: "demo_" + i, date: r[0], symbol: r[1], name: r[2], acct: r[3],
+        currency: r[4], amount: r[5], amountType: r[6], memo: r[7],
+        demo: true, createdAt: Date.now() - (rows.length - i) * 1000
+      }));
+    }
+    return out;
+  }
+
+  /* ----------------------------------------------------------------
+   * 포트폴리오(rl_portfolio_v1) 읽기 — 홈에서 보유 종목 · 환율 재사용
+   * ---------------------------------------------------------------- */
+  function readPortfolio(storage) {
+    var p = readJSON(storage, KEYS.PORTFOLIO);
+    if (!p || !Array.isArray(p.items)) return null;
+    var items = [];
+    var seen = {};
+    for (var i = 0; i < p.items.length && items.length < 10; i++) {
+      var it = p.items[i] || {};
+      var sym = String(it.symbol || "").trim().toUpperCase().slice(0, 15);
+      if (!/^[A-Z0-9.\-^]{1,15}$/.test(sym) || seen[sym]) continue;
+      seen[sym] = true;
+      var shares = Number(it.shares);
+      if (!isFinite(shares) || shares < 0) shares = 0;
+      items.push({ symbol: sym, shares: Math.floor(shares), acct: acctOf(it.acct) });
+    }
+    var fx = toNum(p.fxRate);
+    if (!isFinite(fx) || fx < 500 || fx > 3000) fx = 0;
+    var tv = toNum(p.totalValue), tb = toNum(p.totalBefore), yp = toNum(p.yieldPct);
+    return {
+      items: items,
+      fxRate: fx ? Math.round(fx * 100) / 100 : 0,
+      totalValue: (isFinite(tv) && tv > 0) ? tv : 0,
+      totalBefore: (isFinite(tb) && tb > 0) ? tb : 0,
+      yieldPct: (isFinite(yp) && yp > 0) ? yp : 0
+    };
+  }
+
+  return {
+    KEYS: KEYS, ACCOUNTS: ACCOUNTS, ACCT_KEYS: ACCT_KEYS, TAX: TAX, LIMITS: LIMITS,
+    WARN_PCT: WARN_PCT, HORIZON_DAYS: HORIZON_DAYS, DEFAULT_FX: DEFAULT_FX,
+    POPULAR: POPULAR, FALLBACK_EVENTS: FALLBACK_EVENTS,
+    parseYMD: parseYMD, ymdOfSec: ymdOfSec, monthKey: monthKey,
+    acctOf: acctOf, acctLabel: acctLabel, makeId: makeId,
+    normalizeEntry: normalizeEntry, normalizeLog: normalizeLog,
+    loadLog: loadLog, saveLog: saveLog,
+    taxRateOf: taxRateOf, afterOf: afterOf, grossOf: grossOf, toKrw: toKrw,
+    summarize: summarize,
+    normalizePrefs: normalizePrefs, loadPrefs: loadPrefs, savePrefs: savePrefs, computeLimit: computeLimit,
+    estimateNext: estimateNext, estimateUpcoming: estimateUpcoming, fallbackMap: fallbackMap, shortNameOf: shortNameOf,
+    demoEntries: demoEntries, readPortfolio: readPortfolio,
+    fmtWon: fmtWon, fmtManWon: fmtManWon, fmtSignedWon: fmtSignedWon,
+    _readJSON: readJSON, _writeJSON: writeJSON, _validFx: validFx
+  };
+});
