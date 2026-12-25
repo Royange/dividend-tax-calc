@@ -1,38 +1,44 @@
 /*
- * 로냥랩 배당 연구소 전체 메뉴 드로어 (nav-drawer.js)
+ * 로냥랩 배당 연구소 v37 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
  * ------------------------------------------------------------
- * 상단 브랜드 바(.rl-brand-bar) 오른쪽에 ☰ 메뉴 버튼을 붙이고, 누르면 왼쪽에서
- * 슬라이드되는 전체 메뉴 드로어를 엽니다.
- *  - ☰ 버튼은 아이콘 + '메뉴' 짧은 글자를 함께 표시해 처음 온 사용자도
- *    전체 메뉴가 있음을 바로 알 수 있게 합니다(터치 높이 40px).
- *  - 상단 .top-tabs 는 핵심 10개 탭을 가로로 슬라이드(터치 스크롤)하며,
- *    깔끔한 웜톤 알약/세그먼트 스타일을 유지합니다. 모바일에서는 오른쪽 끝 탭이
- *    반쯤 걸쳐(peek) 보여 가로 스크롤을 힌트합니다.
- *  - window.load 시 현재 페이지 탭(aria-current="page")이 가로 스크롤 컨테이너
- *    밖에 있으면 scrollIntoView({inline:'center', block:'nearest'})로 화면 안에 보정합니다.
- *  - 전체 14개 도구·가이드는 드로어에 홈 → 1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계
- *    → 가이드·정보 순으로 제공하고, 맨 아래 가이드·정보 묶음 끝에 공식 네이버 카페(질문·요청, 외부 링크)를 둡니다.
- *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
- *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
+ * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
+ *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
+ *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #9b4f2b)
+ *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록장(portfolio.html#ledger) · 배당 캘린더(calendar.html)
+ *      · 계산: index.html(./) — 세금·건보료 · 계좌 배분 · 목표 월배당 · 파이어
+ *      · 종목: ranking.html — ETF 랭킹 · 종목 비교 · 백테스트
+ *  - 하단 고정 5탭 바(높이 62px + env(safe-area-inset-bottom), SVG 선 아이콘)
+ *      · 홈('/') · 자산(portfolio.html) · 계산(./) · 종목(ranking.html) · 더보기(바텀 시트)
+ *      · 활성 #9b4f2b + 굵은 아이콘/라벨, 비활성 #9d9084 (다크 모드는 웜톤 액센트로 분기)
+ *      · PC(>=768px)에서는 max-width 560px 중앙 정렬 플로팅 도크로 보기 좋게 처리
+ *  - 더보기 시트: 블러 배경(scrim) 위로 올라오는 바텀 시트
+ *      · 공지·업데이트 최근 3줄(v37/v36/v35) + 전체 업데이트 보기 → about.html#changelog
+ *      · 네이버 카페 (질문·요청) 새 창 링크
+ *      · 가이드·정보 2×2 타일(가이드 · 사례집 · 소개 · 개인정보)
+ *      · '앱처럼 홈 화면에 추가' 버튼(pwa-banner.js 의 window.RLPwa.install 연동)
+ *      · 닫기: X 버튼 · 배경(scrim) 탭 · ESC · 현재 탭 재탭
+ *  - 기존 HTML 의 <nav class="top-tabs">(10탭, SEO 링크 유지)는 숨김 처리만 하고 그대로 둠
+ *  - 구 ☰ 메뉴 드로어 / 구 상단 알약 탭 / 구 하단 PWA 안내 바(#rlPwaBar)는 제거됨
+ *  - 본문이 탭 바에 가리지 않도록 body padding-bottom 확보
  *  - prefers-reduced-motion 존중, safe-area inset 반영
- *  - 기존 CSS 변수(--card, --ink, --line, --accent, --accent-soft, --muted)만 사용
- *  - 브랜드 바 로고/이름 클릭 시 /(홈 대시보드)로 이동
- *  - 헤더 로고는 96×96 경량 아이콘(icons/ronyangi-logo-96.png) 사용
+ *  - 스크립트 경로 기준 베이스(detectBasePath)로 루트 미러(/)에서도 링크가 깨지지 않음
  */
 (function () {
   "use strict";
-
   if (window.__rlNavDrawerLoaded) return;
   window.__rlNavDrawerLoaded = true;
 
-  var STYLE_ID = "rl-nav-style";
-  var BRAND_ID = "rlBrandBar";
-  var BTN_ID = "rlNavBtn";
-  var DRAWER_ID = "rlNavDrawer";
-  var BACKDROP_ID = "rlNavBackdrop";
+  var STYLE_ID = "rl-v37-nav-style";
+  var TOP_ID = "rlTop";
+  var SUB_ID = "rlSubtabs";
+  var BAR_ID = "rlTabbar";
+  var MORE_BTN_ID = "rlMoreBtn";
+  var SHEET_ID = "rlMoreSheet";
+  var SCRIM_ID = "rlMoreScrim";
+  var CLOSE_ID = "rlMoreClose";
+  var PWA_BTN_ID = "rlPwaAddBtn";
 
-  // 이 스크립트가 /dividend-tax-calc/nav-drawer.js 처럼 하위 경로에서 로드되어도
-  // 도메인 루트(/) 페이지에서 링크·아이콘이 깨지지 않도록 스크립트 경로 기준 베이스를 쓴다.
+  /* ---------- 베이스 경로 ---------- */
   function detectBasePath() {
     var ss = document.getElementsByTagName("script");
     for (var i = ss.length - 1; i >= 0; i--) {
@@ -49,186 +55,250 @@
     return "./";
   }
   var BASE = detectBasePath();
-  function resolveHref(h) {
-    return (typeof h === "string" && h.indexOf("./") === 0) ? (BASE + h.slice(2)) : h;
+  function resolve(href) {
+    return (typeof href === "string" && href.indexOf("./") === 0) ? (BASE + href.slice(2)) : href;
   }
-  var ICON_SRC = BASE + "icons/ronyangi-logo-96.png"; // 헤더용 96×96 경량 로고(원본 256px는 별도 유지)
+  var LOGO_SRC = BASE + "icons/ronyangi-logo-96.png";
+  var CAFE_URL = "https://cafe.naver.com/ronyanglab";
 
-  // 드로어 메뉴: 홈 → 1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계(입력 → 분석 → 설계) → 가이드·정보
-  // 항목: [표시 이름, 링크, 현재 페이지 판별 파일명, "ext" | "", (선택) 짧은 설명]
-  var SECTIONS = [
-    {
-      title: "",
-      items: [
-        ["홈", "/", "home.html"]
-      ]
-    },
-    {
-      title: "1. 내 자산",
-      items: [
-        ["내 포트폴리오", "./portfolio.html", "portfolio.html", "", "1회 입력 · 전 탭 연동"]
-      ]
-    },
-    {
-      title: "2. 세금·배당 확인",
-      items: [
-        ["세금·건보료", "./", "index.html"],
-        ["배당 캘린더", "./calendar.html", "calendar.html"]
-      ]
-    },
-    {
-      title: "3. 종목·은퇴 설계",
-      items: [
-        ["ETF 랭킹", "./ranking.html", "ranking.html"],
-        ["종목 비교", "./compare.html", "compare.html"],
-        ["백테스트", "./backtest.html", "backtest.html"],
-        ["계좌 배분", "./allocate.html", "allocate.html"],
-        ["목표 월배당", "./goal.html", "goal.html"],
-        ["파이어", "./fire.html", "fire.html"]
-      ]
-    },
-    {
-      title: "가이드·정보",
-      compact: true,
-      items: [
-        ["가이드", "./guide.html", "guide.html"],
-        ["사례집", "./cases.html", "cases.html"],
-        ["소개", "./about.html", "about.html"],
-        ["개인정보", "./privacy.html", "privacy.html"],
-        ["네이버 카페 (질문·요청)", "https://cafe.naver.com/ronyanglab", "cafe", "ext"]
-      ]
+  /* ---------- 현재 페이지 ---------- */
+  function currentFile() {
+    var p = (window.location.pathname || "/").toLowerCase();
+    var seg = p.substring(p.lastIndexOf("/") + 1);
+    // 루트 미러(/)의 index.html 은 홈 대시보드 사본
+    if (p === "/index.html") return "home.html";
+    if (!seg || seg.indexOf(".") === -1) {
+      return p === "/" ? "home.html" : "index.html";
     }
+    return seg;
+  }
+  var CUR = currentFile();
+
+  /* ---------- 메뉴 정의 ---------- */
+  var TABS = [
+    { id: "home", label: "홈", href: "/", icon: "i-home",
+      files: ["home.html"] },
+    { id: "asset", label: "자산", href: "./portfolio.html", icon: "i-asset",
+      files: ["portfolio.html", "calendar.html"] },
+    { id: "calc", label: "계산", href: "./", icon: "i-calc",
+      files: ["index.html", "allocate.html", "goal.html", "fire.html"] },
+    { id: "stocks", label: "종목", href: "./ranking.html", icon: "i-stocks",
+      files: ["ranking.html", "compare.html", "backtest.html"] },
+    { id: "more", label: "더보기", action: "more", icon: "i-more",
+      files: ["guide.html", "cases.html", "about.html", "privacy.html"] }
   ];
 
+  var SUBTABS = {
+    asset: [
+      { key: "holdings", label: "내 포트폴리오", href: "./portfolio.html", files: ["portfolio.html"] },
+      { key: "ledger", label: "배당 기록장", href: "./portfolio.html#ledger", files: ["portfolio.html"] },
+      { key: "calendar", label: "배당 캘린더", href: "./calendar.html", files: ["calendar.html"] }
+    ],
+    calc: [
+      { key: "index", label: "세금·건보료", href: "./", files: ["index.html"] },
+      { key: "allocate", label: "계좌 배분", href: "./allocate.html", files: ["allocate.html"] },
+      { key: "goal", label: "목표 월배당", href: "./goal.html", files: ["goal.html"] },
+      { key: "fire", label: "파이어", href: "./fire.html", files: ["fire.html"] }
+    ],
+    stocks: [
+      { key: "ranking", label: "ETF 랭킹", href: "./ranking.html", files: ["ranking.html"] },
+      { key: "compare", label: "종목 비교", href: "./compare.html", files: ["compare.html"] },
+      { key: "backtest", label: "백테스트", href: "./backtest.html", files: ["backtest.html"] }
+    ]
+  };
+
+  var UPDATES = [
+    { ver: "v37", text: "업비트식 하단 5탭 · 더보기 시트", date: "2026-12-25" },
+    { ver: "v36", text: "전체 업데이트 직행 · 메뉴 카페 안내", date: "2026-12-25" },
+    { ver: "v35", text: "공지 · 카페 섹션 추가", date: "2026-12-25" }
+  ];
+
+  var GUIDE_TILES = [
+    { label: "가이드", href: "./guide.html", icon: "i-book" },
+    { label: "사례집", href: "./cases.html", icon: "i-case" },
+    { label: "소개", href: "./about.html", icon: "i-info" },
+    { label: "개인정보", href: "./privacy.html", icon: "i-shield" }
+  ];
+
+  /* ---------- SVG 선 아이콘 ---------- */
+  var ICONS = {
+    "i-home": '<path d="M3.2 10.4a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6a2 2 0 0 1 .71 1.53V19a2 2 0 0 1-2 2H5.2a2 2 0 0 1-2-2z"/><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>',
+    "i-asset": '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+    "i-calc": '<rect x="4" y="2" width="16" height="20" rx="2.6"/><path d="M8 6.5h8"/><path d="M16 10.5h.01"/><path d="M12 10.5h.01"/><path d="M8 10.5h.01"/><path d="M16 14h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M16 17.5h.01"/><path d="M12 17.5h.01"/><path d="M8 17.5h.01"/>',
+    "i-stocks": '<rect x="4.5" y="13.5" width="4" height="7" rx="1.2"/><rect x="10" y="9" width="4" height="11.5" rx="1.2"/><rect x="15.5" y="4.5" width="4" height="16" rx="1.2"/>',
+    "i-more": '<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    "i-mega": '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
+    "i-chat": '<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',
+    "i-arrow-up-right": '<path d="M7 17 17 7"/><path d="M8 7h9v9"/>',
+    "i-chevron": '<path d="m9 6 6 6-6 6"/>',
+    "i-book": '<path d="M2.5 4.5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3h-7z"/><path d="M21.5 4.5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/>',
+    "i-case": '<path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/><path d="M8.5 13h7"/><path d="M8.5 16.5h7"/><path d="M8.5 9.5h2"/>',
+    "i-info": '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    "i-shield": '<path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.3 4.5 5.2v6.8c0 5.7 7.5 9.5 7.5 9.5z"/><path d="m9 11.8 2.1 2.1 4-4.2"/>',
+    "i-phone": '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.3h3"/><path d="M12 6.5v6"/><path d="m9.4 9.1 2.6 2.6 2.6-2.6"/>',
+    "i-close": '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
+  };
+
+  function svgIcon(id, cls) {
+    return '<svg' + (cls ? ' class="' + cls + '"' : "") +
+      ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"' +
+      ' stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      (ICONS[id] || "") + "</svg>";
+  }
+
+  /* ---------- CSS ---------- */
   var CSS = [
+    ":root{--rl-nav-h:62px;--rl-tab:#9b4f2b;--rl-tab-off:#9d9084;--rl-sub-off:#8f8174;",
+    "--rl-top-bg:rgba(251,247,240,.94);--rl-bar-bg:rgba(255,253,250,.96);--rl-scrim:rgba(45,36,30,.46);}",
+    "@media (prefers-color-scheme:dark){:root{--rl-tab:#e59162;--rl-tab-off:#a99c8f;--rl-sub-off:#a99c8f;",
+    "--rl-top-bg:rgba(28,23,20,.94);--rl-bar-bg:rgba(38,32,28,.96);--rl-scrim:rgba(0,0,0,.56);}}",
+
+    "/* 기존 10탭 가로 스크롤은 SEO 링크만 남기고 숨김 */",
+    "nav.top-tabs{display:none!important}",
+    "html.rl-more-open,html.rl-more-open body{overflow:hidden}",
+    "body{padding-bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px) + 14px)!important}",
+
     "/* 상단 브랜드 헤더 */",
-    ".rl-brand-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;",
-    "height:44px;min-height:44px;margin:0 0 8px;padding:0;min-width:0;max-width:100%;box-sizing:border-box}",
-    ".rl-brand-home{display:inline-flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;",
-    "min-height:44px;overflow:hidden;text-decoration:none;color:var(--ink,#2d241e);",
-    "border-radius:10px;-webkit-tap-highlight-color:transparent}",
-    ".rl-brand-home:active{opacity:.72}",
-    ".rl-brand-home:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    ".rl-brand-logo{width:32px;height:32px;flex:0 0 auto;display:block;box-sizing:border-box;",
-    "border-radius:50%;border:1px solid var(--line,#e8dfd1);object-fit:cover;",
-    "background:var(--card,#fffdfa)}",
-    ".rl-brand-name{min-width:0;overflow:hidden;text-overflow:ellipsis;",
-    "font-size:16px;font-weight:800;letter-spacing:-0.02em;line-height:1.2;",
-    "color:var(--ink,#2d241e);white-space:nowrap}",
-    ".rl-brand-sub{font-size:11px;font-weight:600;letter-spacing:0.01em;line-height:1.2;",
-    "color:var(--muted,#74665b);white-space:nowrap}",
-    ".rl-brand-right{display:flex;align-items:center;gap:8px;flex:0 0 auto}",
-    ".rl-brand-tag{flex:0 0 auto;font-size:11.5px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;",
-    "color:var(--muted,#74665b);white-space:nowrap}",
-    "@media (max-width:640px){.rl-brand-sub{display:none}}",
-    "@media (max-width:520px){.rl-brand-tag{display:none}}",
-    "/* ☰ 메뉴 버튼 (아이콘 + 짧은 글자) */",
-    ".rl-nav-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;",
-    "height:40px;min-height:40px;padding:0 12px;margin:0;box-sizing:border-box;",
-    "border:1px solid var(--line,#e8dfd1);border-radius:12px;background:var(--card,#fffdfa);",
-    "color:var(--ink,#2d241e);font:inherit;font-size:13px;line-height:1;font-weight:800;",
-    "letter-spacing:-0.02em;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;",
-    "transition:background-color .15s ease,transform .12s ease}",
-    ".rl-nav-btn-icon{display:inline-block;font-size:17px;line-height:1;font-weight:700}",
-    ".rl-nav-btn-label{display:inline-block;line-height:1}",
-    ".rl-nav-btn:active{transform:scale(.96);background:var(--accent-soft,#faece2)}",
-    ".rl-nav-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    "/* 핵심 10개 상단 탭 — 가로 슬라이드(터치 스크롤) 세그먼트형 */",
-    ".rl-tabs-shell{display:block;margin:0 0 14px;min-width:0;max-width:100%;box-sizing:border-box}",
-    ".rl-tabs-shell>.top-tabs{display:flex;gap:6px;margin:0;padding:0;overflow-x:auto;",
-    "overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;",
-    "touch-action:pan-x pan-y;scrollbar-width:none}",
-    ".rl-tabs-shell>.top-tabs::-webkit-scrollbar{display:none}",
-    ".rl-tabs-shell>.top-tabs a{flex:0 0 auto;display:inline-flex;align-items:center;",
-    "justify-content:center;min-height:40px;padding:0 12px;",
-    "border:1px solid var(--line,#e8dfd1);border-radius:12px;",
-    "background:var(--card,#fffdfa);color:var(--muted,#74665b);",
-    "font-size:12.5px;font-weight:700;letter-spacing:-0.02em;line-height:1.2;",
-    "text-align:center;white-space:nowrap;text-decoration:none;-webkit-tap-highlight-color:transparent}",
-    ".rl-tabs-shell>.top-tabs a:active{transform:scale(.98)}",
-    ".rl-tabs-shell>.top-tabs a:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
-    ".rl-tabs-shell>.top-tabs a[aria-current=\"page\"]{",
-    "background:var(--accent-ink,#a8501f);border-color:var(--accent-ink,#a8501f);color:var(--on-accent,#fffdfa)}",
-    "@media (prefers-color-scheme:dark){",
-    ".rl-tabs-shell>.top-tabs a[aria-current=\"page\"]{color:#1c1714}}",
-    "@media (max-width:374px){.rl-tabs-shell>.top-tabs a{font-size:12px;padding:0 10px;border-radius:10px}}",
-    "/* 드로어 배경 */",
-    ".rl-nav-backdrop{position:fixed;inset:0;z-index:2147483100;background:rgba(45,36,30,0.48);",
+    ".rl-top{position:sticky;top:0;z-index:45;background:var(--rl-top-bg);",
+    "-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);",
+    "border-bottom:1px solid rgba(232,223,209,.75);box-sizing:border-box}",
+    "@media (prefers-color-scheme:dark){.rl-top{border-bottom-color:var(--line,#3e342d)}}",
+    ".rl-top-in{max-width:720px;margin:0 auto;height:calc(56px + env(safe-area-inset-top,0px));",
+    "padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;gap:10px;box-sizing:border-box}",
+    ".rl-brand{display:inline-flex;align-items:center;gap:10px;min-width:0;min-height:44px;",
+    "text-decoration:none;color:var(--ink,#2d241e);border-radius:10px;-webkit-tap-highlight-color:transparent}",
+    ".rl-brand:active{opacity:.72}",
+    ".rl-brand:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-brand-logo{width:34px;height:34px;flex:0 0 auto;display:block;border-radius:50%;object-fit:cover;",
+    "border:1px solid var(--line,#e8dfd1);background:#fff;box-sizing:border-box}",
+    ".rl-brand-name{font-size:17px;font-weight:800;letter-spacing:-.025em;line-height:1.2;",
+    "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+
+    "/* 상단 서브탭 (그룹 페이지 전용) */",
+    ".rl-subtabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:44;",
+    "background:var(--rl-top-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);",
+    "border-bottom:1px solid var(--line,#e8dfd1);box-sizing:border-box}",
+    ".rl-subtabs-in{max-width:720px;margin:0 auto;height:46px;display:grid;padding:0 8px;box-sizing:border-box}",
+    ".rl-subtab{position:relative;display:flex;align-items:center;justify-content:center;padding:0 2px;",
+    "font-size:13px;font-weight:600;color:var(--rl-sub-off);letter-spacing:-.035em;line-height:1.2;",
+    "text-align:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}",
+    ".rl-subtab:active{opacity:.72}",
+    ".rl-subtab:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
+    ".rl-subtab.is-active{color:var(--rl-tab);font-weight:800}",
+    ".rl-subtab.is-active::after{content:\"\";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);",
+    "width:30px;height:3px;border-radius:3px 3px 0 0;background:var(--rl-tab)}",
+    "@media (max-width:359px){.rl-subtab{font-size:12.2px;letter-spacing:-.04em}}",
+
+    "/* 하단 고정 5탭 바 */",
+    ".rl-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:2147480003;",
+    "height:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px));",
+    "padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box;",
+    "background:var(--rl-bar-bg);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);",
+    "border-top:1px solid var(--line,#e8dfd1);box-shadow:0 -8px 24px rgba(45,36,30,.05);",
+    "font-family:Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
+    ".rl-tabbar-in{max-width:720px;margin:0 auto;height:var(--rl-nav-h);display:grid;",
+    "grid-template-columns:repeat(5,1fr)}",
+    ".rl-tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;",
+    "gap:3px;padding:2px 0 0;margin:0;border:0;background:transparent;color:var(--rl-tab-off);",
+    "font:inherit;font-size:11px;font-weight:600;letter-spacing:-.02em;line-height:1.2;",
+    "text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-tab:active{opacity:.68}",
+    ".rl-tab:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-4px;border-radius:10px}",
+    ".rl-tab svg{width:24px;height:24px;display:block;stroke-width:1.7;flex:0 0 auto}",
+    ".rl-tab.is-active{color:var(--rl-tab);font-weight:800}",
+    ".rl-tab.is-active svg{stroke-width:2.15}",
+
+    "/* PC(>=768px): 560px 중앙 정렬 플로팅 도크 */",
+    "@media (min-width:768px){",
+    "body{padding-bottom:calc(var(--rl-nav-h) + 34px)!important}",
+    ".rl-tabbar{left:50%;right:auto;bottom:14px;width:min(560px,calc(100% - 32px));",
+    "transform:translateX(-50%);height:var(--rl-nav-h);padding-bottom:0;",
+    "border:1px solid var(--line,#e8dfd1);border-radius:20px;",
+    "box-shadow:0 10px 30px rgba(45,36,30,.14);overflow:hidden}",
+    "}",
+
+    "/* 더보기 바텀 시트 */",
+    ".rl-more-scrim{position:fixed;inset:0;z-index:2147480001;background:var(--rl-scrim);",
     "opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;",
     "-webkit-tap-highlight-color:transparent}",
-    ".rl-nav-backdrop.is-open{opacity:1;visibility:visible;transition:opacity .22s ease}",
-    "/* 드로어 패널 */",
-    ".rl-nav-drawer{position:fixed;top:0;bottom:0;left:0;z-index:2147483101;",
-    "display:flex;flex-direction:column;width:min(82vw,320px);max-width:calc(100vw - 48px);",
-    "box-sizing:border-box;background:var(--card,#fffdfa);color:var(--ink,#2d241e);",
-    "border-right:1px solid var(--line,#e8dfd1);box-shadow:12px 0 40px rgba(45,36,30,0.24);",
-    "transform:translateX(-100%);visibility:hidden;outline:none;",
-    "transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility 0s linear .24s;",
+    ".rl-more-scrim.is-open{opacity:1;visibility:visible;transition:opacity .22s ease}",
+    ".rl-more-sheet{position:fixed;left:0;right:0;bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px));",
+    "z-index:2147480002;max-height:calc(100vh - var(--rl-nav-h) - 36px);",
+    "display:flex;flex-direction:column;box-sizing:border-box;",
+    "background:var(--bg,#fbf7f0);color:var(--ink,#2d241e);",
+    "border-radius:24px 24px 0 0;box-shadow:0 -14px 40px rgba(45,36,30,.28);",
+    "padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));",
+    "transform:translateY(105%);visibility:hidden;outline:none;",
+    "transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s linear .26s;",
     "font-family:Pretendard,-apple-system,BlinkMacSystemFont,\"Segoe UI\",sans-serif}",
-    ".rl-nav-drawer.is-open{transform:translateX(0);visibility:visible;",
-    "transition:transform .24s cubic-bezier(.2,.8,.2,1)}",
-    ".rl-nav-head{display:flex;align-items:center;justify-content:space-between;gap:8px;",
-    "padding:calc(8px + env(safe-area-inset-top,0px)) 10px 6px 18px;",
-    "border-bottom:1px solid var(--line,#e8dfd1)}",
-    ".rl-nav-brand{display:inline-flex;align-items:center;gap:8px;min-width:0;",
-    "font-size:17px;font-weight:800;letter-spacing:-0.02em;",
-    "color:var(--ink,#2d241e);line-height:1.3}",
-    ".rl-nav-brand-logo{width:28px;height:28px;flex:0 0 auto;display:block;box-sizing:border-box;",
-    "border-radius:50%;border:1px solid var(--line,#e8dfd1);object-fit:cover;",
-    "background:var(--card,#fffdfa)}",
-    ".rl-nav-close{display:inline-flex;align-items:center;justify-content:center;",
-    "width:40px;height:40px;min-width:40px;min-height:40px;padding:0;margin:0;",
-    "border:0;border-radius:10px;background:transparent;color:var(--muted,#74665b);",
-    "font:inherit;font-size:24px;line-height:1;font-weight:500;cursor:pointer;",
-    "-webkit-tap-highlight-color:transparent}",
-    ".rl-nav-close:active{background:var(--accent-soft,#faece2)}",
-    ".rl-nav-close:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    "/* 메뉴 목록 */",
-    ".rl-nav-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;",
-    "padding:4px 10px 6px;box-sizing:border-box}",
-    ".rl-nav-sec{margin:8px 10px 3px;font-size:11.5px;font-weight:800;letter-spacing:0.01em;",
-    "color:var(--accent-ink,#a8501f);line-height:1.3}",
-    ".rl-nav-sec.rl-nav-sec-compact{margin-top:10px;padding-top:8px;",
-    "border-top:1px solid var(--line,#e8dfd1);font-size:11px;font-weight:700;",
-    "letter-spacing:0.02em;color:var(--muted,#74665b)}",
-    ".rl-nav-link{display:flex;align-items:center;min-height:40px;padding:0 12px;",
-    "border-radius:10px;color:var(--ink,#2d241e);font-size:14px;font-weight:600;",
-    "line-height:1.3;text-decoration:none;-webkit-tap-highlight-color:transparent}",
-    ".rl-nav-link+.rl-nav-link{margin-top:0}",
-    ".rl-nav-link-sub{margin-left:auto;padding-left:8px;font-size:11px;font-weight:600;",
-    "letter-spacing:-0.01em;color:var(--muted,#74665b);white-space:nowrap}",
-    "@media (max-width:339px){.rl-nav-link-sub{display:none}}",
-    ".rl-nav-link.rl-nav-link-compact{min-height:40px;font-size:13px;font-weight:600;",
-    "color:var(--muted,#74665b)}",
-    ".rl-nav-link:active{background:var(--accent-soft,#faece2)}",
-    ".rl-nav-link:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
-    ".rl-nav-link[aria-current=\"page\"],.rl-nav-link.is-current{",
-    "background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f);font-weight:800}",
-    ".rl-nav-link.rl-nav-home{font-weight:800}",
-    ".rl-nav-link.rl-nav-ext::after{content:\"↗\";margin-left:6px;font-size:12px;",
-    "font-weight:700;color:var(--muted,#74665b)}",
-    "/* 하단 PWA 버튼 */",
-    ".rl-nav-foot{flex:0 0 auto;padding:8px 14px calc(10px + env(safe-area-inset-bottom,0px));",
-    "border-top:1px solid var(--line,#e8dfd1);box-sizing:border-box}",
-    ".rl-nav-pwa{display:flex;align-items:center;justify-content:center;width:100%;",
-    "min-height:40px;padding:0 12px;margin:0;box-sizing:border-box;",
-    "border:1px solid var(--line,#e8dfd1);border-radius:10px;background:transparent;",
-    "color:var(--accent-ink,#a8501f);font:inherit;font-size:13px;font-weight:700;",
+    ".rl-more-sheet.is-open{transform:translateY(0);visibility:visible;",
+    "transition:transform .26s cubic-bezier(.2,.8,.2,1)}",
+    "@media (min-width:768px){.rl-more-sheet{left:50%;right:auto;width:min(560px,calc(100% - 32px));",
+    "bottom:86px;border-radius:22px;transform:translate(-50%,24px);opacity:0;",
+    "transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s linear .24s}",
+    ".rl-more-sheet.is-open{transform:translate(-50%,0);opacity:1;transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .2s ease}}",
+    ".rl-sheet-handle{width:40px;height:4px;border-radius:999px;background:#d8cdbf;margin:0 auto 6px;flex:0 0 auto}",
+    "@media (prefers-color-scheme:dark){.rl-sheet-handle{background:#5a4d43}}",
+    ".rl-sheet-head{display:flex;align-items:center;justify-content:space-between;height:32px;margin-bottom:8px;flex:0 0 auto}",
+    ".rl-sheet-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.035em;line-height:1.2}",
+    ".rl-sheet-close{width:30px;height:30px;padding:0;border:0;border-radius:50%;",
+    "background:var(--soft,#f5efe4);color:var(--muted,#74665b);display:grid;place-items:center;",
     "cursor:pointer;-webkit-tap-highlight-color:transparent}",
-    ".rl-nav-pwa:active{background:var(--accent-soft,#faece2)}",
-    ".rl-nav-pwa:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    "html.rl-nav-open,html.rl-nav-open body{overflow:hidden}",
-    "@media (prefers-reduced-motion:reduce){",
-    ".rl-nav-btn,.rl-nav-backdrop,.rl-nav-drawer,.rl-nav-backdrop.is-open,.rl-nav-drawer.is-open{",
-    "transition:none}}"
-  ].join("");
+    ".rl-sheet-close svg{width:15px;height:15px}",
+    ".rl-sheet-close:active{background:var(--accent-soft,#faece2)}",
+    ".rl-sheet-close:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}",
+    ".rl-blk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:0 2px}",
+    ".rl-blk-t{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:-.02em}",
+    ".rl-blk-t svg{width:15px;height:15px;color:var(--accent-ink,#a8501f);flex:0 0 auto}",
+    ".rl-blk-link{font-size:11.5px;font-weight:800;color:var(--accent-ink,#a8501f);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}",
+    ".rl-blk-t.plain{font-size:12px;font-weight:700;color:var(--muted,#74665b)}",
+    ".rl-notice{background:var(--card,#fffdfa);border:1px solid var(--line,#e8dfd1);border-radius:16px;padding:3px 12px}",
+    ".rl-nrow{display:flex;align-items:center;gap:8px;height:37px;border-top:1px dashed #ece3d5;",
+    "color:inherit;text-decoration:none;min-width:0}",
+    "@media (prefers-color-scheme:dark){.rl-nrow{border-top-color:#3e342d}}",
+    ".rl-nrow:first-child{border-top:0}",
+    ".rl-nrow:active{opacity:.7}",
+    ".rl-nrow .rl-ver{flex:0 0 auto;min-width:34px;text-align:center;padding:2px 6px 1px;border-radius:7px;",
+    "background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f);font-size:10.5px;font-weight:800}",
+    ".rl-ntxt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:-.025em;",
+    "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".rl-ndate{flex:0 0 auto;font-size:10.5px;color:var(--muted,#74665b);white-space:nowrap;font-variant-numeric:tabular-nums}",
+    ".rl-cafe{display:flex;align-items:center;gap:10px;margin-top:10px;padding:11px 12px;",
+    "background:var(--card,#fffdfa);border:1px solid var(--line,#e8dfd1);border-radius:16px;",
+    "color:inherit;text-decoration:none}",
+    ".rl-cafe:active{opacity:.75}",
+    ".rl-ico-bub{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#faece2);",
+    "color:var(--accent-ink,#a8501f);display:grid;place-items:center}",
+    ".rl-ico-bub svg{width:20px;height:20px}",
+    ".rl-cafe-t{flex:1 1 auto;min-width:0;line-height:1.35}",
+    ".rl-cafe-t b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.03em}",
+    ".rl-cafe-t small{display:block;font-size:11px;color:var(--muted,#74665b);letter-spacing:-.02em;margin-top:1px}",
+    ".rl-cafe .rl-chev-ext{width:18px;height:18px;color:var(--accent-ink,#a8501f);flex:0 0 auto}",
+    ".rl-guide-blk{margin-top:11px}",
+    ".rl-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}",
+    ".rl-tile{display:flex;align-items:center;gap:8px;height:42px;padding:0 11px;",
+    "background:var(--card,#fffdfa);border:1px solid var(--line,#e8dfd1);border-radius:13px;",
+    "color:inherit;text-decoration:none;min-width:0}",
+    ".rl-tile:active{opacity:.75}",
+    ".rl-tile .rl-ti{width:18px;height:18px;color:var(--accent-ink,#a8501f);flex:0 0 auto}",
+    ".rl-tile span{flex:1 1 auto;font-size:12.5px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}",
+    ".rl-tile .rl-chev{width:14px;height:14px;color:#b7aa9b;flex:0 0 auto}",
+    ".rl-add-btn{width:100%;height:50px;margin-top:13px;display:flex;align-items:center;justify-content:center;",
+    "gap:8px;border:0;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;",
+    "background:linear-gradient(180deg,#a9572f 0%,#9b4f2b 100%);color:#fffdfa;",
+    "font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;",
+    "box-shadow:0 8px 18px rgba(155,79,43,.26)}",
+    ".rl-add-btn:active{filter:brightness(.95)}",
+    ".rl-add-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-add-btn svg{width:19px;height:19px;flex:0 0 auto}",
+    ".rl-sheet-note{margin-top:8px;text-align:center;font-size:10px;color:#9c8f82;letter-spacing:-.01em}",
+    "@media (prefers-color-scheme:dark){.rl-sheet-note{color:#a99c8f}}",
 
-  var btnEl = null;
-  var drawerEl = null;
-  var backdropEl = null;
-  var closeBtnEl = null;
-  var isOpen = false;
-  var lastFocus = null;
+    "/* 앵커 이동 시 sticky 헤더에 가리지 않도록 */",
+    "#changelog,#rl-updates,.article h2,article.card[id]{scroll-margin-top:76px!important}",
+    "@media (prefers-reduced-motion:reduce){.rl-more-scrim,.rl-more-sheet,.rl-more-scrim.is-open,.rl-more-sheet.is-open{transition:none}}"
+  ].join("");
 
   function injectStyle() {
     if (document.getElementById(STYLE_ID)) return;
@@ -241,215 +311,320 @@
   function prefersReducedMotion() {
     try {
       return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    } catch (e) {
-      return false;
-    }
+    } catch (e) { return false; }
   }
 
-  function currentFile() {
-    var p = (window.location.pathname || "").split("?")[0].split("#")[0].toLowerCase();
-    var seg = p.substring(p.lastIndexOf("/") + 1);
-    if (!seg || seg.indexOf(".") === -1) {
-      // 도메인 루트(/)는 home.html 대시보드를 그대로 보여 주므로 '홈'을 현재 페이지로 표시
-      return p === "/" ? "home.html" : "index.html";
+  function groupOf(file) {
+    for (var i = 0; i < TABS.length; i++) {
+      if (TABS[i].files.indexOf(file) !== -1) return TABS[i].id;
     }
-    return seg;
+    return null;
+  }
+  var GROUP = groupOf(CUR);
+
+  /* ---------- 상단 브랜드 헤더 ---------- */
+  function buildTop() {
+    var h = document.createElement("header");
+    h.id = TOP_ID;
+    h.className = "rl-top";
+    h.innerHTML =
+      '<div class="rl-top-in">' +
+        '<a class="rl-brand" href="/" aria-label="로냥랩 배당 연구소 홈으로">' +
+          '<img class="rl-brand-logo" src="' + LOGO_SRC + '" alt="" width="34" height="34" decoding="async" />' +
+          '<span class="rl-brand-name">로냥랩 배당 연구소</span>' +
+        "</a>" +
+      "</div>";
+    return h;
   }
 
-  function buildDrawer() {
-    var backdrop = document.createElement("div");
-    backdrop.id = BACKDROP_ID;
-    backdrop.className = "rl-nav-backdrop";
-    backdrop.setAttribute("aria-hidden", "true");
-    backdrop.addEventListener("click", close);
-    document.body.appendChild(backdrop);
-
-    var drawer = document.createElement("aside");
-    drawer.id = DRAWER_ID;
-    drawer.className = "rl-nav-drawer";
-    drawer.setAttribute("role", "dialog");
-    drawer.setAttribute("aria-modal", "true");
-    drawer.setAttribute("aria-label", "로냥랩 배당 연구소 전체 메뉴");
-    drawer.setAttribute("aria-hidden", "true");
-    drawer.setAttribute("tabindex", "-1");
-
-    var head = document.createElement("div");
-    head.className = "rl-nav-head";
-
-    var brand = document.createElement("span");
-    brand.className = "rl-nav-brand";
-    var brandLogo = document.createElement("img");
-    brandLogo.className = "rl-nav-brand-logo";
-    brandLogo.src = ICON_SRC;
-    brandLogo.alt = "";
-    brandLogo.width = 28;
-    brandLogo.height = 28;
-    brand.appendChild(brandLogo);
-    var brandName = document.createElement("span");
-    brandName.className = "rl-nav-brand-name";
-    brandName.textContent = "로냥랩 배당 연구소";
-    brand.appendChild(brandName);
-    head.appendChild(brand);
-
-    var closeBtn = document.createElement("button");
-    closeBtn.type = "button";
-    closeBtn.className = "rl-nav-close";
-    closeBtn.setAttribute("aria-label", "메뉴 닫기");
-    closeBtn.textContent = "×";
-    closeBtn.addEventListener("click", close);
-    head.appendChild(closeBtn);
-    drawer.appendChild(head);
-
-    var body = document.createElement("nav");
-    body.className = "rl-nav-body";
-    body.setAttribute("aria-label", "전체 카테고리 메뉴");
-
-    var cur = currentFile();
-    for (var s = 0; s < SECTIONS.length; s++) {
-      var isCompact = !!SECTIONS[s].compact;
-      if (SECTIONS[s].title) {
-        var sec = document.createElement("div");
-        sec.className = "rl-nav-sec" + (isCompact ? " rl-nav-sec-compact" : "");
-        sec.textContent = SECTIONS[s].title;
-        body.appendChild(sec);
-      }
-
-      for (var i = 0; i < SECTIONS[s].items.length; i++) {
-        var item = SECTIONS[s].items[i];
+  /* ---------- 상단 서브탭 ---------- */
+  var subtabEls = {};
+  function buildSubtabs() {
+    if (!GROUP || !SUBTABS[GROUP]) return null;
+    var items = SUBTABS[GROUP];
+    var wrap = document.createElement("nav");
+    wrap.id = SUB_ID;
+    wrap.className = "rl-subtabs";
+    wrap.setAttribute("aria-label", "하위 메뉴");
+    var inner = document.createElement("div");
+    inner.className = "rl-subtabs-in";
+    inner.style.gridTemplateColumns = "repeat(" + items.length + ",1fr)";
+    subtabEls = {};
+    for (var i = 0; i < items.length; i++) {
+      (function (it) {
         var a = document.createElement("a");
-        a.className = "rl-nav-link" + (item[2] === "home.html" ? " rl-nav-home" : "") +
-          (isCompact ? " rl-nav-link-compact" : "");
-        a.href = resolveHref(item[1]);
-        a.textContent = item[0];
-        if (item[4]) {
-          var sub = document.createElement("span");
-          sub.className = "rl-nav-link-sub";
-          sub.textContent = item[4];
-          a.appendChild(sub);
-        }
-        a.setAttribute("data-file", item[2]);
-        if (item[3] === "ext") {
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.classList.add("rl-nav-ext");
-          a.setAttribute("aria-label", item[0] + " (새 창)");
-        }
-        if (item[2] === cur) {
-          a.setAttribute("aria-current", "page");
-          a.classList.add("is-current");
-        }
-        a.addEventListener("click", function () {
-          // 이동 자체는 링크가 처리하고, 드로어 상태만 정리
-          close(false);
+        a.className = "rl-subtab";
+        a.href = resolve(it.href);
+        a.textContent = it.label;
+        a.setAttribute("data-sub", it.key);
+        a.addEventListener("click", function (ev) {
+          // 이미 portfolio.html 이면 페이지 이동 없이 내부 세그먼트 탭 전환
+          if (CUR === "portfolio.html" && (it.key === "holdings" || it.key === "ledger")) {
+            ev.preventDefault();
+            var btn = document.getElementById(it.key === "ledger" ? "tabLedger" : "tabHoldings");
+            if (btn) btn.click();
+            setAssetSub(it.key);
+            try { window.scrollTo(0, 0); } catch (e) {}
+          }
         });
-        body.appendChild(a);
-      }
+        subtabEls[it.key] = a;
+        inner.appendChild(a);
+      })(items[i]);
     }
-    drawer.appendChild(body);
-
-    var foot = document.createElement("div");
-    foot.className = "rl-nav-foot";
-    var pwaBtn = document.createElement("button");
-    pwaBtn.type = "button";
-    pwaBtn.className = "rl-nav-pwa";
-    pwaBtn.textContent = "앱처럼 홈 화면에 추가";
-    pwaBtn.addEventListener("click", onPwaClick);
-    foot.appendChild(pwaBtn);
-    drawer.appendChild(foot);
-
-    document.body.appendChild(drawer);
-
-    return { backdrop: backdrop, drawer: drawer, closeBtn: closeBtn };
+    wrap.appendChild(inner);
+    return wrap;
   }
 
-  function onPwaClick() {
-    close(false);
-    // 1) pwa-banner.js 하단 바가 있으면 그 안내/설치 버튼을 활용
-    var barBtn = document.querySelector(
-      "#rlPwaBar .rl-pwa-help, #rlPwaBar .rl-pwa-msg.is-tap, #rlPwaBar .rl-pwa-install"
-    );
-    if (barBtn) {
-      try { barBtn.click(); return; } catch (e) {}
+  function setAssetSub(key) {
+    if (!subtabEls) return;
+    for (var k in subtabEls) {
+      if (!subtabEls.hasOwnProperty(k)) continue;
+      var on = k === key;
+      subtabEls[k].classList.toggle("is-active", on);
+      if (on) subtabEls[k].setAttribute("aria-current", "page");
+      else subtabEls[k].removeAttribute("aria-current");
     }
-    // 2) 기존 접이식 안내(<details> 📱 앱처럼 홈 화면에 추가하는 법) 펼치기
+  }
+
+  function isLedgerUrl() {
+    try {
+      if (new URLSearchParams(window.location.search || "").get("tab") === "ledger") return true;
+    } catch (e) {}
+    return window.location.hash === "#ledger";
+  }
+
+  function markSubtabs() {
+    if (!GROUP || !SUBTABS[GROUP]) return;
+    var items = SUBTABS[GROUP];
+    if (GROUP === "asset" && CUR === "portfolio.html") {
+      var tl = document.getElementById("tabLedger");
+      // URL(#ledger · ?tab=ledger) 우선 — portfolio.html 내부 init 은 DOMContentLoaded 뒤에 돏기 때문
+      var ledgerOn = isLedgerUrl();
+      if (!ledgerOn && tl && tl.getAttribute("aria-selected") === "true") ledgerOn = true;
+      setAssetSub(ledgerOn ? "ledger" : "holdings");
+      return;
+    }
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.files.indexOf(CUR) !== -1) {
+        if (subtabEls[it.key]) {
+          subtabEls[it.key].classList.add("is-active");
+          subtabEls[it.key].setAttribute("aria-current", "page");
+        }
+        break;
+      }
+    }
+  }
+
+  function bindPortfolioSync() {
+    if (CUR !== "portfolio.html") return;
+    var th = document.getElementById("tabHoldings");
+    var tl = document.getElementById("tabLedger");
+    if (th) th.addEventListener("click", function () { setAssetSub("holdings"); });
+    if (tl) tl.addEventListener("click", function () { setAssetSub("ledger"); });
+    window.addEventListener("hashchange", function () {
+      if (window.location.hash === "#ledger" && tl) {
+        if (tl.getAttribute("aria-selected") !== "true") tl.click();
+        setAssetSub("ledger");
+      }
+    });
+  }
+
+  /* ---------- 하단 5탭 바 ---------- */
+  function buildTabbar() {
+    var nav = document.createElement("nav");
+    nav.id = BAR_ID;
+    nav.className = "rl-tabbar";
+    nav.setAttribute("aria-label", "주요 메뉴");
+    var inner = document.createElement("div");
+    inner.className = "rl-tabbar-in";
+
+    for (var i = 0; i < TABS.length; i++) {
+      var t = TABS[i];
+      var isActive = GROUP === t.id;
+      var el;
+      if (t.action === "more") {
+        el = document.createElement("button");
+        el.type = "button";
+        el.id = MORE_BTN_ID;
+        el.setAttribute("aria-haspopup", "dialog");
+        el.setAttribute("aria-controls", SHEET_ID);
+        el.setAttribute("aria-expanded", "false");
+      } else {
+        el = document.createElement("a");
+        el.href = resolve(t.href);
+        if (isActive) el.setAttribute("aria-current", "page");
+      }
+      el.className = "rl-tab" + (isActive ? " is-active" : "");
+      el.setAttribute("data-tab", t.id);
+      el.innerHTML = svgIcon(t.icon) + "<span>" + t.label + "</span>";
+      inner.appendChild(el);
+    }
+    nav.appendChild(inner);
+    return nav;
+  }
+
+  /* ---------- 더보기 시트 ---------- */
+  var sheetEl = null, scrimEl = null, moreBtnEl = null, closeEl = null;
+  var moreOpen = false, lastFocus = null;
+
+  function buildMoreSheet() {
+    var scrim = document.createElement("div");
+    scrim.id = SCRIM_ID;
+    scrim.className = "rl-more-scrim";
+    scrim.setAttribute("aria-hidden", "true");
+    scrim.addEventListener("click", function () { closeMore(true); });
+    document.body.appendChild(scrim);
+
+    var sheet = document.createElement("section");
+    sheet.id = SHEET_ID;
+    sheet.className = "rl-more-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-label", "더보기");
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.setAttribute("tabindex", "-1");
+
+    var rows = "";
+    for (var i = 0; i < UPDATES.length; i++) {
+      var u = UPDATES[i];
+      rows +=
+        '<a class="rl-nrow" href="' + resolve("./about.html#changelog") + '">' +
+          '<span class="rl-ver">' + u.ver + "</span>" +
+          '<span class="rl-ntxt">' + u.text + "</span>" +
+          '<span class="rl-ndate">' + u.date + "</span>" +
+        "</a>";
+    }
+    var tiles = "";
+    for (var j = 0; j < GUIDE_TILES.length; j++) {
+      var g = GUIDE_TILES[j];
+      tiles +=
+        '<a class="rl-tile" href="' + resolve(g.href) + '">' +
+          svgIcon(g.icon, "rl-ti") +
+          "<span>" + g.label + "</span>" +
+          svgIcon("i-chevron", "rl-chev") +
+        "</a>";
+    }
+
+    sheet.innerHTML =
+      '<div class="rl-sheet-handle" aria-hidden="true"></div>' +
+      '<div class="rl-sheet-head">' +
+        "<h2>더보기</h2>" +
+        '<button type="button" class="rl-sheet-close" id="' + CLOSE_ID + '" aria-label="닫기">' + svgIcon("i-close") + "</button>" +
+      "</div>" +
+      '<div class="rl-sheet-body">' +
+        '<div class="rl-blk">' +
+          '<div class="rl-blk-head">' +
+            '<span class="rl-blk-t">' + svgIcon("i-mega") + "공지·업데이트</span>" +
+            '<a class="rl-blk-link" href="' + resolve("./about.html#changelog") + '">전체 업데이트 보기 →</a>' +
+          "</div>" +
+          '<div class="rl-notice">' + rows + "</div>" +
+        "</div>" +
+        '<a class="rl-cafe" href="' + CAFE_URL + '" target="_blank" rel="noopener">' +
+          '<span class="rl-ico-bub">' + svgIcon("i-chat") + "</span>" +
+          '<span class="rl-cafe-t"><b>네이버 카페 (질문·요청)</b><small>계산 질문 · 새 기능 요청 · 버그 제보</small></span>' +
+          svgIcon("i-arrow-up-right", "rl-chev-ext") +
+        "</a>" +
+        '<div class="rl-guide-blk">' +
+          '<div class="rl-blk-head"><span class="rl-blk-t plain">가이드·정보</span></div>' +
+          '<div class="rl-guide-grid">' + tiles + "</div>" +
+        "</div>" +
+        '<button type="button" class="rl-add-btn" id="' + PWA_BTN_ID + '">' + svgIcon("i-phone") + "앱처럼 홈 화면에 추가</button>" +
+        '<div class="rl-sheet-note">로그인·회원가입 없이 무료 · 입력값은 기기에만 저장</div>' +
+      "</div>";
+
+    document.body.appendChild(sheet);
+    sheetEl = sheet;
+    scrimEl = scrim;
+    closeEl = sheet.querySelector("#" + CLOSE_ID);
+    if (closeEl) closeEl.addEventListener("click", function () { closeMore(true); });
+
+    var pwaBtn = sheet.querySelector("#" + PWA_BTN_ID);
+    if (pwaBtn) pwaBtn.addEventListener("click", function () {
+      closeMore(false);
+      onAddHomeClick();
+    });
+
+    // 시트 안 링크로 이동하면 열림 상태 정리
+    var links = sheet.querySelectorAll("a[href]");
+    for (var k = 0; k < links.length; k++) {
+      links[k].addEventListener("click", function () { closeMore(false); });
+    }
+  }
+
+  function onAddHomeClick() {
+    // pwa-banner.js 가 노출한 설치/안내 진입점
+    if (window.RLPwa && typeof window.RLPwa.install === "function") {
+      window.RLPwa.install();
+      return;
+    }
+    // 예비: 페이지 안 접이식 안내 펼치기
     var dets = document.querySelectorAll("details");
     for (var i = 0; i < dets.length; i++) {
       var summary = dets[i].querySelector("summary");
       if (summary && /홈 화면에 추가/.test(summary.textContent || "")) {
         dets[i].open = true;
-        try {
-          dets[i].scrollIntoView({
-            behavior: prefersReducedMotion() ? "auto" : "smooth",
-            block: "center"
-          });
-        } catch (e) {
-          try { dets[i].scrollIntoView(); } catch (e2) {}
-        }
+        try { dets[i].scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "center" }); } catch (e) {}
         return;
       }
     }
   }
 
-  function focusables() {
-    if (!drawerEl) return [];
-    var list = drawerEl.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])');
+  function sheetFocusables() {
+    if (!sheetEl) return [];
+    var list = sheetEl.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])');
     var out = [];
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].offsetParent !== null) out.push(list[i]);
-    }
+    for (var i = 0; i < list.length; i++) if (list[i].offsetParent !== null) out.push(list[i]);
     return out;
   }
 
-  function open() {
-    if (isOpen || !drawerEl) return;
-    isOpen = true;
+  function openMore() {
+    if (moreOpen || !sheetEl) return;
+    moreOpen = true;
     lastFocus = document.activeElement;
-    drawerEl.classList.add("is-open");
-    backdropEl.classList.add("is-open");
-    drawerEl.setAttribute("aria-hidden", "false");
-    document.documentElement.classList.add("rl-nav-open");
-    if (btnEl) btnEl.setAttribute("aria-expanded", "true");
-    try {
-      closeBtnEl.focus({ preventScroll: true });
-    } catch (e) {
-      try { closeBtnEl.focus(); } catch (e2) {}
+    sheetEl.classList.add("is-open");
+    scrimEl.classList.add("is-open");
+    sheetEl.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("rl-more-open");
+    if (moreBtnEl) {
+      moreBtnEl.setAttribute("aria-expanded", "true");
+      moreBtnEl.classList.add("is-active");
     }
+    try { (closeEl || sheetEl).focus({ preventScroll: true }); }
+    catch (e) { try { (closeEl || sheetEl).focus(); } catch (e2) {} }
   }
 
-  function close(restoreFocus) {
-    if (!isOpen) return;
-    isOpen = false;
-    drawerEl.classList.remove("is-open");
-    backdropEl.classList.remove("is-open");
-    drawerEl.setAttribute("aria-hidden", "true");
-    document.documentElement.classList.remove("rl-nav-open");
-    if (btnEl) btnEl.setAttribute("aria-expanded", "false");
+  function closeMore(restoreFocus) {
+    if (!moreOpen || !sheetEl) return;
+    moreOpen = false;
+    sheetEl.classList.remove("is-open");
+    scrimEl.classList.remove("is-open");
+    sheetEl.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("rl-more-open");
+    if (moreBtnEl) {
+      moreBtnEl.setAttribute("aria-expanded", "false");
+      if (GROUP !== "more") moreBtnEl.classList.remove("is-active");
+    }
     if (restoreFocus !== false) {
-      var target = lastFocus && lastFocus.focus ? lastFocus : btnEl;
-      try { target.focus({ preventScroll: true }); } catch (e) {
-        try { target.focus(); } catch (e2) {}
-      }
+      var target = (lastFocus && lastFocus.focus && lastFocus !== document.body) ? lastFocus : moreBtnEl;
+      try { if (target) target.focus({ preventScroll: true }); }
+      catch (e) { try { if (target) target.focus(); } catch (e2) {} }
     }
   }
 
   function onKeyDown(e) {
-    if (!isOpen) return;
+    if (!moreOpen) return;
     if (e.key === "Escape" || e.key === "Esc") {
       e.preventDefault();
-      close(true);
+      closeMore(true);
       return;
     }
     if (e.key === "Tab") {
-      var f = focusables();
+      var f = sheetFocusables();
       if (!f.length) return;
-      var first = f[0];
-      var last = f[f.length - 1];
-      var active = document.activeElement;
+      var first = f[0], last = f[f.length - 1], active = document.activeElement;
       if (e.shiftKey) {
-        if (active === first || !drawerEl.contains(active)) {
-          e.preventDefault();
-          last.focus();
-        }
+        if (active === first || !sheetEl.contains(active)) { e.preventDefault(); last.focus(); }
       } else if (active === last) {
         e.preventDefault();
         first.focus();
@@ -457,121 +632,36 @@
     }
   }
 
-  function buildBrandBar() {
-    var bar = document.createElement("header");
-    bar.id = BRAND_ID;
-    bar.className = "rl-brand-bar";
-
-    var home = document.createElement("a");
-    home.className = "rl-brand-home";
-    home.href = "/";
-    home.setAttribute("aria-label", "로냥랩 배당 연구소 홈으로");
-
-    var logo = document.createElement("img");
-    logo.className = "rl-brand-logo";
-    logo.src = ICON_SRC;
-    logo.alt = "";
-    logo.width = 32;
-    logo.height = 32;
-    logo.decoding = "async";
-    home.appendChild(logo);
-
-    var name = document.createElement("span");
-    name.className = "rl-brand-name";
-    name.textContent = "로냥랩 배당 연구소";
-    home.appendChild(name);
-
-    var sub = document.createElement("span");
-    sub.className = "rl-brand-sub";
-    sub.textContent = "RonyangLab";
-    home.appendChild(sub);
-    bar.appendChild(home);
-
-    var right = document.createElement("div");
-    right.className = "rl-brand-right";
-    var tag = document.createElement("span");
-    tag.className = "rl-brand-tag";
-    tag.textContent = "무료 배당·세금 계산기";
-    right.appendChild(tag);
-    bar.appendChild(right);
-
-    return bar;
-  }
-
+  /* ---------- 초기화 ---------- */
   function init() {
     if (!document.body) return;
-    var nav = document.querySelector("nav.top-tabs");
-    if (!nav || !nav.parentNode) return;
-    if (document.getElementById(BTN_ID)) return;
+    if (document.getElementById(BAR_ID)) return;
+    // 404 등 top-tabs 가 없는 페이지에는 붙이지 않음
+    if (!document.querySelector("nav.top-tabs")) return;
 
     injectStyle();
 
-    var bar = document.getElementById(BRAND_ID);
-    if (!bar) {
-      bar = buildBrandBar();
-      nav.parentNode.insertBefore(bar, nav);
-    }
-    var right = bar.querySelector(".rl-brand-right");
-
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.id = BTN_ID;
-    btn.className = "rl-nav-btn";
-    btn.setAttribute("aria-label", "전체 메뉴");
-    btn.setAttribute("aria-haspopup", "dialog");
-    btn.setAttribute("aria-controls", DRAWER_ID);
-    btn.setAttribute("aria-expanded", "false");
-    var btnIcon = document.createElement("span");
-    btnIcon.className = "rl-nav-btn-icon";
-    btnIcon.setAttribute("aria-hidden", "true");
-    btnIcon.textContent = "☰";
-    var btnLabel = document.createElement("span");
-    btnLabel.className = "rl-nav-btn-label";
-    btnLabel.textContent = "메뉴";
-    btn.appendChild(btnIcon);
-    btn.appendChild(btnLabel);
-    btn.addEventListener("click", function () {
-      if (isOpen) close(true);
-      else open();
-    });
-    btnEl = btn;
-    if (right) right.appendChild(btn);
-    else bar.appendChild(btn);
-
-    var shell = document.createElement("div");
-    shell.className = "rl-tabs-shell";
-    nav.parentNode.insertBefore(shell, nav);
-    shell.appendChild(nav);
-
-    var parts = buildDrawer();
-    backdropEl = parts.backdrop;
-    drawerEl = parts.drawer;
-    closeBtnEl = parts.closeBtn;
-
-    document.addEventListener("keydown", onKeyDown, true);
-
-    if (document.readyState === "complete") revealActiveTab();
-    else window.addEventListener("load", revealActiveTab);
-  }
-
-  // 현재 페이지 탭이 가로 스크롤 컨테이너 밖에 있으면 가운데로 부드럽게 보정
-  function revealActiveTab() {
-    try {
-      var nav = document.querySelector(".rl-tabs-shell > nav.top-tabs, nav.top-tabs");
-      if (!nav) return;
-      var cur = nav.querySelector('a[aria-current="page"]');
-      if (!cur) return;
-      cur.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        inline: "center",
-        block: "nearest"
+    var top = buildTop();
+    var subs = buildSubtabs();
+    var bar = buildTabbar();
+    var anchor = document.body.firstChild;
+    document.body.insertBefore(top, anchor);
+    if (subs) document.body.insertBefore(subs, top.nextSibling);
+    document.body.appendChild(bar);
+    moreBtnEl = bar.querySelector("#" + MORE_BTN_ID);
+    if (moreBtnEl) {
+      moreBtnEl.addEventListener("click", function () {
+        if (moreOpen) closeMore(true);
+        else openMore();
       });
-    } catch (e) {
-      try {
-        var cur2 = document.querySelector('nav.top-tabs a[aria-current="page"]');
-        if (cur2) cur2.scrollIntoView();
-      } catch (e2) {}
     }
+    buildMoreSheet();
+    markSubtabs();
+    bindPortfolioSync();
+    // portfolio.html 내부 스크립트의 init(DOMContentLoaded) 뒤 실제 탭 상태로 한 번 더 맞춤
+    document.addEventListener("DOMContentLoaded", markSubtabs);
+    window.addEventListener("load", markSubtabs);
+    document.addEventListener("keydown", onKeyDown, true);
   }
 
   if (document.readyState === "loading") {
