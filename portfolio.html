@@ -16,8 +16,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=32" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=32" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=33" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=33" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1295,7 +1295,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=32"></script>
+<script src="./rl-ledger.js?v=33"></script>
 <script>
 (function () {
   "use strict";
@@ -1445,7 +1445,9 @@
         fxRate: Math.round(fxRate * 100) / 100,
         fxManual: fxManual,
         fxSource: fxManual ? "manual" : "default",
-        fxDate: ""
+        fxDate: "",
+        // v33: 사용자가 직접 수정하기 전 자동 저장된 기본 예시(autoSeed)·샘플 체험(demoPreview)은 '사용자 저장'이 아님
+        autoSeed: p.autoSeed === true || p.demoPreview === true
       };
     } catch (e) { return null; }
   }
@@ -1563,6 +1565,9 @@
   }
 
   function saveState() {
+    // v33: 첫 방문자가 portfolio.html만 열었다가 홈으로 돌아가도 '단골'로 오판되지 않도록,
+    //      종목·수량·계좌를 실제로 바꾸거나 추가·삭제·초기화·복원하기 전에는 rl_portfolio_v1에 저장하지 않음
+    if (!userSaved) return;
     try {
       localStorage.setItem(PORTFOLIO_KEY, JSON.stringify(buildPayload()));
       localStorage.setItem(FX_MANUAL_KEY, state.fxManual ? "1" : "0");
@@ -1570,6 +1575,8 @@
   }
 
   var state = defaultState();
+  var userSaved = false; // v33: 사용자가 실제로 수정했는지 (기존 저장값이 있으면 true로 시작)
+  function markUserSaved() { userSaved = true; }
 
   /* ================================================================
    * 종목 데이터 (메모리 캐시 + Worker 호출)
@@ -1759,9 +1766,13 @@
     return function (item) {
       var sym = String(item && item.symbol || "").trim().toUpperCase();
       if (!sym || !state.items[idx]) return;
+      var prevSym = String(state.items[idx].symbol || "").trim().toUpperCase();
+      var prevName = String(state.items[idx].name || "").trim();
+      var newName = String(item.name || "").trim();
       state.items[idx].symbol = sym;
-      state.items[idx].name = String(item.name || "").trim();
+      state.items[idx].name = newName;
       if (dataCache[sym] && dataCache[sym].status === "error") delete dataCache[sym];
+      if (prevSym !== sym || prevName !== newName) markUserSaved();
       saveState();
       var el = rowEls[idx];
       if (el) {
@@ -1776,6 +1787,7 @@
     if (!state.items[idx]) return;
     var cur = Math.floor(Number(state.items[idx].shares) || 0);
     var v = Math.min(Math.max(cur + delta, 0), 99999999);
+    if (v !== cur) markUserSaved();
     state.items[idx].shares = v;
     saveState();
     var el = rowEls[idx];
@@ -1861,8 +1873,11 @@
         chip.textContent = o.label;
         chip.addEventListener("click", function () {
           if (!state.items[idx]) return;
-          state.items[idx].acct = o.key;
-          saveState();
+          if (acctOf(state.items[idx].acct) !== o.key) {
+            state.items[idx].acct = o.key;
+            markUserSaved();
+            saveState();
+          }
           var nodes = acctGroup.querySelectorAll(".acct-chip");
           for (var c = 0; c < nodes.length; c++) {
             var on = nodes[c].getAttribute("data-acct") === o.key;
@@ -1969,6 +1984,7 @@
             state.items[idx].symbol = sym;
             state.items[idx].name = "";
             if (sym && dataCache[sym] && dataCache[sym].status === "error") delete dataCache[sym];
+            markUserSaved();
             saveState();
             if (!sym || hasCatalogSymbol(sym)) scheduleRefresh(650);
             else if (!acBox || acBox.hidden || acAnchor !== tInput) scheduleRefresh(650);
@@ -1994,14 +2010,18 @@
         v = Math.min(Math.max(Math.floor(v), 0), 99999999);
         if (state.items[idx].shares !== v) {
           state.items[idx].shares = v;
+          markUserSaved();
           saveState();
           scheduleRefresh(150);
         }
       });
       qInput.addEventListener("blur", function () {
         if (qInput.value === "" || Number(qInput.value) === 0) {
-          state.items[idx].shares = 0;
-          saveState();
+          if (state.items[idx].shares !== 0) {
+            state.items[idx].shares = 0;
+            markUserSaved();
+            saveState();
+          }
         }
         qInput.value = state.items[idx].shares > 0 ? String(state.items[idx].shares) : "";
         scheduleRefresh(30);
@@ -2015,6 +2035,7 @@
       del.addEventListener("click", function () {
         if (acAnchor) closeAc();
         state.items.splice(idx, 1);
+        markUserSaved();
         renderRows();
         refreshNow();
       });
@@ -2259,6 +2280,7 @@
   }
 
   function syncAllTabs() {
+    markUserSaved(); // v33: '전체 연동'을 누르면 현재 종목을 내 포트폴리오로 확정 저장
     if (lastSummary) saveState(); // 최신 평가액·연 배당·수익률까지 함께 저장
     var now = Date.now();
     try { localStorage.setItem(PORTFOLIO_SYNC_KEY, String(now)); } catch (e) {}
@@ -2554,6 +2576,7 @@
       return;
     }
     state.items = items;
+    markUserSaved();
     if (p && !Array.isArray(p)) {
       var fx = Number(p.fxRate);
       if (isFinite(fx) && fx >= 500 && fx <= 3000) state.fxRate = Math.round(fx * 100) / 100;
@@ -2983,9 +3006,13 @@
     var idx = acRowIndex(input);
     input.value = sym;
     if (idx >= 0 && state.items[idx]) {
+      var prevSym = String(state.items[idx].symbol || "").trim().toUpperCase();
+      var prevName = String(state.items[idx].name || "").trim();
+      var newName = String(item.name || "").trim();
       state.items[idx].symbol = sym;
-      state.items[idx].name = String(item.name || "").trim();
+      state.items[idx].name = newName;
       if (dataCache[sym] && dataCache[sym].status === "error") delete dataCache[sym];
+      if (prevSym !== sym || prevName !== newName) markUserSaved();
       saveState();
       closeAc();
       try { input.blur(); } catch (e) {}
@@ -3004,6 +3031,7 @@
     els.addRowBtn.addEventListener("click", function () {
       if (state.items.length >= MAX_ROWS) return;
       state.items.push({ symbol: "", name: "", shares: 0, weight: null, acct: "general" });
+      markUserSaved();
       renderRows();
       refreshNow();
       var last = rowEls[rowEls.length - 1];
@@ -3013,6 +3041,7 @@
     // 초기화 (샘플로 되돌리기)
     els.resetBtn.addEventListener("click", function () {
       state.items = defaultState().items;
+      markUserSaved();
       els.calSuggest.hidden = true;
       renderRows();
       refreshNow();
@@ -3039,6 +3068,7 @@
         state.fxRate = v;
         state.fxManual = true;
         state.fxSource = "manual";
+        markUserSaved();
         updateFxLabel(false);
         scheduleRefresh(120);
       }
@@ -3050,6 +3080,7 @@
 
     // 자동 환율 다시 불러오기
     els.fxAutoBtn.addEventListener("click", function () {
+      if (state.fxManual) markUserSaved();
       state.fxManual = false;
       state.fxSource = "default";
       state.fxDate = "";
@@ -3073,6 +3104,9 @@
   function init() {
     var saved = loadState();
     state = saved || defaultState();
+    // v33: 저장값이 없거나 기본 예시(autoSeed)·샘플 체험이면 사용자가 실제로 수정하기 전까지 저장하지 않음
+    //      (기존 저장값이 있으면 flag가 없어도 단골 사용자로 유지)
+    userSaved = !!(saved && !saved.autoSeed);
     ledgerEntries = L.loadLog();
     limitPrefs = L.loadPrefs();
 
@@ -3084,6 +3118,7 @@
         els.calSuggestMsg.textContent = "배당 캘린더에 저장된 종목 " + calItems.length + "개가 있어요. 그대로 불러올까요?";
         els.calSuggestBtn.addEventListener("click", function () {
           state.items = calItems;
+          markUserSaved();
           els.calSuggest.hidden = true;
           renderRows();
           refreshNow();
@@ -3813,9 +3848,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=32"></script>
-<script src="./pwa-banner.js?v=32" defer></script>
-<script src="./nav-drawer.js?v=32" defer></script>
+<script src="./range-guard.js?v=33"></script>
+<script src="./pwa-banner.js?v=33" defer></script>
+<script src="./nav-drawer.js?v=33" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
