@@ -11,7 +11,7 @@
  *  - window.load 시 현재 페이지 탭(aria-current="page")이 가로 스크롤 컨테이너
  *    밖에 있으면 scrollIntoView({inline:'center', block:'nearest'})로 화면 안에 보정합니다.
  *  - 전체 14개 도구·가이드는 드로어에 홈 → 1. 내 자산 → 2. 세금·배당 확인 → 3. 종목·은퇴 설계
- *    → 가이드·정보 순으로 제공하고, 맨 아래 가이드·정보 묶음 끝에 공식 네이버 카페(외부 링크)를 둡니다.
+ *    → 가이드·정보 순으로 제공하고, 맨 아래 가이드·정보 묶음 끝에 공식 네이버 카페(질문·요청, 외부 링크)를 둡니다.
  *  - 닫기: 배경(딤) 클릭 · × 버튼 · ESC 키 · 메뉴 항목 클릭
  *  - 현재 페이지는 location.pathname 기준으로 강조(aria-current="page")
  *  - prefers-reduced-motion 존중, safe-area inset 반영
@@ -95,7 +95,7 @@
         ["사례집", "./cases.html", "cases.html"],
         ["소개", "./about.html", "about.html"],
         ["개인정보", "./privacy.html", "privacy.html"],
-        ["네이버 카페", "https://cafe.naver.com/ronyanglab", "cafe", "ext"]
+        ["네이버 카페 (질문·요청)", "https://cafe.naver.com/ronyanglab", "cafe", "ext"]
       ]
     }
   ];
