@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=40" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=40" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -2857,7 +2857,43 @@
     var syncAt = getPendingPortfolioSync();
     var pfProbe = portfolioToTickers();
     pfManual = isPfManual();
-    if (fromPortfolio || syncAt) {
+    // v40: ETF 랭킹 '비교 바구니'에서 넘어온 종목(?s=A,B,C 최대 4종목)
+    var qsSyms = [];
+    try {
+      var qsSRaw = new URLSearchParams(window.location.search).get("s");
+      if (qsSRaw) {
+        var qsParts = String(qsSRaw).toUpperCase().split(",");
+        for (var qi = 0; qi < qsParts.length && qsSyms.length < MAX_TICKERS; qi++) {
+          var qsOne = qsParts[qi].trim();
+          if (SYMBOL_PATTERN.test(qsOne) && qsSyms.indexOf(qsOne) === -1) qsSyms.push(qsOne);
+        }
+      }
+    } catch (e) {}
+    if (!fromPortfolio && qsSyms.length >= MIN_TICKERS) {
+      // v40: ETF 랭킹 비교 바구니에서 고른 종목 그대로 비교
+      state.tickers = qsSyms.slice(0, MAX_TICKERS);
+      pfManual = true;
+      try { localStorage.setItem(PF_MANUAL_KEY, "1"); } catch (e) {}
+      saveState();
+      setPfBar(false, state.tickers.length, false, true);
+      var pfMsgEl = document.getElementById("pfBarMsg");
+      if (pfMsgEl) pfMsgEl.textContent = "ETF 랭킹에서 고른 " + state.tickers.length + "종목으로 비교 중 · 내 포트폴리오로 비교하려면 [내 포트폴리오 불러오기]";
+    } else if (!fromPortfolio && qsSyms.length === 1) {
+      // ETF 랭킹에서 종목 1개(?s=SYM)만 넘어온 경우 같은 통화의 대표 비교종목과 2종목으로 미리 채움
+      var symIn = qsSyms[0];
+      var peerSym = "SCHD";
+      if (symIn === "SCHD") peerSym = "JEPI";
+      else if (/\.(KS|KQ)$/i.test(symIn)) peerSym = (symIn === "458730.KS") ? "446720.KS" : "458730.KS";
+      else if (symIn === "SGOV" || symIn === "TLT") peerSym = (symIn === "SGOV") ? "TLT" : "SGOV";
+      state.tickers = (symIn === peerSym) ? [symIn] : [symIn, peerSym];
+      if (state.tickers.length < MIN_TICKERS) state.tickers = [symIn, "SCHD" === symIn ? "JEPI" : "SCHD"];
+      pfManual = true;
+      try { localStorage.setItem(PF_MANUAL_KEY, "1"); } catch (e) {}
+      saveState();
+      setPfBar(false, state.tickers.length, false, true);
+      var pfMsgEl1 = document.getElementById("pfBarMsg");
+      if (pfMsgEl1) pfMsgEl1.textContent = "ETF 랭킹에서 고른 종목으로 비교 중 · [내 포트폴리오 불러오기]로 내 종목 비교";
+    } else if (fromPortfolio || syncAt) {
       if (pfProbe && pfProbe.length >= MIN_TICKERS) {
         clearPfManual();
         state.tickers = pfProbe.slice();
@@ -2879,21 +2915,6 @@
       setPfBar(false, pfProbe.length, false, true);
     } else {
       setPfBar(false, pfProbe ? pfProbe.length : 0);
-      // ETF 랭킹에서 넘어온 종목(?s=SYM)을 같은 통화의 대표 비교종목과 2종목으로 미리 채움
-      var qsSym = null;
-      try { qsSym = new URLSearchParams(window.location.search).get("s"); } catch (e) {}
-      if (qsSym) {
-        var symIn = String(qsSym).trim().toUpperCase();
-        if (SYMBOL_PATTERN.test(symIn)) {
-          var peerSym = "SCHD";
-          if (symIn === "SCHD") peerSym = "JEPI";
-          else if (/\.(KS|KQ)$/i.test(symIn)) peerSym = (symIn === "458730.KS") ? "446720.KS" : "458730.KS";
-          else if (symIn === "SGOV" || symIn === "TLT") peerSym = (symIn === "SGOV") ? "TLT" : "SGOV";
-          state.tickers = (symIn === peerSym) ? [symIn] : [symIn, peerSym];
-          if (state.tickers.length < MIN_TICKERS) state.tickers = [symIn, "SCHD" === symIn ? "JEPI" : "SCHD"];
-          saveState();
-        }
-      }
     }
     renderRows();
     syncPresetChips();
@@ -2961,9 +2982,9 @@
   init();
 })();
 </script>
-<script src="./range-guard.js?v=39"></script>
-<script src="./pwa-banner.js?v=39" defer></script>
-<script src="./nav-drawer.js?v=39" defer></script>
+<script src="./range-guard.js?v=40"></script>
+<script src="./pwa-banner.js?v=40" defer></script>
+<script src="./nav-drawer.js?v=40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

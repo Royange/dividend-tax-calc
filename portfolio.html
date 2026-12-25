@@ -20,8 +20,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=40" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=40" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1003,22 +1003,28 @@
   .pf39-empty small { display: inline-block; margin-top: 4px; font-size: 11.5px; color: var(--v-faint); }
   .pf39-empty[hidden] { display: none; }
 
-  /* 컬러 스택 비중 바 + 도넛(details) */
-  details.pf39-wbar {
-    margin: 14px 0 0; padding: 0; border: 0; border-radius: 16px; background: transparent; overflow: visible;
-  }
-  details.pf39-wbar > summary {
-    list-style: none; cursor: pointer; padding: 4px 0 6px; -webkit-tap-highlight-color: transparent;
-  }
-  details.pf39-wbar > summary::-webkit-details-marker { display: none; }
+  /* v40: 컬러 스택 비중 바 + [📊 비중 보기] 알약 버튼 ▸ 도넛·비중 목록 펼침 */
+  .pf39-wbar { margin: 14px 0 0; padding: 0; border: 0; border-radius: 16px; background: transparent; }
   .pf39-wtrack { display: flex; gap: 2px; height: 8px; }
   .pf39-wtrack i { display: block; height: 100%; border-radius: 99px; min-width: 3px; }
-  .pf39-wcap { margin-top: 7px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 500; color: var(--v-muted); }
+  .pf39-wcap { margin-top: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; color: var(--v-muted); }
   .pf39-wcap b { color: var(--v-ink); font-weight: 700; }
-  details.pf39-wbar > .wc-body { padding: 8px 0 4px; border-top: 1px dashed var(--v-line); }
-  details.pf39-wbar:not([open]) > .wc-body { display: none; }
-  .pf39-wmore { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--v-faint); }
-  details.pf39-wbar[open] .pf39-wmore { color: var(--v-accent-ink); }
+  .pf39-wpill {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; padding: 0 13px; border-radius: 999px;
+    border: 1px solid var(--v-accent-ink); background: var(--v-accent-soft); color: var(--v-accent-ink);
+    font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform .1s ease, background-color .15s ease;
+  }
+  .pf39-wpill:active { transform: scale(.97); }
+  .pf39-wpill:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
+  .pf39-wpill-caret { font-size: 10px; line-height: 1; transition: transform .15s ease; }
+  .pf39-wpill[aria-expanded="true"] { background: var(--v-accent); border-color: var(--v-accent); color: #fffdfa; }
+  .pf39-wpill[aria-expanded="true"] .pf39-wpill-caret { transform: rotate(180deg); }
+  @media (prefers-color-scheme: dark) { .pf39-wpill[aria-expanded="true"] { color: #1c1714; } }
+  .pf39-wbar > .wc-body { padding: 10px 0 4px; margin-top: 10px; border-top: 1px dashed var(--v-line); }
+  .pf39-wbar > .wc-body[hidden] { display: none; }
 
   /* 관리 / 자산 추가 버튼 */
   .pf39-acts { display: flex; gap: 8px; padding: 18px 0 0; }
@@ -1281,13 +1287,14 @@
     <ul class="pf39-list" id="assetList" aria-label="보유 종목"></ul>
     <p class="pf39-empty" id="assetEmpty" hidden>아직 등록한 종목이 없어요. 아래 <b>+ 자산 추가</b>로 종목을 넣어 보세요.<br><small>배당이 없는 성장주(VOO·삼성전자 등)도 비중에는 들어가고 배당·세금엔 0원으로 계산돼요.</small></p>
 
-    <!-- v39: 컬러 스택 비중 바 ▸ 누르면 도넛·비중 목록 펼침 -->
-    <details class="pf39-wbar" id="weight" aria-label="보유 비중">
-      <summary>
-        <span class="pf39-wtrack" id="wbTrack" aria-hidden="true"></span>
-        <span class="pf39-wcap"><span>비중 <b id="wbCap">—</b></span><span class="pf39-wmore">도넛 보기 ▾</span></span>
-      </summary>
-      <div class="wc-body">
+    <!-- v40: 컬러 스택 비중 바 + [📊 비중 보기] 알약 버튼 ▸ 도넛·비중 목록 펼침 -->
+    <section class="pf39-wbar" id="weight" aria-label="보유 비중">
+      <div class="pf39-wtrack" id="wbTrack" aria-hidden="true"></div>
+      <div class="pf39-wcap">
+        <span>비중 <b id="wbCap">—</b></span>
+        <button type="button" class="pf39-wpill" id="weightPillBtn" aria-controls="weightBody" aria-expanded="false"><span class="pf39-wpill-tx">📊 비중 보기</span><span class="pf39-wpill-caret" aria-hidden="true">▾</span></button>
+      </div>
+      <div class="wc-body" id="weightBody" hidden>
         <div class="wc-donut-wrap">
           <svg class="wc-donut" id="wcDonut" viewBox="0 0 200 200" role="img" aria-label="종목별 보유 비중 도넛 차트"></svg>
           <div class="wc-center"><b id="wcCenterTop">—</b><span id="wcCenterSub">총 평가액</span></div>
@@ -1296,7 +1303,7 @@
         <p class="wc-empty" id="wcEmpty" hidden>보유 종목을 불러오면 평가금액 비중이 여기에 표시돼요.</p>
         <p class="wc-note"><span id="wcSub">평가액 기준</span> · 비중 = 종목 평가금액 ÷ 총 평가액 · 합계 100%</p>
       </div>
-    </details>
+    </section>
 
     <!-- v39: [관리] [+ 자산 추가] -->
     <div class="pf39-acts">
@@ -1796,7 +1803,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=39"></script>
+<script src="./rl-ledger.js?v=40"></script>
 <script>
 (function () {
   "use strict";
@@ -4549,6 +4556,18 @@
     bindLedgerEvents();
   }
 
+  /* v40: [📊 비중 보기] 알약 버튼 — 도넛·비중 목록 펼침/접힘 */
+  var weightPillBtn = document.getElementById("weightPillBtn");
+  var weightBody = document.getElementById("weightBody");
+  function setWeightOpen(open) {
+    if (weightBody) weightBody.hidden = !open;
+    if (weightPillBtn) {
+      weightPillBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      var tx = weightPillBtn.querySelector(".pf39-wpill-tx");
+      if (tx) tx.textContent = open ? "📊 비중 접기" : "📊 비중 보기";
+    }
+  }
+
   function init() {
     var saved = loadState();
     state = saved || defaultState();
@@ -4590,17 +4609,18 @@
     resetLedgerForm();
     fillSymbolDatalist();
     setTabFromUrl();
+    if (weightPillBtn) weightPillBtn.addEventListener("click", function () { setWeightOpen(weightBody && weightBody.hidden); });
     if (location.hash === "#weight") {
       var wdEl = document.getElementById("weight");
       if (wdEl) {
-        wdEl.open = true;
+        setWeightOpen(true);
         setTimeout(function () { try { wdEl.scrollIntoView({ block: "start" }); } catch (e) {} }, 150);
       }
     }
     window.addEventListener("hashchange", function () {
       if (location.hash === "#weight") {
         var w = document.getElementById("weight");
-        if (w) { w.open = true; try { w.scrollIntoView({ block: "start" }); } catch (e) {} }
+        if (w) { setWeightOpen(true); try { w.scrollIntoView({ block: "start" }); } catch (e) {} }
       }
     });
 
@@ -5315,9 +5335,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=39"></script>
-<script src="./pwa-banner.js?v=39" defer></script>
-<script src="./nav-drawer.js?v=39" defer></script>
+<script src="./range-guard.js?v=40"></script>
+<script src="./pwa-banner.js?v=40" defer></script>
+<script src="./nav-drawer.js?v=40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

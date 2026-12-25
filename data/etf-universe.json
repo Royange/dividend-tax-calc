@@ -1,0 +1,1724 @@
+{
+ "version": "v40",
+ "note": "로냥랩 배당 연구소 v40 — 배당·커버드콜·월배당·리츠·BDC·채권·국내상장 ETF 발굴기 유니버스(120종). popularity 1=가장 인기.",
+ "count": 120,
+ "items": [
+  {
+   "sym": "JEPQ",
+   "ticker": "JEPQ",
+   "name": "JPMorgan 나스닥 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "젭큐",
+    "제프큐"
+   ],
+   "popularity": 1
+  },
+  {
+   "sym": "SCHD",
+   "ticker": "SCHD",
+   "name": "Schwab 미국 배당주 ETF",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "슈드",
+    "슈왑",
+    "배당성장"
+   ],
+   "popularity": 2
+  },
+  {
+   "sym": "458730.KS",
+   "ticker": "458730",
+   "name": "TIGER 미국배당다우존스",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "타미당",
+    "타이거미국배당다우존스",
+    "미배다",
+    "타이거배당"
+   ],
+   "popularity": 3
+  },
+  {
+   "sym": "O",
+   "ticker": "O",
+   "name": "Realty Income 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "리얼티",
+    "리얼티인컴",
+    "리얼티인컴리츠"
+   ],
+   "popularity": 4
+  },
+  {
+   "sym": "JEPI",
+   "ticker": "JEPI",
+   "name": "JPMorgan 미국 주식 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "제피",
+    "젭이"
+   ],
+   "popularity": 5
+  },
+  {
+   "sym": "486290.KS",
+   "ticker": "486290",
+   "name": "TIGER 미국나스닥100타겟데일리커버드콜",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타나백",
+    "타이거나스닥커버드콜"
+   ],
+   "popularity": 6
+  },
+  {
+   "sym": "459580.KS",
+   "ticker": "459580",
+   "name": "KODEX CD금리액티브(합성)",
+   "market": "KR",
+   "category": "초단기채·채권",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "코CD",
+    "CD금리"
+   ],
+   "popularity": 7
+  },
+  {
+   "sym": "QQQI",
+   "ticker": "QQQI",
+   "name": "NEOS 나스닥100 하이 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐큐큐아이"
+   ],
+   "popularity": 8
+  },
+  {
+   "sym": "VOO",
+   "ticker": "VOO",
+   "name": "Vanguard S&P 500",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브이오오",
+    "에스앤피500"
+   ],
+   "popularity": 9
+  },
+  {
+   "sym": "SPYI",
+   "ticker": "SPYI",
+   "name": "NEOS S&P 500 하이 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "스파이아이"
+   ],
+   "popularity": 10
+  },
+  {
+   "sym": "441640.KS",
+   "ticker": "441640",
+   "name": "KODEX 미국배당커버드콜액티브",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코미배커버드콜",
+    "코덱스미국배당커버드콜"
+   ],
+   "popularity": 11
+  },
+  {
+   "sym": "472150.KS",
+   "ticker": "472150",
+   "name": "TIGER 배당커버드콜액티브",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타배커버드콜"
+   ],
+   "popularity": 12
+  },
+  {
+   "sym": "DIVO",
+   "ticker": "DIVO",
+   "name": "Amplify CWP 배당 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디보"
+   ],
+   "popularity": 13
+  },
+  {
+   "sym": "161510.KS",
+   "ticker": "161510",
+   "name": "PLUS 고배당주",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "플고배",
+    "플러스고배당주"
+   ],
+   "popularity": 14
+  },
+  {
+   "sym": "VYM",
+   "ticker": "VYM",
+   "name": "Vanguard 고배당주",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "브이와이엠",
+    "뱅가드고배당"
+   ],
+   "popularity": 15
+  },
+  {
+   "sym": "DGRO",
+   "ticker": "DGRO",
+   "name": "iShares 배당성장주",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "디그로",
+    "배당성장주"
+   ],
+   "popularity": 16
+  },
+  {
+   "sym": "329200.KS",
+   "ticker": "329200",
+   "name": "TIGER 리츠부동산인프라",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타리츠",
+    "리츠인프라"
+   ],
+   "popularity": 17
+  },
+  {
+   "sym": "XDTE",
+   "ticker": "XDTE",
+   "name": "Roundhill S&P 500 0DTE 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엑스디티이"
+   ],
+   "popularity": 18
+  },
+  {
+   "sym": "QDTE",
+   "ticker": "QDTE",
+   "name": "Roundhill 나스닥100 0DTE 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐디티이"
+   ],
+   "popularity": 19
+  },
+  {
+   "sym": "GPIQ",
+   "ticker": "GPIQ",
+   "name": "Goldman Sachs 나스닥 코어 프리미엄 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "지피아이큐"
+   ],
+   "popularity": 20
+  },
+  {
+   "sym": "SPYD",
+   "ticker": "SPYD",
+   "name": "SPDR S&P 500 고배당",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "스파이디",
+    "에스피와이디"
+   ],
+   "popularity": 21
+  },
+  {
+   "sym": "VIG",
+   "ticker": "VIG",
+   "name": "Vanguard 배당성장",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "브이아이지",
+    "배당귀족"
+   ],
+   "popularity": 22
+  },
+  {
+   "sym": "CONY",
+   "ticker": "CONY",
+   "name": "YieldMax COIN 옵션 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코니",
+    "코인커버드콜"
+   ],
+   "popularity": 23
+  },
+  {
+   "sym": "GPIX",
+   "ticker": "GPIX",
+   "name": "Goldman Sachs S&P 500 코어 프리미엄 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "지픽스"
+   ],
+   "popularity": 24
+  },
+  {
+   "sym": "HDV",
+   "ticker": "HDV",
+   "name": "iShares 미국 대형 고배당",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "에이치디브이"
+   ],
+   "popularity": 25
+  },
+  {
+   "sym": "458760.KS",
+   "ticker": "458760",
+   "name": "TIGER 미국배당다우존스타겟커버드콜2호",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타미당커버드콜",
+    "타미당2호"
+   ],
+   "popularity": 26
+  },
+  {
+   "sym": "446720.KS",
+   "ticker": "446720",
+   "name": "SOL 미국배당다우존스",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "쏠미배당",
+    "쏠미국배당"
+   ],
+   "popularity": 27
+  },
+  {
+   "sym": "482730.KS",
+   "ticker": "482730",
+   "name": "TIGER 미국S&P500타겟데일리커버드콜",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타에백",
+    "타이거에스앤피커버드콜"
+   ],
+   "popularity": 28
+  },
+  {
+   "sym": "QYLD",
+   "ticker": "QYLD",
+   "name": "Global X 나스닥100 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐와이엘디"
+   ],
+   "popularity": 29
+  },
+  {
+   "sym": "402970.KS",
+   "ticker": "402970",
+   "name": "ACE 미국배당다우존스",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "에이스미배당"
+   ],
+   "popularity": 30
+  },
+  {
+   "sym": "489250.KS",
+   "ticker": "489250",
+   "name": "KODEX 미국배당다우존스",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "코덱스미배당"
+   ],
+   "popularity": 31
+  },
+  {
+   "sym": "494300.KS",
+   "ticker": "494300",
+   "name": "KODEX 미국나스닥100데일리커버드콜OTM",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코나OTM"
+   ],
+   "popularity": 32
+  },
+  {
+   "sym": "XYLD",
+   "ticker": "XYLD",
+   "name": "Global X S&P 500 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엑스와이엘디"
+   ],
+   "popularity": 33
+  },
+  {
+   "sym": "DGRW",
+   "ticker": "DGRW",
+   "name": "WisdomTree 미국 퀄리티 배당성장",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "디지더블유"
+   ],
+   "popularity": 34
+  },
+  {
+   "sym": "NOBL",
+   "ticker": "NOBL",
+   "name": "ProShares 배당귀족",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "노블",
+    "배당귀족"
+   ],
+   "popularity": 35
+  },
+  {
+   "sym": "360750.KS",
+   "ticker": "360750",
+   "name": "TIGER 미국S&P500",
+   "market": "KR",
+   "category": "지수·성장",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타미500"
+   ],
+   "popularity": 36
+  },
+  {
+   "sym": "379810.KS",
+   "ticker": "379810",
+   "name": "KODEX 미국나스닥100",
+   "market": "KR",
+   "category": "지수·성장",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코나스닥100"
+   ],
+   "popularity": 37
+  },
+  {
+   "sym": "SGOV",
+   "ticker": "SGOV",
+   "name": "iShares 0~3개월 미 국채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "에스가브",
+    "초단기국채",
+    "현금성"
+   ],
+   "popularity": 38
+  },
+  {
+   "sym": "MSTY",
+   "ticker": "MSTY",
+   "name": "YieldMax MSTR 옵션 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엠스티와이"
+   ],
+   "popularity": 39
+  },
+  {
+   "sym": "NVDY",
+   "ticker": "NVDY",
+   "name": "YieldMax NVDA 옵션 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔브이디와이"
+   ],
+   "popularity": 40
+  },
+  {
+   "sym": "481060.KS",
+   "ticker": "481060",
+   "name": "KODEX 미국30년국채타겟커버드콜(합성 H)",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코30국채커버드콜"
+   ],
+   "popularity": 41
+  },
+  {
+   "sym": "RDVY",
+   "ticker": "RDVY",
+   "name": "First Trust 배당성장 달성주",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "알디브이와이"
+   ],
+   "popularity": 42
+  },
+  {
+   "sym": "DVY",
+   "ticker": "DVY",
+   "name": "iShares 미국 셀렉트 배당",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "디브이와이"
+   ],
+   "popularity": 43
+  },
+  {
+   "sym": "SDY",
+   "ticker": "SDY",
+   "name": "SPDR S&P 배당귀족",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "에스디와이"
+   ],
+   "popularity": 44
+  },
+  {
+   "sym": "SPHD",
+   "ticker": "SPHD",
+   "name": "Invesco S&P 500 고배당 저변동",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "에스피에이치디"
+   ],
+   "popularity": 45
+  },
+  {
+   "sym": "SPY",
+   "ticker": "SPY",
+   "name": "SPDR S&P 500",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "스파이"
+   ],
+   "popularity": 46
+  },
+  {
+   "sym": "IVV",
+   "ticker": "IVV",
+   "name": "iShares Core S&P 500",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아이브이브이"
+   ],
+   "popularity": 47
+  },
+  {
+   "sym": "VTV",
+   "ticker": "VTV",
+   "name": "Vanguard 대형 밸류",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브이티브이",
+    "밸류"
+   ],
+   "popularity": 48
+  },
+  {
+   "sym": "KNG",
+   "ticker": "KNG",
+   "name": "FT Vest 배당귀족 타겟 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "케이엔지"
+   ],
+   "popularity": 49
+  },
+  {
+   "sym": "FDVV",
+   "ticker": "FDVV",
+   "name": "Fidelity 고배당",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에프디브이브이"
+   ],
+   "popularity": 50
+  },
+  {
+   "sym": "CGDV",
+   "ticker": "CGDV",
+   "name": "Capital Group 배당 밸류",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "씨지디브이"
+   ],
+   "popularity": 51
+  },
+  {
+   "sym": "DHS",
+   "ticker": "DHS",
+   "name": "WisdomTree 미국 고배당",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디에이치에스"
+   ],
+   "popularity": 52
+  },
+  {
+   "sym": "DLN",
+   "ticker": "DLN",
+   "name": "WisdomTree 미국 대형 배당",
+   "market": "US",
+   "category": "배당성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디엘엔"
+   ],
+   "popularity": 53
+  },
+  {
+   "sym": "RYLD",
+   "ticker": "RYLD",
+   "name": "Global X 러셀2000 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알와이엘디"
+   ],
+   "popularity": 54
+  },
+  {
+   "sym": "QDVO",
+   "ticker": "QDVO",
+   "name": "Amplify CWP 성장·인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐디보"
+   ],
+   "popularity": 55
+  },
+  {
+   "sym": "SVOL",
+   "ticker": "SVOL",
+   "name": "Simplify -1x Volatility 프리미엄 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스볼"
+   ],
+   "popularity": 56
+  },
+  {
+   "sym": "RDTE",
+   "ticker": "RDTE",
+   "name": "Roundhill 러셀2000 0DTE 커버드콜",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알디티이"
+   ],
+   "popularity": 57
+  },
+  {
+   "sym": "FEPI",
+   "ticker": "FEPI",
+   "name": "REX FANG & Innovation 프리미엄 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에프이피아이"
+   ],
+   "popularity": 58
+  },
+  {
+   "sym": "AIPI",
+   "ticker": "AIPI",
+   "name": "REX AI 프리미엄 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이아이피아이"
+   ],
+   "popularity": 59
+  },
+  {
+   "sym": "TSLY",
+   "ticker": "TSLY",
+   "name": "YieldMax TSLA 옵션 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티에스엘와이"
+   ],
+   "popularity": 60
+  },
+  {
+   "sym": "YMAX",
+   "ticker": "YMAX",
+   "name": "YieldMax 옵션 인컴 종합",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "와이맥스"
+   ],
+   "popularity": 61
+  },
+  {
+   "sym": "ULTY",
+   "ticker": "ULTY",
+   "name": "YieldMax 울트라 옵션 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "울티"
+   ],
+   "popularity": 62
+  },
+  {
+   "sym": "BTCI",
+   "ticker": "BTCI",
+   "name": "NEOS 비트코인 하이 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "비티씨아이"
+   ],
+   "popularity": 63
+  },
+  {
+   "sym": "JPIE",
+   "ticker": "JPIE",
+   "name": "JPMorgan 인컴 ETF",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "제이피아이이"
+   ],
+   "popularity": 64
+  },
+  {
+   "sym": "TLTW",
+   "ticker": "TLTW",
+   "name": "iShares 20년+ 국채 BuyWrite",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티엘티더블유"
+   ],
+   "popularity": 65
+  },
+  {
+   "sym": "MAIN",
+   "ticker": "MAIN",
+   "name": "Main Street Capital BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "메인"
+   ],
+   "popularity": 66
+  },
+  {
+   "sym": "ARCC",
+   "ticker": "ARCC",
+   "name": "Ares Capital BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이알씨씨"
+   ],
+   "popularity": 67
+  },
+  {
+   "sym": "AGNC",
+   "ticker": "AGNC",
+   "name": "AGNC Investment mREIT",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이지엔씨"
+   ],
+   "popularity": 68
+  },
+  {
+   "sym": "NLY",
+   "ticker": "NLY",
+   "name": "Annaly Capital mREIT",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔엘와이"
+   ],
+   "popularity": 69
+  },
+  {
+   "sym": "VICI",
+   "ticker": "VICI",
+   "name": "VICI Properties 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "비아이씨아이"
+   ],
+   "popularity": 70
+  },
+  {
+   "sym": "WPC",
+   "ticker": "WPC",
+   "name": "W. P. Carey 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "더블유피씨"
+   ],
+   "popularity": 71
+  },
+  {
+   "sym": "STAG",
+   "ticker": "STAG",
+   "name": "STAG Industrial 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "스태그"
+   ],
+   "popularity": 72
+  },
+  {
+   "sym": "ADC",
+   "ticker": "ADC",
+   "name": "Agree Realty 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이디씨"
+   ],
+   "popularity": 73
+  },
+  {
+   "sym": "NNN",
+   "ticker": "NNN",
+   "name": "NNN REIT 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔엔엔"
+   ],
+   "popularity": 74
+  },
+  {
+   "sym": "OBDC",
+   "ticker": "OBDC",
+   "name": "Blue Owl Capital BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "오비디씨"
+   ],
+   "popularity": 75
+  },
+  {
+   "sym": "HTGC",
+   "ticker": "HTGC",
+   "name": "Hercules Capital BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이치티지씨"
+   ],
+   "popularity": 76
+  },
+  {
+   "sym": "VNQ",
+   "ticker": "VNQ",
+   "name": "Vanguard 미국 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브이엔큐"
+   ],
+   "popularity": 77
+  },
+  {
+   "sym": "SCHH",
+   "ticker": "SCHH",
+   "name": "Schwab 미국 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스씨에이치에이치"
+   ],
+   "popularity": 78
+  },
+  {
+   "sym": "MO",
+   "ticker": "MO",
+   "name": "Altria 담배",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알트리아",
+    "모리스"
+   ],
+   "popularity": 79
+  },
+  {
+   "sym": "BTI",
+   "ticker": "BTI",
+   "name": "British American Tobacco 담배",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브리티시아메리칸"
+   ],
+   "popularity": 80
+  },
+  {
+   "sym": "PM",
+   "ticker": "PM",
+   "name": "Philip Morris 담배",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "필립모리스"
+   ],
+   "popularity": 81
+  },
+  {
+   "sym": "KO",
+   "ticker": "KO",
+   "name": "Coca-Cola 음료",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코카콜라",
+    "콜라"
+   ],
+   "popularity": 82
+  },
+  {
+   "sym": "PEP",
+   "ticker": "PEP",
+   "name": "PepsiCo 음료·과자",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "펩시",
+    "펩시코"
+   ],
+   "popularity": 83
+  },
+  {
+   "sym": "JNJ",
+   "ticker": "JNJ",
+   "name": "Johnson & Johnson 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "존슨앤존슨",
+    "존슨"
+   ],
+   "popularity": 84
+  },
+  {
+   "sym": "ABBV",
+   "ticker": "ABBV",
+   "name": "AbbVie 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "애브비"
+   ],
+   "popularity": 85
+  },
+  {
+   "sym": "PG",
+   "ticker": "PG",
+   "name": "Procter & Gamble 생활용품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "피앤지",
+    "P&G"
+   ],
+   "popularity": 86
+  },
+  {
+   "sym": "XOM",
+   "ticker": "XOM",
+   "name": "Exxon Mobil 석유",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엑슨모빌",
+    "엑손"
+   ],
+   "popularity": 87
+  },
+  {
+   "sym": "CVX",
+   "ticker": "CVX",
+   "name": "Chevron 석유",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "셰브론"
+   ],
+   "popularity": 88
+  },
+  {
+   "sym": "VZ",
+   "ticker": "VZ",
+   "name": "Verizon 통신",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "버라이즌"
+   ],
+   "popularity": 89
+  },
+  {
+   "sym": "T",
+   "ticker": "T",
+   "name": "AT&T 통신",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이티앤티"
+   ],
+   "popularity": 90
+  },
+  {
+   "sym": "PFE",
+   "ticker": "PFE",
+   "name": "Pfizer 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "화이자"
+   ],
+   "popularity": 91
+  },
+  {
+   "sym": "BIL",
+   "ticker": "BIL",
+   "name": "SPDR 1~3개월 미 국채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "빌",
+    "티빌"
+   ],
+   "popularity": 92
+  },
+  {
+   "sym": "SHV",
+   "ticker": "SHV",
+   "name": "iShares 0~1년 미 국채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "에스에이치브이"
+   ],
+   "popularity": 93
+  },
+  {
+   "sym": "USFR",
+   "ticker": "USFR",
+   "name": "WisdomTree 플로팅금리 국채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "유에스에프알"
+   ],
+   "popularity": 94
+  },
+  {
+   "sym": "TFLO",
+   "ticker": "TFLO",
+   "name": "iShares 플로팅금리 국채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "티플로"
+   ],
+   "popularity": 95
+  },
+  {
+   "sym": "TLT",
+   "ticker": "TLT",
+   "name": "iShares 20년+ 미 장기국채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티엘티",
+    "장기국채"
+   ],
+   "popularity": 96
+  },
+  {
+   "sym": "HYG",
+   "ticker": "HYG",
+   "name": "iShares 미국 하이일드 회사채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "하이일드"
+   ],
+   "popularity": 97
+  },
+  {
+   "sym": "JNK",
+   "ticker": "JNK",
+   "name": "SPDR 미국 하이일드 회사채",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "정크본드"
+   ],
+   "popularity": 98
+  },
+  {
+   "sym": "BND",
+   "ticker": "BND",
+   "name": "Vanguard 미국 종합채권",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "비엔디"
+   ],
+   "popularity": 99
+  },
+  {
+   "sym": "MINT",
+   "ticker": "MINT",
+   "name": "PIMCO Enhanced 단기채권",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "민트"
+   ],
+   "popularity": 100
+  },
+  {
+   "sym": "JPST",
+   "ticker": "JPST",
+   "name": "JPMorgan Ultra-Short 인컴",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "제이피에스티"
+   ],
+   "popularity": 101
+  },
+  {
+   "sym": "PFF",
+   "ticker": "PFF",
+   "name": "iShares 미국 우선주·인컴",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "피에프에프",
+    "우선주"
+   ],
+   "popularity": 102
+  },
+  {
+   "sym": "PFFD",
+   "ticker": "PFFD",
+   "name": "Global X 미국 우선주",
+   "market": "US",
+   "category": "초단기채·채권",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "피에프에프디"
+   ],
+   "popularity": 103
+  },
+  {
+   "sym": "474220.KS",
+   "ticker": "474220",
+   "name": "TIGER 미국테크TOP10타겟커버드콜",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타테탑커버드콜"
+   ],
+   "popularity": 104
+  },
+  {
+   "sym": "441680.KS",
+   "ticker": "441680",
+   "name": "TIGER 미국나스닥100커버드콜(합성)",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타나커버드콜"
+   ],
+   "popularity": 105
+  },
+  {
+   "sym": "483290.KS",
+   "ticker": "483290",
+   "name": "KODEX 미국배당다우존스타겟커버드콜",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코미당커버드콜"
+   ],
+   "popularity": 106
+  },
+  {
+   "sym": "483280.KS",
+   "ticker": "483280",
+   "name": "KODEX 미국AI테크TOP10타겟커버드콜",
+   "market": "KR",
+   "category": "커버드콜",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코AI커버드콜"
+   ],
+   "popularity": 107
+  },
+  {
+   "sym": "466940.KS",
+   "ticker": "466940",
+   "name": "TIGER 은행고배당플러스TOP10",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타은고배"
+   ],
+   "popularity": 108
+  },
+  {
+   "sym": "441800.KS",
+   "ticker": "441800",
+   "name": "TIME Korea플러스배당액티브",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타임코리아배당"
+   ],
+   "popularity": 109
+  },
+  {
+   "sym": "490490.KS",
+   "ticker": "490490",
+   "name": "SOL 미국배당미국채혼합50",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "쏠미배미국채"
+   ],
+   "popularity": 110
+  },
+  {
+   "sym": "279530.KS",
+   "ticker": "279530",
+   "name": "KODEX 고배당주",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "코고배당"
+   ],
+   "popularity": 111
+  },
+  {
+   "sym": "266160.KS",
+   "ticker": "266160",
+   "name": "RISE 고배당",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "라이즈고배당"
+   ],
+   "popularity": 112
+  },
+  {
+   "sym": "211560.KS",
+   "ticker": "211560",
+   "name": "TIGER 배당성장",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "타이거배당성장"
+   ],
+   "popularity": 113
+  },
+  {
+   "sym": "429000.KS",
+   "ticker": "429000",
+   "name": "TIGER 미국S&P500배당귀족",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "타미배귀",
+    "미국배당귀족"
+   ],
+   "popularity": 114
+  },
+  {
+   "sym": "452360.KS",
+   "ticker": "452360",
+   "name": "SOL 미국배당다우존스(H)",
+   "market": "KR",
+   "category": "배당성장",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "쏠미배당환헷지"
+   ],
+   "popularity": 115
+  },
+  {
+   "sym": "0052D0.KS",
+   "ticker": "0052D0",
+   "name": "TIGER 코리아배당다우존스",
+   "market": "KR",
+   "category": "고배당",
+   "isaEligible": true,
+   "stableGrowth": true,
+   "ultrashort": false,
+   "aliases": [
+    "타코배"
+   ],
+   "popularity": 116
+  },
+  {
+   "sym": "423160.KS",
+   "ticker": "423160",
+   "name": "KODEX KOFR금리액티브(합성)",
+   "market": "KR",
+   "category": "초단기채·채권",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "코KOFR"
+   ],
+   "popularity": 117
+  },
+  {
+   "sym": "481050.KS",
+   "ticker": "481050",
+   "name": "KODEX CD1년금리플러스액티브(합성)",
+   "market": "KR",
+   "category": "초단기채·채권",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "코CD1년"
+   ],
+   "popularity": 118
+  },
+  {
+   "sym": "476800.KS",
+   "ticker": "476800",
+   "name": "KODEX 한국부동산리츠인프라",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코리츠"
+   ],
+   "popularity": 119
+  },
+  {
+   "sym": "088980.KS",
+   "ticker": "088980",
+   "name": "맥쿼리인프라",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": true,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "맥쿼리"
+   ],
+   "popularity": 120
+  }
+ ]
+}

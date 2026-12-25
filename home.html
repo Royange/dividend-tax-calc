@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=39" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=39" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=40" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=40" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -754,6 +754,7 @@
   .h39-meta b.ac { color: var(--v-accent-ink); font-weight: 800; }
   .h39-caret { flex: 0 0 auto; font-size: 11px; font-weight: 700; color: var(--v-faint); white-space: nowrap; }
   .h39-bar { height: 4px; border-radius: 99px; background: var(--v-bar); overflow: hidden; margin-top: 10px; }
+  .h39-bar[hidden] { display: none; }
   .h39-bar i { display: block; height: 100%; border-radius: 99px; background: var(--v-accent); transition: width .25s ease; }
   .h39-foot { margin: 10px 0 0; font-size: 13px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
   .h39-foot b { color: var(--v-ink); font-weight: 700; }
@@ -781,7 +782,7 @@
     font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer;
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-bg); font-weight: 800; }
+  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #fbf7f0; font-weight: 800; }
   @media (prefers-color-scheme: dark) { .h39-tab.on { color: #1c1714; } }
   .h39-tabs + label { margin-top: 10px; }
   .h39-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
@@ -916,10 +917,11 @@
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
       <p class="h39-foot" id="heroFoot">2,000만 문턱(세전·일반계좌)까지 — 남음</p>
       <div class="h39-edit" id="heroGoalEdit" hidden>
-        <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류">
-          <button type="button" class="h39-tab on" role="tab" data-goal-type="dividend" aria-selected="true">연 배당 목표</button>
-          <button type="button" class="h39-tab" role="tab" data-goal-type="asset" aria-selected="false">투자 자산 목표</button>
-          <button type="button" class="h39-tab" role="tab" data-goal-type="taxfree" aria-selected="false">절세계좌 납입</button>
+        <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류 (내가 고른 1개만 홈에 표시)">
+          <button type="button" class="h39-tab" role="tab" data-goal-type="monthly" aria-selected="false" aria-label="월 배당 목표">월 배당</button>
+          <button type="button" class="h39-tab on" role="tab" data-goal-type="dividend" aria-selected="true" aria-label="연 배당 목표">연 배당</button>
+          <button type="button" class="h39-tab" role="tab" data-goal-type="dca" aria-selected="false" aria-label="월 적립 매수 목표">월 적립</button>
+          <button type="button" class="h39-tab" role="tab" data-goal-type="taxfree" aria-selected="false" aria-label="절세계좌 납입 목표 (ISA·연금저축·IRP)">절세계좌</button>
         </div>
         <label for="heroGoalInput" id="heroGoalLabel">올해 연 배당 목표 (세후)</label>
         <div class="h39-edit-row">
@@ -1005,7 +1007,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=39"></script>
+<script src="./rl-ledger.js?v=40"></script>
 <script>
 (function () {
   "use strict";
@@ -1022,9 +1024,13 @@
   var GOAL_TYPE_KEY = "rl_goal_type_v1";
   var GOAL_ASSET_KEY = "rl_goal_asset_v1";
   var GOAL_TAXFREE_KEY = "rl_goal_taxfree_v1";
-  var GOAL_DEFAULT_ASSET_MAN = 20000;   // 2억 원
+  var GOAL_MONTHLY_KEY = "rl_goal_monthly_v1";   // v40: 월 배당 목표(만 원/월)
+  var GOAL_DCA_KEY = "rl_goal_dca_v1";           // v40: 월 적립 매수 목표(만 원/월)
+  var GOAL_DEFAULT_ASSET_MAN = 20000;   // 2억 원 (v39 저장값 호환용 — 새 4종에는 미사용)
   var GOAL_DEFAULT_TAXFREE_MAN = 900;   // 연금+IRP 900만 원
-  var VERSION = "v39";
+  var GOAL_DEFAULT_MONTHLY_MAN = 100;   // 월 배당 100만 원
+  var GOAL_DEFAULT_DCA_MAN = 100;       // 월 적립 매수 100만 원
+  var VERSION = "v40";
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
@@ -1376,16 +1382,19 @@
   }
   function readGoalMan() { return readManKey(GOAL_KEY, GOAL_DEFAULT_MAN); }
   function writeGoalMan(man) { writeManKey(GOAL_KEY, man); }
+  var GOAL_TYPES = ["monthly", "dividend", "dca", "taxfree"];
   function readGoalType() {
     try {
       var t = localStorage.getItem(GOAL_TYPE_KEY);
-      return (t === "asset" || t === "taxfree") ? t : "dividend";
+      // v39 이전 "asset"(투자 자산 목표) 저장값은 v40 4종에 없으므로 연 배당으로 안전하게 호환
+      return (t === "monthly" || t === "dca" || t === "taxfree") ? t : "dividend";
     } catch (e) { return "dividend"; }
   }
   function writeGoalType(t) { try { localStorage.setItem(GOAL_TYPE_KEY, t); } catch (e) {} }
   function goalOfType(type) {
-    if (type === "asset") return { type: type, man: readManKey(GOAL_ASSET_KEY, GOAL_DEFAULT_ASSET_MAN), label: "투자 자산 목표", unit: "만 원" };
-    if (type === "taxfree") return { type: type, man: readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN), label: "절세계좌 납입 목표", unit: "만 원" };
+    if (type === "monthly") return { type: type, man: readManKey(GOAL_MONTHLY_KEY, GOAL_DEFAULT_MONTHLY_MAN), label: "매달 배당 목표 (세후)", unit: "만 원" };
+    if (type === "dca") return { type: type, man: readManKey(GOAL_DCA_KEY, GOAL_DEFAULT_DCA_MAN), label: "매달 적립 매수 목표", unit: "만 원" };
+    if (type === "taxfree") return { type: type, man: readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN), label: "절세계좌 납입 목표 (ISA·연금저축·IRP)", unit: "만 원" };
     return { type: "dividend", man: readGoalMan(), label: "올해 연 배당 목표 (세후)", unit: "만 원" };
   }
   /* 포트폴리오 전체 평가액 · 절세계좌 보유 평가액 (투자 자산/절세계좌 목표의 현재값) */
@@ -1456,22 +1465,33 @@
     var cur = goalCurrentState(sum);
     var gType = readGoalType();
     var gCurMan = cur.man, gGoalMan = goalMan, gNowLabel = "올해 " + cur.label;
-    if (gType === "asset") {
-      var pvA = portfolioValueSummary();
-      gGoalMan = readManKey(GOAL_ASSET_KEY, GOAL_DEFAULT_ASSET_MAN);
-      gCurMan = pvA ? pvA.totalValue / 10000 : 0;
-      gNowLabel = "내 투자";
+    var goalBarWrap = els.heroGoalBar ? els.heroGoalBar.parentNode : null;
+    if (gType === "monthly") {
+      // v40: 월 배당 목표 — 이번 달 세후 배당(첫 방문·로딩 제외)과 비교
+      gGoalMan = readManKey(GOAL_MONTHLY_KEY, GOAL_DEFAULT_MONTHLY_MAN);
+      gCurMan = loading ? 0 : (Number(monthAmt) || 0) / 10000;
+      gNowLabel = actual ? "이번 달 실수령" : "이번 달 예상";
+    } else if (gType === "dca") {
+      // v40: 월 적립 매수 목표 — 적립 내역 자동 집계가 없어 목표만 깔끔하게 표시 (진행 바 숨김)
+      gGoalMan = readManKey(GOAL_DCA_KEY, GOAL_DEFAULT_DCA_MAN);
+      var dcaGoalTxt = esc(fmtGoalAmt(gGoalMan));
+      els.heroMeta.innerHTML = "매달 <b>" + dcaGoalTxt + "</b> 적립 매수 · 1년이면 <b class=\"ac\">" + esc(fmtGoalAmt(gGoalMan * 12)) + "</b>";
+      if (goalBarWrap) goalBarWrap.hidden = true;
+      els.heroGoalBar.style.width = "0%";
     } else if (gType === "taxfree") {
       var pvT = portfolioValueSummary();
       gGoalMan = readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN);
       gCurMan = pvT ? pvT.taxFreeValue / 10000 : 0;
       gNowLabel = "절세계좌 보유";
     }
-    var pct = gGoalMan > 0 ? (gCurMan / gGoalMan) * 100 : 0;
-    els.heroMeta.innerHTML =
-      gNowLabel + " <b>" + esc(fmtGoalAmt(gCurMan)) + "</b>" +
-      " · 목표 " + esc(fmtGoalAmt(gGoalMan)) + "의 <b class=\"ac\">" + esc(fmtPct(pct)) + "</b>";
-    els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
+    if (gType !== "dca") {
+      if (goalBarWrap) goalBarWrap.hidden = false;
+      var pct = gGoalMan > 0 ? (gCurMan / gGoalMan) * 100 : 0;
+      els.heroMeta.innerHTML =
+        gNowLabel + " <b>" + esc(fmtGoalAmt(gCurMan)) + "</b>" +
+        " · 목표 " + esc(fmtGoalAmt(gGoalMan)) + "의 <b class=\"ac\">" + esc(fmtPct(pct)) + "</b>";
+      els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
+    }
 
     var lim = L.computeLimit(log, L.loadPrefs(), { fxRate: fx });
     var preTax = lim.total; // 일반계좌 배당(세전) + 기타 금융소득
@@ -1691,14 +1711,33 @@
       var g = goalOfType(editType);
       if (els.heroGoalLabel) els.heroGoalLabel.textContent = g.label;
       els.heroGoalInput.value = String(g.man);
-      els.heroGoalInput.setAttribute("max", editType === "asset" ? "1000000" : "100000");
-      if (els.heroGoalPresets) els.heroGoalPresets.hidden = editType !== "taxfree";
+      els.heroGoalInput.setAttribute("max", "100000");
+      if (els.heroGoalPresets) {
+        els.heroGoalPresets.hidden = editType !== "taxfree";
+        var pbtns = els.heroGoalPresets.querySelectorAll(".h39-preset");
+        // 월 배당 / 월 적립은 월 금액 프리셋으로 바꿔 보여줌
+        if (editType === "monthly" || editType === "dca") {
+          els.heroGoalPresets.hidden = false;
+          var vals = editType === "monthly" ? ["50", "100", "200"] : ["50", "100", "200"];
+          var labels = editType === "monthly" ? ["월 50만", "월 100만", "월 200만"] : ["월 50만", "월 100만", "월 200만"];
+          if (pbtns.length === 3) {
+            for (var pb = 0; pb < 3; pb++) { pbtns[pb].setAttribute("data-preset", vals[pb]); pbtns[pb].textContent = labels[pb]; }
+          }
+        } else if (editType === "taxfree") {
+          var tv = ["600", "900", "2000"], tl = ["연금저축 600", "연금+IRP 900", "ISA 2,000"];
+          if (pbtns.length === 3) {
+            for (var tb2 = 0; tb2 < 3; tb2++) { pbtns[tb2].setAttribute("data-preset", tv[tb2]); pbtns[tb2].textContent = tl[tb2]; }
+          }
+        }
+      }
       if (els.heroGoalHint) {
-        els.heroGoalHint.textContent = editType === "asset"
-          ? "내 투자 총 평가액과 비교해요 (만 원)"
-          : editType === "taxfree"
-            ? "절세계좌(ISA·연금저축·IRP) 보유 평가액과 비교해요 · 연금 600 / 연금+IRP 900 / ISA 2,000 만 원"
-            : "올해 받은(또는 예상) 세후 배당과 비교해요";
+        els.heroGoalHint.textContent = editType === "monthly"
+          ? "이번 달 받은(또는 예상) 세후 배당과 비교해요 (만 원/월)"
+          : editType === "dca"
+            ? "매달 꾸준히 사 모을 금액 (만 원/월) · 이번 달 적립은 아직 자동 집계하지 않아요"
+            : editType === "taxfree"
+              ? "절세계좌(ISA·연금저축·IRP) 보유 평가액과 비교해요 · 연금 600 / 연금+IRP 900 / ISA 2,000 만 원"
+              : "올해 받은(또는 예상) 세후 배당과 비교해요";
       }
       var tabs = els.heroGoalTabs ? els.heroGoalTabs.querySelectorAll(".h39-tab") : [];
       for (var i = 0; i < tabs.length; i++) {
@@ -1725,7 +1764,8 @@
         return;
       }
       var val = Math.round(v);
-      if (editType === "asset") writeManKey(GOAL_ASSET_KEY, val);
+      if (editType === "monthly") writeManKey(GOAL_MONTHLY_KEY, val);
+      else if (editType === "dca") writeManKey(GOAL_DCA_KEY, val);
       else if (editType === "taxfree") writeManKey(GOAL_TAXFREE_KEY, val);
       else writeGoalMan(val);
       writeGoalType(editType);
@@ -1740,7 +1780,7 @@
         var b = ev.target && ev.target.closest ? ev.target.closest(".h39-tab") : null;
         if (!b) return;
         var t = b.getAttribute("data-goal-type");
-        if (t !== "dividend" && t !== "asset" && t !== "taxfree") return;
+        if (GOAL_TYPES.indexOf(t) === -1) return;
         editType = t;
         syncGoalForm();
       });
@@ -1780,6 +1820,8 @@
       return {
         goalMan: readGoalMan(), current: goalCurrentState(),
         type: readGoalType(),
+        monthlyMan: readManKey(GOAL_MONTHLY_KEY, GOAL_DEFAULT_MONTHLY_MAN),
+        dcaMan: readManKey(GOAL_DCA_KEY, GOAL_DEFAULT_DCA_MAN),
         assetMan: readManKey(GOAL_ASSET_KEY, GOAL_DEFAULT_ASSET_MAN),
         taxfreeMan: readManKey(GOAL_TAXFREE_KEY, GOAL_DEFAULT_TAXFREE_MAN)
       };
@@ -1809,8 +1851,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=39" defer></script>
-<script src="./nav-drawer.js?v=39" defer></script>
+<script src="./pwa-banner.js?v=40" defer></script>
+<script src="./nav-drawer.js?v=40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
