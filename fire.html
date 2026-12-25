@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
+<script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
 <script>
@@ -32,8 +34,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=37" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=37" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -139,6 +141,15 @@
   }
   .pf-bar-btn:active { transform: scale(0.97); background: var(--accent-soft); }
   .pf-bar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* v38: 내 포트폴리오 자동 연동 — 얇은 배지 1줄 + 수정 링크 */
+  .pf-bar.is-auto { padding: 6px 12px; gap: 4px 8px; border-radius: 999px; }
+  .pf-bar.is-auto .pf-bar-msg { font-size: 11.5px; }
+  .pf-bar.is-auto .pf-bar-btn { display: none; }
+  .pf-bar.is-manual { border-style: dashed; }
+  .pf-bar-link { flex: 0 0 auto; margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
+  .pf-bar-link:hover { text-decoration: underline; }
+  .pf-bar-link[hidden] { display: none; }
 
   .card {
     background: var(--card);
@@ -640,6 +651,7 @@
   <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
   <div class="pf-bar" id="pfBar" role="status">
     <span class="pf-bar-msg" id="pfBarMsg">기기에 저장된 내 포트폴리오를 불러올 수 있어요</span>
+    <a class="pf-bar-link" id="pfEditLink" href="./portfolio.html" hidden>수정 →</a>
     <button type="button" class="pf-bar-btn" id="pfLoadBtn">내 포트폴리오 불러오기</button>
   </div>
 
@@ -1310,6 +1322,8 @@
       if (!raw) return null;
       var p = JSON.parse(raw);
       if (!p || !Array.isArray(p.items)) return null;
+      // v38: 포트폴리오를 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음 (v33 가드)
+      if (p.autoSeed === true) return null;
       var count = 0;
       for (var i = 0; i < p.items.length; i++) {
         var sym = String((p.items[i] || {}).symbol || "").trim();
@@ -1326,22 +1340,43 @@
     } catch (e) { return null; }
   }
 
-  function setPfBar(linked, count, missing) {
+  /* v38: 사용자가 자산·금융소득·배당수익률을 직접 고치면 그 값을 존중 (자동 연동으로 덮어쓰지 않음) */
+  var PF_MANUAL_KEY = "rl_fire_manual_v1";
+  var pfManual = false;
+  function isPfManual() { try { return localStorage.getItem(PF_MANUAL_KEY) === "1"; } catch (e) { return false; } }
+  function clearPfManual() { pfManual = false; try { localStorage.removeItem(PF_MANUAL_KEY); } catch (e) {} }
+  function markPfManual() {
+    if (pfManual) return;
+    pfManual = true;
+    try { localStorage.setItem(PF_MANUAL_KEY, "1"); } catch (e) {}
+    var p = readSavedPortfolio();
+    if (p) setPfBar(false, p.count, false, true);
+  }
+
+  function setPfBar(linked, count, missing, manual) {
     var bar = document.getElementById("pfBar");
     var msg = document.getElementById("pfBarMsg");
+    var link = document.getElementById("pfEditLink");
+    var btn = document.getElementById("pfLoadBtn");
     if (!bar || !msg) return;
     bar.classList.toggle("is-linked", !!linked);
+    bar.classList.toggle("is-auto", !!linked);
+    bar.classList.toggle("is-manual", !linked && !!manual);
+    if (link) link.hidden = !linked;
+    if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
     if (linked) {
       var yieldMsg = "";
       if (pfLoaded.yieldRaw != null) {
         yieldMsg = (pfLoaded.yieldClamped !== pfLoaded.yieldRaw)
           ? " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 1) + " → " + (pfLoaded.yieldRaw > 8 ? "상한 8.0%" : "하한 2.0%") + " 반영"
-          : " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 1) + " 반영 (직접 수정 가능)";
+          : " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 1) + " 반영";
       } else if (pfLoaded.finIncome > 0) {
         yieldMsg = " · 연 금융소득(배당) " + fmtMan(pfLoaded.finIncome);
       }
-      msg.textContent = "내 포트폴리오 연동됨 · " + count + "종목" +
+      msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨" +
         (pfLoaded.assets > 0 ? " · 투자 자산 " + fmtMan(pfLoaded.assets) : "") + yieldMsg;
+    } else if (manual) {
+      msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
     } else if (missing) {
       msg.textContent = "저장된 내 포트폴리오가 없어 기본값으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
     } else if (count > 0) {
@@ -1354,6 +1389,7 @@
   function applySavedPortfolio() {
     var p = readSavedPortfolio();
     if (!p) { setPfBar(false, 0); return false; }
+    clearPfManual();
     var changed = false;
     var assetsMan = p.totalValue > 0 ? Math.round(p.totalValue / 10000) : 0;
     if (assetsMan > 0) { state.assets = clamp(assetsMan, 0, 500000); pfLoaded.assets = state.assets; changed = true; }
@@ -1805,11 +1841,13 @@
   }
 
   function bindNumberRange(input, range, key, lo, hi, integer) {
+    var linkedKey = (key === "assets" || key === "finIncome" || key === "swrPct");
     function setFromInput() {
       var v = readNum(input);
       if (v === null) v = lo;
       v = clamp(v, lo, hi);
       if (integer) v = Math.round(v);
+      if (linkedKey) markPfManual();
       state[key] = v;
       if (range) range.value = clamp(v, Number(range.min), Number(range.max));
       saveState();
@@ -1817,6 +1855,7 @@
     }
     function setFromRange() {
       var v = Number(range.value);
+      if (linkedKey) markPfManual();
       state[key] = v;
       input.value = v;
       saveState();
@@ -1826,6 +1865,7 @@
     input.addEventListener("change", function () {
       var v = clamp(readNum(input) === null ? lo : readNum(input), lo, hi);
       if (integer) v = Math.round(v);
+      if (linkedKey) markPfManual();
       state[key] = v;
       input.value = v;
       saveState();
@@ -1852,6 +1892,7 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
         var v = Number(this.getAttribute("data-val"));
+        if (key === "assets" || key === "finIncome" || key === "swrPct") markPfManual();
         state[key] = v;
         if (range) range.value = clamp(v, Number(range.min), Number(range.max));
         saveState();
@@ -1872,6 +1913,7 @@
     var btns = segEl.querySelectorAll("button");
     for (var i = 0; i < btns.length; i++) {
       btns[i].addEventListener("click", function () {
+        if (key === "rateMode") markPfManual();
         state[key] = this.getAttribute(attr);
         if (key === "rateMode" || key === "incomeMode") state[key + "Chosen"] = true;
         saveState();
@@ -2696,22 +2738,27 @@
   var pfBtn = document.getElementById("pfLoadBtn");
   if (pfBtn) pfBtn.addEventListener("click", function () { applySavedPortfolio(); });
   loadState();
+  pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
   var syncAt = getPendingPortfolioSync();
+  var pfProbe = readSavedPortfolio();
   if (fromPortfolio || syncAt) {
     if (!applySavedPortfolio()) setPfBar(false, 0, true);
     if (syncAt) markPortfolioSyncApplied(syncAt);
+  } else if (pfProbe && !pfManual) {
+    applySavedPortfolio(); // v38: 내 포트폴리오가 있으면 버튼 없이 자동 연동
+  } else if (pfProbe) {
+    setPfBar(false, pfProbe.count, false, true);
   } else {
-    var pfProbe = readSavedPortfolio();
-    setPfBar(false, pfProbe ? pfProbe.count : 0);
+    setPfBar(false, 0);
   }
   render();
 })();
 </script>
-<script src="./range-guard.js?v=37"></script>
-<script src="./pwa-banner.js?v=37" defer></script>
-<script src="./nav-drawer.js?v=37" defer></script>
+<script src="./range-guard.js?v=38"></script>
+<script src="./pwa-banner.js?v=38" defer></script>
+<script src="./nav-drawer.js?v=38" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

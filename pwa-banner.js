@@ -25,6 +25,7 @@
     (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 
   var deferredPrompt = null;
+  try { if (window.__rlDeferredPrompt && typeof window.__rlDeferredPrompt.prompt === "function") deferredPrompt = window.__rlDeferredPrompt; } catch (e0) {}
   var modalEl = null;
 
   var CSS = [
@@ -201,18 +202,35 @@
     modalEl = backdrop;
   }
 
+  /* v38: head 인라인 스크립트가 가장 먼저 잡아 둔 window.__rlDeferredPrompt 도 함께 확인 */
+  function getDeferredPrompt() {
+    var g = null;
+    try { g = window.__rlDeferredPrompt; } catch (e) { g = null; }
+    if (g && typeof g.prompt === "function") return g;
+    if (deferredPrompt && typeof deferredPrompt.prompt === "function") return deferredPrompt;
+    return null;
+  }
+  function clearDeferredPrompt() {
+    deferredPrompt = null;
+    try { window.__rlDeferredPrompt = null; } catch (e) {}
+  }
+
   function install() {
     if (isStandalone()) {
       showToast("이미 앱처럼 설치되어 있어요");
       return;
     }
-    var p = deferredPrompt;
-    if (p && typeof p.prompt === "function") {
-      deferredPrompt = null;
+    var p = getDeferredPrompt();
+    if (p) {
+      clearDeferredPrompt();
       try {
-        p.prompt();
+        var res = p.prompt();
         if (p.userChoice && typeof p.userChoice.then === "function") {
           p.userChoice.then(function (choice) {
+            if (choice && choice.outcome === "accepted") showToast("홈 화면에 추가되었어요");
+          }).catch(function () {});
+        } else if (res && typeof res.then === "function") {
+          res.then(function (choice) {
             if (choice && choice.outcome === "accepted") showToast("홈 화면에 추가되었어요");
           }).catch(function () {});
         }
@@ -228,12 +246,15 @@
     if (isStandalone()) return;
     e.preventDefault();
     deferredPrompt = e;
+    try { window.__rlDeferredPrompt = e; } catch (err) {}
   });
+  window.addEventListener("appinstalled", clearDeferredPrompt);
 
   window.RLPwa = {
     install: install,
     openGuide: openGuideModal,
-    isStandalone: isStandalone
+    isStandalone: isStandalone,
+    hasDeferredPrompt: function () { return !!getDeferredPrompt(); }
   };
 
   document.addEventListener("keydown", function (e) {

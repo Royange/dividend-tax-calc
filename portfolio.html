@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
+<script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
 <script>
@@ -16,8 +18,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=37" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=37" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -835,6 +837,60 @@
   details.lg-form-wrap.lg-form-first > summary::after { flex: 0 0 auto; }
   #panelLedger, #lgFormWrap, #ledgerLimitBox { scroll-margin-top: 116px; }
 
+  /* ================= v38: 종목 비중 배지 + 📊 보유 비중 확인하기 (도넛) ================= */
+  .hr-weight { gap: 3px; }
+  .hr-stat b.hr-w-badge {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 4px;
+    max-width: 100%;
+    padding: 1px 8px 1px 6px; border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 14px; font-weight: 800; line-height: 1.4;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+    white-space: nowrap; overflow: visible; text-overflow: clip;
+    color: var(--muted);
+  }
+  .hr-stat b.hr-w-badge .w-dot { width: 7px; height: 7px; border-radius: 2px; background: currentColor; flex: 0 0 auto; }
+  .hr-w-bar { display: block; height: 5px; margin-top: 2px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .hr-w-bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width .2s ease; }
+
+  details.weight-card { padding: 0; overflow: hidden; }
+  .wc-summary {
+    display: flex; align-items: center; gap: 8px;
+    padding: 13px 15px; cursor: pointer; list-style: none;
+    font-size: 15px; font-weight: 800; color: var(--ink);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wc-summary::-webkit-details-marker { display: none; }
+  .wc-summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: var(--radius); }
+  .wc-title { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .wc-sub { margin-left: auto; font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .wc-summary::after { content: "▾"; flex: 0 0 auto; color: var(--muted); font-weight: 700; transition: transform .15s; }
+  details.weight-card[open] .wc-summary::after { transform: rotate(180deg); }
+  .wc-body { padding: 2px 15px 13px; border-top: 1px dashed var(--line); }
+  .wc-donut-wrap { position: relative; width: 188px; max-width: 68%; margin: 13px auto 8px; }
+  .wc-donut { display: block; width: 100%; height: auto; }
+  .wc-center {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; gap: 1px;
+    width: 56%; text-align: center; pointer-events: none;
+  }
+  .wc-center b { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .wc-center span { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+  .wc-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+  .wc-item { display: flex; align-items: center; gap: 10px; padding: 7px 1px; border-top: 1px solid var(--line); }
+  .wc-item:first-child { border-top: 0; }
+  .wc-chip { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 5px; }
+  .wc-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .wc-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wc-name small { margin-left: 5px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .wc-val { font-size: 11px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wc-pct { flex: 0 0 auto; min-width: 60px; text-align: right; font-size: 16px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .wc-empty { margin: 10px 0 0; font-size: 12px; color: var(--muted); text-align: center; }
+  .wc-note { margin: 9px 0 0; font-size: 10.5px; color: var(--muted); text-align: center; }
+  @media (prefers-color-scheme: dark) {
+    .hr-stat b.hr-w-badge, .wc-pct { filter: brightness(1.22); }
+  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -970,6 +1026,23 @@
         <button id="resetBtn" class="link-btn" type="button">초기화 (샘플로 되돌리기)</button>
       </div>
     </section>
+
+    <!-- v38: 📊 보유 비중 확인하기 (도넛 차트 + 종목별 비중 리스트 · 기본 펼침) -->
+    <details class="card weight-card" id="weightCard" open aria-label="보유 비중 확인하기">
+      <summary class="wc-summary">
+        <span class="wc-title"><span aria-hidden="true">📊</span> 보유 비중 확인하기</span>
+        <span class="wc-sub" id="wcSub">평가액 기준</span>
+      </summary>
+      <div class="wc-body">
+        <div class="wc-donut-wrap">
+          <svg class="wc-donut" id="wcDonut" viewBox="0 0 200 200" role="img" aria-label="종목별 보유 비중 도넛 차트"></svg>
+          <div class="wc-center"><b id="wcCenterTop">—</b><span id="wcCenterSub">총 평가액</span></div>
+        </div>
+        <ul class="wc-list" id="wcList" aria-label="종목별 비중 목록"></ul>
+        <p class="wc-empty" id="wcEmpty" hidden>보유 종목을 불러오면 평가금액 비중이 여기에 표시돼요.</p>
+        <p class="wc-note">비중 = 종목 평가금액 ÷ 총 평가액 · 평가액이 큰 순서 · 합계 100%</p>
+      </div>
+    </details>
 
     <!-- ② 예상 배당 요약 -->
     <section class="card" aria-label="예상 배당 요약">
@@ -1311,7 +1384,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=37"></script>
+<script src="./rl-ledger.js?v=38"></script>
 <script>
 (function () {
   "use strict";
@@ -1469,6 +1542,10 @@
   }
 
   var weightsBySym = {};
+  // v38: 보유 비중 색상 팔레트 (도넛·리스트·종목 비중 배지 공통 · 웜톤)
+  var WEIGHT_COLORS = ["#9b4f2b", "#c86d3b", "#e09f6d", "#5f8575", "#4a7c9b", "#d4a84f"];
+  var WEIGHT_OTHER = "#b8afa5";
+  function weightColorOf(rank) { return rank < WEIGHT_COLORS.length ? WEIGHT_COLORS[rank] : WEIGHT_OTHER; }
   function computeAcctAgg(model) {
     var agg = {
       general: { value: 0, annualBefore: 0, count: 0 },
@@ -1959,7 +2036,30 @@
       }
       var valueEl = makeStat("평가액");
       var annualEl = makeStat("연 배당(세후)");
-      var weightEl = makeStat("비중");
+      // v38: 비중 — 큰 % 뱃지 + 미니 가로 바 (도넛과 같은 색)
+      var weightBox = document.createElement("div");
+      weightBox.className = "hr-stat hr-weight";
+      var weightLbl = document.createElement("span");
+      weightLbl.textContent = "비중";
+      var weightBadge = document.createElement("b");
+      weightBadge.className = "hr-w-badge";
+      var weightDot = document.createElement("i");
+      weightDot.className = "w-dot";
+      weightDot.setAttribute("aria-hidden", "true");
+      var weightEl = document.createElement("span");
+      weightEl.className = "hr-w-val";
+      weightEl.textContent = "—";
+      weightBadge.appendChild(weightDot);
+      weightBadge.appendChild(weightEl);
+      var weightBar = document.createElement("span");
+      weightBar.className = "hr-w-bar";
+      weightBar.setAttribute("aria-hidden", "true");
+      var weightFill = document.createElement("i");
+      weightBar.appendChild(weightFill);
+      weightBox.appendChild(weightLbl);
+      weightBox.appendChild(weightBadge);
+      weightBox.appendChild(weightBar);
+      stats.appendChild(weightBox);
 
       var statusEl = document.createElement("div");
       statusEl.className = "hr-status";
@@ -1976,6 +2076,7 @@
       var rowEl = {
         root: root, tickerInput: tInput, ccyBadge: badge, nameEl: nameEl,
         qtyInput: qInput, delBtn: del, valueEl: valueEl, annualEl: annualEl, weightEl: weightEl,
+        weightBadge: weightBadge, weightFill: weightFill,
         statusEl: statusEl, lastStatusKey: ""
       };
       rowEls.push(rowEl);
@@ -2153,11 +2254,34 @@
     for (var k = 0; k < model.tickers.length; k++) {
       var t = model.tickers[k];
       t.weight = model.totalValue > 0 ? (t.valueKrw / model.totalValue) * 100 : 0;
+      t.weightAdj = 0;
+      t.color = WEIGHT_OTHER;
       weightsBySym[t.sym] = t.weight;
       if (state.items[t.idx] && t.name && state.items[t.idx].name !== t.name) {
         state.items[t.idx].name = t.name;
       }
     }
+    // v38: 표시용 비중 — 소수 1자리 반올림 합계가 정확히 100.0%가 되도록 큰 나머지부터 +0.1 보정 + 순위별 색
+    var wtList = model.tickers.filter(function (x) { return x.valueKrw > 0; });
+    wtList.sort(function (a, b) { return (b.weight - a.weight) || (a.idx - b.idx); });
+    if (wtList.length) {
+      var tenths = [], floorSum = 0;
+      for (var wi = 0; wi < wtList.length; wi++) {
+        var rawT = wtList[wi].weight * 10;
+        var fl = Math.floor(rawT + 1e-9);
+        tenths.push({ i: wi, fl: fl, rem: rawT - fl });
+        floorSum += fl;
+      }
+      var leftT = Math.max(0, 1000 - floorSum);
+      var orderT = tenths.slice().sort(function (a, b) { return (b.rem - a.rem) || (a.i - b.i); });
+      for (var oi = 0; oi < orderT.length && leftT > 0; oi++) { tenths[orderT[oi].i].fl += 1; leftT -= 1; }
+      for (var ti = 0; ti < wtList.length; ti++) {
+        wtList[ti].weightAdj = Math.round(tenths[ti].fl) / 10;
+        wtList[ti].color = weightColorOf(ti);
+        weightsBySym[wtList[ti].sym] = wtList[ti].weightAdj;
+      }
+    }
+    model.weightOrder = wtList;
 
     model.yieldPct = model.totalValue > 0 ? (model.totalBefore / model.totalValue) * 100 : 0;
     model.monthlyAfter = model.totalAfter / 12;
@@ -2205,15 +2329,30 @@
       if (r.status === "ok" && t) {
         el.valueEl.textContent = fmtWon(t.valueKrw);
         el.annualEl.textContent = fmtWon(t.annualAfter);
-        el.weightEl.textContent = (model.totalValue > 0 ? t.weight.toFixed(1) : "0.0") + "%";
+        var wAdj = (model.totalValue > 0 && isFinite(t.weightAdj)) ? t.weightAdj : 0;
+        el.weightEl.textContent = wAdj.toFixed(1) + "%";
+        var wc = t.color || WEIGHT_OTHER;
+        el.weightBadge.style.color = wc;
+        el.weightBadge.style.background = wc + "1c";
+        el.weightBadge.style.borderColor = wc + "55";
+        el.weightFill.style.width = Math.max(0, Math.min(100, wAdj)) + "%";
+        el.weightFill.style.background = wc;
       } else if (r.status === "loading") {
         el.valueEl.textContent = "…";
         el.annualEl.textContent = "…";
         el.weightEl.textContent = "…";
+        el.weightBadge.style.color = "";
+        el.weightBadge.style.background = "";
+        el.weightBadge.style.borderColor = "";
+        el.weightFill.style.width = "0%";
       } else {
         el.valueEl.textContent = "—";
         el.annualEl.textContent = "—";
         el.weightEl.textContent = "—";
+        el.weightBadge.style.color = "";
+        el.weightBadge.style.background = "";
+        el.weightBadge.style.borderColor = "";
+        el.weightFill.style.width = "0%";
       }
 
       // 상태 메시지
@@ -2467,9 +2606,116 @@
     }
     updateRowUI(rows, model);
     renderSummary(model, rows);
+    renderWeightCard(model);
     updateLinks(model);
     saveState();
     renderLedger();
+  }
+
+  /* ================================================================
+   * v38: 📊 보유 비중 확인하기 — 도넛 차트(SVG) + 종목별 비중 리스트
+   *   · 평가액이 큰 순서, 7종목 이상이면 상위 6종목 + '기타'
+   *   · 비중은 종목 카드 배지와 같은 보정값(합계 100.0%)·같은 색
+   * ================================================================ */
+  function renderWeightCard(model) {
+    var svg = document.getElementById("wcDonut");
+    var listEl = document.getElementById("wcList");
+    var emptyEl = document.getElementById("wcEmpty");
+    var subEl = document.getElementById("wcSub");
+    var cTop = document.getElementById("wcCenterTop");
+    if (!svg || !listEl) return;
+    var items = (model && Array.isArray(model.weightOrder)) ? model.weightOrder : [];
+    svg.innerHTML = "";
+    listEl.innerHTML = "";
+    if (subEl) subEl.textContent = "평가액 기준 · " + items.length + "종목";
+    if (!items.length) {
+      if (emptyEl) emptyEl.hidden = false;
+      if (cTop) cTop.textContent = "—";
+      return;
+    }
+    if (emptyEl) emptyEl.hidden = true;
+    if (cTop) cTop.textContent = fmtWonCompact(model.totalValue);
+
+    // 1) 도넛 조각 (상위 6종목 + 기타)
+    var segs = [], top6Tenths = 0, restTenths = 0, top6Count = 0;
+    for (var i = 0; i < items.length; i++) {
+      var ten = Math.round(items[i].weightAdj * 10);
+      if (i < 6) { segs.push({ sym: items[i].sym, ten: ten, color: items[i].color }); top6Tenths += ten; top6Count++; }
+      else { restTenths += ten; }
+    }
+    var hasOther = items.length > 6;
+    if (hasOther) {
+      restTenths = Math.max(0, 1000 - top6Tenths);
+      segs.push({ sym: "기타", ten: restTenths, color: WEIGHT_OTHER });
+    }
+    var NS = "http://www.w3.org/2000/svg";
+    var R = 72, SW = 25, C = 2 * Math.PI * R;
+    var track = document.createElementNS(NS, "circle");
+    track.setAttribute("cx", "100"); track.setAttribute("cy", "100"); track.setAttribute("r", String(R));
+    track.setAttribute("fill", "none"); track.setAttribute("stroke", "var(--line)"); track.setAttribute("stroke-width", String(SW));
+    svg.appendChild(track);
+    var acc = 0;
+    for (var s = 0; s < segs.length; s++) {
+      var seg = segs[s];
+      if (!(seg.ten > 0)) continue;
+      var len = C * seg.ten / 1000;
+      var gap = segs.length > 1 ? Math.min(2.5, len / 3) : 0;
+      var dash = Math.max(0.5, len - gap);
+      var c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", "100"); c.setAttribute("cy", "100"); c.setAttribute("r", String(R));
+      c.setAttribute("fill", "none");
+      c.setAttribute("stroke", seg.color);
+      c.setAttribute("stroke-width", String(SW));
+      c.setAttribute("stroke-dasharray", dash.toFixed(2) + " " + (C - dash).toFixed(2));
+      c.setAttribute("stroke-dashoffset", (-acc).toFixed(2));
+      c.setAttribute("transform", "rotate(-90 100 100)");
+      var ttl = document.createElementNS(NS, "title");
+      ttl.textContent = seg.sym + " " + (seg.ten / 10).toFixed(1) + "%";
+      c.appendChild(ttl);
+      svg.appendChild(c);
+      acc += len;
+    }
+
+    // 2) 종목 리스트 (상위 6종목 + 기타)
+    for (var k = 0; k < items.length; k++) {
+      var it = items[k];
+      var row;
+      if (k < 6) {
+        row = { sym: it.sym, name: it.name || "", value: it.valueKrw, ten: Math.round(it.weightAdj * 10), color: it.color };
+      } else {
+        var restValue = 0;
+        for (var m = 6; m < items.length; m++) restValue += items[m].valueKrw || 0;
+        row = { sym: "기타", name: (items.length - 6) + "종목 합계", value: restValue, ten: restTenths, color: WEIGHT_OTHER };
+      }
+      var li = document.createElement("li");
+      li.className = "wc-item";
+      var chip = document.createElement("span");
+      chip.className = "wc-chip";
+      chip.style.background = row.color;
+      var txt = document.createElement("span");
+      txt.className = "wc-txt";
+      var nm = document.createElement("span");
+      nm.className = "wc-name";
+      nm.textContent = row.sym;
+      if (row.name) {
+        var sm = document.createElement("small");
+        sm.textContent = row.name;
+        nm.appendChild(sm);
+      }
+      var val = document.createElement("span");
+      val.className = "wc-val";
+      val.textContent = fmtWon(row.value);
+      var pct = document.createElement("span");
+      pct.className = "wc-pct";
+      pct.style.color = row.color;
+      pct.textContent = (row.ten / 10).toFixed(1) + "%";
+      txt.appendChild(nm);
+      txt.appendChild(val);
+      li.appendChild(chip);
+      li.appendChild(txt);
+      li.appendChild(pct);
+      listEl.appendChild(li);
+    }
   }
 
   /* ================================================================
@@ -3842,7 +4088,7 @@
             acct: acctOf(state.items[t.idx] && state.items[t.idx].acct),
             close: t.close, dps: t.dps, valueKrw: t.valueKrw,
             annualBefore: t.annualBefore, annualAfter: t.annualAfter,
-            weight: t.weight, yieldPct: t.yieldPct
+            weight: t.weight, weightAdj: t.weightAdj, color: t.color, yieldPct: t.yieldPct
           };
         })
       };
@@ -3866,9 +4112,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=37"></script>
-<script src="./pwa-banner.js?v=37" defer></script>
-<script src="./nav-drawer.js?v=37" defer></script>
+<script src="./range-guard.js?v=38"></script>
+<script src="./pwa-banner.js?v=38" defer></script>
+<script src="./nav-drawer.js?v=38" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

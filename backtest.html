@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko" data-wide>
 <head>
+<!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
+<script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
 <script>
@@ -16,8 +18,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=37" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=37" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -533,6 +535,15 @@
   }
   .pf-bar-btn:active { transform: scale(0.97); background: var(--accent-soft); }
   .pf-bar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* v38: 내 포트폴리오 자동 연동 — 얇은 배지 1줄 + 수정 링크 */
+  .pf-bar.is-auto { padding: 6px 12px; gap: 4px 8px; border-radius: 999px; }
+  .pf-bar.is-auto .pf-bar-msg { font-size: 11.5px; }
+  .pf-bar.is-auto .pf-bar-btn { display: none; }
+  .pf-bar.is-manual { border-style: dashed; }
+  .pf-bar-link { flex: 0 0 auto; margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
+  .pf-bar-link:hover { text-decoration: underline; }
+  .pf-bar-link[hidden] { display: none; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -611,6 +622,7 @@
   <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
   <div class="pf-bar" id="pfBar" role="status">
     <span class="pf-bar-msg" id="pfBarMsg">기기에 저장된 내 포트폴리오를 불러올 수 있어요</span>
+    <a class="pf-bar-link" id="pfEditLink" href="./portfolio.html" hidden>수정 →</a>
     <button type="button" class="pf-bar-btn" id="pfLoadBtn">내 포트폴리오 불러오기</button>
   </div>
 
@@ -1785,6 +1797,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (!raw) return null;
       var p = JSON.parse(raw);
       if (!p || !Array.isArray(p.items)) return null;
+      // v38: 포트폴리오를 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음 (v33 가드)
+      if (p.autoSeed === true) return null;
       var list = [];
       var seen = {};
       for (var i = 0; i < p.items.length; i++) {
@@ -1829,6 +1843,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (!raw) return null;
       var p = JSON.parse(raw);
       if (!p) return null;
+      if (p.autoSeed === true) return null;
       var totalValue = Number(p.totalValue);
       if (!isFinite(totalValue) || totalValue <= 0) return null;
       var totalBefore = Number(p.totalBefore);
@@ -1860,12 +1875,32 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     return clamped;
   }
 
-  function setPfBar(linked, count, missing) {
+  /* v38: 사용자가 종목·비중·초기 투자금을 직접 고치면 그 값을 존중 (자동 연동으로 덮어쓰지 않음) */
+  var PF_MANUAL_KEY = "rl_backtest_manual_v1";
+  var pfManual = false;
+  function isPfManual() { try { return localStorage.getItem(PF_MANUAL_KEY) === "1"; } catch (e) { return false; } }
+  function clearPfManual() { pfManual = false; try { localStorage.removeItem(PF_MANUAL_KEY); } catch (e) {} }
+  function markPfManual() {
+    if (pfManual) return;
+    pfManual = true;
+    try { localStorage.setItem(PF_MANUAL_KEY, "1"); } catch (e) {}
+    var rows = portfolioToRows();
+    if (rows) setPfBar(false, rows.length, false, true);
+  }
+
+  function setPfBar(linked, count, missing, manual) {
     var bar = document.getElementById("pfBar");
     var msg = document.getElementById("pfBarMsg");
+    var link = document.getElementById("pfEditLink");
+    var btn = document.getElementById("pfLoadBtn");
     if (!bar || !msg) return;
     bar.classList.toggle("is-linked", !!linked);
-    if (linked) msg.textContent = "내 포트폴리오 연동됨 · " + count + "종목 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
+    bar.classList.toggle("is-auto", !!linked);
+    bar.classList.toggle("is-manual", !linked && !!manual);
+    if (link) link.hidden = !linked;
+    if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
+    if (linked) msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
+    else if (manual) msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본 조합으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
     else if (count > 0) msg.textContent = "저장된 내 포트폴리오 " + count + "종목을 불러올 수 있어요";
     else msg.textContent = "기기에 저장된 내 포트폴리오가 없어요 — 내 포트폴리오에서 종목을 추가해 보세요";
@@ -1874,6 +1909,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function applySavedPortfolio() {
     var rows = portfolioToRows();
     if (!rows) { setPfBar(false, 0); return false; }
+    clearPfManual();
     state.portfolio = rows;
     var initParam = null;
     try { initParam = new URLSearchParams(window.location.search).get("init"); } catch (e) {}
@@ -2003,6 +2039,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         var raw = tInput.value;
         if (/^[A-Za-z0-9.\-^]*$/.test(raw)) {
           // 일반 티커 입력: 기존처럼 대문자 티커로 정리하고 자동 재계산 예약
+          markPfManual();
           state.portfolio[idx].symbol = raw.toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
           if (tInput.value !== state.portfolio[idx].symbol) tInput.value = state.portfolio[idx].symbol;
           saveState();
@@ -2035,6 +2072,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       wInput.setAttribute("aria-label", (idx + 1) + "번 종목 비중(%)");
       wInput.addEventListener("input", function () {
         var v = Number(wInput.value);
+        markPfManual();
         state.portfolio[idx].weight = isFinite(v) ? clampNum(v, 0, 100) : 0;
         saveState();
         updateWeightHint();
@@ -2054,6 +2092,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       del.disabled = state.portfolio.length <= 1;
       del.addEventListener("click", function () {
         if (state.portfolio.length <= 1) return;
+        markPfManual();
         state.portfolio.splice(idx, 1);
         saveState();
         renderRows();
@@ -2073,6 +2112,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
   function addEmptyRow() {
     if (state.portfolio.length >= 5) return;
+    markPfManual();
     var sum = weightSum();
     var newW = 20;
     if (sum > 0) {
@@ -2090,6 +2130,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
   function addTickerFromChip(ticker) {
     var sym = String(ticker).toUpperCase();
+    markPfManual();
 
     // 1) 지금 커서가 있는 티커 칸에 넣기
     if (activeTickerInput && document.body.contains(activeTickerInput)) {
@@ -3922,6 +3963,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     elAddRow.addEventListener("click", addEmptyRow);
 
     elResetPreset.addEventListener("click", function () {
+      markPfManual();
       state.portfolio = clone(DEFAULT_PORTFOLIO);
       state.range = "5y";
       state.initialMan = 1000;
@@ -4027,6 +4069,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     elInitialInput.addEventListener("input", function () {
       var v = Number(elInitialInput.value);
+      markPfManual();
       state.initialMan = isFinite(v) ? clampNum(v, 0, 1000000) : 0;
       elInitialLabel.textContent = fmtMan(state.initialMan);
       syncSimFromCoreMoney();
@@ -4046,6 +4089,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     for (var c1 = 0; c1 < initialChips.length; c1++) {
       (function (btn) {
         btn.addEventListener("click", function () {
+          markPfManual();
           state.initialMan = Number(btn.getAttribute("data-val")) || 0;
           elInitialInput.value = String(state.initialMan);
           elInitialLabel.textContent = fmtMan(state.initialMan);
@@ -4182,20 +4226,29 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       qsInit = qs.get("init");
     } catch (e) {}
     var syncAt = getPendingPortfolioSync();
+    var pfProbe = portfolioToRows();
+    pfManual = isPfManual();
     if (fromPortfolio || syncAt) {
-      var pfRows = portfolioToRows();
       applyPortfolioInit(qsInit);
-      if (pfRows) {
-        state.portfolio = pfRows;
+      if (pfProbe) {
+        clearPfManual();
+        state.portfolio = pfProbe;
         saveState();
-        setPfBar(true, pfRows.length);
+        setPfBar(true, pfProbe.length);
       } else {
         setPfBar(false, 0, true);
       }
       if (syncAt) markPortfolioSyncApplied(syncAt);
+    } else if (pfProbe && !pfManual) {
+      // v38: 내 포트폴리오가 있으면 버튼 없이 자동 연동 — 종목 비중·초기 투자금 즉시 반영
+      applyPortfolioInit(qsInit);
+      state.portfolio = pfProbe;
+      saveState();
+      setPfBar(true, pfProbe.length);
+    } else if (pfProbe) {
+      setPfBar(false, pfProbe.length, false, true);
     } else {
-      var pfProbe = portfolioToRows();
-      setPfBar(false, pfProbe ? pfProbe.length : 0);
+      setPfBar(false, 0);
       // ETF 랭킹에서 넘어온 종목(?s=SYM)을 100% 비중 1종목으로 미리 채움
       var qsSym = null;
       try { qsSym = qs.get("s"); } catch (e) {}
@@ -4257,8 +4310,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=37" defer></script>
-<script src="./nav-drawer.js?v=37" defer></script>
+<script src="./pwa-banner.js?v=38" defer></script>
+<script src="./nav-drawer.js?v=38" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

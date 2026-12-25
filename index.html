@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko" data-wide>
 <head>
+<!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
+<script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
 <script>
@@ -16,8 +18,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=37" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=37" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -555,6 +557,25 @@
   .cliff-copy:active { transform: scale(0.97); }
   .cliff-share p { margin: 0; font-size: 12.5px; line-height: 1.55; font-weight: 700; color: var(--ink); word-break: keep-all; }
   .cliff-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+  /* v38: 내 포트폴리오 자동 연동 얇은 배지 (직접 입력으로 전환 토글) */
+  .pf-auto-badge {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;
+    margin: 0 0 10px; padding: 7px 12px;
+    border: 1px solid var(--accent); border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink);
+  }
+  .pab-main { font-size: 11.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+  .pab-amt { font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .pab-toggle {
+    flex: 0 0 auto; margin-left: auto; min-height: 28px; padding: 3px 10px;
+    border: 1px solid var(--accent-ink); border-radius: 999px;
+    background: var(--card); color: var(--accent-ink);
+    font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pab-toggle:active { transform: scale(0.97); }
+  .pf-auto-badge.is-manual { border-style: dashed; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -643,6 +664,13 @@
     <p class="lb-main" id="linkBannerMain"></p>
     <div class="lb-summary" id="linkBannerSummary"></div>
     <p class="lb-note" id="linkBannerNote"></p>
+  </div>
+
+  <!-- v38: 내 포트폴리오 자동 연동 얇은 배지 — 포트폴리오가 있으면 버튼 없이 열자마자 자동 입력 -->
+  <div class="pf-auto-badge" id="calcPfBadge" role="status" hidden>
+    <span class="pab-main" id="calcPfBadgeMsg">✓ 내 포트폴리오 자동 연동됨 (일반계좌 기준)</span>
+    <span class="pab-amt" id="calcPfBadgeAmt"></span>
+    <button type="button" class="pab-toggle" id="calcPfToggle">직접 입력으로 전환</button>
   </div>
 
   <div class="grid-2">
@@ -1678,7 +1706,7 @@
       };
       img.onload = function () { finish(true); };
       img.onerror = function () { finish(false); };
-      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=37";
+      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=38";
       if (img.complete) finish(img.naturalWidth > 0);
       setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 1500);
     });
@@ -2138,12 +2166,18 @@
       var raw = localStorage.getItem(PORTFOLIO_KEY);
       var p = raw ? JSON.parse(raw) : null;
       if (!p || !Array.isArray(p.items) || !p.items.length) return null;
+      // v38: 포트폴리오를 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음 (v33 가드)
+      if (p.autoSeed === true) return null;
       var tv = Number(p.totalValue);
       var tb = Number(p.totalBefore);
       var yp = Number(p.yieldPct);
       var gbRaw = p.generalBefore;
       var gb = Number(gbRaw);
       var hasGeneralBefore = gbRaw !== null && gbRaw !== undefined && gbRaw !== "" && isFinite(gb) && gb >= 0;
+      if (!hasGeneralBefore && p.byAcct && p.byAcct.general) {
+        var bg = Number(p.byAcct.general.annualBefore);
+        if (isFinite(bg) && bg >= 0) { hasGeneralBefore = true; gb = bg; }
+      }
       var fallbackWon = (isFinite(tb) && tb > 0) ? tb
         : ((isFinite(tv) && tv > 0 && isFinite(yp) && yp > 0) ? tv * yp / 100 : 0);
       var won = hasGeneralBefore ? gb : fallbackWon;
@@ -2188,6 +2222,88 @@
       };
       markPortfolioSyncApplied(syncAt);
     } catch (e) {}
+  }
+
+  /* ================================================================
+   * v38: 내 포트폴리오 자동 연동 (버튼 없이 열자마자)
+   *   · rl_portfolio_v1의 일반계좌 예상 연 배당(세전) → '연간 배당·이자(세전)'에 자동 입력 + 즉시 재계산
+   *   · 사용자가 숫자를 직접 고치면 그 순간부터 자동 덮어쓰기 중단 (rl_calc_manual_v1)
+   * ================================================================ */
+  var CALC_MANUAL_KEY = "rl_calc_manual_v1";
+  function isCalcManual() { try { return localStorage.getItem(CALC_MANUAL_KEY) === "1"; } catch (e) { return false; } }
+  function setCalcManual() { try { localStorage.setItem(CALC_MANUAL_KEY, "1"); } catch (e) {} }
+  function clearCalcManual() { try { localStorage.removeItem(CALC_MANUAL_KEY); } catch (e) {} }
+  function queryFromParam() {
+    try { return new URLSearchParams(window.location.search).get("from") || ""; } catch (e) { return ""; }
+  }
+  function fmtManShortCalc(man) {
+    var v = Number(man) || 0;
+    if (v >= 10000) {
+      var eok = Math.floor(v / 10000);
+      var rest = Math.round((v % 10000) * 10) / 10;
+      return eok + "억" + (rest > 0 ? " " + rest.toLocaleString("ko-KR") + "만 원" : " 원");
+    }
+    return (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만 원";
+  }
+
+  function renderCalcPfBadge(linked, info) {
+    var badge = document.getElementById("calcPfBadge");
+    var msg = document.getElementById("calcPfBadgeMsg");
+    var amt = document.getElementById("calcPfBadgeAmt");
+    var toggle = document.getElementById("calcPfToggle");
+    if (!badge || !msg || !toggle) return;
+    if (queryFromParam()) { badge.hidden = true; return; } // 다른 탭에서 넘어온 경우는 기존 안내 배너가 설명
+    var manual = isCalcManual();
+    var pf = readPortfolioForCalc();
+    if (linked && info) {
+      badge.hidden = false;
+      badge.classList.remove("is-manual");
+      msg.textContent = "✓ 내 포트폴리오 자동 연동됨 (일반계좌 기준)";
+      if (amt) amt.textContent = "연 " + fmtManShortCalc(info.divMan) + " 자동 입력" + (info.hasTaxFree ? " · 절세계좌 제외" : "");
+      toggle.textContent = "직접 입력으로 전환";
+    } else if (manual && pf) {
+      badge.hidden = false;
+      badge.classList.add("is-manual");
+      msg.textContent = "직접 입력으로 계산 중 · 내 포트폴리오 자동 연동 중지됨";
+      if (amt) amt.textContent = "";
+      toggle.textContent = "자동 연동으로 되돌리기";
+    } else {
+      badge.hidden = true;
+    }
+  }
+
+  function applyPortfolioAutoLink() {
+    if (queryFromParam()) return false; // ?from=... 로 넘어온 경우는 기존 배너·연동 로직이 처리
+    if (isCalcManual()) { renderCalcPfBadge(false, null); return false; }
+    var pf = readPortfolioForCalc();
+    if (!pf) { renderCalcPfBadge(false, null); return false; }
+    var divMan = pf.divMan;
+    if (!isFinite(divMan) || divMan < 0 || divMan > 50000 || (!pf.hasGeneralBefore && divMan <= 0)) {
+      renderCalcPfBadge(false, null);
+      return false;
+    }
+    // 단일 금액 연동이므로 배당 유형은 '이자·국내ETF 등(가산 없음)'으로 맞춤
+    divType = "other";
+    saveKey("div_type", divType);
+    divInput.value = String(divMan);
+    divRange.value = Math.min(15000, Math.max(0, divMan));
+    saveKey("div_man", divInput.value);
+    window.__rlPortfolioAuto = {
+      divMan: divMan,
+      hasGeneralBefore: pf.hasGeneralBefore,
+      totalBefore: pf.totalBefore,
+      taxFreeAnnual: pf.taxFreeAnnual,
+      taxFreeNames: pf.taxFreeNames,
+      hasTaxFree: !!(pf.hasGeneralBefore && pf.taxFreeNames.length > 0)
+    };
+    renderCalcPfBadge(true, window.__rlPortfolioAuto);
+    return true;
+  }
+
+  function markCalcManualByUser() {
+    if (isCalcManual()) return;
+    setCalcManual();
+    renderCalcPfBadge(false, null);
   }
 
   function applyQueryParams() {
@@ -2427,6 +2543,7 @@
     var rows = tbody.querySelectorAll("tr");
     for (var j = 0; j < rows.length; j++) {
       rows[j].addEventListener("click", function () {
+        markCalcManualByUser();
         var v = this.getAttribute("data-div-man");
         divInput.value = v;
         divRange.value = Math.min(15000, Number(v));
@@ -2453,11 +2570,13 @@
     render();
   });
   divInput.addEventListener("input", function () {
+    markCalcManualByUser();
     divRange.value = Math.min(15000, Math.max(0, Number(this.value) || 0));
     saveKey("div_man", this.value);
     render();
   });
   divRange.addEventListener("input", function () {
+    markCalcManualByUser();
     divInput.value = this.value;
     saveKey("div_man", this.value);
     render();
@@ -2481,6 +2600,8 @@
   }
   bindChips("salaryChips", salaryInput, salaryRange, "salary_man");
   bindChips("divChips", divInput, divRange, "div_man");
+  var divChipsEl = document.getElementById("divChips");
+  if (divChipsEl) divChipsEl.addEventListener("click", function () { markCalcManualByUser(); });
 
   var dedBtns = document.querySelectorAll("#dedChips .chip");
   for (var di = 0; di < dedBtns.length; di++) {
@@ -2495,6 +2616,7 @@
   var dtBtns = document.querySelectorAll("#divTypeChips .chip");
   for (var dti = 0; dti < dtBtns.length; dti++) {
     dtBtns[dti].addEventListener("click", function () {
+      markCalcManualByUser();
       divType = this.getAttribute("data-type");
       saveKey("div_type", divType);
       render();
@@ -2504,6 +2626,7 @@
   mixOtherInput = document.getElementById("mixOtherInput");
   if (mixOtherInput) {
     mixOtherInput.addEventListener("input", function () {
+      markCalcManualByUser();
       saveKey("mix_other_man", mixOtherInput.value);
       render();
     });
@@ -2512,6 +2635,7 @@
   mixDomInput = document.getElementById("mixDomInput");
   if (mixDomInput) {
     mixDomInput.addEventListener("input", function () {
+      markCalcManualByUser();
       saveKey("mix_dom_man", mixDomInput.value);
       render();
     });
@@ -2540,9 +2664,23 @@
     } catch (e) { done(cliffFallbackCopy(txt)); }
   });
 
+  var calcPfToggleEl = document.getElementById("calcPfToggle");
+  if (calcPfToggleEl) calcPfToggleEl.addEventListener("click", function () {
+    if (isCalcManual()) {
+      clearCalcManual();
+      applyPortfolioAutoLink();
+    } else {
+      setCalcManual();
+      renderCalcPfBadge(false, null);
+      try { divInput.focus(); } catch (e) {}
+    }
+    render();
+  });
+
   loadSaved();
   applyQueryParams();
   applyPortfolioSync();
+  applyPortfolioAutoLink(); // v38: 내 포트폴리오가 있으면 버튼 없이 자동 입력 + 재계산
   render();
   initStickyBar();
   var shareBtnEl = document.getElementById("shareCardBtn");
@@ -2652,9 +2790,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="./range-guard.js?v=37"></script>
-<script src="./pwa-banner.js?v=37" defer></script>
-<script src="./nav-drawer.js?v=37" defer></script>
+<script src="./range-guard.js?v=38"></script>
+<script src="./pwa-banner.js?v=38" defer></script>
+<script src="./nav-drawer.js?v=38" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

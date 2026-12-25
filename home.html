@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
+<script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
 <script>
@@ -32,8 +34,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=37" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=37" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=38" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -606,6 +608,62 @@
   .footer-links a { color: var(--muted); text-decoration: none; }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); }
+
+  /* ================= v38: 🎯 올해 배당 목표 카드 (home · goal 공통) ================= */
+  .goal-card-box {
+    display: block; min-width: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 12px 13px; margin: 0 0 10px;
+    box-shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
+  }
+  .goal-card-box[hidden] { display: none; }
+  .goal-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+  .goal-title { font-size: 12.5px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; white-space: nowrap; }
+  .goal-head-right { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+  .goal-basis {
+    display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px;
+    font-size: 9.5px; font-weight: 800; line-height: 1.4; white-space: nowrap;
+    background: var(--warn-soft); color: var(--warn);
+  }
+  .goal-basis.is-actual { background: var(--good-soft); color: var(--good); }
+  .goal-basis.is-none { background: var(--soft); color: var(--muted); }
+  .goal-edit-btn {
+    min-height: 30px; padding: 3px 10px; border: 1px solid var(--accent-ink); border-radius: 999px;
+    background: var(--card); color: var(--accent-ink);
+    font: inherit; font-size: 10.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .goal-edit-btn:active { transform: scale(0.97); background: var(--accent-soft); }
+  .goal-now-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin: 5px 0 0; }
+  .goal-now { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent-ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .goal-sep { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .goal-target { font-size: 14px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .goal-pct { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .goal-card-box.is-done .goal-pct { color: var(--good); }
+  .goal-bar { height: 10px; margin-top: 7px; border-radius: 999px; overflow: hidden; background: var(--line); }
+  .goal-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e09f6d 0%, #c86d3b 55%, #9b4f2b 100%); transition: width .3s ease; }
+  .goal-card-box.is-done .goal-fill { background: linear-gradient(90deg, #8fbf9a 0%, var(--good) 100%); }
+  .goal-hint { margin: 7px 0 0; font-size: 11px; font-weight: 700; color: var(--accent-ink); line-height: 1.45; word-break: keep-all; }
+  .goal-note { margin: 4px 0 0; font-size: 10px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .goal-note b { color: var(--ink); font-weight: 800; }
+  .goal-edit-row { margin-top: 8px; padding: 8px 10px; border: 1px dashed var(--accent); border-radius: 12px; background: var(--bg); }
+  .goal-edit-row[hidden] { display: none; }
+  .goal-edit-row label { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+  .goal-edit-line { display: flex; align-items: center; gap: 6px; }
+  .goal-edit-line input {
+    flex: 1 1 auto; min-width: 0; height: 40px; padding: 0 10px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font: inherit; font-size: 15px; font-weight: 700; text-align: right;
+  }
+  .goal-edit-line input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .goal-edit-line .unit { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .goal-save-btn {
+    flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--accent-ink); background: var(--accent-ink); color: var(--on-accent);
+    font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  }
+  @media (prefers-color-scheme: dark) { .goal-save-btn { color: #1c1714; } }
+  .goal-edit-msg { margin: 4px 0 0; font-size: 10.5px; font-weight: 700; color: var(--muted); }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -669,7 +727,7 @@
     <!-- v35: NEW 업데이트 소식 띠 (누르면 하단 공지·업데이트로 이동) -->
     <a class="news-strip" id="rlNewsStrip" href="#rl-updates" aria-label="최신 업데이트 소식 — 공지·업데이트로 이동">
       <span class="news-badge" aria-hidden="true">NEW</span>
-      <span class="news-txt"><b>v37</b> · 업비트식 하단 5탭 · 더보기 시트 적용</span>
+      <span class="news-txt"><b>v38</b> · 전 탭 포트폴리오 자동 연동 · 종목 비중 표시</span>
       <span class="news-arrow" aria-hidden="true">→</span>
     </a>
     <div class="hero-cta">
@@ -793,6 +851,35 @@
           <a class="dc-link secondary" id="homeLimitOtherLink" href="./portfolio.html?tab=ledger">기타 금융소득 추가 →</a>
         </div>
       </div>
+    </div>
+
+    <!-- v38: 🎯 올해 배당 목표 카드 (기록 있으면 실수령 누적 · 없으면 포트폴리오 예상 연 배당 기준) -->
+    <div class="goal-card-box" id="agCard" aria-label="올해 배당 목표">
+      <div class="goal-head">
+        <span class="goal-title"><span aria-hidden="true">🎯</span> 올해 배당 목표</span>
+        <span class="goal-head-right">
+          <span class="goal-basis" id="agBasis">예상</span>
+          <button type="button" class="goal-edit-btn" id="agEditBtn">목표 설정</button>
+        </span>
+      </div>
+      <div class="goal-now-row">
+        <span class="goal-now num" id="agNow">0만 원</span>
+        <span class="goal-sep" aria-hidden="true">/</span>
+        <span class="goal-target num" id="agTarget">1,200만 원</span>
+        <span class="goal-pct num" id="agPct">0%</span>
+      </div>
+      <div class="goal-bar" aria-hidden="true"><div class="goal-fill" id="agFill"></div></div>
+      <p class="goal-hint" id="agHint">월 배당 목표 달성까지 매달 약 0만 원씩!</p>
+      <div class="goal-edit-row" id="agEditRow" hidden>
+        <label for="agAnnualInput">올해 배당 목표 (연 배당, 세후 기준)</label>
+        <div class="goal-edit-line">
+          <input id="agAnnualInput" type="number" min="0" max="100000" step="50" inputmode="numeric" placeholder="예: 1200" />
+          <span class="unit">만 원</span>
+          <button type="button" class="goal-save-btn" id="agSaveBtn">저장</button>
+        </div>
+        <p class="goal-edit-msg" id="agEditMsg" role="status"></p>
+      </div>
+      <p class="goal-note">내가 세운 올해 목표 달성률 · 2,000만 원 종합과세 문턱을 감시하는 <b>실수령 한도 트래커</b>와는 별개예요</p>
     </div>
 
     <!-- ②-4 한도의 80% 이상일 때만 보이는 얇은 인라인 경고 배너 (팝업 없음) -->
@@ -938,6 +1025,11 @@
       </div>
       <ul class="rl-upd-list">
         <li>
+          <span class="rl-upd-ver">v38</span>
+          <span class="rl-upd-text">전 탭 포트폴리오 자동 연동 · 종목 비중 표시</span>
+          <span class="rl-upd-date">2026-12-26</span>
+        </li>
+        <li>
           <span class="rl-upd-ver">v37</span>
           <span class="rl-upd-text">업비트식 하단 5탭 · 더보기 시트</span>
           <span class="rl-upd-date">2026-12-25</span>
@@ -945,11 +1037,6 @@
         <li>
           <span class="rl-upd-ver">v36</span>
           <span class="rl-upd-text">전체 업데이트 직행 · 메뉴 카페 안내</span>
-          <span class="rl-upd-date">2026-12-25</span>
-        </li>
-        <li>
-          <span class="rl-upd-ver">v35</span>
-          <span class="rl-upd-text">공지 · 카페 섹션 추가</span>
           <span class="rl-upd-date">2026-12-25</span>
         </li>
       </ul>
@@ -976,7 +1063,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=37"></script>
+<script src="./rl-ledger.js?v=38"></script>
 <script>
 (function () {
   "use strict";
@@ -1165,6 +1252,7 @@
     renderMonthCard();
     renderLimitCard();
     renderPortfolio();
+    renderGoalCard();
     loadSchedule();
   }
   function startDemo() {
@@ -1273,6 +1361,7 @@
         renderMonthCard();
         renderLimitCard();
         renderPortfolio();
+        renderGoalCard();
       })
       .catch(function () { fxState.source = "default"; renderFx(); });
   }
@@ -1584,6 +1673,114 @@
     });
   }
 
+  /* ---------- v38: 🎯 올해 배당 목표 카드 (home.html · goal.html 공통 저장값 rl_goal_annual_v1) ---------- */
+  var GOAL_KEY = "rl_goal_annual_v1";
+  var GOAL_DEFAULT_MAN = 1200;
+  function readGoalMan() {
+    try {
+      var raw = localStorage.getItem(GOAL_KEY);
+      if (raw == null || raw === "") return GOAL_DEFAULT_MAN;
+      var n = NaN;
+      if (raw.charAt(0) === "{") { var o = JSON.parse(raw); n = Number(o && o.goalMan); }
+      else n = Number(raw);
+      if (!isFinite(n) || n < 0 || n > 100000) return GOAL_DEFAULT_MAN;
+      return Math.round(n * 10) / 10;
+    } catch (e) { return GOAL_DEFAULT_MAN; }
+  }
+  function writeGoalMan(man) {
+    try { localStorage.setItem(GOAL_KEY, JSON.stringify({ goalMan: man, updatedAt: new Date().toISOString() })); } catch (e) {}
+  }
+  function fmtGoalAmt(man) {
+    var x = Number(man) || 0;
+    if (x >= 10000) {
+      var eok = Math.floor(x / 10000), rest = Math.round((x % 10000) * 10) / 10;
+      return eok.toLocaleString("ko-KR") + "억" + (rest > 0 ? " " + rest.toLocaleString("ko-KR") + "만 원" : " 원");
+    }
+    var v = x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
+    return v.toLocaleString("ko-KR") + "만 원";
+  }
+  function readGoalPortfolio() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null"); } catch (e) { p = null; }
+    if (!p || !Array.isArray(p.items) || p.autoSeed === true) return null;
+    var count = 0;
+    for (var i = 0; i < p.items.length; i++) if (String((p.items[i] || {}).symbol || "").trim()) count++;
+    if (!count) return null;
+    var tb = Number(p.totalBefore), tv = Number(p.totalValue), yp = Number(p.yieldPct);
+    if (!(tb > 0)) tb = (isFinite(tv) && tv > 0 && isFinite(yp) && yp > 0) ? tv * yp / 100 : 0;
+    if (!(tb > 0)) return null;
+    return { count: count, totalBefore: tb };
+  }
+  function renderGoalCard() {
+    var card = document.getElementById("agCard");
+    if (!card) return;
+    if (typeof visitState !== "undefined" && visitState.first) { card.hidden = true; return; }
+    card.hidden = false;
+    var goalMan = readGoalMan();
+    var cur = goalCurrentState();
+    var pct = goalMan > 0 ? (cur.man / goalMan) * 100 : 0;
+    var nowEl = document.getElementById("agNow");
+    var tgtEl = document.getElementById("agTarget");
+    var pctEl = document.getElementById("agPct");
+    var fillEl = document.getElementById("agFill");
+    var basisEl = document.getElementById("agBasis");
+    var hintEl = document.getElementById("agHint");
+    if (nowEl) nowEl.textContent = fmtGoalAmt(cur.man);
+    if (tgtEl) tgtEl.textContent = fmtGoalAmt(goalMan);
+    if (pctEl) pctEl.textContent = pct <= 0 ? "0%" : ((pct >= 1000 ? Math.round(pct) : pct.toFixed(1)) + "%");
+    if (fillEl) fillEl.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
+    card.classList.toggle("is-done", pct >= 100);
+    if (basisEl) {
+      basisEl.textContent = cur.label;
+      basisEl.className = "goal-basis" + (cur.basis === "actual" ? " is-actual" : (cur.basis === "none" ? " is-none" : ""));
+    }
+    var remaining = Math.max(0, goalMan - cur.man);
+    var monthsLeft = Math.max(1, 12 - (new Date().getMonth() + 1));
+    if (hintEl) {
+      if (goalMan <= 0) hintEl.textContent = "‘목표 설정’을 눌러 올해 배당 목표를 정해 보세요.";
+      else if (remaining <= 0) hintEl.textContent = "🎉 올해 배당 목표 달성! 지금 흐름이면 목표를 넘어요.";
+      else {
+        var monthlyNeed = Math.ceil(remaining / monthsLeft);
+        hintEl.textContent = "월 배당 목표 달성까지 매달 약 " + monthlyNeed.toLocaleString("ko-KR") + "만 원씩! (남은 " + monthsLeft + "개월 · 남은 목표 " + fmtGoalAmt(remaining) + ")";
+      }
+    }
+  }
+  function bindGoalCard() {
+    var btn = document.getElementById("agEditBtn");
+    var row = document.getElementById("agEditRow");
+    var input = document.getElementById("agAnnualInput");
+    var save = document.getElementById("agSaveBtn");
+    var msg = document.getElementById("agEditMsg");
+    if (!btn || !row || !input || !save) return;
+    function doSave() {
+      var v = Number(String(input.value).replace(/,/g, ""));
+      if (!isFinite(v) || v < 0 || v > 100000) { if (msg) msg.textContent = "0 ~ 100,000만 원 사이로 넣어 주세요."; return; }
+      writeGoalMan(Math.round(v));
+      row.hidden = true;
+      renderGoalCard();
+    }
+    btn.addEventListener("click", function () {
+      if (row.hidden) {
+        row.hidden = false;
+        input.value = String(readGoalMan());
+        if (msg) msg.textContent = "";
+        try { input.focus(); input.select(); } catch (e) {}
+      } else {
+        row.hidden = true;
+      }
+    });
+    save.addEventListener("click", doSave);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doSave(); } });
+  }
+
+  function goalCurrentState() {
+    var sum = L.summarize(L.loadLog(), { fxRate: effectiveFx() });
+    if (sum.yearCount > 0) return { man: sum.yearAfter / 10000, basis: "actual", label: "실수령" };
+    var pf = readGoalPortfolio();
+    if (pf) return { man: (pf.totalBefore * (1 - TAX_RATE_USD)) / 10000, basis: "portfolio", label: "예상" };
+    return { man: 0, basis: "none", label: "예상" };
+  }
+
   /* ---------- ②-1 이번 주·이번 달 예상 배당 일정 (지급 주기 기반 추정) ---------- */
   var SCHED_MAX = 4;
   var schedToken = 0;
@@ -1757,8 +1954,10 @@
   renderPortfolio();
   renderMonthCard();
   renderLimitCard();
+  renderGoalCard();
   renderFx();
   bindLimitToggle();
+  bindGoalCard();
   loadSchedule();
   fetchFx();
   for (var t = 0; t < TOP3.length; t++) fetchTicker(TOP3[t]);
@@ -1780,6 +1979,8 @@
     renderPortfolio: renderPortfolio,
     renderDivNow: renderMonthCard,
     renderLimitCard: renderLimitCard,
+    renderGoalCard: renderGoalCard,
+    getGoal: function () { return { goalMan: readGoalMan(), current: goalCurrentState() }; },
     isOnboardVisible: function () {
       var el = document.getElementById("onboardCard");
       return !!(el && !el.hidden);
@@ -1798,8 +1999,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=37" defer></script>
-<script src="./nav-drawer.js?v=37" defer></script>
+<script src="./pwa-banner.js?v=38" defer></script>
+<script src="./nav-drawer.js?v=38" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
