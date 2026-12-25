@@ -1,12 +1,13 @@
 /*
- * 로냥랩 배당 연구소 v40 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ * 로냥랩 배당 연구소 v41 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v41: 용어 개편(배당 기록 · 월별 배당) · 더보기 시트 하단 버전 표시 · 금액 가리기(👁/🙈) · 맨 위로 버튼(탭 바 위)
  *   v39: 플로팅 라운드 하단 5탭 바(흰 카드·라운드 31px)·얇은 상단 헤더(홈 '로냥랩' + 우측 USD 환율·v39 메타)·
  *        Pretendard Variable 폰트·활성 홈 아이콘(채움) 적용
  * ------------------------------------------------------------
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
  *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
  *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #9b4f2b)
- *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록장(portfolio.html?tab=ledger) · 배당 캘린더(calendar.html)
+ *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록(portfolio.html?tab=ledger) · 월별 배당(calendar.html)
  *      · 계산: index.html(./) — 세금·건보료 · 계좌 배분 · 목표 월배당 · 파이어
  *      · 종목: ranking.html — ETF 랭킹 · 종목 비교 · 백테스트
  *  - 하단 고정 5탭 바(높이 62px + env(safe-area-inset-bottom), SVG 선 아이콘)
@@ -93,8 +94,8 @@
   var SUBTABS = {
     asset: [
       { key: "holdings", label: "내 포트폴리오", href: "./portfolio.html", files: ["portfolio.html"] },
-      { key: "ledger", label: "배당 기록장", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] },
-      { key: "calendar", label: "배당 캘린더", href: "./calendar.html", files: ["calendar.html"] }
+      { key: "ledger", label: "배당 기록", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] },
+      { key: "calendar", label: "월별 배당", href: "./calendar.html", files: ["calendar.html"] }
     ],
     calc: [
       { key: "index", label: "세금·건보료", href: "./", files: ["index.html"] },
@@ -109,10 +110,11 @@
     ]
   };
 
+  var APP_VERSION = "v41";
   var UPDATES = [
+    { ver: "v41", text: "전수 QA 반영 · 용어 개편(월별 배당·배당 기록) · 금액 가리기 👁", date: "2026-12-26" },
     { ver: "v40", text: "배당 ETF 120종 + 원클릭 종목 발굴기 · 목표 4종 · 비중 보기 버튼", date: "2026-12-27" },
-    { ver: "v39", text: "초심플 리디자인 · Pretendard 폰트 · 새 자산 화면", date: "2026-12-26" },
-    { ver: "v38", text: "전 탭 포트폴리오 자동 연동 · 종목 비중 표시", date: "2026-12-26" }
+    { ver: "v39", text: "초심플 리디자인 · Pretendard 폰트 · 새 자산 화면", date: "2026-12-26" }
   ];
 
   var GUIDE_TILES = [
@@ -139,7 +141,8 @@
     "i-info": '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
     "i-shield": '<path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.3 4.5 5.2v6.8c0 5.7 7.5 9.5 7.5 9.5z"/><path d="m9 11.8 2.1 2.1 4-4.2"/>',
     "i-phone": '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.3h3"/><path d="M12 6.5v6"/><path d="m9.4 9.1 2.6 2.6 2.6-2.6"/>',
-    "i-close": '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>'
+    "i-close": '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
+    "i-up": '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'
   };
 
   function svgIcon(id, cls) {
@@ -179,6 +182,28 @@
     ".rl-top-meta{margin-left:auto;flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--muted,#7a6b5d);",
     "letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}",
     ".rl-top-meta[hidden]{display:none}",
+    "/* v41: 금액 가리기 토글 (👁 / 🙈) — 헤더 우측 */",
+    ".rl-hide-btn{flex:0 0 auto;width:34px;height:34px;padding:0;margin-left:auto;border:0;border-radius:50%;",
+    ".rl-top-meta + .rl-hide-btn{margin-left:6px}",
+    ".rl-top-meta[hidden] + .rl-hide-btn{margin-left:auto}",
+    "background:var(--soft,#f5efe4);color:var(--ink,#2d241e);font-size:16px;line-height:1;",
+    "display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-hide-btn:active{transform:scale(.94)}",
+    ".rl-hide-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#faece2)}",
+    "/* v41: 맨 위로 버튼 — 플로팅 5탭 바 위(절대 탭을 가리지 않음) */",
+    ".rl-topbtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);",
+    "z-index:2147480000;width:42px;height:42px;padding:0;border:1px solid var(--line,#e8dfd1);",
+    "border-radius:50%;background:var(--rl-bar-bg);color:var(--rl-tab);",
+    "-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);",
+    "box-shadow:0 6px 18px rgba(42,33,25,.18),0 1px 2px rgba(42,33,25,.08);",
+    "display:none;align-items:center;justify-content:center;cursor:pointer;",
+    "-webkit-tap-highlight-color:transparent}",
+    ".rl-topbtn.is-show{display:flex}",
+    ".rl-topbtn:active{transform:scale(.94)}",
+    ".rl-topbtn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-topbtn svg{width:20px;height:20px;display:block}",
+    "@media (min-width:768px){.rl-topbtn{right:calc(50% - 280px + 14px);bottom:calc(14px + 62px + 12px)}}",
 
     "/* 상단 서브탭 (그룹 페이지 전용) */",
     ".rl-subtabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:44;",
@@ -301,6 +326,9 @@
     ".rl-add-btn svg{width:19px;height:19px;flex:0 0 auto}",
     ".rl-sheet-note{margin-top:8px;text-align:center;font-size:10px;color:#9c8f82;letter-spacing:-.01em}",
     "@media (prefers-color-scheme:dark){.rl-sheet-note{color:#a99c8f}}",
+    ".rl-sheet-ver{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line,#e8dfd1);",
+    "text-align:center;font-size:11px;font-weight:700;color:var(--muted,#74665b);letter-spacing:-.01em}",
+    ".rl-sheet-ver b{color:var(--accent-ink,#a8501f);font-weight:800}",
 
     "/* 앵커 이동 시 sticky 헤더에 가리지 않도록 */",
     "#changelog,#rl-updates,.article h2,article.card[id]{scroll-margin-top:76px!important}",
@@ -352,6 +380,7 @@
           '<span class="rl-brand-name">' + (isHome ? "로냥랩" : "로냥랩 배당 연구소") + "</span>" +
         "</a>" +
         '<span class="rl-top-meta" id="rlTopMeta" hidden></span>' +
+        '<button type="button" class="rl-hide-btn" id="rlHideBtn" aria-pressed="false" aria-label="금액 가리기" title="금액 가리기">👁</button>' +
       "</div>";
     return h;
   }
@@ -554,6 +583,7 @@
         "</div>" +
         '<button type="button" class="rl-add-btn" id="' + PWA_BTN_ID + '">' + svgIcon("i-phone") + "앱처럼 홈 화면에 추가</button>" +
         '<div class="rl-sheet-note">로그인·회원가입 없이 무료 · 입력값은 기기에만 저장</div>' +
+        '<div class="rl-sheet-ver" id="rlSheetVer">로냥랩 배당 연구소 · <b>' + APP_VERSION + '</b></div>' +
       "</div>";
 
     document.body.appendChild(sheet);
@@ -655,6 +685,190 @@
     }
   }
 
+  /* ---------- v41: 금액 가리기 (👁 / 🙈) ----------
+   *  - 헤더 우측 토글 버튼, localStorage rl_hide_amount_v1 (전 페이지 공유)
+   *  - 켜면 원화/달러 "금액"만 ••••••원(달러)로 가림 · 비중%·달성률%·종목명·날짜는 그대로
+   *  - 페이지가 다시 그려져도 MutationObserver로 새로 생긴 금액도 자동으로 가림
+   *  - 끄면 저장해 둔 원문을 그대로 되돌림 */
+  var HIDE_KEY = "rl_hide_amount_v1";
+  var hideOn = false;
+  var hideBtnEl = null;
+  var hideObserver = null;
+  var hideOrig = new WeakMap();   // Text node -> { orig, masked }
+  var hideTracked = [];           // 복원용 목록 (필요할 때 정리)
+  var hideQueue = [];
+  var hideRaf = 0;
+  var AMT_RE = /(?:\d[\d,]*(?:\.\d+)?\s*억(?:\s*\d[\d,]*(?:\.\d+)?\s*만)?(?:\s*원)?)|(?:\d[\d,]*(?:\.\d+)?\s*만(?!\s*문턱)(?:\s*원)?)|(?:\d[\d,]*(?:\.\d+)?\s*원)|(?:\$\s?\d[\d,]*(?:\.\d+)?)|(?:\d[\d,]*(?:\.\d+)?\s*(?:달러|USD))/g;
+  var BARE_NUM_RE = /^(\s*[+\-]?)(\d[\d,]*(?:\.\d+)?)(\s*)$/;
+  var UNIT_RE = /^\s*(원|만\s*원|만원|\$|달러|USD)\s*$/;
+
+  function readHide() { try { return localStorage.getItem(HIDE_KEY) === "1"; } catch (e) { return false; } }
+  function writeHide(on) { try { localStorage.setItem(HIDE_KEY, on ? "1" : "0"); } catch (e) {} }
+
+  function hideSkipNode(node) {
+    var p = node.parentElement;
+    if (!p) return true;
+    var tag = p.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT" || tag === "TEXTAREA" || tag === "OPTION" || tag === "SELECT" || tag === "TITLE") return true;
+    if (p.closest(".rl-top, .rl-tabbar, .rl-more-sheet, .rl-more-scrim, .sr-only, [data-no-hide]")) return true;
+    return false;
+  }
+  function hasUnitSibling(node) {
+    /* 숫자만 있는 텍스트 노드 옆에 단위(원/만 원/$)가 붙어 있는지 — 자기 다음 형제 또는 부모(예: 큰 숫자 span)의 다음 형제 */
+    var cands = [node.nextSibling];
+    var p = node.parentElement;
+    if (p && p.nextSibling) cands.push(p.nextSibling);
+    for (var i = 0; i < cands.length; i++) {
+      var nx = cands[i];
+      if (!nx) continue;
+      var t = nx.nodeType === 3 ? nx.nodeValue : (nx.textContent || "");
+      if (UNIT_RE.test(t)) return true;
+    }
+    return false;
+  }
+  function maskAmountString(str) {
+    return str.replace(AMT_RE, function (m) {
+      var t = m.replace(/\s+/g, " ").trim();
+      if (t.charAt(0) === "$") return "$••••••";
+      if (/달러|USD/.test(t)) return "••••••달러";
+      if (/원$/.test(t)) return "••••••원";
+      if (/만$/.test(t)) return "••••만";
+      if (/억$/.test(t)) return "••••억";
+      return "••••••원";
+    });
+  }
+  function maskTextValue(node) {
+    var cur = node.nodeValue;
+    if (!cur || cur.indexOf("\u2022") !== -1) return null;
+    if (!/\d/.test(cur)) return null;
+    var out = null;
+    var m = BARE_NUM_RE.exec(cur);
+    if (m && hasUnitSibling(node)) {
+      out = m[1] + "••••••" + m[3];
+    } else {
+      out = maskAmountString(cur);
+    }
+    return (out !== cur) ? out : null;
+  }
+  function applyNodeHide(node, on) {
+    if (!node || node.nodeType !== 3) return;
+    var rec = hideOrig.get(node);
+    if (!on) {
+      if (rec && node.nodeValue === rec.masked) node.nodeValue = rec.orig;
+      if (rec) hideOrig.delete(node);
+      return;
+    }
+    if (hideSkipNode(node)) return;
+    var cur = node.nodeValue;
+    if (rec && cur === rec.masked) return;
+    var masked = maskTextValue(node);
+    if (masked != null) {
+      hideOrig.set(node, { orig: cur, masked: masked });
+      if (hideTracked.indexOf(node) === -1) hideTracked.push(node);
+      node.nodeValue = masked;
+    } else if (rec) {
+      hideOrig.delete(node);
+    }
+  }
+  function queueHideNode(node) { hideQueue.push(node); }
+  function queueHideTree(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { queueHideNode(root); return; }
+    if (root.nodeType !== 1) return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) queueHideNode(n);
+  }
+  function flushHideQueue() {
+    hideRaf = 0;
+    var q = hideQueue; hideQueue = [];
+    for (var i = 0; i < q.length; i++) applyNodeHide(q[i], true);
+  }
+  function scheduleHideFlush() {
+    if (hideRaf) return;
+    hideRaf = (window.requestAnimationFrame || setTimeout)(flushHideQueue, 60);
+  }
+  function maskAll() {
+    if (!document.body) return;
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) applyNodeHide(n, true);
+  }
+  function restoreAll() {
+    var list = hideTracked; hideTracked = [];
+    for (var i = 0; i < list.length; i++) {
+      var node = list[i];
+      try { applyNodeHide(node, false); } catch (e) {}
+    }
+  }
+  function applyHideState() {
+    hideOn = readHide();
+    document.documentElement.classList.toggle("rl-hide-amount", hideOn);
+    if (hideBtnEl) {
+      hideBtnEl.textContent = hideOn ? "🙈" : "👁";
+      hideBtnEl.setAttribute("aria-pressed", hideOn ? "true" : "false");
+      hideBtnEl.setAttribute("aria-label", hideOn ? "금액 가리기 끄기" : "금액 가리기");
+      hideBtnEl.title = hideOn ? "금액 가리기 끄기" : "금액 가리기";
+    }
+    if (hideOn) maskAll(); else restoreAll();
+    try { document.dispatchEvent(new CustomEvent("rl-hide-change", { detail: { on: hideOn } })); } catch (e) {}
+  }
+  function toggleHide() {
+    writeHide(!hideOn);
+    applyHideState();
+  }
+  function initHideAmount() {
+    hideBtnEl = document.getElementById("rlHideBtn");
+    if (hideBtnEl) hideBtnEl.addEventListener("click", toggleHide);
+    if (window.MutationObserver && document.body) {
+      hideObserver = new MutationObserver(function (muts) {
+        if (!hideOn) return;
+        for (var i = 0; i < muts.length; i++) {
+          var m = muts[i];
+          if (m.type === "characterData") queueHideNode(m.target);
+          else if (m.type === "childList") {
+            for (var j = 0; j < m.addedNodes.length; j++) queueHideTree(m.addedNodes[j]);
+          }
+        }
+        scheduleHideFlush();
+      });
+      hideObserver.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }
+    applyHideState();
+  }
+  window.RLHideAmount = {
+    isOn: function () { return hideOn; },
+    toggle: toggleHide,
+    refresh: function () { if (hideOn) maskAll(); }
+  };
+  window.RLHideAmountOn = function () { return hideOn; };
+
+  /* ---------- v41: 맨 위로 버튼 (플로팅 5탭 바 위 · 탭을 가리지 않음) ---------- */
+  var topBtnEl = null;
+  function updateTopBtn() {
+    if (!topBtnEl) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    topBtnEl.classList.toggle("is-show", y > 360);
+  }
+  function initTopButton() {
+    if (document.getElementById("rlTopBtn")) return;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "rlTopBtn";
+    btn.className = "rl-topbtn";
+    btn.setAttribute("aria-label", "맨 위로");
+    btn.innerHTML = svgIcon("i-up");
+    btn.addEventListener("click", function () {
+      try { window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" }); }
+      catch (e) { window.scrollTo(0, 0); }
+    });
+    document.body.appendChild(btn);
+    topBtnEl = btn;
+    window.addEventListener("scroll", updateTopBtn, { passive: true });
+    window.addEventListener("resize", updateTopBtn);
+    updateTopBtn();
+  }
+
   /* ---------- 초기화 ---------- */
   function init() {
     if (!document.body) return;
@@ -679,6 +893,8 @@
       });
     }
     buildMoreSheet();
+    initHideAmount();
+    initTopButton();
     markSubtabs();
     bindPortfolioSync();
     refreshTopMeta();

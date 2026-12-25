@@ -20,17 +20,17 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=40" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=40" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=41" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=41" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="description" content="SCHD·JEPI·O·005930.KS 등 보유 종목과 수량을 넣으면 최근 1년 실제 배당 내역으로 1월~12월 예상 배당금을 세후·세전·원화로 계산해 월별 캘린더로 보여 줍니다. 월평균 배당과 금융소득 2,000만 원 한도 사용률도 한눈에 확인하세요." />
-<meta name="keywords" content="배당 캘린더, 월별 배당금 계산기, 배당금 캘린더, SCHD 배당, JEPI 배당, JEPQ 배당, 리얼티인컴 배당, 연간 배당 계산, 금융소득 2000만원, 배당 세후, 원화 환산, 배당락" />
+<meta name="description" content="SCHD·JEPI·O·005930.KS 등 보유 종목과 수량을 넣으면 최근 1년 실제 배당 내역으로 1월~12월 예상 배당금을 세후·세전·원화로 계산해 월별 배당으로 보여 드립니다. 월평균 배당과 금융소득 2,000만 원 한도 사용률도 한눈에 확인하세요." />
+<meta name="keywords" content="월별 배당, 월별 배당금 계산기, 배당금 캘린더, SCHD 배당, JEPI 배당, JEPQ 배당, 리얼티인컴 배당, 연간 배당 계산, 금융소득 2000만원, 배당 세후, 원화 환산, 배당락" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/calendar.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="배당 캘린더 — 1~12월 예상 배당금 한눈에 | 로냥랩 배당 연구소" />
+<meta property="og:title" content="월별 배당 — 1~12월 예상 배당금 한눈에 | 로냥랩 배당 연구소" />
 <meta property="og:description" content="보유 종목과 수량만 넣으면 최근 1년 실제 배당 내역으로 월별 예상 배당금을 세후·세전·원화로 계산해 보여 줍니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/calendar.html" />
 <meta property="og:site_name" content="로냥랩 배당 연구소" />
@@ -41,7 +41,7 @@
 <meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
-<title>배당 캘린더 — 1~12월 예상 배당금 계산 | 로냥랩 배당 연구소</title>
+<title>월별 배당 — 1~12월 예상 배당금 계산 | 로냥랩 배당 연구소</title>
 <style>
   :root {
     --bg: #fbf7f0;
@@ -467,10 +467,12 @@
 
   .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
   .footer-links {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
-    margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
+    margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
   }
-  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
+  .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
+  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
@@ -548,7 +550,7 @@
   .seo-guide .seo-links { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
   .seo-guide a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
   .seo-guide a:hover { text-decoration: underline; }
-  /* ================= v39: 배당 캘린더 — 첫 화면 결과 직행 ================= */
+  /* ================= v39: 월별 배당 — 첫 화면 결과 직행 ================= */
   .cal39 {
     --c-card: #ffffff; --c-ink: #2a2119; --c-muted: #7a6b5d; --c-faint: #a99a8b;
     --c-line: #ece3d4; --c-accent: #9b4f2b; --c-accent-ink: #8a4423; --c-accent-soft: #f7ece0;
@@ -634,9 +636,9 @@
     {
       "@type": "WebApplication",
       "@id": "https://ronyanglab.com/dividend-tax-calc/calendar.html#webapp",
-      "name": "배당 캘린더",
+      "name": "월별 배당",
       "url": "https://ronyanglab.com/dividend-tax-calc/calendar.html",
-      "description": "SCHD·JEPI·O·005930.KS 등 보유 종목과 수량을 넣으면 최근 1년 실제 배당 내역으로 1월~12월 예상 배당금을 세후·세전·원화로 계산해 월별 캘린더로 보여 줍니다. 월평균 배당과 금융소득 2,000만 원 한도 사용률도 한눈에 확인하세요.",
+      "description": "SCHD·JEPI·O·005930.KS 등 보유 종목과 수량을 넣으면 최근 1년 실제 배당 내역으로 1월~12월 예상 배당금을 세후·세전·원화로 계산해 월별 배당으로 보여 드립니다. 월평균 배당과 금융소득 2,000만 원 한도 사용률도 한눈에 확인하세요.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -666,7 +668,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "배당 캘린더",
+          "name": "월별 배당",
           "item": "https://ronyanglab.com/dividend-tax-calc/calendar.html"
         }
       ]
@@ -681,7 +683,7 @@
     <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금·건보료</a>
-    <a href="./calendar.html" aria-current="page">배당 캘린더</a>
+    <a href="./calendar.html" aria-current="page">월별 배당</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./compare.html">종목 비교</a>
     <a href="./backtest.html">백테스트</a>
@@ -695,7 +697,7 @@
       <span class="badge">최근 1년 실제 배당 기준</span>
       <span class="badge alt">세후 · 세전 비교</span>
     </div>
-    <h1>배당 캘린더</h1>
+    <h1>월별 배당</h1>
     <p class="sub">보유 종목과 수량만 넣으면 1월~12월 예상 배당금을 월별로 보여 드립니다.</p>
   </header>
 
@@ -922,11 +924,11 @@
       <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
     </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-23</div>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 2026-12-24 종가 (실시간 아님) · 환율 <span id="calFnFxDate">2026-12-24</span> ECB</span></div>
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=40"></script>
+<script src="./rl-ledger.js?v=41"></script>
 <script>
 (function () {
   "use strict";
@@ -1146,7 +1148,7 @@
     var bits = [];
     for (var i = 0; i < state.holdings.length && i < 4; i++) {
       var h = state.holdings[i] || {};
-      bits.push(String(h.symbol || "") + " " + (Number(h.qty) || 0));
+      bits.push((typeof L.codeOf === "function" ? L.codeOf(h.symbol) : String(h.symbol || "")) + " " + (Number(h.qty) || 0));
     }
     txt.textContent = "보유 종목 " + state.holdings.length + "종목 · " + bits.join(" · ") + (state.holdings.length > 4 ? " 외" : "");
   }
@@ -1244,6 +1246,7 @@
     taxModeLabel: document.getElementById("taxModeLabel"),
     fxInput: document.getElementById("fxInput"),
     fxSourceLabel: document.getElementById("fxSourceLabel"),
+    calFnFxDate: document.getElementById("calFnFxDate"),
     fxHint: document.getElementById("fxHint"),
     fxAutoBtn: document.getElementById("fxAutoBtn"),
     summaryModePill: document.getElementById("summaryModePill"),
@@ -1850,7 +1853,7 @@
       var perShare = est.avgAmount || 0;
       var won = perShare * qty * rate * (before ? 1 : (1 - tax));
       items.push({
-        sym: sym, name: d.name || sym, currency: d.currency,
+        sym: sym, name: (typeof L.nameOf === "function" ? L.nameOf(sym, d.name) : (d.name || sym)), currency: d.currency,
         date: est.date, daysUntil: est.daysUntil, freqLabel: est.freqLabel, amount: Math.round(won)
       });
     }
@@ -1874,7 +1877,7 @@
       var dday = it.daysUntil === 0 ? "오늘" : "D-" + it.daysUntil;
       html += '<li>' +
         '<span class="c39-upd"><b>' + mm + '/' + dd + '</b><em>' + dday + '</em></span>' +
-        '<span class="c39-upn"><b>' + esc(it.sym) + '</b><small>' + esc(it.name) + ' · ' + esc(it.freqLabel) + '</small></span>' +
+        '<span class="c39-upn"><b>' + esc(it.name || it.sym) + '</b><small>' + esc((typeof L.codeOf === "function" ? L.codeOf(it.sym) : it.sym)) + ' · ' + esc(it.freqLabel) + '</small></span>' +
         '<span class="c39-upa"><b>' + esc(fmtWon(it.amount)) + '</b><small>' + (before ? "예상·세전" : "예상·세후") + '</small></span>' +
       '</li>';
     }
@@ -1980,7 +1983,8 @@
     ctx.font = "600 10px " + fontFamily;
     ctx.textAlign = "left";
     ctx.textBaseline = "bottom";
-    ctx.fillText("최대 " + fmtCompact(g.maxV) + "원", g.padL + 1, g.padT - 4);
+    var hideNow = !!(window.RLHideAmountOn && window.RLHideAmountOn());
+    ctx.fillText(hideNow ? "최대 ••••••원" : ("최대 " + fmtCompact(g.maxV) + "원"), g.padL + 1, g.padT - 4);
 
     var barW = Math.max(8, Math.min(26, g.colW - 6));
     for (var i = 0; i < 12; i++) {
@@ -2004,7 +2008,7 @@
           ctx.font = "600 9.5px " + fontFamily;
           ctx.textAlign = "center";
           ctx.textBaseline = "bottom";
-          ctx.fillText(fmtCompact(v), cx, yTop - 3);
+          if (!hideNow) ctx.fillText(fmtCompact(v), cx, yTop - 3);
         }
       }
 
@@ -2041,7 +2045,7 @@
     } else {
       for (var i = 0; i < m.items.length; i++) {
         var it = m.items[i];
-        html += "<div class=\"tip-row\"><span class=\"tk\">" + esc(it.symbol) + "</span><span>" + fmtWon(it.amount) + "</span></div>";
+        html += "<div class=\"tip-row\"><span class=\"tk\">" + esc((typeof L.codeOf === "function" ? L.codeOf(it.symbol) : it.symbol)) + "</span><span>" + fmtWon(it.amount) + "</span></div>";
       }
     }
     html += "<div class=\"tip-foot\">" + (after ? "세후" : "세전") + " · 원화 환산</div>";
@@ -2151,7 +2155,7 @@
       if (mo.items.length > 0) {
         html += "<div class=\"mc-items\">";
         for (var i = 0; i < mo.items.length; i++) {
-          html += "<div class=\"mc-item\"><span class=\"mc-tick\">" + esc(mo.items[i].symbol) + "</span><span class=\"mc-amt\">" + fmtWon(mo.items[i].amount) + "</span></div>";
+          html += "<div class=\"mc-item\"><span class=\"mc-tick\">" + esc((typeof L.codeOf === "function" ? L.codeOf(mo.items[i].symbol) : mo.items[i].symbol)) + "</span><span class=\"mc-amt\">" + fmtWon(mo.items[i].amount) + "</span></div>";
         }
         html += "</div>";
       } else {
@@ -2186,7 +2190,7 @@
           : "<span class=\"load-pill\">불러오는 중…</span>";
         var msgCls = row.status === "error" ? "dt-row-msg error" : "dt-row-msg";
         html += "<tr class=\"dt-row-" + row.status + "\">" +
-          "<td><strong class=\"dt-tick\">" + esc(row.sym) + "</strong><span class=\"" + msgCls + "\">" + esc(row.message) + "</span></td>" +
+          "<td><strong class=\"dt-tick\">" + esc((typeof L !== "undefined" && L.codeOf) ? L.codeOf(row.sym) : row.sym) + "</strong><span class=\"" + msgCls + "\">" + esc(row.message) + "</span></td>" +
           "<td>" + qtyText + "</td>" +
           "<td>—</td>" +
           "<td>" + pill + "</td>" +
@@ -2199,16 +2203,19 @@
       var t = tBySym[row.sym];
       if (!t) continue;
       var dpsText = (t.currency === "KRW") ? fmtKrwPerShare(t.dps) : fmtUsd(t.dps);
+      /* v41: 표기 통일 — 깔끔한 코드(.KS 제거) + 한글 공식명 */
+      var showCode = (typeof L !== "undefined" && L.codeOf) ? L.codeOf(t.sym) : t.sym;
+      var showName = (typeof L !== "undefined" && L.nameOf) ? L.nameOf(t.sym, t.name) : t.name;
       var nameText = "";
-      if (t.name && t.name.toUpperCase() !== t.sym.toUpperCase()) {
-        nameText = "<span class=\"dt-name\" title=\"" + esc(t.name) + "\">" + esc(t.name) + "</span>";
+      if (showName && showName.toUpperCase() !== showCode.toUpperCase()) {
+        nameText = "<span class=\"dt-name\" title=\"" + esc(showName) + "\">" + esc(showName) + "</span>";
       }
       var freqCls = (t.freq === "무배당") ? "freq-pill none" : "freq-pill";
       var subAnnual = after ? ("세전 " + fmtWon(t.annualBefore)) : ("세후 " + fmtWon(t.annualAfter));
       var weightText = (model.total > 0 ? t.weight.toFixed(1) : "0.0") + "%";
 
       html += "<tr>" +
-        "<td><strong class=\"dt-tick\">" + esc(t.sym) + "</strong>" + nameText + "</td>" +
+        "<td><strong class=\"dt-tick\">" + esc(showCode) + "</strong>" + nameText + "</td>" +
         "<td>" + qtyText + "</td>" +
         "<td>" + dpsText + "</td>" +
         "<td><span class=\"" + freqCls + "\">" + esc(t.freq) + "</span></td>" +
@@ -2307,6 +2314,7 @@
           state.fxRate = Math.round(r * 100) / 100;
           state.fxSource = "auto";
           state.fxDate = String(data.date || "");
+          if (els.calFnFxDate && state.fxDate) els.calFnFxDate.textContent = state.fxDate;
           saveState();
           syncFxInput();
           refreshNow();
@@ -2773,7 +2781,7 @@
     lines.push("PRODID:-//RonyangLab//Dividend Calendar//KO");
     lines.push("CALSCALE:GREGORIAN");
     lines.push("METHOD:PUBLISH");
-    lines.push("X-WR-CALNAME:" + icsEsc("로냥랩 예상 배당 캘린더"));
+    lines.push("X-WR-CALNAME:" + icsEsc("로냥랩 예상 월별 배당"));
     lines.push("X-WR-CALDESC:" + icsEsc("최근 1년 실제 지급 내역 기반 향후 12개월 예상 배당 일정 (" + modeText + " 기준)"));
 
     var count = 0;
@@ -2788,7 +2796,7 @@
       var summary = "예상 배당금 약 " + Math.round(mo.total).toLocaleString("ko-KR") + "원 (로냥랩)";
       var itemsTxt = [];
       for (var i = 0; i < mo.items.length; i++) {
-        itemsTxt.push(mo.items[i].symbol + " " + fmtWon(mo.items[i].amount));
+        itemsTxt.push((typeof L.codeOf === "function" ? L.codeOf(mo.items[i].symbol) : mo.items[i].symbol) + " " + fmtWon(mo.items[i].amount));
       }
       var desc = y + "년 " + (m + 1) + "월 예상 배당금 (" + modeText + " 기준 · 최근 1년 지급월 기반)\n" +
         "합계 약 " + fmtWon(mo.total) + "\n" +
@@ -3042,6 +3050,7 @@
       try {
         var mq = window.matchMedia("(prefers-color-scheme: dark)");
         var onDarkChange = function () { drawChart(); };
+        document.addEventListener("rl-hide-change", function () { setTimeout(drawChart, 0); });
         if (mq.addEventListener) mq.addEventListener("change", onDarkChange);
         else if (mq.addListener) mq.addListener(onDarkChange);
       } catch (e) {}
@@ -3083,8 +3092,8 @@
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=40" defer></script>
-<script src="./nav-drawer.js?v=40" defer></script>
+<script src="./pwa-banner.js?v=41" defer></script>
+<script src="./nav-drawer.js?v=41" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

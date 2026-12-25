@@ -20,8 +20,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=40" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=40" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=41" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=41" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -147,10 +147,12 @@
   .cta-btn.ghost { background: var(--card); color: var(--accent-ink); border: 1px solid var(--line); }
   .site-footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
   .footer-links {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px;
-    margin: 0 0 10px; padding: 0; list-style: none; font-size: 12.5px; font-weight: 600;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
+    margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
   }
-  .footer-links a { color: var(--muted); text-decoration: none; }
+  .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
+  .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
+  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
   .disclaimer { font-size: 12px; color: var(--muted); }
@@ -281,7 +283,7 @@
     <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금·건보료</a>
-    <a href="./calendar.html">배당 캘린더</a>
+    <a href="./calendar.html">월별 배당</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./compare.html">종목 비교</a>
     <a href="./backtest.html">백테스트</a>
@@ -301,7 +303,7 @@
   </header>
 
   <section class="card" aria-label="안내">
-    <p class="disclaimer" style="margin:0;">이 페이지는 계산 결과를 이해하기 위한 참고용 설명이며 세무·법률 자문이 아닙니다. 최종 신고·납부 전에는 국세청 홈택스·국민건강보험공단·세무 전문가 기준으로 확인해 주세요. (기준일 2026-12-23 · 2026년 지급분 기준)</p>
+    <p class="disclaimer" style="margin:0;">이 페이지는 계산 결과를 이해하기 위한 참고용 설명이며 세무·법률 자문이 아닙니다. 최종 신고·납부 전에는 국세청 홈택스·국민건강보험공단·세무 전문가 기준으로 확인해 주세요. (세법 요율 기준 2026년 공식 요율 · 2026년 지급분)</p>
   </section>
 
   <nav class="card" aria-label="목차">
@@ -545,7 +547,7 @@
         <li>국세청 「2026년 개정세법 해설」 — 배당가산율 10% → 11% (2027-01-01 이후 지급분) / 국세청 「해외주식과 세금」(개인투자자용)</li>
         <li>국세청 보도자료 「배당도 받고 세금혜택도 누리고… 고배당기업 배당에 대한 분리과세」 (2026-03-09)</li>
       </ul>
-      <p class="disclaimer" style="margin:10px 0 0;">기준일: 2026-12-23 (2026년 지급분 기준). 이 페이지의 내용은 계산 결과를 이해하기 위한 참고용 설명이며 세무·법률 자문이 아닙니다. 최종 신고·납부 전 국세청 홈택스·국민건강보험공단·세무 전문가 기준으로 확인해 주세요.</p>
+      <p class="disclaimer" style="margin:10px 0 0;">세법 요율 기준: 2026년 공식 요율 (2026년 지급분 기준). 이 페이지의 내용은 계산 결과를 이해하기 위한 참고용 설명이며 세무·법률 자문이 아닙니다. 최종 신고·납부 전 국세청 홈택스·국민건강보험공단·세무 전문가 기준으로 확인해 주세요.</p>
     </div>
 
     <a class="cta-btn" href="./">내 조건으로 직접 계산해 보기 →</a>
@@ -561,11 +563,11 @@
       <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
     </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com) · 기준일 2026-12-23</div>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=40" defer></script>
-<script src="./nav-drawer.js?v=40" defer></script>
+<script src="./pwa-banner.js?v=41" defer></script>
+<script src="./nav-drawer.js?v=41" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

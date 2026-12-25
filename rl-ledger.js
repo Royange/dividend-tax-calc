@@ -62,6 +62,163 @@
     { symbol: "489250.KS", name: "KODEX 미국배당다우존스" }
   ];
 
+  /* v41: 종목명 표기 통일 — data/dividend-etfs.json(120종) 기준 한글 공식명 + 깔끔한 코드(국내 .KS 제거)
+   *   NAME_MAP[sym] = [표시코드, 한글 공식명]  예: "458730.KS" -> ["458730", "TIGER 미국배당다우존스"] */
+  var NAME_MAP = {
+    "000660.KS": ["000660", "SK하이닉스"],
+    "0052D0.KS": ["0052D0", "TIGER 코리아배당다우존스"],
+    "005380.KS": ["005380", "현대차"],
+    "005490.KS": ["005490", "POSCO홀딩스"],
+    "005930.KS": ["005930", "삼성전자"],
+    "006400.KS": ["006400", "삼성SDI"],
+    "017670.KS": ["017670", "SK텔레콤"],
+    "035420.KS": ["035420", "NAVER"],
+    "035720.KS": ["035720", "카카오"],
+    "051910.KS": ["051910", "LG화학"],
+    "055550.KS": ["055550", "신한지주"],
+    "088980.KS": ["088980", "맥쿼리인프라"],
+    "105560.KS": ["105560", "KB금융"],
+    "133690.KS": ["133690", "TIGER 미국나스닥100"],
+    "161510.KS": ["161510", "PLUS 고배당주"],
+    "211560.KS": ["211560", "TIGER 배당성장"],
+    "266160.KS": ["266160", "RISE 고배당"],
+    "279530.KS": ["279530", "KODEX 고배당주"],
+    "329200.KS": ["329200", "TIGER 리츠부동산인프라"],
+    "360750.KS": ["360750", "TIGER 미국S&P500"],
+    "379810.KS": ["379810", "KODEX 미국나스닥100"],
+    "402970.KS": ["402970", "ACE 미국배당다우존스"],
+    "423160.KS": ["423160", "KODEX KOFR금리액티브(합성)"],
+    "429000.KS": ["429000", "TIGER 미국S&P500배당귀족"],
+    "441640.KS": ["441640", "KODEX 미국배당커버드콜액티브"],
+    "441680.KS": ["441680", "TIGER 미국나스닥100커버드콜(합성)"],
+    "441800.KS": ["441800", "TIME Korea플러스배당액티브"],
+    "446720.KS": ["446720", "SOL 미국배당다우존스"],
+    "452360.KS": ["452360", "SOL 미국배당다우존스(H)"],
+    "458730.KS": ["458730", "TIGER 미국배당다우존스"],
+    "458760.KS": ["458760", "TIGER 미국배당다우존스타겟커버드콜2호"],
+    "459580.KS": ["459580", "KODEX CD금리액티브(합성)"],
+    "466940.KS": ["466940", "TIGER 은행고배당플러스TOP10"],
+    "472150.KS": ["472150", "TIGER 배당커버드콜액티브"],
+    "474220.KS": ["474220", "TIGER 미국테크TOP10타겟커버드콜"],
+    "476800.KS": ["476800", "KODEX 한국부동산리츠인프라"],
+    "481050.KS": ["481050", "KODEX CD1년금리플러스액티브(합성)"],
+    "481060.KS": ["481060", "KODEX 미국30년국채타겟커버드콜(합성 H)"],
+    "482730.KS": ["482730", "TIGER 미국S&P500타겟데일리커버드콜"],
+    "483280.KS": ["483280", "KODEX 미국AI테크TOP10타겟커버드콜"],
+    "483290.KS": ["483290", "KODEX 미국배당다우존스타겟커버드콜"],
+    "486290.KS": ["486290", "TIGER 미국나스닥100타겟데일리커버드콜"],
+    "489250.KS": ["489250", "KODEX 미국배당다우존스"],
+    "490490.KS": ["490490", "SOL 미국배당미국채혼합50"],
+    "494300.KS": ["494300", "KODEX 미국나스닥100데일리커버드콜OTM"],
+    "ABBV": ["ABBV", "AbbVie 제약"],
+    "ADC": ["ADC", "Agree Realty 리츠"],
+    "AGNC": ["AGNC", "AGNC Investment mREIT"],
+    "AIPI": ["AIPI", "REX AI 프리미엄 인컴"],
+    "ARCC": ["ARCC", "Ares Capital BDC"],
+    "BIL": ["BIL", "SPDR 1~3개월 미 국채"],
+    "BND": ["BND", "Vanguard 미국 종합채권"],
+    "BTCI": ["BTCI", "NEOS 비트코인 하이 인컴"],
+    "BTI": ["BTI", "British American Tobacco 담배"],
+    "CGDV": ["CGDV", "Capital Group 배당 밸류"],
+    "CONY": ["CONY", "YieldMax COIN 옵션 인컴"],
+    "CVX": ["CVX", "Chevron 석유"],
+    "DGRO": ["DGRO", "iShares 배당성장주"],
+    "DGRW": ["DGRW", "WisdomTree 미국 퀄리티 배당성장"],
+    "DHS": ["DHS", "WisdomTree 미국 고배당"],
+    "DIVO": ["DIVO", "Amplify CWP 배당 인컴"],
+    "DLN": ["DLN", "WisdomTree 미국 대형 배당"],
+    "DVY": ["DVY", "iShares 미국 셀렉트 배당"],
+    "FDVV": ["FDVV", "Fidelity 고배당"],
+    "FEPI": ["FEPI", "REX FANG & Innovation 프리미엄 인컴"],
+    "GPIQ": ["GPIQ", "Goldman Sachs 나스닥 코어 프리미엄 인컴"],
+    "GPIX": ["GPIX", "Goldman Sachs S&P 500 코어 프리미엄 인컴"],
+    "HDV": ["HDV", "iShares 미국 대형 고배당"],
+    "HTGC": ["HTGC", "Hercules Capital BDC"],
+    "HYG": ["HYG", "iShares 미국 하이일드 회사채"],
+    "IVV": ["IVV", "iShares Core S&P 500"],
+    "JEPI": ["JEPI", "JPMorgan 미국 주식 커버드콜"],
+    "JEPQ": ["JEPQ", "JPMorgan 나스닥 커버드콜"],
+    "JNJ": ["JNJ", "Johnson & Johnson 제약"],
+    "JNK": ["JNK", "SPDR 미국 하이일드 회사채"],
+    "JPIE": ["JPIE", "JPMorgan 인컴 ETF"],
+    "JPST": ["JPST", "JPMorgan Ultra-Short 인컴"],
+    "KNG": ["KNG", "FT Vest 배당귀족 타겟 인컴"],
+    "KO": ["KO", "Coca-Cola 음료"],
+    "MAIN": ["MAIN", "Main Street Capital BDC"],
+    "MINT": ["MINT", "PIMCO Enhanced 단기채권"],
+    "MO": ["MO", "Altria 담배"],
+    "MSTY": ["MSTY", "YieldMax MSTR 옵션 인컴"],
+    "NLY": ["NLY", "Annaly Capital mREIT"],
+    "NNN": ["NNN", "NNN REIT 리츠"],
+    "NOBL": ["NOBL", "ProShares 배당귀족"],
+    "NVDY": ["NVDY", "YieldMax NVDA 옵션 인컴"],
+    "O": ["O", "Realty Income 리츠"],
+    "OBDC": ["OBDC", "Blue Owl Capital BDC"],
+    "PEP": ["PEP", "PepsiCo 음료·과자"],
+    "PFE": ["PFE", "Pfizer 제약"],
+    "PFF": ["PFF", "iShares 미국 우선주·인컴"],
+    "PFFD": ["PFFD", "Global X 미국 우선주"],
+    "PG": ["PG", "Procter & Gamble 생활용품"],
+    "PM": ["PM", "Philip Morris 담배"],
+    "QDTE": ["QDTE", "Roundhill 나스닥100 0DTE 커버드콜"],
+    "QDVO": ["QDVO", "Amplify CWP 성장·인컴"],
+    "QQQI": ["QQQI", "NEOS 나스닥100 하이 인컴"],
+    "QYLD": ["QYLD", "Global X 나스닥100 커버드콜"],
+    "RDTE": ["RDTE", "Roundhill 러셀2000 0DTE 커버드콜"],
+    "RDVY": ["RDVY", "First Trust 배당성장 달성주"],
+    "RYLD": ["RYLD", "Global X 러셀2000 커버드콜"],
+    "SCHD": ["SCHD", "Schwab 미국 배당주 ETF"],
+    "SCHH": ["SCHH", "Schwab 미국 리츠"],
+    "SDY": ["SDY", "SPDR S&P 배당귀족"],
+    "SGOV": ["SGOV", "iShares 0~3개월 미 국채"],
+    "SHV": ["SHV", "iShares 0~1년 미 국채"],
+    "SPHD": ["SPHD", "Invesco S&P 500 고배당 저변동"],
+    "SPY": ["SPY", "SPDR S&P 500"],
+    "SPYD": ["SPYD", "SPDR S&P 500 고배당"],
+    "SPYI": ["SPYI", "NEOS S&P 500 하이 인컴"],
+    "STAG": ["STAG", "STAG Industrial 리츠"],
+    "SVOL": ["SVOL", "Simplify -1x Volatility 프리미엄 인컴"],
+    "T": ["T", "AT&T 통신"],
+    "TFLO": ["TFLO", "iShares 플로팅금리 국채"],
+    "TLT": ["TLT", "iShares 20년+ 미 장기국채"],
+    "TLTW": ["TLTW", "iShares 20년+ 국채 BuyWrite"],
+    "TSLY": ["TSLY", "YieldMax TSLA 옵션 인컴"],
+    "ULTY": ["ULTY", "YieldMax 울트라 옵션 인컴"],
+    "USFR": ["USFR", "WisdomTree 플로팅금리 국채"],
+    "VICI": ["VICI", "VICI Properties 리츠"],
+    "VIG": ["VIG", "Vanguard 배당성장"],
+    "VNQ": ["VNQ", "Vanguard 미국 리츠"],
+    "VOO": ["VOO", "Vanguard S&P 500"],
+    "VTV": ["VTV", "Vanguard 대형 밸류"],
+    "VYM": ["VYM", "Vanguard 고배당주"],
+    "VZ": ["VZ", "Verizon 통신"],
+    "WPC": ["WPC", "W. P. Carey 리츠"],
+    "XDTE": ["XDTE", "Roundhill S&P 500 0DTE 커버드콜"],
+    "XOM": ["XOM", "Exxon Mobil 석유"],
+    "XYLD": ["XYLD", "Global X S&P 500 커버드콜"],
+    "YMAX": ["YMAX", "YieldMax 옵션 인컴 종합"]
+  };
+  function normSym(sym) { return String(sym == null ? "" : sym).trim().toUpperCase(); }
+  function codeOf(sym) {
+    var s = normSym(sym);
+    if (NAME_MAP[s]) return NAME_MAP[s][0];
+    return s.replace(/\.(KS|KQ)$/i, "");
+  }
+  function nameOf(sym, fallback) {
+    var s = normSym(sym);
+    if (NAME_MAP[s]) return NAME_MAP[s][1];
+    if (fallback && String(fallback).trim()) return String(fallback).trim();
+    for (var i = 0; i < POPULAR.length; i++) if (POPULAR[i].symbol === s) return POPULAR[i].name;
+    return codeOf(s);
+  }
+  /* "TIGER 미국배당다우존스 (458730)" — 한글 공식명 + 코드 병기 */
+  function nameLabel(sym, fallback) {
+    var s = normSym(sym);
+    var nm = nameOf(s, fallback), cd = codeOf(s);
+    if (!nm || nm === cd) return cd;
+    return nm + " (" + cd + ")";
+  }
+
   // 오프라인·Worker 오류 시에도 카드가 깨지지 않도록 넣어 둔 최근 1년 배당 이력 스냅샷(2026-12-25 조회).
   // [배당락일 unix초, 주당 배당금] — 최근 지급 주기(간격)를 추정해 다음 배당락일을 계산합니다.
   var FALLBACK_EVENTS = {
@@ -445,7 +602,7 @@
     else { basis = "none"; basisLabel = "기록 없음"; }
     var basisNote = "";
     if (basis === "portfolio") basisNote = "기록장 입력 시 실수령 기준으로 자동 전환";
-    else if (basis === "other" || basis === "none") basisNote = "배당 기록장에 입력하면 실수령 기준으로 바뀌어요";
+    else if (basis === "other" || basis === "none") basisNote = "배당 기록에 입력하면 실수령 기준으로 바뀌어요";
 
     var threshold = pr.insured === "regional" ? LIMITS.REGIONAL_HEALTH : LIMITS.FIN;
     var total = generalGross + pr.otherIncome;
@@ -558,7 +715,9 @@
     };
   }
   function shortNameOf(sym) {
-    for (var i = 0; i < POPULAR.length; i++) if (POPULAR[i].symbol === sym) return POPULAR[i].name;
+    var s = normSym(sym);
+    if (NAME_MAP[s]) return NAME_MAP[s][1];
+    for (var i = 0; i < POPULAR.length; i++) if (POPULAR[i].symbol === s) return POPULAR[i].name;
     return "";
   }
   /* map: { SYM: { currency, name, events:[{t, amount}] } } */
@@ -690,6 +849,7 @@
     normalizePrefs: normalizePrefs, loadPrefs: loadPrefs, savePrefs: savePrefs,
     portfolioExpected: portfolioExpected, computeLimit: computeLimit,
     estimateNext: estimateNext, estimateUpcoming: estimateUpcoming, fallbackMap: fallbackMap, shortNameOf: shortNameOf,
+    NAME_MAP: NAME_MAP, codeOf: codeOf, nameOf: nameOf, nameLabel: nameLabel,
     demoEntries: demoEntries, readPortfolio: readPortfolio,
     fmtWon: fmtWon, fmtManWon: fmtManWon, fmtSignedWon: fmtSignedWon,
     _readJSON: readJSON, _writeJSON: writeJSON, _validFx: validFx
