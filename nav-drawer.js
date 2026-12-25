@@ -4,7 +4,7 @@
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
  *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
  *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #9b4f2b)
- *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록장(portfolio.html#ledger) · 배당 캘린더(calendar.html)
+ *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록장(portfolio.html?tab=ledger) · 배당 캘린더(calendar.html)
  *      · 계산: index.html(./) — 세금·건보료 · 계좌 배분 · 목표 월배당 · 파이어
  *      · 종목: ranking.html — ETF 랭킹 · 종목 비교 · 백테스트
  *  - 하단 고정 5탭 바(높이 62px + env(safe-area-inset-bottom), SVG 선 아이콘)
@@ -91,7 +91,7 @@
   var SUBTABS = {
     asset: [
       { key: "holdings", label: "내 포트폴리오", href: "./portfolio.html", files: ["portfolio.html"] },
-      { key: "ledger", label: "배당 기록장", href: "./portfolio.html#ledger", files: ["portfolio.html"] },
+      { key: "ledger", label: "배당 기록장", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] },
       { key: "calendar", label: "배당 캘린더", href: "./calendar.html", files: ["calendar.html"] }
     ],
     calc: [

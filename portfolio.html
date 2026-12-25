@@ -824,6 +824,17 @@
   .lg-backup { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
   .lg-backup .backup-msg { margin-top: 0; }
 
+  /* ================= v37-1: 배당 기록장 첫 화면 = 입력 폼 최상단 ================= */
+  /* 기록장 탭이 활성일 때는 상단 제목(h1)·자산 요약 카드를 숨겨 입력 폼이 첫 화면에 바로 들어오게 */
+  body.rl-ledger-tab .head,
+  body.rl-ledger-tab #sumHead { display: none; }
+  /* 기록장 탭 맨 위 '배당 기록 추가' 카드는 <details> 자체가 카드 제목 역할 */
+  details.lg-form-wrap.lg-form-first { margin-top: 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  details.lg-form-wrap.lg-form-first > summary { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+  details.lg-form-wrap.lg-form-first > summary .lg-form-title { flex: 1 1 auto; min-width: 0; }
+  details.lg-form-wrap.lg-form-first > summary::after { flex: 0 0 auto; }
+  #panelLedger, #lgFormWrap, #ledgerLimitBox { scroll-margin-top: 116px; }
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -1088,91 +1099,13 @@
 
   <!-- ============ 패널 2: 배당 수령 기록장 ============ -->
   <div class="tab-panel" id="panelLedger" role="tabpanel" aria-labelledby="tabLedger" hidden>
-
-    <!-- 연간 실수령 한도 트래커 (일반계좌 배당만 반영 · 기록 없으면 포트폴리오 예상치 기준) -->
-    <section class="card" aria-label="연간 실수령 한도 트래커">
-      <h2 class="card-title">
-        <span>연간 실수령 한도 트래커</span>
-        <span class="seg-mini" role="group" aria-label="가입 유형 선택">
-          <button type="button" data-insured="employee" aria-pressed="true">직장가입자</button>
-          <button type="button" data-insured="regional" aria-pressed="false">지역가입자</button>
-        </span>
-      </h2>
-
-      <div class="lt-box" id="ledgerLimitBox">
-        <div class="lt-top">
-          <span class="lt-title" id="ledgerLimitTitle">금융소득 종합과세 2,000만 원 문턱</span>
-          <span class="lt-pct num" id="ledgerLimitPct">0.0%</span>
-        </div>
-        <div class="lt-basis-row">
-          <span class="basis-pill is-actual" id="ledgerLimitBasis">실수령 기준</span>
-          <span class="lt-basis-note" id="ledgerLimitBasisNote" hidden></span>
-        </div>
-        <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="ledgerLimitFill"></div></div>
-        <div class="lt-sub" id="ledgerLimitSub">남은 안전 한도 —</div>
-        <div class="lt-detail" id="ledgerLimitDetail"></div>
-        <p class="lt-note"><strong>일반계좌 배당만 합산</strong> · ISA·연금저축·IRP는 분리과세·과세이연이라 제외</p>
-
-        <div class="lt-other">
-          <label for="otherIncomeInput">올해 기타 금융소득 직접 추가</label>
-          <div class="input-row">
-            <input id="otherIncomeInput" type="number" min="0" step="10000" inputmode="numeric" placeholder="0" />
-            <span class="unit">원</span>
-          </div>
-          <p class="hint">예: 예금 이자, 기록하기 전에 이미 받은 배당. 입력하면 바로 한도에 더해져요.</p>
-        </div>
-
-        <div class="dc-warn" id="ledgerLimitWarn" role="status" hidden></div>
-        <div class="dc-forecast" id="ledgerLimitForecast" role="status" hidden></div>
-      </div>
-    </section>
-
-    <!-- 📝 배당 기록장 -->
-    <section class="card" aria-label="배당 기록장">
-      <h2 class="card-title">
-        <span>📝 배당 기록장</span>
-        <span class="type-pill" id="ledgerCountPill">0건</span>
-      </h2>
-
-      <div class="lg-sum">
-        <div class="lg-sum-cell">
-          <div class="lg-k">올해 누적 실수령</div>
-          <div class="lg-v num" id="lgYearAfter">0원</div>
-          <div class="lg-m" id="lgYearSub">기록 0건</div>
-        </div>
-        <div class="lg-sum-cell">
-          <div class="lg-k">이번 달 실수령</div>
-          <div class="lg-v num" id="lgMonthAfter">0원</div>
-          <div class="lg-m" id="lgMonthSub">—</div>
-        </div>
-      </div>
-
-      <div class="lg-cmp" id="lgCompare">
-        <span class="lg-cmp-item" id="lgCmpPrev">전월 대비 —</span>
-        <span class="lg-cmp-item" id="lgCmpPrevYear">전년 동월 대비 —</span>
-      </div>
-
-      <div class="lg-acct">
-        <div class="lg-acct-bar" aria-hidden="true"><span class="lg-acct-gen" id="lgAcctGenBar"></span><span class="lg-acct-tf" id="lgAcctTfBar"></span></div>
-        <div class="lg-acct-legend">
-          <span><i class="dot gen"></i>일반 <b class="num" id="lgAcctGen">0%</b> <em class="num" id="lgAcctGenAmt"></em></span>
-          <span><i class="dot tf"></i>절세 <b class="num" id="lgAcctTf">0%</b> <em class="num" id="lgAcctTfAmt"></em></span>
-        </div>
-      </div>
-
-      <div class="lg-chart-wrap">
-        <canvas id="lgChart" height="168" role="img" aria-label="올해 월별 실수령 배당 막대 그래프"></canvas>
-      </div>
-
-      <!-- 빈 상태 -->
-      <div class="lg-empty" id="lgEmpty" hidden>
-        <p>아직 배당 기록이 없어요. 받은 배당을 한 줄씩 적어 두면 올해 누적·월별 흐름·한도 사용률이 자동으로 쌓여요.</p>
-        <button type="button" class="link-btn" id="lgDemoBtn">예시 데이터로 미리 체험해 보기 →</button>
-      </div>
-
-      <!-- 기록 추가·수정 폼 -->
-      <details class="lg-form-wrap" id="lgFormWrap" open>
-        <summary id="lgFormSummary">＋ 배당 기록 추가</summary>
+    <!-- ① 배당 기록 추가 — v37-1: 기록장 탭 첫 화면에 입력 폼이 바로 보이도록 맨 위 배치 -->
+    <section class="card ledger-add" id="ledgerAddCard" aria-label="배당 기록 추가">
+      <details class="lg-form-wrap lg-form-first" id="lgFormWrap" open>
+        <summary class="lg-form-head">
+          <span class="lg-form-title" id="lgFormSummary">📝 배당 기록 추가</span>
+          <span class="type-pill" id="ledgerCountPill">0건</span>
+        </summary>
         <form id="lgForm" class="lg-form" novalidate>
           <div class="lg-row2">
             <div class="field">
@@ -1226,6 +1159,51 @@
           </div>
         </form>
       </details>
+    </section>
+
+    <!-- ② 배당 기록 현황 · 월별 그래프 · 기록 목록 -->
+    <section class="card ledger-stats" id="ledgerStatsCard" aria-label="배당 기록장">
+      <h2 class="card-title">
+        <span>📊 배당 기록 현황</span>
+        <span class="cs-sub">올해 누적 · 월별 흐름</span>
+      </h2>
+
+      <div class="lg-sum">
+        <div class="lg-sum-cell">
+          <div class="lg-k">올해 누적 실수령</div>
+          <div class="lg-v num" id="lgYearAfter">0원</div>
+          <div class="lg-m" id="lgYearSub">기록 0건</div>
+        </div>
+        <div class="lg-sum-cell">
+          <div class="lg-k">이번 달 실수령</div>
+          <div class="lg-v num" id="lgMonthAfter">0원</div>
+          <div class="lg-m" id="lgMonthSub">—</div>
+        </div>
+      </div>
+
+      <div class="lg-cmp" id="lgCompare">
+        <span class="lg-cmp-item" id="lgCmpPrev">전월 대비 —</span>
+        <span class="lg-cmp-item" id="lgCmpPrevYear">전년 동월 대비 —</span>
+      </div>
+
+      <div class="lg-acct">
+        <div class="lg-acct-bar" aria-hidden="true"><span class="lg-acct-gen" id="lgAcctGenBar"></span><span class="lg-acct-tf" id="lgAcctTfBar"></span></div>
+        <div class="lg-acct-legend">
+          <span><i class="dot gen"></i>일반 <b class="num" id="lgAcctGen">0%</b> <em class="num" id="lgAcctGenAmt"></em></span>
+          <span><i class="dot tf"></i>절세 <b class="num" id="lgAcctTf">0%</b> <em class="num" id="lgAcctTfAmt"></em></span>
+        </div>
+      </div>
+
+      <div class="lg-chart-wrap">
+        <canvas id="lgChart" height="168" role="img" aria-label="올해 월별 실수령 배당 막대 그래프"></canvas>
+      </div>
+
+      <!-- 빈 상태 -->
+      <div class="lg-empty" id="lgEmpty" hidden>
+        <p>아직 배당 기록이 없어요. 받은 배당을 한 줄씩 적어 두면 올해 누적·월별 흐름·한도 사용률이 자동으로 쌓여요.</p>
+        <button type="button" class="link-btn" id="lgDemoBtn">예시 데이터로 미리 체험해 보기 →</button>
+      </div>
+
 
       <!-- 기록 목록 -->
       <div class="lg-list-head">
@@ -1249,6 +1227,44 @@
       </div>
       <div class="backup-msg" id="lgBackupMsg" role="status"></div>
       <p class="device-note">🔒 기록은 이 기기 브라우저(localStorage · rl_dividend_log_v1)에만 저장돼요. USD 기록은 적용 환율로 원화 환산해 집계합니다.</p>
+    </section>
+
+    <!-- ③ 연간 실수령 한도 트래커 (일반계좌 배당만 반영 · 기록 없으면 포트폴리오 예상치 기준) -->
+    <section class="card" aria-label="연간 실수령 한도 트래커">
+      <h2 class="card-title">
+        <span>연간 실수령 한도 트래커</span>
+        <span class="seg-mini" role="group" aria-label="가입 유형 선택">
+          <button type="button" data-insured="employee" aria-pressed="true">직장가입자</button>
+          <button type="button" data-insured="regional" aria-pressed="false">지역가입자</button>
+        </span>
+      </h2>
+
+      <div class="lt-box" id="ledgerLimitBox">
+        <div class="lt-top">
+          <span class="lt-title" id="ledgerLimitTitle">금융소득 종합과세 2,000만 원 문턱</span>
+          <span class="lt-pct num" id="ledgerLimitPct">0.0%</span>
+        </div>
+        <div class="lt-basis-row">
+          <span class="basis-pill is-actual" id="ledgerLimitBasis">실수령 기준</span>
+          <span class="lt-basis-note" id="ledgerLimitBasisNote" hidden></span>
+        </div>
+        <div class="bar-track" aria-hidden="true"><div class="limit-fill" id="ledgerLimitFill"></div></div>
+        <div class="lt-sub" id="ledgerLimitSub">남은 안전 한도 —</div>
+        <div class="lt-detail" id="ledgerLimitDetail"></div>
+        <p class="lt-note"><strong>일반계좌 배당만 합산</strong> · ISA·연금저축·IRP는 분리과세·과세이연이라 제외</p>
+
+        <div class="lt-other">
+          <label for="otherIncomeInput">올해 기타 금융소득 직접 추가</label>
+          <div class="input-row">
+            <input id="otherIncomeInput" type="number" min="0" step="10000" inputmode="numeric" placeholder="0" />
+            <span class="unit">원</span>
+          </div>
+          <p class="hint">예: 예금 이자, 기록하기 전에 이미 받은 배당. 입력하면 바로 한도에 더해져요.</p>
+        </div>
+
+        <div class="dc-warn" id="ledgerLimitWarn" role="status" hidden></div>
+        <div class="dc-forecast" id="ledgerLimitForecast" role="status" hidden></div>
+      </div>
     </section>
   </div>
 
@@ -3491,7 +3507,7 @@
     if (els.lgDate) els.lgDate.value = todayIso();
     ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
     syncLedgerFormChips();
-    if (els.lgFormSummary) els.lgFormSummary.textContent = "＋ 배당 기록 추가";
+    if (els.lgFormSummary) els.lgFormSummary.textContent = "📝 배당 기록 추가";
     if (els.lgSaveBtn) els.lgSaveBtn.textContent = "기록 저장";
     if (els.lgCancelBtn) els.lgCancelBtn.hidden = true;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
@@ -3710,6 +3726,8 @@
   /* ---------- 세그먼트 탭 전환 ---------- */
   function setTab(tab, opts) {
     var isLedger = tab === "ledger";
+    /* v37-1: 기록장 탭이 활성일 때는 상단 제목·요약 카드를 숨겨 입력 폼이 첫 화면에 바로 보이게 */
+    if (document.body) document.body.classList.toggle("rl-ledger-tab", isLedger);
     if (els.tabHoldings) els.tabHoldings.setAttribute("aria-selected", isLedger ? "false" : "true");
     if (els.tabLedger) els.tabLedger.setAttribute("aria-selected", isLedger ? "true" : "false");
     if (els.panelHoldings) els.panelHoldings.hidden = isLedger;
