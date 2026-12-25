@@ -433,6 +433,11 @@
   }
   .news-txt b { font-weight: 800; color: var(--accent-ink); }
   .news-arrow { flex: 0 0 auto; color: var(--accent-ink); font-weight: 800; }
+  /* v36: 390px에서도 소식 띠가 여유 있게 1줄에 들어가도록 살짝 조밀하게 */
+  @media (max-width: 420px) {
+    .news-strip { gap: 6px; }
+    .news-txt { font-size: 11px; letter-spacing: -0.025em; }
+  }
 
   /* v35: 공지·업데이트 / 네이버 카페 2칸 카드 (푸터 바로 위) */
   .rl-info { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 12px; }
@@ -656,7 +661,7 @@
     <!-- v35: NEW 업데이트 소식 띠 (누르면 하단 공지·업데이트로 이동) -->
     <a class="news-strip" id="rlNewsStrip" href="#rl-updates" aria-label="최신 업데이트 소식 — 공지·업데이트로 이동">
       <span class="news-badge" aria-hidden="true">NEW</span>
-      <span class="news-txt"><b>v35</b> · 공지/카페 안내 추가 · 파이어 수익률 라벨 개선</span>
+      <span class="news-txt"><b>v36</b> · 전체 업데이트 직행 · 메뉴 카페 질문/요청 추가</span>
       <span class="news-arrow" aria-hidden="true">→</span>
     </a>
     <div class="hero-cta">
@@ -924,6 +929,11 @@
       </div>
       <ul class="rl-upd-list">
         <li>
+          <span class="rl-upd-ver">v36</span>
+          <span class="rl-upd-text">전체 업데이트 직행 · 메뉴 카페 안내</span>
+          <span class="rl-upd-date">2026-12-25</span>
+        </li>
+        <li>
           <span class="rl-upd-ver">v35</span>
           <span class="rl-upd-text">공지 · 카페 섹션 추가</span>
           <span class="rl-upd-date">2026-12-25</span>
@@ -931,11 +941,6 @@
         <li>
           <span class="rl-upd-ver">v34</span>
           <span class="rl-upd-text">파이어 실질수익률 라벨 수정</span>
-          <span class="rl-upd-date">2026-12-25</span>
-        </li>
-        <li>
-          <span class="rl-upd-ver">v32</span>
-          <span class="rl-upd-text">첫 방문 온보딩 · 한도 트래커 연말 예고</span>
           <span class="rl-upd-date">2026-12-25</span>
         </li>
       </ul>
