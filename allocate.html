@@ -32,8 +32,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=28" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=28" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=29" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=29" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -597,6 +597,47 @@
   .rb-total { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
   .rb-fine { margin: 6px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
   .res-assume { margin: 8px 0 10px; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+  /* v29: 리밸런싱 후 계좌별 총 비중 (A박스 아래 요약 블록 · 상세 카드 1줄) */
+  .rb-ratio { margin-top: 8px; padding: 11px 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .rb-ratio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 8px; flex-wrap: wrap; }
+  .rb-ratio-title { font-size: 12.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+  .rb-ratio-total { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rb-ratio-total strong { color: var(--ink); font-weight: 800; }
+  .rb-ratio-sub { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .rb-ratio-sub.emph { color: var(--accent-ink); }
+  .rb-ratio-bar {
+    display: flex; width: 100%; height: 14px; margin: 8px 0 9px;
+    border-radius: 999px; overflow: hidden; background: var(--soft); border: 1px solid var(--line);
+  }
+  .rr-seg { display: block; height: 100%; min-width: 0; }
+  .rr-seg.rr-general, .rr-dot.rr-general { background: var(--muted); }
+  .rr-seg.rr-isa, .rr-dot.rr-isa { background: var(--accent); }
+  .rr-seg.rr-pension, .rr-dot.rr-pension { background: var(--good); }
+  .rr-seg.rr-irp, .rr-dot.rr-irp { background: var(--warn); }
+  .rb-ratio-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .rr-row { display: flex; align-items: flex-start; gap: 6px; min-width: 0; }
+  .rr-dot { flex: 0 0 auto; width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; }
+  .rr-main { flex: 1 1 auto; min-width: 0; }
+  .rr-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .rr-name { font-size: 12px; font-weight: 800; color: var(--ink); }
+  .rr-pct { font-size: 12px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rr-eq { font-size: 11.5px; color: var(--muted); line-height: 1.5; font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .rr-eq strong { color: var(--ink); font-weight: 800; }
+  .rr-row.rr-zero .rr-name, .rr-row.rr-zero .rr-pct, .rr-row.rr-zero .rr-eq strong { color: var(--muted); }
+  .rb-ratio-note { margin: 7px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .g-rb-total {
+    margin: 0 0 5px; font-size: 11.5px; font-weight: 700; color: var(--accent-ink);
+    line-height: 1.5; font-variant-numeric: tabular-nums; word-break: keep-all;
+  }
+  .g-rb-total strong { color: var(--ink); font-weight: 800; }
+  .g-rb-total .g-rb-tag {
+    display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--line);
+    font-size: 10px; font-weight: 800; color: var(--muted); white-space: nowrap;
+  }
+  .g-rb-total .g-rb-scope { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .g-step.g-gen .g-rb-total { color: var(--ink); }
 
   /* v22: 항목별 절세 내역 */
   .sb-box { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--bg); }
@@ -2450,6 +2491,112 @@
       "<li><code>SPYI · JEPI · JEPQ 등</code> → 국내 상장 커버드콜·고배당 ETF 예시</li>";
   }
 
+  /* ---------- v29: 리밸런싱 후 계좌별 총 비중 ---------- */
+  // 최종 금액(만 원) 4개 → 0.1% 단위 정수(합계 1000)로 나눠 합이 정확히 100.0%가 되게 한다(최대잔여법).
+  function splitPctTenths(vals, total) {
+    var out = [0, 0, 0, 0];
+    if (!(total > 0)) return out;
+    var raw = [], fl = [], sum = 0, i;
+    for (i = 0; i < 4; i++) {
+      var x = (vals[i] / total) * 1000;
+      raw.push(x); fl.push(Math.floor(x)); sum += fl[i];
+    }
+    var left = 1000 - sum;
+    if (left > 0) {
+      var order = [0, 1, 2, 3].sort(function (a, b) {
+        var fa = raw[a] - fl[a], fb = raw[b] - fl[b];
+        return (fb - fa) || (a - b);
+      });
+      for (i = 0; i < left; i++) fl[order[i % 4]]++;
+    }
+    return fl;
+  }
+  function manStr(n) { return (Math.round(Number(n) || 0)).toLocaleString("ko-KR"); }
+  // 기존 보유분(일반계좌 init + 연동된 절세계좌 보유분 tfByAcct)을 리밸런싱한 직후의 계좌별 총액·비중 모델 (단위: 만 원)
+  function getRebalRatio(r, initR) {
+    var gMan = Math.max(0, Math.round(((r && r.input ? r.input.T : 0) || 0) / 10000));
+    var tf = { isa: 0, pension: 0, irp: 0 };
+    if (pfTaxFreeInfo && pfTaxFreeInfo.byAcct) {
+      var ba = pfTaxFreeInfo.byAcct;
+      tf.isa = Math.max(0, Math.round(((ba.isa && ba.isa.value) || 0) / 10000));
+      tf.pension = Math.max(0, Math.round(((ba.pension && ba.pension.value) || 0) / 10000));
+      tf.irp = Math.max(0, Math.round(((ba.irp && ba.irp.value) || 0) / 10000));
+    }
+    var add = {
+      isa: Math.max(0, Math.round(sum4(initR.alloc.isa) / 10000)),
+      pension: Math.max(0, Math.round(sum4(initR.alloc.pension) / 10000)),
+      irp: Math.max(0, Math.round(sum4(initR.alloc.irp) / 10000))
+    };
+    var moveMan = add.isa + add.pension + add.irp;
+    if (moveMan > gMan) {
+      // 만 원 반올림 합이 기존 일반계좌 금액을 넘는 예외 보정(합계 불변식 유지)
+      var over = moveMan - gMan;
+      var keys = ["isa", "pension", "irp"].sort(function (a, b) { return add[b] - add[a]; });
+      for (var ki = 0; ki < keys.length && over > 0; ki++) {
+        var cut = Math.min(add[keys[ki]], over);
+        add[keys[ki]] -= cut; over -= cut;
+      }
+      moveMan = add.isa + add.pension + add.irp;
+    }
+    var stayMan = gMan - moveMan;
+    var finals = [stayMan, tf.isa + add.isa, tf.pension + add.pension, tf.irp + add.irp];
+    var grandTotal = finals[0] + finals[1] + finals[2] + finals[3];
+    var tenths = splitPctTenths(finals, grandTotal);
+    return {
+      gMan: gMan, tf: tf, tfTotal: tf.isa + tf.pension + tf.irp,
+      add: add, moveMan: moveMan, stayMan: stayMan,
+      finals: finals, grandTotal: grandTotal, tenths: tenths,
+      pct: [(tenths[0] / 10).toFixed(1), (tenths[1] / 10).toFixed(1), (tenths[2] / 10).toFixed(1), (tenths[3] / 10).toFixed(1)],
+      hasTf: (tf.isa + tf.pension + tf.irp) > 0,
+      hasAny: grandTotal > 0
+    };
+  }
+  // A박스 바로 아래 '리밸런싱 후 계좌별 총 비중' 요약 블록
+  function buildRatioHtml(r, initR, mm, view) {
+    var R = getRebalRatio(r, initR);
+    if (!R.hasAny) return "";
+    var rows = [
+      { cls: "general", name: "일반계좌" },
+      { cls: "isa", name: "중개형 ISA" },
+      { cls: "pension", name: "연금저축" },
+      { cls: "irp", name: "IRP" }
+    ];
+    var segs = "", list = "", aria = [];
+    for (var i = 0; i < 4; i++) {
+      var pct = R.pct[i], v = R.finals[i];
+      if (R.tenths[i] > 0) {
+        segs += '<span class="rr-seg rr-' + rows[i].cls + '" style="width:' + pct + '%"></span>';
+      }
+      aria.push(rows[i].name + " " + pct + "%");
+      var eq;
+      if (i === 0) {
+        if (R.moveMan > 0) eq = "기존 " + manStr(R.gMan) + "만 − 이동 " + manStr(R.moveMan) + "만 = 총 <strong>" + manStr(v) + "만</strong>";
+        else eq = "유지 <strong>" + manStr(v) + "만</strong>";
+      } else {
+        eq = "기존 " + manStr(R.tf[rows[i].cls]) + "만 + 이동 " + manStr(R.add[rows[i].cls]) + "만 = 총 <strong>" + manStr(v) + "만</strong>";
+      }
+      list += '<li class="rr-row' + (R.tenths[i] <= 0 ? " rr-zero" : "") + '">' +
+        '<span class="rr-dot rr-' + rows[i].cls + '" aria-hidden="true"></span>' +
+        '<div class="rr-main">' +
+          '<div class="rr-top"><span class="rr-name">' + rows[i].name + '</span><span class="rr-pct">' + pct + '%</span></div>' +
+          '<div class="rr-eq">' + eq + '</div>' +
+        '</div></li>';
+    }
+    var subTxt = "리밸런싱 직후(기존 보유분 이동) 기준";
+    if (mm > 0) subTxt += " · 월 적립 제외";
+    var subCls = "rb-ratio-sub" + (mm > 0 && view === "cum" ? " emph" : "");
+    var note = "※ A. 기존 보유분 리밸런싱만 반영한 직후 금액이에요.";
+    if (mm > 0) note += view === "cum" ? " 지금 보시는 " + r.input.N + "년 누적 합계·월 적립(B)과는 별개예요." : " 월 적립(B)은 따로 계산돼요.";
+    return '<div class="rb-ratio" id="rebalRatioBox" aria-label="리밸런싱 후 계좌별 총 비중">' +
+      '<div class="rb-ratio-head"><span class="rb-ratio-title">📊 리밸런싱 후 계좌별 총 비중</span>' +
+      '<span class="rb-ratio-total">총 <strong>' + manStr(R.grandTotal) + '만 원</strong> · 100.0%</span></div>' +
+      '<div class="' + subCls + '" id="rebalRatioSub">' + subTxt + '</div>' +
+      '<div class="rb-ratio-bar" id="rebalRatioBar" role="img" aria-label="' + aria.join(", ") + '">' + segs + '</div>' +
+      '<ul class="rb-ratio-list" id="rebalRatioList">' + list + '</ul>' +
+      '<p class="rb-ratio-note" id="rebalRatioNote">' + note + '</p>' +
+      '</div>';
+  }
+
   /* ---------- v26: 실전 리밸런싱 & 월 적립 플랜 (④ 가이드 최상단 2단 박스) ---------- */
   function buildPlanHtml(r) {
     if (!guideBody) return "";
@@ -2623,6 +2770,9 @@
       "<div class=\"rb-head\"><span class=\"rb-tag\">A</span><strong class=\"rb-title\">기존 보유분 리밸런싱</strong><span class=\"rb-meta\">" + (tfActive ? "일반계좌 " : "기존 ") + fmtManNum(r.input.T) + "만 원 기준</span></div>" +
       aHtml + "</div>";
 
+    // ─ v29: A박스 바로 아래 '리밸런싱 후 계좌별 총 비중' 요약 블록 ─
+    html += buildRatioHtml(r, initR, mm, (mm > 0 && state.guideView === "cum") ? "cum" : "year1");
+
     // ─ B. 앞으로의 월 적립 (새로 넣는 돈만, mm > 0일 때만) ─
     if (mm > 0) {
       var y1 = r.yearly[0];
@@ -2768,6 +2918,13 @@
 
     var planHtml = buildPlanHtml(r);
 
+    // v29: 리밸런싱 후 계좌별 총 비중 모델 (상세 카드 1줄 요약용 · 기존 보유분 이동 기준)
+    var st0r = {};
+    for (var skr in state) st0r[skr] = state[skr];
+    st0r.monthlyMan = 0;
+    var initRR = computeResult(st0r, { substitute: !!state.subst });
+    var ratio = getRebalRatio(r, initRR);
+
     // v27: 보유 종목이 전부 절세계좌 + 일반계좌 0원 + 월 적립 0원 → 리밸런싱할 금액이 없음
     if (pfTaxFreeInfo && !(r.input.T > 0) && !(mm > 0)) {
       guideBody.innerHTML = planHtml + "<p class=\"guide-intro\">리밸런싱할 <strong>일반계좌 보유분</strong>도, 월 적립금도 없어요. 보유 종목이 모두 절세계좌에 있으니 그대로 두고, <strong>월 추가 투자금</strong>을 넣으면 앞으로의 배분 순서를 보여드려요.</p>";
@@ -2851,7 +3008,17 @@
       }
 
       var otherLine = hasCum ? "<div class=\"g-amt-sub\">" + otherLabel + "<strong>" + fmtManNum(otherAmt) + "만 원</strong></div>" : "";
-      steps += "<li class=\"g-step" + (ai === 0 && amt > 0 ? " g-first" : "") + "\"><div class=\"g-head\"><span class=\"g-rank\">" + def.badge + "</span><strong class=\"g-acct\">" + def.name + "</strong><span class=\"g-amt\">" + (amt > 0 ? fmtManNum(amt) + "만 원" : "0원") + "</span></div>" + otherLine + bodyHtml + "</li>";
+      // v29: 카드 1줄 요약 — 리밸런싱 후 이 계좌의 총액·최종 비중 (기존 보유분 이동 기준)
+      var rbLine = "";
+      if (ratio.hasAny) {
+        var ri = ai + 1; // 0=general, 1=isa, 2=pension, 3=irp
+        var eqTxt = ratio.hasTf
+          ? "기존 " + manStr(ratio.tf[def.key]) + "만 + 이동 " + manStr(ratio.add[def.key]) + "만 = 총 <strong>" + manStr(ratio.finals[ri]) + "만</strong> (" + ratio.pct[ri] + "%)"
+          : "최종 비중 <strong>" + ratio.pct[ri] + "%</strong>";
+        rbLine = "<div class=\"g-rb-total\">" + (mm > 0 ? "<span class=\"g-rb-tag\">리밸런싱 직후</span> " : "") + eqTxt +
+          (mm > 0 && view === "cum" ? " <span class=\"g-rb-scope\">(월 적립 제외)</span>" : "") + "</div>";
+      }
+      steps += "<li class=\"g-step" + (ai === 0 && amt > 0 ? " g-first" : "") + "\"><div class=\"g-head\"><span class=\"g-rank\">" + def.badge + "</span><strong class=\"g-acct\">" + def.name + "</strong><span class=\"g-amt\">" + (amt > 0 ? fmtManNum(amt) + "만 원" : "0원") + "</span></div>" + rbLine + otherLine + bodyHtml + "</li>";
     }
 
     // 나머지 · 일반계좌
@@ -2878,7 +3045,21 @@
       if (gAl[0] > 0.5) gBody += "<span class=\"g-sub\">⚠️ 국내 상장 해외 ETF " + fmtManNum(gAl[0]) + "만 원은 일반계좌에 남았어요 — 매매차익까지 15.4%·종합과세 대상이라 미국 직투 전환을 고려해 보세요.</span>";
       if (gAl[1] <= 0 && gAl[0] <= 0.5) gBody += "<span class=\"g-sub\">일반계좌 적용 세율: 국내 15.4% · 미국 15% / 금융소득 2,000만 원 초과 시 종합과세·건보료</span>";
       var gOtherLine = hasCum ? "<div class=\"g-amt-sub\">" + otherLabel + "<strong>" + fmtManNum(gOtherAmt) + "만 원</strong></div>" : "";
-      steps += "<li class=\"g-step g-gen\"><div class=\"g-head\"><span class=\"g-rank\">나머지</span><strong class=\"g-acct\">일반계좌</strong><span class=\"g-amt\">" + fmtManNum(gAmt) + "만 원</span></div>" + gOtherLine + gBody + "</li>";
+      // v29: 일반계좌 카드 1줄 요약 — 리밸런싱 후 총액·최종 비중
+      var gRbLine = "";
+      if (ratio.hasAny) {
+        var gEq;
+        if (ratio.hasTf) {
+          gEq = ratio.moveMan > 0
+            ? "기존 " + manStr(ratio.gMan) + "만 − 이동 " + manStr(ratio.moveMan) + "만 = 총 <strong>" + manStr(ratio.finals[0]) + "만</strong> (" + ratio.pct[0] + "%)"
+            : "유지 <strong>" + manStr(ratio.finals[0]) + "만</strong> (" + ratio.pct[0] + "%)";
+        } else {
+          gEq = "최종 비중 <strong>" + ratio.pct[0] + "%</strong>";
+        }
+        gRbLine = "<div class=\"g-rb-total\">" + (mm > 0 ? "<span class=\"g-rb-tag\">리밸런싱 직후</span> " : "") + gEq +
+          (mm > 0 && view === "cum" ? " <span class=\"g-rb-scope\">(월 적립 제외)</span>" : "") + "</div>";
+      }
+      steps += "<li class=\"g-step g-gen\"><div class=\"g-head\"><span class=\"g-rank\">나머지</span><strong class=\"g-acct\">일반계좌</strong><span class=\"g-amt\">" + fmtManNum(gAmt) + "만 원</span></div>" + gRbLine + gOtherLine + gBody + "</li>";
     }
 
     html += "<ol class=\"g-steps\">" + steps + "</ol>";
@@ -3261,9 +3442,9 @@
   else window.addEventListener("load", scrollActiveTab);
 })();
 </script>
-<script src="./range-guard.js?v=28"></script>
-<script src="./pwa-banner.js?v=28" defer></script>
-<script src="./nav-drawer.js?v=28" defer></script>
+<script src="./range-guard.js?v=29"></script>
+<script src="./pwa-banner.js?v=29" defer></script>
+<script src="./nav-drawer.js?v=29" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
