@@ -1370,12 +1370,6 @@
     var m = d.getUTCMonth();
     return (m >= 0 && m <= 11) ? m : 0;
   }
-  function distributeEvenDiv(totalInt) {
-    var base = Math.floor(totalInt / 12), rem = totalInt - base * 12, arr = [];
-    for (var m = 0; m < 12; m++) arr.push(base + (m < rem ? 1 : 0));
-    return arr;
-  }
-
   function computeDivNow() {
     var fx = divNowPfFx || fxState.rate || DEFAULT_FX;
     var months = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
@@ -1387,19 +1381,16 @@
       if (c.status !== "done" || (c.currency !== "USD" && c.currency !== "KRW")) { failed++; continue; }
       done++;
       if (!(it.shares > 0)) continue;
-      var ev = c.events, n = ev.length, dps = 0;
-      for (var j = 0; j < n; j++) dps += ev[j].amount;
+      var ev = c.events, n = ev.length;
       var rate = (c.currency === "USD") ? fx : 1;
       var taxRate = (c.currency === "KRW") ? TAX_RATE_KRW : TAX_RATE_USD;
-      var arr;
-      if (n >= 10 && n <= 13) {
-        arr = distributeEvenDiv(Math.round(dps * it.shares * rate * (1 - taxRate)));
-      } else {
-        arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-        for (var k = 0; k < n; k++) {
-          arr[utcMonthOf(ev[k].t)] += Math.round(ev[k].amount * it.shares * rate * (1 - taxRate));
-        }
+      /* v44-3: 월배당도 12개월 균등 분배하지 않고, 최근 1년 실제 배당 이벤트(ev)를 지급월(UTC)별로 그대로 합산 (calendar.html과 같은 식) */
+      var grossByMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      for (var k = 0; k < n; k++) {
+        grossByMonth[utcMonthOf(ev[k].t)] += ev[k].amount * it.shares * rate;
       }
+      var arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      for (var gm = 0; gm < 12; gm++) arr[gm] = Math.round(grossByMonth[gm] * (1 - taxRate));
       for (var m = 0; m < 12; m++) months[m] += arr[m];
     }
     var annualAfter = 0;
