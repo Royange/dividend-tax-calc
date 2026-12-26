@@ -1109,7 +1109,8 @@
         <p><strong>가정 &amp; 부과 기준 주의:</strong> 연봉 &gt; 0이면 직장가입자, 0이면 지역가입자로 가정합니다. 직장가입자의 2,000만 원 기준에는 금융소득 외 <strong>사업·기타소득 등 다른 보수 외 소득도 포함</strong>됩니다. 연봉 0원이라도 피부양자·임의계속가입자일 수 있으며, 피부양자 자격 상실 시 재산보험료까지 새로 생길 수 있습니다. 지역가입자는 1,000만 원 초과 시 전액 합산되는 문턱 구조입니다.</p>
         <p><strong>종합소득세·배당세액공제:</strong> 6~45% 8단계 누진세율표(소득세법 제55조), 지방소득세 10% 포함, 근로소득공제표(제47조, 한도 2,000만 원). <strong>국내 일반배당</strong>은 법인세가 과세된 이익에서 받은 국내 법인 배당을 뜻하며(리츠·펀드·ETF 분배금·감액배당 제외), 2026년 지급분 가산율 <strong>10%</strong> 및 배당세액공제 min(가산액, A안−B안)을 반영했습니다. <strong>2027년 지급분은 가산율 11%라 이 계산기를 그대로 쓸 수 없습니다.</strong></p>
         <p><strong>미국 배당(국내 증권사 수령) · 외국납부세액공제:</strong> 한미 조세조약상 미국에서 <strong>15%</strong>를 먼저 원천징수하고, 국내 원천징수는 소득세 14%에서 외국세액을 뺀 차액만(소득세법 제129조 제4항) → 미국 배당은 국내 원천징수·지방소득세 0원입니다. 금융소득 2,000만 원 초과 종합과세에서는 <strong>외국납부세액공제(제57조) = min(미국에서 낸 15%, 종합소득 산출세액 × 국외원천소득 ÷ 종합소득금액)</strong>을 반영하고, 개인지방소득세는 국세 공제액의 10%를 별도로 공제합니다(지방세특례제한법 제97조). 한도를 넘는 외국세액은 10년 이월되며 이 계산기는 이월분을 반영하지 않습니다. 비교과세가 적용되는 해의 한도 기준 ‘산출세액’은 신고서 산출세액(비교과세 큰 금액)으로 계산했으며, 이 경우를 직접 다룬 국세청 해석은 없어 신고 전 홈택스·세무서 확인을 권합니다. 미국·국내 배당 구분은 <strong>내 포트폴리오 자동 연동</strong> 시에만 적용됩니다(직접 입력은 국내 15.4% 기준).</p>
-        <p><strong>별도 예외(미반영):</strong> <strong>해외 직접배당</strong>(해외 증권사·해외 은행 계좌: 국내 원천징수가 없어 2,000만 원 이하라도 종합과세 대상), 2026년 신설 고배당기업 분리과세(선택 신청 — <strong>고배당 분리과세를 선택해도 건보료에서 제외된다고 보지 마세요</strong>), 국내 상장 해외 ETF 외국납부세액 반영, ISA·연금계좌 비과세/분리과세(2,000만 원 합산 제외), 근로소득세액공제 등 연말정산 개별 공제는 제외된 간편 추정치입니다.</p>
+        <p><strong>근로소득세액공제(소득세법 제59조):</strong> 연봉이 있고 금융소득 2,000만 원을 넘어 종합과세되는 해에는 <strong>근로소득분 산출세액의 55%(130만 원 초과분은 71.5만 원 + 초과분 30%)</strong>를 공제하며, 총급여에 따라 한도가 있습니다(3,300만 원 이하 74만 원 · 3,300만~7,000만 원 74만 원 − (총급여 − 3,300만) × 0.008, 최소 66만 · 7,000만~1.2억 원 66만 원 − (총급여 − 7,000만) × 0.5, 최소 50만 · 1.2억 원 초과 50만 원 − (총급여 − 1.2억) × 0.5, 최소 20만). 종합합산 시에는 <strong>근로소득분 산출세액 = 산출세액 × 근로소득금액 ÷ (근로소득금액 + 금융소득)</strong>에 같은 공제율·한도를 적용하고, 연말정산에서 이미 반영된 단독 공제와의 차이만큼 추가 종합소득세를 줄입니다. 2,000만 원 이하(원천징수 과세 종결)·연봉 0원은 적용되지 않습니다.</p>
+        <p><strong>별도 예외(미반영):</strong> <strong>해외 직접배당</strong>(해외 증권사·해외 은행 계좌: 국내 원천징수가 없어 2,000만 원 이하라도 종합과세 대상), 2026년 신설 고배당기업 분리과세(선택 신청 — <strong>고배당 분리과세를 선택해도 건보료에서 제외된다고 보지 마세요</strong>), 국내 상장 해외 ETF 외국납부세액 반영, ISA·연금계좌 비과세/분리과세(2,000만 원 합산 제외), 자녀·연금계좌·특별세액공제 등 그 외 연말정산 세액공제·세액감면은 제외된 간편 추정치입니다.</p>
       </div>
     </details>
   </section>
@@ -1228,6 +1229,55 @@
     return Math.round(taxBase * row.rate - row.ded);
   }
 
+  /* ================================================================
+   * v44-5: 근로소득세액공제(소득세법 제59조) — 2026년 기준
+   *  · 공제액: 근로소득분 산출세액 130만 원 이하 55% / 130만 원 초과 71.5만 원 + (초과분 × 30%)
+   *  · 한도(총급여액): 3,300만 원 이하 74만 원 / 3,300만 초과~7,000만 이하 74만 원 − (총급여 − 3,300만) × 8/1000 (최소 66만)
+   *                    / 7,000만 초과~1.2억 이하 66만 원 − (총급여 − 7,000만) × 1/2 (최소 50만)
+   *                    / 1.2억 초과 50만 원 − (총급여 − 1.2억) × 1/2 (최소 20만)
+   *  · 단독: 연말정산에서 받는 공제 salCredit → 급여에서 이미 반영된 기납부 국세 = earnedTax − salCredit
+   *  · 종합합산: 근로소득분 산출세액 = 산출세액 × 근로소득금액 ÷ (근로소득금액 + 금융소득) → combCredit
+   *  · 추가 국세 = max(0, 산출세액 − 배당세액공제 − 외국납부세액공제 − combCredit − (earnedTax − salCredit))
+   *  · 개인지방소득세 10%도 같은 공제 비율(국세 공제액의 10% 별도 공제) → ×1.1
+   *  · 2,000만 원 이하(원천징수 과세 종결)·연봉 0원은 기존 그대로(추가 종소세 0원)
+   * ================================================================ */
+  function calcEarnedTaxCredit(earnedTaxPortion, salary) {
+    if (!(earnedTaxPortion > 0) || !(salary > 0)) return 0;
+    var credit = earnedTaxPortion <= 1300000
+      ? earnedTaxPortion * 0.55
+      : 715000 + (earnedTaxPortion - 1300000) * 0.30;
+    var cap;
+    if (salary <= 33000000) cap = 740000;
+    else if (salary <= 70000000) cap = Math.max(660000, 740000 - (salary - 33000000) * 0.008);
+    else if (salary <= 120000000) cap = Math.max(500000, 660000 - (salary - 70000000) * 0.5);
+    else cap = Math.max(200000, 500000 - (salary - 120000000) * 0.5);
+    return Math.min(Math.round(credit), Math.round(cap));
+  }
+  function applyEarnedTaxCredit(r, ftc, paidWht) {
+    if (!(r.salary > 0)) return;
+    var totalCalcTax = (r.grossTax != null) ? r.grossTax : Math.max(r.planA, r.planB);
+    var salCredit = calcEarnedTaxCredit(r.earnedTax, r.salary);
+    var combSalTax = (r.earned + r.div) > 0 ? totalCalcTax * (r.earned / (r.earned + r.div)) : 0;
+    var combCredit = calcEarnedTaxCredit(combSalTax, r.salary);
+    var earnedTaxPaid = r.earnedTax - salCredit;
+    r.grossTax = totalCalcTax;
+    r.salCredit = salCredit; r.combSalTax = combSalTax; r.combCredit = combCredit;
+    r.earnedTaxPaid = earnedTaxPaid;
+    r.totalNat = Math.max(0, totalCalcTax - r.divCredit - ftc - combCredit);
+    r.divTaxNat = Math.max(0, r.totalNat - earnedTaxPaid);
+    r.divTaxTotal = Math.round(r.divTaxNat * (1 + RATES.localTaxRate));
+    r.addTax = Math.max(0, r.divTaxTotal - paidWht);
+    r.earnedCreditApplied = true;
+    r.totalBurden = r.wht + r.addTax + r.nhis;
+    r.netYear = Math.max(0, r.div - r.totalBurden);
+    r.netMonth = Math.round(r.netYear / 12);
+    r.effRate = r.div > 0 ? (r.totalBurden / r.div) : 0;
+  }
+  function withEarnedCredit(r) {
+    if (r && r.salary > 0 && (r.finOver > 0 || r.grossUp > 0)) applyEarnedTaxCredit(r, 0, r.wht);
+    return r;
+  }
+
   function compute(salary, div, basicDed) {
     var earned = calcEarnedIncome(salary);
     var earnedDed = Math.max(0, salary - earned);
@@ -1302,6 +1352,8 @@
    *        · 기납부에서 빼는 것은 '국내' 원천징수(kr×15.4%)뿐 — 미국 15%는 기납부세액이 아니라 위 외국납부세액공제로 이미 반영
    *    v44-4 버그 수정: 이전에는 미국 15%를 기납부세액처럼 빼고 15.4% 기준 세액과 비교해 0.4% 차액
    *    (28,280,555원이면 113,123원)이 '추가 종합소득세'로 튀어나왔다.
+   *  v44-5: 종합과세(2,000만 원 초과 또는 국내 배당가산)이고 연봉 > 0이면 근로소득세액공제(제59조)를 반영.
+   *    국내 15.4% 등 split 경로도 withEarnedCredit()으로 같은 공제를 적용한다.
    * ================================================================ */
   function splitActiveFor(div) {
     if (!whtSplit) return false;
@@ -1311,7 +1363,7 @@
   }
   function computeWithSplit(salary, div, basicDed) {
     var r = compute(salary, div, basicDed);
-    if (!splitActiveFor(div)) return r;
+    if (!splitActiveFor(div)) return withEarnedCredit(r);
     var us = Number(whtSplit.us) || 0, kr = Number(whtSplit.kr) || 0;
     var usWht = Math.round(us * RATES.usWht);   // 미국 현지 15% 원천징수
     var krWht = Math.round(kr * RATES.whtTotal); // 국내 15.4% 원천징수
@@ -1340,6 +1392,8 @@
       r.divTaxTotal = Math.round(r.divTaxNat * (1 + RATES.localTaxRate)); // 지방세는 국세 공제액의 10% 별도 공제(지특법 제97조)
       // 기납부 차감은 국내 원천징수분만(미국 15%는 외국납부세액공제로 이미 반영)
       r.addTax = Math.max(0, r.divTaxTotal - krWht);
+      // v44-5: 외국납부세액공제까지 반영된 산출세액에서 근로소득세액공제(제59조)를 추가로 차감해 국세·추가 납부 재계산
+      applyEarnedTaxCredit(r, r.foreignCredit, krWht);
     }
     r.totalBurden = r.wht + r.addTax + r.nhis;
     r.netYear = Math.max(0, div - r.totalBurden);
@@ -1599,11 +1653,12 @@
   }
 
   function cliffEmployee(salary, ded) {
-    var n1999 = compute(salary, 19990000, ded).netYear;
-    var n2000 = compute(salary, 20000000, ded).netYear;
-    var n2001 = compute(salary, 20010000, ded).netYear;
+    /* v44-5: 2,001만 원부터는 종합과세라 근로소득세액공제(제59조)가 반영된 실수령으로 비교 */
+    var n1999 = withEarnedCredit(compute(salary, 19990000, ded)).netYear;
+    var n2000 = withEarnedCredit(compute(salary, 20000000, ded)).netYear;
+    var n2001 = withEarnedCredit(compute(salary, 20010000, ded)).netYear;
     var minOver = n2000;
-    for (var d = 20000001; d <= 20000200; d++) { var n = compute(salary, d, ded).netYear; if (n < minOver) minOver = n; }
+    for (var d = 20000001; d <= 20000200; d++) { var n = withEarnedCredit(compute(salary, d, ded)).netYear; if (n < minOver) minOver = n; }
     return { net1999: n1999, net2000: n2000, net2001: n2001, delta: n2001 - n1999, cliffDrop: Math.max(0, n2000 - minOver) };
   }
 
@@ -2893,7 +2948,8 @@
     } else if (r.isEmp && div > RATES.finThreshold) {
       var creditNote = (r.isDomestic && r.divCredit > 0) ? (" · 배당세액공제 " + fmt(r.divCredit) + " 반영") : "";
       if (r.splitWht && r.foreignPaid > 0) creditNote += " · 외국납부세액공제 " + fmt(r.foreignCredit) + " 반영(한도 " + fmt(r.foreignLimit) + ")";
-      alertMsg.textContent = "금융소득 2,000만 원 초과(종합과세·보수 외 소득 건보료 발생)" + creditNote + ". 근로 산출세액은 세액공제 반영 전 값입니다.";
+      if (r.combCredit != null) creditNote += " · 근로소득세액공제 " + fmt(r.combCredit) + " 반영(제59조)";
+      alertMsg.textContent = "금융소득 2,000만 원 초과(종합과세·보수 외 소득 건보료 발생)" + creditNote + ". 근로소득세액공제(소득세법 제59조) 반영 · 그 외 세액공제(자녀·연금 등) 미반영";
     } else if (!r.isEmp && div > RATES.finThreshold) {
       alertMsg.textContent = "금융소득 2,000만 원 초과(종합과세 + 지역가입자 건보료 대상)";
     } else if (div > 0 && div <= RATES.finThreshold) {
@@ -2918,6 +2974,11 @@
           bl += "<br>미국 원천징수 15% " + fmt(r.foreignPaid) + " → 외국납부세액공제 <strong>" + fmt(r.foreignCredit) + "</strong> (한도 " + fmt(r.foreignLimit) +
             (r.foreignCarry > 0 ? " · 한도 초과 " + fmt(r.foreignCarry) + "은 10년 이월" : "") + ")";
         }
+        if (r.combCredit != null) {
+          var ecDiff = r.combCredit - r.salCredit;
+          bl += "<br>근로소득세액공제(제59조) — 단독 연말정산 <strong>" + fmt(r.salCredit) + "</strong> → 종합합산 <strong>" + fmt(r.combCredit) + "</strong>" +
+            " (근로분 산출세액 " + fmt(r.combSalTax) + " 기준 · 차이 " + (ecDiff > 0 ? "+" : (ecDiff < 0 ? "−" : "")) + fmt(Math.abs(ecDiff)) + ")";
+        }
         basisLine.innerHTML = bl;
       } else {
         basisLine.innerHTML = "2,000만 원 이하: " + (r.splitWht ? "미국 15%·국내 15.4%" : "15.4%") + " 원천징수로 과세 종결 · 근로 과표 " + fmt(r.salaryTaxBase);
@@ -2941,12 +3002,19 @@
         : ("배당가산(Gross-up) &amp; 세액공제</strong><br>초과 국내 일반배당 없음 → <strong>0원</strong>"));
       bdSteps.push("비교과세 (국세 기준 · 소득세법 제62조)</strong><br>근로 과표 " + fmt(r.salaryTaxBase) + " · 근로 산출세액 " + fmt(r.earnedTax) + "<br>A안(종합합산): " + fmt(r.planA) + " (과표 " + fmt(r.planABase) + ")<br>B안(14% 분리+근로): " + fmt(r.planB) + "<br>→ 더 큰 <strong>" + r.appliedPlan + "안</strong> 적용 − 배당세액공제 " + fmt(r.divCredit) + " = 산출세액 <strong>" + fmt(grossTaxNat - r.divCredit) + "</strong>");
       if (isSplitCr) {
-        bdSteps.push("외국납부세액공제 (제57조 · 지방세특례제한법 제97조)</strong><br>미국 원천징수 15%: " + fmt(r.usWht) + " (국내 원천징수는 14%에서 외국세액을 뺀 차액만 → 미국분 국내 원천징수·지방세 0원, 제129조 제4항)<br>공제한도 = 산출세액 " + fmt(r.grossTax) + " × 국외원천소득 " + fmt(r.usPortion) + " ÷ 종합소득금액 " + fmt(r.grossIncome) + " = <strong>" + fmt(r.foreignLimit) + "</strong><br>공제액 min(미국 원천징수 " + fmt(r.foreignPaid) + ", 한도 " + fmt(r.foreignLimit) + ") = <strong>" + fmt(r.foreignCredit) + "</strong>" + (r.foreignCarry > 0 ? " · 한도 초과 " + fmt(r.foreignCarry) + "은 10년 이월 가능" : "") + "<br>개인지방소득세도 국세 공제액의 10% 별도 공제 → 결정 국세 = " + fmt(r.grossTax) + " − " + fmt(r.divCredit) + " − " + fmt(r.foreignCredit) + " = <strong>" + fmt(r.totalNat) + "</strong>");
-        bdSteps.push("추가 종합소득세 (지방세 10% 포함)</strong><br>지방세 포함 금융소득 몫 세액: (" + fmt(r.totalNat) + " − 근로 " + fmt(r.earnedTax) + ") × 1.1 = <strong>" + fmt(r.divTaxTotal) + "</strong><br>− 기납부 국내 원천징수(국내 15.4%) " + fmt(r.krWht) + " = 추가 납부 <strong>" + fmt(r.addTax) + "</strong><br><small>미국 원천징수 15% " + fmt(r.usWht) + "은 기납부로 빼는 게 아니라 위 외국납부세액공제로 반영했어요.</small>");
+        bdSteps.push("외국납부세액공제 (제57조 · 지방세특례제한법 제97조)</strong><br>미국 원천징수 15%: " + fmt(r.usWht) + " (국내 원천징수는 14%에서 외국세액을 뺀 차액만 → 미국분 국내 원천징수·지방세 0원, 제129조 제4항)<br>공제한도 = 산출세액 " + fmt(r.grossTax) + " × 국외원천소득 " + fmt(r.usPortion) + " ÷ 종합소득금액 " + fmt(r.grossIncome) + " = <strong>" + fmt(r.foreignLimit) + "</strong><br>공제액 min(미국 원천징수 " + fmt(r.foreignPaid) + ", 한도 " + fmt(r.foreignLimit) + ") = <strong>" + fmt(r.foreignCredit) + "</strong>" + (r.foreignCarry > 0 ? " · 한도 초과 " + fmt(r.foreignCarry) + "은 10년 이월 가능" : "") + "<br>개인지방소득세도 국세 공제액(외국납부·근로소득세액공제)의 10% 별도 공제 → 외국납부세액공제 후 국세 = " + fmt(r.grossTax) + " − " + fmt(r.divCredit) + " − " + fmt(r.foreignCredit) + " = <strong>" + fmt(Math.max(0, r.grossTax - r.divCredit - r.foreignCredit)) + "</strong>");
       } else if (r.splitWht) {
         bdSteps.push("추가 종합소득세</strong><br>금융소득 2,000만 원 이하 → 원천징수(미국 15%·국내 15.4%) " + fmt(r.wht) + "로 과세 종결 · 추가 납부 <strong>0원</strong>");
-      } else {
-        bdSteps.push("추가 종합소득세 (지방세 10% 포함)</strong><br>금융소득 총 세액: (" + fmt(r.totalNat) + " − 근로 " + fmt(r.earnedTax) + ") × 1.1 = <strong>" + fmt(r.divTaxTotal) + "</strong><br>− 기납부 원천징수(" + whtRateText(r) + ") " + fmt(r.wht) + " = 추가 납부 <strong>" + fmt(r.addTax) + "</strong>");
+      }
+      if (r.combCredit != null) {
+        var ecGap = r.combCredit - r.salCredit;
+        bdSteps.push("근로소득세액공제 (소득세법 제59조)</strong><br>단독 연말정산: 근로 산출세액 " + fmt(r.earnedTax) + " 기준 공제 <strong>" + fmt(r.salCredit) + "</strong> → 급여 기납부 국세 = " + fmt(r.earnedTax) + " − " + fmt(r.salCredit) + " = " + fmt(r.earnedTaxPaid) + "<br>종합합산 근로분 산출세액 = 산출세액 " + fmt(r.grossTax) + " × 근로소득금액 " + fmt(r.earned) + " ÷ (근로소득금액 " + fmt(r.earned) + " + 금융소득 " + fmt(r.div) + ") = <strong>" + fmt(r.combSalTax) + "</strong> → 공제 <strong>" + fmt(r.combCredit) + "</strong><br>공제 차이 " + (ecGap > 0 ? "+" : (ecGap < 0 ? "−" : "")) + fmt(Math.abs(ecGap)) + " · 세액공제 후 국세 = 산출세액 " + fmt(r.grossTax) + " − 배당세액공제 " + fmt(r.divCredit) + (isSplitCr ? " − 외국납부세액공제 " + fmt(r.foreignCredit) : "") + " − 근로소득세액공제 " + fmt(r.combCredit) + " = <strong>" + fmt(r.totalNat) + "</strong>");
+      }
+      if (isSplitCr) {
+        bdSteps.push("추가 종합소득세 (지방세 10% 포함)</strong><br>지방세 포함 금융소득 몫 세액: (" + fmt(r.totalNat) + " − 급여 기납부 국세 " + fmt(r.earnedTaxPaid != null ? r.earnedTaxPaid : r.earnedTax) + ") × 1.1 = <strong>" + fmt(r.divTaxTotal) + "</strong><br>− 기납부 국내 원천징수(국내 15.4%) " + fmt(r.krWht) + " = 추가 납부 <strong>" + fmt(r.addTax) + "</strong><br><small>미국 원천징수 15% " + fmt(r.usWht) + "은 기납부로 빼는 게 아니라 위 외국납부세액공제로 반영했어요.</small>");
+      } else if (!r.splitWht) {
+        var paidLabel = (r.earnedTaxPaid != null) ? ("급여 기납부 국세 " + fmt(r.earnedTaxPaid)) : ("근로 " + fmt(r.earnedTax));
+        bdSteps.push("추가 종합소득세 (지방세 10% 포함)</strong><br>금융소득 총 세액: (" + fmt(r.totalNat) + " − " + paidLabel + ") × 1.1 = <strong>" + fmt(r.divTaxTotal) + "</strong><br>− 기납부 원천징수(" + whtRateText(r) + ") " + fmt(r.wht) + " = 추가 납부 <strong>" + fmt(r.addTax) + "</strong>");
       }
       var nhisRule = r.isEmp
         ? ("직장가입자(2,000만 원 초과분) 부과 대상: <strong>" + fmt(r.nhisBaseAmt) + "</strong>")
@@ -2972,7 +3040,7 @@
         tr = computeWithSplit(salary, tDiv, ded);
         whtSplit = prevSplit;
       } else {
-        tr = compute(salary, tDiv, ded);
+        tr = withEarnedCredit(compute(salary, tDiv, ded));
       }
       var tMan = tDiv / 10000;
       var active = tDiv === div ? " row-active" : "";
