@@ -1370,6 +1370,44 @@
     var m = d.getUTCMonth();
     return (m >= 0 && m <= 11) ? m : 0;
   }
+  /* v44-5-2: 월배당(최근 1년 이벤트 10~13개) 빈 달 1회 보정 — calendar.html과 같은 식.
+   * 한 달에 배당락이 2개 이상이고 인접한 달(순환)이 비어 있으면
+   *  · 그 달에서 가장 늦은 날(월말 배당락 → 다음 달 지급)을 (m+1)%12 가 비었을 때 그쪽으로
+   *  · 가장 이른 날(월초 배당락 → 전 달 지급)을 (m+11)%12 가 비었을 때 그쪽으로 옮긴다(금액 그대로) */
+  function divEventMonths(events) {
+    var n = events ? events.length : 0;
+    var out = [];
+    var i;
+    for (i = 0; i < n; i++) out.push(utcMonthOf(events[i].t));
+    if (n < 10 || n > 13) return out;
+    var dayKey = [];
+    for (i = 0; i < n; i++) {
+      var dt = new Date(Number(events[i].t) * 1000);
+      dayKey.push(dt.getUTCDate() * 1000000 + dt.getUTCHours() * 10000 + dt.getUTCMinutes() * 100 + dt.getUTCSeconds());
+    }
+    for (var pass = 0; pass < 24; pass++) {
+      var cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      for (i = 0; i < n; i++) cnt[out[i]]++;
+      var changed = false;
+      for (var m = 0; m < 12; m++) {
+        if (cnt[m] < 2) continue;
+        var next = (m + 1) % 12, prev = (m + 11) % 12;
+        var latest = -1, earliest = -1;
+        for (i = 0; i < n; i++) {
+          if (out[i] !== m) continue;
+          if (latest < 0 || dayKey[i] > dayKey[latest]) latest = i;
+          if (earliest < 0 || dayKey[i] < dayKey[earliest]) earliest = i;
+        }
+        if (latest >= 0 && cnt[next] === 0) {
+          out[latest] = next; cnt[m]--; cnt[next]++; changed = true;
+        } else if (earliest >= 0 && cnt[prev] === 0) {
+          out[earliest] = prev; cnt[m]--; cnt[prev]++; changed = true;
+        }
+      }
+      if (!changed) break;
+    }
+    return out;
+  }
   function computeDivNow() {
     var fx = divNowPfFx || fxState.rate || DEFAULT_FX;
     var months = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
@@ -1384,13 +1422,30 @@
       var ev = c.events, n = ev.length;
       var rate = (c.currency === "USD") ? fx : 1;
       var taxRate = (c.currency === "KRW") ? TAX_RATE_KRW : TAX_RATE_USD;
-      /* v44-3: 월배당도 12개월 균등 분배하지 않고, 최근 1년 실제 배당 이벤트(ev)를 지급월(UTC)별로 그대로 합산 (calendar.html과 같은 식) */
+      /* v44-3: 월배당도 12개월 균등 분배하지 않고, 최근 1년 실제 배당 이벤트(ev)를 지급월(UTC)별로 그대로 합산 (calendar.html과 같은 식)
+       * v44-5-2: 월배당(10~13회)은 divEventMonths()로 빈 달 1회 보정 · 연간 합계는 보정 전과 1원도 달라지지 않게 유지 */
+      var evMonths = divEventMonths(ev);
       var grossByMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      var grossBeforeFix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      var firstDest = -1;
       for (var k = 0; k < n; k++) {
-        grossByMonth[utcMonthOf(ev[k].t)] += ev[k].amount * it.shares * rate;
+        var origM = utcMonthOf(ev[k].t);
+        var grossK = ev[k].amount * it.shares * rate;
+        grossBeforeFix[origM] += grossK;
+        grossByMonth[evMonths[k]] += grossK;
+        if (evMonths[k] !== origM && firstDest < 0) firstDest = evMonths[k];
       }
       var arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-      for (var gm = 0; gm < 12; gm++) arr[gm] = Math.round(grossByMonth[gm] * (1 - taxRate));
+      var annualAfterFix = 0;
+      for (var gm = 0; gm < 12; gm++) {
+        arr[gm] = Math.round(grossByMonth[gm] * (1 - taxRate));
+        annualAfterFix += Math.round(grossBeforeFix[gm] * (1 - taxRate));
+      }
+      if (firstDest >= 0) {
+        var arrSum = 0;
+        for (var am = 0; am < 12; am++) arrSum += arr[am];
+        arr[firstDest] += annualAfterFix - arrSum;
+      }
       for (var m = 0; m < 12; m++) months[m] += arr[m];
     }
     var annualAfter = 0;
