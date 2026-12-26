@@ -1747,7 +1747,7 @@
       for (var i = 0; i < pf.items.length; i++) if (pf.items[i].shares > 0) held.push(pf.items[i].symbol);
     }
     var source = held.length ? "holdings" : "popular";
-    var symbols = held.length ? held.slice(0, 10) : L.POPULAR.slice(0, 6).map(function (p) { return p.symbol; });
+    var symbols = held.length ? held.slice(0, 50) : L.POPULAR.slice(0, 6).map(function (p) { return p.symbol; });
     var fb = L.fallbackMap(symbols);
 
     // 저장된 이력으로 먼저 그리고, Worker 응답으로 최신 이력이 오면 다시 계산

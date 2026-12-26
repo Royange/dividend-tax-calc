@@ -810,7 +810,7 @@
     if (!p || !Array.isArray(p.items)) return null;
     var items = [];
     var seen = {};
-    for (var i = 0; i < p.items.length && items.length < 10; i++) {
+    for (var i = 0; i < p.items.length && items.length < 50; i++) {
       var it = p.items[i] || {};
       var sym = String(it.symbol || "").trim().toUpperCase().slice(0, 15);
       if (!/^[A-Z0-9.\-^]{1,15}$/.test(sym) || seen[sym]) continue;
