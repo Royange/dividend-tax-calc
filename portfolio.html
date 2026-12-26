@@ -20,8 +20,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=42" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=42" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=43" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=43" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -1160,6 +1160,62 @@
   .pf39-preview img { display: block; max-width: 100%; max-height: 240px; margin: 8px auto; border-radius: 10px; }
   .pf39-preview .pf39-skipped { padding: 8px 0 4px; font-size: 11.5px; color: var(--v-faint, #a99a8b); }
   .pf39-sheet-tall { max-height: 90vh; }
+
+  /* ===== v43: 잔고 캡처 OCR (Tesseract.js kor+eng · 브라우저 안에서만) ===== */
+  .pf39-ocr-privacy { margin-top: 10px; padding: 9px 11px; border-radius: 12px; background: var(--v-soft, #f6efe4); font-size: 11.5px; line-height: 1.5; }
+  .pf39-ocr-ccy { display: flex; gap: 6px; margin-top: 10px; }
+  .pf39-ocr-ccy button {
+    flex: 1 1 0; min-height: 40px; border-radius: 999px; border: 1.5px solid var(--v-line, #ece3d4);
+    background: var(--v-card, #fff); color: var(--v-muted, #7a6b5d); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .pf39-ocr-ccy button[aria-pressed="true"] { background: var(--v-ink, #2a2119); border-color: var(--v-ink, #2a2119); color: var(--v-bg, #fbf7f0); }
+  @media (prefers-color-scheme: dark) { .pf39-ocr-ccy button[aria-pressed="true"] { color: #1c1714; } }
+  .pf39-ocr-ccy button:active { transform: scale(.98); }
+  .pf39-ocr-status {
+    margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v-line, #ece3d4);
+    background: var(--bg, #fbf7f0); font-size: 12px; font-weight: 700; color: var(--v-muted, #7a6b5d);
+    line-height: 1.5; word-break: keep-all;
+  }
+  .pf39-ocr-status[hidden] { display: none; }
+  .pf39-ocr-status.is-busy { color: var(--v-accent-ink, #8a4423); border-color: var(--v-accent, #9b4f2b); background: var(--v-accent-soft, #f7ece0); }
+  .pf39-ocr-status.is-ok { color: var(--v-good, #3c7a55); }
+  .pf39-ocr-status.is-err { color: var(--v-bad, #b84a3c); background: #fdecec; border-color: #f2c4c0; }
+  .pf39-ocr-bar { height: 5px; margin-top: 7px; border-radius: 99px; background: rgba(122,107,93,.18); overflow: hidden; }
+  .pf39-ocr-bar i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--v-accent, #9b4f2b); transition: width .2s; }
+  .pf39-ocr-status.is-ok .pf39-ocr-bar, .pf39-ocr-status.is-err .pf39-ocr-bar { display: none; }
+  .pf39-preview.pf39-ocr-preview { padding: 8px 10px 10px; }
+  .pf39-ocr-head { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; color: var(--v-muted, #7a6b5d); }
+  .pf39-ocr-list { display: flex; flex-direction: column; gap: 8px; }
+  .pf39-ocr-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 9px 9px 4px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); }
+  .pf39-ocr-row.warn { border-color: #e7b98a; background: #fff8ef; }
+  @media (prefers-color-scheme: dark) { .pf39-ocr-row.warn { background: #33281f; border-color: #7a5a36; } }
+  .pf39-ocr-chk { flex: none; display: grid; place-items: center; width: 30px; height: 32px; }
+  .pf39-ocr-chk input { width: 20px; height: 20px; accent-color: var(--v-accent, #9b4f2b); }
+  .pf39-ocr-body { flex: 1 1 auto; min-width: 0; }
+  .pf39-ocr-line1 { display: flex; align-items: center; gap: 6px; }
+  .pf39-ocr-sym {
+    width: 92px; height: 36px !important; padding: 0 9px !important; border-radius: 10px !important;
+    font-size: 14px !important; font-weight: 800 !important; text-transform: uppercase;
+  }
+  .pf39-ocr-badge { flex: none; padding: 3px 7px; border-radius: 999px; background: #f9e3c9; color: #8a4423; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .pf39-ocr-badge.ok { background: var(--v-soft, #f6efe4); color: var(--v-muted, #7a6b5d); }
+  .pf39-ocr-exists { flex: none; font-size: 10.5px; font-weight: 800; color: var(--v-accent-ink, #8a4423); white-space: nowrap; }
+  .pf39-ocr-fields { display: grid; grid-template-columns: 0.68fr 1.42fr 0.85fr; gap: 6px; margin-top: 6px; }
+  .pf39-ocr-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; font-weight: 800; color: var(--v-muted, #7a6b5d); }
+  .pf39-ocr-fields input {
+    width: 100%; height: 36px !important; padding: 0 6px !important; border-radius: 9px !important;
+    font-size: 12.5px !important; font-weight: 700 !important; text-align: right; letter-spacing: -0.02em;
+  }
+  .pf39-ocr-why { margin-top: 5px; font-size: 10.5px; font-weight: 700; color: #9c5a0c; }
+  .pf39-ocr-fallback { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--v-line, #ece3d4); }
+  .pf39-ocr-fallback-lbl { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--v-muted, #7a6b5d); text-align: center; word-break: keep-all; }
+  .pf39-ocr-fallback-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pf39-ghostbtn {
+    min-height: 42px; border-radius: 12px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff);
+    color: var(--v-accent-ink, #8a4423); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .pf39-ghostbtn:active { transform: scale(.98); }
   .pf39-manage-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--v-line, #ece3d4); }
   /* 관리 시트 안 기존 행 카드 보정 */
   .pf39-sheet #holdingList { margin-top: 10px; }
@@ -1524,7 +1580,7 @@
       </button>
       <button type="button" class="pf39-opt" id="optCapture">
         <span class="pf39-opt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.6"/><circle cx="8.4" cy="9.6" r="1.6"/><path d="m21 15.3-4.6-4.6L6 21"/></svg></span>
-        <span class="pf39-opt-tx"><b>잔고 캡처 올리기</b><span>스크린샷으로 간편 등록 (준비 중)</span></span>
+        <span class="pf39-opt-tx"><b>잔고 캡처 올리기 (베타)</b><span>스크린샷으로 종목 자동 인식 · 무료</span></span>
         <span class="pf39-go" aria-hidden="true">›</span>
       </button>
     </div>
@@ -1581,18 +1637,29 @@
     <button type="button" class="pf39-back" data-back-add>← 자산 추가로 돌아가기</button>
   </section>
 
-  <section class="pf39-sheet" id="captureSheet" role="dialog" aria-modal="true" aria-labelledby="captureSheetTitle" hidden>
+  <section class="pf39-sheet pf39-sheet-tall" id="captureSheet" role="dialog" aria-modal="true" aria-labelledby="captureSheetTitle" hidden>
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
-      <h2 id="captureSheetTitle">잔고 캡처 올리기<span class="pf39-beta">준비 중</span></h2>
+      <h2 id="captureSheetTitle">잔고 캡처 올리기<span class="pf39-beta">베타 · 무료</span></h2>
       <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
     </div>
-    <p class="pf39-hint">증권사 잔고 화면을 캡처해 올리면 종목·수량을 자동으로 읽어오는 기능을 준비 중이에요. 그동안에는 <b>CSV · 엑셀 불러오기</b>나 <b>직접 검색해서 추가</b>를 쓰면 몇 번 만에 똑같이 넣을 수 있어요.</p>
-    <p class="pf39-hint">고른 이미지는 <b>업로드되지 않고 이 기기 안에서만</b> 미리 보여요.</p>
-    <label class="pf39-filebtn" for="captureFileInput">🖼 잔고 캡처 미리 보기 (베타)</label>
+    <p class="pf39-hint pf39-ocr-privacy">사진은 내 폰 안에서만 읽혀요(외부 전송 X) · 첫 인식 시 언어팩 약 19MB를 한 번만 내려받아요.</p>
+    <div class="pf39-ocr-ccy" id="ocrCurrencyChips" role="group" aria-label="캡처 화면 통화 선택">
+      <button type="button" data-ccy="KRW" aria-pressed="true">원화 캡처</button>
+      <button type="button" data-ccy="USD" aria-pressed="false">달러 캡처</button>
+    </div>
+    <label class="pf39-filebtn" for="captureFileInput">🖼 잔고 캡처 사진 고르기</label>
     <input type="file" id="captureFileInput" accept="image/*" hidden />
-    <div class="pf39-preview" id="capturePreview" hidden></div>
-    <button type="button" class="pf39-primary" id="captureToCsv">CSV · 엑셀 불러오기로 이동</button>
+    <div class="pf39-ocr-status" id="ocrStatus" role="status" hidden></div>
+    <div class="pf39-preview pf39-ocr-preview" id="capturePreview" hidden></div>
+    <button type="button" class="pf39-primary" id="ocrApplyBtn" hidden>선택한 종목 추가하기</button>
+    <div class="pf39-ocr-fallback" id="ocrFallback">
+      <span class="pf39-ocr-fallback-lbl">잘 안 읽히나요? 이 방법으로도 바로 넣을 수 있어요</span>
+      <div class="pf39-ocr-fallback-btns">
+        <button type="button" class="pf39-ghostbtn" id="captureToCsv">CSV · 엑셀로 올리기</button>
+        <button type="button" class="pf39-ghostbtn" id="captureToSearch">검색해서 직접 추가</button>
+      </div>
+    </div>
     <button type="button" class="pf39-back" data-back-add>← 자산 추가로 돌아가기</button>
   </section>
 
@@ -1844,7 +1911,7 @@
   </footer>
 </div>
 
-<script src="./rl-ledger.js?v=42"></script>
+<script src="./rl-ledger.js?v=43"></script>
 <script>
 (function () {
   "use strict";
@@ -2373,6 +2440,11 @@
     captureFileInput: document.getElementById("captureFileInput"),
     capturePreview: document.getElementById("capturePreview"),
     captureToCsv: document.getElementById("captureToCsv"),
+    captureToSearch: document.getElementById("captureToSearch"),
+    ocrCurrencyChips: document.getElementById("ocrCurrencyChips"),
+    ocrStatus: document.getElementById("ocrStatus"),
+    ocrApplyBtn: document.getElementById("ocrApplyBtn"),
+    ocrFallback: document.getElementById("ocrFallback"),
     pfToast: document.getElementById("pfToast")
   };
 
@@ -4087,8 +4159,19 @@
     if (els.csvFileInput) { try { els.csvFileInput.value = ""; } catch (e) {} }
   }
   function resetCaptureSheet() {
+    /* v43: OCR 임시 상태(진행 중 인식 · 미리보기 목록 · 파일 · 이미지 URL)까지 깨끗이 초기화 */
+    ocrState.seq++;
+    ocrState.busy = false;
+    ocrState.currency = null;
+    ocrState.detected = null;
+    ocrState.rows = [];
+    ocrState.fileName = "";
+    if (ocrState.objectUrl) { try { URL.revokeObjectURL(ocrState.objectUrl); } catch (e) {} ocrState.objectUrl = ""; }
     if (els.capturePreview) { els.capturePreview.hidden = true; els.capturePreview.innerHTML = ""; }
     if (els.captureFileInput) { try { els.captureFileInput.value = ""; } catch (e) {} }
+    setOcrStatus(null);
+    if (els.ocrApplyBtn) { els.ocrApplyBtn.hidden = true; els.ocrApplyBtn.disabled = false; }
+    syncOcrCurrencyChips();
   }
   function resetSheetTemp(exceptName) {
     if (exceptName !== "searchSheet") resetSearchForm();
@@ -4433,13 +4516,392 @@
     closeSheets();
     toast(ok + "종목 처리" + (merged > 0 ? " (기존 " + merged + "종목 합산)" : "") + (fail > 0 ? " · " + fail + "종목은 건너뜀" : ""));
   }
+  /* ================================================================
+   * v43: 잔고 캡처 올리기 (베타) — Tesseract.js 5.1.1 (kor+eng) 지연 로드
+   *  - 버튼으로 사진을 고를 때만 CDN에서 엔진·언어팩을 내려받음(최초 1회 약 19MB · 이후 IndexedDB 캐시)
+   *  - 사진은 브라우저 안에서만 읽고 어디로도 보내지 않음
+   *  - TSV 좌표 파싱 → 체크·수정 가능한 미리보기 → [선택한 종목 추가하기] 때만 포트폴리오에 반영
+   * ================================================================ */
+  var OCR_CDN_TESSERACT = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";
+  var OCR_CDN_WORKER = "https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js";
+  var OCR_CDN_CORE = "https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1";
+  var OCR_CDN_LANG = "https://tessdata.projectnaptha.com/4.0.0";
+  var ocrState = { seq: 0, busy: false, currency: null, detected: null, rows: [], fileName: "", objectUrl: "" };
+  var ocrWorker = null;
+  var ocrScriptPromise = null;
+
+  function loadTesseractScript() {
+    if (window.Tesseract) return Promise.resolve(window.Tesseract);
+    if (ocrScriptPromise) return ocrScriptPromise;
+    ocrScriptPromise = new Promise(function (resolve, reject) {
+      var sc = document.createElement("script");
+      sc.src = OCR_CDN_TESSERACT;
+      sc.async = true;
+      sc.onload = function () {
+        if (window.Tesseract) resolve(window.Tesseract);
+        else { ocrScriptPromise = null; reject(new Error("Tesseract missing")); }
+      };
+      sc.onerror = function () {
+        ocrScriptPromise = null;
+        try { if (sc.parentNode) sc.parentNode.removeChild(sc); } catch (e) {}
+        reject(new Error("CDN load failed"));
+      };
+      document.head.appendChild(sc);
+    });
+    return ocrScriptPromise;
+  }
+
+  function getOcrWorker(onProgress) {
+    if (ocrWorker) return Promise.resolve(ocrWorker);
+    return loadTesseractScript().then(function (T) {
+      return T.createWorker("kor+eng", 1, {
+        logger: function (m) { if (onProgress) onProgress(m); },
+        workerPath: OCR_CDN_WORKER,
+        corePath: OCR_CDN_CORE,
+        langPath: OCR_CDN_LANG,
+        gzip: true
+      });
+    }).then(function (w) { ocrWorker = w; return w; });
+  }
+
+  function terminateOcrWorker() {
+    if (!ocrWorker) return;
+    var w = ocrWorker;
+    ocrWorker = null;
+    try { w.terminate(); } catch (e) {}
+  }
+
+  function setOcrStatus(kind, text, pct) {
+    var el = els.ocrStatus;
+    if (!el) return;
+    if (!kind) { el.hidden = true; el.className = "pf39-ocr-status"; el.innerHTML = ""; return; }
+    el.className = "pf39-ocr-status is-" + kind;
+    var p = typeof pct === "number" ? Math.max(0, Math.min(100, Math.round(pct))) : null;
+    el.innerHTML = '<span class="pf39-ocr-msg">' + esc(text) + (p !== null ? " " + p + "%" : "") + "</span>" +
+      (kind === "busy" ? '<div class="pf39-ocr-bar" aria-hidden="true"><i style="width:' + (p !== null ? p : 6) + '%"></i></div>' : "");
+    el.hidden = false;
+  }
+
+  function ocrEffectiveCurrency() { return ocrState.currency || ocrState.detected || "KRW"; }
+  function syncOcrCurrencyChips() {
+    var box = els.ocrCurrencyChips;
+    if (!box) return;
+    var cur = ocrEffectiveCurrency();
+    var btns = box.querySelectorAll("button[data-ccy]");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-ccy") === cur;
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      btns[i].classList.toggle("on", on);
+    }
+  }
+  function fmtOcrValue(v, ccy) {
+    var n = Number(v) || 0;
+    if (ccy === "USD") return n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Math.round(n).toLocaleString("ko-KR");
+  }
+  function parseOcrNumberText(raw) {
+    var t = String(raw == null ? "" : raw).replace(/[$₩원주,\s]/g, "");
+    if (!/^[0-9]+(\.[0-9]+)?$/.test(t)) return NaN;
+    return Number(t);
+  }
+  function ocrRowExists(sym) {
+    var up = String(sym || "").toUpperCase();
+    for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === up) return true;
+    return false;
+  }
+
+  /* ---------- TSV 좌표 파서 (같은 줄 오른쪽 평가금 + 아래줄 왼쪽 수량 → 티커/수량/평가금) ---------- */
+  function parseCaptureTsv(tsv) {
+    var STOP = { "주식": 1, "해외": 1, "평가금": 1, "현재가": 1, "보기": 1, "설정": 1, "자세히": 1, "원화": 1, "달러": 1, "내투자": 1, "증권": 1, "관심": 1, "발견": 1, "시장": 1, "확인": 1, "하기": 1, "새소식": 1, "투자": 1, "기록": 1, "계좌": 1, "더보기": 1, "편집": 1, "만들기": 1, "높은순": 1, "정렬": 1 };
+    var words = [], imgW = 0, imgH = 0;
+    String(tsv || "").split(/\r?\n/).forEach(function (line) {
+      if (!line) return;
+      var c = line.split("\t");
+      if (c.length < 12) return;
+      if (c[0] === "1" && c[1] === "1") {
+        var ww = Number(c[8]), hh = Number(c[9]);
+        if (isFinite(ww) && ww > imgW) imgW = ww;
+        if (isFinite(hh) && hh > imgH) imgH = hh;
+        return;
+      }
+      if (c[0] !== "5") return;
+      var text = c.slice(11).join("\t").trim();
+      if (!text) return;
+      var conf = Number(c[10]);
+      words.push({ x: Number(c[6]) || 0, y: Number(c[7]) || 0, w: Number(c[8]) || 0, h: Number(c[9]) || 0, conf: isFinite(conf) ? conf : 0, text: text });
+    });
+    var res = { rows: [], detectedCurrency: null };
+    if (!words.length) return res;
+    if (!imgW) words.forEach(function (w) { imgW = Math.max(imgW, w.x + w.w); });
+    if (!imgH) words.forEach(function (w) { imgH = Math.max(imgH, w.y + w.h); });
+    function cy(w) { return w.y + w.h / 2; }
+    function compact(t) { return String(t || "").replace(/\s+/g, ""); }
+    function moneyOf(t) {
+      var s0 = compact(t);
+      if (!s0 || /[()]/.test(s0) || /^[-−]/.test(s0)) return null;
+      var hasUsd = /[$]/.test(s0);
+      var mm = s0.match(/^[$]?([0-9][0-9,]*(?:\.[0-9]+)?)/);
+      if (!mm) return null;
+      var numStr = mm[1].replace(/,/g, "");
+      if (!/^[0-9]+(\.[0-9]+)?$/.test(numStr)) return null;
+      var num = Number(numStr);
+      if (!isFinite(num) || num <= 0) return null;
+      var trail = s0.slice(mm[0].length);
+      var hasPct = /%/.test(trail);
+      var unitOdd = trail !== "" && !/^[원주]?$/.test(trail);
+      return { value: num, hasUsd: hasUsd, hasPct: hasPct, unitOdd: unitOdd, unitText: trail, text: t };
+    }
+    function qtyOf(t) {
+      var s0 = compact(t);
+      if (!s0 || /[()]/.test(s0) || /^[-−]/.test(s0)) return null;
+      var hasPct = /%$/.test(s0);
+      var cleaned = s0.replace(/[주%,\s]/g, "");
+      if (!/^[0-9]+$/.test(cleaned)) return null;
+      var num = Number(cleaned);
+      if (!isFinite(num) || num <= 0 || num > 100000000) return null;
+      return { value: num, hasPct: hasPct, text: t };
+    }
+    function tickerOf(t) {
+      var s0 = compact(t);
+      if (!s0 || STOP[s0]) return null;
+      if (/^[A-Z]{1,6}$/.test(s0)) return { symbol: s0, kind: 2 };
+      if (/^[A-Z][A-Z0-9]{1,5}(\.[A-Z]{1,2})?$/.test(s0)) return { symbol: s0, kind: 1 };
+      if (/^\d{6}$/.test(s0)) return { symbol: s0 + ".KS", kind: 1 };
+      if (/^[가-힣]{2,10}$/.test(s0)) return { symbol: s0, kind: 0 };
+      return null;
+    }
+    // 표 머리글(현재가 · 평가금) 줄 아래부터 종목 행으로 본다
+    var headerY = -1;
+    for (var hi = 0; hi < words.length; hi++) {
+      var ht = compact(words[hi].text);
+      if ((ht === "현재가" || ht === "평가금") && words[hi].y > imgH * 0.25 && words[hi].y < imgH * 0.8) {
+        if (words[hi].y > headerY) headerY = words[hi].y;
+      }
+    }
+    var minY = headerY > 0 ? headerY + 60 : imgH * 0.45;
+    var candidates = [];
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i];
+      if (cy(w) < minY || w.x < imgW * 0.52 || w.w > imgW * 0.6) continue;
+      var m = moneyOf(w.text);
+      if (!m || m.value < 1) continue;
+      candidates.push({ word: w, money: m });
+    }
+    var used = {};
+    for (var ci = 0; ci < candidates.length; ci++) {
+      var cw = candidates[ci], cc = cy(cw.word), best = null;
+      for (var ti = 0; ti < words.length; ti++) {
+        var tw = words[ti];
+        if (tw === cw.word || tw.x + tw.w > imgW * 0.5 || cy(tw) < minY - 20) continue;
+        var t = tickerOf(tw.text);
+        if (!t) continue;
+        var tol = Math.max(14, Math.min(26, Math.max(cw.word.h, tw.h) * 0.8));
+        var dy = Math.abs(cy(tw) - cc);
+        if (dy > tol) continue;
+        var score = dy * 4 - t.kind * 6 - (tw.x < imgW * 0.35 ? 4 : 0) + (used[tw.x + "," + tw.y] ? 100 : 0);
+        if (!best || score < best.score) best = { word: tw, t: t, score: score };
+      }
+      if (!best) continue;
+      var qty = null;
+      for (var qi = 0; qi < words.length; qi++) {
+        var qw = words[qi];
+        if (qw.x + qw.w > imgW * 0.5) continue;
+        var qcy = cy(qw);
+        if (qcy < cc + 10 || qcy > cc + 90) continue;
+        var q = qtyOf(qw.text);
+        if (!q) continue;
+        if (best.word.x > imgW * 0.3 && qw.x < best.word.x - 30) continue;
+        if (!qty || qw.x < qty.word.x || (qw.x === qty.word.x && qcy < cy(qty.word))) qty = { word: qw, q: q };
+      }
+      var key = best.t.symbol + "@" + Math.round(cc / 20);
+      if (used[key]) continue;
+      used[key] = true;
+      used[best.word.x + "," + best.word.y] = true;
+      var confs = [best.word.conf, cw.word.conf];
+      if (qty) confs.push(qty.word.conf);
+      var minConf = Math.min.apply(null, confs);
+      var reasons = [];
+      if (minConf < 60) reasons.push("낮은 인식 신뢰도");
+      if (cw.money.hasPct) reasons.push("단위가 %로 읽힘");
+      else if (cw.money.unitOdd) reasons.push("단위 기호가 '" + cw.money.unitText + "'로 읽힘");
+      if (qty && qty.q.hasPct) reasons.push("수량 단위가 %로 읽힘");
+      if (!qty) reasons.push("수량을 찾지 못함");
+      res.rows.push({
+        symbol: best.t.symbol, shares: qty ? qty.q.value : 0,
+        value: cw.money.value, valueText: cw.word.text, qtyText: qty ? qty.word.text : "",
+        valueHasUsd: cw.money.hasUsd, conf: Math.round(minConf), lowConf: reasons.length > 0, reasons: reasons,
+        checked: true, avg: null
+      });
+    }
+    var usd = 0, krw = 0;
+    for (var ri = 0; ri < res.rows.length; ri++) {
+      if (res.rows[ri].valueHasUsd || /\./.test(String(res.rows[ri].valueText))) usd++;
+      else krw++;
+    }
+    res.detectedCurrency = usd > krw ? "USD" : "KRW";
+    return res;
+  }
+
+  function ocrCheckedCount() {
+    var n = 0;
+    for (var i = 0; i < ocrState.rows.length; i++) if (ocrState.rows[i].checked) n++;
+    return n;
+  }
+  function syncOcrApplyBtn() {
+    if (!els.ocrApplyBtn) return;
+    var n = ocrCheckedCount();
+    els.ocrApplyBtn.hidden = !(ocrState.rows.length > 0);
+    els.ocrApplyBtn.disabled = n === 0;
+    els.ocrApplyBtn.textContent = "선택한 종목 추가하기" + (ocrState.rows.length ? " (" + n + ")" : "");
+  }
+  function renderOcrPreview() {
+    var box = els.capturePreview;
+    if (!box) return;
+    if (!ocrState.rows.length) {
+      box.hidden = true; box.innerHTML = "";
+      syncOcrApplyBtn();
+      return;
+    }
+    var ccy = ocrEffectiveCurrency();
+    var html = '<div class="pf39-ocr-list">';
+    for (var i = 0; i < ocrState.rows.length; i++) {
+      var r = ocrState.rows[i];
+      var symUp = String(r.symbol || "").toUpperCase();
+      var rs = resolveSymbolInput(symUp);
+      var exists = rs && rs.symbol ? ocrRowExists(rs.symbol) : false;
+      html += '<div class="pf39-ocr-row' + (r.lowConf ? " warn" : "") + '" data-idx="' + i + '">' +
+        '<label class="pf39-ocr-chk"><input type="checkbox" data-ocr-chk="' + i + '" aria-label="' + esc(symUp) + ' 선택"' + (r.checked ? " checked" : "") + ' /></label>' +
+        '<div class="pf39-ocr-body">' +
+          '<div class="pf39-ocr-line1">' +
+            '<input class="pf39-ocr-sym" type="text" inputmode="text" data-ocr-sym="' + i + '" value="' + esc(symUp) + '" aria-label="티커" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" />' +
+            (r.lowConf ? '<span class="pf39-ocr-badge">확인 필요</span>' : '<span class="pf39-ocr-badge ok">인식됨</span>') +
+            (exists ? '<span class="pf39-ocr-exists">기존에 합산</span>' : '') +
+          '</div>' +
+          '<div class="pf39-ocr-fields">' +
+            '<label>수량 (주)<input type="number" inputmode="numeric" min="1" step="1" data-ocr-qty="' + i + '" value="' + (r.shares > 0 ? r.shares : "") + '" /></label>' +
+            '<label>평가금 (' + (ccy === "USD" ? "$" : "원") + ')<input type="text" inputmode="decimal" data-ocr-val="' + i + '" value="' + esc(fmtOcrValue(r.value, ccy)) + '" /></label>' +
+            '<label>평단 (선택)<input type="number" inputmode="decimal" min="0" step="0.01" data-ocr-avg="' + i + '" value="' + (r.avg != null ? r.avg : "") + '" /></label>' +
+          '</div>' +
+          (r.reasons.length ? '<div class="pf39-ocr-why">' + esc(r.reasons.join(" · ")) + ' → 값이 맞는지 한 번 봐 주세요</div>' : '') +
+        '</div>' +
+      '</div>';
+    }
+    html += "</div>";
+    box.innerHTML = html;
+    box.hidden = false;
+    syncOcrApplyBtn();
+  }
+
   function onCaptureFileChosen() {
     var f = els.captureFileInput && els.captureFileInput.files && els.captureFileInput.files[0];
-    if (!els.capturePreview) return;
-    if (!f) { els.capturePreview.hidden = true; els.capturePreview.innerHTML = ""; return; }
-    var url = URL.createObjectURL(f);
-    els.capturePreview.innerHTML = '<img alt="잔고 캡처 미리 보기" src="' + url + '"><div class="pf39-skipped">미리 보기만 돼요 — 자동 인식은 준비 중이라 지금은 CSV 불러오기나 직접 검색으로 넣어 주세요.</div>';
-    els.capturePreview.hidden = false;
+    if (!f) { resetCaptureSheet(); return; }
+    var mySeq = ++ocrState.seq;
+    ocrState.busy = true;
+    ocrState.rows = [];
+    ocrState.detected = null;
+    ocrState.fileName = f.name || "잔고 캡처";
+    if (ocrState.objectUrl) { try { URL.revokeObjectURL(ocrState.objectUrl); } catch (e) {} }
+    ocrState.objectUrl = URL.createObjectURL(f);
+    if (els.capturePreview) {
+      els.capturePreview.innerHTML = '<img alt="잔고 캡처 미리 보기" src="' + ocrState.objectUrl + '">';
+      els.capturePreview.hidden = false;
+    }
+    if (els.ocrApplyBtn) els.ocrApplyBtn.hidden = true;
+    syncOcrCurrencyChips();
+    setOcrStatus("busy", "사진에서 종목을 읽을 준비 중이에요…", 4);
+
+    var lastPct = 0;
+    function onProg(m) {
+      if (mySeq !== ocrState.seq) return;
+      var st = String(m && m.status || ""), p = Number(m && m.progress) || 0;
+      var pct;
+      if (st.indexOf("recognizing") !== -1) pct = 35 + Math.round(p * 60);
+      else if (st.indexOf("loading language") !== -1 || st.indexOf("initializing") !== -1 || st.indexOf("loading tesseract") !== -1) pct = 4 + Math.round(p * 30);
+      else return;
+      if (pct < lastPct) return;
+      lastPct = pct;
+      var label = (st.indexOf("recognizing") !== -1)
+        ? "사진에서 글자를 읽는 중이에요…"
+        : "인식 엔진 준비 중… (첫 실행은 언어팩 약 19MB를 한 번만 받아요)";
+      setOcrStatus("busy", label, pct);
+    }
+
+    getOcrWorker(onProg).then(function (worker) {
+      if (mySeq !== ocrState.seq) return null;
+      setOcrStatus("busy", "사진에서 글자를 읽는 중이에요…", 40);
+      return worker.recognize(f, {}, { text: true, blocks: false, tsv: true });
+    }).then(function (res) {
+      if (!res || mySeq !== ocrState.seq) return;
+      ocrState.busy = false;
+      var tsv = res.data && res.data.tsv ? res.data.tsv : "";
+      ocrState.lastTsv = tsv;
+      ocrState.lastText = res.data && res.data.text ? res.data.text : "";
+      var parsed = parseCaptureTsv(tsv);
+      ocrState.rows = parsed.rows;
+      ocrState.detected = parsed.detectedCurrency;
+      if (!ocrState.rows.length) {
+        setOcrStatus("err", "종목을 찾지 못했어요. 잔고 화면이 잘 보이는 캡처인지 확인하거나 아래 [CSV·엑셀로 올리기] · [검색해서 직접 추가]를 이용해 주세요.");
+        if (els.capturePreview) {
+          els.capturePreview.innerHTML = '<img alt="잔고 캡처 미리 보기" src="' + ocrState.objectUrl + '"><div class="pf39-skipped">이 사진에서는 종목·수량을 읽지 못했어요.</div>';
+          els.capturePreview.hidden = false;
+        }
+        syncOcrCurrencyChips();
+        syncOcrApplyBtn();
+        return;
+      }
+      var lowN = 0;
+      for (var i = 0; i < ocrState.rows.length; i++) if (ocrState.rows[i].lowConf) lowN++;
+      var ccy = ocrEffectiveCurrency();
+      var msg = ocrState.rows.length + "종목을 읽었어요" + (lowN > 0 ? " · 확인 필요 " + lowN + "개는 값을 꼭 확인해 주세요" : "");
+      if (ocrState.currency && ocrState.detected && ocrState.currency !== ocrState.detected) {
+        msg += " (자동 감지는 " + (ocrState.detected === "USD" ? "달러" : "원화") + " 캡처예요)";
+      }
+      setOcrStatus("ok", msg);
+      syncOcrCurrencyChips();
+      renderOcrPreview();
+    }).catch(function (err) {
+      if (mySeq !== ocrState.seq) return;
+      ocrState.busy = false;
+      setOcrStatus("err", "인식 엔진을 불러오지 못했어요. 네트워크를 확인한 뒤 다시 시도하거나, 아래 [CSV·엑셀로 올리기] · [검색해서 직접 추가]를 이용해 주세요.");
+      if (els.capturePreview) {
+        els.capturePreview.innerHTML = '<img alt="잔고 캡처 미리 보기" src="' + ocrState.objectUrl + '">';
+        els.capturePreview.hidden = false;
+      }
+      syncOcrApplyBtn();
+    });
+  }
+
+  /* 자동 검증용 훅 (화면 동작에는 영향 없음) */
+  window.__rlOcr = {
+    parse: parseCaptureTsv,
+    state: function () { return JSON.parse(JSON.stringify({ rows: ocrState.rows, currency: ocrState.currency, detected: ocrState.detected, busy: ocrState.busy, lastTsvLen: (ocrState.lastTsv || "").length, lastTextLen: (ocrState.lastText || "").length })); },
+    lastTsv: function () { return ocrState.lastTsv || ""; },
+    lastText: function () { return ocrState.lastText || ""; }
+  };
+
+  function applyOcrSelected() {
+    if (!ocrState.rows.length) return;
+    var picked = [], bad = 0;
+    for (var i = 0; i < ocrState.rows.length; i++) {
+      var r = ocrState.rows[i];
+      if (!r.checked) continue;
+      var rs = resolveSymbolInput(String(r.symbol || "").trim().toUpperCase());
+      var shares = Math.floor(Number(r.shares) || 0);
+      if (!rs || !rs.symbol || !SYMBOL_PATTERN.test(rs.symbol) || !(shares > 0)) { bad++; continue; }
+      var avg = Number(r.avg);
+      picked.push({ symbol: rs.symbol, name: rs.name || catalogNameOf(rs.symbol) || "", shares: shares, avgPrice: (isFinite(avg) && avg > 0 ? Math.round(avg * 10000) / 10000 : null), acct: "general" });
+    }
+    if (!picked.length) {
+      setOcrStatus("err", "선택한 종목의 티커와 수량을 확인해 주세요. (수량은 1주 이상이어야 해요)");
+      return;
+    }
+    var ok = 0, merged = 0, fail = 0;
+    for (var j = 0; j < picked.length; j++) {
+      var res = addOrMergeHolding(picked[j]);
+      if (res.ok) { ok++; if (res.merged) merged++; } else { fail++; }
+    }
+    closeSheets();
+    toast(ok + "종목 처리" + (merged > 0 ? " (기존 " + merged + "종목 합산)" : "") + (bad > 0 ? " · " + bad + "종목은 건너뜀" : "") + (fail > 0 ? " · " + fail + "종목 실패" : ""));
   }
 
   function bindV39() {
@@ -4557,6 +5019,80 @@
     if (els.csvApplyBtn) els.csvApplyBtn.addEventListener("click", applyCsvImport);
     if (els.captureFileInput) els.captureFileInput.addEventListener("change", onCaptureFileChosen);
     if (els.captureToCsv) els.captureToCsv.addEventListener("click", function () { openSheet("csvSheet"); });
+    if (els.captureToSearch) els.captureToSearch.addEventListener("click", function () { openSheet("searchSheet"); });
+    /* v43: OCR 통화 토글 · 미리보기 목록 편집 · 선택 종목 추가 */
+    if (els.ocrCurrencyChips) els.ocrCurrencyChips.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-ccy]") : null;
+      if (!b) return;
+      var ccy = b.getAttribute("data-ccy") === "USD" ? "USD" : "KRW";
+      ocrState.currency = ccy;
+      syncOcrCurrencyChips();
+      renderOcrPreview();
+      if (ocrState.rows.length) {
+        var cTxt = ccy === "USD" ? "달러" : "원화";
+        var dTxt = ocrState.detected === "USD" ? "달러" : "원화";
+        if (ocrState.detected && ocrState.detected !== ccy) {
+          setOcrStatus("ok", ocrState.rows.length + "종목을 읽었어요 · 자동 감지는 " + dTxt + " 캡처예요 (지금은 " + cTxt + " 기준으로 표시)");
+        } else {
+          setOcrStatus("ok", ocrState.rows.length + "종목을 읽었어요 · " + cTxt + " 캡처 기준으로 표시 중");
+        }
+      }
+    });
+    if (els.capturePreview) els.capturePreview.addEventListener("input", function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      var idx = -1, row;
+      if (t.hasAttribute("data-ocr-sym")) {
+        idx = Number(t.getAttribute("data-ocr-sym"));
+        row = ocrState.rows[idx];
+        if (row) row.symbol = String(t.value || "").toUpperCase().replace(/\s+/g, "");
+      } else if (t.hasAttribute("data-ocr-qty")) {
+        idx = Number(t.getAttribute("data-ocr-qty"));
+        row = ocrState.rows[idx];
+        if (row) row.shares = Math.max(0, Math.floor(Number(String(t.value || "").replace(/[^0-9]/g, "")) || 0));
+      } else if (t.hasAttribute("data-ocr-val")) {
+        idx = Number(t.getAttribute("data-ocr-val"));
+        row = ocrState.rows[idx];
+        if (row) { var v = parseOcrNumberText(t.value); if (isFinite(v)) row.value = v; }
+      } else if (t.hasAttribute("data-ocr-avg")) {
+        idx = Number(t.getAttribute("data-ocr-avg"));
+        row = ocrState.rows[idx];
+        if (row) { var a = Number(String(t.value || "").replace(/[^0-9.]/g, "")); row.avg = isFinite(a) && a > 0 ? a : null; }
+      }
+    });
+    if (els.capturePreview) els.capturePreview.addEventListener("change", function (ev) {
+      var t = ev.target;
+      if (!t || !t.getAttribute) return;
+      if (t.getAttribute("data-ocr-chk") !== null) {
+        var i = Number(t.getAttribute("data-ocr-chk"));
+        if (ocrState.rows[i]) ocrState.rows[i].checked = !!t.checked;
+        syncOcrApplyBtn();
+      } else if (t.hasAttribute("data-ocr-sym")) {
+        var idx = Number(t.getAttribute("data-ocr-sym"));
+        var row = ocrState.rows[idx];
+        if (row) {
+          var raw = String(t.value || "").trim().toUpperCase();
+          var rs = resolveSymbolInput(raw);
+          if (rs && rs.symbol) { row.symbol = rs.symbol; t.value = rs.symbol; }
+          else row.symbol = raw;
+          /* 기존 보유 종목 배지 갱신 */
+          var rowBox = t.closest ? t.closest(".pf39-ocr-row") : null;
+          var lineEl = rowBox ? rowBox.querySelector(".pf39-ocr-line1") : null;
+          if (lineEl) {
+            var oldEx = lineEl.querySelector(".pf39-ocr-exists");
+            if (oldEx && oldEx.parentNode) oldEx.parentNode.removeChild(oldEx);
+            var rr = resolveSymbolInput(row.symbol);
+            if (rr && rr.symbol && ocrRowExists(rr.symbol)) {
+              var sp = document.createElement("span");
+              sp.className = "pf39-ocr-exists";
+              sp.textContent = "기존에 합산";
+              lineEl.appendChild(sp);
+            }
+          }
+        }
+      }
+    });
+    if (els.ocrApplyBtn) els.ocrApplyBtn.addEventListener("click", applyOcrSelected);
   }
 
   /* ================================================================
@@ -5358,6 +5894,8 @@
     /* v42-1: 배당 기록 · 내 포트폴리오 어느 쪽으로 옮겨도(내부 세그먼트 탭 · 하단 5탭 · 서브탭 · 해시 · 뒤로가기)
        열린 입력 폼과 임시 입력값 · 예시 체험 · 수정 상태를 기본(빈) 상태로 일괄 초기화 */
     resetLedgerUIState();
+    /* v43: 탭을 벗어나면 열린 자산 시트(검색·CSV·캡처 OCR 미리보기/파일)도 깨끗이 초기화 */
+    if (currentSheet) closeSheets();
     if (opts && opts.updateUrl) {
       try { history.replaceState(null, "", location.pathname + (isLedger ? "?tab=ledger" : "")); } catch (e) {}
     }
@@ -5468,7 +6006,7 @@
     window.addEventListener("hashchange", function () {
       if (location.hash === "#ledger") setTabFromUrl();
     });
-    window.addEventListener("pagehide", function () { ledgerDemoPreview = false; });
+    window.addEventListener("pagehide", function () { ledgerDemoPreview = false; if (ocrState.busy) resetCaptureSheet(); terminateOcrWorker(); });
     window.addEventListener("pageshow", function (ev) {
       if (ev && ev.persisted) { ledgerDemoPreview = false; setTabFromUrl(); }
     });
@@ -5526,9 +6064,9 @@
   }
 })();
 </script>
-<script src="./range-guard.js?v=42"></script>
-<script src="./pwa-banner.js?v=42" defer></script>
-<script src="./nav-drawer.js?v=42" defer></script>
+<script src="./range-guard.js?v=43"></script>
+<script src="./pwa-banner.js?v=43" defer></script>
+<script src="./nav-drawer.js?v=43" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

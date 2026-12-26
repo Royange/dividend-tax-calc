@@ -20,8 +20,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=42" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=42" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=43" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=43" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -615,21 +615,36 @@
   .c39s-cell b.good { color: var(--good, #3c7a55); }
   .c39s-cell b.bad { color: var(--bad, #b84a3c); }
   .c39s-cell small { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  /* v40: 기준 연봉·가입유형 한 줄 + [연봉·유형 바꾸기] (자동 연동이어도 항상 보이게) */
-  .c39s-salary {
-    display: flex; align-items: center; gap: 8px; margin-top: 11px; padding-top: 10px;
-    border-top: 1px dashed var(--line, #e8dfd1);
+  /* v43: 기준 연봉 직접 입력 + 직장/지역가입자 토글 — 결과 카드 안에서 바로 고치고 즉시 재계산 */
+  .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #e8dfd1); }
+  .c39s-salary-row { display: flex; align-items: center; gap: 8px; }
+  .c39s-salary-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--ink, #2a2119); letter-spacing: -0.02em; white-space: nowrap; }
+  .c39s-salary-field {
+    flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px;
+    height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #e8dfd1);
+    background: var(--bg, #fbf7f0); color: var(--ink, #2a2119);
   }
-  .c39s-salary-tx { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; word-break: keep-all; }
-  .c39s-salary-tx b { color: var(--ink, #2a2119); font-weight: 800; }
-  .c39s-salary-btn {
-    flex: 0 0 auto; min-height: 36px; padding: 0 12px; border-radius: 999px;
-    border: 1px solid var(--accent-ink, #a8501f); background: var(--card, #fffdfa); color: var(--accent-ink, #a8501f);
-    font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  .c39s-salary-field:focus-within { border-color: var(--accent, #c86d3b); box-shadow: 0 0 0 3px var(--accent-soft, #faece2); }
+  .c39s-salary-field input {
+    flex: 1 1 auto; width: 100%; min-width: 0; border: 0; outline: none; padding: 0; background: transparent;
+    color: inherit; font: inherit; font-size: 18px; font-weight: 800; text-align: right;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .c39s-salary-field input::-webkit-outer-spin-button,
+  .c39s-salary-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .c39s-salary-unit { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .c39s-typechips { display: flex; gap: 6px; margin-top: 8px; }
+  .c39s-typebtn {
+    flex: 1 1 0; min-height: 38px; padding: 0 10px; border-radius: 999px;
+    border: 1.5px solid var(--line, #e8dfd1); background: var(--card, #fffdfa); color: var(--muted);
+    font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .c39s-salary-btn:active { transform: scale(.97); background: var(--accent-soft, #faece2); }
-  .c39s-salary-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #a8501f); border-color: var(--accent-ink, #a8501f); color: var(--on-accent, #fffdfa); }
+  @media (prefers-color-scheme: dark) { .c39s-typebtn[aria-pressed="true"] { background: var(--accent, #e59162); border-color: var(--accent, #e59162); color: #1c1714; } }
+  .c39s-typebtn:active { transform: scale(.98); }
+  .c39s-typebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* v40: 자동 연동 중에는 ② 결과 카드의 큰 숫자를 접어 상단 요약과 중복을 줄임 */
   body.rl-calc-auto #resultHero { display: none; }
   .c39s-note { margin: 10px 0 0; font-size: 10.5px; font-weight: 500; color: var(--muted); opacity: .8; letter-spacing: -0.01em; word-break: keep-all; }
@@ -647,8 +662,8 @@
     letter-spacing: -0.02em; color: var(--ink); -webkit-tap-highlight-color: transparent;
   }
   body.rl-calc-auto details.c39s-fold > summary::-webkit-details-marker { display: none; }
-  body.rl-calc-auto details.c39s-fold > summary::after { content: "▾"; color: var(--muted); font-weight: 700; transition: transform .15s; }
-  body.rl-calc-auto details.c39s-fold[open] > summary::after { transform: rotate(180deg); }
+  body.rl-calc-auto details.c39s-fold > summary::after { content: "▼"; color: var(--muted); font-size: 11px; font-weight: 700; }
+  body.rl-calc-auto details.c39s-fold[open] > summary::after { content: "▲"; color: var(--accent-ink, #a8501f); }
   .c39s-foldhint { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-left: auto; padding-right: 6px; }
   body.rl-calc-auto details.c39s-fold > .card { box-shadow: none; border: 0; border-radius: 0; padding-top: 4px; margin: 0; }
   body.rl-calc-auto details.c39s-fold[open] > summary { border-bottom: 1px solid var(--line); }
@@ -767,16 +782,25 @@
         <small id="c39sNhisSub">—</small>
       </div>
     </div>
-    <div class="c39s-salary">
-      <span class="c39s-salary-tx" id="c39sSalaryLine">기준 연봉 — · —</span>
-      <button type="button" class="c39s-salary-btn" id="c39sSalaryBtn" aria-controls="v39InputFold">연봉·유형 바꾸기</button>
+    <div class="c39s-salary" id="c39sSalaryBox">
+      <div class="c39s-salary-row">
+        <label class="c39s-salary-lbl" for="c39sSalaryInput">기준 연봉</label>
+        <span class="c39s-salary-field">
+          <input id="c39sSalaryInput" type="number" min="0" max="50000" step="100" inputmode="numeric" autocomplete="off" value="5000" aria-label="기준 연봉 (만원)" />
+          <span class="c39s-salary-unit">만원</span>
+        </span>
+      </div>
+      <div class="c39s-typechips" id="c39sTypeChips" role="group" aria-label="가입자 유형 선택">
+        <button type="button" class="c39s-typebtn" data-member="employee" aria-pressed="true">직장가입자</button>
+        <button type="button" class="c39s-typebtn" data-member="regional" aria-pressed="false">지역가입자</button>
+      </div>
     </div>
-    <p class="c39s-note">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 입력 기준 · 아래 [연봉 · 배당 입력값 직접 바꾸기]에서 직접 고칠 수 있어요</p>
+    <p class="c39s-note">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 입력 기준 · 연봉·가입자 유형은 여기서 바로 바꾸면 즉시 다시 계산돼요</p>
   </section>
 
   <div class="grid-2">
     <details class="c39s-fold" id="v39InputFold" open>
-      <summary><span>연봉 · 배당 입력값 직접 바꾸기</span><span class="c39s-foldhint">자동 연동 중 · 누르면 펼침</span></summary>
+      <summary id="v39InputFoldSum"><span>연봉 · 배당 · 공제 입력값</span><span class="c39s-foldhint" id="c39sFoldHint">펼치기 ▼</span></summary>
       <section class="card" aria-label="입력">
       <h2 class="card-title">
         <span>① 내 조건 입력</span>
@@ -799,6 +823,10 @@
           <button type="button" class="chip" data-val="5000">5천</button>
           <button type="button" class="chip" data-val="8000">8천</button>
           <button type="button" class="chip" data-val="12000">1.2억</button>
+        </div>
+        <div class="chip-row" id="salaryTypeChips" role="group" aria-label="가입자 유형 선택">
+          <button type="button" class="chip" data-member="employee" aria-pressed="true">직장가입자</button>
+          <button type="button" class="chip" data-member="regional" aria-pressed="false">지역가입자</button>
         </div>
       </div>
 
@@ -1873,7 +1901,7 @@
       };
       img.onload = function () { finish(true); };
       img.onerror = function () { finish(false); };
-      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=42";
+      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=43";
       if (img.complete) finish(img.naturalWidth > 0);
       setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 1500);
     });
@@ -2440,14 +2468,18 @@
     setT("c39sAddTaxSub", r.addTax <= 0 ? "추가 납부 없음" : ("월 약 " + fmt(r.addTax / 12)));
     setT("c39sNhis", r.nhis <= 0 ? "없음" : fmt(r.nhis));
     setT("c39sNhisSub", r.nhis <= 0 ? "추가 건보료 0원" : ("월 " + fmt(r.nhis / 12)));
-    var salLine = document.getElementById("c39sSalaryLine");
-    if (salLine) {
-      salLine.innerHTML = "기준 연봉 <b>" + escHtml(fmtMan(Math.round((Number(r.salary) || 0) / 10000))) + "</b> · " + (r.isEmp ? "직장가입자" : "지역가입자");
-    }
     var aEl = document.getElementById("c39sAddTax");
     if (aEl) aEl.className = "num " + (r.addTax <= 0 ? "good" : "bad");
     var nEl = document.getElementById("c39sNhis");
     if (nEl) nEl.className = "num " + (r.nhis <= 0 ? "good" : "bad");
+  }
+
+  /* v43: 상세 입력 접힘 문구(펼침/접힘) — ▲/▼ 아이콘은 CSS ::after */
+  function syncFoldHint() {
+    var fold = document.getElementById("v39InputFold");
+    var hint = document.getElementById("c39sFoldHint");
+    if (!fold || !hint) return;
+    hint.textContent = fold.open ? "접기 ▲" : "펼치기 ▼";
   }
 
   /* v39: 자동 연동 상태면 요약 카드 표시 + 입력칸 접힘, 직접 입력이면 입력칸 펼침 */
@@ -2457,9 +2489,25 @@
     if (fold) fold.open = !on;
     var box = document.getElementById("v39CalcSummary");
     if (box && !on) box.hidden = true;
-    if (on) {
-      var manualHint = document.querySelector(".c39s-foldhint");
-      if (manualHint) manualHint.textContent = "자동 연동 중 · 누르면 펼침";
+    syncFoldHint();
+  }
+
+  /* v43: 상단 [기준 연봉] 입력칸 + [직장가입자 | 지역가입자] 토글을 계산 결과(r)와 동기화 */
+  var LAST_EMP_SALARY_KEY = "calc_last_emp_salary_v1";
+  function syncTopSalaryUI(r) {
+    var topIn = document.getElementById("c39sSalaryInput");
+    if (topIn && document.activeElement !== topIn) topIn.value = salaryInput.value;
+    var kind = r.isEmp ? "employee" : "regional";
+    var btns = document.querySelectorAll("#c39sTypeChips .c39s-typebtn");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-member") === kind;
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var chips = document.querySelectorAll("#salaryTypeChips .chip[data-member]");
+    for (var j = 0; j < chips.length; j++) {
+      var on2 = chips[j].getAttribute("data-member") === kind;
+      chips[j].classList.toggle("active", on2);
+      chips[j].setAttribute("aria-pressed", on2 ? "true" : "false");
     }
   }
 
@@ -2706,6 +2754,7 @@
     nhisEl.className = r.nhis <= 0 ? "kpi-v good" : "kpi-v bad";
     document.getElementById("nhisMonthly").textContent = r.nhis <= 0 ? "추가 건보료 0원" : ("월 " + fmt(r.nhis / 12));
     syncV39CalcSummary(r);
+    syncTopSalaryUI(r);
 
     var denom = div > 0 ? div : 1;
     document.getElementById("segNet").style.width = (div > 0 ? (r.netYear / denom * 100) : 100).toFixed(1) + "%";
@@ -2892,13 +2941,61 @@
     } catch (e) { done(cliffFallbackCopy(txt)); }
   });
 
-  var c39sSalaryBtnEl = document.getElementById("c39sSalaryBtn");
-  if (c39sSalaryBtnEl) c39sSalaryBtnEl.addEventListener("click", function () {
-    var foldEl = document.getElementById("v39InputFold");
-    if (foldEl) foldEl.open = true;
-    try { salaryInput.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {}
-    try { salaryInput.focus(); salaryInput.select(); } catch (e2) {}
+  /* v43: 상단 [기준 연봉] 입력칸 — 기존 연봉 입력(salaryInput)과 양방향 동기화 */
+  var c39sSalaryInputEl = document.getElementById("c39sSalaryInput");
+  if (c39sSalaryInputEl) c39sSalaryInputEl.addEventListener("input", function () {
+    var raw = String(this.value || "").replace(/[^0-9]/g, "");
+    if (raw !== this.value) { try { this.value = raw; } catch (e) {} }
+    var v = Math.min(50000, Math.max(0, Number(raw) || 0));
+    salaryInput.value = String(v);
+    salaryRange.value = Math.min(20000, v);
+    saveKey("salary_man", String(v));
+    render();
   });
+  if (c39sSalaryInputEl) c39sSalaryInputEl.addEventListener("blur", function () {
+    if (String(this.value || "") === "") { this.value = "0"; }
+  });
+
+  /* v43: 직장가입자 | 지역가입자 토글 — 지역가입자 = 연봉 0원 기준(compute()는 연봉 > 0 이면 직장가입자) */
+  function applyMemberType(kind) {
+    var cur = Math.max(0, Number(salaryInput.value) || 0);
+    if (kind === "regional") {
+      if (cur > 0) { try { localStorage.setItem(LAST_EMP_SALARY_KEY, String(cur)); } catch (e) {} }
+      salaryInput.value = "0";
+      salaryRange.value = 0;
+      saveKey("salary_man", "0");
+    } else if (cur === 0) {
+      var prev = 5000;
+      try {
+        var sv = localStorage.getItem(LAST_EMP_SALARY_KEY);
+        if (sv !== null && Number(sv) > 0) prev = Number(sv);
+      } catch (e) {}
+      prev = Math.min(50000, Math.max(0, Math.round(prev)));
+      salaryInput.value = String(prev);
+      salaryRange.value = Math.min(20000, prev);
+      saveKey("salary_man", String(prev));
+    }
+    render();
+  }
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var b = t.closest("#c39sTypeChips .c39s-typebtn, #salaryTypeChips .chip[data-member]");
+    if (!b) return;
+    applyMemberType(b.getAttribute("data-member"));
+  });
+
+  /* v43: 상세 입력 접힘 — 요약을 다시 누르면 확실히 접히도록 명시적 open 토글 + 문구/아이콘 갱신 */
+  var v39FoldEl = document.getElementById("v39InputFold");
+  var v39FoldSumEl = document.getElementById("v39InputFoldSum");
+  if (v39FoldEl) {
+    v39FoldEl.addEventListener("toggle", syncFoldHint);
+    if (v39FoldSumEl) v39FoldSumEl.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      v39FoldEl.open = !v39FoldEl.open;
+      syncFoldHint();
+    });
+  }
 
   var calcPfToggleEl = document.getElementById("calcPfToggle");
   if (calcPfToggleEl) calcPfToggleEl.addEventListener("click", function () {
@@ -3027,9 +3124,9 @@
   } catch (e) {}
 })();
 </script>
-<script src="./range-guard.js?v=42"></script>
-<script src="./pwa-banner.js?v=42" defer></script>
-<script src="./nav-drawer.js?v=42" defer></script>
+<script src="./range-guard.js?v=43"></script>
+<script src="./pwa-banner.js?v=43" defer></script>
+<script src="./nav-drawer.js?v=43" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

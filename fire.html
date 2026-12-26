@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=42" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=42" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=43" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=43" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -616,6 +616,26 @@
   .scn-chip.add { border-style: dashed; border-color: var(--accent); color: var(--accent-ink); background: var(--card); font-weight: 800; }
   .scn-chip:active { transform: scale(0.97); }
 
+  /* ===== v43: 저장한 플랜 0개 — 배당 기록 0건 화면과 같은 결의 빈 상태 + 예시 체험 ===== */
+  .scn-empty { text-align: center; padding: 22px 16px 16px; }
+  .scn-empty[hidden] { display: none; }
+  .scn-empty-msg { margin: 0 0 14px; font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; word-break: keep-all; }
+  .scn-empty-first {
+    width: 100%; min-height: 48px; border: 0; border-radius: 999px;
+    background: var(--accent-ink); color: var(--on-accent, #fffdfa);
+    font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+    box-shadow: 0 8px 18px rgba(155,79,43,.22);
+  }
+  .scn-empty-first:active { transform: scale(.98); }
+  .scn-empty-demo { display: block; width: 100%; margin: 10px auto 0; padding: 8px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; }
+  .scn-demo-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent, #c86d3b);
+    background: var(--accent-soft, #faece2); font-size: 12px; font-weight: 700; color: var(--accent-ink, #a8501f);
+  }
+  .scn-demo-bar[hidden] { display: none; }
+  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #c86d3b); border-radius: 999px; background: var(--card, #fffdfa); color: var(--accent-ink, #a8501f); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+
   /* 바텀시트 (입력) */
   .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(22,15,10,0.52); }
   .scn-sheet {
@@ -743,10 +763,23 @@
     <p class="sub">생활비와 자산을 넣으면 배당소득세와 퇴직 후 지역 건강보험료까지 반영한 필요 자산과 은퇴 가능 시점을 계산합니다.</p>
   </header>
 
-  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행) -->
-  <div class="scn-bar" id="scnBar" aria-label="저장된 시나리오">
+  <!-- v43: 저장한 플랜이 없을 때의 빈 상태 — 배당 기록 0건 화면과 같은 결 -->
+  <section class="card scn-empty" id="scnEmptyCard" aria-label="첫 플랜 시작">
+    <p class="scn-empty-msg" id="scnEmptyMsg">아직 저장한 플랜이 없어요.<br>은퇴 목표와 생활비를 넣어 플랜을 만들어 보세요!</p>
+    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
+    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시로 체험해 보기 →</button>
+  </section>
+
+  <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
+  <div class="scn-demo-bar" id="scnDemoBar" hidden>
+    <span id="scnDemoMsg">지금은 예시로 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
+    <button type="button" class="link-btn" id="scnDemoClearBtn">예시 끝내기</button>
+  </div>
+
+  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
+  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
     <div class="scn-row">
-      <span class="scn-title">📁 내 시나리오 <small id="scnCount">1</small></span>
+      <span class="scn-title">📁 내 시나리오 <small id="scnCount">0</small></span>
       <span class="scn-acts">
         <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
         <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
@@ -1010,12 +1043,12 @@
 <section class="scn-sheet" id="scnSheet" role="dialog" aria-modal="true" aria-labelledby="scnSheetTitle" hidden>
   <span class="scn-grip" aria-hidden="true"></span>
   <div class="scn-sheet-head">
-    <h2 id="scnSheetTitle">시나리오 입력</h2>
+    <h2 id="scnSheetTitle">플랜 입력</h2>
     <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기">✕</button>
   </div>
   <div class="scn-sheet-body" id="scnSheetBody">
     <div class="scn-name-row">
-      <label for="scnNameInput">시나리오 이름</label>
+      <label for="scnNameInput">플랜 이름</label>
       <input id="scnNameInput" type="text" maxlength="24" autocomplete="off" placeholder="예: 안정형 · 배당 집중" />
     </div>
       <!-- ① 입력 -->
@@ -1440,6 +1473,8 @@
   }
   function saveState() {
     if (draftMode) return; // v42: 바텀시트 편집 중(저장 전)에는 저장하지 않음
+    if (typeof demoPreview !== "undefined" && demoPreview) return; // v43: 예시 체험은 메모리 전용 — 저장 안 함
+    if (!scnStore.items.length) return; // v43: 저장한 플랜이 없을 때는 입력값을 남기지 않는다(첫 플랜 저장 때 커밋)
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     persistActiveScenario(); // v42: 활성 시나리오에도 함께 저장
   }
@@ -2882,17 +2917,28 @@
 
 
   /* ============================================================
-   * v42: 시나리오 다중 저장 + 바텀시트 입력 (앱형)
-   *  - 저장 키: ronyanglab_scenarios_fire_v1 (최대 10개)
-   *  - 기존 rl_fire_v1 값은 최초 1회 '내 기본 플랜'으로 이관하고 계속 함께 갱신
+   * v43: 사용자가 직접 저장한 플랜만 칩으로 — 시나리오 다중 저장 + 바텀시트 입력 (앱형)
+   *  - 저장 키: ronyanglab_scenarios_fire_v1 (최대 10개 · v2)
+   *  - v42가 자동으로 만들던 '내 기본 플랜'은 더 이상 만들지 않고, 남아 있으면 조용히 정리
+   *  - 저장한 플랜이 없으면: 빈 상태 안내 + [+ 첫 플랜 만들기] + [예시로 체험해 보기]
+   *  - 예시 체험은 메모리 전용(localStorage 미저장) — 새로고침·페이지 이동·[예시 끝내기] 때 자동 해제
    *  - 계산 함수(compute*)는 건드리지 않고 state만 교체
    * ============================================================ */
   var SCENARIO_KEY = "ronyanglab_scenarios_fire_v1";
   var SCENARIO_MAX = 10;
-  var scnStore = { v: 1, activeId: null, items: [] };
+  var scnStore = { v: 2, activeId: null, items: [] };
   var draftMode = false;
   var draftIsNew = false;
   var draftPfTouched = false;
+  var draftBaseState = null;
+  var demoPreview = false;
+  var demoStateBefore = null;
+
+  var DEMO_STATE = {
+    age: 38, targetAge: 52, assets: 30000, monthly: 250, retPct: 6.0, living: 300, swrPct: 4.0,
+    rateMode: "yield", rateModeChosen: false, taxMode: "on", incomeMode: "auto", incomeModeChosen: false,
+    finIncome: 3000, household: "single", spouseIncome: 0, propMode: "simple", propertyBase: 0, pension: 0
+  };
 
   function scnNow() { return new Date().toISOString(); }
   function scnClone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -2908,7 +2954,7 @@
     try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(scnStore)); } catch (e) {}
   }
   function persistActiveScenario() {
-    if (draftMode) return;
+    if (draftMode || demoPreview) return;
     var a = scnActive();
     if (!a) return;
     a.state = scnClone(state);
@@ -2918,57 +2964,67 @@
   function writeLegacyState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
+  function clearLegacyState() {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
   function initScenarios() {
-    var ok = false;
+    var loaded = [];
     try {
       var raw = localStorage.getItem(SCENARIO_KEY);
       if (raw) {
         var o = JSON.parse(raw);
-        if (o && Array.isArray(o.items) && o.items.length) {
-          var arr = [];
-          for (var i = 0; i < o.items.length && arr.length < SCENARIO_MAX; i++) {
+        if (o && Array.isArray(o.items)) {
+          for (var i = 0; i < o.items.length && loaded.length < SCENARIO_MAX; i++) {
             var it = o.items[i];
             if (!it || typeof it !== "object" || !it.state) continue;
-            arr.push({
+            var nm = String(it.name || ("새 플랜 " + (loaded.length + 1))).slice(0, 24);
+            // v43: v42가 자동 이관한 '내 기본 플랜'은 사용자가 직접 저장한 적 없는 기본값 → 조용히 정리
+            if (nm === "내 기본 플랜" && !it.userSaved) continue;
+            loaded.push({
               id: String(it.id || scnId()),
-              name: String(it.name || ("시나리오 " + (arr.length + 1))).slice(0, 24),
+              name: nm,
               state: sanitizeState(it.state),
-              updatedAt: it.updatedAt || scnNow()
+              updatedAt: it.updatedAt || scnNow(),
+              userSaved: true
             });
           }
-          if (arr.length) {
-            scnStore = { v: 1, activeId: null, items: arr };
-            var found = false;
-            for (var j = 0; j < arr.length; j++) if (arr[j].id === o.activeId) found = true;
-            scnStore.activeId = found ? o.activeId : arr[0].id;
+          if (loaded.length) {
+            var active = null;
+            for (var j = 0; j < loaded.length; j++) if (loaded[j].id === o.activeId) active = loaded[j];
+            scnStore = { v: 2, activeId: (active || loaded[0]).id, items: loaded };
             state = scnClone(scnActive().state);
-            ok = true;
+            writeLegacyState();
           }
         }
       }
     } catch (e) {}
-    if (!ok) {
-      // 기존 rl_fire_v1 값(또는 기본값)을 첫 시나리오 '내 기본 플랜'으로 이관
-      var first = { id: scnId(), name: "내 기본 플랜", state: scnClone(state), updatedAt: scnNow() };
-      scnStore = { v: 1, activeId: first.id, items: [first] };
-      persistScenarioStore();
+    if (!loaded.length) {
+      scnStore = { v: 2, activeId: null, items: [] };
+      try { localStorage.removeItem(SCENARIO_KEY); } catch (e) {}
+      /* 저장한 플랜이 없으면 state는 loadState()가 읽은 기존 저장값(또는 기본값)을 그대로 보여 준다 */
     }
-    writeLegacyState();
   }
 
   function renderScenarioBar() {
+    var n = scnStore.items.length;
+    var bar = $("scnBar"), empty = $("scnEmptyCard"), demoBar = $("scnDemoBar");
+    if (bar) bar.hidden = n === 0;
+    if (empty) empty.hidden = !(n === 0 && !demoPreview);
+    if (demoBar) demoBar.hidden = !demoPreview;
     var chips = $("scnChips");
-    if (!chips) return;
-    var html = "";
-    for (var i = 0; i < scnStore.items.length; i++) {
-      var it = scnStore.items[i];
-      var on = it.id === scnStore.activeId;
-      html += '<button type="button" class="scn-chip' + (on ? " active" : "") + '" data-id="' + scnEsc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + scnEsc(it.name) + '</button>';
+    if (chips) {
+      var html = "";
+      for (var i = 0; i < n; i++) {
+        var it = scnStore.items[i];
+        var on = it.id === scnStore.activeId;
+        html += '<button type="button" class="scn-chip' + (on ? " active" : "") + '" data-id="' + scnEsc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + scnEsc(it.name) + '</button>';
+      }
+      if (n > 0) html += '<button type="button" class="scn-chip add" id="scnAddBtn">+ 플랜 추가</button>';
+      chips.innerHTML = html;
     }
-    html += '<button type="button" class="scn-chip add" id="scnAddBtn">+ 새 시나리오</button>';
-    chips.innerHTML = html;
-    var cnt = $("scnCount"); if (cnt) cnt.textContent = String(scnStore.items.length);
-    var delBtn = $("scnDelBtn"); if (delBtn) delBtn.disabled = scnStore.items.length <= 1;
+    var cnt = $("scnCount"); if (cnt) cnt.textContent = String(n);
+    var delBtn = $("scnDelBtn"); if (delBtn) delBtn.disabled = n === 0;
+    var editBtn = $("scnEditBtn"); if (editBtn) editBtn.disabled = n === 0;
   }
 
   function switchScenario(id) {
@@ -2976,6 +3032,7 @@
     var target = null;
     for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === id) target = scnStore.items[i];
     if (!target) return;
+    if (demoPreview) { demoPreview = false; demoStateBefore = null; }
     scnStore.activeId = id;
     state = scnClone(target.state);
     writeLegacyState();
@@ -2984,17 +3041,24 @@
     renderScenarioBar();
   }
   function deleteActiveScenario() {
-    if (scnStore.items.length <= 1) return;
     var a = scnActive();
     if (!a) return;
-    if (!window.confirm('"' + a.name + '" 시나리오를 삭제할까요? 저장된 입력값도 함께 지워져요.')) return;
+    if (!window.confirm('"' + a.name + '" 플랜을 삭제할까요? 저장한 조건도 함께 지워져요.')) return;
     var idx = 0;
     for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === a.id) { idx = i; break; }
     scnStore.items.splice(idx, 1);
-    var next = scnStore.items[Math.min(idx, scnStore.items.length - 1)] || scnStore.items[0];
-    scnStore.activeId = next.id;
-    state = scnClone(next.state);
-    writeLegacyState();
+    if (scnStore.items.length) {
+      var next = scnStore.items[Math.min(idx, scnStore.items.length - 1)] || scnStore.items[0];
+      scnStore.activeId = next.id;
+      state = scnClone(next.state);
+      writeLegacyState();
+    } else {
+      scnStore.activeId = null;
+      demoPreview = false;
+      demoStateBefore = null;
+      clearLegacyState();
+      state = defaultState();
+    }
     persistScenarioStore();
     render();
     renderScenarioBar();
@@ -3002,9 +3066,32 @@
   function nextScenarioName() {
     var n = scnStore.items.length + 1, used = {}, i;
     for (i = 0; i < scnStore.items.length; i++) used[scnStore.items[i].name] = true;
-    var name = "새 시나리오 " + n;
-    while (used[name]) { n++; name = "새 시나리오 " + n; }
+    var name = "새 플랜 " + n;
+    while (used[name]) { n++; name = "새 플랜 " + n; }
     return name;
+  }
+
+  /* ---------- 예시로 체험해 보기 (메모리 전용 · localStorage 미저장) ---------- */
+  function onScnDemo() {
+    if (draftMode) return;
+    if (!demoPreview) demoStateBefore = scnClone(state);
+    demoPreview = true;
+    state = sanitizeState(DEMO_STATE);
+    render();
+    renderScenarioBar();
+  }
+  function endScnDemo(skipRender) {
+    if (!demoPreview) return false;
+    demoPreview = false;
+    if (scnStore.items.length) {
+      var a = scnActive();
+      state = a ? scnClone(a.state) : defaultState();
+    } else {
+      state = demoStateBefore ? scnClone(demoStateBefore) : defaultState();
+    }
+    demoStateBefore = null;
+    if (!skipRender) { render(); renderScenarioBar(); }
+    return true;
   }
 
   /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
@@ -3024,17 +3111,19 @@
   function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
   function openScenarioSheet(isNew) {
     if (isNew && scnStore.items.length >= SCENARIO_MAX) {
-      window.alert("시나리오는 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요.");
+      window.alert("플랜은 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요.");
       return;
     }
     draftMode = true;
     draftIsNew = !!isNew;
     draftPfTouched = false;
-    state = scnClone(scnActive().state);
+    draftBaseState = scnClone(state); // v43: 취소 시 되돌릴 현재 상태(저장된 플랜이 없을 때 대비)
+    var act = scnActive();
+    if (!isNew && !act) draftIsNew = true;
     var nm = $("scnNameInput");
-    if (nm) nm.value = isNew ? nextScenarioName() : scnActive().name;
+    if (nm) nm.value = (draftIsNew) ? nextScenarioName() : act.name;
     var t = $("scnSheetTitle");
-    if (t) t.textContent = isNew ? "새 시나리오 만들기" : "시나리오 수정";
+    if (t) t.textContent = (draftIsNew) ? (scnStore.items.length === 0 ? "첫 플랜 만들기" : "새 플랜 만들기") : "플랜 수정";
     setSheetMsg("");
     openSheetUI();
     render();
@@ -3049,8 +3138,11 @@
     draftPfTouched = false;
     var a = scnActive();
     if (a) state = scnClone(a.state);
+    else if (draftBaseState) state = scnClone(draftBaseState);
+    draftBaseState = null;
     hideSheetUI();
     render();
+    renderScenarioBar();
   }
   function saveScenarioSheet() {
     if (!draftMode) return;
@@ -3059,13 +3151,13 @@
     var nm = $("scnNameInput");
     var name = String(nm ? nm.value : "").replace(/\s+/g, " ").trim().slice(0, 24);
     if (!name) {
-      setSheetMsg("시나리오 이름을 넣어 주세요.");
+      setSheetMsg("플랜 이름을 넣어 주세요.");
       try { if (nm) nm.focus(); } catch (e) {}
       return;
     }
     if (draftIsNew) {
-      if (scnStore.items.length >= SCENARIO_MAX) { setSheetMsg("시나리오는 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요."); return; }
-      var item = { id: scnId(), name: name, state: scnClone(state), updatedAt: scnNow() };
+      if (scnStore.items.length >= SCENARIO_MAX) { setSheetMsg("플랜은 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요."); return; }
+      var item = { id: scnId(), name: name, state: scnClone(state), updatedAt: scnNow(), userSaved: true };
       scnStore.items.push(item);
       scnStore.activeId = item.id;
     } else {
@@ -3074,9 +3166,13 @@
       a.name = name;
       a.state = scnClone(state);
       a.updatedAt = scnNow();
+      a.userSaved = true;
     }
     draftMode = false;
     draftIsNew = false;
+    draftBaseState = null;
+    demoPreview = false;
+    demoStateBefore = null;
     if (draftPfTouched) { draftPfTouched = false; markPfManual(); } // 시트에서 직접 고친 값이면 저장 시에만 '직접 수정' 플래그 적용
     writeLegacyState();
     persistScenarioStore();
@@ -3101,6 +3197,9 @@
     }
     var eb = $("scnEditBtn"); if (eb) eb.addEventListener("click", function () { openScenarioSheet(false); });
     var db = $("scnDelBtn"); if (db) db.addEventListener("click", deleteActiveScenario);
+    var fb = $("scnFirstBtn"); if (fb) fb.addEventListener("click", function () { openScenarioSheet(true); });
+    var dm = $("scnDemoBtn"); if (dm) dm.addEventListener("click", onScnDemo);
+    var dc = $("scnDemoClearBtn"); if (dc) dc.addEventListener("click", function () { endScnDemo(); });
     var sv = $("scnSheetSave"); if (sv) sv.addEventListener("click", saveScenarioSheet);
     var cc = $("scnSheetCancel"); if (cc) cc.addEventListener("click", cancelScenarioSheet);
     var sc = $("scnScrim"); if (sc) sc.addEventListener("click", cancelScenarioSheet);
@@ -3109,6 +3208,11 @@
     if (nm) nm.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveScenarioSheet(); } });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && draftMode) cancelScenarioSheet();
+    });
+    /* v43: 예시 체험은 메모리 전용 — 페이지를 떠나거나(뒤로가기 캐시 포함) 돌아오면 자동 해제 */
+    window.addEventListener("pagehide", function () { if (demoPreview) endScnDemo(true); });
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) { if (demoPreview) endScnDemo(); else { render(); renderScenarioBar(); } }
     });
   }
 
@@ -3123,14 +3227,17 @@
     save: saveScenarioSheet,
     cancel: cancelScenarioSheet,
     remove: deleteActiveScenario,
-    isOpen: function () { var sh = $("scnSheet"); return !!(sh && !sh.hidden); }
+    isOpen: function () { var sh = $("scnSheet"); return !!(sh && !sh.hidden); },
+    isDemo: function () { return demoPreview; },
+    openDemo: onScnDemo,
+    endDemo: endScnDemo
   };
 
   /* ---------- 초기화 ---------- */
   var pfBtn = document.getElementById("pfLoadBtn");
   if (pfBtn) pfBtn.addEventListener("click", function () { applySavedPortfolio(); });
   loadState();
-  initScenarios(); // v42: 저장된 시나리오 로드 (없으면 기존 rl_fire_v1 → '내 기본 플랜')
+  initScenarios(); // v43: 사용자가 저장한 플랜만 로드 (자동 '내 기본 플랜' 없음)
   bindScenarioUI();
   pfManual = isPfManual();
   var fromPortfolio = false;
@@ -3151,9 +3258,9 @@
   renderScenarioBar();
 })();
 </script>
-<script src="./range-guard.js?v=42"></script>
-<script src="./pwa-banner.js?v=42" defer></script>
-<script src="./nav-drawer.js?v=42" defer></script>
+<script src="./range-guard.js?v=43"></script>
+<script src="./pwa-banner.js?v=43" defer></script>
+<script src="./nav-drawer.js?v=43" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
