@@ -1023,6 +1023,10 @@
     var s = String(raw == null ? "" : raw).trim().toLowerCase();
     return (s === "isa" || s === "pension" || s === "irp") ? s : "general";
   }
+  /* v44-12: 기존 행의 별칭(메모) 보존 · 랭킹에서 추가한 행(빈 별칭)에만 합산 */
+  function normMemo(raw) {
+    return String(raw == null ? "" : raw).replace(/\s+/g, " ").trim().slice(0, 16);
+  }
   function addToPortfolio(sym, qty, acct) {
     var it = META[sym], d = DATA[sym];
     if (!it) return { ok: false, msg: "종목 정보를 찾지 못했어요." };
@@ -1036,21 +1040,21 @@
       if (!s) continue;
       items.push({
         symbol: s, name: String(raw.name || ""), shares: Math.max(0, Math.floor(Number(raw.shares) || 0)),
-        acct: normAcct(raw.acct)
+        acct: normAcct(raw.acct), memo: normMemo(raw.memo)
       });
       if (Number(raw.avgPrice) > 0) items[items.length - 1].avgPrice = Number(raw.avgPrice);
       if (Number(raw.weight) > 0) items[items.length - 1].weight = Number(raw.weight);
     }
     var acctKey = normAcct(acct);
     var found = -1;
-    for (var j = 0; j < items.length; j++) if (items[j].symbol === sym && items[j].acct === acctKey) { found = j; break; }
+    for (var j = 0; j < items.length; j++) if (items[j].symbol === sym && items[j].acct === acctKey && items[j].memo === "") { found = j; break; }
     if (found >= 0) {
       items[found].shares += qty;
     } else {
       if (items.length >= MAX_PF_ITEMS) {
         return { ok: false, msg: "최대 " + MAX_PF_ITEMS + "종목까지 넣을 수 있어요. <a href=\"./portfolio.html\">내 포트폴리오</a>에서 정리해 주세요." };
       }
-      items.push({ symbol: sym, name: it.name, shares: qty, acct: acctKey });
+      items.push({ symbol: sym, name: it.name, shares: qty, acct: acctKey, memo: "" });
     }
     var fx = Number(p.fxRate);
     if (!isFinite(fx) || fx < 500 || fx > 3000) fx = DEFAULT_FX;

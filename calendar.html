@@ -865,7 +865,7 @@
       <div class="kpi">
         <div class="kpi-k">연간 예상 지급 횟수</div>
         <div class="kpi-v" id="kpiPayments">—</div>
-        <div class="kpi-m" id="kpiPaymentsSub">최근 1년 지급 내역 기준</div>
+        <div class="kpi-m" id="kpiPaymentsSub">최근 1년 기준</div>
       </div>
     </div>
 
@@ -985,8 +985,14 @@
     var k = acctOf(a);
     return k === "isa" ? "ISA" : (k === "pension" ? "연금저축" : (k === "irp" ? "IRP" : "일반"));
   }
-  function itemKey(sym, acct) {
-    return String(sym == null ? "" : sym).trim().toUpperCase() + "|" + acctOf(acct);
+  /* v44-12: 별칭/메모 정규화 — 앞뒤·연속 공백 정리, 최대 16자 · 없으면 빈 문자열 */
+  var MEMO_MAX = 16;
+  function memoOf(raw) {
+    return String(raw == null ? "" : raw).replace(/\s+/g, " ").trim().slice(0, MEMO_MAX);
+  }
+  /* v44-9: (종목·계좌) · v44-12: 같은 계좌에서도 별칭(메모)이 다르면 별도 행 */
+  function itemKey(sym, acct, memo) {
+    return String(sym == null ? "" : sym).trim().toUpperCase() + "|" + acctOf(acct) + "|" + memoOf(memo);
   }
   var CHART_PAD_L = 4;
   var CHART_PAD_R = 4;
@@ -1127,7 +1133,7 @@
    * ================================================================ */
   function defaultState() {
     return {
-      holdings: DEFAULT_HOLDINGS.map(function (h) { return { symbol: h.symbol, qty: h.qty, acct: "general" }; }),
+      holdings: DEFAULT_HOLDINGS.map(function (h) { return { symbol: h.symbol, qty: h.qty, acct: "general", memo: "" }; }),
       taxMode: "after",
       fxRate: DEFAULT_FX,
       fxManual: false,
@@ -1151,7 +1157,7 @@
         var qty = Number(h.qty);
         if (!isFinite(qty) || qty < 0) qty = 0;
         qty = Math.min(Math.floor(qty), 99999999);
-        holdings.push({ symbol: sym, qty: qty, acct: acctOf(h.acct) });
+        holdings.push({ symbol: sym, qty: qty, acct: acctOf(h.acct), memo: memoOf(h.memo) });
       }
       var taxMode = s.taxMode === "before" ? "before" : "after";
       var fxRate = Number(s.fxRate);
@@ -1220,13 +1226,14 @@
         var sym = String(it.symbol || "").trim().toUpperCase().slice(0, 15);
         if (!SYMBOL_PATTERN.test(sym)) continue;
         var acct = acctOf(it.acct);
+        var memo = memoOf(it.memo);
         var dup = false;
-        for (var j = 0; j < items.length; j++) if (itemKey(items[j].symbol, items[j].acct) === itemKey(sym, acct)) dup = true;
+        for (var j = 0; j < items.length; j++) if (itemKey(items[j].symbol, items[j].acct, items[j].memo) === itemKey(sym, acct, memo)) dup = true;
         if (dup) continue;
         var shares = Number(it.shares);
         if (!isFinite(shares) || shares < 0) shares = 0;
         shares = Math.min(Math.floor(shares), 99999999);
-        items.push({ symbol: sym, qty: shares, acct: acct });
+        items.push({ symbol: sym, qty: shares, acct: acct, memo: memo });
       }
       if (!items.length) return null;
       var fxRate = Number(p.fxRate);
@@ -1618,18 +1625,19 @@
       if (!isFinite(qty) || qty < 0) qty = 0;
       qty = Math.min(Math.floor(qty), 99999999);
       var acct = acctOf(h.acct);
-      var r = { idx: i, sym: sym, qty: qty, acct: acct, status: "ok", message: "", data: null };
+      var memo = memoOf(h.memo);
+      var r = { idx: i, sym: sym, qty: qty, acct: acct, memo: memo, status: "ok", message: "", data: null };
 
       if (!sym) {
         r.status = "empty";
       } else if (!SYMBOL_PATTERN.test(sym)) {
         r.status = "error";
         r.message = "티커 형식이 올바르지 않아요 (영문·숫자·점, 예: SCHD · 005930.KS)";
-      } else if (seen[itemKey(sym, acct)]) {
+      } else if (seen[itemKey(sym, acct, memo)]) {
         r.status = "error";
         r.message = "같은 계좌에 이미 추가된 종목이에요 (중복 종목은 계산에서 제외)";
       } else {
-        seen[itemKey(sym, acct)] = true;
+        seen[itemKey(sym, acct, memo)] = true;
         var d = dataCache[sym];
         if (!d || d.status === "loading") {
           r.status = "loading";
@@ -1933,7 +1941,7 @@
     }
 
     els.kpiPayments.textContent = model.totalPayments + "회";
-    els.kpiPaymentsSub.textContent = "최근 1년 지급 내역 기준";
+    els.kpiPaymentsSub.textContent = "최근 1년 기준";
 
     // 금융소득 2,000만 원 간이 게이지 (세전 · 일반계좌 기준 — ISA·연금저축·IRP 분리과세·과세이연 제외)
     var gross = Math.round(model.generalBefore || 0);
@@ -3164,7 +3172,7 @@
     // 종목 추가
     els.addRowBtn.addEventListener("click", function () {
       if (state.holdings.length >= MAX_ROWS) return;
-      state.holdings.push({ symbol: "", qty: 0, acct: "general" });
+      state.holdings.push({ symbol: "", qty: 0, acct: "general", memo: "" });
       markCalManual();
       saveState();
       renderRows();

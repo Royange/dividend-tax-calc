@@ -814,13 +814,15 @@
       var it = p.items[i] || {};
       var sym = String(it.symbol || "").trim().toUpperCase().slice(0, 15);
       /* v44-9: 같은 종목이라도 계좌가 다르면 별도 보유 행 — (종목·계좌) 기준으로만 중복 제거 */
+      /* v44-12: 같은 계좌에서도 별칭(메모)이 다르면 별도 행 — (종목·계좌·별칭) 기준 · memo 보존 */
       var acctKey = acctOf(it.acct);
-      var key = sym + "|" + acctKey;
+      var memo = String(it.memo == null ? "" : it.memo).replace(/\s+/g, " ").trim().slice(0, 16);
+      var key = sym + "|" + acctKey + "|" + memo;
       if (!/^[A-Z0-9.\-^]{1,15}$/.test(sym) || seen[key]) continue;
       seen[key] = true;
       var shares = Number(it.shares);
       if (!isFinite(shares) || shares < 0) shares = 0;
-      items.push({ symbol: sym, shares: Math.floor(shares), acct: acctKey });
+      items.push({ symbol: sym, shares: Math.floor(shares), acct: acctKey, memo: memo });
     }
     var fx = toNum(p.fxRate);
     if (!isFinite(fx) || fx < 500 || fx > 3000) fx = 0;

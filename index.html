@@ -185,16 +185,18 @@
     transform: translateY(-110%); transition: transform 0.2s ease;
   }
   .sticky-bar.show { transform: translateY(0); }
+  /* v44-12: 고액(수천만~억)·좁은 화면에서도 잘림·겹침 없게 — 안 들어가면 오른쪽 금액이 다음 줄로 내려가 우측 정렬 */
   .sticky-inner {
     max-width: 720px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px;
   }
-  .sb-left { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; }
+  .sb-left { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; flex: 0 1 auto; }
   .sb-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .sb-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+  .sb-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .sb-right {
-    font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums;
-    text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    flex: 0 1 auto; max-width: 100%; margin-left: auto;
+    font-size: 11px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums;
+    text-align: right; white-space: nowrap;
   }
   @media (max-width: 719px) { .sticky-bar { display: block; } }
 
