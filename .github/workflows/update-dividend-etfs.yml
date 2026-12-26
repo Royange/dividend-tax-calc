@@ -1,0 +1,61 @@
+name: Update dividend ETF data (120종)
+
+# 로냥랩 배당 연구소 v40 — 배당 ETF 120종 일일 데이터 갱신
+#   1) scripts/update_dividend_etfs.py : Yahoo Finance에서 120종 시세·TTM 배당·1년 수익률 조회 → data/dividend-etfs.json
+#   2) scripts/embed_ranking_fallback.py : 스냅샷을 ranking.html 안(UNIVERSE·FALLBACK·정적 목록)에 심기
+#   3) 바뀐 게 있으면 main에 커밋 → GitHub Pages 재빌드 요청
+# 무료 공개 저장소 Actions로 동작합니다(외부 유료 API 없음).
+
+on:
+  schedule:
+    # 매일 07:40 KST (22:40 UTC) — 미국 장 마감·국내 장 전날 마감 반영
+    - cron: "40 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-dividend-etfs
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update ETF data (Yahoo Finance · 표준 라이브러리만)
+        run: python scripts/update_dividend_etfs.py
+
+      - name: Embed snapshot into ranking.html
+        run: python scripts/embed_ranking_fallback.py
+
+      - name: Commit if changed
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/dividend-etfs.json ranking.html
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No changes"
+          else
+            git commit -m "chore(data): daily dividend ETF snapshot $(date -u -d '+9 hours' +%F)"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Request Pages rebuild
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq '.status' || echo "Pages rebuild request skipped"
