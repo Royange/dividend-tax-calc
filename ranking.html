@@ -12,6 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -34,8 +36,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,6 +45,7 @@
 <title>배당 ETF 120종 순위 · 종목 발굴기 — 월배당·커버드콜 배당수익률 | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -59,24 +61,11 @@
     --bad-soft: #fdecec;
     --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714;
-      --card: #26201c;
-      --ink: #f3ece2;
-      --muted: #b2a599;
-      --line: #3e342d;
-      --accent: #e59162;
-      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
-      --good: #7db38c;
-      --good-soft: #213327;
-      --warn: #f0b35f;
-      --warn-soft: #3a2c12;
-      --bad: #f28f84;
-      --bad-soft: #3c2321;
-      --shadow: none;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -110,9 +99,6 @@
   }
   .top-tabs a[aria-current="page"] {
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .top-tabs a[aria-current="page"] { color: #1c1714; }
   }
 
   /* 헤더 */
@@ -169,7 +155,6 @@
   .fchip:active { transform: scale(.97); }
   .fchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .fchip.on { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
-  @media (prefers-color-scheme: dark) { .fchip.on { color: #1c1714; } }
   .f-sortrow { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
   .f-sortk { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .f-sortwrap { position: relative; flex: 1 1 auto; min-width: 0; }
@@ -208,7 +193,6 @@
     border-radius: 999px; border: 0; background: var(--accent-ink); color: var(--on-accent);
     font: inherit; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap;
   }
-  @media (prefers-color-scheme: dark) { .ctray-go { color: #1c1714; } }
   .ctray-clr {
     border: 0; background: transparent; color: var(--accent-ink);
     font: inherit; font-size: 11.5px; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 4px;
@@ -290,7 +274,6 @@
   .rcb:active { transform: scale(.98); }
   .rcb:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .rcb.on { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
-  @media (prefers-color-scheme: dark) { .rcb.on { color: #1c1714; } }
   .rc-add { margin-top: 8px; padding: 10px; border-radius: 12px; border: 1px dashed var(--accent); background: var(--bg); }
   .rc-add[hidden] { display: none; }
   .rc-add-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -309,7 +292,6 @@
     flex: 1 1 100%; min-height: 40px; border: 0; border-radius: 10px; background: var(--accent);
     color: #fffdfa; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
-  @media (prefers-color-scheme: dark) { .rc-add-go { color: #1c1714; } }
   .rc-add-msg { flex: 1 1 100%; margin: 2px 0 0; font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.45; }
   .rc-add-msg:empty { display: none; }
   .rc-add-msg a { color: var(--accent-ink); }
@@ -348,7 +330,6 @@
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
   .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
-  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); }
   /* 하단 설명 글 */

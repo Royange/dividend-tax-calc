@@ -12,31 +12,30 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <meta name="robots" content="noindex, follow" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="icon" href="/favicon.ico?v=44" sizes="any" />
 <link rel="icon" type="image/png" sizes="192x192" href="/dividend-tax-calc/icons/icon-192.png?v=44" />
 <link rel="apple-touch-icon" href="/dividend-tax-calc/icons/apple-touch-icon.png?v=44" />
 <title>페이지를 찾을 수 없어요 (404) | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0; --card: #fffdfa; --ink: #2d241e; --muted: #74665b;
     --line: #e8dfd1; --accent: #c86d3b; --accent-soft: #faece2; --accent-ink: #a8501f;
     --on-accent: #fffdfa; --good-soft: #eaf3ec; --good: #43714f;
     --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714; --card: #26201c; --ink: #f3ece2; --muted: #b2a599;
-      --line: #3e342d; --accent: #e59162; --accent-soft: #3f2b20; --accent-ink: #e59162;
-      --on-accent: #1c1714; --good-soft: #213327; --good: #7db38c;
-      --shadow: none;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; background: var(--bg); color: var(--ink);

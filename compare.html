@@ -12,6 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -34,8 +36,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,6 +45,7 @@
 <title>배당 ETF 비교 — SCHD·JEPI·JEPQ 배당수익률 | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -63,24 +65,11 @@
     --c4: #9d4a63;
     --radius: 16px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714;
-      --card: #26201c;
-      --ink: #f3ece2;
-      --muted: #b2a599;
-      --line: #3e342d;
-      --accent: #e59162;
-      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
-      --good: #7db38c;
-      --good-soft: #213327;
-      --warn: #f0b35f;
-      --warn-soft: #3a2c12;
-      --bad: #f28f84;
-      --bad-soft: #3c2321;
-      --c4: #d993a8;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -124,9 +113,6 @@
   .top-tabs a:active { transform: scale(0.98); }
   .top-tabs a[aria-current="page"] {
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .top-tabs a[aria-current="page"] { color: #1c1714; }
   }
 
   .card {
@@ -191,9 +177,6 @@
   }
   .chip:active { transform: scale(0.97); }
   .chip.active { background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); }
-  @media (prefers-color-scheme: dark) {
-    .chip.active { color: #1c1714; }
-  }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
   .hint strong { color: var(--ink); }
   .hint a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
@@ -255,9 +238,6 @@
   }
   .seg button:active { transform: scale(0.98); }
   .seg button.active { background: var(--accent-ink); color: var(--on-accent); }
-  @media (prefers-color-scheme: dark) {
-    .seg button.active { color: #1c1714; }
-  }
 
   /* 경고 배너 · 오류 · 로딩 */
   .warn-banner {
@@ -363,9 +343,6 @@
     font-size: 11.5px; min-width: 176px; max-width: 270px;
     font-variant-numeric: tabular-nums;
   }
-  @media (prefers-color-scheme: dark) {
-    .tooltip { box-shadow: 0 6px 18px rgba(45, 36, 30, 0.55); }
-  }
   .tt-date { font-weight: 800; font-size: 12px; margin-bottom: 2px; }
   .tt-row { display: flex; align-items: center; gap: 6px; line-height: 1.75; }
   .tt-row .tt-k {
@@ -401,7 +378,6 @@
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
   .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
-  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
@@ -414,9 +390,6 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     box-shadow: 0 10px 28px rgba(45, 36, 30, 0.18);
-  }
-  @media (prefers-color-scheme: dark) {
-    .ac-list { box-shadow: 0 10px 28px rgba(45, 36, 30, 0.55); }
   }
   .ac-item {
     display: flex; flex-direction: column; gap: 1px;

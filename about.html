@@ -12,14 +12,15 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,19 +45,17 @@
 <title>사이트 소개 · 면책 안내 | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0; --card: #fffdfa; --ink: #2d241e; --muted: #74665b;
     --line: #e8dfd1; --accent: #c86d3b; --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
     --good: #43714f; --good-soft: #eaf3ec; --warn: #9c5a0c; --warn-soft: #fef3c7;
     --bad: #b83c32; --bad-soft: #fdecec; --radius: 16px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714; --card: #26201c; --ink: #f3ece2; --muted: #b2a599;
-      --line: #3e342d; --accent: #e59162; --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
-      --good: #7db38c; --good-soft: #213327; --warn: #f0b35f; --warn-soft: #3a2c12;
-      --bad: #f28f84; --bad-soft: #3c2321;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0; background: var(--bg); color: var(--ink);
@@ -162,7 +161,6 @@
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
   .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
-  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 4px; }
   .disclaimer { font-size: 12px; color: var(--muted); }
@@ -336,6 +334,7 @@
     <h2 id="changelog-title"><span class="num">7</span>최근 업데이트</h2>
     <div class="card">
       <ul class="update-list">
+        <li><span class="update-date">2026-12-26</span><span class="update-text">v44-7 — <b>전 페이지 강제 다크모드 반전 차단 · 입력칸 글씨 가독성 수정</b>: 14개 페이지 모두 <b>라이트 모드 고정</b>(<code>color-scheme: light only</code> 메타·CSS)으로 아이폰 사파리·네이버 인앱·삼성 인터넷 강제 다크모드에서 카드·입력칸이 어둡게 뒤집히지 않게 차단 · <b>내 포트폴리오 관리 시트</b>의 티커·수량·평단가 입력칸과 −/＋ 버튼에 라이트 표면색·진한 글씨색·플레이스홀더 색을 명시해 어떤 환경에서도 글씨·플레이스홀더 명도 대비 4.5:1 이상 유지 · 다크모드 전용 스타일 제거</span></li>
         <li><span class="update-date">2026-12-26</span><span class="update-text">v44-6 — <b>직접 입력에 미국 직투(15%) 버튼 추가</b>: 세금·건보료 계산기 <b>배당·금융소득 유형</b>에 <b>[미국 직투 (15%)]</b> 칩 추가(한미 조세조약 15% 선원천징수 · 외국납부세액공제 제57조 · 지방세특례제한법 제97조 · 근로소득세액공제 제59조 반영, 원천징수 라벨 ‘미국 15%’) · <b>[혼합 입력]</b>에 <b>미국 직투 배당</b> 입력 칸을 더해 미국 직투 + 국내 일반배당 + 이자·국내ETF <b>3가지를 한 번에</b> 계산 · 국내 15.4% 계산 결과는 그대로</span></li>
         <li><span class="update-date">2026-12-26</span><span class="update-text">v44-5 — <b>근로소득세액공제(소득세법 제59조) 반영</b>: 금융소득 2,000만 원 초과 종합과세 시 <b>근로소득분 산출세액의 55%(130만 원 초과분 71.5만 원 + 30%)</b>와 <b>총급여별 한도(최대 74만~최소 20만 원)</b>를 반영해 추가 종합소득세를 실제에 가깝게 계산(연봉 0원·2,000만 원 이하는 그대로) · 결과 카드 요약줄·계산 과정에 <b>단독 연말정산 공제 → 종합합산 공제·차이</b> 표시 · 안내문을 <b>‘근로소득세액공제(소득세법 제59조) 반영 · 그 외 세액공제(자녀·연금 등) 미반영’</b>으로 정정 · 가이드에 공제율·한도표와 계산 예시 추가 · v44-5-1: <b>보유 종목 최대 10 → 50종목</b> (내 자산·월별 배당·홈 예상 배당 일정까지 50종목 연동)</span></li>
         <li><span class="update-date">2026-12-26</span><span class="update-text">v44 — <b>2차 전수 QA 8건 반영(숫자 4 · UI 4)</b>: 목표 월배당 결과 카드 상단에 <b>‘건보료·종합과세 제외(원천징수 15.4%만)’ 기준 배지</b>와 <b>파이어 계산기</b> 링크 · 홈·목표 탭 <b>올해 예상 배당(세후)</b>을 해외 15%·국내 15.4%로 구분한 같은 식으로 통일 · 파이어 필요 자산에 <b>‘연 배당 ÷ 수익률 → 국민연금 반영 −N억 → 최종 필요 자산’</b> 내역 표시 · 세금 탭 <b>‘15.4% 외’</b> 문구를 실제 원천징수(미국 15%·국내 15.4%)로 정정 · <b>계좌 배분</b>은 ‘어느 계좌에 얼마(1·2단계)’와 <b>연 평균·누적 절세액</b>만 첫 화면에 두고 비중·배치표·대체 ETF·비교 차트·문턱·계산 과정은 접힘 · 목표·파이어 <b>‘첫 플랜 만들기’를 한 줄 슬림 바</b>로(첫 화면에 결과 노출) · 계산 방법·기준 안내 설명 전체 접힘 · <b>‘배당 금액별 한눈에 보기’</b>로 이름 변경하고 총 부담률 칸을 덜어 모바일 오른쪽 잘림 제거</span></li>

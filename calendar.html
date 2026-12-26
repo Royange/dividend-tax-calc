@@ -12,14 +12,15 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,6 +45,7 @@
 <title>월별 배당 — 1~12월 예상 배당금 계산 | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -59,23 +61,11 @@
     --bad-soft: #fdecec;
     --radius: 16px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714;
-      --card: #26201c;
-      --ink: #f3ece2;
-      --muted: #b2a599;
-      --line: #3e342d;
-      --accent: #e59162;
-      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
-      --good: #7db38c;
-      --good-soft: #213327;
-      --warn: #f0b35f;
-      --warn-soft: #3a2c12;
-      --bad: #f28f84;
-      --bad-soft: #3c2321;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -119,9 +109,6 @@
   .top-tabs a:active { transform: scale(0.98); }
   .top-tabs a[aria-current="page"] {
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .top-tabs a[aria-current="page"] { color: #1c1714; }
   }
 
   .card {
@@ -170,9 +157,6 @@
   }
   .chip:active { transform: scale(0.97); }
   .chip.active { background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink); }
-  @media (prefers-color-scheme: dark) {
-    .chip.active { color: #1c1714; }
-  }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
   .hint a, .limit-msg a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
   .hint a:hover, .limit-msg a:hover { text-decoration: underline; }
@@ -331,9 +315,6 @@
     box-shadow: 0 8px 24px rgba(45, 36, 30, 0.18);
     font-size: 12px; line-height: 1.45;
   }
-  @media (prefers-color-scheme: dark) {
-    .chart-tip { box-shadow: 0 8px 24px rgba(45, 36, 30, 0.55); }
-  }
   .tip-title { font-weight: 800; font-size: 12.5px; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
   .tip-row {
     display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
@@ -441,12 +422,6 @@
   }
   .payslip-link:active { transform: scale(0.98); }
   .payslip-link[hidden] { display: none; }
-  @media (prefers-color-scheme: dark) {
-    .payslip-link { border-color: #7db38c; background: #213327; color: #7db38c; }
-  }
-  @media (prefers-color-scheme: dark) {
-    .calc-link { color: #1c1714; }
-  }
 
   /* ③-2 휴대폰 캘린더 내보내기 (.ics) */
   .ics-box {
@@ -462,9 +437,6 @@
   .ics-btn:active { transform: scale(0.98); }
   .ics-btn:disabled { opacity: 0.5; cursor: default; }
   .ics-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (prefers-color-scheme: dark) {
-    .ics-btn { color: #1c1714; }
-  }
   .ics-note {
     margin: 7px 2px 0; font-size: 11.5px; color: var(--muted);
     text-align: center; line-height: 1.45; word-break: keep-all;
@@ -486,7 +458,6 @@
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
   .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
-  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
@@ -499,9 +470,6 @@
     border: 1px solid var(--line);
     border-radius: 12px;
     box-shadow: 0 10px 28px rgba(45, 36, 30, 0.18);
-  }
-  @media (prefers-color-scheme: dark) {
-    .ac-list { box-shadow: 0 10px 28px rgba(45, 36, 30, 0.55); }
   }
   .ac-item {
     display: flex; flex-direction: column; gap: 1px;
@@ -570,13 +538,6 @@
     --c-line: #ece3d4; --c-accent: #9b4f2b; --c-accent-ink: #8a4423; --c-accent-soft: #f7ece0;
     --c-soft: #f6efe4; --c-good: #3c7a55;
   }
-  @media (prefers-color-scheme: dark) {
-    .cal39 {
-      --c-card: #26201c; --c-ink: #f3ece2; --c-muted: #b2a599; --c-faint: #9d9084;
-      --c-line: #3e342d; --c-accent: #e59162; --c-accent-ink: #e59162; --c-accent-soft: #3f2b20;
-      --c-soft: #312924; --c-good: #7db38c;
-    }
-  }
   .cal39 .head { margin-bottom: 6px; }
   .cal39 .pf-bar { margin-top: 4px; border: 0; background: var(--c-accent-soft); color: var(--c-accent-ink); }
 
@@ -601,7 +562,6 @@
     -webkit-tap-highlight-color: transparent;
   }
   .c39-toggle button.on { background: #fff; color: var(--c-ink); font-weight: 800; box-shadow: 0 1px 3px rgba(42,33,25,.14); }
-  @media (prefers-color-scheme: dark) { .c39-toggle button.on { background: #3e342d; } }
   .c39-sub { margin: 6px 0 0; font-size: 12px; font-weight: 500; color: var(--c-faint); letter-spacing: -0.01em; }
 
   /* v44-5-2: 표시 통화 전환(원화 ↔ 달러) */
@@ -614,7 +574,6 @@
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
   .cur-toggle button.on { background: #fff; color: var(--c-ink); font-weight: 800; box-shadow: 0 1px 3px rgba(42,33,25,.14); }
-  @media (prefers-color-scheme: dark) { .cur-toggle button.on { background: #3e342d; } }
   .cur-toggle button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
   /* 다가오는 배당 일정 */

@@ -12,6 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -34,8 +36,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,6 +45,7 @@
 <title>계좌 배분 최적화 — 일반·ISA·연금저축·IRP 세금 최적 배분 | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -59,23 +61,11 @@
     --bad-soft: #fdecec;
     --radius: 16px;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714;
-      --card: #26201c;
-      --ink: #f3ece2;
-      --muted: #b2a599;
-      --line: #3e342d;
-      --accent: #e59162;
-      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
-      --good: #7db38c;
-      --good-soft: #213327;
-      --warn: #f0b35f;
-      --warn-soft: #3a2c12;
-      --bad: #f28f84;
-      --bad-soft: #3c2321;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -120,9 +110,6 @@
   .top-tabs a[aria-current="page"] {
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
   }
-  @media (prefers-color-scheme: dark) {
-    .top-tabs a[aria-current="page"] { color: #1c1714; }
-  }
 
   /* 내 포트폴리오 연동 바 (rl_portfolio_v1) */
   .pf-bar {
@@ -164,9 +151,6 @@
   .tax-free-notice .tf-line { display: block; }
   .tax-free-notice .tf-sub { display: block; font-size: 11.5px; font-weight: 600; opacity: 0.92; }
   .tax-free-notice .tf-sub2 { font-weight: 700; }
-  @media (prefers-color-scheme: dark) {
-    .tax-free-notice { border-color: #3e6b4b; }
-  }
 
   .card {
     background: var(--card);
@@ -236,9 +220,6 @@
   .chip.active {
     background: var(--accent-ink); color: var(--on-accent); border-color: var(--accent-ink);
   }
-  @media (prefers-color-scheme: dark) {
-    .chip.active { color: #1c1714; }
-  }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
   .hint strong { color: var(--ink); }
   .hint a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
@@ -263,9 +244,6 @@
   }
   .seg button:active { transform: scale(0.98); }
   .seg button.active { background: var(--accent-ink); color: var(--on-accent); }
-  @media (prefers-color-scheme: dark) {
-    .seg button.active { color: #1c1714; }
-  }
 
   /* 계좌 사용 체크박스 */
   .acct-box {
@@ -385,10 +363,6 @@
   }
   .calc-link:active { transform: scale(0.98); }
   .calc-link.ghost { background: var(--card); color: var(--accent-ink); border: 1px solid var(--accent-ink); }
-  @media (prefers-color-scheme: dark) {
-    .calc-link { color: #1c1714; }
-    .calc-link.ghost { color: var(--accent-ink); }
-  }
 
   details summary {
     cursor: pointer; font-size: 13px; font-weight: 700;
@@ -717,7 +691,6 @@
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
   .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
-  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
@@ -793,9 +766,6 @@
   }
   .scn-empty-pf.is-linked .sepf-ic { background: var(--good, #43714f); color: var(--card, #fffdfa); font-size: 12px; }
   .scn-empty-pf.is-manual { border-style: dashed; }
-  @media (prefers-color-scheme: dark) {
-    .scn-empty-pf.is-linked { border-color: #3e6b4b; }
-  }
 
   /* v44: 빈 상태 카드 → 한 줄 슬림 바 ([자동 연동 배지] + [+ 첫 플랜 만들기] + [예시]) */
   .scn-empty.scn-slim { display: flex; align-items: center; gap: 7px; text-align: left; padding: 9px 10px; margin-bottom: 10px; }
@@ -837,9 +807,6 @@
     font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
   }
   .scn-demo-edit:active { transform: scale(0.98); }
-  @media (prefers-color-scheme: dark) {
-    .scn-demo-cond { background: rgba(28,23,20,.55); color: #e2d2c2; }
-  }
 
 
   /* v43-3: 일반 상태 — 현재 계산에 적용된 조건 1줄 요약 + [수정] */
@@ -872,9 +839,6 @@
     white-space: nowrap; cursor: pointer;
   }
   .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #fffdfa); }
-  @media (prefers-color-scheme: dark) {
-    .scn-cond-text { color: #e2d2c2; }
-  }
 
   /* v43-3: 시트 상단 내 포트폴리오 연동 버튼 */
   .scn-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -10px 0 16px; }
@@ -936,9 +900,6 @@
     background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
   }
   .scn-btn-cancel:active, .scn-btn-save:active { transform: scale(0.98); }
-  @media (prefers-color-scheme: dark) {
-    .scn-chip.active, .scn-btn-save { color: #1c1714; }
-  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>

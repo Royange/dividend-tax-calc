@@ -12,6 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -34,8 +36,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#fbf7f0" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -44,6 +45,7 @@
 <title>배당소득세·건보료 계산기·배당 ETF 랭킹 | 로냥랩 배당 연구소</title>
 <style>
   :root {
+    color-scheme: light only;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -59,24 +61,11 @@
     --bad-soft: #fdecec;
     --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1c1714;
-      --card: #26201c;
-      --ink: #f3ece2;
-      --muted: #b2a599;
-      --line: #3e342d;
-      --accent: #e59162;
-      --accent-soft: #3f2b20; --accent-ink: #e59162; --accent-hover: #f0a47a; --on-accent: #1c1714; --soft: #312924;
-      --good: #7db38c;
-      --good-soft: #213327;
-      --warn: #f0b35f;
-      --warn-soft: #3a2c12;
-      --bad: #f28f84;
-      --bad-soft: #3c2321;
-      --shadow: none;
-    }
-  }
+  /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
+  input, select, textarea, button { color-scheme: light only; }
+  :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -111,9 +100,6 @@
   }
   .top-tabs a[aria-current="page"] {
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
-  }
-  @media (prefers-color-scheme: dark) {
-    .top-tabs a[aria-current="page"] { color: #1c1714; }
   }
 
   /* ① 히어로 (간결) */
@@ -253,9 +239,6 @@
   .seg-mini button + button { border-left: 1px solid var(--line); }
   .seg-mini button[aria-pressed="true"] { background: var(--accent-ink); color: var(--on-accent); }
   .seg-mini button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
-  @media (prefers-color-scheme: dark) {
-    .seg-mini button[aria-pressed="true"] { color: #1c1714; }
-  }
 
   /* ②-4 80% 이상일 때만 보이는 얇은 인라인 경고 배너 (팝업 없음) */
   .dc-warn {
@@ -406,10 +389,6 @@
   }
   .pf-go.ghost { background: var(--card); color: var(--accent-ink); }
   .pf-go:active { transform: scale(.97); }
-  @media (prefers-color-scheme: dark) {
-    .pf-go { color: #1c1714; }
-    .pf-go.ghost { color: var(--accent-ink); }
-  }
 
   /* v35: 상단 1줄 NEW 업데이트 소식 띠 (히어로 제목·소개글 아래) */
   html { scroll-behavior: smooth; }
@@ -430,7 +409,6 @@
     background: var(--accent-ink); color: var(--on-accent);
     font-size: 9px; font-weight: 800; letter-spacing: .05em; line-height: 1.4;
   }
-  @media (prefers-color-scheme: dark) { .news-badge { color: #1c1714; } }
   .news-txt {
     flex: 1 1 auto; min-width: 0; word-break: keep-all;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
@@ -477,9 +455,6 @@
   }
   .rl-cafe-btn:active { transform: scale(.98); }
   .rl-cafe-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (prefers-color-scheme: dark) {
-    .rl-cafe-btn { color: #1c1714; }
-  }
   @media (min-width: 600px) {
     .rl-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
@@ -611,7 +586,6 @@
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6; padding: 0 20px; }
   .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
-  @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
 
   /* ================= v38: 🎯 올해 배당 목표 카드 (home · goal 공통) ================= */
   .goal-card-box {
@@ -666,7 +640,6 @@
     border: 1px solid var(--accent-ink); background: var(--accent-ink); color: var(--on-accent);
     font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
   }
-  @media (prefers-color-scheme: dark) { .goal-save-btn { color: #1c1714; } }
   .goal-edit-msg { margin: 4px 0 0; font-size: 10.5px; font-weight: 700; color: var(--muted); }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
@@ -709,14 +682,6 @@
     --v-line: #ece3d4; --v-accent: #9b4f2b; --v-accent-ink: #8a4423; --v-accent-soft: #f7ece0;
     --v-soft: #f6efe4; --v-bar: #eee4d3; --v-track: #ece1cf; --v-good: #3c7a55;
     --v-warn: #b96a00; --v-over: #c94a3c;
-  }
-  @media (prefers-color-scheme: dark) {
-    .v39 {
-      --v-card: #26201c; --v-ink: #f3ece2; --v-muted: #c9bcae; --v-faint: #b3a698;
-      --v-line: #3e342d; --v-accent: #e59162; --v-accent-ink: #e59162; --v-accent-soft: #3f2b20;
-      --v-soft: #312924; --v-bar: #3e342d; --v-track: #3e342d; --v-good: #7db38c;
-      --v-warn: #f0b35f; --v-over: #f28f84;
-    }
   }
   .wrap.v39 { padding: 0 0 22px; }
   .v39 .sr-only {
@@ -772,7 +737,6 @@
   .h39-lim i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--v-accent); transition: width .25s ease, background-color .2s ease; }
   .h39-lim.is-warn i { background: #d98a00; }
   .h39-lim.is-over i { background: #d9534a; }
-  @media (prefers-color-scheme: dark) { .h39-lim.is-warn i { background: #f0b35f; } .h39-lim.is-over i { background: #f28f84; } }
   /* v43-7: 배당 월급명세서 보기 링크 — 누르면 세금 탭(?open=payslip)에서 미리보기가 바로 열려요 */
   .h39-payslip {
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -797,7 +761,6 @@
     height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--v-accent);
     color: #fffdfa; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
-  @media (prefers-color-scheme: dark) { .h39-save { color: #1c1714; } }
   .h39-edit-msg { margin: 6px 0 0; font-size: 11.5px; font-weight: 600; color: var(--bad); }
   .h39-edit-msg:empty { display: none; }
   .h39-tabs { display: flex; gap: 6px; }
@@ -808,7 +771,6 @@
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
   .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #fbf7f0; font-weight: 800; }
-  @media (prefers-color-scheme: dark) { .h39-tab.on { color: #1c1714; } }
   .h39-tabs + label { margin-top: 10px; }
   .h39-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .h39-presets[hidden] { display: none; }
@@ -839,7 +801,6 @@
     border-radius: 999px; background: var(--v-accent); color: #fffdfa; font-size: 15px; font-weight: 800;
     text-decoration: none; letter-spacing: -0.02em; box-shadow: 0 8px 18px rgba(155,79,43,.24);
   }
-  @media (prefers-color-scheme: dark) { .ob39-cta { color: #1c1714; box-shadow: none; } }
   .ob39-cta:active { filter: brightness(.96); }
   .ob39-cta svg { width: 18px; height: 18px; }
   .ob39-demo {
