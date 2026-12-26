@@ -3304,6 +3304,7 @@
       li.appendChild(txt);
       li.appendChild(pct);
       listEl.appendChild(li);
+      if (k >= 6) break; /* v44-10: 기타 줄은 1줄만 추가하고 즉시 종료 */
     }
   }
 
