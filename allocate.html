@@ -753,6 +753,30 @@
   }
   .scn-empty-first:active { transform: scale(.98); }
   .scn-empty-demo { display: block; width: 100%; margin: 10px auto 0; padding: 8px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; }
+  /* v43-4: 빈 상태 카드 안 — 내 포트폴리오 자동 연동 상태 배지 (연동=세이지 체크 / 직접 수정=중립 / 기본값=톤다운) */
+  .scn-empty-pf {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    width: fit-content; max-width: 100%; margin: 0 auto 14px; padding: 8px 13px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--soft, #f5efe4);
+    color: var(--muted); text-align: left;
+    font-size: 12.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em;
+  }
+  .scn-empty-pf .sepf-ic {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    width: 19px; height: 19px; border-radius: 50%;
+    background: var(--line); color: var(--muted);
+    font-size: 10.5px; font-weight: 900; line-height: 1;
+  }
+  .scn-empty-pf .sepf-tx { min-width: 0; word-break: keep-all; }
+  .scn-empty-pf.is-linked {
+    border-color: #9ccdab; background: var(--good-soft, #eaf3ec); color: var(--good, #43714f);
+    box-shadow: 0 0 0 3px rgba(67,113,79,.09);
+  }
+  .scn-empty-pf.is-linked .sepf-ic { background: var(--good, #43714f); color: var(--card, #fffdfa); font-size: 12px; }
+  .scn-empty-pf.is-manual { border-style: dashed; }
+  @media (prefers-color-scheme: dark) {
+    .scn-empty-pf.is-linked { border-color: #3e6b4b; }
+  }
   /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
     display: flex; flex-direction: column; gap: 7px;
@@ -954,6 +978,11 @@
   <!-- v43: 저장한 플랜이 없을 때의 빈 상태 — 배당 기록 0건 화면과 같은 결 -->
   <section class="card scn-empty" id="scnEmptyCard" aria-label="첫 플랜 시작">
     <p class="scn-empty-msg" id="scnEmptyMsg">아직 저장한 플랜이 없어요.<br>투자금과 조건을 넣어 배분 플랜을 만들어 보세요!</p>
+    <!-- v43-4: 첫눈에 보이는 내 포트폴리오 자동 연동 상태 배지 (setPfBar에서 상태 동기화) -->
+    <p class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
+      <span class="sepf-tx" id="scnEmptyPfTx">기본값 적용 중 · 포트폴리오 등록 시 자동 연동</span>
+    </p>
     <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
     <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시로 체험해 보기 →</button>
   </section>
@@ -2151,6 +2180,23 @@
     if (p) setPfBar(false, p.items.length, false, true);
   }
 
+  /* v43-4: 빈 상태 카드 안 자동 연동 상태 배지 — 연동/직접 수정/기본값 3상태 */
+  function syncEmptyPfChip(linked, count, missing, manual) {
+    var chip = document.getElementById("scnEmptyPf");
+    if (!chip) return;
+    var ic = document.getElementById("scnEmptyPfIc");
+    var tx = document.getElementById("scnEmptyPfTx");
+    var mode = linked ? "linked" : ((manual && count > 0) ? "manual" : "default");
+    chip.classList.toggle("is-linked", mode === "linked");
+    chip.classList.toggle("is-manual", mode === "manual");
+    if (ic) ic.textContent = mode === "linked" ? "✓" : (mode === "manual" ? "✎" : "i");
+    if (tx) tx.textContent = mode === "linked"
+      ? ("내 포트폴리오 " + count + "종목 자동 연동 적용됨")
+      : (mode === "manual"
+        ? ("내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중")
+        : "기본값 적용 중 · 포트폴리오 등록 시 자동 연동");
+  }
+
   function setPfBar(linked, count, missing, manual) {
     var bar = $("pfBar"), msg = $("pfBarMsg");
     var link = document.getElementById("pfEditLink");
@@ -2161,6 +2207,7 @@
     bar.classList.toggle("is-manual", !linked && !!manual);
     if (link) link.hidden = !linked;
     if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
+    syncEmptyPfChip(!!linked, count, !!missing, !!manual);
     if (linked) msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨 · " + pfLoadedText;
     else if (manual) msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본값으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
