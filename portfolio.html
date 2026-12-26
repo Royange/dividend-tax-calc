@@ -923,20 +923,28 @@
   /* 정렬 · 토글 */
   .pf39-tools { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 18px 0 0; }
   .pf39-sort {
-    height: 34px; padding: 0 9px 0 12px; border: 0; border-radius: 999px; background: var(--v-soft);
-    display: inline-flex; align-items: center; gap: 2px; font: inherit; font-size: 12.5px; font-weight: 600;
+    height: 34px; padding: 0 7px 0 10px; border: 0; border-radius: 999px; background: var(--v-soft);
+    display: inline-flex; align-items: center; gap: 1px; font: inherit; font-size: 12px; font-weight: 600;
     color: var(--v-ink); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    flex: 0 1 auto; min-width: 0;
   }
-  .pf39-sort svg { width: 16px; height: 16px; color: var(--v-muted); }
-  .pf39-tools-r { display: flex; align-items: center; gap: 6px; }
+  /* v44-11: 정렬 라벨이 길어져도(배당수익률 높은 순) 390px에서 한 줄 유지 — 넘치면 말줄임 */
+  .pf39-sort #sortLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pf39-sort svg { flex: none; width: 15px; height: 15px; color: var(--v-muted); }
+  .pf39-tools-r { display: flex; align-items: center; gap: 5px; flex: none; }
   .pf39-seg { height: 34px; padding: 3px; border-radius: 999px; background: var(--v-soft); display: inline-flex; align-items: center; }
   .pf39-seg button {
-    height: 28px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent;
-    font: inherit; font-size: 12.5px; font-weight: 600; color: var(--v-muted); white-space: nowrap;
+    height: 28px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent;
+    font: inherit; font-size: 12px; font-weight: 600; color: var(--v-muted); white-space: nowrap;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .pf39-seg.cur button { padding: 0 9px; }
+  .pf39-seg.cur button { padding: 0 7px; }
   .pf39-seg button.on { background: #fff; color: var(--v-ink); font-weight: 800; box-shadow: 0 1px 3px rgba(42,33,25,.14); }
+  @media (max-width: 380px) {
+    .pf39-sort { font-size: 11.5px; padding: 0 5px 0 8px; }
+    .pf39-seg button { font-size: 11.5px; padding: 0 6px; }
+    .pf39-seg.cur button { padding: 0 6px; }
+  }
   .pf39-sortmenu {
     position: absolute; left: 0; top: 56px; z-index: 20; min-width: 170px; padding: 6px;
     border-radius: 16px; background: var(--v-card); box-shadow: 0 10px 28px rgba(42,33,25,.18), 0 0 0 1px var(--v-line);
@@ -960,6 +968,14 @@
   .pf39-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
   .pf39-name b { font-size: 15px; font-weight: 700; letter-spacing: -0.025em; color: var(--v-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pf39-name small { font-size: 12px; font-weight: 500; color: var(--v-muted); margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v44-11: 배당 보기 — 종목명 아래 시가배당률 · 투자배당률(YoC) 줄 */
+  .pf39-name .pf39-yld { font-size: 11.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.01em; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  .pf39-name .pf39-yld b { display: inline; font-size: inherit; font-weight: 700; color: var(--v-ink); letter-spacing: 0; overflow: visible; white-space: nowrap; }
+  .pf39-name .pf39-yld i { font-style: normal; color: var(--v-faint); margin: 0 3px; }
+  /* v44-11: 배당 보기 안내 1줄 */
+  .pf39-dvnote { margin: 8px 0 0; font-size: 11px; font-weight: 500; color: var(--v-muted); line-height: 1.5; word-break: keep-all; }
+  .pf39-dvnote b { color: var(--v-ink); font-weight: 700; }
+  .pf39-dvnote[hidden] { display: none; }
   .pf39-val { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; }
   .pf39-val b { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .pf39-val span { font-size: 12px; font-weight: 500; color: var(--v-muted); margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -1290,9 +1306,10 @@
         <span id="sortLabel">평가금 높은 순</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="pf39-tools-r">
-        <div class="pf39-seg" id="valModeSeg" role="group" aria-label="금액 기준">
+        <div class="pf39-seg" id="valModeSeg" role="group" aria-label="값 기준">
           <button type="button" data-val="price" aria-pressed="false">현재가</button>
           <button type="button" data-val="value" class="on" aria-pressed="true">평가금</button>
+          <button type="button" data-val="div" aria-pressed="false">배당</button>
         </div>
         <div class="pf39-seg cur" id="curModeSeg" role="group" aria-label="통화">
           <button type="button" data-cur="usd" aria-pressed="false">$</button>
@@ -1303,6 +1320,8 @@
         <button type="button" role="option" data-sort="value_desc" aria-selected="true">평가금 높은 순</button>
         <button type="button" role="option" data-sort="value_asc" aria-selected="false">평가금 낮은 순</button>
         <button type="button" role="option" data-sort="return_desc" aria-selected="false">수익률 높은 순</button>
+        <button type="button" role="option" data-sort="div_desc" aria-selected="false">연 배당 높은 순</button>
+        <button type="button" role="option" data-sort="yield_desc" aria-selected="false">배당수익률 높은 순</button>
         <button type="button" role="option" data-sort="name_asc" aria-selected="false">이름순</button>
       </div>
     </div>
@@ -1310,6 +1329,7 @@
     <!-- v39: 깔끔한 종목 리스트 (박스 없는 얇은 구분선) -->
     <ul class="pf39-list" id="assetList" aria-label="보유 종목"></ul>
     <p class="pf39-empty" id="assetEmpty" hidden>아직 등록한 종목이 없어요. 아래 <b>+ 자산 추가</b>로 종목을 넣어 보세요.<br><small>배당이 없는 성장주(VOO·삼성전자 등)도 비중에는 들어가고 배당·세금엔 0원으로 계산돼요.</small></p>
+    <p class="pf39-dvnote" id="divNote" hidden>연·월 배당은 <b>세후(TTM)</b> 기준 · <b>시가</b> = 주당 최근 1년 배당 ÷ 현재가 · <b>투자(YoC)</b> = 주당 최근 1년 배당 ÷ 매수 평단가</p>
 
     <!-- v40: 컬러 스택 비중 바 + [📊 비중 보기] 알약 버튼 ▸ 도넛·비중 목록 펼침 -->
     <section class="pf39-wbar" id="weight" aria-label="보유 비중">
@@ -2351,6 +2371,7 @@
     curModeSeg: document.getElementById("curModeSeg"),
     assetList: document.getElementById("assetList"),
     assetEmpty: document.getElementById("assetEmpty"),
+    divNote: document.getElementById("divNote"),
     wbTrack: document.getElementById("wbTrack"),
     wbCap: document.getElementById("wbCap"),
     manageBtn: document.getElementById("manageBtn"),
@@ -2809,6 +2830,8 @@
       var costKrw = avgPrice > 0 ? avgPrice * r.shares * rate : 0;
       var profitKrw = costKrw > 0 ? (valueKrw - costKrw) : null;
       var returnPct = costKrw > 0 ? ((valueKrw - costKrw) / costKrw * 100) : null;
+      /* v44-11: 투자배당률(YoC) = 주당 최근 1년 배당(TTM) ÷ 매수 평단가 × 100 — 평단가가 있는 종목만 */
+      var yocPct = (avgPrice > 0 && isFinite(d.dps)) ? (d.dps / avgPrice * 100) : null;
 
       /* v44-8: 워커는 국내 종목을 영문명으로 주므로, 목록에 있는 종목은 한글명(배당 ETF 데이터셋·내장 목록)을 우선한다 */
       var dispName = catalogNameOf(r.sym) || d.name;
@@ -2818,7 +2841,7 @@
         close: d.close, dps: d.dps, divCount: d.divCount,
         priceKrw: priceKrw, valueKrw: valueKrw,
         annualBefore: annualBefore, annualAfter: annualAfter,
-        yieldPct: yieldPct, weight: 0,
+        yieldPct: yieldPct, yocPct: yocPct, weight: 0,
         avgPrice: avgPrice, costKrw: costKrw, profitKrw: profitKrw, returnPct: returnPct,
         acct: acctOf(itemRef.acct), mono: monogramOf(r.sym, dispName, d.currency), monoColor: monoColorOf(r.sym)
       };
@@ -3955,7 +3978,7 @@
    * ================================================================ */
   var pfView = { acct: "all", sort: "value_desc", valMode: "value", curMode: "krw" };
   var MONOGRAM_COLORS = ["#3f6b8f", "#b0473c", "#b5763a", "#2f6f6a", "#6b5f8a", "#9b4f2b", "#2b4c8c", "#8a5a44"];
-  var SORT_LABELS = { value_desc: "평가금 높은 순", value_asc: "평가금 낮은 순", return_desc: "수익률 높은 순", name_asc: "이름순" };
+  var SORT_LABELS = { value_desc: "평가금 높은 순", value_asc: "평가금 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
   var currentSheet = null;
   var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet"];
 
@@ -4017,6 +4040,26 @@
     if (p >= 1000) return Math.round(p).toLocaleString("ko-KR") + "원";
     return (Math.round(p * 100) / 100).toLocaleString("ko-KR") + "원";
   }
+  /* v44-11: 배당 보기 월 배당 1줄 — 원화는 1만~100만 구간을 소수 1자리(11.8만 원), 달러는 소수 1자리($88.2) */
+  function fmtMonthlyMode(won) {
+    var x = Math.round(Number(won) || 0);
+    if (!isFinite(x) || x <= 0) return pfView.curMode === "usd" ? "$0" : "0원";
+    if (pfView.curMode === "usd") {
+      var u = pfUsd(x);
+      if (Math.abs(u) >= 10000) return "$" + Math.round(u).toLocaleString("en-US");
+      return "$" + u.toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    }
+    if (x >= 1000000) return fmtBigKrw(x) + " 원";
+    if (x >= 10000) return (x / 10000).toFixed(1).replace(/\.0$/, "") + "만 원";
+    return x.toLocaleString("ko-KR") + "원";
+  }
+  /* v44-11: 시가배당률 · 투자배당률(YoC) — toFixed(2)% 통일(비정상 값은 0.00%, 1만% 이상은 정수) */
+  function fmtPct2(v) {
+    var x = Number(v);
+    if (!isFinite(x) || x < 0) x = 0;
+    if (x >= 10000) return Math.round(x).toLocaleString("ko-KR") + "%";
+    return x.toFixed(2) + "%";
+  }
   function fmtSignedMan(won, pct) {
     var x = Math.round(Number(won) || 0);
     var sign = x > 0 ? "+" : (x < 0 ? "-" : "");
@@ -4039,6 +4082,15 @@
       return (rb - ra) || (b.valueKrw - a.valueKrw);
     });
     else if (pfView.sort === "name_asc") arr.sort(function (a, b) { return String(a.name || a.sym).localeCompare(String(b.name || b.sym), "ko"); });
+    /* v44-11: 연 배당(세후) 높은 순 · 배당수익률(시가배당률) 높은 순 — 값이 없거나 NaN이면 맨 뒤 */
+    else if (pfView.sort === "div_desc") arr.sort(function (a, b) {
+      var da = isFinite(a.annualAfter) ? a.annualAfter : -Infinity, db = isFinite(b.annualAfter) ? b.annualAfter : -Infinity;
+      return (db - da) || (b.valueKrw - a.valueKrw) || (a.idx - b.idx);
+    });
+    else if (pfView.sort === "yield_desc") arr.sort(function (a, b) {
+      var ya = isFinite(a.yieldPct) ? a.yieldPct : -Infinity, yb = isFinite(b.yieldPct) ? b.yieldPct : -Infinity;
+      return (yb - ya) || (b.valueKrw - a.valueKrw) || (a.idx - b.idx);
+    });
     else arr.sort(function (a, b) { return (b.valueKrw - a.valueKrw) || (a.idx - b.idx); });
     return arr;
   }
@@ -4079,26 +4131,39 @@
     }
     if (els.pfAnnualAfter) els.pfAnnualAfter.textContent = fmtMoneyMode(totalAfter);
     if (els.pfCount) els.pfCount.textContent = vis.length + "종목" + (pfView.acct === "all" ? "" : " · " + acctFilterLabel(pfView.acct));
+    if (els.divNote) els.divNote.hidden = pfView.valMode !== "div";
 
     var html = "";
     for (var k = 0; k < vis.length; k++) {
       var tk = vis[k];
       var mainVal = pfView.valMode === "price" ? fmtPriceMode(tk) : fmtMoneyMode(tk.valueKrw);
       var sec = "";
-      if (tk.returnPct != null) {
-        var up = tk.returnPct >= 0;
-        sec += '<em class="' + (up ? "up" : "dn") + '">' + (up ? "+" : "") + tk.returnPct.toFixed(1) + "%</em> · ";
+      if (pfView.valMode === "div") {
+        /* v44-11: 배당 보기 — 오른쪽 큰 숫자 = 연 예상 배당(세후), 작은 줄 = 월 배당(세후) */
+        var hasDiv = isFinite(tk.annualAfter) && tk.annualAfter > 0;
+        mainVal = hasDiv ? "연 " + fmtMoneyMode(tk.annualAfter) : "배당 없음";
+        sec = "월 " + fmtMonthlyMode(hasDiv ? tk.annualAfter / 12 : 0);
+      } else {
+        if (tk.returnPct != null) {
+          var up = tk.returnPct >= 0;
+          sec += '<em class="' + (up ? "up" : "dn") + '">' + (up ? "+" : "") + tk.returnPct.toFixed(1) + "%</em> · ";
+        }
+        var wPct = isFinite(tk.weightAdj) ? tk.weightAdj : 0;
+        sec += '<span>' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
       }
-      var wPct = isFinite(tk.weightAdj) ? tk.weightAdj : 0;
-      sec += '<span>' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
       /* v41: 종목명 표기 통일 — 한글 공식명 + 깔끔한 코드(.KS 제거) */
       var codeTxt = L.codeOf(tk.sym);
       var title = L.nameOf(tk.sym, tk.name || tk.sym);
       var sub = codeTxt + " · " + tk.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(tk.acct);
+      var yld = "";
+      if (pfView.valMode === "div") {
+        yld = '<small class="pf39-yld"><span>시가 <b>' + esc(fmtPct2(tk.yieldPct)) + '</b></span>' +
+          (tk.yocPct != null ? '<i>·</i><span>투자(YoC) <b>' + esc(fmtPct2(tk.yocPct)) + '</b></span>' : '') + '</small>';
+      }
       html +=
         '<li class="pf39-row" data-sym="' + esc(tk.sym) + '" data-idx="' + tk.idx + '">' +
           '<span class="pf39-mono" style="background:' + esc(tk.monoColor) + '" aria-hidden="true">' + esc(tk.mono) + '</span>' +
-          '<span class="pf39-name"><b>' + esc(title) + '</b><small>' + esc(sub) + '</small></span>' +
+          '<span class="pf39-name"><b>' + esc(title) + '</b><small>' + esc(sub) + '</small>' + yld + '</span>' +
           '<span class="pf39-val"><b class="num">' + esc(mainVal) + '</b><span>' + sec + '</span></span>' +
         '</li>';
     }
@@ -5002,7 +5067,7 @@
     if (els.valModeSeg) els.valModeSeg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-val]") : null;
       if (!b) return;
-      pfView.valMode = b.getAttribute("data-val") === "price" ? "price" : "value";
+      pfView.valMode = b.getAttribute("data-val") === "price" ? "price" : (b.getAttribute("data-val") === "div" ? "div" : "value");
       var nodes = els.valModeSeg.querySelectorAll("button[data-val]");
       for (var i = 0; i < nodes.length; i++) {
         var on = nodes[i].getAttribute("data-val") === pfView.valMode;
@@ -6103,11 +6168,12 @@
         count: currentModel.count,
         tickers: currentModel.tickers.map(function (t) {
           return {
-            sym: t.sym, shares: t.shares, currency: t.currency,
+            idx: t.idx, sym: t.sym, shares: t.shares, currency: t.currency,
             acct: acctOf(state.items[t.idx] && state.items[t.idx].acct),
             close: t.close, dps: t.dps, valueKrw: t.valueKrw,
             annualBefore: t.annualBefore, annualAfter: t.annualAfter,
-            weight: t.weight, weightAdj: t.weightAdj, color: t.color, yieldPct: t.yieldPct
+            weight: t.weight, weightAdj: t.weightAdj, color: t.color, yieldPct: t.yieldPct,
+            avgPrice: t.avgPrice, yocPct: t.yocPct
           };
         })
       };
