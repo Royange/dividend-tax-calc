@@ -1529,7 +1529,7 @@
     </div>
     <div class="pf39-search">
       <label class="pf39-lbl" for="addSearchInput">종목명 · 티커</label>
-      <input id="addSearchInput" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="예: SCHD · 삼성전자 · VOO" />
+      <input id="addSearchInput" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="예: SCHD · 486290 · 삼성전자 · VOO" />
       <ul class="pf39-sugg" id="addSearchSugg" role="listbox" aria-label="검색 결과" hidden></ul>
     </div>
     <div class="pf39-two">
@@ -2805,15 +2805,17 @@
       var profitKrw = costKrw > 0 ? (valueKrw - costKrw) : null;
       var returnPct = costKrw > 0 ? ((valueKrw - costKrw) / costKrw * 100) : null;
 
+      /* v44-8: 워커는 국내 종목을 영문명으로 주므로, 목록에 있는 종목은 한글명(배당 ETF 데이터셋·내장 목록)을 우선한다 */
+      var dispName = catalogNameOf(r.sym) || d.name;
       var tk = {
         idx: r.idx, sym: r.sym, shares: r.shares,
-        name: d.name, exchange: d.exchange, currency: d.currency,
+        name: dispName, exchange: d.exchange, currency: d.currency,
         close: d.close, dps: d.dps, divCount: d.divCount,
         priceKrw: priceKrw, valueKrw: valueKrw,
         annualBefore: annualBefore, annualAfter: annualAfter,
         yieldPct: yieldPct, weight: 0,
         avgPrice: avgPrice, costKrw: costKrw, profitKrw: profitKrw, returnPct: returnPct,
-        acct: acctOf(itemRef.acct), mono: monogramOf(r.sym, d.name, d.currency), monoColor: monoColorOf(r.sym)
+        acct: acctOf(itemRef.acct), mono: monogramOf(r.sym, dispName, d.currency), monoColor: monoColorOf(r.sym)
       };
       model.tickers.push(tk);
       model.totalValue += valueKrw;
@@ -3516,6 +3518,78 @@
     { symbol: "329200.KS", name: "TIGER 리츠부동산인프라", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["리츠", "부동산인프라", "타이거"] }
   ];
 
+  /* v44-8: 국내 6자리 코드·커버드콜 ETF 검색 — ./data/dividend-etfs.json(120종목, 랭킹 데이터셋)을
+     비동기로 합쳐 TICKER_CATALOG 만으로 6자리 코드 · 한글명 · 별칭(타나백·커버드콜·제피 등)이 0ms에 잡히게 한다.
+     데이터셋을 못 불러와도(오프라인 등) 기존 목록 + Worker ?search= 만으로 동작한다. */
+  function mergeEtfCatalog(items) {
+    if (!Array.isArray(items) || !items.length) return 0;
+    var bySym = {};
+    for (var i = 0; i < TICKER_CATALOG.length; i++) bySym[String(TICKER_CATALOG[i].symbol).toUpperCase()] = TICKER_CATALOG[i];
+    var added = 0;
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j] || {};
+      var sym = String(it.sym || it.symbol || "").trim().toUpperCase();
+      if (!sym || !SYMBOL_PATTERN.test(sym)) continue;
+      var isKr = /\.(KS|KQ)$/i.test(sym);
+      var ticker = String(it.ticker || "").trim().toUpperCase();
+      var name = String(it.name || "").trim();
+      var nameEn = String(it.nameEn || "").trim();
+      var extra = [];
+      if (ticker) extra.push(ticker);
+      if (nameEn) extra.push(nameEn);
+      if (Array.isArray(it.aliases)) extra = extra.concat(it.aliases);
+      if (it.category) extra.push(String(it.category));
+      var pop = Number(it.popularity);
+      var cur = bySym[sym];
+      if (cur) {
+        if (isKr && name && cur.name !== name) {
+          /* v44-8: 기존 수기 목록의 국내 ETF 이름이 데이터셋과 다르면(441680 코드 혼동 등) 데이터셋 한글명을 따른다 */
+          cur.name = name;
+          cur.ko = "";
+          cur.aliases = extra.slice();
+        } else {
+          var al = cur.aliases ? cur.aliases.slice() : [];
+          var seenAl = {};
+          for (var a = 0; a < al.length; a++) seenAl[String(al[a]).toLowerCase()] = true;
+          for (var b = 0; b < extra.length; b++) {
+            var ex = String(extra[b] || "").trim();
+            if (!ex || seenAl[ex.toLowerCase()]) continue;
+            seenAl[ex.toLowerCase()] = true;
+            al.push(ex);
+          }
+          cur.aliases = al;
+        }
+        if (isFinite(pop) && pop > 0) cur.pop = pop;
+        continue;
+      }
+      TICKER_CATALOG.push({
+        symbol: sym, name: name || nameEn || sym, ko: "",
+        exchange: isKr ? "KOSPI" : "US", type: "ETF",
+        aliases: extra, pop: (isFinite(pop) && pop > 0) ? pop : 999
+      });
+      bySym[sym] = TICKER_CATALOG[TICKER_CATALOG.length - 1];
+      added++;
+    }
+    return added;
+  }
+
+  var etfCatalogRequested = false;
+  function loadEtfCatalog() {
+    if (etfCatalogRequested) return;
+    etfCatalogRequested = true;
+    try {
+      fetch("./data/dividend-etfs.json", { method: "GET", headers: { "Accept": "application/json" } })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          var items = data && Array.isArray(data.items) ? data.items : (Array.isArray(data) ? data : []);
+          if (!items.length) return;
+          mergeEtfCatalog(items);
+          fillSymbolDatalist();
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
   function hasCatalogSymbol(sym) {
     var s = String(sym || "").toUpperCase();
     for (var i = 0; i < TICKER_CATALOG.length; i++) {
@@ -3761,7 +3835,8 @@
     acActive = -1;
     acPending = false;
 
-    var canRemote = q.length >= 1 && AC_QUERY_PATTERN.test(q) && !IS_DEMO;
+    /* v44-8: 숫자만 친 경우는 국내 코드(4자리 이상, 예: 4862·486290)일 때만 원격 조회 — 짧은 숫자의 해외 잡음 방지 */
+    var canRemote = q.length >= 1 && AC_QUERY_PATTERN.test(q) && !IS_DEMO && (!/^[0-9]+$/.test(q) || q.length >= 4);
     var cacheKey = q.toLowerCase();
     var cached = canRemote ? acRemoteCache[cacheKey] : null;
     if (cached) {
@@ -4176,16 +4251,35 @@
     if (SYMBOL_PATTERN.test(up)) return { symbol: up, name: "" };
     return null;
   }
+  /* v44-8: 정확 일치 → 티커 시작 → 이름·별칭 시작 → 부분 일치 순으로 점수화하고, 같은 점수는 인기순(pop)으로 정렬 */
   function localCatalogSearch(q) {
     var query = String(q || "").trim().toLowerCase();
-    var out = [];
-    if (!query) return out;
+    if (!query) return [];
+    var scored = [];
     for (var i = 0; i < TICKER_CATALOG.length; i++) {
       var it = TICKER_CATALOG[i];
-      var hay = (it.symbol + " " + it.name + " " + (it.ko || "") + " " + (it.aliases ? it.aliases.join(" ") : "")).toLowerCase();
-      if (hay.indexOf(query) !== -1) out.push({ symbol: it.symbol, name: it.name });
-      if (out.length >= 8) break;
+      var sym = String(it.symbol || "").toLowerCase();
+      var symBase = sym.replace(/\.(ks|kq)$/, "");
+      var name = String(it.name || "").toLowerCase();
+      var ko = String(it.ko || "").toLowerCase();
+      var aliases = it.aliases || [];
+      var best = 99;
+      if (sym === query || symBase === query || (name && name === query) || (ko && ko === query)) best = 0;
+      else if (sym.indexOf(query) === 0 || symBase.indexOf(query) === 0) best = 1;
+      else if ((name && name.indexOf(query) === 0) || (ko && ko.indexOf(query) === 0)) best = 2;
+      for (var a = 0; a < aliases.length; a++) {
+        var al = String(aliases[a] || "").toLowerCase();
+        if (!al || al.indexOf(query) === -1) continue;
+        if (al === query) best = 0;
+        else if (al.indexOf(query) === 0) { if (best > 1) best = 1; }
+        else if (best > 3) best = 3;
+      }
+      if (best > 3 && ((name && name.indexOf(query) !== -1) || (ko && ko.indexOf(query) !== -1))) best = 3;
+      if (best < 99) scored.push({ item: it, order: i, score: best, pop: (typeof it.pop === "number" && it.pop > 0) ? it.pop : 500 });
     }
+    scored.sort(function (x, y) { return (x.score - y.score) || (x.pop - y.pop) || (x.order - y.order); });
+    var out = [];
+    for (var s = 0; s < scored.length && out.length < 8; s++) out.push({ symbol: scored[s].item.symbol, name: scored[s].item.name });
     return out;
   }
   function renderAddSugg(list) {
@@ -4211,6 +4305,8 @@
           var r = body.results[j] || {};
           var sym = String(r.symbol || "").toUpperCase();
           if (!sym || seen[sym] || !SYMBOL_PATTERN.test(sym)) continue;
+          /* v44-8: 숫자 코드 검색에선 코드가 그 숫자로 시작하는 종목만(이름에 숫자가 우연히 들어간 해외 펀드 등 제외) */
+          if (/^[0-9]+$/.test(q) && sym.split(".")[0].indexOf(q) !== 0) continue;
           seen[sym] = true;
           merged.push({ symbol: sym, name: String(r.name || "") });
         }
@@ -4933,7 +5029,12 @@
       if (!q) { renderAddSugg([]); return; }
       renderAddSugg(localCatalogSearch(q));
       if (suggTimer) clearTimeout(suggTimer);
-      suggTimer = setTimeout(function () { if (q.length >= 2 && /[A-Za-z가-힣]/.test(q)) fetchAddSearchRemote(q); }, 250);
+      suggTimer = setTimeout(function () {
+        /* v44-8: 숫자만 입력한 국내 6자리 코드(예: 486290·005930)도 원격 검색 — 예전엔 글자(영문·한글)가 있어야만 조회해서 코드가 안 잡혔다 */
+        var hasLetter = /[A-Za-z가-힣]/.test(q);
+        var digitsOnly = /^[0-9]+$/.test(q);
+        if ((hasLetter && q.length >= 2) || (digitsOnly && q.length >= 4)) fetchAddSearchRemote(q);
+      }, 250);
     });
     if (els.addSearchInput) els.addSearchInput.addEventListener("keydown", function (ev) {
       if (ev.key === "Enter") {
@@ -5166,6 +5267,7 @@
 
     resetLedgerForm();
     fillSymbolDatalist();
+    loadEtfCatalog();
     setTabFromUrl();
     if (weightPillBtn) weightPillBtn.addEventListener("click", function () { setWeightOpen(weightBody && weightBody.hidden); });
     if (location.hash === "#weight") {
@@ -5978,6 +6080,7 @@
     },
     getAcctAgg: function () { return currentModel ? computeAcctAgg(currentModel) : null; },
     getAcState: function () { return { open: !!(acBox && !acBox.hidden), items: acItems.slice() }; },
+    getCatalogCount: function () { return TICKER_CATALOG.length; },
     getView: function () { return JSON.parse(JSON.stringify(pfView)); },
     getSheet: function () { return currentSheet; },
     parseCsvText: parseHoldingsCsv,
