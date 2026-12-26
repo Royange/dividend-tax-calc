@@ -543,8 +543,8 @@
     display: flex; align-items: center; justify-content: center; gap: 7px;
     width: fit-content; max-width: 100%; margin: 0 auto 14px; padding: 8px 13px;
     border: 1px solid var(--line); border-radius: 14px; background: var(--soft, #f5efe4);
-    color: var(--muted); text-align: left;
-    font-size: 12.5px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em;
+    color: var(--muted); text-align: center;
+    font-size: 12.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em;
   }
   .scn-empty-pf .sepf-ic {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
@@ -552,7 +552,7 @@
     background: var(--line); color: var(--muted);
     font-size: 10.5px; font-weight: 900; line-height: 1;
   }
-  .scn-empty-pf .sepf-tx { min-width: 0; word-break: keep-all; }
+  .scn-empty-pf .sepf-tx { min-width: 0; word-break: keep-all; white-space: pre-line; text-align: center; }
   .scn-empty-pf.is-linked {
     border-color: #9ccdab; background: var(--good-soft, #eaf3ec); color: var(--good, #43714f);
     box-shadow: 0 0 0 3px rgba(67,113,79,.09);
@@ -614,10 +614,11 @@
     word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-cond-edit {
-    flex: 0 0 auto; min-height: 34px; padding: 0 12px; border: 1px solid var(--accent-ink, #a8501f); border-radius: 999px;
-    background: var(--card); color: var(--accent-ink, #a8501f); font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #c86d3b); border-radius: 999px;
+    background: var(--accent-soft, #faece2); color: var(--accent-ink, #a8501f); font: inherit; font-size: 12.5px; font-weight: 800;
+    white-space: nowrap; cursor: pointer;
   }
-  .scn-cond-edit:active { transform: scale(0.97); background: var(--accent-soft); }
+  .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #fffdfa); }
   @media (prefers-color-scheme: dark) {
     .scn-cond-text { color: #e2d2c2; }
   }
@@ -766,7 +767,8 @@
     <!-- v43-4: 첫눈에 보이는 내 포트폴리오 자동 연동 상태 배지 (setPfBar에서 상태 동기화) -->
     <p class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
       <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">기본값 적용 중 · 포트폴리오 등록 시 자동 연동</span>
+      <span class="sepf-tx" id="scnEmptyPfTx">따로 입력하지 않으면 기본값으로 계산돼요
+(포트폴리오 등록 시 자동 연동)</span>
     </p>
     <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
     <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시로 체험해 보기 →</button>
@@ -808,7 +810,7 @@
       <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
       <span class="scn-cond-text" id="scnCondText"></span>
     </button>
-    <button type="button" class="scn-cond-edit" id="scnCondEditBtn">수정</button>
+    <button type="button" class="scn-cond-edit" id="scnCondEditBtn">수정하기</button>
   </div>
 
   <!-- ② 결과 -->
@@ -1222,10 +1224,10 @@
     chip.classList.toggle("is-manual", mode === "manual");
     if (ic) ic.textContent = mode === "linked" ? "✓" : (mode === "manual" ? "✎" : "i");
     if (tx) tx.textContent = mode === "linked"
-      ? ("내 포트폴리오 " + count + "종목 자동 연동 적용됨")
+      ? ("따로 입력하지 않으면\n내 포트폴리오 " + count + "종목과 자동 연동돼요")
       : (mode === "manual"
         ? ("내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중")
-        : "기본값 적용 중 · 포트폴리오 등록 시 자동 연동");
+        : "따로 입력하지 않으면 기본값으로 계산돼요\n(포트폴리오 등록 시 자동 연동)");
   }
 
   function setPfBar(linked, count, missing, manual) {
@@ -2149,7 +2151,7 @@
   /* v43-3: 조건 1줄 요약 — 실제 state와 DEMO_STATE 모두 같은 포맷(하드코딩 없음) */
   function condSummaryText(st) {
     var d = sanitizeState(st);
-    return "목표 월배당 " + fmtMan(d.goal) + (d.taxMode === "net" ? "(세후)" : "(세전)") + " · 현재 시드 " + fmtMan(d.seed) + " · 월 적립금 " + fmtMan(d.monthly) + " · 배당수익률 " + fmtPct(d.yieldPct, 1);
+    return "목표 월배당 " + fmtMan(d.goal) + (d.taxMode === "net" ? "(세후)" : "(세전)") + " · 현재 시드 " + fmtMan(d.seed) + " · 월 적립금 " + (d.monthly > 0 ? fmtMan(d.monthly) : "0원") + " · 배당수익률 " + fmtPct(d.yieldPct, 1) + " · 주가 상승률 " + fmtPct(d.growthPct, 1) + " · 재투자 " + (d.reinvest ? "ON" : "OFF");
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
   /* v43-3: 일반 상태 — 적용 조건 요약 바 (포트폴리오 연동 / 플랜명 / 기본값 배지) */
