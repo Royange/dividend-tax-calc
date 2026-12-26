@@ -800,7 +800,7 @@
 
   <div class="grid-2">
     <details class="c39s-fold" id="v39InputFold" open>
-      <summary id="v39InputFoldSum"><span>연봉 · 배당 · 공제 입력값</span><span class="c39s-foldhint" id="c39sFoldHint">펼치기 ▼</span></summary>
+      <summary id="v39InputFoldSum"><span>연봉 · 배당 · 공제 입력값</span><span class="c39s-foldhint" id="c39sFoldHint">펼치기</span></summary>
       <section class="card" aria-label="입력">
       <h2 class="card-title">
         <span>① 내 조건 입력</span>
@@ -2479,7 +2479,7 @@
     var fold = document.getElementById("v39InputFold");
     var hint = document.getElementById("c39sFoldHint");
     if (!fold || !hint) return;
-    hint.textContent = fold.open ? "접기 ▲" : "펼치기 ▼";
+    hint.textContent = fold.open ? "접기" : "펼치기";
   }
 
   /* v39: 자동 연동 상태면 요약 카드 표시 + 입력칸 접힘, 직접 입력이면 입력칸 펼침 */
