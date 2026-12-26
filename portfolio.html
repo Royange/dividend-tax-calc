@@ -1680,8 +1680,8 @@
 
       <!-- 예시 데이터 표시줄 -->
       <div class="lg-demo-bar" id="lgDemoBar" hidden>
-        <span id="lgDemoMsg">예시 데이터가 들어 있어요.</span>
-        <button type="button" class="link-btn" id="lgDemoClearBtn">예시 데이터 삭제</button>
+        <span id="lgDemoMsg">지금은 예시 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
+        <button type="button" class="link-btn" id="lgDemoClearBtn">예시 끝내기</button>
       </div>
 
       <!-- 백업 -->
@@ -4636,6 +4636,12 @@
     //      (기존 저장값이 있으면 flag가 없어도 단골 사용자로 유지)
     userSaved = !!(saved && !saved.autoSeed);
     ledgerEntries = L.loadLog();
+    ledgerDemoPreview = false;
+    /* v41-1: 예전 버전이 localStorage에 남긴 예시(demo) 항목만 한 번 정리 — 실제 사용자가 적은 기록은 그대로 둔다 */
+    var loadedLog = ledgerEntries;
+    var realOnly = [];
+    for (var li = 0; li < loadedLog.length; li++) if (!loadedLog[li].demo) realOnly.push(loadedLog[li]);
+    if (realOnly.length !== loadedLog.length) ledgerEntries = L.saveLog(realOnly);
     limitPrefs = L.loadPrefs();
 
     // 처음 여는 경우: 월별 배당에 저장된 종목이 있으면 초기 불러오기 제안
@@ -4696,6 +4702,8 @@
    *   - 계산 규칙은 rl-ledger.js(window.RLLedger) — home.html 과 같은 로직·같은 저장값.
    * ================================================================ */
   var ledgerEntries = [];
+  /* v41-1: 예시 데이터 체험은 메모리 전용(비저장) — 저장하지 않고 화면·집계에만 얹어 보여 준다 */
+  var ledgerDemoPreview = false;
   var ledgerEditingId = null;
   var ledgerPendingDel = "";
   var ledgerPendingDelTimer = null;
@@ -4714,11 +4722,31 @@
     return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
   }
   function ledgerFx() { return state.fxRate; }
+  /* v41-1: 화면·집계에 쓰는 기록 목록 — 예시 체험 중에는 저장하지 않는 예시 항목을 얹어서 보여 준다 */
+  function ledgerViewEntries() {
+    if (!ledgerDemoPreview) return ledgerEntries;
+    var demo = L.demoEntries();
+    var have = {};
+    for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
+    var out = ledgerEntries.slice();
+    for (var j = 0; j < demo.length; j++) if (!have[demo[j].id]) out.push(demo[j]);
+    return out;
+  }
+  /* v41-1: 예시 체험 끝내기 (저장값은 건드리지 않음 · 화면만 실제 기록으로 되돌림) */
+  function endLedgerDemo(skipRender) {
+    if (!ledgerDemoPreview) return false;
+    ledgerDemoPreview = false;
+    ledgerPendingDel = "";
+    if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
+    if (!skipRender) renderLedger();
+    return true;
+  }
   function ledgerModel() {
     var fx = ledgerFx();
+    var entries = ledgerViewEntries();
     return {
-      sum: L.summarize(ledgerEntries, { fxRate: fx }),
-      lim: L.computeLimit(ledgerEntries, limitPrefs, { fxRate: fx })
+      sum: L.summarize(entries, { fxRate: fx }),
+      lim: L.computeLimit(entries, limitPrefs, { fxRate: fx })
     };
   }
   function basisClassOf(basis) {
@@ -4773,6 +4801,7 @@
     if (!els.lgYearAfter) return;
     var m = ledgerModel();
     var sum = m.sum, lim = m.lim;
+    var view = ledgerViewEntries();
     var calcHrefLedger = ledgerCalcHref(lim);
 
     /* ---- 상단 요약 헤더 2지표 (총 평가액은 renderSummary) ---- */
@@ -4833,7 +4862,7 @@
       els.tabLedgerBadge.className = "tab-badge" + (sum.yearCount > 0 ? " has" : "");
     }
     if (els.sumYearGo) els.sumYearGo.textContent = sum.yearCount > 0 ? "보기 →" : "기록 →";
-    els.ledgerCountPill.textContent = ledgerEntries.length + "건";
+    els.ledgerCountPill.textContent = view.length + "건";
     els.lgYearAfter.textContent = L.fmtWon(sum.yearAfter);
     els.lgYearSub.textContent = sum.yearCount > 0 ? ("세전 환산 " + L.fmtManWon(sum.yearGross) + " · 기록 " + sum.yearCount + "건") : "기록 0건";
     els.lgMonthAfter.textContent = L.fmtWon(sum.monthAfter);
@@ -4864,12 +4893,12 @@
 
     /* ---- 목록 · 빈 상태 · 예시 데이터 바 ---- */
     renderLedgerList();
-    els.lgEmpty.hidden = ledgerEntries.length > 0;
+    els.lgEmpty.hidden = view.length > 0;
     var demoCount = 0;
-    for (var di = 0; di < ledgerEntries.length; di++) if (ledgerEntries[di].demo) demoCount++;
+    for (var di = 0; di < view.length; di++) if (view[di].demo) demoCount++;
     els.lgDemoBar.hidden = demoCount === 0;
-    if (demoCount > 0) els.lgDemoMsg.textContent = "예시 데이터 " + demoCount + "건이 들어 있어요 (실제 기록이 아니에요).";
-    els.lgListSub.textContent = ledgerEntries.length ? ledgerEntries.length + "건 · 최신순" : "최신순";
+    if (demoCount > 0) els.lgDemoMsg.textContent = "지금은 예시 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요";
+    els.lgListSub.textContent = view.length ? view.length + "건 · 최신순" : "최신순";
 
     syncLedgerLayout(); // 먼저 보이게 한 뒤 그래프를 그려야 숨김 탭에서 폭 0으로 건너뛰지 않음
     drawLedgerChart(sum.byMonth, sum.month);
@@ -4879,7 +4908,7 @@
    *  - 기록 0건: 한 줄 안내 + [첫 배당 기록하기]만 (입력 폼·현황 숨김)
    *  - 기록 1건 이상: 누적 금액·월별 그래프(현황)를 맨 위에, [+ 기록 추가]로 입력 폼 펼침 */
   function syncLedgerLayout() {
-    var has = ledgerEntries.length > 0;
+    var has = ledgerViewEntries().length > 0;
     var adding = !!(els.lgFormWrap && els.lgFormWrap.open);
     if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = has || adding;
     if (els.ledgerStatsCard) els.ledgerStatsCard.hidden = !has;
@@ -4896,9 +4925,10 @@
   function renderLedgerList() {
     var box = els.lgList;
     if (!box) return;
-    if (!ledgerEntries.length) { box.innerHTML = ""; return; }
+    var viewList = ledgerViewEntries();
+    if (!viewList.length) { box.innerHTML = ""; return; }
     var fx = ledgerFx();
-    var list = ledgerEntries.slice().sort(function (a, b) {
+    var list = viewList.slice().sort(function (a, b) {
       if (a.date !== b.date) return a.date < b.date ? 1 : -1;
       return (b.createdAt || 0) - (a.createdAt || 0);
     });
@@ -5097,6 +5127,8 @@
       ledgerEntries.push(entry);
       savedMsg = "저장했어요.";
     }
+    /* v41-1: 실제 기록을 저장하면 예시 체험 모드는 자동 해제 */
+    if (ledgerDemoPreview) { ledgerDemoPreview = false; ledgerPendingDel = ""; }
     ledgerEntries = L.saveLog(ledgerEntries);
     resetLedgerForm();
     /* v41: 저장 후에는 입력 폼을 접고 누적 금액·월별 그래프를 맨 위에 보여 준다 */
@@ -5133,6 +5165,13 @@
     var id = item ? item.getAttribute("data-id") : "";
     if (!id) return;
     var act = btn.getAttribute("data-act");
+    /* v41-1: 예시 체험 중 예시 항목을 수정·삭제로 누르면 체험만 끝낸다 (예시는 저장되지 않음) */
+    if (ledgerDemoPreview) {
+      var viewList = ledgerViewEntries();
+      var target = null;
+      for (var vi = 0; vi < viewList.length; vi++) if (viewList[vi].id === id) target = viewList[vi];
+      if (!target || target.demo) { endLedgerDemo(); toast("예시 체험이 끝났어요."); return; }
+    }
     if (act === "edit") { startEditLedger(id); return; }
     if (act === "del") {
       if (ledgerPendingDel !== id) {
@@ -5144,6 +5183,7 @@
       }
       ledgerEntries = ledgerEntries.filter(function (e) { return e.id !== id; });
       ledgerEntries = L.saveLog(ledgerEntries);
+      if (ledgerDemoPreview) ledgerDemoPreview = false;
       ledgerPendingDel = "";
       if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
       if (ledgerEditingId === id) resetLedgerForm();
@@ -5151,21 +5191,17 @@
     }
   }
 
-  /* ---------- 예시 데이터 (누를 때만 저장) ---------- */
+  /* ---------- 예시 데이터 (v41-1: 저장하지 않는 메모리 전용 체험) ---------- */
   function onLedgerDemo() {
-    var demo = L.demoEntries();
-    var have = {};
-    for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
-    for (var j = 0; j < demo.length; j++) if (!have[demo[j].id]) ledgerEntries.push(demo[j]);
-    ledgerEntries = L.saveLog(ledgerEntries);
+    ledgerDemoPreview = true;
+    ledgerPendingDel = "";
     resetLedgerForm();
+    if (els.lgFormWrap) els.lgFormWrap.open = false;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
     renderLedger();
   }
   function onLedgerDemoClear() {
-    ledgerEntries = L.saveLog(ledgerEntries.filter(function (e) { return !e.demo; }));
-    ledgerPendingDel = "";
-    renderLedger();
+    endLedgerDemo();
   }
 
   /* ---------- CSV · JSON 내보내기 / JSON 불러오기 ---------- */
@@ -5228,6 +5264,7 @@
     var raw = Array.isArray(p) ? p : (p && Array.isArray(p.entries) ? p.entries : null);
     if (!raw) { els.lgBackupMsg.textContent = "JSON 형식이 아니에요. ‘JSON 내보내기’로 저장한 파일을 골라 주세요."; return 0; }
     var clean = L.normalizeLog(raw);
+    ledgerDemoPreview = false;
     var have = {};
     for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
     var added = 0, skipped = 0;
@@ -5247,6 +5284,7 @@
   }
   function mergeLedgerFromBackup(rawList) {
     var clean = L.normalizeLog(rawList);
+    ledgerDemoPreview = false;
     var have = {};
     for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
     var added = 0;
@@ -5284,6 +5322,12 @@
     if (els.tabLedger) els.tabLedger.setAttribute("aria-selected", isLedger ? "true" : "false");
     if (els.panelHoldings) els.panelHoldings.hidden = isLedger;
     if (els.panelLedger) els.panelLedger.hidden = !isLedger;
+    /* v41-1: 다른 탭으로 옮기면 예시 체험은 바로 끝난다 (저장하지 않는 체험 모드) */
+    if (!isLedger && ledgerDemoPreview) {
+      ledgerDemoPreview = false;
+      ledgerPendingDel = "";
+      renderLedger();
+    }
     if (opts && opts.updateUrl) {
       try { history.replaceState(null, "", location.pathname + (isLedger ? "?tab=ledger" : "")); } catch (e) {}
     }
@@ -5375,6 +5419,11 @@
     window.addEventListener("resize", function () {
       if (els.panelLedger && !els.panelLedger.hidden) renderLedger();
     });
+    /* v41-1: 페이지를 떠나거나 뒤로가기 캐시(bfcache)로 돌아오면 예시 체험은 자동 해제 */
+    window.addEventListener("pagehide", function () { ledgerDemoPreview = false; });
+    window.addEventListener("pageshow", function (ev) {
+      if (ev && ev.persisted) { ledgerDemoPreview = false; setTabFromUrl(); }
+    });
     document.addEventListener("rl-hide-change", function () {
       if (els.panelLedger && !els.panelLedger.hidden) drawLedgerChart(ledgerModel().sum.byMonth, ledgerModel().sum.month);
     });
@@ -5414,7 +5463,7 @@
     parseCsvText: parseHoldingsCsv,
     getStorage: function () { try { return JSON.parse(localStorage.getItem(PORTFOLIO_KEY)); } catch (e) { return null; } },
     // v30: 배당 가계부 · 한도 트래커 검증용
-    getLedger: function () { return { entries: JSON.parse(JSON.stringify(ledgerEntries)), prefs: JSON.parse(JSON.stringify(limitPrefs)) }; },
+    getLedger: function () { return { entries: JSON.parse(JSON.stringify(ledgerEntries)), demoPreview: ledgerDemoPreview, view: JSON.parse(JSON.stringify(ledgerViewEntries())), prefs: JSON.parse(JSON.stringify(limitPrefs)) }; },
     getLedgerModel: function () { return JSON.parse(JSON.stringify(ledgerModel())); },
     getLedgerChart: function () { return JSON.parse(JSON.stringify(ledgerChartInfo)); },
     setTab: setTab,
