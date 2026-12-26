@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=41" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=41" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=42" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=42" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -487,6 +487,97 @@
   }
   @media (prefers-color-scheme: dark) { .goal-save-btn { color: #1c1714; } }
   .goal-edit-msg { margin: 4px 0 0; font-size: 10.5px; font-weight: 700; color: var(--muted); }
+
+  /* ===== v42: 앱형 시나리오 바 + 바텀시트 입력 ===== */
+  @media (max-width: 480px) {
+    .wrap { padding-top: 12px; }
+    .head { margin-bottom: 8px; gap: 5px; }
+    .head .sub { display: none; }
+  }
+  .pf-bar { margin-bottom: 10px; }
+  .pf-bar-btn { min-height: 34px; padding: 5px 11px; }
+  .scn-bar {
+    margin: 0 0 10px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  }
+  .scn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .scn-title { font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .scn-title small { font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .scn-acts { display: flex; gap: 6px; }
+  .scn-mini {
+    min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .scn-mini.edit { color: var(--accent-ink); border-color: var(--accent); }
+  .scn-mini.del { color: var(--bad); }
+  .scn-mini:disabled { opacity: 0.4; cursor: default; }
+  .scn-mini:active { transform: scale(0.97); }
+  .scn-chips {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 1px 1px 3px; scrollbar-width: none;
+  }
+  .scn-chips::-webkit-scrollbar { display: none; }
+  .scn-chip {
+    flex: 0 0 auto; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    min-height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .scn-chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); font-weight: 800; }
+  .scn-chip.add { border-style: dashed; border-color: var(--accent); color: var(--accent-ink); background: var(--card); font-weight: 800; }
+  .scn-chip:active { transform: scale(0.97); }
+
+  /* 바텀시트 (입력) */
+  .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(22,15,10,0.52); }
+  .scn-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; margin: 0 auto;
+    width: 100%; max-width: 720px; max-height: 92vh; max-height: 92dvh;
+    display: flex; flex-direction: column;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -14px 40px rgba(0,0,0,0.24);
+  }
+  @media (min-width: 768px) { .scn-sheet { max-width: 640px; } }
+  .scn-scrim[hidden], .scn-sheet[hidden] { display: none; }
+  html.scn-open, html.scn-open body { overflow: hidden; }
+  .scn-grip { display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 2px; }
+  .scn-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 16px 8px; }
+  .scn-sheet-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .scn-x {
+    width: 34px; height: 34px; border: 0; border-radius: 50%;
+    background: var(--soft); color: var(--muted); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .scn-sheet-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 4px 16px 8px;
+  }
+  .scn-name-row { margin: 2px 0 18px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .scn-name-row label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .scn-name-row input {
+    width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700;
+  }
+  .scn-name-row input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .scn-sheet-body .card { border: 0; border-radius: 0; background: transparent; padding: 0; margin: 0 0 22px; }
+  .scn-sheet-body .card-title { margin-bottom: 14px; }
+  .scn-sheet-foot {
+    flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line); background: var(--card);
+  }
+  .scn-sheet-msg { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--bad); }
+  .scn-sheet-msg:empty { display: none; }
+  .scn-foot-btns { display: flex; gap: 8px; }
+  .scn-btn-cancel {
+    flex: 0 0 auto; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .scn-btn-save {
+    flex: 1 1 auto; min-height: 48px; border: 0; border-radius: 12px;
+    background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .scn-btn-cancel:active, .scn-btn-save:active { transform: scale(0.98); }
+  @media (prefers-color-scheme: dark) {
+    .scn-chip.active, .scn-btn-save { color: #1c1714; }
+  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -562,12 +653,80 @@
     <p class="sub">세후 월 200만 원·300만 원을 받으려면 필요한 총 시드와 모아야 하는 기간을 계산합니다.</p>
   </header>
 
+  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행) -->
+  <div class="scn-bar" id="scnBar" aria-label="저장된 시나리오">
+    <div class="scn-row">
+      <span class="scn-title">📁 내 시나리오 <small id="scnCount">1</small></span>
+      <span class="scn-acts">
+        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
+        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
+      </span>
+    </div>
+    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
+  </div>
+
+
   <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
   <div class="pf-bar" id="pfBar" role="status">
     <span class="pf-bar-msg" id="pfBarMsg">기기에 저장된 내 포트폴리오를 불러올 수 있어요</span>
     <a class="pf-bar-link" id="pfEditLink" href="./portfolio.html" hidden>수정 →</a>
     <button type="button" class="pf-bar-btn" id="pfLoadBtn">내 포트폴리오 불러오기</button>
   </div>
+
+  <!-- ② 결과 -->
+  <section class="card" id="resultCard" aria-label="필요한 시드와 예상 도달 기간">
+    <h2 class="card-title">
+      <span>필요한 시드 · 예상 도달 기간</span>
+      <span class="type-pill" id="resultPill">세후 기준</span>
+    </h2>
+
+    <div class="hero-main" id="needHero">
+      <div class="hero-label" id="needHeroLabel">필요한 총 시드 (목표 원금)</div>
+      <div class="hero-num" id="needSeed">—</div>
+      <div class="hero-sub" id="needSeedSub">—</div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-box" id="shortBox">
+        <div class="k">부족한 금액</div>
+        <div class="v" id="shortVal">—</div>
+        <div class="m" id="shortSub">—</div>
+      </div>
+      <div class="hero-box accent" id="periodBox">
+        <div class="k">예상 도달 기간</div>
+        <div class="v" id="periodVal">—</div>
+        <div class="m" id="periodSub">—</div>
+      </div>
+      <div class="hero-box" id="grossBox">
+        <div class="k">목표 세전 연배당</div>
+        <div class="v" id="grossAnnualVal">—</div>
+        <div class="m" id="grossAnnualSub">—</div>
+      </div>
+    </div>
+
+    <div class="bar-wrap" aria-label="목표 시드 달성률">
+      <div class="bar-track"><div class="bar-fill" id="seedProgress" style="width:0%"></div></div>
+      <div class="bar-cap">
+        <span id="progressNow">—</span>
+        <span id="progressPct">—</span>
+      </div>
+    </div>
+
+    <div class="warn-banner" id="limitWarn" hidden>
+      <p class="wb-title">⚠️ 금융소득 2,000만 원 초과 주의</p>
+      <p>목표 세전 연배당이 <strong id="warnGross">—</strong>으로, 종합과세·건강보험료 기준인 <strong>연 2,000만 원</strong>을 넘어요. 초과분에는 6~45% 종합소득세와 추가 건강보험료가 붙을 수 있어요.</p>
+      <p class="wb-sub" id="warnLimitNote">—</p>
+      <a class="warn-link" id="warnLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
+    </div>
+
+    <p class="hint" id="resultNote"></p>
+    <a class="calc-link" id="calcLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
+
+    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
+      <summary>계산 과정 자세히 보기 ▾</summary>
+      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
+    </details>
+  </section>
 
     <!-- v38: 🎯 올해 배당 목표 카드 (기록 있으면 실수령 누적 · 없으면 포트폴리오 예상 연 배당 기준) -->
     <div class="goal-card-box" id="agCard" aria-label="올해 배당 목표">
@@ -598,7 +757,102 @@
       <p class="goal-note">내가 세운 올해 목표 달성률 · 2,000만 원 종합과세 문턱을 감시하는 <b>실수령 한도 트래커</b>와는 별개예요</p>
     </div>
 
-  <!-- ① 입력 -->
+  <!-- ③ 배당률별 비교 -->
+  <section class="card" aria-label="배당수익률별 필요 시드 비교">
+    <h2 class="card-title">
+      <span>배당률별 비교</span>
+      <span class="tsub">행을 누르면 바로 적용</span>
+    </h2>
+    <div class="tbl-wrap">
+      <table class="cmp-tbl">
+        <thead>
+          <tr>
+            <th>배당수익률</th>
+            <th>필요 총 시드</th>
+            <th>예상 도달 기간</th>
+            <th>세전 연배당</th>
+          </tr>
+        </thead>
+        <tbody id="cmpBody"></tbody>
+      </table>
+    </div>
+    <p class="hint">현재 시드·월 적립금·주가 상승률·재투자 설정은 그대로 두고 배당수익률만 바꿔 비교했어요. 고배당일수록 필요한 시드는 줄지만 주가 변동·배당 삭감 위험은 커집니다.</p>
+  </section>
+
+  <!-- ④ 차트 -->
+  <section class="card" aria-label="목표 시드 도달 경로 차트">
+    <h2 class="card-title">
+      <span>목표 시드 도달 경로</span>
+      <span class="tsub" id="chartBadge">—</span>
+    </h2>
+    <div class="legend" aria-hidden="true">
+      <span><i class="lg-dot" style="background:var(--accent)"></i>예상 자산</span>
+      <span><i class="lg-dot" style="background:var(--good)"></i>투자 원금</span>
+      <span><i class="lg-dash"></i>목표 시드</span>
+    </div>
+    <div class="chart-wrap" id="chartWrap">
+      <canvas id="goalChart" role="img" aria-label="시간에 따른 예상 자산, 누적 투자 원금, 목표 시드 수평선을 보여 주는 차트"></canvas>
+      <div class="tooltip" id="chartTooltip" hidden></div>
+    </div>
+    <p class="hint" id="chartNote"></p>
+  </section>
+
+  <!-- 계산 방법 · 간단 예시 · 자주 묻는 질문 (정적 HTML · JS 없이도 읽힘) -->
+  <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
+    <h2 class="card-title"><span>계산 방법 · 간단 예시 · 자주 묻는 질문</span></h2>
+    <h3>계산 방법</h3>
+    <p>목표 월배당(세후)을 연 금액으로 바꾼 뒤 원천징수율 <strong>15.4%</strong>를 나눠 <strong>세전 연배당</strong>을 구하고, 예상 배당수익률로 나눠 필요 시드를 계산해요. 현재 시드·월 적립금·주가 상승률·배당 재투자를 반영해 도달 기간을 구하고, 세전 연배당이 <strong>2,000만 원</strong>을 넘으면 금융소득 종합과세·건강보험료 경고를 띄워요.</p>
+    <h3>간단 예시</h3>
+    <p>세후 월 200만 원(연 2,400만 원)·배당수익률 4.0%면 세전 연배당 약 2,837만 원, 필요한 총 시드는 약 <strong>7억 922만 원</strong>이에요. 현재 시드 3,000만 원·월 100만 원 적립·재투자 ON이면 약 18년 5개월이 걸려요.</p>
+    <h3>자주 묻는 질문</h3>
+    <p class="faq-q">Q. 세후 15.4%는 어떤 기준인가요?</p>
+    <p>일반계좌에서 배당·분배금을 받을 때 미리 떼는 원천징수율이에요. 미국 주식 배당은 현지에서 15%를 먼저 떼고, 국내 주식·국내 상장 해외 ETF 분배금은 15.4%를 원천징수해요. ISA·연금계좌는 과세가 다르니 '세전' 기준으로 비교하세요.</p>
+    <p class="faq-q">Q. 금융소득 2,000만 원을 넘으면 어떻게 되나요?</p>
+    <p>초과분이 다른 소득과 합산돼 5월 종합소득세 신고 대상이 되고, 건보료도 직장가입자는 2,000만 원 초과분 소득월액, 지역가입자는 1,000만 원 초과 시 전체 금액에 붙어요.</p>
+    <p class="faq-q">Q. 배당 재투자 ON/OFF는 뭐가 다른가요?</p>
+    <p>ON이면 받은 배당을 재투자해 복리로 시드가 늘고, OFF면 배당은 생활비로 쓰고 시드는 주가 상승률만큼만 커져요.</p>
+    <p class="seo-links">계산 원리와 세율표는 <a href="./guide.html">계산 원리 · FAQ</a>, 연봉별 사례는 <a href="./cases.html">한도표 · 사례집</a>에서 더 자세히 볼 수 있어요.</p>
+  </section>
+
+  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
+
+  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
+    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
+    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
+      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
+      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
+      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
+      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
+    </div>
+  </details>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
+  </footer>
+</div>
+
+<!-- v42: 시나리오 입력 바텀시트 (기존 입력 항목을 모두 여기로 이동 · 계산 로직/ID 그대로) -->
+<div class="scn-scrim" id="scnScrim" hidden></div>
+<section class="scn-sheet" id="scnSheet" role="dialog" aria-modal="true" aria-labelledby="scnSheetTitle" hidden>
+  <span class="scn-grip" aria-hidden="true"></span>
+  <div class="scn-sheet-head">
+    <h2 id="scnSheetTitle">시나리오 입력</h2>
+    <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="scn-sheet-body" id="scnSheetBody">
+    <div class="scn-name-row">
+      <label for="scnNameInput">시나리오 이름</label>
+      <input id="scnNameInput" type="text" maxlength="24" autocomplete="off" placeholder="예: 안정형 · 배당 집중" />
+    </div>
+      <!-- ① 입력 -->
   <section class="card" aria-label="목표 및 투자 조건 입력">
     <h2 class="card-title">
       <span>① 목표 · 투자 조건</span>
@@ -709,144 +963,18 @@
     </div>
   </section>
 
-  <!-- ② 결과 -->
-  <section class="card" id="resultCard" aria-label="필요한 시드와 예상 도달 기간">
-    <h2 class="card-title">
-      <span>② 필요한 시드 · 예상 도달 기간</span>
-      <span class="type-pill" id="resultPill">세후 기준</span>
-    </h2>
 
-    <div class="hero-main" id="needHero">
-      <div class="hero-label" id="needHeroLabel">필요한 총 시드 (목표 원금)</div>
-      <div class="hero-num" id="needSeed">—</div>
-      <div class="hero-sub" id="needSeedSub">—</div>
+  </div>
+  <div class="scn-sheet-foot">
+    <p class="scn-sheet-msg" id="scnSheetMsg" role="status"></p>
+    <div class="scn-foot-btns">
+      <button type="button" class="scn-btn-cancel" id="scnSheetCancel">취소</button>
+      <button type="button" class="scn-btn-save" id="scnSheetSave">저장하고 결과 보기</button>
     </div>
+  </div>
+</section>
 
-    <div class="hero-grid">
-      <div class="hero-box" id="shortBox">
-        <div class="k">부족한 금액</div>
-        <div class="v" id="shortVal">—</div>
-        <div class="m" id="shortSub">—</div>
-      </div>
-      <div class="hero-box accent" id="periodBox">
-        <div class="k">예상 도달 기간</div>
-        <div class="v" id="periodVal">—</div>
-        <div class="m" id="periodSub">—</div>
-      </div>
-      <div class="hero-box" id="grossBox">
-        <div class="k">목표 세전 연배당</div>
-        <div class="v" id="grossAnnualVal">—</div>
-        <div class="m" id="grossAnnualSub">—</div>
-      </div>
-    </div>
-
-    <div class="bar-wrap" aria-label="목표 시드 달성률">
-      <div class="bar-track"><div class="bar-fill" id="seedProgress" style="width:0%"></div></div>
-      <div class="bar-cap">
-        <span id="progressNow">—</span>
-        <span id="progressPct">—</span>
-      </div>
-    </div>
-
-    <div class="warn-banner" id="limitWarn" hidden>
-      <p class="wb-title">⚠️ 금융소득 2,000만 원 초과 주의</p>
-      <p>목표 세전 연배당이 <strong id="warnGross">—</strong>으로, 종합과세·건강보험료 기준인 <strong>연 2,000만 원</strong>을 넘어요. 초과분에는 6~45% 종합소득세와 추가 건강보험료가 붙을 수 있어요.</p>
-      <p class="wb-sub" id="warnLimitNote">—</p>
-      <a class="warn-link" id="warnLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
-    </div>
-
-    <p class="hint" id="resultNote"></p>
-    <a class="calc-link" id="calcLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
-
-    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
-      <summary>계산 과정 자세히 보기 ▾</summary>
-      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
-    </details>
-  </section>
-
-  <!-- ③ 배당률별 비교 -->
-  <section class="card" aria-label="배당수익률별 필요 시드 비교">
-    <h2 class="card-title">
-      <span>③ 배당률별 비교</span>
-      <span class="tsub">행을 누르면 바로 적용</span>
-    </h2>
-    <div class="tbl-wrap">
-      <table class="cmp-tbl">
-        <thead>
-          <tr>
-            <th>배당수익률</th>
-            <th>필요 총 시드</th>
-            <th>예상 도달 기간</th>
-            <th>세전 연배당</th>
-          </tr>
-        </thead>
-        <tbody id="cmpBody"></tbody>
-      </table>
-    </div>
-    <p class="hint">현재 시드·월 적립금·주가 상승률·재투자 설정은 그대로 두고 배당수익률만 바꿔 비교했어요. 고배당일수록 필요한 시드는 줄지만 주가 변동·배당 삭감 위험은 커집니다.</p>
-  </section>
-
-  <!-- ④ 차트 -->
-  <section class="card" aria-label="목표 시드 도달 경로 차트">
-    <h2 class="card-title">
-      <span>④ 목표 시드 도달 경로</span>
-      <span class="tsub" id="chartBadge">—</span>
-    </h2>
-    <div class="legend" aria-hidden="true">
-      <span><i class="lg-dot" style="background:var(--accent)"></i>예상 자산</span>
-      <span><i class="lg-dot" style="background:var(--good)"></i>투자 원금</span>
-      <span><i class="lg-dash"></i>목표 시드</span>
-    </div>
-    <div class="chart-wrap" id="chartWrap">
-      <canvas id="goalChart" role="img" aria-label="시간에 따른 예상 자산, 누적 투자 원금, 목표 시드 수평선을 보여 주는 차트"></canvas>
-      <div class="tooltip" id="chartTooltip" hidden></div>
-    </div>
-    <p class="hint" id="chartNote"></p>
-  </section>
-
-  <!-- 계산 방법 · 간단 예시 · 자주 묻는 질문 (정적 HTML · JS 없이도 읽힘) -->
-  <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
-    <h2 class="card-title"><span>계산 방법 · 간단 예시 · 자주 묻는 질문</span></h2>
-    <h3>계산 방법</h3>
-    <p>목표 월배당(세후)을 연 금액으로 바꾼 뒤 원천징수율 <strong>15.4%</strong>를 나눠 <strong>세전 연배당</strong>을 구하고, 예상 배당수익률로 나눠 필요 시드를 계산해요. 현재 시드·월 적립금·주가 상승률·배당 재투자를 반영해 도달 기간을 구하고, 세전 연배당이 <strong>2,000만 원</strong>을 넘으면 금융소득 종합과세·건강보험료 경고를 띄워요.</p>
-    <h3>간단 예시</h3>
-    <p>세후 월 200만 원(연 2,400만 원)·배당수익률 4.0%면 세전 연배당 약 2,837만 원, 필요한 총 시드는 약 <strong>7억 922만 원</strong>이에요. 현재 시드 3,000만 원·월 100만 원 적립·재투자 ON이면 약 18년 5개월이 걸려요.</p>
-    <h3>자주 묻는 질문</h3>
-    <p class="faq-q">Q. 세후 15.4%는 어떤 기준인가요?</p>
-    <p>일반계좌에서 배당·분배금을 받을 때 미리 떼는 원천징수율이에요. 미국 주식 배당은 현지에서 15%를 먼저 떼고, 국내 주식·국내 상장 해외 ETF 분배금은 15.4%를 원천징수해요. ISA·연금계좌는 과세가 다르니 '세전' 기준으로 비교하세요.</p>
-    <p class="faq-q">Q. 금융소득 2,000만 원을 넘으면 어떻게 되나요?</p>
-    <p>초과분이 다른 소득과 합산돼 5월 종합소득세 신고 대상이 되고, 건보료도 직장가입자는 2,000만 원 초과분 소득월액, 지역가입자는 1,000만 원 초과 시 전체 금액에 붙어요.</p>
-    <p class="faq-q">Q. 배당 재투자 ON/OFF는 뭐가 다른가요?</p>
-    <p>ON이면 받은 배당을 재투자해 복리로 시드가 늘고, OFF면 배당은 생활비로 쓰고 시드는 주가 상승률만큼만 커져요.</p>
-    <p class="seo-links">계산 원리와 세율표는 <a href="./guide.html">계산 원리 · FAQ</a>, 연봉별 사례는 <a href="./cases.html">한도표 · 사례집</a>에서 더 자세히 볼 수 있어요.</p>
-  </section>
-
-  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
-
-  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
-    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
-      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 안내">
-      <a href="./guide.html">계산 원리 · FAQ</a>
-      <a href="./cases.html">한도표 · 사례집</a>
-      <a href="./about.html">사이트 소개 · 면책</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
-    </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
-  </footer>
-</div>
-
-<script src="./rl-ledger.js?v=41"></script>
+<script src="./rl-ledger.js?v=42"></script>
 <script>
 (function () {
   "use strict";
@@ -857,7 +985,8 @@
   var MAX_MONTHS = 600;      // 최대 50년
   var CMP_RATES = [3, 4, 5, 7, 10];
 
-  var state = { goal: 200, taxMode: "net", yieldPct: 4.0, seed: 3000, monthly: 100, growthPct: 5.0, reinvest: true };
+  function defaultState() { return { goal: 200, taxMode: "net", yieldPct: 4.0, seed: 3000, monthly: 100, growthPct: 5.0, reinvest: true }; }
+  var state = defaultState();
 
   function $(id) { return document.getElementById(id); }
 
@@ -979,24 +1108,33 @@
   }
 
   /* ---------- 상태 저장/복원 ---------- */
+  function applyStoredState(target, o) {
+    if (!o || typeof o !== "object") return;
+    var v;
+      v = Number(o.goal); if (isFinite(v) && v >= 0 && v <= 5000) target.goal = v;
+      if (o.taxMode === "net" || o.taxMode === "gross") target.taxMode = o.taxMode;
+      v = Number(o.yieldPct); if (isFinite(v) && v >= 0.1 && v <= 30) target.yieldPct = v;
+      v = Number(o.seed); if (isFinite(v) && v >= 0 && v <= 100000) target.seed = v;
+      v = Number(o.monthly); if (isFinite(v) && v >= 0 && v <= 10000) target.monthly = v;
+      v = Number(o.growthPct); if (isFinite(v) && v >= -20 && v <= 40) target.growthPct = v;
+      if (typeof o.reinvest === "boolean") target.reinvest = o.reinvest;
+  }
+  function sanitizeState(o) {
+    var d = defaultState();
+    try { applyStoredState(d, o); } catch (e) { /* 손상된 저장값은 무시하고 기본값 사용 */ }
+    return d;
+  }
   function loadState() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
-      var o = JSON.parse(raw);
-      if (!o || typeof o !== "object") return;
-      var v;
-      v = Number(o.goal); if (isFinite(v) && v >= 0 && v <= 5000) state.goal = v;
-      if (o.taxMode === "net" || o.taxMode === "gross") state.taxMode = o.taxMode;
-      v = Number(o.yieldPct); if (isFinite(v) && v >= 0.1 && v <= 30) state.yieldPct = v;
-      v = Number(o.seed); if (isFinite(v) && v >= 0 && v <= 100000) state.seed = v;
-      v = Number(o.monthly); if (isFinite(v) && v >= 0 && v <= 10000) state.monthly = v;
-      v = Number(o.growthPct); if (isFinite(v) && v >= -20 && v <= 40) state.growthPct = v;
-      if (typeof o.reinvest === "boolean") state.reinvest = o.reinvest;
+      applyStoredState(state, JSON.parse(raw));
     } catch (e) { /* 손상된 저장값은 무시하고 기본값 사용 */ }
   }
   function saveState() {
+    if (draftMode) return; // v42: 바텀시트 편집 중(저장 전)에는 저장하지 않음
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    persistActiveScenario(); // v42: 활성 시나리오에도 함께 저장
   }
 
   /* ---------- 숫자/표시 포맷 ---------- */
@@ -1814,7 +1952,247 @@
     return 1350;
   }
 
+
+  /* ============================================================
+   * v42: 시나리오 다중 저장 + 바텀시트 입력 (앱형)
+   *  - 저장 키: ronyanglab_scenarios_goal_v1 (최대 10개)
+   *  - 기존 rl_goal_v1 값은 최초 1회 '내 기본 플랜'으로 이관하고 계속 함께 갱신
+   *  - 계산 함수(compute*)는 건드리지 않고 state만 교체
+   * ============================================================ */
+  var SCENARIO_KEY = "ronyanglab_scenarios_goal_v1";
+  var SCENARIO_MAX = 10;
+  var scnStore = { v: 1, activeId: null, items: [] };
+  var draftMode = false;
+  var draftIsNew = false;
+
+  function scnNow() { return new Date().toISOString(); }
+  function scnClone(o) { return JSON.parse(JSON.stringify(o)); }
+  function scnId() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function scnEsc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function scnActive() {
+    for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === scnStore.activeId) return scnStore.items[i];
+    return scnStore.items[0] || null;
+  }
+  function persistScenarioStore() {
+    try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(scnStore)); } catch (e) {}
+  }
+  function persistActiveScenario() {
+    if (draftMode) return;
+    var a = scnActive();
+    if (!a) return;
+    a.state = scnClone(state);
+    a.updatedAt = scnNow();
+    persistScenarioStore();
+  }
+  function writeLegacyState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function initScenarios() {
+    var ok = false;
+    try {
+      var raw = localStorage.getItem(SCENARIO_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && Array.isArray(o.items) && o.items.length) {
+          var arr = [];
+          for (var i = 0; i < o.items.length && arr.length < SCENARIO_MAX; i++) {
+            var it = o.items[i];
+            if (!it || typeof it !== "object" || !it.state) continue;
+            arr.push({
+              id: String(it.id || scnId()),
+              name: String(it.name || ("시나리오 " + (arr.length + 1))).slice(0, 24),
+              state: sanitizeState(it.state),
+              updatedAt: it.updatedAt || scnNow()
+            });
+          }
+          if (arr.length) {
+            scnStore = { v: 1, activeId: null, items: arr };
+            var found = false;
+            for (var j = 0; j < arr.length; j++) if (arr[j].id === o.activeId) found = true;
+            scnStore.activeId = found ? o.activeId : arr[0].id;
+            state = scnClone(scnActive().state);
+            ok = true;
+          }
+        }
+      }
+    } catch (e) {}
+    if (!ok) {
+      // 기존 rl_goal_v1 값(또는 기본값)을 첫 시나리오 '내 기본 플랜'으로 이관
+      var first = { id: scnId(), name: "내 기본 플랜", state: scnClone(state), updatedAt: scnNow() };
+      scnStore = { v: 1, activeId: first.id, items: [first] };
+      persistScenarioStore();
+    }
+    writeLegacyState();
+  }
+
+  function renderScenarioBar() {
+    var chips = $("scnChips");
+    if (!chips) return;
+    var html = "";
+    for (var i = 0; i < scnStore.items.length; i++) {
+      var it = scnStore.items[i];
+      var on = it.id === scnStore.activeId;
+      html += '<button type="button" class="scn-chip' + (on ? " active" : "") + '" data-id="' + scnEsc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + scnEsc(it.name) + '</button>';
+    }
+    html += '<button type="button" class="scn-chip add" id="scnAddBtn">+ 새 시나리오</button>';
+    chips.innerHTML = html;
+    var cnt = $("scnCount"); if (cnt) cnt.textContent = String(scnStore.items.length);
+    var delBtn = $("scnDelBtn"); if (delBtn) delBtn.disabled = scnStore.items.length <= 1;
+  }
+
+  function switchScenario(id) {
+    if (draftMode) return;
+    var target = null;
+    for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === id) target = scnStore.items[i];
+    if (!target) return;
+    scnStore.activeId = id;
+    state = scnClone(target.state);
+    writeLegacyState();
+    persistScenarioStore();
+    render();
+    renderScenarioBar();
+  }
+  function deleteActiveScenario() {
+    if (scnStore.items.length <= 1) return;
+    var a = scnActive();
+    if (!a) return;
+    if (!window.confirm('"' + a.name + '" 시나리오를 삭제할까요? 저장된 입력값도 함께 지워져요.')) return;
+    var idx = 0;
+    for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === a.id) { idx = i; break; }
+    scnStore.items.splice(idx, 1);
+    var next = scnStore.items[Math.min(idx, scnStore.items.length - 1)] || scnStore.items[0];
+    scnStore.activeId = next.id;
+    state = scnClone(next.state);
+    writeLegacyState();
+    persistScenarioStore();
+    render();
+    renderScenarioBar();
+  }
+  function nextScenarioName() {
+    var n = scnStore.items.length + 1, used = {}, i;
+    for (i = 0; i < scnStore.items.length; i++) used[scnStore.items[i].name] = true;
+    var name = "새 시나리오 " + n;
+    while (used[name]) { n++; name = "새 시나리오 " + n; }
+    return name;
+  }
+
+  /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
+  function openSheetUI() {
+    var sc = $("scnScrim"), sh = $("scnSheet");
+    if (sc) sc.hidden = false;
+    if (sh) sh.hidden = false;
+    document.documentElement.classList.add("scn-open");
+    var body = $("scnSheetBody"); if (body) body.scrollTop = 0;
+  }
+  function hideSheetUI() {
+    var sc = $("scnScrim"), sh = $("scnSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    document.documentElement.classList.remove("scn-open");
+  }
+  function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
+  function openScenarioSheet(isNew) {
+    if (isNew && scnStore.items.length >= SCENARIO_MAX) {
+      window.alert("시나리오는 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요.");
+      return;
+    }
+    draftMode = true;
+    draftIsNew = !!isNew;
+    state = scnClone(scnActive().state);
+    var nm = $("scnNameInput");
+    if (nm) nm.value = isNew ? nextScenarioName() : scnActive().name;
+    var t = $("scnSheetTitle");
+    if (t) t.textContent = isNew ? "새 시나리오 만들기" : "시나리오 수정";
+    setSheetMsg("");
+    openSheetUI();
+    render();
+    try { if (nm) nm.focus(); } catch (e) {}
+  }
+  function cancelScenarioSheet() {
+    if (!draftMode) { hideSheetUI(); return; }
+    draftMode = false;
+    draftIsNew = false;
+    var a = scnActive();
+    if (a) state = scnClone(a.state);
+    hideSheetUI();
+    render();
+  }
+  function saveScenarioSheet() {
+    if (!draftMode) return;
+    var nm = $("scnNameInput");
+    var name = String(nm ? nm.value : "").replace(/\s+/g, " ").trim().slice(0, 24);
+    if (!name) {
+      setSheetMsg("시나리오 이름을 넣어 주세요.");
+      try { if (nm) nm.focus(); } catch (e) {}
+      return;
+    }
+    if (draftIsNew) {
+      if (scnStore.items.length >= SCENARIO_MAX) { setSheetMsg("시나리오는 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요."); return; }
+      var item = { id: scnId(), name: name, state: scnClone(state), updatedAt: scnNow() };
+      scnStore.items.push(item);
+      scnStore.activeId = item.id;
+    } else {
+      var a = scnActive();
+      if (!a) return;
+      a.name = name;
+      a.state = scnClone(state);
+      a.updatedAt = scnNow();
+    }
+    draftMode = false;
+    draftIsNew = false;
+    writeLegacyState();
+    persistScenarioStore();
+    hideSheetUI();
+    render();
+    renderScenarioBar();
+    var chips = $("scnChips");
+    var act = chips ? chips.querySelector(".scn-chip.active") : null;
+    if (chips && act) chips.scrollLeft = Math.max(0, act.offsetLeft - chips.clientWidth / 2 + act.offsetWidth / 2);
+  }
+
+  function bindScenarioUI() {
+    var chips = $("scnChips");
+    if (chips) {
+      chips.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!btn || !chips.contains(btn)) return;
+        if (btn.id === "scnAddBtn") { openScenarioSheet(true); return; }
+        var id = btn.getAttribute("data-id");
+        if (id && id !== scnStore.activeId) switchScenario(id);
+      });
+    }
+    var eb = $("scnEditBtn"); if (eb) eb.addEventListener("click", function () { openScenarioSheet(false); });
+    var db = $("scnDelBtn"); if (db) db.addEventListener("click", deleteActiveScenario);
+    var sv = $("scnSheetSave"); if (sv) sv.addEventListener("click", saveScenarioSheet);
+    var cc = $("scnSheetCancel"); if (cc) cc.addEventListener("click", cancelScenarioSheet);
+    var sc = $("scnScrim"); if (sc) sc.addEventListener("click", cancelScenarioSheet);
+    var xx = $("scnSheetClose"); if (xx) xx.addEventListener("click", cancelScenarioSheet);
+    var nm = $("scnNameInput");
+    if (nm) nm.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveScenarioSheet(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && draftMode) cancelScenarioSheet();
+    });
+  }
+
+  /* 자동 검증용 훅 (화면 동작에는 영향 없음) */
+  window.__rlScn = {
+    store: function () { return scnClone(scnStore); },
+    state: function () { return scnClone(state); },
+    activeName: function () { var a = scnActive(); return a ? a.name : null; },
+    switchTo: switchScenario,
+    openNew: function () { openScenarioSheet(true); },
+    openEdit: function () { openScenarioSheet(false); },
+    save: saveScenarioSheet,
+    cancel: cancelScenarioSheet,
+    remove: deleteActiveScenario,
+    isOpen: function () { var sh = $("scnSheet"); return !!(sh && !sh.hidden); }
+  };
+
   loadState();
+  initScenarios(); // v42: 저장된 시나리오 로드 (없으면 기존 rl_goal_v1 → '내 기본 플랜')
+  bindScenarioUI();
   pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -1833,11 +2211,12 @@
   bindGoalCard();
   renderGoalCard();
   render();
+  renderScenarioBar();
 })();
 </script>
-<script src="./range-guard.js?v=41"></script>
-<script src="./pwa-banner.js?v=41" defer></script>
-<script src="./nav-drawer.js?v=41" defer></script>
+<script src="./range-guard.js?v=42"></script>
+<script src="./pwa-banner.js?v=42" defer></script>
+<script src="./nav-drawer.js?v=42" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

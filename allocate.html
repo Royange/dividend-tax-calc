@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=41" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=41" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=42" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=42" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -701,6 +701,98 @@
   @media (prefers-color-scheme: dark) { .footer-note .fn-meta { color: #b2a599; } }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+  /* ===== v42: 앱형 시나리오 바 + 바텀시트 입력 ===== */
+  .tax-free-notice[hidden] { display: none; }
+  @media (max-width: 480px) {
+    .wrap { padding-top: 12px; }
+    .head { margin-bottom: 8px; gap: 5px; }
+    .head .sub { display: none; }
+  }
+  .pf-bar { margin-bottom: 10px; }
+  .pf-bar-btn { min-height: 34px; padding: 5px 11px; }
+  .scn-bar {
+    margin: 0 0 10px; padding: 10px 12px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  }
+  .scn-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .scn-title { font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+  .scn-title small { font-weight: 700; color: var(--muted); margin-left: 3px; }
+  .scn-acts { display: flex; gap: 6px; }
+  .scn-mini {
+    min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+  }
+  .scn-mini.edit { color: var(--accent-ink); border-color: var(--accent); }
+  .scn-mini.del { color: var(--bad); }
+  .scn-mini:disabled { opacity: 0.4; cursor: default; }
+  .scn-mini:active { transform: scale(0.97); }
+  .scn-chips {
+    display: flex; gap: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 1px 1px 3px; scrollbar-width: none;
+  }
+  .scn-chips::-webkit-scrollbar { display: none; }
+  .scn-chip {
+    flex: 0 0 auto; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    min-height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+  }
+  .scn-chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); font-weight: 800; }
+  .scn-chip.add { border-style: dashed; border-color: var(--accent); color: var(--accent-ink); background: var(--card); font-weight: 800; }
+  .scn-chip:active { transform: scale(0.97); }
+
+  /* 바텀시트 (입력) */
+  .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(22,15,10,0.52); }
+  .scn-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; margin: 0 auto;
+    width: 100%; max-width: 720px; max-height: 92vh; max-height: 92dvh;
+    display: flex; flex-direction: column;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -14px 40px rgba(0,0,0,0.24);
+  }
+  @media (min-width: 768px) { .scn-sheet { max-width: 640px; } }
+  .scn-scrim[hidden], .scn-sheet[hidden] { display: none; }
+  html.scn-open, html.scn-open body { overflow: hidden; }
+  .scn-grip { display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 2px; }
+  .scn-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 16px 8px; }
+  .scn-sheet-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .scn-x {
+    width: 34px; height: 34px; border: 0; border-radius: 50%;
+    background: var(--soft); color: var(--muted); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .scn-sheet-body {
+    flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    padding: 4px 16px 8px;
+  }
+  .scn-name-row { margin: 2px 0 18px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .scn-name-row label { display: block; font-size: 11.5px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .scn-name-row input {
+    width: 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px;
+    background: var(--card); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700;
+  }
+  .scn-name-row input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .scn-sheet-body .card { border: 0; border-radius: 0; background: transparent; padding: 0; margin: 0 0 22px; }
+  .scn-sheet-body .card-title { margin-bottom: 14px; }
+  .scn-sheet-foot {
+    flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line); background: var(--card);
+  }
+  .scn-sheet-msg { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--bad); }
+  .scn-sheet-msg:empty { display: none; }
+  .scn-foot-btns { display: flex; gap: 8px; }
+  .scn-btn-cancel {
+    flex: 0 0 auto; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .scn-btn-save {
+    flex: 1 1 auto; min-height: 48px; border: 0; border-radius: 12px;
+    background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  .scn-btn-cancel:active, .scn-btn-save:active { transform: scale(0.98); }
+  @media (prefers-color-scheme: dark) {
+    .scn-chip.active, .scn-btn-save { color: #1c1714; }
+  }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -776,6 +868,19 @@
     <p class="sub">투자금과 배당 ETF 구성을 넣으면 일반계좌·중개형 ISA·연금저축·IRP에 어떻게 나눠 담는 게 세금·건보료 면에서 가장 유리한지 비교하고 최적 배분안을 제안합니다.</p>
   </header>
 
+  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행) -->
+  <div class="scn-bar" id="scnBar" aria-label="저장된 시나리오">
+    <div class="scn-row">
+      <span class="scn-title">📁 내 시나리오 <small id="scnCount">1</small></span>
+      <span class="scn-acts">
+        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
+        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
+      </span>
+    </div>
+    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
+  </div>
+
+
   <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
   <div class="pf-bar" id="pfBar" role="status">
     <span class="pf-bar-msg" id="pfBarMsg">기기에 저장된 내 포트폴리오를 불러올 수 있어요</span>
@@ -786,7 +891,222 @@
   <!-- v27: 절세계좌 보유분은 리밸런싱에서 제외 — 연동 + 절세계좌 보유분이 있을 때만 표시 -->
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
 
-  <!-- ① 투자 조건 -->
+  <!-- ⑤ 결과 -->
+  <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
+    <h2 class="card-title">
+      <span>추천 최적 배분 결과</span>
+      <span class="type-pill" id="resultPill">N년 누적 기준</span>
+    </h2>
+
+    <div class="hero-main" id="heroSavingBox">
+      <div class="hero-label" id="heroSavingLabel">10년 누적 절세액 (세금 + 건보료 − 연금소득세 + 세액공제)</div>
+      <div class="hero-num" id="heroSaving">—</div>
+      <div class="hero-sub" id="heroSavingSub">—</div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-box" id="baseBox">
+        <div class="k">일반계좌 몰빵 · N년 총 부담</div>
+        <div class="v" id="baseTotalN">—</div>
+        <div class="m" id="baseTotalNSub">—</div>
+      </div>
+      <div class="hero-box accent" id="recBox">
+        <div class="k">추천 배분 · N년 총 부담</div>
+        <div class="v" id="recTotalN">—</div>
+        <div class="m" id="recTotalNSub">—</div>
+      </div>
+      <div class="hero-box good" id="creditBox">
+        <div class="k" id="creditTitle">세액공제 (첫 해 1회)</div>
+        <div class="v" id="creditVal">—</div>
+        <div class="m" id="creditSub">—</div>
+      </div>
+    </div>
+
+    <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
+
+    <div class="monthly-summary" id="monthlySummary">—</div>
+    <div class="monthly-guide" id="monthlyGuide" hidden></div>
+
+    <div class="th-list">
+      <div class="th-badge good" id="badgeFin">—</div>
+      <div class="th-badge good" id="badgeLocal">—</div>
+    </div>
+
+    <div class="link-row">
+      <a class="calc-link" id="calcLink" href="./">세금·건보료 계산기 →</a>
+      <a class="calc-link ghost" id="goalLink" href="./goal.html">목표 월배당 설계기 →</a>
+    </div>
+    <p class="hint" id="calcLinkHint">세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전)</strong>이 자동 입력돼요.</p>
+
+    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
+      <summary>계산 과정 자세히 보기 ▾</summary>
+      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
+    </details>
+  </section>
+
+  <!-- ④ 계좌별 실행 가이드 (v22 → v23: 올해(1년 차) / N년 누적 구분 · v25: 결과·배치표보다 앞으로 이동) -->
+  <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
+    <h2 class="card-title">
+      <span class="guide-title">✅ 이렇게 배분해 보세요</span>
+      <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
+    </h2>
+    <div class="seg g-view-seg" id="guideViewBtns" role="group" aria-label="가이드 기준 선택" hidden>
+      <button type="button" data-val="year1" class="active">올해(1년 차) 기준<small>기존 + 1년 차 적립</small></button>
+      <button type="button" data-val="cum">10년 누적 기준<small>기존 + 누적 적립 총액</small></button>
+    </div>
+    <div class="g-scope" id="guideScope" role="group" aria-label="올해와 누적 금액 요약" hidden>
+      <div class="g-scope-item" id="gScopeY1"><span class="k" id="gScopeY1K">올해(1년 차) 합계</span><span class="v" id="gScopeY1Val">—</span><span class="s" id="gScopeY1Sub">—</span></div>
+      <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 합계</span><span class="v" id="gScopeCumVal">—</span><span class="s" id="gScopeCumSub">—</span></div>
+    </div>
+    <div id="guideBody"></div>
+    <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
+  </section>
+
+  <!-- ⑥ 계좌별 배치표 -->
+  <section class="card" aria-label="계좌별 배치표">
+    <h2 class="card-title">
+      <span>계좌별 배치표</span>
+      <span class="tsub" id="allocTableSub">금액 단위: 만 원</span>
+    </h2>
+    <div class="subst-card" id="substCard" hidden>
+      <div class="subst-top">
+        <div class="subst-headtext">
+          <div class="subst-title">🔄 미국 직투를 국내 상장 대체 ETF로 ISA·연금에 담아보기</div>
+          <span class="subst-badge" id="substBadge">대체 시뮬레이션 적용됨 · 끄면 원래 미국 직투 기준</span>
+        </div>
+        <button type="button" class="subst-toggle on" id="substToggle" role="switch" aria-checked="true" aria-label="미국 직투를 국내 상장 대체 ETF로 담아보기">
+          <span class="subst-track" aria-hidden="true"><span class="subst-knob"></span></span>
+          <span class="subst-state" id="substToggleTxt">ON</span>
+        </button>
+      </div>
+      <p class="subst-desc" id="substDesc"></p>
+      <ul class="subst-map" id="substMap"></ul>
+      <p class="subst-fine">※ 동일 지수 추종 국내 상장 ETF 예시이며 특정 운용사·상품의 매수 권유가 아니에요. 원본 내 포트폴리오(저장값)는 바꾸지 않고 이 화면 계산에만 적용해요.</p>
+    </div>
+
+    <div class="aew-warn" id="genEtfWarn" role="note" hidden>
+      <span class="aew-warn-title" id="genEtfWarnTitle">💡 일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
+      <p id="genEtfWarnDesc">국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세(15.4%)로 잡혀 금융소득종합과세(2,000만 원)·건보료에 합산돼요. 절세계좌 한도 초과분은 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)되는 미국 직투 ETF로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
+    </div>
+    <div class="tbl-wrap" id="allocY1Wrap" hidden>
+      <div class="alloc-block-title"><span class="ab-tag">올해(1년 차)</span><span>바로 넣을 금액</span><span class="ab-sub" id="allocY1Sub">초기 투자금 + 1년 차 월 적립</span></div>
+      <table aria-label="올해(1년 차) 계좌별 배치 금액">
+        <thead>
+          <tr>
+            <th>계좌</th>
+            <th>국내 상장 해외형 ETF</th>
+            <th>미국 직투</th>
+            <th>국내 고배당·리츠</th>
+            <th>안전자산·채권</th>
+            <th>합계</th>
+          </tr>
+        </thead>
+        <tbody id="allocTableBodyY1"></tbody>
+      </table>
+    </div>
+    <div class="tbl-wrap" id="allocCumWrap">
+      <div class="alloc-block-title ab-cum"><span class="ab-tag">누적</span><span id="allocCumTitle">10년 누적 총액</span><span class="ab-sub" id="allocCumSub">초기 + 월 적립</span></div>
+      <table aria-label="N년 누적 계좌별 배치 금액">
+        <thead>
+          <tr>
+            <th>계좌</th>
+            <th>국내 상장 해외형 ETF</th>
+            <th>미국 직투</th>
+            <th>국내 고배당·리츠</th>
+            <th>안전자산·채권</th>
+            <th>합계</th>
+          </tr>
+        </thead>
+        <tbody id="allocTableBody"></tbody>
+      </table>
+    </div>
+    <ul class="reason-list" id="reasonList"></ul>
+  </section>
+
+  <!-- ⑦ 비교 차트 -->
+  <section class="card" aria-label="일반계좌 몰빵과 추천 배분 비교 차트">
+    <h2 class="card-title">
+      <span>일반계좌 몰빵 vs 추천 배분</span>
+      <span class="tsub" id="chartBadge">연 평균 · N년 기준</span>
+    </h2>
+    <div class="legend" aria-hidden="true">
+      <span><i class="lg-dot" style="background:var(--accent)"></i>세금</span>
+      <span><i class="lg-dot" style="background:var(--warn)"></i>건보료</span>
+      <span><i class="lg-dot" style="background:var(--good)"></i>세후 실수령</span>
+    </div>
+    <div class="chart-wrap" id="chartWrap">
+      <canvas id="allocChart" role="img" aria-label="일반계좌 몰빵과 추천 배분의 연 세금, 건보료, 세후 실수령액 비교 막대 차트"></canvas>
+    </div>
+    <div class="tbl-wrap">
+      <table aria-label="연 평균 세금·건보료·세후 실수령액 요약">
+        <thead>
+          <tr>
+            <th>구분 (연 평균)</th>
+            <th>세금</th>
+            <th>건보료</th>
+            <th>세후 실수령</th>
+          </tr>
+        </thead>
+        <tbody id="cmpTableBody"></tbody>
+      </table>
+    </div>
+    <div class="sb-box" id="savingBreakdown" aria-label="항목별 절세 내역"></div>
+    <p class="hint" id="chartNote">세액공제는 첫 해 한 번 받는 혜택이라 N년으로 나눠 연 평균에 반영했어요. 연 배당(세전)은 두 경우 모두 같고, 세금·건보료 차이만큼 세후 실수령이 달라져요.</p>
+    <p class="hint" id="baseNote"></p>
+  </section>
+
+  <!-- ⑧ 안내 · 유의사항 -->
+  <section class="card" aria-label="2026년 세법 기준 안내와 유의사항">
+    <h2 class="card-title"><span>2026년 기준 안내 · 유의사항</span></h2>
+    <div class="detail-body">
+      <p><strong>중개형 ISA</strong> — 일반형 비과세 200만 원 / 서민형·농어민형 400만 원, 초과분은 9.9% 분리과세. 연 2,000만 원·총 1억 원 납입 한도, 3년 의무가입. 해외 직투 불가(국내 상장 해외 ETF만 가능). 금융소득 2,000만 원·건보료 합산에서 빠져요. 비과세 한도는 3년 만기 기준이라 3년마다 만기 후 재가입하면 새 한도가 적용된다고 가정했어요.</p>
+      <p><strong>연금저축 + IRP</strong> — 연 900만 원(연금저축 단독 600만 원) 세액공제. 총급여 5,500만 원 이하 16.5%(지방세 포함), 초과 13.2%. 운용 중 과세이연, 만 55세 이후 연금 수령 시 3.3~5.5% 연금소득세(55~69세 5.5% · 70~79세 4.4% · 80세 이상 3.3%). 사적연금 연 1,500만 원 초과 시 16.5% 분리과세 또는 종합과세 선택. IRP는 위험자산 70% 한도(안전자산 30% 이상). 연금저축 납입 합계는 연 1,800만 원까지이며, 세액공제 받지 않은 납입금은 원금 비과세·운용수익만 과세돼요.</p>
+      <p><strong>일반계좌</strong> — 국내 배당·국내 상장 해외 ETF 15.4%(소득세 14% + 지방소득세 1.4%). 해외 직투 배당은 미국 현지 15% 선원천징수(국내 추가 0%, 단 연 금융소득 2,000만 원 초과 시 종합과세·건보료 대상). 직장가입자는 보수 외 소득 2,000만 원 초과분에 추가 건보료(8.1348%), 지역가입자는 금융소득 1,000만 원 초과 시 전액 합산.</p>
+      <p><strong>국내 상장 해외 ETF vs 미국 직투</strong> — 국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세 15.4%로 잡혀 금융소득종합과세(연 2,000만 원)·건보료에 합산돼요. 미국 직투 ETF는 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)로 종합과세·건보료에 합산되지 않아요. 절세계좌 한도를 넘는 국내 상장 해외 ETF는 미국 직투로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
+      <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요. 월 추가 투자금은 매년 연초에 1년치(월 납입×12)를 넣는 것으로 단순화했고, 2년 차부터는 연간 절세계좌 한도(ISA 2,000만·연금저축 1,800만·IRP 900만)가 새로 생긴다고 봤어요. <strong>연금저축·IRP 납입 범위</strong>는 기본이 ‘세액공제 한도까지만’(연금저축 연 600만·합산 900만 원)이고, ‘납입 최대한도까지’를 고르면 세액공제 초과분도 연금저축 연 1,800만·IRP 연 900만 원까지 과세이연으로 채워요. 배치표와 가이드의 ‘올해(1년 차) 합계’ 금액은 기존 투자금과 1년 차 월 적립분을 합친 금액이고, ‘N년 누적 합계’는 여기에 2년 차 이후 연간 한도로 담는 월 적립분까지 더한 금액이에요.</p>
+      <p class="disclaimer" style="margin:0;">이 페이지는 참고용 시뮬레이션이며 실제 세액·건보료는 개인 상황(총급여·금융소득·가입 연차·인출 방식 등)에 따라 다릅니다. 세무·투자 자문이 아니에요. 최종 판단 전에는 국세청 홈택스·금융사 안내 또는 세무 전문가와 확인해 주세요. (세법 요율 기준 2026년 공식 요율)</p>
+    </div>
+  </section>
+
+  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
+
+  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
+    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
+    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
+      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
+      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
+      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
+      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
+    </div>
+  </details>
+
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="./guide.html">계산 원리 · FAQ</a>
+      <a href="./cases.html">한도표 · 사례집</a>
+      <a href="./about.html">사이트 소개 · 면책</a>
+      <a href="./privacy.html">개인정보처리방침</a>
+      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
+    </nav>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
+  </footer>
+</div>
+
+<!-- v42: 시나리오 입력 바텀시트 (기존 입력 항목을 모두 여기로 이동 · 계산 로직/ID 그대로) -->
+<div class="scn-scrim" id="scnScrim" hidden></div>
+<section class="scn-sheet" id="scnSheet" role="dialog" aria-modal="true" aria-labelledby="scnSheetTitle" hidden>
+  <span class="scn-grip" aria-hidden="true"></span>
+  <div class="scn-sheet-head">
+    <h2 id="scnSheetTitle">시나리오 입력</h2>
+    <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="scn-sheet-body" id="scnSheetBody">
+    <div class="scn-name-row">
+      <label for="scnNameInput">시나리오 이름</label>
+      <input id="scnNameInput" type="text" maxlength="24" autocomplete="off" placeholder="예: 안정형 · 배당 집중" />
+    </div>
+      <!-- ① 투자 조건 -->
   <section class="card" aria-label="투자 조건 입력">
     <h2 class="card-title">
       <span>① 투자 조건</span>
@@ -1030,207 +1350,16 @@
     </div>
   </section>
 
-  <!-- ④ 계좌별 실행 가이드 (v22 → v23: 올해(1년 차) / N년 누적 구분 · v25: 결과·배치표보다 앞으로 이동) -->
-  <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
-    <h2 class="card-title">
-      <span class="guide-title">④ ✅ 이렇게 배분해 보세요</span>
-      <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
-    </h2>
-    <div class="seg g-view-seg" id="guideViewBtns" role="group" aria-label="가이드 기준 선택" hidden>
-      <button type="button" data-val="year1" class="active">올해(1년 차) 기준<small>기존 + 1년 차 적립</small></button>
-      <button type="button" data-val="cum">10년 누적 기준<small>기존 + 누적 적립 총액</small></button>
-    </div>
-    <div class="g-scope" id="guideScope" role="group" aria-label="올해와 누적 금액 요약" hidden>
-      <div class="g-scope-item" id="gScopeY1"><span class="k" id="gScopeY1K">올해(1년 차) 합계</span><span class="v" id="gScopeY1Val">—</span><span class="s" id="gScopeY1Sub">—</span></div>
-      <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 합계</span><span class="v" id="gScopeCumVal">—</span><span class="s" id="gScopeCumSub">—</span></div>
-    </div>
-    <div id="guideBody"></div>
-    <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
-  </section>
 
-  <!-- ⑤ 결과 -->
-  <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
-    <h2 class="card-title">
-      <span>⑤ 추천 최적 배분 결과</span>
-      <span class="type-pill" id="resultPill">N년 누적 기준</span>
-    </h2>
-
-    <div class="hero-main" id="heroSavingBox">
-      <div class="hero-label" id="heroSavingLabel">10년 누적 절세액 (세금 + 건보료 − 연금소득세 + 세액공제)</div>
-      <div class="hero-num" id="heroSaving">—</div>
-      <div class="hero-sub" id="heroSavingSub">—</div>
+  </div>
+  <div class="scn-sheet-foot">
+    <p class="scn-sheet-msg" id="scnSheetMsg" role="status"></p>
+    <div class="scn-foot-btns">
+      <button type="button" class="scn-btn-cancel" id="scnSheetCancel">취소</button>
+      <button type="button" class="scn-btn-save" id="scnSheetSave">저장하고 결과 보기</button>
     </div>
-
-    <div class="hero-grid">
-      <div class="hero-box" id="baseBox">
-        <div class="k">일반계좌 몰빵 · N년 총 부담</div>
-        <div class="v" id="baseTotalN">—</div>
-        <div class="m" id="baseTotalNSub">—</div>
-      </div>
-      <div class="hero-box accent" id="recBox">
-        <div class="k">추천 배분 · N년 총 부담</div>
-        <div class="v" id="recTotalN">—</div>
-        <div class="m" id="recTotalNSub">—</div>
-      </div>
-      <div class="hero-box good" id="creditBox">
-        <div class="k" id="creditTitle">세액공제 (첫 해 1회)</div>
-        <div class="v" id="creditVal">—</div>
-        <div class="m" id="creditSub">—</div>
-      </div>
-    </div>
-
-    <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
-
-    <div class="monthly-summary" id="monthlySummary">—</div>
-    <div class="monthly-guide" id="monthlyGuide" hidden></div>
-
-    <div class="th-list">
-      <div class="th-badge good" id="badgeFin">—</div>
-      <div class="th-badge good" id="badgeLocal">—</div>
-    </div>
-
-    <div class="link-row">
-      <a class="calc-link" id="calcLink" href="./">세금·건보료 계산기 →</a>
-      <a class="calc-link ghost" id="goalLink" href="./goal.html">목표 월배당 설계기 →</a>
-    </div>
-    <p class="hint" id="calcLinkHint">세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전)</strong>이 자동 입력돼요.</p>
-
-    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
-      <summary>계산 과정 자세히 보기 ▾</summary>
-      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
-    </details>
-  </section>
-
-  <!-- ⑥ 계좌별 배치표 -->
-  <section class="card" aria-label="계좌별 배치표">
-    <h2 class="card-title">
-      <span>⑥ 계좌별 배치표</span>
-      <span class="tsub" id="allocTableSub">금액 단위: 만 원</span>
-    </h2>
-    <div class="subst-card" id="substCard" hidden>
-      <div class="subst-top">
-        <div class="subst-headtext">
-          <div class="subst-title">🔄 미국 직투를 국내 상장 대체 ETF로 ISA·연금에 담아보기</div>
-          <span class="subst-badge" id="substBadge">대체 시뮬레이션 적용됨 · 끄면 원래 미국 직투 기준</span>
-        </div>
-        <button type="button" class="subst-toggle on" id="substToggle" role="switch" aria-checked="true" aria-label="미국 직투를 국내 상장 대체 ETF로 담아보기">
-          <span class="subst-track" aria-hidden="true"><span class="subst-knob"></span></span>
-          <span class="subst-state" id="substToggleTxt">ON</span>
-        </button>
-      </div>
-      <p class="subst-desc" id="substDesc"></p>
-      <ul class="subst-map" id="substMap"></ul>
-      <p class="subst-fine">※ 동일 지수 추종 국내 상장 ETF 예시이며 특정 운용사·상품의 매수 권유가 아니에요. 원본 내 포트폴리오(저장값)는 바꾸지 않고 이 화면 계산에만 적용해요.</p>
-    </div>
-
-    <div class="aew-warn" id="genEtfWarn" role="note" hidden>
-      <span class="aew-warn-title" id="genEtfWarnTitle">💡 일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
-      <p id="genEtfWarnDesc">국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세(15.4%)로 잡혀 금융소득종합과세(2,000만 원)·건보료에 합산돼요. 절세계좌 한도 초과분은 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)되는 미국 직투 ETF로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
-    </div>
-    <div class="tbl-wrap" id="allocY1Wrap" hidden>
-      <div class="alloc-block-title"><span class="ab-tag">올해(1년 차)</span><span>바로 넣을 금액</span><span class="ab-sub" id="allocY1Sub">초기 투자금 + 1년 차 월 적립</span></div>
-      <table aria-label="올해(1년 차) 계좌별 배치 금액">
-        <thead>
-          <tr>
-            <th>계좌</th>
-            <th>국내 상장 해외형 ETF</th>
-            <th>미국 직투</th>
-            <th>국내 고배당·리츠</th>
-            <th>안전자산·채권</th>
-            <th>합계</th>
-          </tr>
-        </thead>
-        <tbody id="allocTableBodyY1"></tbody>
-      </table>
-    </div>
-    <div class="tbl-wrap" id="allocCumWrap">
-      <div class="alloc-block-title ab-cum"><span class="ab-tag">누적</span><span id="allocCumTitle">10년 누적 총액</span><span class="ab-sub" id="allocCumSub">초기 + 월 적립</span></div>
-      <table aria-label="N년 누적 계좌별 배치 금액">
-        <thead>
-          <tr>
-            <th>계좌</th>
-            <th>국내 상장 해외형 ETF</th>
-            <th>미국 직투</th>
-            <th>국내 고배당·리츠</th>
-            <th>안전자산·채권</th>
-            <th>합계</th>
-          </tr>
-        </thead>
-        <tbody id="allocTableBody"></tbody>
-      </table>
-    </div>
-    <ul class="reason-list" id="reasonList"></ul>
-  </section>
-
-  <!-- ⑦ 비교 차트 -->
-  <section class="card" aria-label="일반계좌 몰빵과 추천 배분 비교 차트">
-    <h2 class="card-title">
-      <span>⑦ 일반계좌 몰빵 vs 추천 배분</span>
-      <span class="tsub" id="chartBadge">연 평균 · N년 기준</span>
-    </h2>
-    <div class="legend" aria-hidden="true">
-      <span><i class="lg-dot" style="background:var(--accent)"></i>세금</span>
-      <span><i class="lg-dot" style="background:var(--warn)"></i>건보료</span>
-      <span><i class="lg-dot" style="background:var(--good)"></i>세후 실수령</span>
-    </div>
-    <div class="chart-wrap" id="chartWrap">
-      <canvas id="allocChart" role="img" aria-label="일반계좌 몰빵과 추천 배분의 연 세금, 건보료, 세후 실수령액 비교 막대 차트"></canvas>
-    </div>
-    <div class="tbl-wrap">
-      <table aria-label="연 평균 세금·건보료·세후 실수령액 요약">
-        <thead>
-          <tr>
-            <th>구분 (연 평균)</th>
-            <th>세금</th>
-            <th>건보료</th>
-            <th>세후 실수령</th>
-          </tr>
-        </thead>
-        <tbody id="cmpTableBody"></tbody>
-      </table>
-    </div>
-    <div class="sb-box" id="savingBreakdown" aria-label="항목별 절세 내역"></div>
-    <p class="hint" id="chartNote">세액공제는 첫 해 한 번 받는 혜택이라 N년으로 나눠 연 평균에 반영했어요. 연 배당(세전)은 두 경우 모두 같고, 세금·건보료 차이만큼 세후 실수령이 달라져요.</p>
-    <p class="hint" id="baseNote"></p>
-  </section>
-
-  <!-- ⑧ 안내 · 유의사항 -->
-  <section class="card" aria-label="2026년 세법 기준 안내와 유의사항">
-    <h2 class="card-title"><span>⑧ 2026년 기준 안내 · 유의사항</span></h2>
-    <div class="detail-body">
-      <p><strong>중개형 ISA</strong> — 일반형 비과세 200만 원 / 서민형·농어민형 400만 원, 초과분은 9.9% 분리과세. 연 2,000만 원·총 1억 원 납입 한도, 3년 의무가입. 해외 직투 불가(국내 상장 해외 ETF만 가능). 금융소득 2,000만 원·건보료 합산에서 빠져요. 비과세 한도는 3년 만기 기준이라 3년마다 만기 후 재가입하면 새 한도가 적용된다고 가정했어요.</p>
-      <p><strong>연금저축 + IRP</strong> — 연 900만 원(연금저축 단독 600만 원) 세액공제. 총급여 5,500만 원 이하 16.5%(지방세 포함), 초과 13.2%. 운용 중 과세이연, 만 55세 이후 연금 수령 시 3.3~5.5% 연금소득세(55~69세 5.5% · 70~79세 4.4% · 80세 이상 3.3%). 사적연금 연 1,500만 원 초과 시 16.5% 분리과세 또는 종합과세 선택. IRP는 위험자산 70% 한도(안전자산 30% 이상). 연금저축 납입 합계는 연 1,800만 원까지이며, 세액공제 받지 않은 납입금은 원금 비과세·운용수익만 과세돼요.</p>
-      <p><strong>일반계좌</strong> — 국내 배당·국내 상장 해외 ETF 15.4%(소득세 14% + 지방소득세 1.4%). 해외 직투 배당은 미국 현지 15% 선원천징수(국내 추가 0%, 단 연 금융소득 2,000만 원 초과 시 종합과세·건보료 대상). 직장가입자는 보수 외 소득 2,000만 원 초과분에 추가 건보료(8.1348%), 지역가입자는 금융소득 1,000만 원 초과 시 전액 합산.</p>
-      <p><strong>국내 상장 해외 ETF vs 미국 직투</strong> — 국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세 15.4%로 잡혀 금융소득종합과세(연 2,000만 원)·건보료에 합산돼요. 미국 직투 ETF는 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)로 종합과세·건보료에 합산되지 않아요. 절세계좌 한도를 넘는 국내 상장 해외 ETF는 미국 직투로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
-      <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요. 월 추가 투자금은 매년 연초에 1년치(월 납입×12)를 넣는 것으로 단순화했고, 2년 차부터는 연간 절세계좌 한도(ISA 2,000만·연금저축 1,800만·IRP 900만)가 새로 생긴다고 봤어요. <strong>연금저축·IRP 납입 범위</strong>는 기본이 ‘세액공제 한도까지만’(연금저축 연 600만·합산 900만 원)이고, ‘납입 최대한도까지’를 고르면 세액공제 초과분도 연금저축 연 1,800만·IRP 연 900만 원까지 과세이연으로 채워요. 배치표와 가이드의 ‘올해(1년 차) 합계’ 금액은 기존 투자금과 1년 차 월 적립분을 합친 금액이고, ‘N년 누적 합계’는 여기에 2년 차 이후 연간 한도로 담는 월 적립분까지 더한 금액이에요.</p>
-      <p class="disclaimer" style="margin:0;">이 페이지는 참고용 시뮬레이션이며 실제 세액·건보료는 개인 상황(총급여·금융소득·가입 연차·인출 방식 등)에 따라 다릅니다. 세무·투자 자문이 아니에요. 최종 판단 전에는 국세청 홈택스·금융사 안내 또는 세무 전문가와 확인해 주세요. (세법 요율 기준 2026년 공식 요율)</p>
-    </div>
-  </section>
-
-  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
-
-  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
-    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
-      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 안내">
-      <a href="./guide.html">계산 원리 · FAQ</a>
-      <a href="./cases.html">한도표 · 사례집</a>
-      <a href="./about.html">사이트 소개 · 면책</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
-    </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
-  </footer>
-</div>
+  </div>
+</section>
 
 <script>
 (function () {
@@ -1316,40 +1445,49 @@
   }
   var state = defaultState();
 
-  function loadState() {
-    try {
-      var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      var o = JSON.parse(raw);
-      if (!o || typeof o !== "object") return;
-      var v;
-      v = Number(o.salary); if (isFinite(v) && v >= 0 && v <= 20000) state.salary = v;
-      v = Number(o.total); if (isFinite(v) && v >= 0 && v <= 100000) state.total = v;
-      v = Number(o.monthlyMan); if (isFinite(v) && v >= 0 && v <= 1000) state.monthlyMan = Math.round(v);
-      v = Number(o.yieldPct); if (isFinite(v) && v >= 0.1 && v <= 30) state.yieldPct = v;
-      v = Number(o.years); if (isFinite(v) && v >= 1 && v <= 30) state.years = Math.round(v);
-      if (typeof o.useIsa === "boolean") state.useIsa = o.useIsa;
-      if (o.isaType === "general" || o.isaType === "seomin") state.isaType = o.isaType;
-      v = Number(o.isaAnnual); if (isFinite(v) && v >= 0 && v <= 2000) state.isaAnnual = v;
-      v = Number(o.isaTotal); if (isFinite(v) && v >= 0 && v <= 10000) state.isaTotal = v;
-      if (typeof o.usePension === "boolean") state.usePension = o.usePension;
-      v = Number(o.pensionRoom); if (isFinite(v) && v >= 0 && v <= 1800) state.pensionRoom = v;
-      if (typeof o.useIrp === "boolean") state.useIrp = o.useIrp;
-      v = Number(o.irpRoom); if (isFinite(v) && v >= 0 && v <= 900) state.irpRoom = v;
-      if (typeof o.subst === "boolean") state.subst = o.subst;
-      if (o.pensionMode === "credit" || o.pensionMode === "max") state.pensionMode = o.pensionMode;
-      if (o.guideView === "year1" || o.guideView === "cum") state.guideView = o.guideView;
+  function applyStoredState(target, o) {
+    if (!o || typeof o !== "object") return;
+    var v;
+      v = Number(o.salary); if (isFinite(v) && v >= 0 && v <= 20000) target.salary = v;
+      v = Number(o.total); if (isFinite(v) && v >= 0 && v <= 100000) target.total = v;
+      v = Number(o.monthlyMan); if (isFinite(v) && v >= 0 && v <= 1000) target.monthlyMan = Math.round(v);
+      v = Number(o.yieldPct); if (isFinite(v) && v >= 0.1 && v <= 30) target.yieldPct = v;
+      v = Number(o.years); if (isFinite(v) && v >= 1 && v <= 30) target.years = Math.round(v);
+      if (typeof o.useIsa === "boolean") target.useIsa = o.useIsa;
+      if (o.isaType === "general" || o.isaType === "seomin") target.isaType = o.isaType;
+      v = Number(o.isaAnnual); if (isFinite(v) && v >= 0 && v <= 2000) target.isaAnnual = v;
+      v = Number(o.isaTotal); if (isFinite(v) && v >= 0 && v <= 10000) target.isaTotal = v;
+      if (typeof o.usePension === "boolean") target.usePension = o.usePension;
+      v = Number(o.pensionRoom); if (isFinite(v) && v >= 0 && v <= 1800) target.pensionRoom = v;
+      if (typeof o.useIrp === "boolean") target.useIrp = o.useIrp;
+      v = Number(o.irpRoom); if (isFinite(v) && v >= 0 && v <= 900) target.irpRoom = v;
+      if (typeof o.subst === "boolean") target.subst = o.subst;
+      if (o.pensionMode === "credit" || o.pensionMode === "max") target.pensionMode = o.pensionMode;
+      if (o.guideView === "year1" || o.guideView === "cum") target.guideView = o.guideView;
       if (o.mix && typeof o.mix === "object") {
         var ks = ["a", "b", "c", "d"];
         for (var i = 0; i < 4; i++) {
           var mv = Number(o.mix[ks[i]]);
-          if (isFinite(mv) && mv >= 0 && mv <= 100) state.mix[ks[i]] = mv;
+          if (isFinite(mv) && mv >= 0 && mv <= 100) target.mix[ks[i]] = mv;
         }
       }
+  }
+  function sanitizeState(o) {
+    var d = defaultState();
+    try { applyStoredState(d, o); } catch (e) { /* 손상된 저장값은 무시하고 기본값 사용 */ }
+    return d;
+  }
+  function loadState() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      applyStoredState(state, JSON.parse(raw));
     } catch (e) { /* 손상된 저장값은 무시하고 기본값 사용 */ }
   }
   function saveState() {
+    if (draftMode) return; // v42: 바텀시트 편집 중(저장 전)에는 저장하지 않음
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    persistActiveScenario(); // v42: 활성 시나리오에도 함께 저장
   }
 
   /* ---------- 세법 계산 (순수 함수) ---------- */
@@ -3456,8 +3594,248 @@
     }
   };
 
+
+  /* ============================================================
+   * v42: 시나리오 다중 저장 + 바텀시트 입력 (앱형)
+   *  - 저장 키: ronyanglab_scenarios_allocate_v1 (최대 10개)
+   *  - 기존 rl_allocate_v1 값은 최초 1회 '내 기본 플랜'으로 이관하고 계속 함께 갱신
+   *  - 계산 함수(compute*)는 건드리지 않고 state만 교체
+   * ============================================================ */
+  var SCENARIO_KEY = "ronyanglab_scenarios_allocate_v1";
+  var SCENARIO_MAX = 10;
+  var scnStore = { v: 1, activeId: null, items: [] };
+  var draftMode = false;
+  var draftIsNew = false;
+
+  function scnNow() { return new Date().toISOString(); }
+  function scnClone(o) { return JSON.parse(JSON.stringify(o)); }
+  function scnId() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function scnEsc(v) {
+    return String(v == null ? "" : v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function scnActive() {
+    for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === scnStore.activeId) return scnStore.items[i];
+    return scnStore.items[0] || null;
+  }
+  function persistScenarioStore() {
+    try { localStorage.setItem(SCENARIO_KEY, JSON.stringify(scnStore)); } catch (e) {}
+  }
+  function persistActiveScenario() {
+    if (draftMode) return;
+    var a = scnActive();
+    if (!a) return;
+    a.state = scnClone(state);
+    a.updatedAt = scnNow();
+    persistScenarioStore();
+  }
+  function writeLegacyState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function initScenarios() {
+    var ok = false;
+    try {
+      var raw = localStorage.getItem(SCENARIO_KEY);
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && Array.isArray(o.items) && o.items.length) {
+          var arr = [];
+          for (var i = 0; i < o.items.length && arr.length < SCENARIO_MAX; i++) {
+            var it = o.items[i];
+            if (!it || typeof it !== "object" || !it.state) continue;
+            arr.push({
+              id: String(it.id || scnId()),
+              name: String(it.name || ("시나리오 " + (arr.length + 1))).slice(0, 24),
+              state: sanitizeState(it.state),
+              updatedAt: it.updatedAt || scnNow()
+            });
+          }
+          if (arr.length) {
+            scnStore = { v: 1, activeId: null, items: arr };
+            var found = false;
+            for (var j = 0; j < arr.length; j++) if (arr[j].id === o.activeId) found = true;
+            scnStore.activeId = found ? o.activeId : arr[0].id;
+            state = scnClone(scnActive().state);
+            ok = true;
+          }
+        }
+      }
+    } catch (e) {}
+    if (!ok) {
+      // 기존 rl_allocate_v1 값(또는 기본값)을 첫 시나리오 '내 기본 플랜'으로 이관
+      var first = { id: scnId(), name: "내 기본 플랜", state: scnClone(state), updatedAt: scnNow() };
+      scnStore = { v: 1, activeId: first.id, items: [first] };
+      persistScenarioStore();
+    }
+    writeLegacyState();
+  }
+
+  function renderScenarioBar() {
+    var chips = $("scnChips");
+    if (!chips) return;
+    var html = "";
+    for (var i = 0; i < scnStore.items.length; i++) {
+      var it = scnStore.items[i];
+      var on = it.id === scnStore.activeId;
+      html += '<button type="button" class="scn-chip' + (on ? " active" : "") + '" data-id="' + scnEsc(it.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + scnEsc(it.name) + '</button>';
+    }
+    html += '<button type="button" class="scn-chip add" id="scnAddBtn">+ 새 시나리오</button>';
+    chips.innerHTML = html;
+    var cnt = $("scnCount"); if (cnt) cnt.textContent = String(scnStore.items.length);
+    var delBtn = $("scnDelBtn"); if (delBtn) delBtn.disabled = scnStore.items.length <= 1;
+  }
+
+  function switchScenario(id) {
+    if (draftMode) return;
+    var target = null;
+    for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === id) target = scnStore.items[i];
+    if (!target) return;
+    scnStore.activeId = id;
+    state = scnClone(target.state);
+    writeLegacyState();
+    persistScenarioStore();
+    render();
+    renderScenarioBar();
+  }
+  function deleteActiveScenario() {
+    if (scnStore.items.length <= 1) return;
+    var a = scnActive();
+    if (!a) return;
+    if (!window.confirm('"' + a.name + '" 시나리오를 삭제할까요? 저장된 입력값도 함께 지워져요.')) return;
+    var idx = 0;
+    for (var i = 0; i < scnStore.items.length; i++) if (scnStore.items[i].id === a.id) { idx = i; break; }
+    scnStore.items.splice(idx, 1);
+    var next = scnStore.items[Math.min(idx, scnStore.items.length - 1)] || scnStore.items[0];
+    scnStore.activeId = next.id;
+    state = scnClone(next.state);
+    writeLegacyState();
+    persistScenarioStore();
+    render();
+    renderScenarioBar();
+  }
+  function nextScenarioName() {
+    var n = scnStore.items.length + 1, used = {}, i;
+    for (i = 0; i < scnStore.items.length; i++) used[scnStore.items[i].name] = true;
+    var name = "새 시나리오 " + n;
+    while (used[name]) { n++; name = "새 시나리오 " + n; }
+    return name;
+  }
+
+  /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
+  function openSheetUI() {
+    var sc = $("scnScrim"), sh = $("scnSheet");
+    if (sc) sc.hidden = false;
+    if (sh) sh.hidden = false;
+    document.documentElement.classList.add("scn-open");
+    var body = $("scnSheetBody"); if (body) body.scrollTop = 0;
+  }
+  function hideSheetUI() {
+    var sc = $("scnScrim"), sh = $("scnSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    document.documentElement.classList.remove("scn-open");
+  }
+  function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
+  function openScenarioSheet(isNew) {
+    if (isNew && scnStore.items.length >= SCENARIO_MAX) {
+      window.alert("시나리오는 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요.");
+      return;
+    }
+    draftMode = true;
+    draftIsNew = !!isNew;
+    state = scnClone(scnActive().state);
+    var nm = $("scnNameInput");
+    if (nm) nm.value = isNew ? nextScenarioName() : scnActive().name;
+    var t = $("scnSheetTitle");
+    if (t) t.textContent = isNew ? "새 시나리오 만들기" : "시나리오 수정";
+    setSheetMsg("");
+    openSheetUI();
+    render();
+    try { if (nm) nm.focus(); } catch (e) {}
+  }
+  function cancelScenarioSheet() {
+    if (!draftMode) { hideSheetUI(); return; }
+    draftMode = false;
+    draftIsNew = false;
+    var a = scnActive();
+    if (a) state = scnClone(a.state);
+    hideSheetUI();
+    render();
+  }
+  function saveScenarioSheet() {
+    if (!draftMode) return;
+    var nm = $("scnNameInput");
+    var name = String(nm ? nm.value : "").replace(/\s+/g, " ").trim().slice(0, 24);
+    if (!name) {
+      setSheetMsg("시나리오 이름을 넣어 주세요.");
+      try { if (nm) nm.focus(); } catch (e) {}
+      return;
+    }
+    if (draftIsNew) {
+      if (scnStore.items.length >= SCENARIO_MAX) { setSheetMsg("시나리오는 최대 " + SCENARIO_MAX + "개까지 저장할 수 있어요."); return; }
+      var item = { id: scnId(), name: name, state: scnClone(state), updatedAt: scnNow() };
+      scnStore.items.push(item);
+      scnStore.activeId = item.id;
+    } else {
+      var a = scnActive();
+      if (!a) return;
+      a.name = name;
+      a.state = scnClone(state);
+      a.updatedAt = scnNow();
+    }
+    draftMode = false;
+    draftIsNew = false;
+    writeLegacyState();
+    persistScenarioStore();
+    hideSheetUI();
+    render();
+    renderScenarioBar();
+    var chips = $("scnChips");
+    var act = chips ? chips.querySelector(".scn-chip.active") : null;
+    if (chips && act) chips.scrollLeft = Math.max(0, act.offsetLeft - chips.clientWidth / 2 + act.offsetWidth / 2);
+  }
+
+  function bindScenarioUI() {
+    var chips = $("scnChips");
+    if (chips) {
+      chips.addEventListener("click", function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest("button") : null;
+        if (!btn || !chips.contains(btn)) return;
+        if (btn.id === "scnAddBtn") { openScenarioSheet(true); return; }
+        var id = btn.getAttribute("data-id");
+        if (id && id !== scnStore.activeId) switchScenario(id);
+      });
+    }
+    var eb = $("scnEditBtn"); if (eb) eb.addEventListener("click", function () { openScenarioSheet(false); });
+    var db = $("scnDelBtn"); if (db) db.addEventListener("click", deleteActiveScenario);
+    var sv = $("scnSheetSave"); if (sv) sv.addEventListener("click", saveScenarioSheet);
+    var cc = $("scnSheetCancel"); if (cc) cc.addEventListener("click", cancelScenarioSheet);
+    var sc = $("scnScrim"); if (sc) sc.addEventListener("click", cancelScenarioSheet);
+    var xx = $("scnSheetClose"); if (xx) xx.addEventListener("click", cancelScenarioSheet);
+    var nm = $("scnNameInput");
+    if (nm) nm.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveScenarioSheet(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && draftMode) cancelScenarioSheet();
+    });
+  }
+
+  /* 자동 검증용 훅 (화면 동작에는 영향 없음) */
+  window.__rlScn = {
+    store: function () { return scnClone(scnStore); },
+    state: function () { return scnClone(state); },
+    activeName: function () { var a = scnActive(); return a ? a.name : null; },
+    switchTo: switchScenario,
+    openNew: function () { openScenarioSheet(true); },
+    openEdit: function () { openScenarioSheet(false); },
+    save: saveScenarioSheet,
+    cancel: cancelScenarioSheet,
+    remove: deleteActiveScenario,
+    isOpen: function () { var sh = $("scnSheet"); return !!(sh && !sh.hidden); }
+  };
+
   /* ---------- 초기화 ---------- */
   loadState();
+  initScenarios(); // v42: 저장된 시나리오 로드 (없으면 기존 rl_allocate_v1 → '내 기본 플랜')
+  bindScenarioUI();
   pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -3474,6 +3852,7 @@
     setPfBar(false, 0);
   }
   render();
+  renderScenarioBar();
   // 모바일에서 현재 탭이 보이도록 상단 탭 가로 스크롤을 맞춤
   // (nav-drawer.js가 defer로 탭을 감싼 뒤 실행되도록 load 이벤트에서 맞춤)
   function scrollActiveTab() {
@@ -3490,9 +3869,9 @@
   else window.addEventListener("load", scrollActiveTab);
 })();
 </script>
-<script src="./range-guard.js?v=41"></script>
-<script src="./pwa-banner.js?v=41" defer></script>
-<script src="./nav-drawer.js?v=41" defer></script>
+<script src="./range-guard.js?v=42"></script>
+<script src="./pwa-banner.js?v=42" defer></script>
+<script src="./nav-drawer.js?v=42" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
