@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=43" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=43" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -396,6 +396,13 @@
   }
   details summary::-webkit-details-marker { display: none; }
   details[open] summary { margin-bottom: 8px; }
+  /* v44: 계좌 배분 단순화 — 상세 블록 접힘 */
+  details.alloc-fold { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+  details.alloc-fold > summary { font-size: 12.5px; font-weight: 800; color: var(--accent-ink); }
+  details.alloc-fold.alloc-sec { border-top: 0; margin-top: 0; padding-top: 0; }
+  details.alloc-fold.alloc-sec > summary { font-size: 15px; color: var(--ink); }
+  details.alloc-fold .af-ttl { font-weight: 800; }
+  details.alloc-fold .tsub { font-size: 11px; font-weight: 700; color: var(--muted); margin-left: 4px; }
   .detail-body { font-size: 12.5px; color: var(--muted); line-height: 1.65; }
   .detail-body p { margin: 0 0 6px; word-break: keep-all; }
   .detail-body strong { color: var(--ink); }
@@ -779,6 +786,25 @@
   @media (prefers-color-scheme: dark) {
     .scn-empty-pf.is-linked { border-color: #3e6b4b; }
   }
+
+  /* v44: 빈 상태 카드 → 한 줄 슬림 바 ([자동 연동 배지] + [+ 첫 플랜 만들기] + [예시]) */
+  .scn-empty.scn-slim { display: flex; align-items: center; gap: 7px; text-align: left; padding: 9px 10px; margin-bottom: 10px; }
+  .scn-empty.scn-slim[hidden] { display: none; }
+  .scn-empty.scn-slim .scn-empty-pf {
+    flex: 1 1 auto; min-width: 0; justify-content: flex-start; margin: 0; padding: 5px 9px;
+    gap: 5px; border-radius: 999px; font-size: 11px; line-height: 1.3; text-align: left;
+  }
+  .scn-empty.scn-slim .scn-empty-pf .sepf-ic { width: 16px; height: 16px; font-size: 9.5px; }
+  .scn-empty.scn-slim .scn-empty-pf .sepf-tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .scn-empty.scn-slim .scn-empty-first {
+    flex: 0 0 auto; width: auto; min-height: 36px; padding: 0 13px; border-radius: 999px;
+    font-size: 12.5px; letter-spacing: -0.01em; white-space: nowrap; box-shadow: none;
+  }
+  .scn-empty.scn-slim .scn-empty-demo {
+    flex: 0 0 auto; width: auto; margin: 0; padding: 0 10px; min-height: 36px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+    font-size: 11.5px; color: var(--muted); white-space: nowrap;
+  }
   /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
     display: flex; flex-direction: column; gap: 7px;
@@ -978,17 +1004,14 @@
     <p class="sub">투자금과 배당 ETF 구성을 넣으면 일반계좌·중개형 ISA·연금저축·IRP에 어떻게 나눠 담는 게 세금·건보료 면에서 가장 유리한지 비교하고 최적 배분안을 제안합니다.</p>
   </header>
 
-  <!-- v43: 저장한 플랜이 없을 때의 빈 상태 — 배당 기록 0건 화면과 같은 결 -->
-  <section class="card scn-empty" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <p class="scn-empty-msg" id="scnEmptyMsg">아직 저장한 플랜이 없어요.<br>투자금과 조건을 넣어 배분 플랜을 만들어 보세요!</p>
-    <!-- v43-4: 첫눈에 보이는 내 포트폴리오 자동 연동 상태 배지 (setPfBar에서 상태 동기화) -->
-    <p class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
+  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
+    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
       <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">따로 입력하지 않으면 기본값으로 계산돼요
-(포트폴리오 등록 시 자동 연동)</span>
-    </p>
+      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
+    </span>
     <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
-    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시로 체험해 보기 →</button>
+    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
   </section>
 
   <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
@@ -1048,7 +1071,6 @@
       <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 합계</span><span class="v" id="gScopeCumVal">—</span><span class="s" id="gScopeCumSub">—</span></div>
     </div>
     <div id="guideBody"></div>
-    <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
   </section>
 
   <!-- ⑤ 결과 — v43-6: '이렇게 배분해 보세요' 가이드 카드 아래로 이동 -->
@@ -1084,19 +1106,23 @@
 
     <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 
-    <div class="monthly-summary" id="monthlySummary">—</div>
-    <div class="monthly-guide" id="monthlyGuide" hidden></div>
+    <!-- v44: 상세(월 적립 안내·문턱 배지·연동 안내)는 접힘 — 첫 화면엔 절세액만 -->
+    <details class="alloc-fold" id="resultMoreFold">
+      <summary>절세액 계산 내역 · 월 적립 · 문턱 확인 보기 ▾</summary>
+      <div class="monthly-summary" id="monthlySummary">—</div>
+      <div class="monthly-guide" id="monthlyGuide" hidden></div>
 
-    <div class="th-list">
-      <div class="th-badge good" id="badgeFin">—</div>
-      <div class="th-badge good" id="badgeLocal">—</div>
-    </div>
+      <div class="th-list">
+        <div class="th-badge good" id="badgeFin">—</div>
+        <div class="th-badge good" id="badgeLocal">—</div>
+      </div>
+      <p class="hint" id="calcLinkHint">세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전)</strong>이 자동 입력돼요.</p>
+    </details>
 
     <div class="link-row">
       <a class="calc-link" id="calcLink" href="./">세금·건보료 계산기 →</a>
       <a class="calc-link ghost" id="goalLink" href="./goal.html">목표 월배당 설계기 →</a>
     </div>
-    <p class="hint" id="calcLinkHint">세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전)</strong>이 자동 입력돼요.</p>
 
     <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
       <summary>계산 과정 자세히 보기 ▾</summary>
@@ -1104,12 +1130,10 @@
     </details>
   </section>
 
-  <!-- ⑥ 계좌별 배치표 -->
-  <section class="card" aria-label="계좌별 배치표">
-    <h2 class="card-title">
-      <span>계좌별 배치표</span>
-      <span class="tsub" id="allocTableSub">금액 단위: 만 원</span>
-    </h2>
+  <!-- ⑥ 계좌별 배치표 — v44: 접힘 -->
+  <section class="card">
+    <details class="alloc-fold alloc-sec" id="allocTableFold">
+      <summary><span class="af-ttl">계좌별 배치표 · 대체 ETF 예시</span> <span class="tsub" id="allocTableSub">금액 단위: 만 원</span></summary>
     <div class="subst-card" id="substCard" hidden>
       <div class="subst-top">
         <div class="subst-headtext">
@@ -1163,14 +1187,13 @@
       </table>
     </div>
     <ul class="reason-list" id="reasonList"></ul>
+    </details>
   </section>
 
-  <!-- ⑦ 비교 차트 -->
-  <section class="card" aria-label="일반계좌 몰빵과 추천 배분 비교 차트">
-    <h2 class="card-title">
-      <span>일반계좌 몰빵 vs 추천 배분</span>
-      <span class="tsub" id="chartBadge">연 평균 · N년 기준</span>
-    </h2>
+  <!-- ⑦ 비교 차트 — v44: 접힘 -->
+  <section class="card">
+    <details class="alloc-fold alloc-sec" id="allocChartFold">
+      <summary><span class="af-ttl">일반계좌 몰빵 vs 추천 배분 비교 차트</span> <span class="tsub" id="chartBadge">연 평균 · N년 기준</span></summary>
     <div class="legend" aria-hidden="true">
       <span><i class="lg-dot" style="background:var(--accent)"></i>세금</span>
       <span><i class="lg-dot" style="background:var(--warn)"></i>건보료</span>
@@ -1195,19 +1218,22 @@
     <div class="sb-box" id="savingBreakdown" aria-label="항목별 절세 내역"></div>
     <p class="hint" id="chartNote">세액공제는 첫 해 한 번 받는 혜택이라 N년으로 나눠 연 평균에 반영했어요. 연 배당(세전)은 두 경우 모두 같고, 세금·건보료 차이만큼 세후 실수령이 달라져요.</p>
     <p class="hint" id="baseNote"></p>
+    </details>
   </section>
 
-  <!-- ⑧ 안내 · 유의사항 -->
-  <section class="card" aria-label="2026년 세법 기준 안내와 유의사항">
-    <h2 class="card-title"><span>2026년 기준 안내 · 유의사항</span></h2>
-    <div class="detail-body">
+  <!-- ⑧ 안내 · 유의사항 — v44: 접힘 -->
+  <section class="card">
+    <details class="alloc-fold alloc-sec" id="allocBasisFold">
+      <summary><span class="af-ttl">2026년 기준 안내 · 유의사항</span></summary>
+      <div class="detail-body">
       <p><strong>중개형 ISA</strong> — 일반형 비과세 200만 원 / 서민형·농어민형 400만 원, 초과분은 9.9% 분리과세. 연 2,000만 원·총 1억 원 납입 한도, 3년 의무가입. 해외 직투 불가(국내 상장 해외 ETF만 가능). 금융소득 2,000만 원·건보료 합산에서 빠져요. 비과세 한도는 3년 만기 기준이라 3년마다 만기 후 재가입하면 새 한도가 적용된다고 가정했어요.</p>
       <p><strong>연금저축 + IRP</strong> — 연 900만 원(연금저축 단독 600만 원) 세액공제. 총급여 5,500만 원 이하 16.5%(지방세 포함), 초과 13.2%. 운용 중 과세이연, 만 55세 이후 연금 수령 시 3.3~5.5% 연금소득세(55~69세 5.5% · 70~79세 4.4% · 80세 이상 3.3%). 사적연금 연 1,500만 원 초과 시 16.5% 분리과세 또는 종합과세 선택. IRP는 위험자산 70% 한도(안전자산 30% 이상). 연금저축 납입 합계는 연 1,800만 원까지이며, 세액공제 받지 않은 납입금은 원금 비과세·운용수익만 과세돼요.</p>
       <p><strong>일반계좌</strong> — 국내 배당·국내 상장 해외 ETF 15.4%(소득세 14% + 지방소득세 1.4%). 해외 직투 배당은 미국 현지 15% 선원천징수(국내 추가 0%, 단 연 금융소득 2,000만 원 초과 시 종합과세·건보료 대상). 직장가입자는 보수 외 소득 2,000만 원 초과분에 추가 건보료(8.1348%), 지역가입자는 금융소득 1,000만 원 초과 시 전액 합산.</p>
       <p><strong>국내 상장 해외 ETF vs 미국 직투</strong> — 국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세 15.4%로 잡혀 금융소득종합과세(연 2,000만 원)·건보료에 합산돼요. 미국 직투 ETF는 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)로 종합과세·건보료에 합산되지 않아요. 절세계좌 한도를 넘는 국내 상장 해외 ETF는 미국 직투로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
       <p><strong>단순화한 부분</strong> — 주가 변동·배당 성장·재투자, 매매차익과 손익통산, 국내 일반배당 배당가산(Gross-up)과 배당세액공제, 해외 직투 외국납부세액공제의 세부 계산, ISA 중도해지, 사적연금 1,500만 원 초과 과세, 물가 상승은 반영하지 않았어요. 연금소득세는 만 55~69세 연금 수령 5.5%로 단순 가정했어요. 월 추가 투자금은 매년 연초에 1년치(월 납입×12)를 넣는 것으로 단순화했고, 2년 차부터는 연간 절세계좌 한도(ISA 2,000만·연금저축 1,800만·IRP 900만)가 새로 생긴다고 봤어요. <strong>연금저축·IRP 납입 범위</strong>는 기본이 ‘세액공제 한도까지만’(연금저축 연 600만·합산 900만 원)이고, ‘납입 최대한도까지’를 고르면 세액공제 초과분도 연금저축 연 1,800만·IRP 연 900만 원까지 과세이연으로 채워요. 배치표와 가이드의 ‘올해(1년 차) 합계’ 금액은 기존 투자금과 1년 차 월 적립분을 합친 금액이고, ‘N년 누적 합계’는 여기에 2년 차 이후 연간 한도로 담는 월 적립분까지 더한 금액이에요.</p>
       <p class="disclaimer" style="margin:0;">이 페이지는 참고용 시뮬레이션이며 실제 세액·건보료는 개인 상황(총급여·금융소득·가입 연차·인출 방식 등)에 따라 다릅니다. 세무·투자 자문이 아니에요. 최종 판단 전에는 국세청 홈택스·금융사 안내 또는 세무 전문가와 확인해 주세요. (세법 요율 기준 2026년 공식 요율)</p>
-    </div>
+      </div>
+    </details>
   </section>
 
   <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
@@ -2194,11 +2220,15 @@
     chip.classList.toggle("is-linked", mode === "linked");
     chip.classList.toggle("is-manual", mode === "manual");
     if (ic) ic.textContent = mode === "linked" ? "✓" : (mode === "manual" ? "✎" : "i");
+    /* v44: 한 줄 슬림 바용 짧은 문구 (전체 문구는 title에) */
     if (tx) tx.textContent = mode === "linked"
-      ? ("따로 입력하지 않으면\n내 포트폴리오 " + count + "종목과 자동 연동돼요")
+      ? ("자동 연동 · " + count + "종목")
+      : (mode === "manual" ? ("직접 수정 · " + count + "종목") : "자동 연동 (기본값)");
+    chip.title = mode === "linked"
+      ? ("따로 입력하지 않으면 내 포트폴리오 " + count + "종목과 자동 연동돼요")
       : (mode === "manual"
         ? ("내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중")
-        : "따로 입력하지 않으면 기본값으로 계산돼요\n(포트폴리오 등록 시 자동 연동)");
+        : "따로 입력하지 않으면 기본값으로 계산되고, 포트폴리오를 등록하면 자동 연동돼요");
   }
 
   function setPfBar(linked, count, missing, manual) {
@@ -2546,7 +2576,7 @@
         ? " · 일반계좌 몰빵 대비 " + (Math.round((r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 절감"
         : " · 일반계좌 몰빵보다 " + (Math.round((-r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 더 부담")
       : "";
-    heroSavingSub.textContent = "연 평균 " + fmtMan(r.savingAvg) + pctText +
+    heroSavingSub.textContent = "연 평균 절세액 " + fmtMan(r.savingAvg) + pctText +
       " · 세금 " + fmtMan(r.taxSavingN) + " + 건보료 " + fmtMan(r.nhisSavingN);
     heroSavingBox.classList.toggle("done", r.savingN > 0);
 
@@ -3094,7 +3124,6 @@
         aHtml += "<div class=\"rb-line\">국내 상장 보유분에서 <strong>" + fmtManNum(domMove) + "만 원</strong> 이동 <span class=\"g-arrow\">→</span> " + acctBitsFrom(domBy) + "</div>";
       }
       aHtml += stayLine(initR.alloc.general);
-      aHtml += "<p class=\"rb-fine\">※ 미국 직투 매도 시 수익분에 양도소득세 22%(연 250만 원 공제)가 생길 수 있어, 매도 차익이 작은 분량부터나 해를 나눠 옮기는 편이 유리해요.</p>";
     } else {
       // 포트폴리오 없는 일반 입력 또는 국내 상장 자산 포함 — 자산군·계좌 기준 안내
       if (moveAmt > 0.5) {
@@ -3121,7 +3150,6 @@
     }
 
     var html = "<div class=\"rb-plan\">" +
-      "<div class=\"rb-h\">🧭 실전 리밸런싱 &amp; 월 적립 플랜</div>" +
       "<div class=\"rb-box rb-rebal\" id=\"rebalBox\">" +
       "<div class=\"rb-head\"><span class=\"rb-tag\">1</span><strong class=\"rb-title\">기존 보유분 리밸런싱 <small class=\"rb-tsub\">(옮기기)</small></strong><span class=\"rb-meta\">" + (tfActive ? "일반계좌 " : "기존 ") + fmtManNum(r.input.T) + "만 원 기준</span></div>" +
       aHtml + "</div>";
@@ -3181,9 +3209,7 @@
         bHtml + "</div>";
     }
 
-    // ─ v43-6: '리밸런싱 후 계좌별 총 비중' 요약 블록 — 1·2 아래로 이동 ─
-    html += buildRatioHtml(r, initR, mm, (mm > 0 && state.guideView === "cum") ? "cum" : "year1");
-
+    /* v44: 리밸런싱 후 계좌별 총 비중은 renderGuide에서 <details> 접힘으로 붙임 */
     html += "</div>";
     return html;
   }
@@ -3281,27 +3307,31 @@
     st0r.monthlyMan = 0;
     var initRR = computeResult(st0r, { substitute: !!state.subst });
     var ratio = getRebalRatio(r, initRR);
+    // v44: 상세 블록 접힘 — 비중은 <details>, 계좌별 상세·대체 ETF 예시는 아래 moreFold로
+    var ratioBody = buildRatioHtml(r, initRR, mm, (mm > 0 && state.guideView === "cum") ? "cum" : "year1");
+    var ratioFold = ratioBody ? ('<details class="alloc-fold" id="allocRatioFold"><summary>📊 리밸런싱 후 계좌별 총 비중 보기 ▾</summary>' + ratioBody + '</details>') : "";
+    var MORE_SUM = '<summary>계좌별 상세 배분 · 대체 ETF 예시 보기 ▾</summary>';
 
     // v27: 보유 종목이 전부 절세계좌 + 일반계좌 0원 + 월 적립 0원 → 리밸런싱할 금액이 없음
     if (pfTaxFreeInfo && !(r.input.T > 0) && !(mm > 0)) {
-      guideBody.innerHTML = planHtml + "<p class=\"guide-intro\">리밸런싱할 <strong>일반계좌 보유분</strong>도, 월 적립금도 없어요. 보유 종목이 모두 절세계좌에 있으니 그대로 두고, <strong>월 추가 투자금</strong>을 넣으면 앞으로의 배분 순서를 보여드려요.</p>";
+      guideBody.innerHTML = planHtml + ratioFold + '<details class="alloc-fold" id="allocMoreFold">' + MORE_SUM + "<p class=\"guide-intro\">리밸런싱할 <strong>일반계좌 보유분</strong>도, 월 적립금도 없어요. 보유 종목이 모두 절세계좌에 있으니 그대로 두고, <strong>월 추가 투자금</strong>을 넣으면 앞으로의 배분 순서를 보여드려요.</p><p class=\"guide-note\">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p></details>";
       return;
     }
 
     // 미국 직투 100%인데 대체 시뮬레이션이 꺼져 있으면 안내만
     if (!r.substApplied && lastCanSubst && !state.subst) {
-      guideBody.innerHTML = planHtml + "<p class=\"guide-intro\">지금은 <strong>미국 직투 100%</strong>라 절세계좌에 담을 국내 상장 상품이 0원이에요. 그래서 전액 일반계좌에 배치됐어요.<br>아래 ⑥ 계좌별 배치표에서 <strong>‘미국 직투를 국내 상장 대체 ETF로 담아보기’</strong>를 켜면, 배당수익률이 높은 종목부터 ISA·연금저축에 담는 순서를 보여드려요.</p>";
+      guideBody.innerHTML = planHtml + ratioFold + '<details class="alloc-fold" id="allocMoreFold">' + MORE_SUM + "<p class=\"guide-intro\">지금은 <strong>미국 직투 100%</strong>라 절세계좌에 담을 국내 상장 상품이 0원이에요. 그래서 전액 일반계좌에 배치됐어요.<br>‘계좌별 배치표 · 대체 ETF 예시’에서 <strong>‘미국 직투를 국내 상장 대체 ETF로 담아보기’</strong>를 켜면, 배당수익률이 높은 종목부터 ISA·연금저축에 담는 순서를 보여드려요.</p><p class=\"guide-note\">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p></details>";
       return;
     }
 
-    var html = planHtml;
+    var moreHtml = "";
     if (r.substApplied) {
-      html += "<p class=\"guide-intro\">미국 직투의 일부를 <strong>국내 상장 동일 지수 ETF</strong>로 바꿔 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액만 일반계좌에 미국 직투로 남기는 순서예요. <strong>배당수익률이 높은 종목부터</strong> 한도가 큰 중개형 ISA → 연금저축 → IRP 순으로 채워요.</p>";
+      moreHtml += "<p class=\"guide-intro\">미국 직투의 일부를 <strong>국내 상장 동일 지수 ETF</strong>로 바꿔 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액만 일반계좌에 미국 직투로 남기는 순서예요. <strong>배당수익률이 높은 종목부터</strong> 한도가 큰 중개형 ISA → 연금저축 → IRP 순으로 채워요.</p>";
     } else {
-      html += "<p class=\"guide-intro\"><strong>배당수익률(세금 부담)이 높은 자산부터</strong> 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액은 일반계좌에 두는 순서예요.</p>";
+      moreHtml += "<p class=\"guide-intro\"><strong>배당수익률(세금 부담)이 높은 자산부터</strong> 절세계좌 한도 안에 먼저 담고, 한도를 넘는 금액은 일반계좌에 두는 순서예요.</p>";
     }
     if (hasCum) {
-      html += "<p class=\"guide-intro g-view-intro\">지금은 <strong>" + (view === "cum" ? N + "년 누적 합계" : "올해(1년 차) 합계") + " 기준</strong>이에요 — " +
+      moreHtml += "<p class=\"guide-intro g-view-intro\">지금은 <strong>" + (view === "cum" ? N + "년 누적 합계" : "올해(1년 차) 합계") + " 기준</strong>이에요 — " +
         (view === "cum" ? "각 계좌 카드 아래 ‘올해(1년 차) 합계’ 금액을 함께 적어 두었어요." : "각 계좌 카드 아래 ‘" + N + "년 누적 합계’ 금액을 함께 적어 두었어요. 위 버튼으로 누적 기준으로 바꿔 볼 수 있어요.") + "</p>";
     }
 
@@ -3419,7 +3449,7 @@
       steps += "<li class=\"g-step g-gen\"><div class=\"g-head\"><span class=\"g-rank\">나머지</span><strong class=\"g-acct\">일반계좌</strong><span class=\"g-amt\">" + fmtManNum(gAmt) + "만 원</span></div>" + gRbLine + gOtherLine + gBody + "</li>";
     }
 
-    html += "<ol class=\"g-steps\">" + steps + "</ol>";
+    moreHtml += "<ol class=\"g-steps\">" + steps + "</ol>";
 
     // 종목 → 국내 상장 대체 ETF 예시 (매핑)
     var mapHtml = "";
@@ -3436,8 +3466,10 @@
         "<li><code>SCHD</code> → 국내 상장 미국배당다우존스 ETF 예시</li>" +
         "<li><code>SPYI · JEPI · JEPQ 등</code> → 국내 상장 커버드콜·고배당 ETF 예시</li></ul></div>";
     }
-    html += mapHtml;
-    guideBody.innerHTML = html;
+    if (r.substApplied) moreHtml += "<p class=\"rb-fine\">※ 미국 직투 매도 시 수익분에 양도소득세 22%(연 250만 원 공제)가 생길 수 있어, 매도 차익이 작은 분량부터나 해를 나눠 옮기는 편이 유리해요.</p>";
+    moreHtml += mapHtml;
+    moreHtml += '<p class="guide-note">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>';
+    guideBody.innerHTML = planHtml + ratioFold + '<details class="alloc-fold" id="allocMoreFold">' + MORE_SUM + moreHtml + '</details>';
   }
 
   /* ---------- v22: 항목별 절세 내역 ---------- */
@@ -3744,6 +3776,12 @@
   if (pfBtn) pfBtn.addEventListener("click", function () { applySavedPortfolio(); });
 
   window.addEventListener("resize", function () { if (lastResult) drawChart(lastResult); });
+  var allocChartFoldEl = $("allocChartFold");
+  if (allocChartFoldEl) {
+    allocChartFoldEl.addEventListener("toggle", function () {
+      if (allocChartFoldEl.open && lastResult) setTimeout(function () { drawChart(lastResult); }, 0);
+    });
+  }
   if (typeof ResizeObserver !== "undefined") {
     try {
       var ro = new ResizeObserver(function () { if (lastResult) drawChart(lastResult); });
@@ -4202,9 +4240,9 @@
   else window.addEventListener("load", scrollActiveTab);
 })();
 </script>
-<script src="./range-guard.js?v=43"></script>
-<script src="./pwa-banner.js?v=43" defer></script>
-<script src="./nav-drawer.js?v=43" defer></script>
+<script src="./range-guard.js?v=44"></script>
+<script src="./pwa-banner.js?v=44" defer></script>
+<script src="./nav-drawer.js?v=44" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

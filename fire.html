@@ -36,8 +36,8 @@
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" media="(prefers-color-scheme: light)" />
 <meta name="theme-color" content="#1c1714" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=43" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=43" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
@@ -652,6 +652,42 @@
   @media (prefers-color-scheme: dark) {
     .scn-empty-pf.is-linked { border-color: #3e6b4b; }
   }
+
+  /* v44: 빈 상태 카드 → 한 줄 슬림 바 ([자동 연동 배지] + [+ 첫 플랜 만들기] + [예시]) */
+  .scn-empty.scn-slim { display: flex; align-items: center; gap: 7px; text-align: left; padding: 9px 10px; margin-bottom: 10px; }
+  .scn-empty.scn-slim[hidden] { display: none; }
+  .scn-empty.scn-slim .scn-empty-pf {
+    flex: 1 1 auto; min-width: 0; justify-content: flex-start; margin: 0; padding: 5px 9px;
+    gap: 5px; border-radius: 999px; font-size: 11px; line-height: 1.3; text-align: left;
+  }
+  .scn-empty.scn-slim .scn-empty-pf .sepf-ic { width: 16px; height: 16px; font-size: 9.5px; }
+  .scn-empty.scn-slim .scn-empty-pf .sepf-tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  .scn-empty.scn-slim .scn-empty-first {
+    flex: 0 0 auto; width: auto; min-height: 36px; padding: 0 13px; border-radius: 999px;
+    font-size: 12.5px; letter-spacing: -0.01em; white-space: nowrap; box-shadow: none;
+  }
+  .scn-empty.scn-slim .scn-empty-demo {
+    flex: 0 0 auto; width: auto; margin: 0; padding: 0 10px; min-height: 36px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+    font-size: 11.5px; color: var(--muted); white-space: nowrap;
+  }
+
+  /* v44: 필요 자산 계산 내역 — 연 배당 ÷ 수익률 → 국민연금 반영 → 최종 필요 자산 */
+  .fire-brk {
+    margin: 8px 0 4px; padding: 9px 11px; border: 1px solid var(--line); border-radius: 12px;
+    background: var(--bg); font-size: 11.5px; line-height: 1.5; font-variant-numeric: tabular-nums;
+  }
+  .fire-brk[hidden] { display: none; }
+  .fire-brk .fb-line { padding: 2px 0; color: var(--muted); font-weight: 700; word-break: keep-all; }
+  .fire-brk .fb-line .fb-num { color: var(--ink); font-weight: 800; }
+  .fire-brk .fb-line.fb-minus { color: var(--bad); }
+  .fire-brk .fb-line.fb-minus .fb-num { color: var(--bad); }
+  .fire-brk .fb-line.fb-final {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    border-top: 1px dashed var(--line); margin-top: 3px; padding-top: 5px;
+    color: var(--ink); font-weight: 800; font-size: 12px;
+  }
+  .fire-brk .fb-line.fb-final strong { color: var(--accent-ink); font-size: 13.5px; font-weight: 900; white-space: nowrap; }
   /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
     display: flex; flex-direction: column; gap: 7px;
@@ -851,17 +887,14 @@
     <p class="sub">생활비와 자산을 넣으면 배당소득세와 퇴직 후 지역 건강보험료까지 반영한 필요 자산과 은퇴 가능 시점을 계산합니다.</p>
   </header>
 
-  <!-- v43: 저장한 플랜이 없을 때의 빈 상태 — 배당 기록 0건 화면과 같은 결 -->
-  <section class="card scn-empty" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <p class="scn-empty-msg" id="scnEmptyMsg">아직 저장한 플랜이 없어요.<br>은퇴 목표와 생활비를 넣어 플랜을 만들어 보세요!</p>
-    <!-- v43-4: 첫눈에 보이는 내 포트폴리오 자동 연동 상태 배지 (setPfBar에서 상태 동기화) -->
-    <p class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) · 결과 카드가 첫 화면에 바로 보이도록 -->
+  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
+    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
       <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">따로 입력하지 않으면 기본값으로 계산돼요
-(포트폴리오 등록 시 자동 연동)</span>
-    </p>
+      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
+    </span>
     <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
-    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시로 체험해 보기 →</button>
+    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
   </section>
 
   <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
@@ -915,6 +948,13 @@
       <div class="hero-timing" id="retireTiming">—</div>
       <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong><span class="tax-badge" id="taxBadge">배당세 반영</span></div>
       <div class="hero-sub" id="heroSub">—</div>
+    </div>
+
+    <!-- v44: 필요 자산 계산 내역 — 연 배당 ÷ 수익률 → 국민연금 반영 → 최종 필요 자산 -->
+    <div class="fire-brk" id="fireBreakdown" hidden aria-label="필요 자산 계산 내역">
+      <div class="fb-line" id="fbFull">—</div>
+      <div class="fb-line fb-minus" id="fbPension">—</div>
+      <div class="fb-line fb-final"><span>최종 필요 자산</span><strong id="fbFinal">—</strong></div>
     </div>
 
     <div class="dday-card" id="ddayCard" aria-label="파이어 D-데이 카드">
@@ -1657,11 +1697,15 @@
     chip.classList.toggle("is-linked", mode === "linked");
     chip.classList.toggle("is-manual", mode === "manual");
     if (ic) ic.textContent = mode === "linked" ? "✓" : (mode === "manual" ? "✎" : "i");
+    /* v44: 한 줄 슬림 바용 짧은 문구 (전체 문구는 title에) */
     if (tx) tx.textContent = mode === "linked"
-      ? ("따로 입력하지 않으면\n내 포트폴리오 " + count + "종목과 자동 연동돼요")
+      ? ("자동 연동 · " + count + "종목")
+      : (mode === "manual" ? ("직접 수정 · " + count + "종목") : "자동 연동 (기본값)");
+    chip.title = mode === "linked"
+      ? ("따로 입력하지 않으면 내 포트폴리오 " + count + "종목과 자동 연동돼요")
       : (mode === "manual"
         ? ("내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중")
-        : "따로 입력하지 않으면 기본값으로 계산돼요\n(포트폴리오 등록 시 자동 연동)");
+        : "따로 입력하지 않으면 기본값으로 계산되고, 포트폴리오를 등록하면 자동 연동돼요");
   }
 
   function setPfBar(linked, count, missing, manual) {
@@ -2114,6 +2158,7 @@
   var incomeModeLabel = $("incomeModeLabel"), householdLabel = $("householdLabel"), propModeLabel = $("propModeLabel"), modePill = $("modePill"), resultPill = $("resultPill");
 
   var fireHero = $("fireHero"), heroLabel = $("heroLabel"), retireTiming = $("retireTiming"), fireNumberEl = $("fireNumber"), heroSub = $("heroSub");
+  var fireBreakdown = $("fireBreakdown"), fbFull = $("fbFull"), fbPension = $("fbPension"), fbFinal = $("fbFinal");
   var currentBox = $("currentBox"), currentAssetsVal = $("currentAssetsVal"), currentAssetsSub = $("currentAssetsSub");
   var gapBox = $("gapBox"), gapVal = $("gapVal"), gapSub = $("gapSub");
   var targetBox = $("targetBox"), targetSaveLabel = $("targetSaveLabel"), targetSaveVal = $("targetSaveVal"), targetSaveSub = $("targetSaveSub");
@@ -2435,8 +2480,25 @@
     fireNumberEl.textContent = fmtMan(fire / 10000);
 
     var fireSub = (taxOn ? "세전 필요 배당 " : "연 필요 인출액 ") + fmtMan(res.annualNeed / 10000) + " ÷ " + (isYield ? "배당수익률 " : "인출률 ") + fmtPct(swrPct, 1);
+    if (res.annualPension > 0) fireSub += " → 국민연금 반영 후 " + fmtMan(fire / 10000);
     if (taxOn) fireSub += " · 세후·건보 후 월 " + fmtWon(netAfterAllMonthly);
-    if (res.annualPension > 0) fireSub += " (국민연금 반영)";
+
+    // v44: 필요 자산 계산 내역 (연 배당 ÷ 수익률 = A → 국민연금 반영 −B → 최종 C)
+    if (fireBreakdown && fbFull && fbPension && fbFinal) {
+      var fbFullWon = swrPct > 0 ? (res.annualNeed / (swrPct / 100)) : 0;
+      var fbDeduct = Math.max(0, fbFullWon - fire);
+      var fbShow = res.annualPension > 0 && fbFullWon > 0 && fbDeduct > 0.5;
+      fireBreakdown.hidden = !fbShow;
+      if (fbShow) {
+        var fbAgeBasis = reached ? mainProj.retireAge : MAX_AGE;
+        var fbKindWord = taxOn ? "세전 필요 배당 " : "연 필요 인출액 ";
+        fbFull.innerHTML = "1) " + fbKindWord + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) +
+          " = 약 <span class=\"fb-num\">" + fmtMan(fbFullWon / 10000) + "</span>";
+        fbPension.innerHTML = "2) 국민연금 반영 <span class=\"fb-num\">− " + fmtMan(fbDeduct / 10000) + "</span> (월 " +
+          fmtMan(st.pension) + " · " + (fbAgeBasis < 65 ? Math.round(fbAgeBasis) + "세 기준 65세부터" : "65세부터") + " 현재가치)";
+        fbFinal.textContent = fmtMan(fire / 10000);
+      }
+    }
     // heroSub: 희망 나이 비교
     if (!reached) {
       heroSub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 실질수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요. 저축·수익률·생활비를 조정해 보세요.";
@@ -2576,15 +2638,19 @@
         (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
         " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
       steps += "<p><strong>" + (stepNo++) + ". 세후·건보 후 실수령 확인</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " − 배당소득세 " + fmtWon(taxTotal) + " − 건보료 " + fmtWon(nhis.annual) + " = <strong>" + fmtMan(netAfterAll / 10000) + "</strong> (월 " + fmtWon(netAfterAllMonthly) + ", 목표 월 " + fmtMan(st.living) + ")</p>";
-      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = <strong>" + fmtMan(fire / 10000) + "</strong>";
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
+      if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, res.annualNeed / (swrPct / 100) - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
+      else steps += " = <strong>" + fmtMan(fire / 10000) + "</strong>";
     } else {
       steps += "<p><strong>" + (stepNo++) + ". 연 금융소득</strong><br>" + fmtMan(res.finIncome / 10000) + " (" + sourceText + ")</p>";
       steps += "<p><strong>" + (stepNo++) + ". 퇴직 후 지역 건보료 (2026년)</strong><br>" +
         (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
         " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
-      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = <strong>" + fmtMan(fire / 10000) + "</strong>";
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
+      if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, res.annualNeed / (swrPct / 100) - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
+      else steps += " = <strong>" + fmtMan(fire / 10000) + "</strong>";
     }
-    if (res.annualPension > 0) steps += "<br>국민연금 월 " + fmtMan(st.pension) + "(65세 이후) 현재가치 반영";
+    if (res.annualPension > 0) steps += "<br>국민연금 월 " + fmtMan(st.pension) + "(65세 이후) 현재가치 반영" + (reached && mainProj.retireAge < 65 ? " (" + Math.round(mainProj.retireAge) + "세 은퇴 시점 기준 " + Math.round(65 - mainProj.retireAge) + "년 할인)" : "");
     steps += "</p>";
     steps += "<p><strong>" + (stepNo++) + ". 은퇴 가능 시점</strong><br>" +
       (reached
@@ -3466,9 +3532,9 @@
   renderScenarioBar();
 })();
 </script>
-<script src="./range-guard.js?v=43"></script>
-<script src="./pwa-banner.js?v=43" defer></script>
-<script src="./nav-drawer.js?v=43" defer></script>
+<script src="./range-guard.js?v=44"></script>
+<script src="./pwa-banner.js?v=44" defer></script>
+<script src="./nav-drawer.js?v=44" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
