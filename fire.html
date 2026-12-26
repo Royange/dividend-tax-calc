@@ -1014,7 +1014,7 @@
 
     <div class="hero-grid">
       <div class="hero-box accent" id="currentBox">
-        <div class="k">현재 순자산</div>
+        <div class="k">투자 자산</div>
         <div class="v" id="currentAssetsVal">—</div>
         <div class="m" id="currentAssetsSub">—</div>
       </div>
@@ -1242,7 +1242,7 @@
 
     <div class="field">
       <div class="field-top">
-        <label for="assetsInput">현재 순자산 (투자 가능 금융자산)</label>
+        <label for="assetsInput">투자 자산 (투자 가능 금융자산)</label>
         <span class="field-val" id="assetsLabel">2억 원</span>
       </div>
       <div class="input-row">
@@ -1724,8 +1724,8 @@
       var yieldMsg = "";
       if (pfLoaded.yieldRaw != null) {
         yieldMsg = (pfLoaded.yieldClamped !== pfLoaded.yieldRaw)
-          ? " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 2) + " → " + (pfLoaded.yieldRaw > 8 ? "상한 8.00%" : "하한 2.00%") + " 반영"
-          : " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 2) + " 반영";
+          ? " · 배당수익률 " + fmtPct(pfLoaded.yieldRaw, 2) + " → " + (pfLoaded.yieldRaw > 8 ? "상한 8.00%" : "하한 2.00%") + " 반영"
+          : " · 배당수익률 " + fmtPct(pfLoaded.yieldRaw, 2) + " 반영";
       } else if (pfLoaded.finIncome > 0) {
         yieldMsg = " · 연 금융소득(배당) " + fmtMan(pfLoaded.finIncome);
       }
@@ -2343,7 +2343,7 @@
       ddayPrefix.hidden = true;
       ddayNum.classList.add("done");
       ddayNum.textContent = "🎉 이미 파이어 달성 가능!";
-      ddaySub.textContent = "현재 순자산 " + fmtMan(st.assets) + "만으로 필요 자산 " + fmtMan(res.fireNumber / 10000) + "을 채웠어요.";
+      ddaySub.textContent = "투자 자산 " + fmtMan(st.assets) + "만으로 필요 자산 " + fmtMan(res.fireNumber / 10000) + "을 채웠어요.";
       ddayOpts.hidden = true;
       ddayNote.textContent = "";
       return;
@@ -2503,7 +2503,7 @@
     if (!reached) {
       heroSub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 실질수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요. 저축·수익률·생활비를 조정해 보세요.";
     } else if (mainProj.retireMonth === 0) {
-      heroSub.textContent = "현재 순자산 " + fmtMan(st.assets) + "만으로 이미 필요 자산을 채웠어요. " + fireSub;
+      heroSub.textContent = "투자 자산 " + fmtMan(st.assets) + "만으로 이미 필요 자산을 채웠어요. " + fireSub;
     } else {
       var diffToTarget = res.targetMonths - mainProj.retireMonth;
       var targetText;
@@ -2527,7 +2527,7 @@
       gapSub.textContent = gapWon < 0 ? ("필요 자산보다 " + fmtMan(-gapWon / 10000) + " 여유") : "딱 필요 자산과 같아요";
     } else {
       gapVal.textContent = fmtMan(gapWon / 10000);
-      gapSub.textContent = "현재 순자산 " + fmtMan(st.assets) + " 기준";
+      gapSub.textContent = "투자 자산 " + fmtMan(st.assets) + " 기준";
     }
 
     targetSaveLabel.textContent = "희망 나이(" + res.targetAge + "세)까지 필요 월 저축";
@@ -2540,7 +2540,7 @@
     } else if (res.targetMonthlyNeed <= 0) {
       targetBox.classList.add("good");
       targetSaveVal.textContent = "월 0원";
-      targetSaveSub.textContent = "현재 순자산만으로도 희망 나이에 도달해요";
+      targetSaveSub.textContent = "투자 자산만으로도 희망 나이에 도달해요";
     } else {
       targetBox.classList.add("accent");
       targetSaveVal.textContent = "월 " + fmtMan(res.targetMonthlyNeed / 10000);
