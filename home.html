@@ -898,6 +898,15 @@
   .mc39 .mo { height: 18px; line-height: 18px; font-size: 11px; font-weight: 600; color: var(--v-faint); font-variant-numeric: tabular-nums; }
   .mc39 .bcol.now .mo { color: var(--v-accent); font-weight: 800; }
   .mc39-foot { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; }
+  /* v42-1: 월별 배당 카드 → 월별 배당 화면(calendar.html) 바로가기 (카드 전체 탭 · 막대는 그 달 ?month=N) */
+  .mc39 { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .mc39:active { transform: scale(0.995); }
+  .mc39 .bcol { cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+  .mc39 .bcol:active { background: var(--v-soft); }
+  .mc39 .bcol:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 1px; }
+  .mc39-h-right { display: inline-flex; align-items: baseline; gap: 6px; }
+  .mc39-all { font-size: 12px; font-weight: 700; color: var(--v-accent); text-decoration: none; white-space: nowrap; }
+  .mc39-all:active { opacity: .7; }
 </style>
 </head>
 <body>
@@ -1005,7 +1014,7 @@
   <section class="wk39" id="weekSec" aria-label="다가오는 배당" hidden>
     <div class="s39-h">
       <h2 id="weekTitle">다가오는 배당</h2>
-      <a class="s39-all" href="./calendar.html">전체 →</a>
+      <a class="s39-all" id="weekAllLink" href="./calendar.html#upNext">전체 →</a>
     </div>
     <ul id="weekList"></ul>
     <p class="wk39-note" id="weekNote">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</p>
@@ -1015,9 +1024,9 @@
   <section class="mc39" id="monthCard" aria-label="월별 배당" hidden>
     <div class="mc39-h">
       <h3>월별 배당</h3>
-      <span id="mcSub">2026년 · 예상 (세후) · 만 원</span>
+      <span class="mc39-h-right"><span id="mcSub">2026년 · 예상 (세후) · 만 원</span><a class="mc39-all" id="monthAllLink" href="./calendar.html">전체 →</a></span>
     </div>
-    <div class="mc39-chart" id="homeChart" role="img" aria-label="1월부터 12월까지 월별 배당 막대 차트"></div>
+    <div class="mc39-chart" id="homeChart" role="group" aria-label="1월부터 12월까지 월별 배당 막대 차트 (월을 누르면 월별 배당 화면으로 이동)"></div>
     <p class="mc39-foot" id="mcFoot">최근 1년 실제 지급 월 기준 예상치 · 세후</p>
   </section>
 
@@ -1598,7 +1607,7 @@
       var h = maxV > 0 ? Math.max(3, Math.round(v / maxV * 58)) : 3;
       var val = (m === nowM && v > 0) ? fmtChartVal(v) : "";
       html +=
-        '<div class="bcol' + (m === nowM ? " now" : "") + '">' +
+        '<div class="bcol' + (m === nowM ? " now" : "") + '" data-month="' + (m + 1) + '" role="button" tabindex="0" aria-label="' + (m + 1) + '월 월별 배당 보기">' +
           '<span class="val">' + esc(val) + '</span>' +
           '<i class="bar" style="height:' + h + 'px"></i>' +
           '<span class="mo">' + (m + 1) + '</span>' +
@@ -1665,7 +1674,7 @@
       for (var k = 0; k < show.length; k++) html += schedRowHtml(show[k], shares, fx);
       els.weekList.innerHTML = html;
     } else if (settled) {
-      els.weekList.innerHTML = '<li class="wk39-empty">30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html">월별 배당에서 전체 일정 보기 →</a></li>';
+      els.weekList.innerHTML = '<li class="wk39-empty">30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html#upNext">월별 배당에서 전체 일정 보기 →</a></li>';
     } else {
       els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
     }
@@ -1890,9 +1899,35 @@
     if (els.demoEndBtn) els.demoEndBtn.addEventListener("click", function () { endDemo(); });
   }
 
+  /* ---------- v42-1: 월별 배당 카드 → 월별 배당 화면(calendar.html) 바로가기 ----------
+   *  - 카드 아무 곳(제목·막대·설명)을 눌러도 이동, 특정 월 막대를 누르면 calendar.html?month=N 으로 그 달 포커스
+   *  - 카드 안의 '전체 →' 링크는 기본 링크 이동에 맡긴다(중복 이동 방지) */
+  function bindMonthCardNav() {
+    var card = els.monthCard;
+    if (!card) return;
+    function goMonth(m) {
+      window.location.href = "./calendar.html" + (m ? ("?month=" + m) : "");
+    }
+    card.addEventListener("click", function (ev) {
+      var t = ev.target;
+      if (t && t.closest && t.closest("a")) return;
+      var col = t && t.closest ? t.closest(".bcol[data-month]") : null;
+      if (col) { goMonth(Number(col.getAttribute("data-month"))); return; }
+      goMonth(0);
+    });
+    card.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Enter" && ev.key !== " ") return;
+      var col = ev.target && ev.target.closest ? ev.target.closest(".bcol[data-month]") : null;
+      if (!col) return;
+      ev.preventDefault();
+      goMonth(Number(col.getAttribute("data-month")));
+    });
+  }
+
   applyVisitMode();
   bindGoal();
   bindDemo();
+  bindMonthCardNav();
   renderAll();
   loadSchedule();
   fetchFx();

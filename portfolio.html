@@ -861,7 +861,8 @@
   details.lg-form-wrap.lg-form-first > summary { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
   details.lg-form-wrap.lg-form-first > summary .lg-form-title { flex: 1 1 auto; min-width: 0; }
   details.lg-form-wrap.lg-form-first > summary::after { flex: 0 0 auto; }
-  #panelLedger, #lgFormWrap, #ledgerLimitBox { scroll-margin-top: 116px; }
+  #panelLedger, #lgFormWrap, #ledgerLimitBox, #weight, #ledger { scroll-margin-top: 116px; }
+  .hash-anchor { display: block; height: 1px; overflow: hidden; }
 
   /* ================= v38: 종목 비중 배지 + 📊 보유 비중 확인하기 (도넛) ================= */
   .hr-weight { gap: 3px; }
@@ -1620,6 +1621,7 @@
 
   <!-- ============ 패널 2: 배당 수령 기록장 ============ -->
   <div class="tab-panel" id="panelLedger" role="tabpanel" aria-labelledby="tabLedger" hidden>
+    <span class="hash-anchor" id="ledger" aria-hidden="true"></span>
     <!-- ⓪ 기록 0건: 단순 화면 (한 줄 + [첫 배당 기록하기]) — v41 -->
     <section class="card lg-zero" id="ledgerZeroCard" aria-label="배당 기록 시작">
       <p class="lg-zero-msg">받은 배당을 적으면 월별 그래프가 생겨요</p>
@@ -4076,7 +4078,27 @@
   }
 
   /* ---------- 바텀 시트 공통 ---------- */
+  /* v42-1: 시트를 닫거나 다른 시트로 옮길 때 그 시트의 임시 입력값(검색어 · 수량 · 평단가 · CSV 미리보기 · 캡처 미리보기)을 비운다 */
+  function resetCsvSheet() {
+    csvParsed = [];
+    if (els.csvPreview) { els.csvPreview.hidden = true; els.csvPreview.innerHTML = ""; }
+    if (els.csvApplyBtn) { els.csvApplyBtn.hidden = true; els.csvApplyBtn.textContent = "종목 추가"; }
+    if (els.csvMsg) { els.csvMsg.textContent = ""; els.csvMsg.className = "pf39-msg"; }
+    if (els.csvFileInput) { try { els.csvFileInput.value = ""; } catch (e) {} }
+  }
+  function resetCaptureSheet() {
+    if (els.capturePreview) { els.capturePreview.hidden = true; els.capturePreview.innerHTML = ""; }
+    if (els.captureFileInput) { try { els.captureFileInput.value = ""; } catch (e) {} }
+  }
+  function resetSheetTemp(exceptName) {
+    if (exceptName !== "searchSheet") resetSearchForm();
+    if (exceptName !== "csvSheet") resetCsvSheet();
+    if (exceptName !== "captureSheet") resetCaptureSheet();
+  }
   function openSheet(name) {
+    resetSheetTemp(name || "");
+    if (name === "csvSheet") resetCsvSheet();
+    if (name === "captureSheet") resetCaptureSheet();
     for (var i = 0; i < SHEET_IDS.length; i++) {
       var el = els[SHEET_IDS[i]];
       if (el) el.hidden = SHEET_IDS[i] !== name;
@@ -4085,7 +4107,6 @@
     currentSheet = name || null;
     document.documentElement.classList.toggle("pf39-open", !!name);
     if (name === "searchSheet") { resetSearchForm(); try { els.addSearchInput.focus(); } catch (e) {} }
-    if (name === "csvSheet" && els.csvMsg) { els.csvMsg.textContent = ""; els.csvMsg.className = "pf39-msg"; }
   }
   function closeSheets() { openSheet(null); }
   function toast(msg) {
@@ -4914,6 +4935,18 @@
     if (els.ledgerStatsCard) els.ledgerStatsCard.hidden = !has;
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = !has && !adding;
   }
+  /* v42-1: 배당 기록 ↔ 내 포트폴리오 · 월별 배당 · 하단 탭 · 해시/뒤로가기 등 어떤 경로로 오가든
+     열린 입력 폼(첫 배당 기록하기 · 기록 추가)과 임시 입력값 · 예시 체험 · 수정/삭제 대기 상태를 기본(빈) 상태로 되돌린다 */
+  function resetLedgerUIState() {
+    ledgerDemoPreview = false;
+    ledgerPendingDel = "";
+    if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
+    ledgerEditingId = null;
+    resetLedgerForm();
+    if (els.lgFormWrap) els.lgFormWrap.open = false;
+    if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    syncLedgerLayout();
+  }
   function openLedgerAdd() {
     if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = true;
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
@@ -5322,17 +5355,22 @@
     if (els.tabLedger) els.tabLedger.setAttribute("aria-selected", isLedger ? "true" : "false");
     if (els.panelHoldings) els.panelHoldings.hidden = isLedger;
     if (els.panelLedger) els.panelLedger.hidden = !isLedger;
-    /* v41-1: 다른 탭으로 옮기면 예시 체험은 바로 끝난다 (저장하지 않는 체험 모드) */
-    if (!isLedger && ledgerDemoPreview) {
-      ledgerDemoPreview = false;
-      ledgerPendingDel = "";
-      renderLedger();
-    }
+    /* v42-1: 배당 기록 · 내 포트폴리오 어느 쪽으로 옮겨도(내부 세그먼트 탭 · 하단 5탭 · 서브탭 · 해시 · 뒤로가기)
+       열린 입력 폼과 임시 입력값 · 예시 체험 · 수정 상태를 기본(빈) 상태로 일괄 초기화 */
+    resetLedgerUIState();
     if (opts && opts.updateUrl) {
       try { history.replaceState(null, "", location.pathname + (isLedger ? "?tab=ledger" : "")); } catch (e) {}
     }
-    if (isLedger) renderLedger();
-    else updateSumBasisHint();
+    if (isLedger) {
+      renderLedger();
+      /* v42-1: #ledger 앵커로 들어왔을 때(홈 바로가기 '배당 기록' 등) 배당 기록 섹션으로 스크롤 */
+      if (location.hash === "#ledger") {
+        setTimeout(function () {
+          var la = document.getElementById("ledger");
+          if (la) { try { la.scrollIntoView({ block: "start" }); } catch (e) {} }
+        }, 60);
+      }
+    } else updateSumBasisHint();
   }
   function setTabFromUrl() {
     var want = ledgerTabParam;
@@ -5396,7 +5434,12 @@
       });
       els.lgForm.addEventListener("submit", submitLedgerForm);
     }
-    if (els.lgCancelBtn) els.lgCancelBtn.addEventListener("click", function () { resetLedgerForm(); renderLedgerList(); });
+    if (els.lgCancelBtn) els.lgCancelBtn.addEventListener("click", function () {
+      resetLedgerForm();
+      if (els.lgFormWrap) els.lgFormWrap.open = false;
+      syncLedgerLayout();
+      renderLedgerList();
+    });
     if (els.lgList) els.lgList.addEventListener("click", onLedgerListClick);
     if (els.lgDemoBtn) els.lgDemoBtn.addEventListener("click", onLedgerDemo);
     if (els.lgDemoBtnZero) els.lgDemoBtnZero.addEventListener("click", onLedgerDemo);
@@ -5420,6 +5463,11 @@
       if (els.panelLedger && !els.panelLedger.hidden) renderLedger();
     });
     /* v41-1: 페이지를 떠나거나 뒤로가기 캐시(bfcache)로 돌아오면 예시 체험은 자동 해제 */
+    /* v42-1: 뒤로가기(popstate) · 해시 이동(#ledger)도 같은 초기화 경로(setTabFromUrl → setTab)를 탄다 */
+    window.addEventListener("popstate", function () { setTabFromUrl(); });
+    window.addEventListener("hashchange", function () {
+      if (location.hash === "#ledger") setTabFromUrl();
+    });
     window.addEventListener("pagehide", function () { ledgerDemoPreview = false; });
     window.addEventListener("pageshow", function (ev) {
       if (ev && ev.persisted) { ledgerDemoPreview = false; setTabFromUrl(); }

@@ -610,6 +610,8 @@
   .c39-upa small { font-size: 10.5px; color: var(--c-muted); font-weight: 600; }
   .c39-upfoot { margin: 6px 0 0; font-size: 10.5px; color: var(--c-faint); letter-spacing: -0.01em; word-break: keep-all; }
   .c39-upempty { padding: 12px 0 6px; font-size: 13px; color: var(--c-muted); }
+  /* v42-1: 해시·월 딥링크로 들어왔을 때 상단 고정 헤더(브랜드 56 + 서브탭 46)에 가리지 않게 */
+  #monthChartCard, #upNext { scroll-margin-top: 116px; }
 
   /* ⚙ 종목 · 환율 설정 접힘 */
   details.cal39-set { margin-top: 16px; border: 1px solid var(--c-line); border-radius: 18px; background: var(--c-card); overflow: hidden; }
@@ -723,7 +725,7 @@
   </section>
 
   <!-- v39: 1월 ~ 12월 월별 배당 막대 (바로 아래) -->
-<section class="card" aria-label="1월부터 12월까지 월별 예상 배당금">
+<section class="card" id="monthChartCard" aria-label="1월부터 12월까지 월별 예상 배당금">
     <h2 class="card-title">
       <span>③ 1월 ~ 12월 예상 배당금</span>
       <span class="cs-sub" id="monthChartMode">세후 · 원화</span>
@@ -962,6 +964,14 @@
   var CHART_PAD_B = 22;
 
   var IS_DEMO = !/^https?:\/\//i.test(String(WORKER_BASE_URL || ""));
+
+  /* v42-1: 딥링크 — calendar.html#upNext (다가오는 배당 일정) · calendar.html?month=N (그 달 포커스) */
+  var calWantHash = "";
+  try { calWantHash = decodeURIComponent(String(location.hash || "")).replace(/^#/, ""); } catch (e) { calWantHash = String(location.hash || "").replace(/^#/, ""); }
+  var calWantMonth = -1;
+  try { var _calMq = Number(new URLSearchParams(location.search || "").get("month")); if (isFinite(_calMq) && _calMq >= 1 && _calMq <= 12) calWantMonth = Math.round(_calMq) - 1; } catch (e) {}
+  var calDeepLinkPending = !!(calWantHash || calWantMonth >= 0);
+  var calDeepLinkUserScrolled = false;
 
   /* ================================================================
    * 공통 유틸
@@ -2273,6 +2283,36 @@
     resizeChart();
     updateIcsButton(model);
     if (selectedMonth >= 0 && currentModel.months[selectedMonth]) positionTip(selectedMonth);
+    if (calDeepLinkPending) applyDeepLink();
+  }
+
+  /* v42-1: 해시(#upNext)·월(?month=N) 딥링크 — 접힌 <details>는 펼치고, 렌더/비동기 로딩이 끝난 뒤에도 그 섹션으로 스크롤 */
+  function applyDeepLink() {
+    if (!calDeepLinkPending) return;
+    var target = null;
+    if (calWantHash) {
+      target = document.getElementById(calWantHash);
+      if (target) {
+        var p = target;
+        while (p && p !== document.body) {
+          if (p.tagName === "DETAILS") p.open = true;
+          p = p.parentElement;
+        }
+        if (target.hidden) target.hidden = false;
+      }
+    }
+    if (calWantMonth >= 0) {
+      if (!target) target = document.getElementById("monthChartCard");
+      if (currentModel && currentModel.months && currentModel.months[calWantMonth]) {
+        setSelectedMonth(calWantMonth);
+        try { positionTip(calWantMonth); } catch (e) {}
+      }
+    }
+    if (target && !calDeepLinkUserScrolled) {
+      try { target.scrollIntoView({ block: "start" }); } catch (e) { try { target.scrollIntoView(); } catch (e2) {} }
+    }
+    var loading = (currentModel && currentModel.loading) ? currentModel.loading.length : 0;
+    if (!loading) calDeepLinkPending = false;
   }
 
   /* ================================================================
@@ -2962,7 +3002,8 @@
     var set = document.getElementById("calSettings");
     var hint = document.getElementById("calSetHint");
     if (hero) hero.hidden = !resultFirst;
-    if (up) up.hidden = !resultFirst;
+    /* v42-1: 홈 '다가오는 배당 전체 →'(#upNext)로 들어오면 포트폴리오가 없어도 일정 섹션을 보여 주고 스크롤한다 */
+    if (up) up.hidden = !resultFirst && calWantHash !== "upNext";
     if (!set) return;
     if (resultFirst) {
       set.open = false;
@@ -3040,6 +3081,23 @@
 
     window.addEventListener("resize", scheduleResize);
     window.addEventListener("scroll", scheduleAcPosition, true);
+    /* v42-1: 딥링크 스크롤 뒤 사용자가 직접 움직이면 더 이상 끌어오지 않음 */
+    var markUserScrolled = function () { if (calDeepLinkPending) calDeepLinkUserScrolled = true; };
+    window.addEventListener("wheel", markUserScrolled, { passive: true });
+    window.addEventListener("touchmove", markUserScrolled, { passive: true });
+    window.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowDown" || ev.key === "ArrowUp" || ev.key === "PageDown" || ev.key === "PageUp" || ev.key === " ") markUserScrolled();
+    });
+    window.addEventListener("hashchange", function () {
+      try { calWantHash = decodeURIComponent(String(location.hash || "")).replace(/^#/, ""); } catch (e) { calWantHash = String(location.hash || "").replace(/^#/, ""); }
+      if (calWantHash) {
+        var hTarget = document.getElementById(calWantHash);
+        if (hTarget) hTarget.hidden = false;
+        calDeepLinkUserScrolled = false;
+        calDeepLinkPending = true;
+        applyDeepLink();
+      }
+    });
     if (window.ResizeObserver && els.chartWrap) {
       try {
         var ro = new ResizeObserver(function () { resizeChart(); if (selectedMonth >= 0) positionTip(selectedMonth); });

@@ -1059,6 +1059,7 @@
   function isPfManual() { try { return localStorage.getItem(PF_MANUAL_KEY) === "1"; } catch (e) { return false; } }
   function clearPfManual() { pfManual = false; try { localStorage.removeItem(PF_MANUAL_KEY); } catch (e) {} }
   function markPfManual() {
+    if (draftMode) { draftPfTouched = true; return; } // v42: 시트 편집 중에는 저장하기 전까지 '직접 수정' 플래그를 남기지 않음(취소 시 잔여 상태 0)
     if (pfManual) return;
     pfManual = true;
     try { localStorage.setItem(PF_MANUAL_KEY, "1"); } catch (e) {}
@@ -1964,6 +1965,7 @@
   var scnStore = { v: 1, activeId: null, items: [] };
   var draftMode = false;
   var draftIsNew = false;
+  var draftPfTouched = false;
 
   function scnNow() { return new Date().toISOString(); }
   function scnClone(o) { return JSON.parse(JSON.stringify(o)); }
@@ -2100,6 +2102,7 @@
     }
     draftMode = true;
     draftIsNew = !!isNew;
+    draftPfTouched = false;
     state = scnClone(scnActive().state);
     var nm = $("scnNameInput");
     if (nm) nm.value = isNew ? nextScenarioName() : scnActive().name;
@@ -2112,8 +2115,11 @@
   }
   function cancelScenarioSheet() {
     if (!draftMode) { hideSheetUI(); return; }
+    // v42: Escape 로 닫을 때 포커스된 입력칸의 change 이벤트가 '취소' 뒤에 늦게 튀지 않게, draft 모드인 채로 먼저 포커스를 뗀다
+    try { var ae1 = document.activeElement; if (ae1 && ae1 !== document.body && ae1.blur) ae1.blur(); } catch (e) {}
     draftMode = false;
     draftIsNew = false;
+    draftPfTouched = false;
     var a = scnActive();
     if (a) state = scnClone(a.state);
     hideSheetUI();
@@ -2121,6 +2127,8 @@
   }
   function saveScenarioSheet() {
     if (!draftMode) return;
+    // v42: 저장 직전에 포커스된 입력칸의 change 이벤트까지 draft 에 반영한 뒤 커밋한다
+    try { var ae2 = document.activeElement; if (ae2 && ae2 !== document.body && ae2.blur) ae2.blur(); } catch (e) {}
     var nm = $("scnNameInput");
     var name = String(nm ? nm.value : "").replace(/\s+/g, " ").trim().slice(0, 24);
     if (!name) {
@@ -2142,6 +2150,7 @@
     }
     draftMode = false;
     draftIsNew = false;
+    if (draftPfTouched) { draftPfTouched = false; markPfManual(); } // 시트에서 직접 고친 값이면 저장 시에만 '직접 수정' 플래그 적용
     writeLegacyState();
     persistScenarioStore();
     hideSheetUI();
