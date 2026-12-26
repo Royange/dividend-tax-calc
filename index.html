@@ -3049,6 +3049,32 @@
   document.addEventListener("keydown", function (e) {
     if ((e.key === "Escape" || e.key === "Esc") && shareModalEl && !shareModalEl.hidden) closeShareModal();
   });
+
+  /* v43-7: ?open=payslip — 홈·월별 배당의 '🧾 배당 월급명세서 보기'로 들어오면
+     초기화·포트폴리오 자동 연동이 끝난 뒤 배당 월급명세서 미리보기를 바로 연다.
+     주소창의 open 쿼리는 지워서 새로고침해도 다시 뜨지 않게 한다. */
+  (function autoOpenPayslipFromQuery() {
+    var openVal = "";
+    try { openVal = new URLSearchParams(window.location.search).get("open") || ""; } catch (e) { return; }
+    if (openVal !== "payslip") return;
+    try {
+      var qsOpen = new URLSearchParams(window.location.search);
+      qsOpen.delete("open");
+      var restQuery = qsOpen.toString();
+      window.history.replaceState(null, "", window.location.pathname + (restQuery ? "?" + restQuery : "") + window.location.hash);
+    } catch (e) {}
+    if (!lastResult) return;
+    var opened = false;
+    var openOnce = function () { if (opened) return; opened = true; try { onPayslipClick(); } catch (e) {} };
+    try {
+      if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+        document.fonts.ready.then(openOnce);
+        setTimeout(openOnce, 1200);
+      } else {
+        setTimeout(openOnce, 0);
+      }
+    } catch (e) { openOnce(); }
+  })();
 })();
 </script>
 <script>

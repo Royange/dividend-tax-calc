@@ -3,6 +3,7 @@
  *   v43: 세금 탭 기준 연봉 직접 입력·직장/지역 토글 · 잔고 캡처 OCR 베타 · 직접 저장한 플랜만 칩으로(빈 상태+예시 체험)
  *   v42: 계좌 배분·목표 월배당·파이어 앱형 개편(시나리오 칩 바 + 바텀시트 입력 · 첫 화면 결과 직행)
  *   v41: 용어 개편(배당 기록 · 월별 배당) · 더보기 시트 하단 버전 표시 · 금액 가리기(👁/🙈) · 맨 위로 버튼(탭 바 위)
+ *   v43-7: 금액 가리기 버튼에 한글 라벨 — 보이는 상태 '👁 금액' / 가린 상태 '🙈(감은 눈) 보기' 알약 버튼
  *   v39: 플로팅 라운드 하단 5탭 바(흰 카드·라운드 31px)·얇은 상단 헤더(홈 '로냥랩' + 우측 USD 환율·v39 메타)·
  *        Pretendard Variable 폰트·활성 홈 아이콘(채움) 적용
  * ------------------------------------------------------------
@@ -184,15 +185,20 @@
     ".rl-top-meta{margin-left:auto;flex:0 0 auto;font-size:12.5px;font-weight:600;color:var(--muted,#7a6b5d);",
     "letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}",
     ".rl-top-meta[hidden]{display:none}",
-    "/* v41: 금액 가리기 토글 (👁 / 🙈) — 헤더 우측 */",
-    ".rl-hide-btn{flex:0 0 auto;width:34px;height:34px;padding:0;margin-left:auto;border:0;border-radius:50%;",
-    ".rl-top-meta + .rl-hide-btn{margin-left:6px}",
-    ".rl-top-meta[hidden] + .rl-hide-btn{margin-left:auto}",
-    "background:var(--soft,#f5efe4);color:var(--ink,#2d241e);font-size:16px;line-height:1;",
-    "display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    "/* v43-7: 금액 가리기 토글 — 눈 아이콘 + 한글 라벨(금액 / 보기) 알약 버튼 */",
+    ".rl-hide-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;",
+    "height:34px;padding:0 11px 0 9px;margin-left:auto;border:0;border-radius:999px;",
+    "background:var(--soft,#f5efe4);color:var(--ink,#2d241e);font:inherit;font-size:12.5px;font-weight:800;",
+    "letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-hide-btn svg{width:17px;height:17px;display:block;flex:0 0 auto}",
+    ".rl-hide-btn .rl-eye-off{display:none}",
+    ".rl-hide-btn[aria-pressed=\"true\"] .rl-eye-on{display:none}",
+    ".rl-hide-btn[aria-pressed=\"true\"] .rl-eye-off{display:block}",
+    ".rl-top-meta:not([hidden]) + .rl-hide-btn{margin-left:6px}",
     ".rl-hide-btn:active{transform:scale(.94)}",
     ".rl-hide-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#faece2)}",
+    ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f)}",
+    "@media (max-width:339px){.rl-hide-btn{padding:0 9px 0 7px;gap:4px;font-size:12px}.rl-hide-btn svg{width:16px;height:16px}}",
     "/* v41: 맨 위로 버튼 — 플로팅 5탭 바 위(절대 탭을 가리지 않음) */",
     ".rl-topbtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);",
     "z-index:2147480000;width:42px;height:42px;padding:0;border:1px solid var(--line,#e8dfd1);",
@@ -382,7 +388,11 @@
           '<span class="rl-brand-name">' + (isHome ? "로냥랩" : "로냥랩 배당 연구소") + "</span>" +
         "</a>" +
         '<span class="rl-top-meta" id="rlTopMeta" hidden></span>' +
-        '<button type="button" class="rl-hide-btn" id="rlHideBtn" aria-pressed="false" aria-label="금액 가리기" title="금액 가리기">👁</button>' +
+        '<button type="button" class="rl-hide-btn" id="rlHideBtn" aria-pressed="false" aria-label="금액 가리기" title="금액 가리기">' +
+          '<svg class="rl-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>' +
+          '<svg class="rl-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-.72-3.25"/><path d="M2 8a10.645 10.645 0 0 0 20 0"/><path d="m20 15-1.73-2.05"/><path d="m4 15 1.73-2.05"/><path d="m9 18 .72-3.25"/></svg>' +
+          '<span class="rl-hide-txt">금액</span>' +
+        "</button>" +
       "</div>";
     return h;
   }
@@ -807,7 +817,9 @@
     hideOn = readHide();
     document.documentElement.classList.toggle("rl-hide-amount", hideOn);
     if (hideBtnEl) {
-      hideBtnEl.textContent = hideOn ? "🙈" : "👁";
+      /* v43-7: 아이콘(SVG)은 aria-pressed로, 한글 라벨은 금액/보기로 바꾼다 */
+      var hideLab = hideBtnEl.querySelector(".rl-hide-txt");
+      if (hideLab) hideLab.textContent = hideOn ? "보기" : "금액";
       hideBtnEl.setAttribute("aria-pressed", hideOn ? "true" : "false");
       hideBtnEl.setAttribute("aria-label", hideOn ? "금액 가리기 끄기" : "금액 가리기");
       hideBtnEl.title = hideOn ? "금액 가리기 끄기" : "금액 가리기";

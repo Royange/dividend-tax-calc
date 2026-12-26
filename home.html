@@ -773,6 +773,16 @@
   .h39-lim.is-warn i { background: #d98a00; }
   .h39-lim.is-over i { background: #d9534a; }
   @media (prefers-color-scheme: dark) { .h39-lim.is-warn i { background: #f0b35f; } .h39-lim.is-over i { background: #f28f84; } }
+  /* v43-7: 배당 월급명세서 보기 링크 — 누르면 세금 탭(?open=payslip)에서 미리보기가 바로 열려요 */
+  .h39-payslip {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 42px; margin-top: 12px; padding: 9px 12px;
+    border: 1px solid var(--good); border-radius: 12px;
+    background: var(--good-soft); color: var(--good);
+    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
+    text-decoration: none; text-align: center; word-break: keep-all;
+  }
+  .h39-payslip:active { transform: scale(0.98); }
   .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: 0 1px 2px rgba(42,33,25,.05); }
   .h39-edit[hidden] { display: none; }
   .h39-edit label { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted); }
@@ -945,6 +955,7 @@
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
       <p class="h39-foot" id="heroFoot">2,000만 문턱(세전·일반계좌)까지 — 남음</p>
       <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i id="heroLimFill" style="width:0%"></i></div>
+      <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip">🧾 배당 월급명세서 보기</a>
       <div class="h39-edit" id="heroGoalEdit" hidden>
         <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류 (내가 고른 1개만 홈에 표시)">
           <button type="button" class="h39-tab" role="tab" data-goal-type="monthly" aria-selected="false" aria-label="월 배당 목표">월 배당</button>

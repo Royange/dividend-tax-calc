@@ -430,6 +430,20 @@
     word-break: keep-all;
   }
   .calc-link:active { transform: scale(0.98); }
+  /* v43-7: 배당 월급명세서 보기 링크 — 누르면 세금 탭(?open=payslip)에서 미리보기가 바로 열려요 */
+  .payslip-link {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; margin-top: 10px; padding: 10px 12px;
+    border: 1px solid #2f6b47; border-radius: 12px;
+    background: #eaf3ec; color: #2f6b47;
+    font-size: 13.5px; font-weight: 800; text-decoration: none; text-align: center;
+    word-break: keep-all;
+  }
+  .payslip-link:active { transform: scale(0.98); }
+  .payslip-link[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) {
+    .payslip-link { border-color: #7db38c; background: #213327; color: #7db38c; }
+  }
   @media (prefers-color-scheme: dark) {
     .calc-link { color: #1c1714; }
   }
@@ -722,6 +736,7 @@
       </div>
     </div>
     <p class="c39-sub" id="v39HeroSub">—</p>
+    <a class="payslip-link" id="calPayslipLink" href="./?open=payslip">🧾 배당 월급명세서 보기</a>
   </section>
 
   <!-- v39: 1월 ~ 12월 월별 배당 막대 (바로 아래) -->
@@ -872,6 +887,7 @@
 
     <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
     <a class="calc-link" id="calcLink" href="./">배당·세금 계산기에서 세금·건보료 확인 →</a>
+    <a class="payslip-link" id="calPayslipLinkAlt" data-cal-payslip-alt href="./?open=payslip">🧾 배당 월급명세서 보기</a>
   </section>
     </div>
   </details>
@@ -3002,6 +3018,9 @@
     var set = document.getElementById("calSettings");
     var hint = document.getElementById("calSetHint");
     if (hero) hero.hidden = !resultFirst;
+    /* v43-7: 월급명세서 링크는 결과 직행일 때 히어로 아래 하나만, 아니면 ② 요약 카드 아래 하나만 보인다 */
+    var psAlt = document.getElementById("calPayslipLinkAlt");
+    if (psAlt) psAlt.hidden = !!resultFirst;
     /* v42-1: 홈 '다가오는 배당 전체 →'(#upNext)로 들어오면 포트폴리오가 없어도 일정 섹션을 보여 주고 스크롤한다 */
     if (up) up.hidden = !resultFirst && calWantHash !== "upNext";
     if (!set) return;
