@@ -753,13 +753,31 @@
   }
   .scn-empty-first:active { transform: scale(.98); }
   .scn-empty-demo { display: block; width: 100%; margin: 10px auto 0; padding: 8px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; }
+  /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    display: flex; flex-direction: column; gap: 7px;
     margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent, #c86d3b);
     background: var(--accent-soft, #faece2); font-size: 12px; font-weight: 700; color: var(--accent-ink, #a8501f);
   }
   .scn-demo-bar[hidden] { display: none; }
+  .scn-demo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .scn-demo-msg { flex: 1 1 auto; min-width: 0; line-height: 1.45; word-break: keep-all; }
   .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #c86d3b); border-radius: 999px; background: var(--card, #fffdfa); color: var(--accent-ink, #a8501f); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .scn-demo-cond {
+    margin: 0; padding: 6px 9px; border-radius: 9px; background: var(--card, #fffdfa);
+    font-size: 12px; font-weight: 700; line-height: 1.5; color: #6b5c4f; letter-spacing: -0.01em;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .scn-demo-cond b { margin-right: 5px; color: var(--accent-ink, #a8501f); font-weight: 800; }
+  .scn-demo-edit {
+    display: block; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
+    background: var(--accent-ink, #a8501f); color: var(--on-accent, #fffdfa);
+    font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+  }
+  .scn-demo-edit:active { transform: scale(0.98); }
+  @media (prefers-color-scheme: dark) {
+    .scn-demo-cond { background: rgba(28,23,20,.55); color: #e2d2c2; }
+  }
 
   /* 바텀시트 (입력) */
   .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(22,15,10,0.52); }
@@ -897,8 +915,12 @@
 
   <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
   <div class="scn-demo-bar" id="scnDemoBar" hidden>
-    <span id="scnDemoMsg">지금은 예시로 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
-    <button type="button" class="link-btn" id="scnDemoClearBtn">예시 끝내기</button>
+    <div class="scn-demo-top">
+      <span class="scn-demo-msg" id="scnDemoMsg">지금은 예시로 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
+      <button type="button" class="link-btn" id="scnDemoClearBtn">예시 끝내기</button>
+    </div>
+    <p class="scn-demo-cond" id="scnDemoCond"><b>예시 조건</b><span id="scnDemoCondText"></span></p>
+    <button type="button" class="scn-demo-edit" id="scnDemoEditBtn">이 조건으로 수정 →</button>
   </div>
 
   <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
@@ -3656,6 +3678,18 @@
     mix: { a: 40, b: 20, c: 20, d: 20 }, subst: true, pensionMode: "credit", guideView: "year1"
   };
 
+  function demoPct(v) { var n = Number(v) || 0; return (Math.abs(n * 10 - Math.round(n * 10)) > 1e-6 ? n.toFixed(2) : n.toFixed(1)) + "%"; }
+  /* v43-2: 예시 체험 바 — DEMO_STATE 실제 값에서 바로 포맷(하드코딩 없음) */
+  function demoCondText() {
+    var d = sanitizeState(DEMO_STATE);
+    return "투자금 " + fmtMan(d.total * 10000) + " · 배당수익률 " + demoPct(d.yieldPct) + " · " + (d.salary > 0 ? "연봉 " + fmtMan(d.salary * 10000) : "연봉 0원(무소득)") + " · 기간 " + d.years + "년";
+  }
+  function onScnDemoEdit() {
+    if (!demoPreview || draftMode) return;
+    // state 는 지금 DEMO_STATE(메모리 전용) 값 — 시트에 그대로 채워지고, localStorage 저장은 [저장하고 결과 보기] 때만
+    openScenarioSheet(true);
+  }
+
   function scnNow() { return new Date().toISOString(); }
   function scnClone(o) { return JSON.parse(JSON.stringify(o)); }
   function scnId() { return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
@@ -3727,6 +3761,7 @@
     if (bar) bar.hidden = n === 0;
     if (empty) empty.hidden = !(n === 0 && !demoPreview);
     if (demoBar) demoBar.hidden = !demoPreview;
+    var ct = $("scnDemoCondText"); if (ct) ct.textContent = demoCondText();
     var chips = $("scnChips");
     if (chips) {
       var html = "";
@@ -3839,7 +3874,7 @@
     var nm = $("scnNameInput");
     if (nm) nm.value = (draftIsNew) ? nextScenarioName() : act.name;
     var t = $("scnSheetTitle");
-    if (t) t.textContent = (draftIsNew) ? (scnStore.items.length === 0 ? "첫 플랜 만들기" : "새 플랜 만들기") : "플랜 수정";
+    if (t) t.textContent = demoPreview ? "예시 조건으로 내 플랜 만들기" : ((draftIsNew) ? (scnStore.items.length === 0 ? "첫 플랜 만들기" : "새 플랜 만들기") : "플랜 수정");
     setSheetMsg("");
     openSheetUI();
     render();
@@ -3915,6 +3950,7 @@
     var db = $("scnDelBtn"); if (db) db.addEventListener("click", deleteActiveScenario);
     var fb = $("scnFirstBtn"); if (fb) fb.addEventListener("click", function () { openScenarioSheet(true); });
     var dm = $("scnDemoBtn"); if (dm) dm.addEventListener("click", onScnDemo);
+    var de = $("scnDemoEditBtn"); if (de) de.addEventListener("click", onScnDemoEdit);
     var dc = $("scnDemoClearBtn"); if (dc) dc.addEventListener("click", function () { endScnDemo(); });
     var sv = $("scnSheetSave"); if (sv) sv.addEventListener("click", saveScenarioSheet);
     var cc = $("scnSheetCancel"); if (cc) cc.addEventListener("click", cancelScenarioSheet);
@@ -3946,7 +3982,8 @@
     isOpen: function () { var sh = $("scnSheet"); return !!(sh && !sh.hidden); },
     isDemo: function () { return demoPreview; },
     openDemo: onScnDemo,
-    endDemo: endScnDemo
+    endDemo: endScnDemo,
+    demoEdit: onScnDemoEdit
   };
 
   /* ---------- 초기화 ---------- */
