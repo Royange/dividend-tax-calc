@@ -595,6 +595,7 @@
   }
   .rb-box.rb-month .rb-tag { background: var(--good); color: var(--card); }
   .rb-title { font-size: 13px; font-weight: 800; color: var(--ink); }
+  .rb-tsub { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
   .rb-meta { margin-left: auto; font-size: 11px; font-weight: 700; color: var(--muted); text-align: right; word-break: keep-all; }
   .rb-line { font-size: 12.5px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
   .rb-line + .rb-line { margin-top: 3px; }
@@ -609,9 +610,10 @@
   }
   .rb-total { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
   .rb-fine { margin: 6px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .rb-tip { color: var(--accent-ink); font-weight: 700; font-size: 11.5px; }
   .res-assume { margin: 8px 0 10px; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 
-  /* v29: 리밸런싱 후 계좌별 총 비중 (A박스 아래 요약 블록 · 상세 카드 1줄) */
+  /* v29: 리밸런싱 후 계좌별 총 비중 (v43-6: 1·2 아래 요약 블록 · 상세 카드 1줄) */
   .rb-ratio { margin-top: 8px; padding: 11px 12px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
   .rb-ratio-head { display: flex; align-items: baseline; justify-content: space-between; gap: 2px 8px; flex-wrap: wrap; }
   .rb-ratio-title { font-size: 12.5px; font-weight: 800; color: var(--ink); word-break: keep-all; }
@@ -1031,7 +1033,25 @@
   <!-- v27: 절세계좌 보유분은 리밸런싱에서 제외 — 연동 + 절세계좌 보유분이 있을 때만 표시 -->
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
 
-  <!-- ⑤ 결과 -->
+  <!-- ④ 계좌별 실행 가이드 (v22 → v23: 올해(1년 차) / N년 누적 구분 · v43-6: 결과 카드보다 위로 — 이렇게 배분해 보세요 → 추천 최적 배분 결과 순서) -->
+  <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
+    <h2 class="card-title">
+      <span class="guide-title">✅ 이렇게 배분해 보세요</span>
+      <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
+    </h2>
+    <div class="seg g-view-seg" id="guideViewBtns" role="group" aria-label="가이드 기준 선택" hidden>
+      <button type="button" data-val="year1" class="active">올해(1년 차) 기준<small>기존 + 1년 차 적립</small></button>
+      <button type="button" data-val="cum">10년 누적 기준<small>기존 + 누적 적립 총액</small></button>
+    </div>
+    <div class="g-scope" id="guideScope" role="group" aria-label="올해와 누적 금액 요약" hidden>
+      <div class="g-scope-item" id="gScopeY1"><span class="k" id="gScopeY1K">올해(1년 차) 합계</span><span class="v" id="gScopeY1Val">—</span><span class="s" id="gScopeY1Sub">—</span></div>
+      <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 합계</span><span class="v" id="gScopeCumVal">—</span><span class="s" id="gScopeCumSub">—</span></div>
+    </div>
+    <div id="guideBody"></div>
+    <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
+  </section>
+
+  <!-- ⑤ 결과 — v43-6: '이렇게 배분해 보세요' 가이드 카드 아래로 이동 -->
   <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
     <h2 class="card-title">
       <span>추천 최적 배분 결과</span>
@@ -1082,24 +1102,6 @@
       <summary>계산 과정 자세히 보기 ▾</summary>
       <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
     </details>
-  </section>
-
-  <!-- ④ 계좌별 실행 가이드 (v22 → v23: 올해(1년 차) / N년 누적 구분 · v25: 결과·배치표보다 앞으로 이동) -->
-  <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
-    <h2 class="card-title">
-      <span class="guide-title">✅ 이렇게 배분해 보세요</span>
-      <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
-    </h2>
-    <div class="seg g-view-seg" id="guideViewBtns" role="group" aria-label="가이드 기준 선택" hidden>
-      <button type="button" data-val="year1" class="active">올해(1년 차) 기준<small>기존 + 1년 차 적립</small></button>
-      <button type="button" data-val="cum">10년 누적 기준<small>기존 + 누적 적립 총액</small></button>
-    </div>
-    <div class="g-scope" id="guideScope" role="group" aria-label="올해와 누적 금액 요약" hidden>
-      <div class="g-scope-item" id="gScopeY1"><span class="k" id="gScopeY1K">올해(1년 차) 합계</span><span class="v" id="gScopeY1Val">—</span><span class="s" id="gScopeY1Sub">—</span></div>
-      <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 합계</span><span class="v" id="gScopeCumVal">—</span><span class="s" id="gScopeCumSub">—</span></div>
-    </div>
-    <div id="guideBody"></div>
-    <p class="guide-note" id="guideNote">※ 특정 운용사·상품의 매수 권유가 아니라 과세 구조상 절세 순서 예시예요. 투자 판단과 책임은 본인에게 있습니다.</p>
   </section>
 
   <!-- ⑥ 계좌별 배치표 -->
@@ -2934,8 +2936,8 @@
     var subTxt = "리밸런싱 직후(기존 보유분 이동) 기준";
     if (mm > 0) subTxt += " · 월 적립 제외";
     var subCls = "rb-ratio-sub" + (mm > 0 && view === "cum" ? " emph" : "");
-    var note = "※ A. 기존 보유분 리밸런싱만 반영한 직후 금액이에요.";
-    if (mm > 0) note += view === "cum" ? " 지금 보시는 " + r.input.N + "년 누적 합계·월 적립(B)과는 별개예요." : " 월 적립(B)은 따로 계산돼요.";
+    var note = "※ 1. 기존 보유분 리밸런싱만 반영한 직후 금액이에요.";
+    if (mm > 0) note += view === "cum" ? " 지금 보시는 " + r.input.N + "년 누적 합계·2. 월 적립 플랜과는 별개예요." : " 2. 월 적립 플랜은 따로 계산돼요.";
     return '<div class="rb-ratio" id="rebalRatioBox" aria-label="리밸런싱 후 계좌별 총 비중">' +
       '<div class="rb-ratio-head"><span class="rb-ratio-title">📊 리밸런싱 후 계좌별 총 비중</span>' +
       '<span class="rb-ratio-total">총 <strong>' + manStr(R.grandTotal) + '만 원</strong> · 100.0%</span></div>' +
@@ -3050,11 +3052,11 @@
       return "<div class=\"rb-line rb-subline\">※ 절세계좌 보유분" + (bits.length ? " (" + bits.join(" · ") + ")" : "") + "은 매도·이동 대상에서 제외했어요.</div>";
     }
 
-    // ─ A. 기존 보유분 리밸런싱 (기존 {init}만 원 기준, 초기 투자금만) ─
+    // ─ 1. 기존 보유분 리밸런싱 (v43-6: A→1 · 기존 {init}만 원 기준, 초기 투자금만) ─
     var aHtml = "";
     if (tfActive && !(r.input.T > 0)) {
       // 보유 종목이 전부 절세계좌 — 리밸런싱할 일반계좌 금액 0원
-      aHtml += "<div class=\"rb-line\">리밸런싱할 <strong>일반계좌 보유분이 0원</strong>이에요. 보유 종목이 모두 절세계좌(" + (taxFreeBits(pfTaxFreeInfo).join(" · ") || "ISA·연금저축·IRP") + ")에 있어 그대로 두면 돼요." + (mm > 0 ? " 아래 <strong>B. 앞으로의 월 적립</strong>만 안내했어요." : " 월 적립을 넣으면 앞으로의 배분을 안내해요.") + "</div>";
+      aHtml += "<div class=\"rb-line\">리밸런싱할 <strong>일반계좌 보유분이 0원</strong>이에요. 보유 종목이 모두 절세계좌(" + (taxFreeBits(pfTaxFreeInfo).join(" · ") || "ISA·연금저축·IRP") + ")에 있어 그대로 두면 돼요." + (mm > 0 ? " 아래 <strong>2. 월 적립 플랜</strong>만 안내했어요." : " 월 적립을 넣으면 앞으로의 배분을 안내해요.") + "</div>";
     } else {
     if (tfActive) aHtml += taxFreeKeepLead();
     if (!state.subst && lastCanSubst) {
@@ -3113,16 +3115,18 @@
     if (tfActive) aHtml += taxFreeExcludedLine();
     }
 
+    // v43-6: 월 적립금이 있으면 — 매도로 한도를 다 채우기 전에 월 적립으로 먼저 채우는 방법도 한 줄 안내
+    if (mm > 0 && moveAmt > 0.5) {
+      aHtml += "<p class=\"rb-fine rb-tip\">💡 월 적립금으로 절세계좌 한도를 먼저 채우고, 나머지만 매도해 옮기는 것도 방법이에요.</p>";
+    }
+
     var html = "<div class=\"rb-plan\">" +
       "<div class=\"rb-h\">🧭 실전 리밸런싱 &amp; 월 적립 플랜</div>" +
       "<div class=\"rb-box rb-rebal\" id=\"rebalBox\">" +
-      "<div class=\"rb-head\"><span class=\"rb-tag\">A</span><strong class=\"rb-title\">기존 보유분 리밸런싱</strong><span class=\"rb-meta\">" + (tfActive ? "일반계좌 " : "기존 ") + fmtManNum(r.input.T) + "만 원 기준</span></div>" +
+      "<div class=\"rb-head\"><span class=\"rb-tag\">1</span><strong class=\"rb-title\">기존 보유분 리밸런싱 <small class=\"rb-tsub\">(옮기기)</small></strong><span class=\"rb-meta\">" + (tfActive ? "일반계좌 " : "기존 ") + fmtManNum(r.input.T) + "만 원 기준</span></div>" +
       aHtml + "</div>";
 
-    // ─ v29: A박스 바로 아래 '리밸런싱 후 계좌별 총 비중' 요약 블록 ─
-    html += buildRatioHtml(r, initR, mm, (mm > 0 && state.guideView === "cum") ? "cum" : "year1");
-
-    // ─ B. 앞으로의 월 적립 (새로 넣는 돈만, mm > 0일 때만) ─
+    // ─ v43-6: 2. 앞으로 월 적립 플랜 (새로 넣는 돈만, mm > 0일 때만) — 비중 박스보다 먼저 ─
     if (mm > 0) {
       var y1 = r.yearly[0];
       var y1Sums = acctSums(y1.monthlyAlloc);
@@ -3173,9 +3177,13 @@
       bHtml += "<div class=\"rb-line rb-total\">" + N + "년 누적 월 적립 <strong>" + fmtManNum(cumTotal) + "만 원</strong> <span class=\"g-arrow\">→</span> " + monthBits(cumSums, r.monthlyAlloc).join(" · ") + "</div>";
 
       html += "<div class=\"rb-box rb-month\" id=\"monthPlanBox\">" +
-        "<div class=\"rb-head\"><span class=\"rb-tag\">B</span><strong class=\"rb-title\">앞으로의 월 적립</strong><span class=\"rb-meta\">월 " + fmtManNum(mm * 10000) + "만 원 · 연 " + fmtManNum(y1Total) + "만 원</span></div>" +
+        "<div class=\"rb-head\"><span class=\"rb-tag\">2</span><strong class=\"rb-title\">앞으로 월 적립 플랜 <small class=\"rb-tsub\">(새로 넣는 돈)</small></strong><span class=\"rb-meta\">월 " + fmtManNum(mm * 10000) + "만 원 · 연 " + fmtManNum(y1Total) + "만 원</span></div>" +
         bHtml + "</div>";
     }
+
+    // ─ v43-6: '리밸런싱 후 계좌별 총 비중' 요약 블록 — 1·2 아래로 이동 ─
+    html += buildRatioHtml(r, initR, mm, (mm > 0 && state.guideView === "cum") ? "cum" : "year1");
+
     html += "</div>";
     return html;
   }
