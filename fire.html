@@ -1332,7 +1332,7 @@
     <div class="field">
       <div class="field-top">
         <label for="swrInput" id="swrFieldLabel">배당수익률</label>
-        <span class="field-val" id="swrLabel">4.0%</span>
+        <span class="field-val" id="swrLabel">4.00%</span>
       </div>
       <p class="hint" id="rateModeLine" style="margin:0 0 6px;">원금을 유지하고 매년 배당으로 생활비를 충당할 때 필요한 자산 = 연 생활비 ÷ 배당수익률 (예: 4% → ×25배, 세전 기준)이에요. 안전 인출률 기준은 매년 자산에서 꺼내 쓸 비율(연 생활비 ÷ 안전인출률)이에요.</p>
       <div class="seg" id="rateModeSeg" role="group" aria-label="인출률 기준">
@@ -1345,9 +1345,9 @@
       </div>
       <input id="swrRange" type="range" min="2" max="8" step="0.1" value="4" />
       <div class="chip-row" id="swrChips">
-        <button type="button" class="chip" data-val="3">3.0%</button>
-        <button type="button" class="chip" data-val="4">4.0%</button>
-        <button type="button" class="chip" data-val="5">5.0%</button>
+        <button type="button" class="chip" data-val="3">3.00%</button>
+        <button type="button" class="chip" data-val="4">4.00%</button>
+        <button type="button" class="chip" data-val="5">5.00%</button>
       </div>
       <details class="info-tip">
         <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
@@ -1724,8 +1724,8 @@
       var yieldMsg = "";
       if (pfLoaded.yieldRaw != null) {
         yieldMsg = (pfLoaded.yieldClamped !== pfLoaded.yieldRaw)
-          ? " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 1) + " → " + (pfLoaded.yieldRaw > 8 ? "상한 8.0%" : "하한 2.0%") + " 반영"
-          : " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 1) + " 반영";
+          ? " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 2) + " → " + (pfLoaded.yieldRaw > 8 ? "상한 8.00%" : "하한 2.00%") + " 반영"
+          : " · 평균 배당률 " + fmtPct(pfLoaded.yieldRaw, 2) + " 반영";
       } else if (pfLoaded.finIncome > 0) {
         yieldMsg = " · 연 금융소득(배당) " + fmtMan(pfLoaded.finIncome);
       }
@@ -1761,7 +1761,7 @@
     if (p.totalValue > 0 && p.totalBefore > 0) {
       var rawYieldPct = (p.totalBefore / p.totalValue) * 100;
       if (isFinite(rawYieldPct)) {
-        var roundedYield = round(rawYieldPct, 1);
+        var roundedYield = round(rawYieldPct, 2);
         var clampedYield = clamp(roundedYield, 2, 8);
         state.swrPct = clampedYield;
         state.rateMode = "yield";
@@ -2391,7 +2391,7 @@
     monthlyLabel.textContent = "월 " + fmtMan(st.monthly);
     retLabel.textContent = fmtPct(st.retPct, 1);
     livingLabel.textContent = "월 " + fmtMan(st.living);
-    swrLabel.textContent = fmtPct(st.swrPct, 1);
+    swrLabel.textContent = fmtPct(st.swrPct, 2);
     spouseLabel.textContent = fmtMan(st.spouseIncome);
     propertyLabel.textContent = fmtMan(st.propertyBase);
     pensionLabel.textContent = "월 " + fmtMan(st.pension);
@@ -2479,7 +2479,7 @@
     }
     fireNumberEl.textContent = fmtMan(fire / 10000);
 
-    var fireSub = (taxOn ? "세전 필요 배당 " : "연 필요 인출액 ") + fmtMan(res.annualNeed / 10000) + " ÷ " + (isYield ? "배당수익률 " : "인출률 ") + fmtPct(swrPct, 1);
+    var fireSub = (taxOn ? "세전 필요 배당 " : "연 필요 인출액 ") + fmtMan(res.annualNeed / 10000) + " ÷ " + (isYield ? "배당수익률 " : "인출률 ") + fmtPct(swrPct, 2);
     if (res.annualPension > 0) fireSub += " → 국민연금 반영 후 " + fmtMan(fire / 10000);
     if (taxOn) fireSub += " · 세후·건보 후 월 " + fmtWon(netAfterAllMonthly);
 
@@ -2492,7 +2492,7 @@
       if (fbShow) {
         var fbAgeBasis = reached ? mainProj.retireAge : MAX_AGE;
         var fbKindWord = taxOn ? "세전 필요 배당 " : "연 필요 인출액 ";
-        fbFull.innerHTML = "1) " + fbKindWord + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) +
+        fbFull.innerHTML = "1) " + fbKindWord + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 2) +
           " = 약 <span class=\"fb-num\">" + fmtMan(fbFullWon / 10000) + "</span>";
         fbPension.innerHTML = "2) 국민연금 반영 <span class=\"fb-num\">− " + fmtMan(fbDeduct / 10000) + "</span> (월 " +
           fmtMan(st.pension) + " · " + (fbAgeBasis < 65 ? Math.round(fbAgeBasis) + "세 기준 65세부터" : "65세부터") + " 현재가치)";
@@ -2638,7 +2638,7 @@
         (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
         " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
       steps += "<p><strong>" + (stepNo++) + ". 세후·건보 후 실수령 확인</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " − 배당소득세 " + fmtWon(taxTotal) + " − 건보료 " + fmtWon(nhis.annual) + " = <strong>" + fmtMan(netAfterAll / 10000) + "</strong> (월 " + fmtWon(netAfterAllMonthly) + ", 목표 월 " + fmtMan(st.living) + ")</p>";
-      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 2) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
       if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, res.annualNeed / (swrPct / 100) - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
       else steps += " = <strong>" + fmtMan(fire / 10000) + "</strong>";
     } else {
@@ -2646,7 +2646,7 @@
       steps += "<p><strong>" + (stepNo++) + ". 퇴직 후 지역 건보료 (2026년)</strong><br>" +
         (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
         " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
-      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 1) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 2) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
       if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, res.annualNeed / (swrPct / 100) - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
       else steps += " = <strong>" + fmtMan(fire / 10000) + "</strong>";
     }
@@ -3148,7 +3148,7 @@
   /* v43-3: 조건 1줄 요약 — 실제 state와 DEMO_STATE 모두 같은 포맷(하드코딩 없음) */
   function condSummaryText(st) {
     var d = sanitizeState(st);
-    return d.age + "세 → 은퇴 " + d.targetAge + "세 · 현재 순자산 " + fmtMan(d.assets) + " · 월 저축 " + fmtMan(d.monthly) + " · 생활비 월 " + fmtMan(d.living) + " · " + (d.rateMode === "yield" ? "배당수익률 " : "안전 인출률 ") + fmtPct(d.swrPct, 1) + " · 실질수익률 " + fmtPct(d.retPct, 1);
+    return d.age + "세 → 은퇴 " + d.targetAge + "세 · 투자 자산 " + fmtMan(d.assets) + " · 월 저축 " + fmtMan(d.monthly) + " · 생활비 월 " + fmtMan(d.living) + " · " + (d.rateMode === "yield" ? "배당수익률 " : "안전 인출률 ") + fmtPct(d.swrPct, 2) + " · 실질수익률 " + fmtPct(d.retPct, 1);
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
   /* v43-3: 일반 상태 — 적용 조건 요약 바 (포트폴리오 연동 / 플랜명 / 기본값 배지) */

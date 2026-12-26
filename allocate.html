@@ -618,6 +618,16 @@
   .rb-total { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
   .rb-fine { margin: 6px 0 0; font-size: 11px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
   .rb-tip { color: var(--accent-ink); font-weight: 700; font-size: 11.5px; }
+  /* v44-1: 1 → 2 단계 연결 화살표 — 선택지가 아니라 순서대로(1 다음에 2)라는 인식 */
+  .rb-step-link { display: flex; align-items: center; gap: 8px; margin: -2px 0; }
+  .rb-step-link::before, .rb-step-link::after { content: ""; flex: 1 1 0; height: 1px; background: var(--line); }
+  .rb-step-chip {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+    padding: 3px 10px 3px 7px; border: 1px solid var(--accent); border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent-ink);
+    font-size: 11px; font-weight: 800; line-height: 1; letter-spacing: 0.01em; white-space: nowrap;
+  }
+  .rb-step-chip svg { display: block; width: 11px; height: 13px; }
   .res-assume { margin: 8px 0 10px; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 
   /* v29: 리밸런싱 후 계좌별 총 비중 (v43-6: 1·2 아래 요약 블록 · 상세 카드 1줄) */
@@ -1309,15 +1319,15 @@
 
     <div class="field">
       <div class="field-top">
-        <label for="totalInput">총 투자금</label>
+        <label for="totalInput">투자 자산</label>
         <span class="field-val" id="totalLabel">1억 원</span>
       </div>
       <div class="input-row">
         <input id="totalInput" type="number" min="0" max="100000" step="100" value="10000" inputmode="numeric" />
         <span class="unit">만 원</span>
       </div>
-      <input id="totalRange" type="range" min="0" max="50000" step="100" value="10000" aria-label="총 투자금 슬라이더" />
-      <div class="chip-row" id="totalChips" role="group" aria-label="총 투자금 빠른 선택">
+      <input id="totalRange" type="range" min="0" max="50000" step="100" value="10000" aria-label="투자 자산 슬라이더" />
+      <div class="chip-row" id="totalChips" role="group" aria-label="투자 자산 빠른 선택">
         <button type="button" class="chip" data-val="1000">1,000만</button>
         <button type="button" class="chip" data-val="5000">5,000만</button>
         <button type="button" class="chip active" data-val="10000">1억</button>
@@ -1349,7 +1359,7 @@
       <div class="field">
         <div class="field-top">
           <label for="yieldInput">기대 배당수익률</label>
-          <span class="field-val" id="yieldLabel">4.0%</span>
+          <span class="field-val" id="yieldLabel">4.00%</span>
         </div>
         <div class="input-row">
           <input id="yieldInput" type="number" min="0.1" max="30" step="0.1" value="4.0" inputmode="decimal" />
@@ -1357,10 +1367,10 @@
         </div>
         <input id="yieldRange" type="range" min="0.1" max="15" step="0.1" value="4" aria-label="기대 배당수익률 슬라이더" />
         <div class="chip-row" id="yieldChips" role="group" aria-label="배당수익률 빠른 선택">
-          <button type="button" class="chip" data-val="3">3.0%</button>
-          <button type="button" class="chip active" data-val="4">4.0%</button>
-          <button type="button" class="chip" data-val="5">5.0%</button>
-          <button type="button" class="chip" data-val="7">7.0%</button>
+          <button type="button" class="chip" data-val="3">3.00%</button>
+          <button type="button" class="chip active" data-val="4">4.00%</button>
+          <button type="button" class="chip" data-val="5">5.00%</button>
+          <button type="button" class="chip" data-val="7">7.00%</button>
         </div>
       </div>
 
@@ -2321,7 +2331,7 @@
       var totalMan = Math.round(p.totalValue / 10000);
       if (totalMan > 0) {
         state.total = clamp(totalMan, 0, 100000);
-        parts.push("평가액 " + fmtMan(state.total * 10000));
+        parts.push("투자 자산 " + fmtMan(state.total * 10000));
       }
     }
     var yp = p.yieldPct > 0 ? p.yieldPct : (p.totalValue > 0 && p.totalBefore > 0 ? (p.totalBefore / p.totalValue) * 100 : 0);
@@ -2481,7 +2491,8 @@
     monthlyLabel.textContent = fmtMan(state.monthlyMan * 10000);
     syncNum(yieldInput, state.yieldPct); syncRange(yieldRange, state.yieldPct);
     var _yp = Number(state.yieldPct);
-    yieldLabel.textContent = (Math.abs(_yp * 10 - Math.round(_yp * 10)) > 1e-6 ? _yp.toFixed(2) : _yp.toFixed(1)) + "%";
+    /* v44-1: 배당수익률 표시는 세 탭 모두 소수 둘째 자리 고정 (3.77% · 3.80% · 3.50%) */
+    yieldLabel.textContent = _yp.toFixed(2) + "%";
     syncNum(yearsInput, state.years); syncRange(yearsRange, state.years);
     yearsLabel.textContent = state.years + "년";
 
@@ -3204,6 +3215,11 @@
       var cumTotal = mm * 12 * N * 10000;
       bHtml += "<div class=\"rb-line rb-total\">" + N + "년 누적 월 적립 <strong>" + fmtManNum(cumTotal) + "만 원</strong> <span class=\"g-arrow\">→</span> " + monthBits(cumSums, r.monthlyAlloc).join(" · ") + "</div>";
 
+      // v44-1: 1 → 2 사이 '↓ 그다음' 연결 화살표 — 선택지가 아니라 순서대로(1 다음에 2)라는 인식
+      html += "<div class=\"rb-step-link\" role=\"presentation\" aria-hidden=\"true\">" +
+        "<span class=\"rb-step-chip\"><svg viewBox=\"0 0 12 14\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 1.5v10.2M2 8.1l4 4 4-4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>그다음</span>" +
+        "</div>";
+
       html += "<div class=\"rb-box rb-month\" id=\"monthPlanBox\">" +
         "<div class=\"rb-head\"><span class=\"rb-tag\">2</span><strong class=\"rb-title\">앞으로 월 적립 플랜 <small class=\"rb-tsub\">(새로 넣는 돈)</small></strong><span class=\"rb-meta\">월 " + fmtManNum(mm * 10000) + "만 원 · 연 " + fmtManNum(y1Total) + "만 원</span></div>" +
         bHtml + "</div>";
@@ -3841,11 +3857,12 @@
     mix: { a: 40, b: 20, c: 20, d: 20 }, subst: true, pensionMode: "credit", guideView: "year1"
   };
 
-  function demoPct(v) { var n = Number(v) || 0; return (Math.abs(n * 10 - Math.round(n * 10)) > 1e-6 ? n.toFixed(2) : n.toFixed(1)) + "%"; }
+  /* v44-1: 배당수익률 표시는 세 탭 모두 소수 둘째 자리 고정 */
+  function demoPct(v) { return (Number(v) || 0).toFixed(2) + "%"; }
   /* v43-3: 조건 1줄 요약 — 실제 state와 DEMO_STATE 모두 같은 포맷(하드코딩 없음) */
   function condSummaryText(st) {
     var d = sanitizeState(st);
-    return "투자금 " + fmtMan(d.total * 10000) + " · 월 적립 " + fmtMan(d.monthlyMan * 10000) + " · 배당수익률 " + demoPct(d.yieldPct) + " · " + (d.salary > 0 ? "연봉 " + fmtMan(d.salary * 10000) : "연봉 0원(무소득)") + " · 기간 " + d.years + "년";
+    return "투자 자산 " + fmtMan(d.total * 10000) + " · 월 적립 " + fmtMan(d.monthlyMan * 10000) + " · 배당수익률 " + demoPct(d.yieldPct) + " · " + (d.salary > 0 ? "연봉 " + fmtMan(d.salary * 10000) : "연봉 0원(무소득)") + " · 기간 " + d.years + "년";
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
   /* v43-3: 일반 상태 — 적용 조건 요약 바 (포트폴리오 연동 / 플랜명 / 기본값 배지) */
