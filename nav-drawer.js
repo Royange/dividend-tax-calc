@@ -4,6 +4,7 @@
  *   v42: 계좌 배분·목표 월배당·파이어 앱형 개편(시나리오 칩 바 + 바텀시트 입력 · 첫 화면 결과 직행)
  *   v41: 용어 개편(배당 기록 · 월별 배당) · 더보기 시트 하단 버전 표시 · 금액 가리기(👁/🙈) · 맨 위로 버튼(탭 바 위)
  *   v43-7: 금액 가리기 버튼에 한글 라벨 — 보이는 상태 '👁 금액' / 가린 상태 '🙈(감은 눈) 보기' 알약 버튼
+ *   v43-9: 금액 가리기는 환율 표기(헤더 'USD 1,450원' · 본문 '환율 1,450원' · '기본값 1,350원' · '실패 시 1,350원')를 가리지 않는다
  *   v39: 플로팅 라운드 하단 5탭 바(흰 카드·라운드 31px)·얇은 상단 헤더(홈 '로냥랩' + 우측 USD 환율·v39 메타)·
  *        Pretendard Variable 폰트·활성 홈 아이콘(채움) 적용
  * ------------------------------------------------------------
@@ -713,6 +714,9 @@
   var AMT_RE = /(?:\d[\d,]*(?:\.\d+)?\s*억(?:\s*\d[\d,]*(?:\.\d+)?\s*만)?(?:\s*원)?)|(?:\d[\d,]*(?:\.\d+)?\s*만(?!\s*문턱)(?:\s*원)?)|(?:\d[\d,]*(?:\.\d+)?\s*원)|(?:\$\s?\d[\d,]*(?:\.\d+)?)|(?:\d[\d,]*(?:\.\d+)?\s*(?:달러|USD))/g;
   var BARE_NUM_RE = /^(\s*[+\-]?)(\d[\d,]*(?:\.\d+)?)(\s*)$/;
   var UNIT_RE = /^\s*(원|만\s*원|만원|\$|달러|USD)\s*$/;
+  /* v43-9: 환율 표기는 금액 가리기에서 제외 — '환율 1,450원' · 'USD 1,450원' · '환율(실패 시 1,350원)' · '기본값 1,350원' · '실패하면 1,350원' */
+  var FX_KEEP_RE = /(?:환율|USD)\s*[:：]?\s*(?:[\(（][^0-9()（）\n]{0,14}[\)）]?\s*)?\d[\d,]*(?:\.\d+)?\s*(?:원|달러)?|(?:기본값|실패\s*시|실패하면)\s*\d[\d,]*(?:\.\d+)?\s*원/g;
+  var FX_PREV_RE = /(?:환율|USD)\s*[:：]?\s*$/;
 
   function readHide() { try { return localStorage.getItem(HIDE_KEY) === "1"; } catch (e) { return false; } }
   function writeHide(on) { try { localStorage.setItem(HIDE_KEY, on ? "1" : "0"); } catch (e) {} }
@@ -739,7 +743,13 @@
     return false;
   }
   function maskAmountString(str) {
-    return str.replace(AMT_RE, function (m) {
+    /* v43-9: 환율 표기 구간은 토큰으로 잠시 빼 두었다가 그대로 되돌린다 */
+    var keep = [];
+    var rest = str.replace(FX_KEEP_RE, function (m) {
+      keep.push(m);
+      return "\u0001" + (keep.length - 1) + "\u0002";
+    });
+    var masked = rest.replace(AMT_RE, function (m) {
       var t = m.replace(/\s+/g, " ").trim();
       if (t.charAt(0) === "$") return "$••••••";
       if (/달러|USD/.test(t)) return "••••••달러";
@@ -748,16 +758,31 @@
       if (/억$/.test(t)) return "••••억";
       return "••••••원";
     });
+    return masked.replace(/\u0001(\d+)\u0002/g, function (_, i) { return keep[+i]; });
+  }
+  function prevTextContext(node) {
+    /* 바로 앞 텍스트 노드(최대 3단계 위 형제) — '환율 ' 뒤에 숫자만 따로 그려진 경우를 잡기 위함 */
+    var cur = node;
+    for (var i = 0; i < 3 && cur; i++) {
+      var prev = cur.previousSibling;
+      while (prev && prev.nodeType !== 3) prev = prev.previousSibling;
+      if (prev && /\S/.test(prev.nodeValue || "")) return String(prev.nodeValue).replace(/\s+/g, " ").slice(-24);
+      cur = cur.parentElement;
+    }
+    return "";
   }
   function maskTextValue(node) {
     var cur = node.nodeValue;
     if (!cur || cur.indexOf("\u2022") !== -1) return null;
     if (!/\d/.test(cur)) return null;
     var out = null;
+    var pref = prevTextContext(node);
     var m = BARE_NUM_RE.exec(cur);
     if (m && hasUnitSibling(node)) {
+      if (FX_PREV_RE.test(pref)) return null;   // v43-9: '환율 ' + 숫자 + '원' 분리 표기
       out = m[1] + "••••••" + m[3];
     } else {
+      if (FX_PREV_RE.test(pref)) return null;
       out = maskAmountString(cur);
     }
     return (out !== cur) ? out : null;
