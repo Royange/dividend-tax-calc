@@ -988,6 +988,7 @@
   try { var _calMq = Number(new URLSearchParams(location.search || "").get("month")); if (isFinite(_calMq) && _calMq >= 1 && _calMq <= 12) calWantMonth = Math.round(_calMq) - 1; } catch (e) {}
   var calDeepLinkPending = !!(calWantHash || calWantMonth >= 0);
   var calDeepLinkUserScrolled = false;
+  var calMonthScrollGuard = false; /* v43-8: ?month=N 카드 스크롤이 안착할 때까지 사용자 스크롤 판정 유지 */
 
   /* ================================================================
    * 공통 유틸
@@ -2302,6 +2303,65 @@
     if (calDeepLinkPending) applyDeepLink();
   }
 
+  /* v43-8: ?month=N 딥링크 — 차트 카드가 아니라 그 달(N월) 카드가
+   * 상단 sticky 헤더+서브탭(~102px)과 하단 플로팅 5탭 바(~72px) 사이 안전 영역 한가운데 오도록 스크롤 */
+  function findMonthCard(idx) {
+    if (!els.monthGrid) return null;
+    var cards = els.monthGrid.querySelectorAll(".month-card");
+    for (var i = 0; i < cards.length; i++) {
+      if (Number(cards[i].getAttribute("data-month")) === idx) return cards[i];
+    }
+    return null;
+  }
+  function monthScrollSafeBand() {
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var sub = document.querySelector(".rl-subtabs");
+    var topBar = sub || document.querySelector(".rl-top");
+    var safeTop = topBar ? topBar.getBoundingClientRect().bottom : 0;
+    safeTop += 10;
+    var tab = document.querySelector(".rl-tabbar");
+    var safeBottom = tab ? tab.getBoundingClientRect().top : (vh - 12);
+    safeBottom -= 10;
+    if (safeBottom - safeTop < 80) { safeTop = 0; safeBottom = vh; }
+    return { top: safeTop, bottom: safeBottom, vh: vh };
+  }
+  function scrollToMonthCard(idx, smooth) {
+    var card = findMonthCard(idx);
+    if (!card) return false;
+    var band = monthScrollSafeBand();
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var r = card.getBoundingClientRect();
+    var absTop = r.top + y;
+    var bandH = band.bottom - band.top;
+    var target = (r.height >= bandH) ? (absTop - band.top) : (absTop - band.top - (bandH - r.height) / 2);
+    var doc = document.documentElement;
+    var maxY = Math.max(0, Math.max(doc.scrollHeight, document.body.scrollHeight) - band.vh);
+    target = Math.max(0, Math.min(maxY, Math.round(target)));
+    try { window.scrollTo({ top: target, left: 0, behavior: smooth ? "smooth" : "auto" }); }
+    catch (e) { window.scrollTo(0, target); }
+    return true;
+  }
+  function monthCardInBand(idx) {
+    var card = findMonthCard(idx);
+    if (!card) return true;
+    var band = monthScrollSafeBand();
+    var r = card.getBoundingClientRect();
+    return r.top >= band.top - 1 && r.bottom <= band.bottom + 1;
+  }
+  function settleMonthCardScroll(idx) {
+    /* 스무스 스크롤 뒤에도 레이아웃이 밀려 카드가 안전 영역 밖이면 한 번 더 맞춘다 */
+    calMonthScrollGuard = true;
+    var tries = 0;
+    function tick() {
+      if (calDeepLinkUserScrolled) { calMonthScrollGuard = false; return; }
+      tries++;
+      if (!monthCardInBand(idx)) scrollToMonthCard(idx, false);
+      if (tries < 4) setTimeout(tick, 260);
+      else calMonthScrollGuard = false;
+    }
+    setTimeout(tick, 320);
+  }
+
   /* v42-1: 해시(#upNext)·월(?month=N) 딥링크 — 접힌 <details>는 펼치고, 렌더/비동기 로딩이 끝난 뒤에도 그 섹션으로 스크롤 */
   function applyDeepLink() {
     if (!calDeepLinkPending) return;
@@ -2324,11 +2384,19 @@
         try { positionTip(calWantMonth); } catch (e) {}
       }
     }
-    if (target && !calDeepLinkUserScrolled) {
+    if (calWantMonth >= 0 && !calWantHash) {
+      /* v43-8: 차트 카드 대신 그 달 카드를 안전 영역 안에 통째로 보이게 스크롤 */
+      if (!calDeepLinkUserScrolled && !scrollToMonthCard(calWantMonth, true)) {
+        if (target) { try { target.scrollIntoView({ block: "start" }); } catch (e) { try { target.scrollIntoView(); } catch (e2) {} } }
+      }
+    } else if (target && !calDeepLinkUserScrolled) {
       try { target.scrollIntoView({ block: "start" }); } catch (e) { try { target.scrollIntoView(); } catch (e2) {} }
     }
     var loading = (currentModel && currentModel.loading) ? currentModel.loading.length : 0;
-    if (!loading) calDeepLinkPending = false;
+    if (!loading) {
+      calDeepLinkPending = false;
+      if (calWantMonth >= 0 && !calWantHash) settleMonthCardScroll(calWantMonth);
+    }
   }
 
   /* ================================================================
@@ -3101,7 +3169,7 @@
     window.addEventListener("resize", scheduleResize);
     window.addEventListener("scroll", scheduleAcPosition, true);
     /* v42-1: 딥링크 스크롤 뒤 사용자가 직접 움직이면 더 이상 끌어오지 않음 */
-    var markUserScrolled = function () { if (calDeepLinkPending) calDeepLinkUserScrolled = true; };
+    var markUserScrolled = function () { if (calDeepLinkPending || calMonthScrollGuard) calDeepLinkUserScrolled = true; };
     window.addEventListener("wheel", markUserScrolled, { passive: true });
     window.addEventListener("touchmove", markUserScrolled, { passive: true });
     window.addEventListener("keydown", function (ev) {
