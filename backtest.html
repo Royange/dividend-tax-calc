@@ -1787,14 +1787,15 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       // v38: 포트폴리오를 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음 (v33 가드)
       if (p.autoSeed === true) return null;
       var list = [];
-      var seen = {};
+      var bySym = {};
       for (var i = 0; i < p.items.length; i++) {
         var it = p.items[i] || {};
         var sym = String(it.symbol || "").trim().toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
-        if (!sym || seen[sym]) continue;
-        seen[sym] = true;
+        if (!sym) continue;
         var w = Number(it.weight);
-        list.push({ symbol: sym, weight: (isFinite(w) && w > 0) ? w : 0 });
+        /* v44-9: 같은 종목이 여러 계좌에 나뉘어 있으면 비중을 합산해 한 줄로 백테스트 */
+        if (!bySym[sym]) { bySym[sym] = { symbol: sym, weight: 0 }; list.push(bySym[sym]); }
+        if (isFinite(w) && w > 0) bySym[sym].weight += w;
       }
       if (!list.length) return null;
       // 최대 5종목: 비중(평가액 기준)이 큰 순서로

@@ -1677,7 +1677,8 @@
     var out = {};
     if (pf && pf.items) {
       for (var i = 0; i < pf.items.length; i++) {
-        if (pf.items[i].shares > 0) out[pf.items[i].symbol] = pf.items[i].shares;
+        /* v44-9: 같은 종목이 일반·ISA·연금 계좌에 나뉘어 있으면 주수를 모두 합산 */
+        if (pf.items[i].shares > 0) out[pf.items[i].symbol] = (out[pf.items[i].symbol] || 0) + pf.items[i].shares;
       }
     }
     return out;
@@ -1759,8 +1760,12 @@
     if (visitState.first) { if (els.weekSec) els.weekSec.hidden = true; return; }
     var pf = L.readPortfolio();
     var held = [];
+    var heldSeen = {};
     if (pf && pf.items.length) {
-      for (var i = 0; i < pf.items.length; i++) if (pf.items[i].shares > 0) held.push(pf.items[i].symbol);
+      for (var i = 0; i < pf.items.length; i++) {
+        var hsym = pf.items[i].symbol;
+        if (pf.items[i].shares > 0 && !heldSeen[hsym]) { heldSeen[hsym] = true; held.push(hsym); }
+      }
     }
     var source = held.length ? "holdings" : "popular";
     var symbols = held.length ? held.slice(0, 50) : L.POPULAR.slice(0, 6).map(function (p) { return p.symbol; });

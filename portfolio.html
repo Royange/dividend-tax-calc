@@ -1135,6 +1135,10 @@
   .pf39-ocr-badge { flex: none; padding: 3px 7px; border-radius: 999px; background: #f9e3c9; color: #8a4423; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   .pf39-ocr-badge.ok { background: var(--v-soft, #f6efe4); color: var(--v-muted, #7a6b5d); }
   .pf39-ocr-exists { flex: none; font-size: 10.5px; font-weight: 800; color: var(--v-accent-ink, #8a4423); white-space: nowrap; }
+  .pf39-ocr-acct { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .pf39-ocr-acct button { min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); color: var(--v-muted, #7a6b5d); font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+  .pf39-ocr-acct button[aria-pressed="true"] { background: var(--v-ink, #2a2119); border-color: var(--v-ink, #2a2119); color: var(--v-bg, #fbf7f0); }
+  .pf39-ocr-acct button:active { transform: scale(.98); }
   .pf39-ocr-fields { display: grid; grid-template-columns: 0.68fr 1.42fr 0.85fr; gap: 6px; margin-top: 6px; }
   .pf39-ocr-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; font-weight: 800; color: var(--v-muted, #7a6b5d); }
   .pf39-ocr-fields input {
@@ -1885,6 +1889,10 @@
     var s = String(raw == null ? "" : raw).trim().toLowerCase();
     return (s === "isa" || s === "pension" || s === "irp") ? s : "general";
   }
+  /* v44-9: 중복 판별 키 — 같은 종목이라도 계좌가 다르면 별도 보유 행으로 본다 */
+  function itemKey(sym, acct) {
+    return String(sym == null ? "" : sym).trim().toUpperCase() + "|" + acctOf(acct);
+  }
   var IS_DEMO = !/^https?:\/\//i.test(String(WORKER_BASE_URL || ""));
 
   /* ================================================================
@@ -1985,7 +1993,7 @@
         var it = normalizeItem(p.items[i]);
         if (!it.symbol) continue;
         var dup = false;
-        for (var j = 0; j < items.length; j++) if (items[j].symbol === it.symbol) dup = true;
+        for (var j = 0; j < items.length; j++) if (itemKey(items[j].symbol, items[j].acct) === itemKey(it.symbol, it.acct)) dup = true;
         if (dup) continue;
         items.push(it);
       }
@@ -2005,7 +2013,7 @@
     } catch (e) { return null; }
   }
 
-  var weightsBySym = {};
+  var weightsByItem = {}; // v44-9: 행 인덱스 기준 (같은 종목이 여러 계좌에 있어도 덮어쓰지 않음)
   // v38: 보유 비중 색상 팔레트 (도넛·리스트·종목 비중 배지 공통 · 웜톤)
   var WEIGHT_COLORS = ["#9b4f2b", "#c86d3b", "#e09f6d", "#5f8575", "#4a7c9b", "#d4a84f"];
   var WEIGHT_OTHER = "#b8afa5";
@@ -2068,12 +2076,9 @@
   /* v31: 시세·배당을 아직 못 불러왔을 때(로딩·실패) 직전 저장 집계를 유지할지 — 종목·수량·계좌 구성이 같을 때만 */
   function sameItemSet(a, b) {
     if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
-    for (var i = 0; i < a.length; i++) {
-      var x = a[i] || {}, y = b[i] || {};
-      if (String(x.symbol || "").toUpperCase() !== String(y.symbol || "").toUpperCase()) return false;
-      if (Math.floor(Number(x.shares) || 0) !== Math.floor(Number(y.shares) || 0)) return false;
-      if (acctOf(x.acct) !== acctOf(y.acct)) return false;
-    }
+    function sig(x) { x = x || {}; return itemKey(x.symbol, x.acct) + "|" + Math.floor(Number(x.shares) || 0); }
+    var sa = a.map(sig).sort(), sb = b.map(sig).sort();
+    for (var i = 0; i < sa.length; i++) if (sa[i] !== sb[i]) return false;
     return true;
   }
   function buildPayload() {
@@ -2090,7 +2095,7 @@
       };
       var apv = Number(h.avgPrice);
       if (isFinite(apv) && apv > 0) item.avgPrice = Math.round(apv * 10000) / 10000;
-      var w = weightsBySym[sym];
+      var w = weightsByItem[i];
       if (isFinite(w) && w > 0) item.weight = Math.round(w * 100) / 100;
       items.push(item);
     }
@@ -2746,11 +2751,11 @@
       } else if (!SYMBOL_PATTERN.test(sym)) {
         r.status = "error";
         r.message = "티커 형식이 올바르지 않아요 (영문·숫자·점, 예: SCHD · 005930.KS)";
-      } else if (seen[sym]) {
+      } else if (seen[itemKey(sym, h.acct)]) {
         r.status = "error";
-        r.message = "이미 추가된 종목이에요 (중복 종목은 계산에서 제외)";
+        r.message = "같은 계좌에 이미 추가된 종목이에요 (중복 종목은 계산에서 제외)";
       } else {
-        seen[sym] = true;
+        seen[itemKey(sym, h.acct)] = true;
         var d = dataCache[sym];
         if (!d || d.status === "loading") {
           r.status = "loading";
@@ -2781,7 +2786,7 @@
       count: 0, symbols: [],
       yieldPct: 0, monthlyAfter: 0, monthlyBefore: 0, limitPct: 0
     };
-    weightsBySym = {};
+    weightsByItem = {};
 
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
@@ -2829,7 +2834,7 @@
       t.weight = model.totalValue > 0 ? (t.valueKrw / model.totalValue) * 100 : 0;
       t.weightAdj = 0;
       t.color = WEIGHT_OTHER;
-      weightsBySym[t.sym] = t.weight;
+      weightsByItem[t.idx] = t.weight;
       if (state.items[t.idx] && t.name && state.items[t.idx].name !== t.name) {
         state.items[t.idx].name = t.name;
       }
@@ -2853,7 +2858,7 @@
         wtList[ti].color = weightColorOf(ti);
         /* v41: 리스트 왼쪽 모노그램 원 색 = 스택 비중 바·도넛 조각 색 (단일 팔레트) */
         wtList[ti].monoColor = wtList[ti].color;
-        weightsBySym[wtList[ti].sym] = wtList[ti].weightAdj;
+        weightsByItem[wtList[ti].idx] = wtList[ti].weightAdj;
       }
     }
     model.weightOrder = wtList;
@@ -2873,8 +2878,8 @@
    * 행 상태 · 통계 갱신
    * ================================================================ */
   function updateRowUI(rows, model) {
-    var tBySym = {};
-    for (var m = 0; m < model.tickers.length; m++) tBySym[model.tickers[m].sym] = model.tickers[m];
+    var tByIdx = {};
+    for (var m = 0; m < model.tickers.length; m++) tByIdx[model.tickers[m].idx] = model.tickers[m];
 
     for (var i = 0; i < rows.length && i < rowEls.length; i++) {
       var r = rows[i];
@@ -2907,7 +2912,7 @@
       }
 
       // 평가액 · 연 배당 · 비중
-      var t = tBySym[r.sym];
+      var t = tByIdx[r.idx];
       if (r.status === "ok" && t) {
         el.valueEl.textContent = fmtWon(t.valueKrw);
         el.annualEl.textContent = fmtWon(t.annualAfter);
@@ -3414,7 +3419,7 @@
       var it = normalizeItem(srcItems[i]);
       if (!it.symbol) continue;
       var dup = false;
-      for (var j = 0; j < items.length; j++) if (items[j].symbol === it.symbol) dup = true;
+      for (var j = 0; j < items.length; j++) if (itemKey(items[j].symbol, items[j].acct) === itemKey(it.symbol, it.acct)) dup = true;
       if (dup) continue;
       items.push(it);
     }
@@ -3452,10 +3457,11 @@
         if (!SYMBOL_PATTERN.test(sym)) continue;
         var qty = Number(h.qty);
         if (!isFinite(qty) || qty < 0) qty = 0;
+        var acct = acctOf(h.acct);
         var dup = false;
-        for (var j = 0; j < items.length; j++) if (items[j].symbol === sym) dup = true;
+        for (var j = 0; j < items.length; j++) if (itemKey(items[j].symbol, items[j].acct) === itemKey(sym, acct)) dup = true;
         if (dup) continue;
-        items.push({ symbol: sym, name: "", shares: Math.min(Math.floor(qty), 99999999), weight: null, acct: "general" });
+        items.push({ symbol: sym, name: "", shares: Math.min(Math.floor(qty), 99999999), weight: null, acct: acct });
       }
       return items.length ? items : null;
     } catch (e) { return null; }
@@ -4328,8 +4334,9 @@
   function addOrMergeHolding(it) {
     var sym = String(it.symbol || "").toUpperCase();
     if (!SYMBOL_PATTERN.test(sym)) return { ok: false, message: "티커 형식이 올바르지 않아요." };
+    var acctKey = acctOf(it.acct);
     var existing = null;
-    for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === sym) { existing = state.items[i]; break; }
+    for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === sym && acctOf(state.items[i].acct) === acctKey) { existing = state.items[i]; break; }
     var addSh = Math.max(1, Math.floor(Number(it.shares) || 0));
     var newAvg = Number(it.avgPrice) > 0 ? Number(it.avgPrice) : 0;
     if (existing) {
@@ -4342,7 +4349,7 @@
       saveState();
       renderRows();
       refreshNow();
-      return { ok: true, merged: true, message: sym + " 기존 종목에 " + addSh.toLocaleString("ko-KR") + "주를 합쳤어요" };
+      return { ok: true, merged: true, message: sym + " " + acctLabelOf(acctKey) + " 계좌 기존 종목에 " + addSh.toLocaleString("ko-KR") + "주를 합쳤어요" };
     }
     if (state.items.length >= MAX_ROWS) return { ok: false, message: "최대 " + MAX_ROWS + "종목까지 넣을 수 있어요." };
     state.items.push({
@@ -4519,9 +4526,14 @@
         return;
       }
       var html = "<ul>";
+      /* v44-9: 미리보기의 추가/합산 판정도 (종목·계좌) 기준 — 같은 파일 안의 앞 줄(같은 계좌)도 합산으로 표시 */
+      var previewSeen = {};
+      for (var pk = 0; pk < state.items.length; pk++) previewSeen[itemKey(state.items[pk].symbol, state.items[pk].acct)] = true;
       for (var i = 0; i < csvParsed.length && i < 12; i++) {
-        var it = csvParsed[i], exists = false;
-        for (var k = 0; k < state.items.length; k++) if (String(state.items[k].symbol || "").toUpperCase() === it.symbol) exists = true;
+        var it = csvParsed[i];
+        var pKey = itemKey(it.symbol, it.acct);
+        var exists = !!previewSeen[pKey];
+        previewSeen[pKey] = true;
         html += '<li><b>' + esc(it.symbol) + '</b><span>' + esc(it.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(it.acct) + (it.avgPrice ? " · 평단 " + it.avgPrice.toLocaleString("ko-KR") : "")) + '</span><em>' + (exists ? "기존에 합산" : "추가") + '</em></li>';
       }
       html += "</ul>";
@@ -4634,9 +4646,11 @@
     if (!/^[0-9]+(\.[0-9]+)?$/.test(t)) return NaN;
     return Number(t);
   }
-  function ocrRowExists(sym) {
+  /* v44-9: 같은 종목이라도 계좌가 다르면 '기존에 합산'이 아니라 '추가'로 본다 */
+  function ocrRowExists(sym, acct) {
     var up = String(sym || "").toUpperCase();
-    for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === up) return true;
+    var a = acctOf(acct);
+    for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === up && acctOf(state.items[i].acct) === a) return true;
     return false;
   }
 
@@ -4760,7 +4774,7 @@
         symbol: best.t.symbol, shares: qty ? qty.q.value : 0,
         value: cw.money.value, valueText: cw.word.text, qtyText: qty ? qty.word.text : "",
         valueHasUsd: cw.money.hasUsd, conf: Math.round(minConf), lowConf: reasons.length > 0, reasons: reasons,
-        checked: true, avg: null
+        checked: true, avg: null, acct: "general"
       });
     }
     var usd = 0, krw = 0;
@@ -4798,7 +4812,14 @@
       var r = ocrState.rows[i];
       var symUp = String(r.symbol || "").toUpperCase();
       var rs = resolveSymbolInput(symUp);
-      var exists = rs && rs.symbol ? ocrRowExists(rs.symbol) : false;
+      var rowAcct = acctOf(r.acct);
+      var exists = rs && rs.symbol ? ocrRowExists(rs.symbol, rowAcct) : false;
+      var acctHtml = '<div class="pf39-ocr-acct" role="group" aria-label="계좌 선택">';
+      for (var ai = 0; ai < ACCT_OPTS.length; ai++) {
+        var ao = ACCT_OPTS[ai];
+        acctHtml += '<button type="button" data-ocr-acct="' + i + '" data-acct="' + ao.key + '" aria-pressed="' + (rowAcct === ao.key ? "true" : "false") + '">' + ao.label + '</button>';
+      }
+      acctHtml += '</div>';
       html += '<div class="pf39-ocr-row' + (r.lowConf ? " warn" : "") + '" data-idx="' + i + '">' +
         '<label class="pf39-ocr-chk"><input type="checkbox" data-ocr-chk="' + i + '" aria-label="' + esc(symUp) + ' 선택"' + (r.checked ? " checked" : "") + ' /></label>' +
         '<div class="pf39-ocr-body">' +
@@ -4807,6 +4828,7 @@
             (r.lowConf ? '<span class="pf39-ocr-badge">확인 필요</span>' : '<span class="pf39-ocr-badge ok">인식됨</span>') +
             (exists ? '<span class="pf39-ocr-exists">기존에 합산</span>' : '') +
           '</div>' +
+          acctHtml +
           '<div class="pf39-ocr-fields">' +
             '<label>수량 (주)<input type="number" inputmode="numeric" min="1" step="1" data-ocr-qty="' + i + '" value="' + (r.shares > 0 ? r.shares : "") + '" /></label>' +
             '<label>평가금 (' + (ccy === "USD" ? "$" : "원") + ')<input type="text" inputmode="decimal" data-ocr-val="' + i + '" value="' + esc(fmtOcrValue(r.value, ccy)) + '" /></label>' +
@@ -4919,7 +4941,7 @@
       var shares = Math.floor(Number(r.shares) || 0);
       if (!rs || !rs.symbol || !SYMBOL_PATTERN.test(rs.symbol) || !(shares > 0)) { bad++; continue; }
       var avg = Number(r.avg);
-      picked.push({ symbol: rs.symbol, name: rs.name || catalogNameOf(rs.symbol) || "", shares: shares, avgPrice: (isFinite(avg) && avg > 0 ? Math.round(avg * 10000) / 10000 : null), acct: "general" });
+      picked.push({ symbol: rs.symbol, name: rs.name || catalogNameOf(rs.symbol) || "", shares: shares, avgPrice: (isFinite(avg) && avg > 0 ? Math.round(avg * 10000) / 10000 : null), acct: acctOf(r.acct) });
     }
     if (!picked.length) {
       setOcrStatus("err", "선택한 종목의 티커와 수량을 확인해 주세요. (수량은 1주 이상이어야 해요)");
@@ -5095,6 +5117,17 @@
         if (row) { var a = Number(String(t.value || "").replace(/[^0-9.]/g, "")); row.avg = isFinite(a) && a > 0 ? a : null; }
       }
     });
+    if (els.capturePreview) els.capturePreview.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-ocr-acct]") : null;
+      if (!b) return;
+      var ai = Number(b.getAttribute("data-ocr-acct"));
+      var arow = ocrState.rows[ai];
+      if (!arow) return;
+      var nextAcct = acctOf(b.getAttribute("data-acct"));
+      if (acctOf(arow.acct) === nextAcct) return;
+      arow.acct = nextAcct;
+      renderOcrPreview();
+    });
     if (els.capturePreview) els.capturePreview.addEventListener("change", function (ev) {
       var t = ev.target;
       if (!t || !t.getAttribute) return;
@@ -5117,7 +5150,7 @@
             var oldEx = lineEl.querySelector(".pf39-ocr-exists");
             if (oldEx && oldEx.parentNode) oldEx.parentNode.removeChild(oldEx);
             var rr = resolveSymbolInput(row.symbol);
-            if (rr && rr.symbol && ocrRowExists(rr.symbol)) {
+            if (rr && rr.symbol && ocrRowExists(rr.symbol, row.acct)) {
               var sp = document.createElement("span");
               sp.className = "pf39-ocr-exists";
               sp.textContent = "기존에 합산";

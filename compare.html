@@ -946,15 +946,16 @@
       // v38: 포트폴리오를 열기만 해도 저장되던 기본 예시(autoSeed)는 내 포트폴리오로 세지 않음 (v33 가드)
       if (p.autoSeed === true) return null;
       var list = [];
-      var seen = {};
+      var bySym = {};
       for (var i = 0; i < p.items.length; i++) {
         var it = p.items[i] || {};
         var sym = String(it.symbol || "").trim().toUpperCase().slice(0, 15);
-        if (!SYMBOL_PATTERN.test(sym) || seen[sym]) continue;
-        seen[sym] = true;
+        if (!SYMBOL_PATTERN.test(sym)) continue;
         var w = Number(it.weight);
         if (!isFinite(w) || w < 0) w = 0;
-        list.push({ symbol: sym, weight: w, order: i });
+        /* v44-9: 같은 종목이 여러 계좌에 나뉘어 있으면 비중을 합산해 한 번만 비교 */
+        if (!bySym[sym]) { bySym[sym] = { symbol: sym, weight: 0, order: i }; list.push(bySym[sym]); }
+        bySym[sym].weight += w;
       }
       if (!list.length) return null;
       list.sort(function (a, b) { return (b.weight - a.weight) || (a.order - b.order); });

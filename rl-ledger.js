@@ -813,11 +813,14 @@
     for (var i = 0; i < p.items.length && items.length < 50; i++) {
       var it = p.items[i] || {};
       var sym = String(it.symbol || "").trim().toUpperCase().slice(0, 15);
-      if (!/^[A-Z0-9.\-^]{1,15}$/.test(sym) || seen[sym]) continue;
-      seen[sym] = true;
+      /* v44-9: 같은 종목이라도 계좌가 다르면 별도 보유 행 — (종목·계좌) 기준으로만 중복 제거 */
+      var acctKey = acctOf(it.acct);
+      var key = sym + "|" + acctKey;
+      if (!/^[A-Z0-9.\-^]{1,15}$/.test(sym) || seen[key]) continue;
+      seen[key] = true;
       var shares = Number(it.shares);
       if (!isFinite(shares) || shares < 0) shares = 0;
-      items.push({ symbol: sym, shares: Math.floor(shares), acct: acctOf(it.acct) });
+      items.push({ symbol: sym, shares: Math.floor(shares), acct: acctKey });
     }
     var fx = toNum(p.fxRate);
     if (!isFinite(fx) || fx < 500 || fx > 3000) fx = 0;
