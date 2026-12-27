@@ -12,8 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
-<meta name="color-scheme" content="light only" />
-<meta name="supported-color-schemes" content="light" />
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" />
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -46,7 +47,7 @@
 <style>
 
   :root {
-    color-scheme: light only;
+    color-scheme: light dark;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -63,7 +64,7 @@
     --radius: 16px;
   }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
-  input, select, textarea, button { color-scheme: light only; }
+  input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
   :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
@@ -1307,6 +1308,7 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
 </head>
 <body>
 <div class="wrap">
@@ -2133,7 +2135,12 @@
   // v44-12: 1번부터 확 구분되는 고대비 조화 팔레트 (테라코타 → 틸 → 슬레이트블루 → 머스터드 → 플럼 → 로즈 → 올리브)
   var WEIGHT_COLORS = ["#B85A34", "#2E7D6F", "#3B6FA0", "#D49A2A", "#7E5A9B", "#C95B6B", "#6F8A3A"];
   var WEIGHT_OTHER = "#A8A29A";
-  function weightColorOf(rank) { return rank < WEIGHT_COLORS.length ? WEIGHT_COLORS[rank] : WEIGHT_OTHER; }
+  var DARK_WEIGHT_COLORS = ["#E08B63", "#4EB39E", "#7DB2E8", "#E8B45E", "#C79BE0", "#F08A9A", "#A8C46B"]; /* v44-25: 어두운 배경에서 선명한 차트·비중 팔레트 */
+  var DARK_WEIGHT_OTHER = "#B6ABA0";
+  function weightColorOf(rank) {
+    var pal = pfIsDark() ? DARK_WEIGHT_COLORS : WEIGHT_COLORS;
+    return rank < pal.length ? pal[rank] : (pfIsDark() ? DARK_WEIGHT_OTHER : WEIGHT_OTHER);
+  }
   function computeAcctAgg(model) {
     var agg = {
       general: { value: 0, annualBefore: 0, count: 0, beforeUS: 0, beforeKR: 0 },
@@ -3056,7 +3063,8 @@
         wtList[ti].weightAdj = Math.round(tenths[ti].fl) / 10;
         wtList[ti].color = weightColorOf(ti);
         /* v41: 리스트 왼쪽 모노그램 원 색 = 스택 비중 바·도넛 조각 색 (단일 팔레트) */
-        wtList[ti].monoColor = wtList[ti].color;
+        /* v44-25: 다크 모드에서는 흰 글씨 대비 4.5:1+ 전용 팔레트 */
+        wtList[ti].monoColor = pfIsDark() ? DARK_MONOGRAM_COLORS[ti % DARK_MONOGRAM_COLORS.length] : wtList[ti].color;
         weightsByItem[wtList[ti].idx] = wtList[ti].weightAdj;
       }
     }
@@ -4419,10 +4427,13 @@
     if (currency === "KRW") return (nm || s0 || "?").charAt(0);
     return (s0 || nm || "?").charAt(0).toUpperCase();
   }
+  var DARK_MONOGRAM_COLORS = ["#2F5A85", "#9B4A2B", "#23665A", "#694A80", "#8A6218", "#9E4553", "#566C2C", "#6E6860"]; /* v44-25: 다크 모드에서 흰 글씨 대비 4.5:1+ */
+  function pfIsDark() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
   function monoColorOf(sym) {
     var t = String(sym || ""), h = 0;
     for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
-    return MONOGRAM_COLORS[h % MONOGRAM_COLORS.length];
+    var pal = pfIsDark() ? DARK_MONOGRAM_COLORS : MONOGRAM_COLORS;
+    return pal[h % pal.length];
   }
   function acctLabelOf(a) {
     var k = acctOf(a);
@@ -4705,7 +4716,7 @@
       var title = L.nameOf(tk.sym, tk.name || tk.sym);
       /* v44-12: 별칭(메모)이 있을 때만 메타 줄에 표시 — JEPQ · 100주 · 일반 · 배당계좌 */
       var sub = codeTxt + " · " + tk.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(tk.acct) + (tk.memo ? " · " + tk.memo : "");
-      var monoCol = (wRow && wRow.color) ? wRow.color : tk.monoColor;
+      var monoCol = (wRow && wRow.monoColor) ? wRow.monoColor : tk.monoColor;
       var yld = "";
       if (pfView.valMode === "div") {
         yld = '<small class="pf39-yld"><span>시가 <b>' + esc(fmtPct2(tk.yieldPct)) + '</b></span>' +

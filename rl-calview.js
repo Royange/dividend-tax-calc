@@ -135,11 +135,11 @@
     ".rlcal-det-h span{font-size:12px;font-weight:800;color:#b85a34;white-space:nowrap;font-variant-numeric:tabular-nums}",
     ".rlcal-rows{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}",
     ".rlcal-row{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;border:1px solid #ede5da;border-radius:14px;background:#faf6f0}",
-    ".rlcal-bdg{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:3px 6px;border-radius:9px;font-size:10px;font-weight:800;line-height:14px;letter-spacing:-.01em;white-space:nowrap}",
-    ".rlcal-bdg.ex-c{background:#f5ebe2;color:#b85a34}",
-    ".rlcal-bdg.ex-e{background:#fbf1e7;color:#c07a4a;border:1px dashed #e3a582}",
-    ".rlcal-bdg.pay-w{background:#e8f3f0;color:#2e7d6f}",
-    ".rlcal-bdg.pay-d{background:#dcf0ea;color:#1f6357}",
+    ".rlcal-bdg{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:2px 6px;border-radius:9px;font-size:10px;font-weight:800;line-height:14px;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}",
+    ".rlcal-bdg.ex-c{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
+    ".rlcal-bdg.ex-e{background:#fbf1e7;color:#a85a1f;border:1px dashed #c07a4a}",
+    ".rlcal-bdg.pay-w{background:#e8f3f0;color:#1f6357;border:1px solid #1f6357}",
+    ".rlcal-bdg.pay-d{background:#dcf0ea;color:#1f6357;border:1px solid #1f6357}",
     ".rlcal-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}",
     ".rlcal-info b{font-size:13.5px;font-weight:700;line-height:18px;letter-spacing:-.02em;color:var(--ink,#2d241e);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".rlcal-info small{font-size:10.5px;line-height:14px;color:#74665b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -150,14 +150,73 @@
     ".rlcal-more:active{background:#f5ebe2}",
     ".rlcal-empty{margin:8px 0 2px;padding:8px 0 4px;text-align:center;font-size:12.5px;line-height:18px;color:#74665b;word-break:keep-all}",
     /* 리스트(전체) 배지 — 기존 c39-bdg / home 카드 */
-    ".c39-bdg.exs{background:#f5ebe2;color:#b85a34}",
-    ".c39-bdg.pay{background:#e2f1ed;color:#2e7d6f}",
+    ".c39-bdg.exs{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
+    ".c39-bdg.est{background:#fbf1e7;color:#a85a1f;border:1px dashed #c07a4a}",
+    ".c39-bdg.pay{background:#e2f1ed;color:#1f6357;border:1px solid #1f6357}",
     ".wn39 small.rlcal-wsub{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}",
-    ".rlcal-wbdg{flex:none;display:inline-flex;align-items:center;padding:1px 5px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:14px;letter-spacing:-.01em;white-space:nowrap}",
-    ".rlcal-wbdg.exs{background:#f5ebe2;color:#b85a34}",
-    ".rlcal-wbdg.est{background:#faece2;color:#a8501f}",
-    ".rlcal-wbdg.pay{background:#e2f1ed;color:#2e7d6f}",
-    ".rlcal-wsubtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:600;color:#74665b}"
+    ".c39-sub .rlcal-bdg,.rlcal-wsub .rlcal-bdg{margin-top:0}",
+    ".rlcal-wbdg{flex:none;display:inline-flex;align-items:center;padding:1px 5px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:14px;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}",
+    ".rlcal-wbdg.exs{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
+    ".rlcal-wbdg.est{background:#fbf1e7;color:#a85a1f;border:1px dashed #c07a4a}",
+    ".rlcal-wbdg.pay{background:#e2f1ed;color:#1f6357;border:1px solid #1f6357}",
+    ".rlcal-wsubtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:600;color:#74665b}",
+    ".rlcal-amtlab{font-weight:700}",
+    ".rlcal-amtlab.sure{color:#2e7d6f}",
+    ".rlcal-amtlab.est{color:#a85a1f}",
+    /* v44-25: 정식 웜 다크 테마 — 달력·배지·리스트를 어두운 배경에서도 선명하게 */
+    "@media (prefers-color-scheme: dark){",
+    ".rlcal-scope{background:#26221E}",
+    ".rlcal-scope button{color:#B6ABA0}",
+    ".rlcal-scope button.on{background:#35231B;color:#F0A27B;box-shadow:none;border:1px solid #E08B63}",
+    ".rlcal-viewseg{background:#26221E}",
+    ".rlcal-viewseg button{color:#B6ABA0}",
+    ".rlcal-viewseg button.on{background:#C96D46;color:#1A120E;font-weight:800;box-shadow:none}",
+    ".rlcal-navbtn{background:#1E1B18;border-color:#322C26;color:#F3EDE6}",
+    ".rlcal-navbtn:active{background:#26221E}",
+    ".rlcal-month{color:#F3EDE6}",
+    ".rlcal-legend{color:#B6ABA0}",
+    ".rlcal-legend-r{color:#B6ABA0}",
+    ".rlcal-dot{background:#E08B63}",
+    ".rlcal-dot.dot-ex-c{background:#E08B63}",
+    ".rlcal-dot.dot-ex-e{background:#9E6E54}",
+    ".rlcal-dot.dot-pay{background:#4EB39E}",
+    ".rlcal-dow{color:#B6ABA0}",
+    ".rlcal-dow.sun{color:#F08A9A}",
+    ".rlcal-dow.sat{color:#7DB2E8}",
+    ".rlcal-cell{color:#F3EDE6}",
+    ".rlcal-cell.is-sun .n{color:#F08A9A}",
+    ".rlcal-cell.is-sat .n{color:#7DB2E8}",
+    ".rlcal-cell.is-today{border-color:#5A4A3C}",
+    ".rlcal-cell.is-sel{border-color:#E08B63;background:#35231B}",
+    ".rlcal-cell:active{background:#26221E}",
+    ".rlcal-cnt{color:#B6ABA0}",
+    ".rlcal-cnt.ex{color:#E08B63}",
+    ".rlcal-cnt.pay{color:#4EB39E}",
+    ".rlcal-det{border-top-color:#322C26}",
+    ".rlcal-det-h b{color:#F3EDE6}",
+    ".rlcal-det-h span{color:#E08B63}",
+    ".rlcal-row{border-color:#322C26;background:#26221E}",
+    ".rlcal-bdg.ex-c{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
+    ".rlcal-bdg.ex-e{background:#2A211B;color:#E5A27A;border:1px dashed #9E6E54}",
+    ".rlcal-bdg.pay-w{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
+    ".rlcal-bdg.pay-d{background:#1C3B34;color:#8AE0CB;border:1px solid #4EB39E}",
+    ".rlcal-info b{color:#F3EDE6}",
+    ".rlcal-info small{color:#B6ABA0}",
+    ".rlcal-amt b{color:#F3EDE6}",
+    ".rlcal-amt small{color:#B6ABA0}",
+    ".rlcal-more{border-color:#4A4138;color:#B6ABA0}",
+    ".rlcal-more:active{background:#26221E}",
+    ".rlcal-empty{color:#B6ABA0}",
+    ".c39-bdg.exs{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
+    ".c39-bdg.est{background:#2A211B;color:#E5A27A;border:1px dashed #9E6E54}",
+    ".c39-bdg.pay{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
+    ".rlcal-wbdg.exs{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
+    ".rlcal-wbdg.est{background:#2A211B;color:#E5A27A;border:1px dashed #9E6E54}",
+    ".rlcal-wbdg.pay{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
+    ".rlcal-wsubtx{color:#B6ABA0}",
+    ".rlcal-amtlab.sure{color:#6FD0BA}",
+    ".rlcal-amtlab.est{color:#E5A27A}",
+    "}"
   ].join("\n");
 
   function injectCss() {
@@ -363,7 +422,7 @@
         if (!bySym[sym]) { bySym[sym] = 0; order.push(sym); }
         bySym[sym] += qty;
       }
-      var idx = { exByYmd: {}, payByYmd: {}, symCount: order.length, totalCount: order.length, ok: !!items };
+      var idx = { exByYmd: {}, payByYmd: {}, symCount: order.length, totalCount: order.length, ok: !!items, order: order };
       for (var oi = 0; oi < order.length; oi++) {
         var osym = order[oi];
         var oqty = bySym[osym];
@@ -400,6 +459,58 @@
         }
       }
       return idx;
+    }
+
+    /* ----- 내 종목 다가오는 일정 리스트(v44-25) -----
+     * 달력 뷰와 100% 같은 getMineIndex() 결과에서 ‘오늘 이후 가장 가까운 일정 1건/종목’을 뽑는다.
+     *  · 데이터 규칙: dividend-calendar.json 확정 공시 우선, 미공시 종목만 최근 1년 주기 추정 폴백
+     *  · 종목·날짜·금액·배지(배당락 확정/배당락 추정/지급 예정/지급 확정)가 달력 상세 행과 완전히 같다 */
+    function getMineNextList(todayStr, maxN, horizonDays) {
+      todayStr = validYmd(todayStr) ? todayStr : todayYmd();
+      var horizon = (horizonDays != null && isFinite(Number(horizonDays))) ? Number(horizonDays) : 120;
+      var idx = getMineIndex(todayStr);
+      var hasOrder = !!idx.order;
+      var best = {};
+      function consider(ev) {
+        if (!ev) return;
+        var ymd = validYmd(ev.ymd);
+        if (!ymd || ymd < todayStr) return;
+        if (horizon >= 0 && diffDays(todayStr, ymd) > horizon) return;
+        var cur = best[ev.sym];
+        if (!cur || ymd < cur.ymd || (ymd === cur.ymd && ev.kind === "ex" && cur.kind !== "ex")) best[ev.sym] = ev;
+      }
+      var k;
+      for (k in idx.exByYmd) if (Object.prototype.hasOwnProperty.call(idx.exByYmd, k)) {
+        var arrEx = idx.exByYmd[k] || [];
+        for (var i = 0; i < arrEx.length; i++) consider(arrEx[i]);
+      }
+      for (k in idx.payByYmd) if (Object.prototype.hasOwnProperty.call(idx.payByYmd, k)) {
+        var arrPay = idx.payByYmd[k] || [];
+        for (var j = 0; j < arrPay.length; j++) consider(arrPay[j]);
+      }
+      var orderMap = {};
+      if (hasOrder) for (var oi = 0; oi < idx.order.length; oi++) orderMap[idx.order[oi]] = oi;
+      var out = [];
+      for (var sym in best) if (Object.prototype.hasOwnProperty.call(best, sym)) out.push(best[sym]);
+      out.sort(function (a, b) {
+        if (a.ymd !== b.ymd) return a.ymd < b.ymd ? -1 : 1;
+        var ka = a.kind === "ex" ? 0 : 1, kb = b.kind === "ex" ? 0 : 1;
+        if (ka !== kb) return ka - kb;
+        var oa = orderMap[a.sym] == null ? 999 : orderMap[a.sym], ob = orderMap[b.sym] == null ? 999 : orderMap[b.sym];
+        if (oa !== ob) return oa - ob;
+        return a.sym < b.sym ? -1 : (a.sym > b.sym ? 1 : 0);
+      });
+      for (var n = 0; n < out.length; n++) out[n] = shallowWithDays(out[n], todayStr);
+      if (maxN != null && isFinite(Number(maxN)) && Number(maxN) >= 0) out = out.slice(0, Number(maxN));
+      return out;
+    }
+    function shallowWithDays(ev, todayStr) {
+      var o = {};
+      for (var key in ev) if (Object.prototype.hasOwnProperty.call(ev, key)) o[key] = ev[key];
+      o.date = ev.ymd;
+      o.daysUntil = diffDays(todayStr, ev.ymd);
+      o.kindOrig = ev.kind;
+      return o;
     }
 
     /* ----- 컨트롤 ----- */
@@ -556,7 +667,7 @@
     }
 
     /* ----- 달력 ----- */
-    function detailRowHtml(ev, todayStr) {
+    function detailParts(ev, todayStr, forceMine) {
       var btxt, bcls;
       if (ev.kind === "ex") {
         if (ev.determ === "estimated") { btxt = "배당락 추정"; bcls = "ex-e"; }
@@ -565,8 +676,9 @@
         if (ev.determ === "paid") { btxt = "지급 확정"; bcls = "pay-d"; }
         else { btxt = "지급 예정"; bcls = "pay-w"; }
       }
-      var sub, amt, label;
-      if (state.scope === "all") {
+      var sub, amt, label, sure = false;
+      var isMineScope = forceMine || state.scope === "mine";
+      if (!isMineScope) {
         if (ev.kind === "ex") {
           if (ev.payDate) sub = ev.code + " · 지급 " + mmdd(ev.payDate);
           else if (ev.recordDate) sub = ev.code + " · 기준일 " + mmdd(ev.recordDate) + " · 지급 공시 전";
@@ -583,7 +695,7 @@
         var tax = ev.cur === "USD" ? 0.15 : 0.154;
         var won = (Number(ev.perShare) || 0) * (Number(ev.qty) || 0) * rate * (before ? 1 : (1 - tax));
         amt = isUsd() ? fmtUsdMoney(won / fx) : fmtKrw(won);
-        var sure = ev.kind === "pay" || ev.determ === "confirmed" || ev.determ === "paid";
+        sure = ev.kind === "pay" || ev.determ === "confirmed" || ev.determ === "paid";
         label = sure ? (before ? "확정·세전" : "확정·세후") : (before ? "예상·세전" : "예상·세후");
         if (ev.kind === "ex") {
           if (sure) {
@@ -597,10 +709,39 @@
           sub = ev.code + (ev.exDate ? " · 배당락 " + mmdd(ev.exDate) : " · 지급");
         }
       }
+      return { btxt: btxt, bcls: bcls, sub: sub, amt: amt, label: label, sure: sure };
+    }
+    function detailRowHtml(ev, todayStr) {
+      var p = detailParts(ev, todayStr, false);
       return '<li class="rlcal-row" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
-        '<span class="rlcal-bdg ' + bcls + '">' + btxt + '</span>' +
-        '<span class="rlcal-info"><b>' + esc(ev.name || ev.sym) + '</b><small>' + esc(sub) + '</small></span>' +
-        '<span class="rlcal-amt"><b>' + esc(amt) + '</b><small>' + esc(label) + '</small></span>' +
+        '<span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span>' +
+        '<span class="rlcal-info"><b>' + esc(ev.name || ev.sym) + '</b><small>' + esc(p.sub) + '</small></span>' +
+        '<span class="rlcal-amt"><b>' + esc(p.amt) + '</b><small>' + esc(p.label) + '</small></span>' +
+        '</li>';
+    }
+
+    /* ----- 내 종목 리스트 행(v44-25) — 달력 상세와 같은 배지·금액·문구, 리스트 레이아웃으로만 출력 ----- */
+    function mineRowHtml(ev, todayStr) {
+      var p = detailParts(ev, todayStr, true);
+      var ymd = validYmd(ev.ymd) || validYmd(ev.date);
+      var yp = parseYmd(ymd) || parseYmd(todayStr);
+      var du = diffDays(todayStr, ymd);
+      var dday = du === 0 ? "오늘" : (du > 0 ? "D-" + du : "D+" + (-du));
+      var mm = yp ? yp.mo : 0, dd = yp ? yp.d : 0;
+      var nm = ev.name || ev.sym;
+      var amtCls = "rlcal-amtlab " + (p.sure ? "sure" : "est");
+      var subCode = esc(p.sub);
+      if (kind === "wk") {
+        return '<li class="rlcal-mine-li" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
+          '<span class="wd39"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
+          '<span class="wn39"><b>' + esc(nm) + '</b><small class="rlcal-wsub"><span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span><span class="rlcal-wsubtx">' + subCode + '</span></small></span>' +
+          '<span class="wa39"><b>' + esc(p.amt) + '</b><small class="' + amtCls + '">' + esc(p.label) + '</small></span>' +
+          '</li>';
+      }
+      return '<li class="rlcal-mine-li" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
+        '<span class="c39-upd"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
+        '<span class="c39-upn"><b>' + esc(nm) + '</b><small class="c39-sub"><span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span><span class="c39-subtx">' + subCode + '</span></small></span>' +
+        '<span class="c39-upa"><b>' + esc(p.amt) + '</b><small class="' + amtCls + '">' + esc(p.label) + '</small></span>' +
         '</li>';
     }
 
@@ -818,6 +959,9 @@
       isMineList: isMineList,
       getState: getState,
       getDayEvents: getDayEvents,
+      getMineNextList: getMineNextList,
+      mineRowHtml: mineRowHtml,
+      detailParts: detailParts,
       _resetMonth: function () { state.monthInit = false; state.selectedYmd = ""; state.expanded = false; refresh(); }
     };
   }

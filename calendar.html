@@ -12,8 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
-<meta name="color-scheme" content="light only" />
-<meta name="supported-color-schemes" content="light" />
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" />
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -45,7 +46,7 @@
 <title>월별 배당 — 1~12월 예상 배당금 계산 | 로냥랩 배당 연구소</title>
 <style>
   :root {
-    color-scheme: light only;
+    color-scheme: light dark;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -62,7 +63,7 @@
     --radius: 16px;
   }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
-  input, select, textarea, button { color-scheme: light only; }
+  input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
   :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
@@ -774,6 +775,7 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
 </head>
 <body>
 <div class="wrap cal39">
@@ -2600,72 +2602,14 @@
     }
     var heroNow = document.getElementById("v39Hero");
     box.hidden = !((heroNow && !heroNow.hidden) || calWantHash === "upNext");
-    var items = [];
-    var today = new Date();
     var todayYmd = seoulTodayYmdStr();
-    var before = state.taxMode === "before";
-    /* v44-9: 같은 종목이 여러 계좌에 나뉘어 있으면 주수를 합산해 일정 한 줄로 */
-    /* v44-15: 계좌·별칭 필터가 걸리면 선택된 종목만 일정에 포함 */
-    var filterOn = calFilterActive();
-    var matchedQty = 0;
-    var bySym = {}, order = [];
-    for (var hi = 0; hi < state.holdings.length && hi < MAX_ROWS; hi++) {
-      var h = state.holdings[hi] || {};
-      var sym = String(h.symbol || "").trim().toUpperCase();
-      var qty = Math.floor(Number(h.qty) || 0);
-      if (!sym || qty <= 0) continue;
-      if (filterOn && !calFilterMatch(h.acct, h.memo)) continue;
-      matchedQty += qty;
-      if (!bySym[sym]) { bySym[sym] = 0; order.push(sym); }
-      bySym[sym] += qty;
-    }
-    for (var oi = 0; oi < order.length; oi++) {
-      var sym = order[oi];
-      var qty = bySym[sym];
-      var d = dataCache[sym] || null;
-      var calIt = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
-      var cur = (d && d.currency) ? d.currency
-        : ((calIt && calIt.currency) ? String(calIt.currency).toUpperCase()
-          : (/\.(KS|KQ)$/.test(sym) ? "KRW" : "USD"));
-      var rate = cur === "USD" ? (state.fxRate || DEFAULT_FX) : 1;
-      var tax = cur === "USD" ? TAX_RATE_USD : TAX_RATE_KRW;
-      /* v44-20: 공시 달력의 한글 종목명(예: 맥쿼리인프라)을 시세 API 영문명보다 우선 (NAME_MAP 이 있으면 그대로 NAME_MAP 우선) */
-      var name = (typeof L !== "undefined" && typeof L.nameOf === "function")
-        ? L.nameOf(sym, (calIt && calIt.name) || (d && d.name) || sym)
-        : ((calIt && calIt.name) || (d && d.name) || sym);
-
-      /* ① 확정 일정(공식 공시 배당락일·지급일) — 오늘(Asia/Seoul) 기준 도래 전이거나 지급 대기 중인 일정 */
-      var cf = confirmedNextOf(sym, todayYmd);
-      if (cf && cf.daysUntil <= 120) {
-        var wcf = cf.amount * qty * rate * (before ? 1 : (1 - tax));
-        items.push({
-          kind: "confirmed", sym: sym, name: name, currency: cur,
-          date: cf.refDate, daysUntil: cf.daysUntil,
-          exDate: cf.exDate, recordDate: cf.recordDate, payDate: cf.payDate,
-          freqLabel: "확정 공시", amount: Math.round(wcf)
-        });
-        continue;
-      }
-
-      /* ② 확정 일정이 없으면 최근 1년 배당락 주기(Yahoo 이력) 추정으로 폴백 */
-      if (!d || d.status !== "done" || !d.events || !d.events.length) continue;
-      if (typeof L === "undefined" || !L.estimateNext) continue;
-      var est = L.estimateNext(d.events, today);
-      if (!est || est.daysUntil < 0 || est.daysUntil > 120) continue;
-      var perShare = est.avgAmount || 0;
-      var won = perShare * qty * rate * (before ? 1 : (1 - tax));
-      items.push({
-        kind: "estimate", sym: sym, name: name, currency: cur,
-        date: est.date, daysUntil: est.daysUntil, freqLabel: est.freqLabel, amount: Math.round(won)
-      });
-    }
-    items.sort(function (a, b) { return (a.daysUntil - b.daysUntil) || (a.sym < b.sym ? -1 : 1); });
-    items = items.slice(0, 5);
-    upNextLast = items.map(function (it) {
-      return { kind: it.kind, sym: it.sym, date: it.date, daysUntil: it.daysUntil, exDate: it.exDate || "", recordDate: it.recordDate || "", payDate: it.payDate || "", amount: it.amount };
-    });
+    /* v44-25: [내 종목 | 리스트]도 달력 뷰(rl-calview.js)와 같은 데이터 소스 —
+     *   dividend-calendar.json 확정 공시 우선 + 미공시 종목만 최근 1년 주기 추정 폴백.
+     *   날짜·금액·배지(배당락 확정/배당락 추정/지급 예정/지급 확정)가 달력 상세 행과 100% 동일하다. */
+    var items = (mineList && calview && typeof calview.getMineNextList === "function")
+      ? calview.getMineNextList(todayYmd, 5) : [];
     var nSure = 0, nEst = 0;
-    for (var ci = 0; ci < items.length; ci++) { if (items[ci].kind === "confirmed") nSure++; else nEst++; }
+    for (var ci = 0; ci < items.length; ci++) { if (items[ci].determ === "estimated") nEst++; else nSure++; }
     if (cntEl && mineList) {
       var cparts = [];
       if (nSure) cparts.push("확정 " + nSure);
@@ -2674,56 +2618,38 @@
     }
     if (asOfEl) asOfEl.textContent = (divCal.state === "done" && divCal.asOf) ? (" · 확정 일정 " + divCal.asOf + " 기준") : "";
     if (!items.length) {
+      var filterOn = calFilterActive();
       var anyLoading = divCal.state === "loading" || divCal.state === "idle";
+      var matchedQty = 0;
       for (var j = 0; j < state.holdings.length; j++) {
-        if (filterOn && !calFilterMatch(state.holdings[j] && state.holdings[j].acct, state.holdings[j] && state.holdings[j].memo)) continue;
-        var cc = dataCache[String(state.holdings[j].symbol || "").toUpperCase()];
+        var hh = state.holdings[j] || {};
+        if (filterOn && !calFilterMatch(hh.acct, hh.memo)) continue;
+        if (Number(hh.qty) > 0) matchedQty += Number(hh.qty);
+        var cc = dataCache[String(hh.symbol || "").toUpperCase()];
         if (!cc || cc.status === "loading") anyLoading = true;
       }
       var emptyMsg;
       if (anyLoading) emptyMsg = "배당 일정을 불러오는 중…";
       else if (filterOn && matchedQty <= 0) emptyMsg = "선택한 조건(" + esc(calFilterLabel()) + ")에 해당하는 배당 일정이 없어요.";
+      else if (matchedQty <= 0) emptyMsg = "보유 종목이 없어요. 종목·수량을 추가하면 내 배당 일정이 채워져요.";
       else emptyMsg = "향후 120일 내 예정된 배당·배당락 일정이 없어요.";
       if (mineList) listEl.innerHTML = '<li class="c39-upempty">' + emptyMsg + "</li>";
+      upNextLast = [];
       if (calview) calview.refresh();
       return;
     }
     var html = "";
     for (var k = 0; k < items.length; k++) {
-      var it = items[k];
-      var p = L.parseYMD(it.date);
-      var mm = p ? p.m + 1 : 0, dd = p ? p.d : 0;
-      var dday = it.daysUntil === 0 ? "오늘" : "D-" + it.daysUntil;
-      var bdg, subHtml, amountLabel, amountCls = "";
-      if (it.kind === "confirmed") {
-        var exP = it.exDate ? L.parseYMD(it.exDate) : null;
-        var payP = it.payDate ? L.parseYMD(it.payDate) : null;
-        var recP = it.recordDate ? L.parseYMD(it.recordDate) : null;
-        var dps = [];
-        /* v44-19 표기 규칙: 배당락 M/D (확정) · 지급 M/D (예정) — 증권사 실제 입금은 예정일보다 1~3영업일 늦을 수 있음 */
-        if (exP) dps.push('<span class="c39-dp">배당락 ' + (exP.m + 1) + '/' + exP.d + ' (확정)</span>');
-        if (payP) {
-          dps.push('<span class="c39-dp">지급 ' + (payP.m + 1) + '/' + payP.d + ' (예정)</span>');
-        } else {
-          /* v44-20: 지급일 값이 비었을 때(payDate null) — 깨진 ‘지급 (예정)’ 빈 값 표기 대신 기준일 + 지급 공시 전으로 표시 */
-          if (recP) dps.push('<span class="c39-dp">기준일 ' + (recP.m + 1) + '/' + recP.d + '</span>');
-          dps.push('<span class="c39-dp">지급 공시 전</span>');
-        }
-        subHtml = dps.join(' · ');
-        bdg = '<span class="c39-bdg sure">확정</span>';
-        amountLabel = before ? "확정·세전" : "확정·세후";
-        amountCls = "sure";
-      } else {
-        subHtml = esc((typeof L.codeOf === "function" ? L.codeOf(it.sym) : it.sym) + " · " + it.freqLabel);
-        bdg = '<span class="c39-bdg est">배당락 추정</span>';
-        amountLabel = before ? "예상·세전" : "예상·세후";
-      }
-      html += '<li>' +
-        '<span class="c39-upd"><b>' + mm + '/' + dd + '</b><em>' + dday + '</em></span>' +
-        '<span class="c39-upn"><b>' + esc(it.name || it.sym) + '</b><small class="c39-sub">' + bdg + '<span class="c39-subtx">' + subHtml + '</span></small></span>' +
-        '<span class="c39-upa"><b>' + esc(fmtMoney(it.amount)) + '</b><small class="' + amountCls + '">' + amountLabel + '</small></span>' +
-      '</li>';
+      if (calview && typeof calview.mineRowHtml === "function") html += calview.mineRowHtml(items[k], todayYmd);
     }
+    upNextLast = items.map(function (it) {
+      var qty = Number(it.qty) || 0;
+      var before = state.taxMode === "before";
+      var rate = it.cur === "USD" ? (state.fxRate || DEFAULT_FX) : 1;
+      var tax = it.cur === "USD" ? TAX_RATE_USD : TAX_RATE_KRW;
+      var amount = Math.round((Number(it.perShare) || 0) * qty * rate * (before ? 1 : (1 - tax)));
+      return { kind: it.kind === "ex" ? "confirmed" : "estimate", sym: it.sym, date: it.ymd, daysUntil: it.daysUntil, exDate: it.exDate || "", recordDate: it.recordDate || "", payDate: it.payDate || "", amount: amount, determ: it.determ };
+    });
     if (mineList) listEl.innerHTML = html;
     if (calview) calview.refresh();
   }

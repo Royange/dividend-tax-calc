@@ -1,0 +1,225 @@
+/*
+ * 로냥랩 배당 연구소 — v44-25 정식 웜 다크 테마 (rl-dark.css)
+ * ------------------------------------------------------------------
+ * · prefers-color-scheme: dark 일 때만 적용 — 라이트 모드는 기존 디자인 그대로
+ * · color-scheme: light dark 를 선언해 삼성 인터넷/사파리 강제 다크 반전을 막고
+ *   로냥랩만의 웜 차콜(#141210) · 카드(#1E1B18) · 테라코타(#E08B63) · 틸(#4EB39E) 팔레트를 직접 그린다.
+ */
+:root { color-scheme: light dark; }
+
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: dark; }
+  :root {
+    color-scheme: dark;
+    --bg: #141210;
+    --card: #1E1B18;
+    --surface: #1E1B18;
+    --ink: #F3EDE6;
+    --muted: #B6ABA0;
+    --line: #322C26;
+    --accent: #E08B63;
+    --accent-soft: #35231B;
+    --accent-ink: #F0A27B;
+    --accent-hover: #EA9B75;
+    --on-accent: #1A120E;
+    --soft: #26221E;
+    --good: #4EB39E;
+    --good-soft: #16322D;
+    --warn: #E8B45E;
+    --warn-soft: #3C2F18;
+    --bad: #E57368;
+    --bad-soft: #3B1F1D;
+    --bench: #DA84A1;
+    --invest: #9A8F85;
+    --opt: #6FD0BA;
+    --cons: #E8B45E;
+    --c1: #E08B63;
+    --c2: #4EB39E;
+    --c3: #E8B45E;
+    --c4: #DA84A1;
+    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.35);
+    /* body에 붙는 바텀시트·모달도 같은 v39/c39 변수를 쓰도록 전역에도 선언 */
+    --v-card: #1E1B18; --v-ink: #F3EDE6; --v-muted: #B6ABA0; --v-faint: #9A8F85;
+    --v-line: #322C26; --v-accent: #E08B63; --v-accent-ink: #F0A27B; --v-accent-soft: #35231B;
+    --v-soft: #26221E; --v-bar: #322C26; --v-track: #3D352E; --v-good: #4EB39E;
+    --v-bad: #E57368; --v-warn: #E8B45E; --v-over: #E57368; --v-bg: #141210;
+    --c-card: #1E1B18; --c-ink: #F3EDE6; --c-muted: #B6ABA0; --c-faint: #9A8F85;
+    --c-line: #322C26; --c-accent: #E08B63; --c-accent-ink: #F0A27B; --c-accent-soft: #35231B;
+    --c-soft: #26221E; --c-good: #4EB39E;
+  }
+
+  /* 페이지별 v39/c39 스코프 변수 — 라이트 값이 따로 박혀 있어 같은 다크 값으로 덮는다 */
+  .v39, .v39pf, .cal39 {
+    --v-card: #1E1B18;
+    --v-ink: #F3EDE6;
+    --v-muted: #B6ABA0;
+    --v-faint: #9A8F85;
+    --v-line: #322C26;
+    --v-accent: #E08B63;
+    --v-accent-ink: #F0A27B;
+    --v-accent-soft: #35231B;
+    --v-soft: #26221E;
+    --v-bar: #322C26;
+    --v-track: #3D352E;
+    --v-good: #4EB39E;
+    --v-bad: #E57368;
+    --v-warn: #E8B45E;
+    --v-over: #E57368;
+    --v-bg: #141210;
+  }
+  .cal39 {
+    --c-card: #1E1B18;
+    --c-ink: #F3EDE6;
+    --c-muted: #B6ABA0;
+    --c-faint: #9A8F85;
+    --c-line: #322C26;
+    --c-accent: #E08B63;
+    --c-accent-ink: #F0A27B;
+    --c-accent-soft: #35231B;
+    --c-soft: #26221E;
+    --c-good: #4EB39E;
+  }
+
+  html, body { background: var(--bg); color: var(--ink); }
+  body { -webkit-text-fill-color: currentColor; }
+  ::selection { background: #5A3827; color: #F3EDE6; }
+
+  /* 입력칸·셀렉트: 네이티브 다크 컨트롤 + 플레이스홀더 대비 */
+  input, select, textarea, button { color-scheme: dark; }
+  :where(input, select, textarea) { color: var(--ink); -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
+  :where(input, select, textarea)::placeholder { color: #8E8277; -webkit-text-fill-color: #8E8277; opacity: 1; }
+  :where(input, select, textarea):disabled { color: #8E8277; -webkit-text-fill-color: #8E8277; opacity: .75; }
+
+  /* 공통 카드·구분선·그림자 (따뜻한 차콜 레이어) */
+  .card, .dc, .hero, .mc39, .ob39, .c39-up, .c39s { box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28); }
+
+  /* ── home.html ─────────────────────────────────────────────── */
+  .h39-payslip { background: #1E322D; border-color: #4EB39E; color: #7AD8C3; }
+  .h39-edit { box-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .h39-save { background: #E08B63; color: #1A120E; }
+  .h39-tab.on { background: #F3EDE6; border-color: #F3EDE6; color: #141210; }
+  .ob39-cta { background: #E08B63; color: #1A120E; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  .mc39 { background: #1E1B18; }
+  .mc39 .val { color: #F3EDE6; }
+  .mc39 .bar { background: #3D352E; }
+  .mc39 .bcol.now .bar { background: #E08B63; }
+  .mc39 .mo { color: #B6ABA0; }
+  .mc39 .bcol.now .mo { color: #E08B63; }
+  .goal-fill { background: linear-gradient(90deg, #E08B63 0%, #D2764C 55%, #B85A34 100%); }
+  .q39-ic { background: #26221E; color: #E08B63; }
+  .dc-title, .dc-more, .dc-link, .sc-dday { color: #F0A27B; }
+  .dc-num.hi { color: #F0A27B; }
+
+  /* ── nav-drawer / 공통 상단·하단 내비게이션 ───────────────── */
+  .rl-brand-logo { background: #1E1B18; border-color: #322C26; }
+  .rl-top { border-bottom-color: #322C26; }
+  .rl-tabbar { border: 1px solid #322C26; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4); }
+  .rl-topbtn { border-color: #322C26; box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35); }
+  .rl-more-sheet { background: #1E1B18; color: #F3EDE6; box-shadow: 0 -14px 40px rgba(0,0,0,.6); }
+  .rl-sheet-handle { background: #4A4138; }
+  .rl-sheet-close { background: #26221E; color: #B6ABA0; }
+  .rl-nrow { border-top-color: #322C26; }
+  .rl-tile .rl-chev { color: #9A8F85; }
+  .rl-sheet-note { color: #9A8F85; }
+  .rl-add-btn { background: linear-gradient(180deg, #E08B63 0%, #C96D46 100%); color: #1A120E; box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+  .rl-hide-btn { background: #26221E; color: #F3EDE6; }
+  .rl-hide-btn[aria-pressed="true"] { background: #35231B; color: #F0A27B; }
+
+  /* ── calendar.html (v39 월별 배당) ────────────────────────── */
+  .cal39 .c39-toggle button.on,
+  .cal39 .cur-toggle button.on { background: #E08B63; color: #1A120E; box-shadow: none; font-weight: 800; }
+  .c39-toggle { background: #26221E; }
+  .cur-toggle { background: #26221E; }
+  .cal-filter-badge { background: #C96D46; color: #1A120E; }
+  .cal-filter-reset { background: #1E1B18; color: #F0A27B; }
+  .cal-year-note { background: #26221E; color: #B6ABA0; }
+  .cal39-handle { background: #4A4138; }
+  .cal39-scrim { background: rgba(0,0,0,.58); }
+  .y18-opt { background: #26221E; }
+  .y18-opt.on { border-color: #E08B63; background: #35231B; }
+  .y18-opt.on .y18-opt-chk { background: #E08B63; color: #1A120E; }
+  .cal39-sheet { box-shadow: 0 -14px 44px rgba(0,0,0,.55); }
+  .c39-up { background: #1E1B18; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .c39-hero, .c39-k, .c39-monthly, .c39-sub { color: var(--c-muted); }
+  .c39-big { color: #F3EDE6; }
+  .c39-salary, .c39s-salary { border-top-color: #322C26; }
+  .c39s { background: #1E1B18; color: #F3EDE6; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+  .c39s-cell { background: #26221E; }
+  .c39-bdg.sure { background: #16322D; color: #6FD0BA; }
+  .c39-upa small.sure { color: #6FD0BA; }
+
+  /* ── portfolio.html ───────────────────────────────────────── */
+  .seg-tab[aria-selected="true"] { background: #E08B63; border-color: #E08B63; color: #1A120E; }
+  .seg-tab .tab-badge.has { background: #4EB39E; color: #10201C; }
+  .seg-tab[aria-selected="true"] .tab-badge,
+  .seg-tab[aria-selected="true"] .tab-badge.has { background: rgba(20,18,16,.22); color: #1A120E; box-shadow: inset 0 0 0 1px rgba(20,18,16,.35); }
+  .lg-act.danger { background: #E57368; border-color: #E57368; color: #1A120E; }
+  .pf39-chip.on, .pf39-memo-chips .pf39-chip.on { background: #F3EDE6; color: #141210; }
+  .pf39-seg button.on { background: #E08B63; color: #1A120E; box-shadow: none; }
+  .pf39-seg { background: #26221E; }
+  .pf39-sort { background: #26221E; color: #F3EDE6; }
+  .pf39-wpill[aria-expanded="true"],
+  .pf39-act.pri,
+  .pf39-save,
+  .pf39-addbtn { background: #E08B63; border-color: #E08B63; color: #1A120E; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
+  .pf39-demo { background: #35231B; color: #F0A27B; }
+  .pf39-demo button { background: #1E1B18; color: #F0A27B; }
+  .pf39-sheet { background: #1E1B18; color: #F3EDE6; }
+  .pf39-sheet input { background: #26221E; color: #F3EDE6; }
+  .pf39-opt { background: #26221E; }
+  .pf39-opt-ic { background: #1E1B18; color: #E08B63; }
+  .pf39-sugg { background: #1E1B18; }
+  .pf39-sugg li:hover, .pf39-sugg li:active { background: #35231B; }
+  .pf39-accchips button.on { background: #E08B63; border-color: #E08B63; color: #1A120E; }
+  .pf39-ocr-status.is-err { background: #3B1F1D; border-color: #E57368; color: #F09A90; }
+  .pf39-ocr-badge { background: #3D2C18; color: #E8B45E; }
+  .pf39-ocr-acct button[aria-pressed="true"],
+  .pf39-ocr-ccy button[aria-pressed="true"] { background: #E08B63; border-color: #E08B63; color: #1A120E; }
+  .pf39-primary, .pf39-save { background: #E08B63 !important; border-color: #E08B63 !important; color: #1A120E !important; }
+  .pf39-ocr-row { background: #1E1B18; }
+  .pf39-preview { background: #26221E; }
+  .pf39-ocr-status { background: #26221E; }
+  .pf39-x { background: #26221E; color: #B6ABA0; }
+  .wc-item.is-sel { background: #35231B; }
+  .hold-row { background: #26221E; }
+  .pf39-sortmenu { background: #1E1B18; box-shadow: 0 10px 28px rgba(0,0,0,.5), 0 0 0 1px #322C26; }
+
+  /* ── ranking.html / 공통 버튼 ─────────────────────────────── */
+  .rc-add-go { background: #E08B63; color: #1A120E; }
+  .rcb.on, .acct-chip.on { background: #F0A27B; border-color: #F0A27B; color: #1A120E; }
+
+  /* ── index.html (세금·건보료) ─────────────────────────────── */
+  .payslip-btn { border-color: #4EB39E; background: #16322D; color: #7AD8C3; }
+  .pf-auto-badge.is-manual { background: #35231B; color: #F0A27B; }
+  .pf-auto-badge.is-manual .pab-ic { background: #E08B63; color: #1A120E; }
+  .pf-auto-badge.is-manual .pab-toggle { background: #1E1B18; color: #F0A27B; }
+
+  /* ── allocate / goal / fire 공통 시나리오 칩 ─────────────── */
+  .scn-empty-pf { border-color: #4EB39E; background: #16322D; }
+  .scn-empty-pf.is-linked .sepf-ic { background: #4EB39E; color: #10201C; }
+  .scn-demo-bar { background: #35231B; border-color: #E08B63; }
+  .scn-demo-bar .link-btn { background: #1E1B18; color: #F0A27B; }
+  .scn-cond-edit { background: #35231B; color: #F0A27B; }
+  .scn-cond-edit:active { background: #E08B63; color: #1A120E; }
+  .scn-cond-add { background: #1E1B18; color: #F0A27B; }
+  .scn-cond-bar.is-linked .scn-cond-badge { background: #35231B; color: #F0A27B; }
+  .scn-add-btn { background: #E08B63; color: #1A120E; }
+  .goal-fill { background: linear-gradient(90deg, #E08B63 0%, #D2764C 55%, #B85A34 100%); }
+
+  /* ── 차트/공통 가독성 보강 ─────────────────────────────────── */
+  .c39-bdg.exs, .rlcal-wbdg.exs { background: #35231B; color: #F0A27B; border: 1px solid #E08B63; }
+  .c39-bdg.est, .rlcal-wbdg.est { background: #2A211B; color: #E5A27A; border: 1px dashed #9E6E54; }
+  .c39-bdg.pay, .rlcal-wbdg.pay { background: #16322D; color: #6FD0BA; border: 1px solid #4EB39E; }
+  .rlcal-amtlab.sure { color: #6FD0BA; }
+  .rlcal-amtlab.est { color: #E5A27A; }
+
+  /* 공통·보조 텍스트 및 남은 라이트 하드코딩 */
+  .footer-note .fn-meta, .fn-meta { color: #A99F95 !important; }
+  .payslip-link { border-color: #4EB39E; background: #16322D; color: #7AD8C3; }
+  .scn-cond-text { color: #B6ABA0 !important; }
+  .cal-filter-badge { color: #1A120E; }
+  .pf39-chip.on, .pf39-memo-chips .pf39-chip.on { background: #E08B63; color: #1A120E; }
+  .pf39-mono { color: #F3EDE6; }
+  .pf39-mono.is-light { color: #141210; }
+
+}

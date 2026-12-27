@@ -12,8 +12,8 @@
   gtag('config', 'G-J96D86H5EG');
 </script>
 <meta charset="utf-8" />
-<meta name="color-scheme" content="light only" />
-<meta name="supported-color-schemes" content="light" />
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
 <meta name="naver-site-verification" content="6401bfb1af25406c6f903379514f949d76ee6db4" />
 <meta name="naver-site-verification" content="3eb8220a86882a9b89699e14e334c0bbeef57a56" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -37,6 +37,7 @@
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
 <meta name="theme-color" content="#fbf7f0" />
+<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -45,7 +46,7 @@
 <title>배당소득세·건보료 계산기·배당 ETF 랭킹 | 로냥랩 배당 연구소</title>
 <style>
   :root {
-    color-scheme: light only;
+    color-scheme: light dark;
     --bg: #fbf7f0;
     --card: #fffdfa;
     --ink: #2d241e;
@@ -62,7 +63,7 @@
     --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
   }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
-  input, select, textarea, button { color-scheme: light only; }
+  input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
   :where(input, select, textarea)::placeholder { color: var(--muted); -webkit-text-fill-color: var(--muted); opacity: 1; }
 
@@ -879,6 +880,7 @@
   .mc39-all { font-size: 12px; font-weight: 700; color: var(--v-accent); text-decoration: none; white-space: nowrap; }
   .mc39-all:active { opacity: .7; }
 </style>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
 </head>
 <body>
 <div class="wrap v39">
@@ -992,7 +994,7 @@
     <div class="rlcal-ctrls" id="weekCtrls"></div>
     <ul id="weekList"></ul>
     <div class="rlcal-cal" id="weekCal" hidden></div>
-    <p class="wk39-note" id="weekNote">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</p>
+    <p class="wk39-note" id="weekNote">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
   </section>
 
   <!-- ④ 월별 배당 미니 막대 차트 -->
@@ -1737,6 +1739,36 @@
     els.weekSec.hidden = false;
     var shares = sharesMap();
     var fx = effectiveFx();
+    var todayYmd = seoulTodayYmdStr();
+    var pf = L.readPortfolio();
+    var hasHoldings = false;
+    if (pf && pf.items) {
+      for (var hi = 0; hi < pf.items.length; hi++) if (Number(pf.items[hi].shares) > 0) { hasHoldings = true; break; }
+    }
+    /* v44-25: [내 종목 | 리스트]도 달력 뷰(rl-calview.js)와 같은 데이터 소스 —
+     *   dividend-calendar.json 확정 공시 우선 + 미공시 종목만 최근 1년 주기 추정 폴백.
+     *   날짜·금액·배지(배당락 확정/배당락 추정/지급 예정/지급 확정)가 달력 상세 행과 100% 동일하다. */
+    if (hasHoldings && homeCalview && typeof homeCalview.getMineNextList === "function") {
+      var mine = homeCalview.getMineNextList(todayYmd, SCHED_MAX);
+      if (mine.length) {
+        var mhtml = "";
+        for (var mi = 0; mi < mine.length; mi++) mhtml += homeCalview.mineRowHtml(mine[mi], todayYmd);
+        els.weekList.innerHTML = mhtml;
+      } else if (!settled || homeDivCal.state === "loading" || homeDivCal.state === "idle") {
+        els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
+      } else {
+        els.weekList.innerHTML = '<li class="wk39-empty">120일 내 예정된 배당 일정이 없어요. <a href="./calendar.html#upNext">월별 배당에서 전체 일정 보기 →</a></li>';
+      }
+      if (els.weekNote) {
+        els.weekNote.hidden = mine.length === 0;
+        els.weekNote.textContent = "공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인";
+      }
+      schedState = { items: mine, source: source, note: note || "", settled: !!settled, mode: mine.length ? "upcoming" : "" };
+      schedLastArgs = [list, source, !!settled, note || ""];
+      if (homeCalview) homeCalview.refresh();
+      return;
+    }
+    /* 보유 종목이 없을 때(예: 배당 기록만 있는 방문)는 기존처럼 인기 ETF 기준으로 보여 준다 */
     var all = list || [];
     var thisWeek = [];
     for (var i = 0; i < all.length; i++) if (all[i].daysUntil <= 7) thisWeek.push(all[i]);
@@ -1752,7 +1784,10 @@
     } else {
       els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
     }
-    if (els.weekNote) els.weekNote.hidden = show.length === 0;
+    if (els.weekNote) {
+      els.weekNote.hidden = show.length === 0;
+      els.weekNote.textContent = "공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인";
+    }
     schedState = { items: show, source: source, note: note || "", settled: !!settled, mode: mode };
     schedLastArgs = [all, source, !!settled, note || ""];
     if (homeCalview) homeCalview.refresh();
@@ -1835,6 +1870,11 @@
   }
 
   /* v44-24: 확정 배당 일정(공식 공시 · data/dividend-calendar.json) — [전체] 목록 · 달력 뷰용 */
+  function refreshAfterHomeDivCal() {
+    /* 확정 공시 파일이 도착하면 달력·전체 목록뿐 아니라 [내 종목 | 리스트]도 다시 그린다 */
+    if (schedLastArgs) renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
+    else if (homeCalview) homeCalview.refresh();
+  }
   function fetchHomeDividendCalendar() {
     if (homeDivCal.state === "loading" || homeDivCal.state === "done") return;
     homeDivCal.state = "loading";
@@ -1848,9 +1888,9 @@
         } else {
           homeDivCal.state = "error";
         }
-        if (homeCalview) homeCalview.refresh();
+        refreshAfterHomeDivCal();
       })
-      .catch(function () { homeDivCal.state = "error"; if (homeCalview) homeCalview.refresh(); });
+      .catch(function () { homeDivCal.state = "error"; refreshAfterHomeDivCal(); });
   }
 
   /* ---------- 방문 모드 ---------- */
