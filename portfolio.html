@@ -4023,7 +4023,9 @@
       }
       TICKER_CATALOG.push({
         symbol: sym, name: name || nameEn || sym, ko: "",
-        exchange: isKr ? "KOSPI" : "US", type: "ETF",
+        exchange: isKr ? "KOSPI" : "US",
+        /* v44-23: 랭킹 데이터셋의 assetType 으로 유형 표기 — 개별주(리츠·BDC 포함)는 EQUITY, ETF 는 ETF */
+        type: (String(it.assetType || "").toLowerCase() === "stock" ? "EQUITY" : "ETF"),
         aliases: extra, pop: (isFinite(pop) && pop > 0) ? pop : 999
       });
       bySym[sym] = TICKER_CATALOG[TICKER_CATALOG.length - 1];
