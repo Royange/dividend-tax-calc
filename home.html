@@ -949,8 +949,8 @@
 
     <div id="heroOnboard" hidden>
       <div class="ob39">
-        <span class="ob39-badge">종목 1개면 충분해요</span>
-        <p class="ob39-title">종목 1개만 넣으면<br>이번 달 배당·세금이 한눈에</p>
+        <span class="ob39-badge">지금 바로 시작해 보세요</span>
+        <p class="ob39-title">내 종목을 넣어 보세요<br>이번 달 배당·세금이 한눈에</p>
         <p class="ob39-sub">보유 종목과 수량을 등록하면 이번 달 배당, 올해 목표, 2,000만 원 세금 문턱, 월별 배당이 자동으로 채워져요.</p>
         <a class="ob39-cta" href="./portfolio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>내 종목 등록하기</a>
         <button type="button" class="ob39-demo" id="demoStartBtn">샘플로 체험하기</button>
@@ -1015,6 +1015,7 @@
   </footer>
 </div>
 
+<script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -1182,6 +1183,8 @@
     return sameSampleItems(sampleItemsOf(raw), sampleItemsOf(DEMO_SAMPLE));
   }
   function isDemoActive() {
+    /* v44-16: 샘플 체험은 지금 탭(세션)에서만 유효 — 세션 판정은 공용 RLDemoSession 에 맡긴다 */
+    if (window.RLDemoSession) return window.RLDemoSession.isActive();
     var flag = readDemoFlag();
     if (!flag || flag.active !== true) return false;
     var pf = rawPortfolio();
@@ -1223,17 +1226,24 @@
       localStorage.setItem("rl_portfolio_v1", JSON.stringify(payload));
       localStorage.setItem(DEMO_KEY, JSON.stringify({ v: 1, active: true, startedAt: Date.now(), sample: { items: sampleItemsOf(payload) } }));
     } catch (e) { return false; }
+    /* v44-16: 이 탭(세션)에서만 샘플 체험이 유지되도록 세션 표시 — 앱/브라우저를 닫으면 다음 진입 때 자동 정리 */
+    if (window.RLDemoSession) window.RLDemoSession.startSession();
     applyVisitMode();
     renderAll();
     loadSchedule();
     return true;
   }
   function endDemo() {
-    var cur = rawPortfolio();
-    if (cur && isDemoPortfolio(cur)) {
-      try { localStorage.removeItem("rl_portfolio_v1"); } catch (e) {}
+    /* v44-16: 순수 샘플 포트폴리오 · 체험 플래그 · 세션 표시를 한 번에 정리 (직접 고친 포트폴리오는 유지) */
+    if (window.RLDemoSession) {
+      window.RLDemoSession.clearDemo();
+    } else {
+      var cur = rawPortfolio();
+      if (cur && isDemoPortfolio(cur)) {
+        try { localStorage.removeItem("rl_portfolio_v1"); } catch (e) {}
+      }
+      writeDemoFlag(null);
     }
-    writeDemoFlag(null);
     applyVisitMode();
     renderAll();
     loadSchedule();
@@ -1981,6 +1991,13 @@
   bindGoal();
   bindDemo();
   bindMonthCardNav();
+  /* v44-16: 뒤로가기 캐시(bfcache)로 돌아오면 체험 상태를 다시 읽어 배너·히어로를 맞춘다 (자산 탭에서 체험을 끝낸 경우 등) */
+  window.addEventListener("pageshow", function (ev) {
+    if (!ev || !ev.persisted) return;
+    applyVisitMode();
+    renderAll();
+    loadSchedule();
+  });
   renderAll();
   loadSchedule();
   fetchFx();
