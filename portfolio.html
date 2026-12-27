@@ -5779,8 +5779,14 @@
         if (!hit) return;
         ev.preventDefault();
         var key = hit.getAttribute("data-wc-key");
+        var isHit = !!(hit.classList && hit.classList.contains("wc-hit"));
         wcState.sel = (wcState.sel === key) ? null : key;
         renderWeightCard(currentModel, currentView);
+        /* 다시 그린 뒤에도 같은 조각/줄에 포커스 유지 (키보드 연속 조작) */
+        try {
+          var again = weightBody.querySelector((isHit ? "#wcDonut .wc-hit" : "#wcList li.wc-item") + '[data-wc-key="' + key + '"]');
+          if (again) again.focus();
+        } catch (e2) {}
       });
     }
     if (location.hash === "#weight") {
