@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 배당 연구소 v44-19 — 미국 배당 종목 확정 배당 일정(배당락일·지급일) 일일 수집 스크립트.
+"""로냥랩 배당 연구소 v44-20 — 미국 배당 종목 확정 배당 일정(배당락일·기준일·지급일) 일일 수집 스크립트.
 
 - 입력: data/etf-universe.json 의 market == "US" 종목 전체(87종)
 - 출력: data/dividend-calendar.json
-    { items: { "SCHD": { symbol, name, currency, source, updatedAt,
-                         events: [{ exDate, payDate, amount }, ...] } } }
-  · exDate(배당락일) · payDate(지급일) · amount(주당 배당금, USD) — 최근 이력 + 공시된 예정 일정(미래 날짜 포함)
+    { note, items: { "SCHD": { symbol, ticker, name, market, currency, source, updatedAt, checkedAt,
+                         events: [{ exDate, recordDate, payDate, amount, status }, ...] } } }
+  · exDate(배당락일) · recordDate(기준일, 모르면 null) · payDate(지급일, 공시 전이면 null) · amount(주당 배당금, USD)
+  · status("confirmed" 확정 공시 | "estimated" 추정) — 이 수집기는 공시 일정만 담으므로 confirmed
+  · ticker(= symbol) · market("US" | "KR") · checkedAt(ISO UTC 확인 시각)
   · 종목당 최근 MAX_EVENTS(12)건을 exDate 오름차순으로 보관
+- 보존 규칙: market == "KR" 항목(맥쿼리인프라 088980.KS 등 수동·공식 확정 입력)은 이 스크립트가 수집 대상으로
+  삼지 않으며 기존 파일의 값을 그대로 보존한다(덮어쓰기·삭제 금지).
+- 약관 주의: 미국 주식·ETF는 추후 공개 앱 재표시 허용 API로 교체 가능하도록 어댑터 구조 유지 ·
+  국내 ETF는 DART(일반 주식용)와 별도로 SEIBro/운용사 공시 소스 필요 (note 필드에 함께 기재)
 - 소스(무료 공개, 추가 패키지 없음 · 파이썬 표준 라이브러리만):
     1) StockAnalysis 배당 내역 페이지(HTML) — 이 환경에서 87/87 실제 수집 검증됨
        https://stockanalysis.com/etf/{sym}/dividend/  (없으면 /stocks/{sym}/dividend/)
@@ -43,6 +49,11 @@ WORKERS = 3
 TIMEOUT = 25
 MAX_EVENTS = 12
 NASDAQ_PROBE_TIMEOUT = 8
+UTC = timezone.utc
+
+# data/dividend-calendar.json meta.note 에 그대로 들어가는 약관 주의 문구 (필수)
+SCHEMA_NOTE = ("미국 주식·ETF는 추후 공개 앱 재표시 허용 API로 교체 가능하도록 어댑터 구조 유지 · "
+               "국내 ETF는 DART(일반 주식용)와 별도로 SEIBro/운용사 공시 소스 필요")
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
@@ -108,7 +119,7 @@ def parse_amount(s):
 
 
 def clean_event(ev):
-    """이벤트 1건 검증 — exDate 필수 · payDate 는 exDate 이후만 인정 · amount > 0"""
+    """이벤트 1건 검증 — exDate 필수 · payDate/recordDate 는 exDate 이후만 인정 · amount > 0"""
     if not isinstance(ev, dict):
         return None
     ex = ev.get("exDate")
@@ -117,10 +128,14 @@ def clean_event(ev):
     pay = ev.get("payDate") if valid_ymd(ev.get("payDate")) else None
     if pay and pay < ex:
         pay = None
+    rec = ev.get("recordDate") if valid_ymd(ev.get("recordDate")) else None
+    if rec and rec < ex:
+        rec = None
     amt = parse_amount(ev.get("amount"))
     if amt <= 0:
         return None
-    out = {"exDate": ex, "payDate": pay, "amount": amt}
+    st = ev.get("status") if ev.get("status") in ("confirmed", "estimated") else "confirmed"
+    out = {"exDate": ex, "recordDate": rec, "payDate": pay, "amount": amt, "status": st}
     return out
 
 
@@ -310,11 +325,11 @@ def main():
 
     now = datetime.now(KST)
     now_iso = now.isoformat(timespec="seconds")
+    checked_iso = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
     as_of = now.strftime("%Y-%m-%d")
 
     items = {}
     stale, src_counts = [], {}
-    upcoming = 0
     for meta in metas:
         sym = meta["sym"]
         r = results.get(sym)
@@ -324,36 +339,60 @@ def main():
             src_counts[src] = src_counts.get(src, 0) + 1
             items[sym] = {
                 "symbol": sym,
+                "ticker": sym,
                 "name": meta.get("name") or sym,
+                "market": "US",
                 "currency": "USD",
                 "source": src,
                 "updatedAt": now_iso,
+                "checkedAt": checked_iso,
                 "events": evs,
             }
         elif sym in prev_items and prev_items[sym].get("events"):
             it = dict(prev_items[sym])
             it["stale"] = True
+            it.setdefault("symbol", sym)
+            it.setdefault("ticker", sym)
+            it.setdefault("market", "US")
+            it.setdefault("checkedAt", checked_iso)
             items[sym] = it
             stale.append(sym)
         else:
             continue
-        if any(e["exDate"] >= as_of or (e.get("payDate") and e["payDate"] >= as_of)
-               for e in items[sym]["events"]):
-            upcoming += 1
+
+    # 국내(market == "KR") 수동·공식 확정 항목은 미국 87종 수집 대상이 아니므로 기존 값을 그대로 보존한다.
+    kr_kept = []
+    for k, it in prev_items.items():
+        if not isinstance(it, dict) or it.get("market") != "KR" or k in items:
+            continue
+        kept = json.loads(json.dumps(it))
+        kept.setdefault("symbol", k)
+        kept.setdefault("ticker", kept.get("symbol") or k)
+        kept.setdefault("currency", "KRW")
+        kept.setdefault("checkedAt", kept.get("updatedAt") or checked_iso)
+        items[k] = kept
+        kr_kept.append(k)
 
     if not results and prev_items:
         print("no symbol fetched this run — keeping previous %s untouched" % OUT_PATH)
         return 0
 
+    upcoming = 0
+    for it in items.values():
+        if any(e.get("exDate", "") >= as_of or (e.get("payDate") and e["payDate"] >= as_of)
+               for e in it.get("events", [])):
+            upcoming += 1
+
     payload = {
-        "version": "v44-19",
+        "version": "v44-20",
         "updatedAt": now_iso,
         "asOf": as_of,
         "source": "StockAnalysis dividend history pages (87 US tickers)"
                   + (" + Nasdaq public quote API (merged)" if nasdaq_on else " · Nasdaq API unreachable (skipped)"),
         "sources": src_counts,
         "nasdaqProbe": "ok" if nasdaq_on else "blocked",
-        "note": "확정 배당락일(exDate)·지급일(payDate)·주당 배당금(amount, USD) · 최근 이력 + 공시된 예정 일정 · 투자 권유 아님",
+        "note": "확정 배당락일(exDate)·기준일(recordDate)·지급일(payDate)·주당 배당금(amount) · 최근 이력 + 공시된 예정 일정 · "
+                + SCHEMA_NOTE + " · 투자 권유 아님",
         "count": len(items),
         "upcomingCount": upcoming,
         "items": items,
@@ -365,8 +404,8 @@ def main():
         f.write("\n")
     os.replace(tmp_path, OUT_PATH)
 
-    print("wrote %s — %d items (ok %d · failed %d · stale %d) · upcoming %d · sources %s · %.1fs" % (
-        OUT_PATH, len(items), len(results), len(failed), len(stale), upcoming,
+    print("wrote %s — %d items (ok %d · failed %d · stale %d · KR kept %d) · upcoming %d · sources %s · %.1fs" % (
+        OUT_PATH, len(items), len(results), len(failed), len(stale), len(kr_kept), upcoming,
         json.dumps(src_counts, ensure_ascii=False), time.time() - t0), flush=True)
     if failed:
         print("failed symbols:", ", ".join("%s(%s)" % (k, v) for k, v in list(failed.items())[:20]))

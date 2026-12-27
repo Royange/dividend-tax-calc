@@ -1644,6 +1644,9 @@
    *   공식 공시 배당락일(exDate) · 지급일(payDate) · 주당 배당금(amount)
    *   — 오늘(Asia/Seoul) 기준 아직 도래하지 않았거나 진행 중인 일정이 있으면 ‘확정’으로 우선 표시
    *   — 파일을 못 불러와도(오프라인·실패) 조용히 기존 추정치로 폴백한다(에러 표시 없음)
+   * v44-20: 스키마 보완 — 기준일(recordDate) · status(confirmed/estimated) · ticker/market/checkedAt
+   *   — 지급일(payDate) 미공시(null)인 확정 일정(예: 맥쿼리인프라 088980.KS 12/29 배당락 · 기준일 12/31)은
+   *     지급일을 지어내지 않고 ‘배당락 M/D (확정) · 기준일 M/D · 지급 공시 전’으로 표시
    * ================================================================ */
   var divCal = { state: "idle", data: null, asOf: "" }; // idle | loading | done | error
   function fetchDividendCalendar() {
@@ -1685,15 +1688,20 @@
       var ev = it.events[i] || {};
       var ex = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.exDate || "")) ? String(ev.exDate) : "";
       var pay = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.payDate || "")) ? String(ev.payDate) : "";
+      var rec = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.recordDate || "")) ? String(ev.recordDate) : "";
       var amt = Number(ev.amount);
       if (!(amt > 0)) continue;
+      /* v44-20: status 가 estimated 인 항목은 확정 일정이 아니라 추정이므로 기존 주기 추정으로 맡긴다 */
+      if (ev.status === "estimated") continue;
       var exFuture = !!ex && ex >= todayYmd;
       var payFuture = !!pay && pay >= todayYmd;
-      if (!exFuture && !payFuture) continue;
-      var refDate = exFuture ? ex : pay;
+      /* v44-20: 지급일 공시 전(payDate null)이면 기준일(recordDate)까지 확정 일정을 유지한다 */
+      var recFuture = !pay && !!rec && rec >= todayYmd;
+      if (!exFuture && !payFuture && !recFuture) continue;
+      var refDate = exFuture ? ex : (payFuture ? pay : rec);
       var days = ymdDiffDays(todayYmd, refDate);
       if (!(days >= 0)) continue;
-      var cand = { exDate: ex, payDate: pay, amount: amt, refDate: refDate, daysUntil: days };
+      var cand = { exDate: ex, recordDate: rec, payDate: pay, amount: amt, refDate: refDate, daysUntil: days };
       if (!best || cand.daysUntil < best.daysUntil || (cand.daysUntil === best.daysUntil && cand.refDate < best.refDate)) best = cand;
     }
     return best;
@@ -2614,9 +2622,10 @@
           : (/\.(KS|KQ)$/.test(sym) ? "KRW" : "USD"));
       var rate = cur === "USD" ? (state.fxRate || DEFAULT_FX) : 1;
       var tax = cur === "USD" ? TAX_RATE_USD : TAX_RATE_KRW;
+      /* v44-20: 공시 달력의 한글 종목명(예: 맥쿼리인프라)을 시세 API 영문명보다 우선 (NAME_MAP 이 있으면 그대로 NAME_MAP 우선) */
       var name = (typeof L !== "undefined" && typeof L.nameOf === "function")
-        ? L.nameOf(sym, (d && d.name) || (calIt && calIt.name) || sym)
-        : ((d && d.name) || (calIt && calIt.name) || sym);
+        ? L.nameOf(sym, (calIt && calIt.name) || (d && d.name) || sym)
+        : ((calIt && calIt.name) || (d && d.name) || sym);
 
       /* ① 확정 일정(공식 공시 배당락일·지급일) — 오늘(Asia/Seoul) 기준 도래 전이거나 지급 대기 중인 일정 */
       var cf = confirmedNextOf(sym, todayYmd);
@@ -2625,7 +2634,7 @@
         items.push({
           kind: "confirmed", sym: sym, name: name, currency: cur,
           date: cf.refDate, daysUntil: cf.daysUntil,
-          exDate: cf.exDate, payDate: cf.payDate,
+          exDate: cf.exDate, recordDate: cf.recordDate, payDate: cf.payDate,
           freqLabel: "확정 공시", amount: Math.round(wcf)
         });
         continue;
@@ -2646,7 +2655,7 @@
     items.sort(function (a, b) { return (a.daysUntil - b.daysUntil) || (a.sym < b.sym ? -1 : 1); });
     items = items.slice(0, 5);
     upNextLast = items.map(function (it) {
-      return { kind: it.kind, sym: it.sym, date: it.date, daysUntil: it.daysUntil, exDate: it.exDate || "", payDate: it.payDate || "", amount: it.amount };
+      return { kind: it.kind, sym: it.sym, date: it.date, daysUntil: it.daysUntil, exDate: it.exDate || "", recordDate: it.recordDate || "", payDate: it.payDate || "", amount: it.amount };
     });
     var nSure = 0, nEst = 0;
     for (var ci = 0; ci < items.length; ci++) { if (items[ci].kind === "confirmed") nSure++; else nEst++; }
@@ -2681,10 +2690,17 @@
       if (it.kind === "confirmed") {
         var exP = it.exDate ? L.parseYMD(it.exDate) : null;
         var payP = it.payDate ? L.parseYMD(it.payDate) : null;
+        var recP = it.recordDate ? L.parseYMD(it.recordDate) : null;
         var dps = [];
         /* v44-19 표기 규칙: 배당락 M/D (확정) · 지급 M/D (예정) — 증권사 실제 입금은 예정일보다 1~3영업일 늦을 수 있음 */
         if (exP) dps.push('<span class="c39-dp">배당락 ' + (exP.m + 1) + '/' + exP.d + ' (확정)</span>');
-        if (payP) dps.push('<span class="c39-dp">지급 ' + (payP.m + 1) + '/' + payP.d + ' (예정)</span>');
+        if (payP) {
+          dps.push('<span class="c39-dp">지급 ' + (payP.m + 1) + '/' + payP.d + ' (예정)</span>');
+        } else {
+          /* v44-20: 지급일 값이 비었을 때(payDate null) — 깨진 ‘지급 (예정)’ 빈 값 표기 대신 기준일 + 지급 공시 전으로 표시 */
+          if (recP) dps.push('<span class="c39-dp">기준일 ' + (recP.m + 1) + '/' + recP.d + '</span>');
+          dps.push('<span class="c39-dp">지급 공시 전</span>');
+        }
         subHtml = dps.join(' · ');
         bdg = '<span class="c39-bdg sure">확정</span>';
         amountLabel = before ? "확정·세전" : "확정·세후";
