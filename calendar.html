@@ -120,9 +120,11 @@
   }
   .card-title {
     margin: 0 0 12px; font-size: 15px; font-weight: 700;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 8px;
   }
-  .card-title .cs-sub { font-size: 12px; color: var(--muted); font-weight: 600; text-align: right; }
+  /* v44-15: 필터 기준 문구로 제목 줄이 길어져도 단어 중간에서 끊기지 않게 */
+  .card-title > span:first-child { flex: 0 0 auto; white-space: nowrap; }
+  .card-title .cs-sub { font-size: 12px; color: var(--muted); font-weight: 600; text-align: right; margin-left: auto; }
   .type-pill {
     font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
@@ -392,6 +394,9 @@
   }
   .dt-sub { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
   .dt-annual { font-weight: 800; }
+  /* v44-15: 계좌·별칭 필터에 해당하는 종목이 없을 때 표 대신 안내 */
+  .detail-empty { padding: 16px 8px; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); font-weight: 600; line-height: 1.55; word-break: keep-all; }
+  .detail-empty[hidden] { display: none; }
   .freq-pill {
     display: inline-block; padding: 2px 7px; border-radius: 999px;
     font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--accent-ink);
@@ -591,6 +596,23 @@
   .cur-toggle button.on { background: #fff; color: var(--c-ink); font-weight: 800; box-shadow: 0 1px 3px rgba(42,33,25,.14); }
   .cur-toggle button:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 2px; }
 
+  /* v44-15: 내 포트폴리오 계좌·별칭 필터 공유 — 기준 배지 + [전체 보기] 한 줄 */
+  .cal-filter-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+  .cal-filter-bar[hidden] { display: none; }
+  .cal-filter-badge {
+    display: inline-flex; align-items: center; min-width: 0; padding: 4px 10px; border-radius: 999px;
+    font-size: 12px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em;
+    background: var(--c-accent, #9b4f2b); color: #fffdfa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .cal-filter-reset {
+    flex: 0 0 auto; min-height: 34px; padding: 5px 12px;
+    border: 1px solid var(--c-accent-ink, #8a4423); border-radius: 999px; background: var(--c-card, #fff);
+    color: var(--c-accent-ink, #8a4423); font: inherit; font-size: 12px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .cal-filter-reset:active { transform: scale(0.97); background: var(--c-accent-soft, #f7ece0); }
+  .cal-filter-reset:focus-visible { outline: 2px solid var(--c-accent, #9b4f2b); outline-offset: 2px; }
+
   /* 다가오는 배당 일정 */
   .c39-up { margin-top: 16px; padding: 16px 16px 10px; border-radius: 22px; background: var(--c-card); box-shadow: 0 1px 3px rgba(42,33,25,.05); }
   .c39-up[hidden] { display: none; }
@@ -704,6 +726,12 @@
     <p class="sub">보유 종목과 수량만 넣으면 1월~12월 예상 배당금을 월별로 보여 드립니다.</p>
   </header>
 
+  <!-- v44-15: 내 포트폴리오에서 고른 계좌·별칭 필터 기준 배지 + [전체 보기] -->
+  <div class="cal-filter-bar" id="calFilterBar" hidden>
+    <span class="cal-filter-badge" id="calFilterBadge">ISA 기준</span>
+    <button type="button" class="cal-filter-reset" id="calFilterResetBtn" aria-label="필터를 해제하고 전체 종목으로 보기">전체 보기</button>
+  </div>
+
   <!-- v44-5-2: 표시 통화 전환(원화 ↔ 달러) -->
   <div class="cur-bar" id="curBar">
     <span class="cur-bar-k">표시 통화</span>
@@ -770,7 +798,7 @@
       <span>④ 보유 종목별 연간 예상 배당</span>
       <span class="cs-sub" id="detailModeLabel">세후 기준 · 원화</span>
     </h2>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" id="detailWrap">
       <table class="detail-tbl">
         <thead>
           <tr>
@@ -786,6 +814,7 @@
         <tfoot id="detailFoot"></tfoot>
       </table>
     </div>
+    <div class="detail-empty" id="detailEmpty" hidden></div>
     <p class="hint">지급 주기는 최근 1년 지급 횟수로 자동 판정했어요(10회 이상 월배당 · 4회 분기 · 2회 반기 · 1회 연 1회). 최근 1년 주당 배당은 최근 1년간 실제 지급된 주당 배당의 합계입니다.</p>
   </section>
 
@@ -1201,6 +1230,72 @@
   var PORTFOLIO_SYNC_KEY = "rl_portfolio_sync_v1";
   var PORTFOLIO_SYNC_APPLIED_KEY = "rl_portfolio_sync_applied_calendar_v1";
 
+  /* ================================================================
+   * v44-15: 내 포트폴리오 계좌·별칭 필터 공유(rl_pf_view_filter_v1)
+   *   - portfolio.html에서 고른 pfView.acct(전체/일반/ISA/연금·IRP) AND pfView.memo(별칭)를 읽어
+   *     화면 집계(차트·KPI·월별 카드·종목별 표·다가오는 일정·2,000만 문턱 게이지)에만 적용한다.
+   *   - 원본 상태(state.holdings · divcal_state_v1)와 rl_portfolio_v1 저장값은 절대 자르지 않는다.
+   * ================================================================ */
+  var PF_FILTER_KEY = "rl_pf_view_filter_v1";
+  var calFilter = { acct: "all", memo: "all" };
+
+  function acctFilterLabel(f) {
+    if (f === "general") return "일반";
+    if (f === "isa") return "ISA";
+    if (f === "taxfree") return "연금·IRP";
+    return "전체";
+  }
+  function acctFilterMatch(acct, filter) {
+    var a = acctOf(acct);
+    if (filter === "general") return a === "general";
+    if (filter === "isa") return a === "isa";
+    if (filter === "taxfree") return a === "pension" || a === "irp";
+    return true;
+  }
+  function calFilterMatch(acct, memo) {
+    if (!acctFilterMatch(acct, calFilter.acct)) return false;
+    if (calFilter.memo !== "all" && memoOf(memo) !== calFilter.memo) return false;
+    return true;
+  }
+  function calFilterActive() { return calFilter.acct !== "all" || calFilter.memo !== "all"; }
+  function calFilterLabel() {
+    var parts = [];
+    if (calFilter.acct !== "all") parts.push(acctFilterLabel(calFilter.acct));
+    if (calFilter.memo !== "all") parts.push(calFilter.memo);
+    return parts.join(" · ");
+  }
+  function loadSharedFilter() {
+    calFilter.acct = "all"; calFilter.memo = "all";
+    try {
+      var raw = localStorage.getItem(PF_FILTER_KEY);
+      if (!raw) return;
+      var f = JSON.parse(raw);
+      if (!f || typeof f !== "object") return;
+      if (f.acct === "general" || f.acct === "isa" || f.acct === "taxfree") calFilter.acct = f.acct;
+      if (f.memo && f.memo !== "all") calFilter.memo = memoOf(f.memo);
+    } catch (e) { calFilter.acct = "all"; calFilter.memo = "all"; }
+  }
+  function resetSharedFilter() {
+    calFilter.acct = "all"; calFilter.memo = "all";
+    try { localStorage.setItem(PF_FILTER_KEY, JSON.stringify({ acct: "all", memo: "all", updatedAt: Date.now() })); } catch (e) {}
+  }
+  function renderFilterBar() {
+    var bar = document.getElementById("calFilterBar");
+    var badge = document.getElementById("calFilterBadge");
+    if (!bar || !badge) return;
+    var active = calFilterActive();
+    bar.hidden = !active;
+    badge.textContent = active ? (calFilterLabel() + " 기준") : "";
+  }
+  function bindFilterBar() {
+    var btn = document.getElementById("calFilterResetBtn");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      resetSharedFilter();
+      refreshNow();
+    });
+  }
+
   function getPendingPortfolioSync() {
     try {
       var syncAt = Number(localStorage.getItem(PORTFOLIO_SYNC_KEY)) || 0;
@@ -1309,6 +1404,8 @@
     syncFxInput();
     setPfBar(true, p.items.length);
     setAutoLinkedUI(true);
+    /* v44-15: portfolio 연동 데이터를 다시 불러올 때 공유 필터도 함께 읽는다 */
+    loadSharedFilter();
     renderRows();
     refreshNow();
     return true;
@@ -1401,6 +1498,8 @@
     detailAnnualHead: document.getElementById("detailAnnualHead"),
     detailBody: document.getElementById("detailBody"),
     detailFoot: document.getElementById("detailFoot"),
+    detailWrap: document.getElementById("detailWrap"),
+    detailEmpty: document.getElementById("detailEmpty"),
     navCalcLink: document.getElementById("navCalcLink"),
     hintCalcLink: document.getElementById("hintCalcLink"),
     calcLink: document.getElementById("calcLink")
@@ -1723,6 +1822,7 @@
       idx: row.idx,
       sym: row.sym,
       acct: acctOf(row.acct),
+      memo: memoOf(row.memo),
       name: d.name,
       exchange: d.exchange,
       currency: ccy,
@@ -1810,6 +1910,7 @@
   }
 
   var currentModel = null;
+  var currentFullModel = null;
   var chartTotals = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   var chartGeom = null;
   var chartHover = -1;
@@ -1901,28 +2002,33 @@
     return "./?div=" + man + "&from=calendar&grossWon=" + Math.round(model.totalBefore);
   }
 
-  function renderSummary(model) {
+  function renderSummary(model, fullModel) {
     var after = state.taxMode !== "before";
     var modeText = after ? "세후" : "세전";
     var usd = isUsdMode();
     var curSuffix = usd ? "달러 환산($)" : "원화";
-    var href = calcHref(model);
+    /* v44-15: 계좌·별칭 필터가 걸려도 계산기 링크에는 전체 종목 기준 금액을 넘긴다 */
+    var full = fullModel || model;
+    var href = calcHref(full);
+    var filterOn = calFilterActive();
+    var fLabel = calFilterLabel();
+    var fPre = filterOn ? (fLabel + " 기준 · ") : "";
     if (els.navCalcLink) els.navCalcLink.setAttribute("href", href);
     if (els.hintCalcLink) els.hintCalcLink.setAttribute("href", href);
     if (els.calcLink) els.calcLink.setAttribute("href", href);
 
     els.summaryModePill.textContent = modeText + " 기준";
-    els.heroLabel.textContent = "연간 예상 배당금 · " + modeText + (usd ? " · 달러 환산($)" : " (원화 환산)");
+    els.heroLabel.textContent = "연간 예상 배당금 · " + modeText + (filterOn ? " · " + fLabel + " 기준" : "") + (usd ? " · 달러 환산($)" : " (원화 환산)");
     els.heroAnnual.textContent = fmtMoney(model.total);
-    if (els.monthChartMode) els.monthChartMode.textContent = modeText + " · " + curSuffix;
+    if (els.monthChartMode) els.monthChartMode.textContent = modeText + " · " + curSuffix + (filterOn ? " · " + fLabel + " 기준" : "");
 
     var withheld = model.totalBefore - model.totalAfter;
     if (model.tickers.length === 0 && model.loading.length > 0) {
-      els.heroSub.textContent = "보유 종목 배당 내역을 불러오는 중…";
+      els.heroSub.textContent = fPre + "보유 종목 배당 내역을 불러오는 중…";
     } else if (after) {
-      els.heroSub.textContent = "세전 " + fmtMoney(model.totalBefore) + " · 원천징수(예상) " + fmtMoney(withheld);
+      els.heroSub.textContent = fPre + "세전 " + fmtMoney(model.totalBefore) + " · 원천징수(예상) " + fmtMoney(withheld);
     } else {
-      els.heroSub.textContent = "원천징수 차감 시 세후 " + fmtMoney(model.totalAfter) + " · 원천징수(예상) " + fmtMoney(withheld);
+      els.heroSub.textContent = fPre + "원천징수 차감 시 세후 " + fmtMoney(model.totalAfter) + " · 원천징수(예상) " + fmtMoney(withheld);
     }
 
     els.kpiMonthly.textContent = fmtMoney(Math.round(model.total / 12));
@@ -1936,6 +2042,8 @@
       els.kpiTickersSub.textContent = symText;
     } else if (model.loading.length > 0) {
       els.kpiTickersSub.textContent = "불러오는 중…";
+    } else if (filterOn) {
+      els.kpiTickersSub.textContent = "선택한 조건(" + fLabel + ")에 해당하는 종목 없음";
     } else {
       els.kpiTickersSub.textContent = "종목을 입력해 주세요";
     }
@@ -1944,25 +2052,51 @@
     els.kpiPaymentsSub.textContent = "최근 1년 기준";
 
     // 금융소득 2,000만 원 간이 게이지 (세전 · 일반계좌 기준 — ISA·연금저축·IRP 분리과세·과세이연 제외)
+    // v44-15: 계좌·별칭 필터가 걸리면 선택된 종목만으로 계산 · 절세계좌만/빈 조건이면 문턱 제외 안내
     var gross = Math.round(model.generalBefore || 0);
     var tfExcluded = Math.round(model.taxFreeBefore || 0);
     var tfSuffix = tfExcluded > 0 ? " · 절세계좌 " + fmtWon(tfExcluded) + " 제외" : "";
     var pct = FIN_LIMIT > 0 ? (gross / FIN_LIMIT) * 100 : 0;
+    if (!isFinite(pct) || pct < 0) pct = 0;
+    var anyLoading = model.loading.length > 0;
+    var emptyFilter = filterOn && model.tickers.length === 0 && !anyLoading;
+    var onlyTaxFree = false, tfNames = [];
+    if (filterOn && model.tickers.length > 0) {
+      onlyTaxFree = true;
+      for (var ti = 0; ti < model.tickers.length; ti++) {
+        var tt = model.tickers[ti];
+        if (tt.acct === "general") { onlyTaxFree = false; break; }
+        var tlab = acctLabelOf(tt.acct);
+        if (tfNames.indexOf(tlab) === -1) tfNames.push(tlab);
+      }
+    }
     els.limitPct.textContent = pct.toFixed(1) + "%";
     els.limitFill.style.width = Math.min(100, Math.max(0, pct)) + "%";
     els.limitBox.classList.remove("warn", "over");
 
-    if (gross > FIN_LIMIT) {
-      els.limitBox.classList.add("over");
-      els.limitSub.textContent = "일반계좌 세전 연 배당 " + fmtWon(gross) + " / 20,000,000원 · 한도 초과 " + fmtWon(gross - FIN_LIMIT) + tfSuffix;
+    if (emptyFilter) {
+      els.limitPct.textContent = "0.0%";
+      els.limitFill.style.width = "0%";
+      els.limitSub.textContent = "선택한 조건(" + fLabel + ")에 해당하는 종목이 없어요 · 2,000만 문턱 제외";
       els.limitMsg.hidden = false;
-      els.limitMsg.innerHTML = "⚠️ 금융소득 2,000만 원 한도를 넘었어요. 초과분은 종합과세(6~45%)와 건강보험료 추가 부과 대상이 될 수 있어요. <a href=\"./\">계산기에서 정확한 세금·건보료 확인 →</a>";
+      els.limitMsg.innerHTML = "ℹ️ 선택한 조건에 해당하는 종목이 없어 합계가 0원이에요. 내 포트폴리오에서 다른 계좌·별칭을 골라 보세요.";
+    } else if (onlyTaxFree) {
+      els.limitPct.textContent = "0.0%";
+      els.limitFill.style.width = "0%";
+      els.limitSub.textContent = "절세계좌만 선택됨 · 2,000만 문턱 제외";
+      els.limitMsg.hidden = false;
+      els.limitMsg.innerHTML = "✅ 선택한 종목이 전부 절세계좌(" + esc(tfNames.join("·")) + ")라 2,000만 원 문턱(종합과세·건보료) 대상 배당이 0원이에요.";
+    } else if (gross > FIN_LIMIT) {
+      els.limitBox.classList.add("over");
+      els.limitSub.textContent = fPre + "일반계좌 세전 연 배당 " + fmtWon(gross) + " / 20,000,000원 · 한도 초과 " + fmtWon(gross - FIN_LIMIT) + tfSuffix;
+      els.limitMsg.hidden = false;
+      els.limitMsg.innerHTML = (filterOn ? "⚠️ 선택한 일반계좌는 금융소득 2,000만 원 한도를 넘었어요." : "⚠️ 금융소득 2,000만 원 한도를 넘었어요.") + " 초과분은 종합과세(6~45%)와 건강보험료 추가 부과 대상이 될 수 있어요. <a href=\"./\">계산기에서 정확한 세금·건보료 확인 →</a>";
     } else {
-      els.limitSub.textContent = "일반계좌 세전 연 배당 " + fmtWon(gross) + " / 20,000,000원 · 여유 " + fmtWon(FIN_LIMIT - gross) + tfSuffix;
+      els.limitSub.textContent = fPre + "일반계좌 세전 연 배당 " + fmtWon(gross) + " / 20,000,000원 · 여유 " + fmtWon(FIN_LIMIT - gross) + tfSuffix;
       if (pct >= 80) {
         els.limitBox.classList.add("warn");
         els.limitMsg.hidden = false;
-        els.limitMsg.innerHTML = "한도의 80%를 넘었어요. 연말 추가 배당 전에 한도를 확인해 보세요. <a href=\"./\">계산기에서 확인 →</a>";
+        els.limitMsg.innerHTML = (filterOn ? "선택한 일반계좌는 한도의 " : "한도의 ") + "80%를 넘었어요. 연말 추가 배당 전에 한도를 확인해 보세요. <a href=\"./\">계산기에서 확인 →</a>";
       } else {
         els.limitMsg.hidden = true;
         els.limitMsg.innerHTML = "";
@@ -1985,7 +2119,8 @@
       els.loadErrorBox.innerHTML = "";
     }
 
-    els.holdingCountPill.textContent = model.count + "종목";
+    /* v44-15: 종목 편집 목록(① 보유 종목·수량)은 필터와 무관하게 전체 종목 수를 표시 */
+    els.holdingCountPill.textContent = full.count + "종목";
 
     // v39: 큰 숫자 히어로 · 세후/세전 토글 · 다가오는 배당 일정
     var heroEl = document.getElementById("v39Hero");
@@ -1998,12 +2133,12 @@
       var totalNow = Math.round(model.total);
       if (numEl) numEl.textContent = usd ? fmtUsdMoney(toUsdFromKrw(model.total)) : totalNow.toLocaleString("ko-KR");
       if (unitEl) unitEl.textContent = usd ? "" : "원";
-      if (lblEl) lblEl.innerHTML = "연간 예상 배당 <em>(" + modeText + (usd ? " · $" : "") + ")</em>";
+      if (lblEl) lblEl.innerHTML = "연간 예상 배당 <em>(" + modeText + (usd ? " · $" : "") + (filterOn ? " · " + esc(fLabel) + " 기준" : "") + ")</em>";
       if (monEl) monEl.textContent = fmtMoney(Math.round(model.total / 12));
       if (subEl) {
-        if (model.tickers.length === 0 && model.loading.length > 0) subEl.textContent = "배당 내역을 불러오는 중…";
-        else if (after) subEl.textContent = "세전 " + fmtMoney(model.totalBefore) + " · 원천징수(예상) " + fmtMoney(withheld);
-        else subEl.textContent = "원천징수 차감 시 세후 " + fmtMoney(model.totalAfter) + " · 원천징수(예상) " + fmtMoney(withheld);
+        if (model.tickers.length === 0 && model.loading.length > 0) subEl.textContent = fPre + "배당 내역을 불러오는 중…";
+        else if (after) subEl.textContent = fPre + "세전 " + fmtMoney(model.totalBefore) + " · 원천징수(예상) " + fmtMoney(withheld);
+        else subEl.textContent = fPre + "원천징수 차감 시 세후 " + fmtMoney(model.totalAfter) + " · 원천징수(예상) " + fmtMoney(withheld);
       }
     }
     syncV39TaxToggle();
@@ -2020,12 +2155,17 @@
     var today = new Date();
     var before = state.taxMode === "before";
     /* v44-9: 같은 종목이 여러 계좌에 나뉘어 있으면 주수를 합산해 일정 한 줄로 */
+    /* v44-15: 계좌·별칭 필터가 걸리면 선택된 종목만 일정에 포함 */
+    var filterOn = calFilterActive();
+    var matchedQty = 0;
     var bySym = {}, order = [];
     for (var hi = 0; hi < state.holdings.length && hi < MAX_ROWS; hi++) {
       var h = state.holdings[hi] || {};
       var sym = String(h.symbol || "").trim().toUpperCase();
       var qty = Math.floor(Number(h.qty) || 0);
       if (!sym || qty <= 0) continue;
+      if (filterOn && !calFilterMatch(h.acct, h.memo)) continue;
+      matchedQty += qty;
       if (!bySym[sym]) { bySym[sym] = 0; order.push(sym); }
       bySym[sym] += qty;
     }
@@ -2052,10 +2192,15 @@
     if (!items.length) {
       var anyLoading = false;
       for (var j = 0; j < state.holdings.length; j++) {
+        if (filterOn && !calFilterMatch(state.holdings[j] && state.holdings[j].acct, state.holdings[j] && state.holdings[j].memo)) continue;
         var cc = dataCache[String(state.holdings[j].symbol || "").toUpperCase()];
         if (!cc || cc.status === "loading") anyLoading = true;
       }
-      listEl.innerHTML = '<li class="c39-upempty">' + (anyLoading ? "배당 일정을 불러오는 중…" : "향후 120일 내 예정된 추정 배당이 없어요.") + "</li>";
+      var emptyMsg;
+      if (anyLoading) emptyMsg = "배당 일정을 불러오는 중…";
+      else if (filterOn && matchedQty <= 0) emptyMsg = "선택한 조건(" + esc(calFilterLabel()) + ")에 해당하는 배당 일정이 없어요.";
+      else emptyMsg = "향후 120일 내 예정된 추정 배당이 없어요.";
+      listEl.innerHTML = '<li class="c39-upempty">' + emptyMsg + "</li>";
       return;
     }
     var html = "";
@@ -2362,7 +2507,9 @@
   function renderDetail(rows, model) {
     var after = state.taxMode !== "before";
     var modeText = after ? "세후" : "세전";
-    els.detailModeLabel.textContent = modeText + " 기준 · " + (isUsdMode() ? "달러 환산($)" : "원화");
+    var filterOn = calFilterActive();
+    var fLabel = calFilterLabel();
+    els.detailModeLabel.textContent = modeText + " 기준 · " + (isUsdMode() ? "달러 환산($)" : "원화") + (filterOn ? " · " + fLabel + " 기준" : "");
     els.detailAnnualHead.textContent = "연간 예상 배당 (" + modeText + (isUsdMode() ? " · 달러" : "") + ")";
 
     var tByIdx = {};
@@ -2396,7 +2543,7 @@
       /* v41: 표기 통일 — 깔끔한 코드(.KS 제거) + 한글 공식명 */
       var showCode = (typeof L !== "undefined" && L.codeOf) ? L.codeOf(t.sym) : t.sym;
       var showName = (typeof L !== "undefined" && L.nameOf) ? L.nameOf(t.sym, t.name) : t.name;
-      var nameText = "<span class=\"dt-acct\">" + esc(acctLabelOf(t.acct)) + "</span>";
+      var nameText = "<span class=\"dt-acct\">" + esc(acctLabelOf(t.acct) + (t.memo ? " · " + t.memo : "")) + "</span>";
       if (showName && showName.toUpperCase() !== showCode.toUpperCase()) {
         nameText += "<span class=\"dt-name\" title=\"" + esc(showName) + "\">" + esc(showName) + "</span>";
       }
@@ -2413,6 +2560,13 @@
         "<td>" + weightText + "</td>" +
         "</tr>";
     }
+    /* v44-15: 필터에 해당하는 종목이 0개면 600px 넓은 표 대신 표를 숨기고 안내 문구만 */
+    var emptyFilterView = !html && filterOn && !(model.loading.length > 0);
+    if (els.detailEmpty) {
+      els.detailEmpty.hidden = !emptyFilterView;
+      els.detailEmpty.textContent = emptyFilterView ? ("선택한 조건(" + fLabel + ")에 해당하는 종목이 없어요. 내 포트폴리오에서 다른 계좌·별칭을 골라 보세요.") : "";
+    }
+    if (els.detailWrap) els.detailWrap.hidden = emptyFilterView;
     els.detailBody.innerHTML = html;
 
     if (model.tickers.length > 0) {
@@ -2450,16 +2604,29 @@
       if (r.status === "loading" && r.sym && !dataCache[r.sym]) fetchTickerData(r.sym);
     }
 
-    // 2) 모델 계산
-    var model = buildModel(rows);
+    // 2) 모델 계산 — 전체 종목 기준 fullModel과 화면에 그리는 model(필터 적용)을 나눈다
+    //    v44-15: 계좌·별칭 필터가 걸리면 선택된 종목만 화면 집계(차트·KPI·월별 카드·상세·문턱)에 쓴다.
+    //    state.holdings(편집 목록 · 저장값 divcal_state_v1)는 언제나 전체 그대로다.
+    var fullModel = buildModel(rows);
+    var filterOn = calFilterActive();
+    var viewRows = rows;
+    if (filterOn) {
+      viewRows = [];
+      for (var fi = 0; fi < rows.length; fi++) {
+        if (calFilterMatch(rows[fi].acct, rows[fi].memo)) viewRows.push(rows[fi]);
+      }
+    }
+    var model = filterOn ? buildModel(viewRows) : fullModel;
     currentModel = model;
+    currentFullModel = fullModel;
     chartTotals = model.months.map(function (m) { return m.total; });
 
     // 3) 렌더
     updateRowUI(rows);
-    renderSummary(model);
+    renderFilterBar();
+    renderSummary(model, fullModel);
     renderMonthGrid(model);
-    renderDetail(rows, model);
+    renderDetail(viewRows, model);
     resizeChart();
     updateIcsButton(model);
     if (selectedMonth >= 0 && currentModel.months[selectedMonth]) positionTip(selectedMonth);
@@ -3311,6 +3478,8 @@
   function init() {
     var saved = loadState();
     state = saved || defaultState();
+    /* v44-15: 내 포트폴리오에서 고른 계좌·별칭 필터(rl_pf_view_filter_v1)를 페이지 진입 시 읽는다 */
+    loadSharedFilter();
 
     var fromPortfolio = false;
     try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -3351,6 +3520,7 @@
     bindStaticEvents();
     bindV39TaxToggle();
     bindCurToggle();
+    bindFilterBar();
     syncCurToggle();
     syncTaxChips();
     syncFxInput();
@@ -3359,6 +3529,14 @@
 
     window.addEventListener("resize", scheduleResize);
     window.addEventListener("scroll", scheduleAcPosition, true);
+    /* v44-15: 내 포트폴리오로 돌아갔다가(뒤로가기 캐시) 오거나 다른 탭에서 필터를 바꾸면 공유 필터 다시 읽기 */
+    var refreshSharedFilter = function () {
+      var prevA = calFilter.acct, prevM = calFilter.memo;
+      loadSharedFilter();
+      if (prevA !== calFilter.acct || prevM !== calFilter.memo) refreshNow();
+    };
+    window.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) refreshSharedFilter(); });
+    window.addEventListener("storage", function (ev) { if (!ev || ev.key === PF_FILTER_KEY) refreshSharedFilter(); });
     /* v42-1: 딥링크 스크롤 뒤 사용자가 직접 움직이면 더 이상 끌어오지 않음 */
     var markUserScrolled = function () { if (calDeepLinkPending || calMonthScrollGuard) calDeepLinkUserScrolled = true; };
     window.addEventListener("wheel", markUserScrolled, { passive: true });
@@ -3417,10 +3595,23 @@
           total: currentModel.total, totalBefore: currentModel.totalBefore, totalAfter: currentModel.totalAfter,
           generalBefore: currentModel.generalBefore, taxFreeBefore: currentModel.taxFreeBefore,
           count: currentModel.count, symbols: currentModel.symbols,
-          tickers: currentModel.tickers.map(function (t) { return { sym: t.sym, acct: t.acct, qty: t.qty, annual: t.annual, annualBefore: t.annualBefore, freq: t.freq }; }),
+          loading: currentModel.loading.length, errors: currentModel.errors.length,
+          tickers: currentModel.tickers.map(function (t) { return { sym: t.sym, acct: t.acct, memo: t.memo, qty: t.qty, annual: t.annual, annualBefore: t.annualBefore, annualAfter: t.annualAfter, freq: t.freq, payments: t.payments, months: t.months }; }),
           months: currentModel.months.map(function (m) { return { total: m.total, items: m.items }; })
         };
-      }
+      },
+      getFullModel: function () {
+        if (!currentFullModel) return null;
+        return {
+          total: currentFullModel.total, totalBefore: currentFullModel.totalBefore, totalAfter: currentFullModel.totalAfter,
+          generalBefore: currentFullModel.generalBefore, taxFreeBefore: currentFullModel.taxFreeBefore,
+          count: currentFullModel.count, symbols: currentFullModel.symbols,
+          loading: currentFullModel.loading.length, errors: currentFullModel.errors.length,
+          tickers: currentFullModel.tickers.map(function (t) { return { sym: t.sym, acct: t.acct, memo: t.memo, qty: t.qty, annual: t.annual, annualBefore: t.annualBefore, annualAfter: t.annualAfter, freq: t.freq, payments: t.payments, months: t.months }; })
+        };
+      },
+      getFilter: function () { return { acct: calFilter.acct, memo: calFilter.memo, active: calFilterActive(), label: calFilterLabel() }; },
+      getState: function () { return JSON.parse(JSON.stringify({ holdings: state.holdings, taxMode: state.taxMode, fxRate: state.fxRate, currencyMode: state.currencyMode })); }
     };
   }
 
