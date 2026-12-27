@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 배당 연구소 v44-22 — 미국 115종 + 국내 53종 = 168종 확정 배당 일정(배당락일·기준일·지급일) 일일 수집 스크립트.
+"""로냥랩 배당 연구소 v44-23 — 미국 176종 + 국내 101종 = 277종 확정 배당 일정(배당락일·기준일·지급일) 일일 수집 스크립트.
 
-- 랭킹 목록(`data/dividend-etfs.json` · 120종)은 그대로 두고, 이 수집기의 '확정 배당락·기준일·지급일' 대상만 확대한다.
-- 입력: data/etf-universe.json 의 market == "US" 종목 전체(87종)
-        + EXTRA_US — 인기 미국 빅테크·배당주 30종(기존 87종과 겹치는 XOM·CVX 자동 제거 → 28종 추가)
-        data/dividend-etfs.json 의 market == "KR" 국내 ETF 33종(심볼 예: 458730.KS · 0052D0.KS · 088980.KS)
-        + EXTRA_KR — 국내 대표 고배당주 20종(한글명 매핑 포함 · 기존 33종과 중복 시 자동 제거 · 예: 005930.KS 삼성전자)
+- 랭킹 목록(`data/etf-universe.json` · `data/dividend-etfs.json`)이 v44-23에서 271종(ETF 98 · 개별주 173)으로
+  넓어지면서, 이 수집기의 '확정 배당락·기준일·지급일' 대상도 같은 277종(대상 목록)으로 확대한다.
+- 입력: data/etf-universe.json 의 market == "US" 종목 전체(176종: ETF 66 + 개별주 110)
+        + EXTRA_US — 인기 미국 빅테크·배당주 30종(v44-22 · 기존과 중복은 자동 제거)
+        + EXTRA_US_V2 — v44-23 추가 미국 배당주·리츠·BDC·ETF 82종 목록(이미 universe에 있으면 중복 자동 제거 · 안전망)
+        data/dividend-etfs.json 의 market == "KR" 종목 전체(97종: ETF 32 + 개별주 65)
+        + EXTRA_KR — 국내 대표 고배당주 20종(v44-22)
+        + EXTRA_KR_V2 — v44-23 추가 국내 금융·지주·공기업·리츠 48종 목록(랭킹 데이터에서 빠진 무배당·조회불가 4종 보강 · 중복 자동 제거)
 - 출력: data/dividend-calendar.json
     { note, items: { "SCHD": { symbol, ticker, name, market, currency, source, updatedAt, checkedAt,
                          events: [{ exDate, recordDate, payDate, amount, status }, ...] } } }
@@ -20,9 +23,9 @@
 - 약관 주의: 미국 주식·ETF는 추후 공개 앱 재표시 허용 API로 교체 가능하도록 어댑터 구조 유지 ·
   국내 ETF 배당 일정은 StockAnalysis KRX 공개 페이지 수집 · DART(일반 주식용)와 별도로 SEIBro/운용사 공시 소스 필요 (note 필드에 함께 기재)
 - 소스(무료 공개, 추가 패키지 없음 · 파이썬 표준 라이브러리만):
-    1) StockAnalysis 미국 배당 내역 페이지(HTML) — 이 환경에서 87/87 실제 수집 검증됨
+    1) StockAnalysis 미국 배당 내역 페이지(HTML) — 미국 176종
        https://stockanalysis.com/etf/{sym}/dividend/  (없으면 /stocks/{sym}/dividend/)
-    2) StockAnalysis KRX 배당 내역 페이지(HTML) — 국내 33종
+    2) StockAnalysis KRX 배당 내역 페이지(HTML) — 국내 101종
        https://stockanalysis.com/quote/krx/{6자리(또는 0052D0 등 KRX 코드)}/dividend/
     3) Nasdaq 공개 JSON API(미국만) — 실행 시작 시 1회 연결 확인(probe).
        연결되면 종목별로 함께 조회해 StockAnalysis 에 없는 예정 일정을 보강한다.
@@ -64,14 +67,14 @@ UTC = timezone.utc
 # data/dividend-calendar.json meta.note 에 그대로 들어가는 약관 주의 문구 (필수)
 SCHEMA_NOTE = ("미국 주식·ETF는 추후 공개 앱 재표시 허용 API로 교체 가능하도록 어댑터 구조 유지 · "
                "국내 ETF는 DART(일반 주식용)와 별도로 SEIBro/운용사 공시 소스 필요")
-NOTE_KR = ("국내 %d종(ETF 33종 + 대표 고배당주 %d종) 배당 일정은 StockAnalysis KRX 공개 페이지(quote/krx/{코드}/dividend)에서 수집 · "
+NOTE_KR = ("국내 %d종(ETF %d종 + 대표 배당주 %d종) 배당 일정은 StockAnalysis KRX 공개 페이지(quote/krx/{코드}/dividend)에서 수집 · "
            "공식 공시 고정 항목(source *_public_notice / pinned)은 다른 값이 와도 덮어쓰지 않고 보존 · "
            "국내 종목 공식 공시 소스(SEIBro/DART/운용사)로 교체 가능하도록 어댑터 구조 유지")
 
 # ---------------------------------------------------------------- v44-22 추가 수집 대상
-# 랭킹 목록(120종)은 그대로 유지하고 확정 배당 일정 수집 대상만 늘린다(차단 걱정 없는 선 · 총 +48종 → 168종).
-#  · EXTRA_US — 인기 미국 빅테크·배당주 30종(기존 87종과 중복(XOM·CVX)은 자동 제거)
-#  · EXTRA_KR — 국내 대표 고배당주 20종(한글명 매핑 포함 · 기존 국내 ETF 33종과 중복 시 자동 제거)
+# v44-23부터는 위 universe(미국)·dividend-etfs(국내)가 이미 270종으로 넓어져 대부분 자동 포함된다.
+#  · EXTRA_US — 인기 미국 빅테크·배당주 30종(기존 목록과 중복(XOM·CVX 등)은 자동 제거)
+#  · EXTRA_KR — 국내 대표 고배당주 20종(한글명 매핑 포함 · 기존 국내 목록과 중복 시 자동 제거)
 #    ※ 088980.KS 맥쿼리인프라 공식 공시 350원 보호 규칙(protected)은 이 목록과 무관하게 절대 유지된다.
 EXTRA_US = {
     "AAPL": "애플",
@@ -127,6 +130,49 @@ EXTRA_KR = {
     "051910.KS": "LG화학",
     "015760.KS": "한국전력",
     "086280.KS": "현대글로비스",
+}
+
+# ---------------------------------------------------------------- v44-23 추가 수집 대상(V2)
+# v44-23에서 랭킹(universe·dividend-etfs)이 270종으로 넓어져 대부분은 이미 대상에 들어 있다.
+# 아래 목록은 랭킹 데이터에서 빠진 종목(무배당·조회 불가 등)을 보강하기 위한 안전망이며,
+# 중복은 심볼 기준으로 자동 제거된다. (※ 088980.KS 맥쿼리인프라 공식 공시 보호는 언제나 유지)
+EXTRA_US_V2 = {
+    "WFC": "웰스파고", "C": "씨티그룹", "GS": "골드만삭스", "MS": "모건스탠리", "BLK": "블랙록",
+    "TROW": "T. 로우 프라이스", "BEN": "프랭클린 리소시즈", "PRU": "프루덴셜", "MET": "메트라이프", "AFL": "애플락",
+    "CB": "처브", "PGR": "프로그레시브", "SO": "서던컴퍼니", "DUK": "듀크에너지", "D": "도미니언에너지",
+    "ED": "콘솔리데이티드 에디슨", "AEP": "아메리칸 일렉트릭", "EXC": "엑셀론", "XEL": "엑셀에너지", "KMB": "킴벌리클라크",
+    "CL": "콜게이트", "GIS": "제너럴밀스", "KHC": "크래프트하인즈", "HRL": "호멜", "MDLZ": "몬델리즈",
+    "PM": "필립모리스", "SYY": "식스코", "ADM": "아처대니얼스", "EMR": "에머슨", "ITW": "일리노이툴웍스",
+    "MMM": "3M", "ADP": "ADP", "GD": "제너럴다이내믹스", "LMT": "록히드마틴", "RTX": "RTX",
+    "DE": "존디어", "UPS": "UPS", "WM": "웨이스트매니지먼트", "TXN": "텍사스인스트루먼트", "AMGN": "암젠",
+    "GILD": "길리어드", "BMY": "브리스톨마이어스", "CVS": "CVS헬스", "CI": "시그나", "MDT": "메드트로닉",
+    "AVGO": "브로드컴", "LOW": "로우스",
+    "EPR": "EPR프로퍼티스", "NNN": "NNN리츠", "VICI": "VICI프로퍼티스", "PSA": "퍼블릭스토리지", "DLR": "디지털리얼티",
+    "AMT": "아메리칸타워", "CCI": "크라운캐슬", "AVB": "아발론베이", "ESS": "에섹스프로퍼티", "EPD": "엔터프라이즈프로덕츠",
+    "ET": "에너지트랜스퍼", "MPLX": "MPLX", "ARCC": "아레스캐피털", "HTGC": "허큘리스캐피털", "OBDC": "블루아울",
+    "CSWC": "캐피털사우스웨스트", "TSLX": "식스스트리트", "GAIN": "글래드스톤인베스트먼트", "LAND": "글래드스톤랜드",
+    "SPYD": "SPDR S&P500 고배당", "HDV": "iShares 미국 대형 고배당", "NOBL": "ProShares 배당귀족",
+    "RDVY": "First Trust 배당성장", "FDVV": "Fidelity 고배당", "CGDV": "Capital Group 배당 밸류",
+    "FEPI": "REX FANG&Innovation", "AIPI": "REX AI 프리미엄 인컴", "IWMI": "NEOS 러셀2000 하이 인컴",
+    "SPYT": "Defiance S&P500 타겟 인컴", "QQQT": "Defiance 나스닥100 타겟 인컴", "QDTE": "Roundhill 나스닥100 0DTE",
+    "XDTE": "Roundhill S&P500 0DTE", "RDTE": "Roundhill 러셀2000 0DTE", "YMAX": "YieldMax 옵션 인컴 종합",
+    "YMAG": "YieldMax 매그니피센트7",
+}
+
+EXTRA_KR_V2 = {
+    "138040.KS": "메리츠금융지주", "000810.KS": "삼성화재", "005830.KS": "DB손해보험", "032830.KS": "삼성생명",
+    "138930.KS": "BNK금융지주", "175330.KS": "JB금융지주", "139130.KS": "iM금융지주", "071050.KS": "한국금융지주",
+    "005940.KS": "NH투자증권", "016360.KS": "삼성증권", "006800.KS": "미래에셋증권", "039490.KS": "키움증권",
+    "003540.KS": "대신증권", "001450.KS": "현대해상", "088350.KS": "한화생명", "003490.KS": "대한항공",
+    "036460.KS": "한국가스공사", "071320.KS": "지역난방공사", "010950.KS": "S-Oil", "012330.KS": "현대모비스",
+    "017800.KS": "현대엘리베이터", "004020.KS": "현대제철", "000100.KS": "유한양행", "021240.KS": "코웨이",
+    "097950.KS": "CJ제일제당", "004370.KS": "농심", "005300.KS": "롯데칠성", "000880.KS": "한화",
+    "034730.KS": "SK", "003550.KS": "LG", "028260.KS": "삼성물산", "001040.KS": "CJ",
+    "018260.KS": "삼성에스디에스", "000150.KS": "두산", "241560.KS": "두산밥캣", "009150.KS": "삼성전기",
+    "006400.KS": "삼성SDI", "035720.KS": "카카오", "011200.KS": "HMM",
+    "330590.KS": "롯데리츠", "395400.KS": "SK리츠", "357120.KS": "코람코라이프인프라리츠",
+    "365550.KS": "ESR켄달스퀘어리츠", "293940.KS": "신한알파리츠", "348950.KS": "제이알글로벌리츠",
+    "404990.KS": "신한서부티엔디리츠", "350520.KS": "이지스레지던스리츠", "094800.KS": "맵스리얼티1",
 }
 
 # 요청 사이 랜덤 슬립(차단 방지) — v44-22: 0.15~0.35s
@@ -421,15 +467,23 @@ def main():
         universe = json.load(f)
     us_metas = [it for it in universe.get("items", []) if it.get("market") == "US"]
 
-    # v44-22: 인기 미국 빅테크·배당주(EXTRA_US) 추가 — 기존 87종과 중복(대소문자 무시)은 자동 제거
+    # v44-22: 인기 미국 빅테크·배당주(EXTRA_US) 추가 — 기존 목록과 중복(대소문자 무시)은 자동 제거
     us_have = {str(m.get("sym") or "").upper() for m in us_metas}
     extra_us_added = []
     for sym, nm in EXTRA_US.items():
         if sym.upper() in us_have:
             continue
         us_have.add(sym.upper())
-        us_metas.append({"sym": sym, "name": nm})
+        us_metas.append({"sym": sym, "name": nm, "assetType": "stock"})
         extra_us_added.append(sym)
+    # v44-23: EXTRA_US_V2(미국 배당주·리츠·BDC·ETF 61종) — universe에 이미 있으면 중복 자동 제거(안전망)
+    extra_us_v2_added = []
+    for sym, nm in EXTRA_US_V2.items():
+        if sym.upper() in us_have:
+            continue
+        us_have.add(sym.upper())
+        us_metas.append({"sym": sym, "name": nm, "assetType": "stock"})
+        extra_us_v2_added.append(sym)
 
     # v44-21: 국내 33종 — data/dividend-etfs.json 의 market == "KR" 종목(심볼 예: 458730.KS · 0052D0.KS · 088980.KS)
     kr_metas = []
@@ -443,12 +497,13 @@ def main():
             code = sym.split(".")[0].strip()
             if not sym or not code:
                 continue
-            kr_metas.append({"sym": sym, "code": code, "name": it.get("name") or sym})
+            kr_metas.append({"sym": sym, "code": code, "name": it.get("name") or sym,
+                             "assetType": "stock" if str(it.get("assetType") or "").lower() == "stock" else "etf"})
     except Exception as e:  # noqa: BLE001
         print("KR list load failed: %s: %s" % (type(e).__name__, e), flush=True)
         kr_metas = []
 
-    # v44-22: 국내 대표 고배당주(EXTRA_KR) 추가 — 기존 국내 ETF 33종과 중복 시 자동 제거 · 한글명 매핑 사용
+    # v44-22: 국내 대표 고배당주(EXTRA_KR) 추가 — 기존 국내 목록과 중복 시 자동 제거 · 한글명 매핑 사용
     kr_have = {m["sym"] for m in kr_metas}
     extra_kr_added = []
     for sym, nm in EXTRA_KR.items():
@@ -456,12 +511,26 @@ def main():
         if sym in kr_have or not code:
             continue
         kr_have.add(sym)
-        kr_metas.append({"sym": sym, "code": code, "name": nm})
+        kr_metas.append({"sym": sym, "code": code, "name": nm, "assetType": "stock"})
         extra_kr_added.append(sym)
+    # v44-23: EXTRA_KR_V2(국내 금융·지주·공기업·리츠 39종) — 중복 자동 제거 · 랭킹 데이터에 없는 종목 보강
+    extra_kr_v2_added = []
+    for sym, nm in EXTRA_KR_V2.items():
+        code = str(sym).split(".")[0].strip()
+        if sym in kr_have or not code:
+            continue
+        kr_have.add(sym)
+        kr_metas.append({"sym": sym, "code": code, "name": nm, "assetType": "stock"})
+        extra_kr_v2_added.append(sym)
 
-    print("targets: US %d (기본 %d + EXTRA_US %d) · KR %d (기본 %d + EXTRA_KR %d)" % (
-        len(us_metas), len(us_metas) - len(extra_us_added), len(extra_us_added),
-        len(kr_metas), len(kr_metas) - len(extra_kr_added), len(extra_kr_added)), flush=True)
+    us_etf_n = sum(1 for m in us_metas if m.get("assetType") == "etf")
+    us_stock_n = len(us_metas) - us_etf_n
+    kr_etf_n = sum(1 for m in kr_metas if m.get("assetType") == "etf")
+    kr_stock_n = len(kr_metas) - kr_etf_n
+
+    print("targets: US %d (ETF %d + 개별주 %d · EXTRA_US +%d · EXTRA_US_V2 +%d) · KR %d (ETF %d + 개별주 %d · EXTRA_KR +%d · EXTRA_KR_V2 +%d)" % (
+        len(us_metas), us_etf_n, us_stock_n, len(extra_us_added), len(extra_us_v2_added),
+        len(kr_metas), kr_etf_n, kr_stock_n, len(extra_kr_added), len(extra_kr_v2_added)), flush=True)
 
     prev_items = {}
     if os.path.exists(OUT_PATH):
@@ -623,23 +692,29 @@ def main():
     us_failed = [s for s in failed if s not in kr_failed]
 
     payload = {
-        "version": "v44-22",
+        "version": "v44-23",
         "updatedAt": now_iso,
         "asOf": as_of,
         "source": "StockAnalysis dividend history pages (%d US tickers) + StockAnalysis KRX pages (%d KR tickers)" % (len(us_metas), len(kr_metas))
                   + (" + Nasdaq public quote API (merged)" if nasdaq_on else " · Nasdaq API unreachable (skipped)"),
         "sources": src_counts,
         "nasdaqProbe": "ok" if nasdaq_on else "blocked",
-        "note": "확정 배당락일(exDate)·기준일(recordDate)·지급일(payDate)·주당 배당금(amount) · 최근 이력 + 공시된 예정 일정 · 미국 %d종(USD · ETF 87 + 빅테크·배당주 %d) + 국내 %d종(KRW · ETF 33 + 대표 고배당주 %d) · " % (
-                    len(us_metas), len(extra_us_added), len(kr_metas), len(extra_kr_added))
-                + SCHEMA_NOTE + " · " + (NOTE_KR % (len(kr_metas), len(extra_kr_added))) + " · 투자 권유 아님",
+        "note": "확정 배당락일(exDate)·기준일(recordDate)·지급일(payDate)·주당 배당금(amount) · 최근 이력 + 공시된 예정 일정 · 미국 %d종(USD · ETF %d + 개별주 %d) + 국내 %d종(KRW · ETF %d + 개별주 %d) · " % (
+                    len(us_metas), us_etf_n, us_stock_n, len(kr_metas), kr_etf_n, kr_stock_n)
+                + SCHEMA_NOTE + " · " + (NOTE_KR % (len(kr_metas), kr_etf_n, kr_stock_n)) + " · 투자 권유 아님",
         "count": len(items),
         "usCount": len(ok_us),
         "krCount": len(ok_kr),
         "usTarget": len(us_metas),
         "krTarget": len(kr_metas),
+        "usEtf": us_etf_n,
+        "usStock": us_stock_n,
+        "krEtf": kr_etf_n,
+        "krStock": kr_stock_n,
         "extraUS": extra_us_added,
         "extraKR": extra_kr_added,
+        "extraUSV2": extra_us_v2_added,
+        "extraKRV2": extra_kr_v2_added,
         "protectedCount": len(protected_kept),
         "protected": protected_kept,
         "staleCount": len(stale),
@@ -657,9 +732,9 @@ def main():
         f.write("\n")
     os.replace(tmp_path, OUT_PATH)
 
-    print("wrote %s — %d items (US ok %d/%d [기본 %d + 추가 %d] · KR ok %d/%d [기본 %d + 추가 %d] · protected %d · stale %d · failed %d [US %d · KR %d] · extra KR kept %d) · upcoming %d · sources %s · %.1fs" % (
-        OUT_PATH, len(items), len(ok_us), len(us_metas), len(us_metas) - len(extra_us_added), len(extra_us_added),
-        len(ok_kr), len(kr_metas), len(kr_metas) - len(extra_kr_added), len(extra_kr_added), len(protected_kept),
+    print("wrote %s — %d items (US ok %d/%d [ETF %d + 개별주 %d · 추가 %d+%d] · KR ok %d/%d [ETF %d + 개별주 %d · 추가 %d+%d] · protected %d · stale %d · failed %d [US %d · KR %d] · extra KR kept %d) · upcoming %d · sources %s · %.1fs" % (
+        OUT_PATH, len(items), len(ok_us), len(us_metas), us_etf_n, us_stock_n, len(extra_us_added), len(extra_us_v2_added),
+        len(ok_kr), len(kr_metas), kr_etf_n, kr_stock_n, len(extra_kr_added), len(extra_kr_v2_added), len(protected_kept),
         len(stale), len(failed), len(us_failed), len(kr_failed), len(extra_kr_kept), upcoming,
         json.dumps(src_counts, ensure_ascii=False), time.time() - t0), flush=True)
     if protected_kept:
@@ -667,7 +742,8 @@ def main():
     if failed:
         print("failed symbols:", ", ".join("%s(%s)" % (k, v) for k, v in list(failed.items())[:20]), flush=True)
     for s in ("JEPQ", "SCHD", "O", "458730.KS", "486290.KS", "0052D0.KS", "088980.KS",
-              "AAPL", "MSFT", "005930.KS", "105560.KS", "017670.KS", "033780.KS"):
+              "AAPL", "MSFT", "005930.KS", "105560.KS", "017670.KS", "033780.KS",
+              "WFC", "330590.KS", "138040.KS"):
         if s in items:
             print("sample %s:" % s, json.dumps(items[s]["events"][-3:], ensure_ascii=False), "| source", items[s].get("source"), flush=True)
     if "088980.KS" in items:

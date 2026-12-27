@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 배당 연구소 v40 — 배당 ETF 120종 일일 데이터 갱신 스크립트.
+"""로냥랩 배당 연구소 v44-23 — 배당 ETF·개별주 276종 일일 데이터 갱신 스크립트.
 
-- 입력: data/etf-universe.json (종목·분류·별칭 등 고정 메타데이터, 120종)
-- 출력: data/dividend-etfs.json (배당수익률·1년 수익률·TTM 배당·배당 5년 성장률·1억 월 세후 등)
+- 입력: data/etf-universe.json (종목·분류·별칭·assetType("etf"|"stock") 등 고정 메타데이터, 276종)
+- 출력: data/dividend-etfs.json (배당수익률·1년 수익률·TTM 배당·배당 5년 성장률·1억 월 세후 등 · 모든 항목에 assetType 포함)
 - 데이터: Yahoo Finance chart API (v8/finance/chart, range=5y, interval=1wk, events=div)
   · 추가 패키지 없이 파이썬 표준 라이브러리(urllib)만으로 동작합니다. (100% 무료)
   · 4개 워커로 나눠 요청하고 요청 사이에 짧은 지연을 둬서 속도 제한을 피합니다.
@@ -155,6 +155,8 @@ def fetch_item(meta):
 def build_item(meta, m, prev):
     market = meta["market"]
     out = dict(meta)
+    # v44-23: 랭킹 [전체 | ETF | 개별주] 필터용 — 모든 항목에 assetType("etf" | "stock")을 정확히 부여
+    out["assetType"] = "stock" if str(meta.get("assetType") or "").lower() == "stock" else "etf"
     if m is None:
         if not prev:
             return None
@@ -210,11 +212,12 @@ def main():
             if m is None:
                 failed.append(sym)
 
-    items, stale = [], []
+    items, stale, skipped = [], [], []
     for meta in metas:
         it = build_item(meta, results.get(meta["sym"]), prev_map.get(meta["sym"]))
         if it is None:
-            print("SKIP (no data, no previous):", meta["sym"])
+            print("SKIP (no TTM dividend / no data, no previous):", meta["sym"])
+            skipped.append(meta["sym"])
             continue
         if it.get("stale"):
             stale.append(meta["sym"])
@@ -223,14 +226,22 @@ def main():
     items.sort(key=lambda x: x.get("popularity", 999))
     as_of = max((it["asOf"] for it in items if it.get("asOf")), default="")
     now = datetime.now(KST)
+    n_etf = sum(1 for it in items if it.get("assetType") == "etf")
+    n_stock = sum(1 for it in items if it.get("assetType") == "stock")
     payload = {
-        "version": "v40",
+        "version": "v44-23",
         "asOf": as_of,
         "updatedAt": now.isoformat(timespec="seconds"),
         "source": "Yahoo Finance chart API (5y weekly, TTM dividends)",
         "note": ("배당수익률=최근 1년 지급 배당(TTM)÷현재가 · 1년 수익률=배당 재투자 기준 · "
-                 "1억 월 세후=미국 15%·국내 15.4% 원천징수 후 · 투자 권유 아님"),
+                 "1억 월 세후=미국 15%·국내 15.4% 원천징수 후 · ETF·개별주(리츠·BDC 포함) 혼합 · 투자 권유 아님"),
         "count": len(items),
+        "etfCount": n_etf,
+        "stockCount": n_stock,
+        "targetCount": len(metas),
+        "skippedCount": len(skipped),
+        "skipped": skipped,
+        "staleCount": len(stale),
         "items": items,
     }
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
@@ -239,10 +250,12 @@ def main():
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     os.replace(tmp_path, OUT_PATH)
-    print("wrote %s — %d items · asOf %s · stale %d · failed %d" % (
-        OUT_PATH, len(items), as_of, len(stale), len(failed)))
+    print("wrote %s — %d/%d items (ETF %d · 개별주 %d) · asOf %s · stale %d · failed %d · skipped %d" % (
+        OUT_PATH, len(items), len(metas), n_etf, n_stock, as_of, len(stale), len(failed), len(skipped)))
     if stale:
         print("stale:", ", ".join(stale))
+    if skipped:
+        print("skipped (TTM 배당 없음·조회 실패, 직전 값 없음):", ", ".join(skipped))
     return 0
 
 

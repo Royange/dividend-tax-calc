@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 v40 — data/dividend-etfs.json 스냅샷을 ranking.html 안에 심습니다.
+"""로냥랩 v44-23 — data/dividend-etfs.json 스냅샷을 ranking.html 안에 심습니다.
 
 - `/* RANKING_DATA_START */ … /* RANKING_DATA_END */` 사이의 UNIVERSE / FALLBACK 갱신
-- `<ol id="rankList">` 안 `<!-- RANKING_LIST_START -->…<!-- RANKING_LIST_END -->` 정적 목록(초기 배당수익률순) 갱신
+  · v44-23: UNIVERSE 각 항목에 assetType("etf" | "stock") 포함 — [전체 | ETF | 개별주] 필터용
+- `<ol id="rankList">` 안 `<!-- RANKING_LIST_START -->…<!-- RANKING_LIST_END -->` 정적 목록(초기 인기순) 갱신
   · JS가 켜져 있으면 첫 렌더에서 바로 전체 행(펼침 상세 포함)으로 다시 그립니다.
-  · JS가 없거나 크롤러가 읽을 때도 120종 목록이 그대로 보이도록 하는 스냅샷입니다.
+  · JS가 없거나 크롤러가 읽을 때도 전체 종목 목록이 그대로 보이도록 하는 스냅샷입니다.
 """
 import html
 import json
@@ -121,9 +122,10 @@ def main():
     uni_lines = []
     for it in items:
         uni_lines.append(
-            "{sym:%s,ticker:%s,name:%s,nameEn:%s,market:%s,category:%s,isaEligible:%s,stableGrowth:%s,ultrashort:%s,aliases:%s,popularity:%d,freq:%s}" % (
+            "{sym:%s,ticker:%s,name:%s,nameEn:%s,market:%s,category:%s,assetType:%s,isaEligible:%s,stableGrowth:%s,ultrashort:%s,aliases:%s,popularity:%d,freq:%s}" % (
                 json_compact(it["sym"]), json_compact(it.get("ticker", "")), json_compact(it.get("name", "")),
                 json_compact(it.get("nameEn", "")), json_compact(it["market"].lower()), json_compact(it.get("category", "")),
+                json_compact("stock" if str(it.get("assetType") or "").lower() == "stock" else "etf"),
                 "true" if it.get("isaEligible") else "false", "true" if it.get("stableGrowth") else "false",
                 "true" if it.get("ultrashort") else "false", json_compact(it.get("aliases", [])),
                 int(it.get("popularity", 999)), json_compact(it.get("freq", ""))))

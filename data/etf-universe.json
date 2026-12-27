@@ -1,7 +1,7 @@
 {
- "version": "v40",
- "note": "로냥랩 배당 연구소 v40 — 배당·커버드콜·월배당·리츠·BDC·채권·국내상장 ETF 발굴기 유니버스(120종). popularity 1=가장 인기.",
- "count": 120,
+ "version": "v44-23",
+ "note": "로냥랩 배당 연구소 v44-23 — 배당·커버드콜·월배당·리츠·BDC·채권 ETF와 대표 배당주를 합친 종목 발굴기 유니버스(277종 · ETF 98 · 개별주 179 · 미국 176 · 국내 101). popularity 1=가장 인기. assetType: etf | stock",
+ "count": 277,
  "items": [
   {
    "sym": "JEPQ",
@@ -16,7 +16,8 @@
     "젭큐",
     "제프큐"
    ],
-   "popularity": 1
+   "popularity": 1,
+   "assetType": "etf"
   },
   {
    "sym": "SCHD",
@@ -32,7 +33,8 @@
     "슈왑",
     "배당성장"
    ],
-   "popularity": 2
+   "popularity": 2,
+   "assetType": "etf"
   },
   {
    "sym": "458730.KS",
@@ -49,7 +51,8 @@
     "미배다",
     "타이거배당"
    ],
-   "popularity": 3
+   "popularity": 3,
+   "assetType": "etf"
   },
   {
    "sym": "O",
@@ -65,7 +68,8 @@
     "리얼티인컴",
     "리얼티인컴리츠"
    ],
-   "popularity": 4
+   "popularity": 4,
+   "assetType": "stock"
   },
   {
    "sym": "JEPI",
@@ -80,7 +84,8 @@
     "제피",
     "젭이"
    ],
-   "popularity": 5
+   "popularity": 5,
+   "assetType": "etf"
   },
   {
    "sym": "486290.KS",
@@ -95,7 +100,8 @@
     "타나백",
     "타이거나스닥커버드콜"
    ],
-   "popularity": 6
+   "popularity": 6,
+   "assetType": "etf"
   },
   {
    "sym": "459580.KS",
@@ -110,7 +116,8 @@
     "코CD",
     "CD금리"
    ],
-   "popularity": 7
+   "popularity": 7,
+   "assetType": "etf"
   },
   {
    "sym": "QQQI",
@@ -124,7 +131,8 @@
    "aliases": [
     "큐큐큐아이"
    ],
-   "popularity": 8
+   "popularity": 8,
+   "assetType": "etf"
   },
   {
    "sym": "VOO",
@@ -139,7 +147,8 @@
     "브이오오",
     "에스앤피500"
    ],
-   "popularity": 9
+   "popularity": 9,
+   "assetType": "etf"
   },
   {
    "sym": "SPYI",
@@ -153,7 +162,8 @@
    "aliases": [
     "스파이아이"
    ],
-   "popularity": 10
+   "popularity": 10,
+   "assetType": "etf"
   },
   {
    "sym": "441640.KS",
@@ -168,7 +178,8 @@
     "코미배커버드콜",
     "코덱스미국배당커버드콜"
    ],
-   "popularity": 11
+   "popularity": 11,
+   "assetType": "etf"
   },
   {
    "sym": "472150.KS",
@@ -182,7 +193,8 @@
    "aliases": [
     "타배커버드콜"
    ],
-   "popularity": 12
+   "popularity": 12,
+   "assetType": "etf"
   },
   {
    "sym": "DIVO",
@@ -196,7 +208,8 @@
    "aliases": [
     "디보"
    ],
-   "popularity": 13
+   "popularity": 13,
+   "assetType": "etf"
   },
   {
    "sym": "161510.KS",
@@ -211,7 +224,8 @@
     "플고배",
     "플러스고배당주"
    ],
-   "popularity": 14
+   "popularity": 14,
+   "assetType": "etf"
   },
   {
    "sym": "VYM",
@@ -226,7 +240,8 @@
     "브이와이엠",
     "뱅가드고배당"
    ],
-   "popularity": 15
+   "popularity": 15,
+   "assetType": "etf"
   },
   {
    "sym": "DGRO",
@@ -241,7 +256,8 @@
     "디그로",
     "배당성장주"
    ],
-   "popularity": 16
+   "popularity": 16,
+   "assetType": "etf"
   },
   {
    "sym": "329200.KS",
@@ -256,7 +272,8 @@
     "타리츠",
     "리츠인프라"
    ],
-   "popularity": 17
+   "popularity": 17,
+   "assetType": "etf"
   },
   {
    "sym": "XDTE",
@@ -270,7 +287,8 @@
    "aliases": [
     "엑스디티이"
    ],
-   "popularity": 18
+   "popularity": 18,
+   "assetType": "etf"
   },
   {
    "sym": "QDTE",
@@ -284,7 +302,8 @@
    "aliases": [
     "큐디티이"
    ],
-   "popularity": 19
+   "popularity": 19,
+   "assetType": "etf"
   },
   {
    "sym": "GPIQ",
@@ -298,7 +317,8 @@
    "aliases": [
     "지피아이큐"
    ],
-   "popularity": 20
+   "popularity": 20,
+   "assetType": "etf"
   },
   {
    "sym": "SPYD",
@@ -313,7 +333,8 @@
     "스파이디",
     "에스피와이디"
    ],
-   "popularity": 21
+   "popularity": 21,
+   "assetType": "etf"
   },
   {
    "sym": "VIG",
@@ -328,7 +349,8 @@
     "브이아이지",
     "배당귀족"
    ],
-   "popularity": 22
+   "popularity": 22,
+   "assetType": "etf"
   },
   {
    "sym": "CONY",
@@ -343,7 +365,8 @@
     "코니",
     "코인커버드콜"
    ],
-   "popularity": 23
+   "popularity": 23,
+   "assetType": "etf"
   },
   {
    "sym": "GPIX",
@@ -357,7 +380,8 @@
    "aliases": [
     "지픽스"
    ],
-   "popularity": 24
+   "popularity": 24,
+   "assetType": "etf"
   },
   {
    "sym": "HDV",
@@ -371,7 +395,8 @@
    "aliases": [
     "에이치디브이"
    ],
-   "popularity": 25
+   "popularity": 25,
+   "assetType": "etf"
   },
   {
    "sym": "458760.KS",
@@ -386,7 +411,8 @@
     "타미당커버드콜",
     "타미당2호"
    ],
-   "popularity": 26
+   "popularity": 26,
+   "assetType": "etf"
   },
   {
    "sym": "446720.KS",
@@ -401,7 +427,8 @@
     "쏠미배당",
     "쏠미국배당"
    ],
-   "popularity": 27
+   "popularity": 27,
+   "assetType": "etf"
   },
   {
    "sym": "482730.KS",
@@ -416,7 +443,8 @@
     "타에백",
     "타이거에스앤피커버드콜"
    ],
-   "popularity": 28
+   "popularity": 28,
+   "assetType": "etf"
   },
   {
    "sym": "QYLD",
@@ -430,7 +458,8 @@
    "aliases": [
     "큐와이엘디"
    ],
-   "popularity": 29
+   "popularity": 29,
+   "assetType": "etf"
   },
   {
    "sym": "402970.KS",
@@ -444,7 +473,8 @@
    "aliases": [
     "에이스미배당"
    ],
-   "popularity": 30
+   "popularity": 30,
+   "assetType": "etf"
   },
   {
    "sym": "489250.KS",
@@ -458,7 +488,8 @@
    "aliases": [
     "코덱스미배당"
    ],
-   "popularity": 31
+   "popularity": 31,
+   "assetType": "etf"
   },
   {
    "sym": "494300.KS",
@@ -472,7 +503,8 @@
    "aliases": [
     "코나OTM"
    ],
-   "popularity": 32
+   "popularity": 32,
+   "assetType": "etf"
   },
   {
    "sym": "XYLD",
@@ -486,7 +518,8 @@
    "aliases": [
     "엑스와이엘디"
    ],
-   "popularity": 33
+   "popularity": 33,
+   "assetType": "etf"
   },
   {
    "sym": "DGRW",
@@ -500,7 +533,8 @@
    "aliases": [
     "디지더블유"
    ],
-   "popularity": 34
+   "popularity": 34,
+   "assetType": "etf"
   },
   {
    "sym": "NOBL",
@@ -515,7 +549,8 @@
     "노블",
     "배당귀족"
    ],
-   "popularity": 35
+   "popularity": 35,
+   "assetType": "etf"
   },
   {
    "sym": "360750.KS",
@@ -529,7 +564,8 @@
    "aliases": [
     "타미500"
    ],
-   "popularity": 36
+   "popularity": 36,
+   "assetType": "etf"
   },
   {
    "sym": "379810.KS",
@@ -543,7 +579,8 @@
    "aliases": [
     "코나스닥100"
    ],
-   "popularity": 37
+   "popularity": 37,
+   "assetType": "etf"
   },
   {
    "sym": "SGOV",
@@ -559,7 +596,8 @@
     "초단기국채",
     "현금성"
    ],
-   "popularity": 38
+   "popularity": 38,
+   "assetType": "etf"
   },
   {
    "sym": "MSTY",
@@ -573,7 +611,8 @@
    "aliases": [
     "엠스티와이"
    ],
-   "popularity": 39
+   "popularity": 39,
+   "assetType": "etf"
   },
   {
    "sym": "NVDY",
@@ -587,7 +626,8 @@
    "aliases": [
     "엔브이디와이"
    ],
-   "popularity": 40
+   "popularity": 40,
+   "assetType": "etf"
   },
   {
    "sym": "481060.KS",
@@ -601,7 +641,8 @@
    "aliases": [
     "코30국채커버드콜"
    ],
-   "popularity": 41
+   "popularity": 41,
+   "assetType": "etf"
   },
   {
    "sym": "RDVY",
@@ -615,7 +656,8 @@
    "aliases": [
     "알디브이와이"
    ],
-   "popularity": 42
+   "popularity": 42,
+   "assetType": "etf"
   },
   {
    "sym": "DVY",
@@ -629,7 +671,8 @@
    "aliases": [
     "디브이와이"
    ],
-   "popularity": 43
+   "popularity": 43,
+   "assetType": "etf"
   },
   {
    "sym": "SDY",
@@ -643,7 +686,8 @@
    "aliases": [
     "에스디와이"
    ],
-   "popularity": 44
+   "popularity": 44,
+   "assetType": "etf"
   },
   {
    "sym": "SPHD",
@@ -657,7 +701,8 @@
    "aliases": [
     "에스피에이치디"
    ],
-   "popularity": 45
+   "popularity": 45,
+   "assetType": "etf"
   },
   {
    "sym": "SPY",
@@ -671,7 +716,8 @@
    "aliases": [
     "스파이"
    ],
-   "popularity": 46
+   "popularity": 46,
+   "assetType": "etf"
   },
   {
    "sym": "IVV",
@@ -685,7 +731,8 @@
    "aliases": [
     "아이브이브이"
    ],
-   "popularity": 47
+   "popularity": 47,
+   "assetType": "etf"
   },
   {
    "sym": "VTV",
@@ -700,7 +747,8 @@
     "브이티브이",
     "밸류"
    ],
-   "popularity": 48
+   "popularity": 48,
+   "assetType": "etf"
   },
   {
    "sym": "KNG",
@@ -714,7 +762,8 @@
    "aliases": [
     "케이엔지"
    ],
-   "popularity": 49
+   "popularity": 49,
+   "assetType": "etf"
   },
   {
    "sym": "FDVV",
@@ -728,7 +777,8 @@
    "aliases": [
     "에프디브이브이"
    ],
-   "popularity": 50
+   "popularity": 50,
+   "assetType": "etf"
   },
   {
    "sym": "CGDV",
@@ -742,7 +792,8 @@
    "aliases": [
     "씨지디브이"
    ],
-   "popularity": 51
+   "popularity": 51,
+   "assetType": "etf"
   },
   {
    "sym": "DHS",
@@ -756,7 +807,8 @@
    "aliases": [
     "디에이치에스"
    ],
-   "popularity": 52
+   "popularity": 52,
+   "assetType": "etf"
   },
   {
    "sym": "DLN",
@@ -770,7 +822,8 @@
    "aliases": [
     "디엘엔"
    ],
-   "popularity": 53
+   "popularity": 53,
+   "assetType": "etf"
   },
   {
    "sym": "RYLD",
@@ -784,7 +837,8 @@
    "aliases": [
     "알와이엘디"
    ],
-   "popularity": 54
+   "popularity": 54,
+   "assetType": "etf"
   },
   {
    "sym": "QDVO",
@@ -798,7 +852,8 @@
    "aliases": [
     "큐디보"
    ],
-   "popularity": 55
+   "popularity": 55,
+   "assetType": "etf"
   },
   {
    "sym": "SVOL",
@@ -812,7 +867,8 @@
    "aliases": [
     "에스볼"
    ],
-   "popularity": 56
+   "popularity": 56,
+   "assetType": "etf"
   },
   {
    "sym": "RDTE",
@@ -826,7 +882,8 @@
    "aliases": [
     "알디티이"
    ],
-   "popularity": 57
+   "popularity": 57,
+   "assetType": "etf"
   },
   {
    "sym": "FEPI",
@@ -840,7 +897,8 @@
    "aliases": [
     "에프이피아이"
    ],
-   "popularity": 58
+   "popularity": 58,
+   "assetType": "etf"
   },
   {
    "sym": "AIPI",
@@ -854,7 +912,8 @@
    "aliases": [
     "에이아이피아이"
    ],
-   "popularity": 59
+   "popularity": 59,
+   "assetType": "etf"
   },
   {
    "sym": "TSLY",
@@ -868,7 +927,8 @@
    "aliases": [
     "티에스엘와이"
    ],
-   "popularity": 60
+   "popularity": 60,
+   "assetType": "etf"
   },
   {
    "sym": "YMAX",
@@ -882,7 +942,8 @@
    "aliases": [
     "와이맥스"
    ],
-   "popularity": 61
+   "popularity": 61,
+   "assetType": "etf"
   },
   {
    "sym": "ULTY",
@@ -896,7 +957,8 @@
    "aliases": [
     "울티"
    ],
-   "popularity": 62
+   "popularity": 62,
+   "assetType": "etf"
   },
   {
    "sym": "BTCI",
@@ -910,7 +972,8 @@
    "aliases": [
     "비티씨아이"
    ],
-   "popularity": 63
+   "popularity": 63,
+   "assetType": "etf"
   },
   {
    "sym": "JPIE",
@@ -924,7 +987,8 @@
    "aliases": [
     "제이피아이이"
    ],
-   "popularity": 64
+   "popularity": 64,
+   "assetType": "etf"
   },
   {
    "sym": "TLTW",
@@ -938,7 +1002,8 @@
    "aliases": [
     "티엘티더블유"
    ],
-   "popularity": 65
+   "popularity": 65,
+   "assetType": "etf"
   },
   {
    "sym": "MAIN",
@@ -952,7 +1017,8 @@
    "aliases": [
     "메인"
    ],
-   "popularity": 66
+   "popularity": 66,
+   "assetType": "stock"
   },
   {
    "sym": "ARCC",
@@ -966,7 +1032,8 @@
    "aliases": [
     "에이알씨씨"
    ],
-   "popularity": 67
+   "popularity": 67,
+   "assetType": "stock"
   },
   {
    "sym": "AGNC",
@@ -980,7 +1047,8 @@
    "aliases": [
     "에이지엔씨"
    ],
-   "popularity": 68
+   "popularity": 68,
+   "assetType": "stock"
   },
   {
    "sym": "NLY",
@@ -994,7 +1062,8 @@
    "aliases": [
     "엔엘와이"
    ],
-   "popularity": 69
+   "popularity": 69,
+   "assetType": "stock"
   },
   {
    "sym": "VICI",
@@ -1008,7 +1077,8 @@
    "aliases": [
     "비아이씨아이"
    ],
-   "popularity": 70
+   "popularity": 70,
+   "assetType": "stock"
   },
   {
    "sym": "WPC",
@@ -1022,7 +1092,8 @@
    "aliases": [
     "더블유피씨"
    ],
-   "popularity": 71
+   "popularity": 71,
+   "assetType": "stock"
   },
   {
    "sym": "STAG",
@@ -1036,7 +1107,8 @@
    "aliases": [
     "스태그"
    ],
-   "popularity": 72
+   "popularity": 72,
+   "assetType": "stock"
   },
   {
    "sym": "ADC",
@@ -1050,7 +1122,8 @@
    "aliases": [
     "에이디씨"
    ],
-   "popularity": 73
+   "popularity": 73,
+   "assetType": "stock"
   },
   {
    "sym": "NNN",
@@ -1064,7 +1137,8 @@
    "aliases": [
     "엔엔엔"
    ],
-   "popularity": 74
+   "popularity": 74,
+   "assetType": "stock"
   },
   {
    "sym": "OBDC",
@@ -1078,7 +1152,8 @@
    "aliases": [
     "오비디씨"
    ],
-   "popularity": 75
+   "popularity": 75,
+   "assetType": "stock"
   },
   {
    "sym": "HTGC",
@@ -1092,7 +1167,8 @@
    "aliases": [
     "에이치티지씨"
    ],
-   "popularity": 76
+   "popularity": 76,
+   "assetType": "stock"
   },
   {
    "sym": "VNQ",
@@ -1106,7 +1182,8 @@
    "aliases": [
     "브이엔큐"
    ],
-   "popularity": 77
+   "popularity": 77,
+   "assetType": "etf"
   },
   {
    "sym": "SCHH",
@@ -1120,7 +1197,8 @@
    "aliases": [
     "에스씨에이치에이치"
    ],
-   "popularity": 78
+   "popularity": 78,
+   "assetType": "etf"
   },
   {
    "sym": "MO",
@@ -1135,7 +1213,8 @@
     "알트리아",
     "모리스"
    ],
-   "popularity": 79
+   "popularity": 79,
+   "assetType": "stock"
   },
   {
    "sym": "BTI",
@@ -1149,7 +1228,8 @@
    "aliases": [
     "브리티시아메리칸"
    ],
-   "popularity": 80
+   "popularity": 80,
+   "assetType": "stock"
   },
   {
    "sym": "PM",
@@ -1163,7 +1243,8 @@
    "aliases": [
     "필립모리스"
    ],
-   "popularity": 81
+   "popularity": 81,
+   "assetType": "stock"
   },
   {
    "sym": "KO",
@@ -1178,7 +1259,8 @@
     "코카콜라",
     "콜라"
    ],
-   "popularity": 82
+   "popularity": 82,
+   "assetType": "stock"
   },
   {
    "sym": "PEP",
@@ -1193,7 +1275,8 @@
     "펩시",
     "펩시코"
    ],
-   "popularity": 83
+   "popularity": 83,
+   "assetType": "stock"
   },
   {
    "sym": "JNJ",
@@ -1208,7 +1291,8 @@
     "존슨앤존슨",
     "존슨"
    ],
-   "popularity": 84
+   "popularity": 84,
+   "assetType": "stock"
   },
   {
    "sym": "ABBV",
@@ -1222,7 +1306,8 @@
    "aliases": [
     "애브비"
    ],
-   "popularity": 85
+   "popularity": 85,
+   "assetType": "stock"
   },
   {
    "sym": "PG",
@@ -1237,7 +1322,8 @@
     "피앤지",
     "P&G"
    ],
-   "popularity": 86
+   "popularity": 86,
+   "assetType": "stock"
   },
   {
    "sym": "XOM",
@@ -1252,7 +1338,8 @@
     "엑슨모빌",
     "엑손"
    ],
-   "popularity": 87
+   "popularity": 87,
+   "assetType": "stock"
   },
   {
    "sym": "CVX",
@@ -1266,7 +1353,8 @@
    "aliases": [
     "셰브론"
    ],
-   "popularity": 88
+   "popularity": 88,
+   "assetType": "stock"
   },
   {
    "sym": "VZ",
@@ -1280,7 +1368,8 @@
    "aliases": [
     "버라이즌"
    ],
-   "popularity": 89
+   "popularity": 89,
+   "assetType": "stock"
   },
   {
    "sym": "T",
@@ -1294,7 +1383,8 @@
    "aliases": [
     "에이티앤티"
    ],
-   "popularity": 90
+   "popularity": 90,
+   "assetType": "stock"
   },
   {
    "sym": "PFE",
@@ -1308,7 +1398,8 @@
    "aliases": [
     "화이자"
    ],
-   "popularity": 91
+   "popularity": 91,
+   "assetType": "stock"
   },
   {
    "sym": "BIL",
@@ -1323,7 +1414,8 @@
     "빌",
     "티빌"
    ],
-   "popularity": 92
+   "popularity": 92,
+   "assetType": "etf"
   },
   {
    "sym": "SHV",
@@ -1337,7 +1429,8 @@
    "aliases": [
     "에스에이치브이"
    ],
-   "popularity": 93
+   "popularity": 93,
+   "assetType": "etf"
   },
   {
    "sym": "USFR",
@@ -1351,7 +1444,8 @@
    "aliases": [
     "유에스에프알"
    ],
-   "popularity": 94
+   "popularity": 94,
+   "assetType": "etf"
   },
   {
    "sym": "TFLO",
@@ -1365,7 +1459,8 @@
    "aliases": [
     "티플로"
    ],
-   "popularity": 95
+   "popularity": 95,
+   "assetType": "etf"
   },
   {
    "sym": "TLT",
@@ -1380,7 +1475,8 @@
     "티엘티",
     "장기국채"
    ],
-   "popularity": 96
+   "popularity": 96,
+   "assetType": "etf"
   },
   {
    "sym": "HYG",
@@ -1394,7 +1490,8 @@
    "aliases": [
     "하이일드"
    ],
-   "popularity": 97
+   "popularity": 97,
+   "assetType": "etf"
   },
   {
    "sym": "JNK",
@@ -1408,7 +1505,8 @@
    "aliases": [
     "정크본드"
    ],
-   "popularity": 98
+   "popularity": 98,
+   "assetType": "etf"
   },
   {
    "sym": "BND",
@@ -1422,7 +1520,8 @@
    "aliases": [
     "비엔디"
    ],
-   "popularity": 99
+   "popularity": 99,
+   "assetType": "etf"
   },
   {
    "sym": "MINT",
@@ -1436,7 +1535,8 @@
    "aliases": [
     "민트"
    ],
-   "popularity": 100
+   "popularity": 100,
+   "assetType": "etf"
   },
   {
    "sym": "JPST",
@@ -1450,7 +1550,8 @@
    "aliases": [
     "제이피에스티"
    ],
-   "popularity": 101
+   "popularity": 101,
+   "assetType": "etf"
   },
   {
    "sym": "PFF",
@@ -1465,7 +1566,8 @@
     "피에프에프",
     "우선주"
    ],
-   "popularity": 102
+   "popularity": 102,
+   "assetType": "etf"
   },
   {
    "sym": "PFFD",
@@ -1479,7 +1581,8 @@
    "aliases": [
     "피에프에프디"
    ],
-   "popularity": 103
+   "popularity": 103,
+   "assetType": "etf"
   },
   {
    "sym": "474220.KS",
@@ -1493,7 +1596,8 @@
    "aliases": [
     "타테탑커버드콜"
    ],
-   "popularity": 104
+   "popularity": 104,
+   "assetType": "etf"
   },
   {
    "sym": "441680.KS",
@@ -1507,7 +1611,8 @@
    "aliases": [
     "타나커버드콜"
    ],
-   "popularity": 105
+   "popularity": 105,
+   "assetType": "etf"
   },
   {
    "sym": "483290.KS",
@@ -1521,7 +1626,8 @@
    "aliases": [
     "코미당커버드콜"
    ],
-   "popularity": 106
+   "popularity": 106,
+   "assetType": "etf"
   },
   {
    "sym": "483280.KS",
@@ -1535,7 +1641,8 @@
    "aliases": [
     "코AI커버드콜"
    ],
-   "popularity": 107
+   "popularity": 107,
+   "assetType": "etf"
   },
   {
    "sym": "466940.KS",
@@ -1549,7 +1656,8 @@
    "aliases": [
     "타은고배"
    ],
-   "popularity": 108
+   "popularity": 108,
+   "assetType": "etf"
   },
   {
    "sym": "441800.KS",
@@ -1563,7 +1671,8 @@
    "aliases": [
     "타임코리아배당"
    ],
-   "popularity": 109
+   "popularity": 109,
+   "assetType": "etf"
   },
   {
    "sym": "490490.KS",
@@ -1577,7 +1686,8 @@
    "aliases": [
     "쏠미배미국채"
    ],
-   "popularity": 110
+   "popularity": 110,
+   "assetType": "etf"
   },
   {
    "sym": "279530.KS",
@@ -1591,7 +1701,8 @@
    "aliases": [
     "코고배당"
    ],
-   "popularity": 111
+   "popularity": 111,
+   "assetType": "etf"
   },
   {
    "sym": "266160.KS",
@@ -1605,7 +1716,8 @@
    "aliases": [
     "라이즈고배당"
    ],
-   "popularity": 112
+   "popularity": 112,
+   "assetType": "etf"
   },
   {
    "sym": "211560.KS",
@@ -1619,7 +1731,8 @@
    "aliases": [
     "타이거배당성장"
    ],
-   "popularity": 113
+   "popularity": 113,
+   "assetType": "etf"
   },
   {
    "sym": "429000.KS",
@@ -1634,7 +1747,8 @@
     "타미배귀",
     "미국배당귀족"
    ],
-   "popularity": 114
+   "popularity": 114,
+   "assetType": "etf"
   },
   {
    "sym": "452360.KS",
@@ -1648,7 +1762,8 @@
    "aliases": [
     "쏠미배당환헷지"
    ],
-   "popularity": 115
+   "popularity": 115,
+   "assetType": "etf"
   },
   {
    "sym": "0052D0.KS",
@@ -1662,7 +1777,8 @@
    "aliases": [
     "타코배"
    ],
-   "popularity": 116
+   "popularity": 116,
+   "assetType": "etf"
   },
   {
    "sym": "423160.KS",
@@ -1676,7 +1792,8 @@
    "aliases": [
     "코KOFR"
    ],
-   "popularity": 117
+   "popularity": 117,
+   "assetType": "etf"
   },
   {
    "sym": "481050.KS",
@@ -1690,7 +1807,8 @@
    "aliases": [
     "코CD1년"
    ],
-   "popularity": 118
+   "popularity": 118,
+   "assetType": "etf"
   },
   {
    "sym": "476800.KS",
@@ -1704,7 +1822,8 @@
    "aliases": [
     "코리츠"
    ],
-   "popularity": 119
+   "popularity": 119,
+   "assetType": "etf"
   },
   {
    "sym": "088980.KS",
@@ -1718,7 +1837,2419 @@
    "aliases": [
     "맥쿼리"
    ],
-   "popularity": 120
+   "popularity": 120,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AAPL",
+   "ticker": "AAPL",
+   "name": "Apple 스마트폰",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "애플",
+    "아이폰"
+   ],
+   "popularity": 121,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MSFT",
+   "ticker": "MSFT",
+   "name": "Microsoft 소프트웨어",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "마이크로소프트",
+    "MS"
+   ],
+   "popularity": 122,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AVGO",
+   "ticker": "AVGO",
+   "name": "Broadcom 반도체",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브로드컴"
+   ],
+   "popularity": 123,
+   "assetType": "stock"
+  },
+  {
+   "sym": "NVDA",
+   "ticker": "NVDA",
+   "name": "NVIDIA 반도체",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔비디아"
+   ],
+   "popularity": 124,
+   "assetType": "stock"
+  },
+  {
+   "sym": "META",
+   "ticker": "META",
+   "name": "Meta 플랫폼",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "메타",
+    "페이스북"
+   ],
+   "popularity": 125,
+   "assetType": "stock"
+  },
+  {
+   "sym": "GOOGL",
+   "ticker": "GOOGL",
+   "name": "Alphabet 검색·광고",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알파벳",
+    "구글"
+   ],
+   "popularity": 126,
+   "assetType": "stock"
+  },
+  {
+   "sym": "COST",
+   "ticker": "COST",
+   "name": "Costco 유통",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코스트코"
+   ],
+   "popularity": 127,
+   "assetType": "stock"
+  },
+  {
+   "sym": "V",
+   "ticker": "V",
+   "name": "Visa 결제",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "비자"
+   ],
+   "popularity": 128,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MA",
+   "ticker": "MA",
+   "name": "Mastercard 결제",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "마스터카드"
+   ],
+   "popularity": 129,
+   "assetType": "stock"
+  },
+  {
+   "sym": "HD",
+   "ticker": "HD",
+   "name": "Home Depot 유통",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "홈디포"
+   ],
+   "popularity": 130,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MCD",
+   "ticker": "MCD",
+   "name": "McDonald's 외식",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "맥도날드"
+   ],
+   "popularity": 131,
+   "assetType": "stock"
+  },
+  {
+   "sym": "SBUX",
+   "ticker": "SBUX",
+   "name": "Starbucks 커피",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "스타벅스"
+   ],
+   "popularity": 132,
+   "assetType": "stock"
+  },
+  {
+   "sym": "WMT",
+   "ticker": "WMT",
+   "name": "Walmart 유통",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "월마트"
+   ],
+   "popularity": 133,
+   "assetType": "stock"
+  },
+  {
+   "sym": "JPM",
+   "ticker": "JPM",
+   "name": "JPMorgan 은행",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "제이피모건",
+    "JP모건",
+    "체이스"
+   ],
+   "popularity": 134,
+   "assetType": "stock"
+  },
+  {
+   "sym": "BAC",
+   "ticker": "BAC",
+   "name": "Bank of America 은행",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "뱅크오브아메리카",
+    "BoA"
+   ],
+   "popularity": 135,
+   "assetType": "stock"
+  },
+  {
+   "sym": "IBM",
+   "ticker": "IBM",
+   "name": "IBM IT",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아이비엠"
+   ],
+   "popularity": 136,
+   "assetType": "stock"
+  },
+  {
+   "sym": "TXN",
+   "ticker": "TXN",
+   "name": "Texas Instruments 반도체",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "텍사스인스트루먼트"
+   ],
+   "popularity": 137,
+   "assetType": "stock"
+  },
+  {
+   "sym": "QCOM",
+   "ticker": "QCOM",
+   "name": "Qualcomm 반도체",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "퀄컴"
+   ],
+   "popularity": 138,
+   "assetType": "stock"
+  },
+  {
+   "sym": "INTC",
+   "ticker": "INTC",
+   "name": "Intel 반도체",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "인텔"
+   ],
+   "popularity": 139,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CSCO",
+   "ticker": "CSCO",
+   "name": "Cisco 네트워크",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "시스코"
+   ],
+   "popularity": 140,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MRK",
+   "ticker": "MRK",
+   "name": "Merck 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "머크"
+   ],
+   "popularity": 141,
+   "assetType": "stock"
+  },
+  {
+   "sym": "LLY",
+   "ticker": "LLY",
+   "name": "Eli Lilly 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "일라이릴리",
+    "릴리"
+   ],
+   "popularity": 142,
+   "assetType": "stock"
+  },
+  {
+   "sym": "UNH",
+   "ticker": "UNH",
+   "name": "UnitedHealth 보험",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유나이티드헬스"
+   ],
+   "popularity": 143,
+   "assetType": "stock"
+  },
+  {
+   "sym": "NEE",
+   "ticker": "NEE",
+   "name": "NextEra Energy 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "넥스트에라",
+    "넥스트에라에너지"
+   ],
+   "popularity": 144,
+   "assetType": "stock"
+  },
+  {
+   "sym": "LOW",
+   "ticker": "LOW",
+   "name": "Lowe's 유통",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "로우스",
+    "로우즈"
+   ],
+   "popularity": 145,
+   "assetType": "stock"
+  },
+  {
+   "sym": "TGT",
+   "ticker": "TGT",
+   "name": "Target 유통",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "타깃",
+    "타겟"
+   ],
+   "popularity": 146,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CAT",
+   "ticker": "CAT",
+   "name": "Caterpillar 건설장비",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "캐터필러"
+   ],
+   "popularity": 147,
+   "assetType": "stock"
+  },
+  {
+   "sym": "HON",
+   "ticker": "HON",
+   "name": "Honeywell 산업",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "허니웰"
+   ],
+   "popularity": 148,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005930.KS",
+   "ticker": "005930",
+   "name": "삼성전자",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼전"
+   ],
+   "popularity": 149,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005935.KS",
+   "ticker": "005935",
+   "name": "삼성전자우",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼전우",
+    "삼성전자우선주"
+   ],
+   "popularity": 150,
+   "assetType": "stock"
+  },
+  {
+   "sym": "105560.KS",
+   "ticker": "105560",
+   "name": "KB금융",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "국민은행",
+    "KB"
+   ],
+   "popularity": 151,
+   "assetType": "stock"
+  },
+  {
+   "sym": "055550.KS",
+   "ticker": "055550",
+   "name": "신한지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "신한은행",
+    "신한"
+   ],
+   "popularity": 152,
+   "assetType": "stock"
+  },
+  {
+   "sym": "086790.KS",
+   "ticker": "086790",
+   "name": "하나금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "하나은행",
+    "하나금융"
+   ],
+   "popularity": 153,
+   "assetType": "stock"
+  },
+  {
+   "sym": "316140.KS",
+   "ticker": "316140",
+   "name": "우리금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "우리은행",
+    "우리금융"
+   ],
+   "popularity": 154,
+   "assetType": "stock"
+  },
+  {
+   "sym": "024110.KS",
+   "ticker": "024110",
+   "name": "기업은행",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "IBK"
+   ],
+   "popularity": 155,
+   "assetType": "stock"
+  },
+  {
+   "sym": "017670.KS",
+   "ticker": "017670",
+   "name": "SK텔레콤",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "SKT",
+    "에스케이텔레콤"
+   ],
+   "popularity": 156,
+   "assetType": "stock"
+  },
+  {
+   "sym": "030200.KS",
+   "ticker": "030200",
+   "name": "KT",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "케이티"
+   ],
+   "popularity": 157,
+   "assetType": "stock"
+  },
+  {
+   "sym": "032640.KS",
+   "ticker": "032640",
+   "name": "LG유플러스",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유플러스",
+    "엘지유플러스"
+   ],
+   "popularity": 158,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005380.KS",
+   "ticker": "005380",
+   "name": "현대차",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "현대자동차",
+    "현차"
+   ],
+   "popularity": 159,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005387.KS",
+   "ticker": "005387",
+   "name": "현대차2우B",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "현대차2우",
+    "현대차우2"
+   ],
+   "popularity": 160,
+   "assetType": "stock"
+  },
+  {
+   "sym": "000270.KS",
+   "ticker": "000270",
+   "name": "기아",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "기아차"
+   ],
+   "popularity": 161,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005490.KS",
+   "ticker": "005490",
+   "name": "POSCO홀딩스",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "포스코",
+    "POSCO"
+   ],
+   "popularity": 162,
+   "assetType": "stock"
+  },
+  {
+   "sym": "033780.KS",
+   "ticker": "033780",
+   "name": "KT&G",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "케이티앤지"
+   ],
+   "popularity": 163,
+   "assetType": "stock"
+  },
+  {
+   "sym": "000660.KS",
+   "ticker": "000660",
+   "name": "SK하이닉스",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "하이닉스",
+    "하닉"
+   ],
+   "popularity": 164,
+   "assetType": "stock"
+  },
+  {
+   "sym": "035420.KS",
+   "ticker": "035420",
+   "name": "NAVER",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "네이버"
+   ],
+   "popularity": 165,
+   "assetType": "stock"
+  },
+  {
+   "sym": "051910.KS",
+   "ticker": "051910",
+   "name": "LG화학",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엘지화학"
+   ],
+   "popularity": 166,
+   "assetType": "stock"
+  },
+  {
+   "sym": "015760.KS",
+   "ticker": "015760",
+   "name": "한국전력",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "한전",
+    "KEPCO"
+   ],
+   "popularity": 167,
+   "assetType": "stock"
+  },
+  {
+   "sym": "086280.KS",
+   "ticker": "086280",
+   "name": "현대글로비스",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "글로비스"
+   ],
+   "popularity": 168,
+   "assetType": "stock"
+  },
+  {
+   "sym": "WFC",
+   "ticker": "WFC",
+   "name": "Wells Fargo 은행",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "웰스파고"
+   ],
+   "popularity": 169,
+   "assetType": "stock"
+  },
+  {
+   "sym": "C",
+   "ticker": "C",
+   "name": "Citigroup 은행",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "씨티그룹",
+    "시티그룹",
+    "씨티"
+   ],
+   "popularity": 170,
+   "assetType": "stock"
+  },
+  {
+   "sym": "GS",
+   "ticker": "GS",
+   "name": "Goldman Sachs 금융",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "골드만삭스"
+   ],
+   "popularity": 171,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MS",
+   "ticker": "MS",
+   "name": "Morgan Stanley 금융",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "모건스탠리"
+   ],
+   "popularity": 172,
+   "assetType": "stock"
+  },
+  {
+   "sym": "BLK",
+   "ticker": "BLK",
+   "name": "BlackRock 자산운용",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "블랙록"
+   ],
+   "popularity": 173,
+   "assetType": "stock"
+  },
+  {
+   "sym": "TROW",
+   "ticker": "TROW",
+   "name": "T. Rowe Price 자산운용",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티로프라이스",
+    "티로우프라이스"
+   ],
+   "popularity": 174,
+   "assetType": "stock"
+  },
+  {
+   "sym": "BEN",
+   "ticker": "BEN",
+   "name": "Franklin Resources 자산운용",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "프랭클린템플턴",
+    "프랭클린"
+   ],
+   "popularity": 175,
+   "assetType": "stock"
+  },
+  {
+   "sym": "PRU",
+   "ticker": "PRU",
+   "name": "Prudential Financial 보험",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "프루덴셜"
+   ],
+   "popularity": 176,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MET",
+   "ticker": "MET",
+   "name": "MetLife 보험",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "메트라이프"
+   ],
+   "popularity": 177,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AFL",
+   "ticker": "AFL",
+   "name": "Aflac 보험",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "애플락"
+   ],
+   "popularity": 178,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CB",
+   "ticker": "CB",
+   "name": "Chubb 보험",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "처브"
+   ],
+   "popularity": 179,
+   "assetType": "stock"
+  },
+  {
+   "sym": "PGR",
+   "ticker": "PGR",
+   "name": "Progressive 보험",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "프로그레시브"
+   ],
+   "popularity": 180,
+   "assetType": "stock"
+  },
+  {
+   "sym": "SO",
+   "ticker": "SO",
+   "name": "Southern Company 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "서던컴퍼니"
+   ],
+   "popularity": 181,
+   "assetType": "stock"
+  },
+  {
+   "sym": "DUK",
+   "ticker": "DUK",
+   "name": "Duke Energy 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "듀크에너지"
+   ],
+   "popularity": 182,
+   "assetType": "stock"
+  },
+  {
+   "sym": "D",
+   "ticker": "D",
+   "name": "Dominion Energy 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "도미니언에너지"
+   ],
+   "popularity": 183,
+   "assetType": "stock"
+  },
+  {
+   "sym": "ED",
+   "ticker": "ED",
+   "name": "Consolidated Edison 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "콘에디",
+    "콘솔리데이티드에디슨"
+   ],
+   "popularity": 184,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AEP",
+   "ticker": "AEP",
+   "name": "American Electric Power 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아메리칸일렉트릭"
+   ],
+   "popularity": 185,
+   "assetType": "stock"
+  },
+  {
+   "sym": "EXC",
+   "ticker": "EXC",
+   "name": "Exelon 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엑셀론"
+   ],
+   "popularity": 186,
+   "assetType": "stock"
+  },
+  {
+   "sym": "XEL",
+   "ticker": "XEL",
+   "name": "Xcel Energy 유틸리티",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엑셀에너지"
+   ],
+   "popularity": 187,
+   "assetType": "stock"
+  },
+  {
+   "sym": "KMB",
+   "ticker": "KMB",
+   "name": "Kimberly-Clark 생활용품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "킴벌리클라크"
+   ],
+   "popularity": 188,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CL",
+   "ticker": "CL",
+   "name": "Colgate-Palmolive 생활용품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "콜게이트",
+    "콜게이트파몰리브"
+   ],
+   "popularity": 189,
+   "assetType": "stock"
+  },
+  {
+   "sym": "GIS",
+   "ticker": "GIS",
+   "name": "General Mills 식품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "제너럴밀스"
+   ],
+   "popularity": 190,
+   "assetType": "stock"
+  },
+  {
+   "sym": "KHC",
+   "ticker": "KHC",
+   "name": "Kraft Heinz 식품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "크래프트하인즈"
+   ],
+   "popularity": 191,
+   "assetType": "stock"
+  },
+  {
+   "sym": "HRL",
+   "ticker": "HRL",
+   "name": "Hormel Foods 식품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "호멜"
+   ],
+   "popularity": 192,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MDLZ",
+   "ticker": "MDLZ",
+   "name": "Mondelez 식품",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "몬델리즈"
+   ],
+   "popularity": 193,
+   "assetType": "stock"
+  },
+  {
+   "sym": "SYY",
+   "ticker": "SYY",
+   "name": "Sysco 식품유통",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "식스코",
+    "사이스코"
+   ],
+   "popularity": 194,
+   "assetType": "stock"
+  },
+  {
+   "sym": "ADM",
+   "ticker": "ADM",
+   "name": "Archer-Daniels-Midland 곡물",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아처대니얼스",
+    "ADM"
+   ],
+   "popularity": 195,
+   "assetType": "stock"
+  },
+  {
+   "sym": "EMR",
+   "ticker": "EMR",
+   "name": "Emerson Electric 산업",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에머슨"
+   ],
+   "popularity": 196,
+   "assetType": "stock"
+  },
+  {
+   "sym": "ITW",
+   "ticker": "ITW",
+   "name": "Illinois Tool Works 산업",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "일리노이툴웍스"
+   ],
+   "popularity": 197,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MMM",
+   "ticker": "MMM",
+   "name": "3M 산업",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "쓰리엠",
+    "삼엠"
+   ],
+   "popularity": 198,
+   "assetType": "stock"
+  },
+  {
+   "sym": "ADP",
+   "ticker": "ADP",
+   "name": "ADP 인사·급여",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "오토매틱데이터프로세싱"
+   ],
+   "popularity": 199,
+   "assetType": "stock"
+  },
+  {
+   "sym": "GD",
+   "ticker": "GD",
+   "name": "General Dynamics 방산",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "제너럴다이내믹스"
+   ],
+   "popularity": 200,
+   "assetType": "stock"
+  },
+  {
+   "sym": "LMT",
+   "ticker": "LMT",
+   "name": "Lockheed Martin 방산",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "록히드마틴"
+   ],
+   "popularity": 201,
+   "assetType": "stock"
+  },
+  {
+   "sym": "RTX",
+   "ticker": "RTX",
+   "name": "RTX 방산",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "레이시온"
+   ],
+   "popularity": 202,
+   "assetType": "stock"
+  },
+  {
+   "sym": "DE",
+   "ticker": "DE",
+   "name": "Deere 농기계",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "존디어",
+    "디어"
+   ],
+   "popularity": 203,
+   "assetType": "stock"
+  },
+  {
+   "sym": "UPS",
+   "ticker": "UPS",
+   "name": "UPS 물류",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유피에스"
+   ],
+   "popularity": 204,
+   "assetType": "stock"
+  },
+  {
+   "sym": "WM",
+   "ticker": "WM",
+   "name": "Waste Management 환경",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "웨이스트매니지먼트"
+   ],
+   "popularity": 205,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AMGN",
+   "ticker": "AMGN",
+   "name": "Amgen 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "암젠"
+   ],
+   "popularity": 206,
+   "assetType": "stock"
+  },
+  {
+   "sym": "GILD",
+   "ticker": "GILD",
+   "name": "Gilead Sciences 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "길리어드"
+   ],
+   "popularity": 207,
+   "assetType": "stock"
+  },
+  {
+   "sym": "BMY",
+   "ticker": "BMY",
+   "name": "Bristol-Myers Squibb 제약",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브리스톨마이어스",
+    "브리스톨"
+   ],
+   "popularity": 208,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CVS",
+   "ticker": "CVS",
+   "name": "CVS Health 헬스케어",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "CVS"
+   ],
+   "popularity": 209,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CI",
+   "ticker": "CI",
+   "name": "Cigna 헬스케어",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "시그나"
+   ],
+   "popularity": 210,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MDT",
+   "ticker": "MDT",
+   "name": "Medtronic 의료기기",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "메드트로닉"
+   ],
+   "popularity": 211,
+   "assetType": "stock"
+  },
+  {
+   "sym": "EPR",
+   "ticker": "EPR",
+   "name": "EPR Properties 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "EPR"
+   ],
+   "popularity": 212,
+   "assetType": "stock"
+  },
+  {
+   "sym": "PSA",
+   "ticker": "PSA",
+   "name": "Public Storage 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "퍼블릭스토리지"
+   ],
+   "popularity": 213,
+   "assetType": "stock"
+  },
+  {
+   "sym": "DLR",
+   "ticker": "DLR",
+   "name": "Digital Realty 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디지털리얼티"
+   ],
+   "popularity": 214,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AMT",
+   "ticker": "AMT",
+   "name": "American Tower 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아메리칸타워"
+   ],
+   "popularity": 215,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CCI",
+   "ticker": "CCI",
+   "name": "Crown Castle 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "크라운캐슬"
+   ],
+   "popularity": 216,
+   "assetType": "stock"
+  },
+  {
+   "sym": "AVB",
+   "ticker": "AVB",
+   "name": "AvalonBay 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아발론베이"
+   ],
+   "popularity": 217,
+   "assetType": "stock"
+  },
+  {
+   "sym": "ESS",
+   "ticker": "ESS",
+   "name": "Essex Property 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에섹스"
+   ],
+   "popularity": 218,
+   "assetType": "stock"
+  },
+  {
+   "sym": "LAND",
+   "ticker": "LAND",
+   "name": "Gladstone Land 리츠",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "글래드스톤랜드"
+   ],
+   "popularity": 219,
+   "assetType": "stock"
+  },
+  {
+   "sym": "CSWC",
+   "ticker": "CSWC",
+   "name": "Capital Southwest BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "캐피털사우스웨스트"
+   ],
+   "popularity": 220,
+   "assetType": "stock"
+  },
+  {
+   "sym": "TSLX",
+   "ticker": "TSLX",
+   "name": "Sixth Street Specialty Lending BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "식스스트리트"
+   ],
+   "popularity": 221,
+   "assetType": "stock"
+  },
+  {
+   "sym": "GAIN",
+   "ticker": "GAIN",
+   "name": "Gladstone Investment BDC",
+   "market": "US",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "글래드스톤인베스트먼트"
+   ],
+   "popularity": 222,
+   "assetType": "stock"
+  },
+  {
+   "sym": "EPD",
+   "ticker": "EPD",
+   "name": "Enterprise Products 파이프라인",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔터프라이즈프로덕츠"
+   ],
+   "popularity": 223,
+   "assetType": "stock"
+  },
+  {
+   "sym": "ET",
+   "ticker": "ET",
+   "name": "Energy Transfer 파이프라인",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에너지트랜스퍼"
+   ],
+   "popularity": 224,
+   "assetType": "stock"
+  },
+  {
+   "sym": "MPLX",
+   "ticker": "MPLX",
+   "name": "MPLX 파이프라인",
+   "market": "US",
+   "category": "고배당",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엠피엘엑스"
+   ],
+   "popularity": 225,
+   "assetType": "stock"
+  },
+  {
+   "sym": "IWMI",
+   "ticker": "IWMI",
+   "name": "NEOS 러셀2000 하이 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "네오스러셀2000"
+   ],
+   "popularity": 226,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SPYT",
+   "ticker": "SPYT",
+   "name": "Defiance S&P 500 타겟 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디파이언스에스앤피"
+   ],
+   "popularity": 227,
+   "assetType": "etf"
+  },
+  {
+   "sym": "QQQT",
+   "ticker": "QQQT",
+   "name": "Defiance 나스닥100 타겟 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디파이언스나스닥"
+   ],
+   "popularity": 228,
+   "assetType": "etf"
+  },
+  {
+   "sym": "YMAG",
+   "ticker": "YMAG",
+   "name": "YieldMax 매그니피센트7 옵션 인컴",
+   "market": "US",
+   "category": "커버드콜",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "와이맥",
+    "매그니피센트7"
+   ],
+   "popularity": 229,
+   "assetType": "etf"
+  },
+  {
+   "sym": "138040.KS",
+   "ticker": "138040",
+   "name": "메리츠금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "메리츠",
+    "메리츠금융"
+   ],
+   "popularity": 230,
+   "assetType": "stock"
+  },
+  {
+   "sym": "000810.KS",
+   "ticker": "000810",
+   "name": "삼성화재",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼성화재해상보험"
+   ],
+   "popularity": 231,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005830.KS",
+   "ticker": "005830",
+   "name": "DB손해보험",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "동부화재",
+    "DB손보"
+   ],
+   "popularity": 232,
+   "assetType": "stock"
+  },
+  {
+   "sym": "032830.KS",
+   "ticker": "032830",
+   "name": "삼성생명",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼성생명보험"
+   ],
+   "popularity": 233,
+   "assetType": "stock"
+  },
+  {
+   "sym": "138930.KS",
+   "ticker": "138930",
+   "name": "BNK금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "부산은행",
+    "BNK"
+   ],
+   "popularity": 234,
+   "assetType": "stock"
+  },
+  {
+   "sym": "175330.KS",
+   "ticker": "175330",
+   "name": "JB금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "전북은행",
+    "광주은행",
+    "JB"
+   ],
+   "popularity": 235,
+   "assetType": "stock"
+  },
+  {
+   "sym": "139130.KS",
+   "ticker": "139130",
+   "name": "iM금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아이엠금융지주",
+    "DGB금융지주",
+    "DGB"
+   ],
+   "popularity": 236,
+   "assetType": "stock"
+  },
+  {
+   "sym": "071050.KS",
+   "ticker": "071050",
+   "name": "한국금융지주",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "한국투자금융",
+    "한금지"
+   ],
+   "popularity": 237,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005940.KS",
+   "ticker": "005940",
+   "name": "NH투자증권",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "NH증권",
+    "농협증권"
+   ],
+   "popularity": 238,
+   "assetType": "stock"
+  },
+  {
+   "sym": "016360.KS",
+   "ticker": "016360",
+   "name": "삼성증권",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼성증권"
+   ],
+   "popularity": 239,
+   "assetType": "stock"
+  },
+  {
+   "sym": "006800.KS",
+   "ticker": "006800",
+   "name": "미래에셋증권",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "미래에셋"
+   ],
+   "popularity": 240,
+   "assetType": "stock"
+  },
+  {
+   "sym": "039490.KS",
+   "ticker": "039490",
+   "name": "키움증권",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "키움"
+   ],
+   "popularity": 241,
+   "assetType": "stock"
+  },
+  {
+   "sym": "003540.KS",
+   "ticker": "003540",
+   "name": "대신증권",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "대신"
+   ],
+   "popularity": 242,
+   "assetType": "stock"
+  },
+  {
+   "sym": "001450.KS",
+   "ticker": "001450",
+   "name": "현대해상",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "현대해상화재보험"
+   ],
+   "popularity": 243,
+   "assetType": "stock"
+  },
+  {
+   "sym": "088350.KS",
+   "ticker": "088350",
+   "name": "한화생명",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "한화생명보험"
+   ],
+   "popularity": 244,
+   "assetType": "stock"
+  },
+  {
+   "sym": "003490.KS",
+   "ticker": "003490",
+   "name": "대한항공",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "KAL"
+   ],
+   "popularity": 245,
+   "assetType": "stock"
+  },
+  {
+   "sym": "036460.KS",
+   "ticker": "036460",
+   "name": "한국가스공사",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "가스공사",
+    "KOGAS"
+   ],
+   "popularity": 246,
+   "assetType": "stock"
+  },
+  {
+   "sym": "071320.KS",
+   "ticker": "071320",
+   "name": "지역난방공사",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "지난공"
+   ],
+   "popularity": 247,
+   "assetType": "stock"
+  },
+  {
+   "sym": "010950.KS",
+   "ticker": "010950",
+   "name": "S-Oil",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스오일",
+    "쌍용정유"
+   ],
+   "popularity": 248,
+   "assetType": "stock"
+  },
+  {
+   "sym": "012330.KS",
+   "ticker": "012330",
+   "name": "현대모비스",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "모비스"
+   ],
+   "popularity": 249,
+   "assetType": "stock"
+  },
+  {
+   "sym": "017800.KS",
+   "ticker": "017800",
+   "name": "현대엘리베이터",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "현대엘리"
+   ],
+   "popularity": 250,
+   "assetType": "stock"
+  },
+  {
+   "sym": "004020.KS",
+   "ticker": "004020",
+   "name": "현대제철",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "현제"
+   ],
+   "popularity": 251,
+   "assetType": "stock"
+  },
+  {
+   "sym": "000100.KS",
+   "ticker": "000100",
+   "name": "유한양행",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유한"
+   ],
+   "popularity": 252,
+   "assetType": "stock"
+  },
+  {
+   "sym": "021240.KS",
+   "ticker": "021240",
+   "name": "코웨이",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "Coway"
+   ],
+   "popularity": 253,
+   "assetType": "stock"
+  },
+  {
+   "sym": "097950.KS",
+   "ticker": "097950",
+   "name": "CJ제일제당",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "제일제당"
+   ],
+   "popularity": 254,
+   "assetType": "stock"
+  },
+  {
+   "sym": "004370.KS",
+   "ticker": "004370",
+   "name": "농심",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "농심라면"
+   ],
+   "popularity": 255,
+   "assetType": "stock"
+  },
+  {
+   "sym": "005300.KS",
+   "ticker": "005300",
+   "name": "롯데칠성",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "칠성사이다"
+   ],
+   "popularity": 256,
+   "assetType": "stock"
+  },
+  {
+   "sym": "000880.KS",
+   "ticker": "000880",
+   "name": "한화",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "한화그룹"
+   ],
+   "popularity": 257,
+   "assetType": "stock"
+  },
+  {
+   "sym": "034730.KS",
+   "ticker": "034730",
+   "name": "SK",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스케이"
+   ],
+   "popularity": 258,
+   "assetType": "stock"
+  },
+  {
+   "sym": "003550.KS",
+   "ticker": "003550",
+   "name": "LG",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엘지"
+   ],
+   "popularity": 259,
+   "assetType": "stock"
+  },
+  {
+   "sym": "028260.KS",
+   "ticker": "028260",
+   "name": "삼성물산",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "물산"
+   ],
+   "popularity": 260,
+   "assetType": "stock"
+  },
+  {
+   "sym": "001040.KS",
+   "ticker": "001040",
+   "name": "CJ",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "씨제이"
+   ],
+   "popularity": 261,
+   "assetType": "stock"
+  },
+  {
+   "sym": "018260.KS",
+   "ticker": "018260",
+   "name": "삼성에스디에스",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼성SDS",
+    "SDS"
+   ],
+   "popularity": 262,
+   "assetType": "stock"
+  },
+  {
+   "sym": "000150.KS",
+   "ticker": "000150",
+   "name": "두산",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "두산그룹"
+   ],
+   "popularity": 263,
+   "assetType": "stock"
+  },
+  {
+   "sym": "241560.KS",
+   "ticker": "241560",
+   "name": "두산밥캣",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "밥캣",
+    "Bobcat"
+   ],
+   "popularity": 264,
+   "assetType": "stock"
+  },
+  {
+   "sym": "009150.KS",
+   "ticker": "009150",
+   "name": "삼성전기",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "삼성전기"
+   ],
+   "popularity": 265,
+   "assetType": "stock"
+  },
+  {
+   "sym": "006400.KS",
+   "ticker": "006400",
+   "name": "삼성SDI",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "SDI",
+    "삼성에스디아이"
+   ],
+   "popularity": 266,
+   "assetType": "stock"
+  },
+  {
+   "sym": "035720.KS",
+   "ticker": "035720",
+   "name": "카카오",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "카카오톡",
+    "Kakao"
+   ],
+   "popularity": 267,
+   "assetType": "stock"
+  },
+  {
+   "sym": "011200.KS",
+   "ticker": "011200",
+   "name": "HMM",
+   "market": "KR",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에이치엠엠",
+    "현대상선"
+   ],
+   "popularity": 268,
+   "assetType": "stock"
+  },
+  {
+   "sym": "330590.KS",
+   "ticker": "330590",
+   "name": "롯데리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "롯데리츠"
+   ],
+   "popularity": 269,
+   "assetType": "stock"
+  },
+  {
+   "sym": "395400.KS",
+   "ticker": "395400",
+   "name": "SK리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "SK리츠"
+   ],
+   "popularity": 270,
+   "assetType": "stock"
+  },
+  {
+   "sym": "357120.KS",
+   "ticker": "357120",
+   "name": "코람코라이프인프라리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "코람코리츠",
+    "라이프인프라"
+   ],
+   "popularity": 271,
+   "assetType": "stock"
+  },
+  {
+   "sym": "365550.KS",
+   "ticker": "365550",
+   "name": "ESR켄달스퀘어리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "켄달스퀘어",
+    "ESR리츠"
+   ],
+   "popularity": 272,
+   "assetType": "stock"
+  },
+  {
+   "sym": "293940.KS",
+   "ticker": "293940",
+   "name": "신한알파리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알파리츠"
+   ],
+   "popularity": 273,
+   "assetType": "stock"
+  },
+  {
+   "sym": "348950.KS",
+   "ticker": "348950",
+   "name": "제이알글로벌리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "JR글로벌리츠",
+    "제이알리츠"
+   ],
+   "popularity": 274,
+   "assetType": "stock"
+  },
+  {
+   "sym": "404990.KS",
+   "ticker": "404990",
+   "name": "신한서부티엔디리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "서부티엔디",
+    "신한서부"
+   ],
+   "popularity": 275,
+   "assetType": "stock"
+  },
+  {
+   "sym": "350520.KS",
+   "ticker": "350520",
+   "name": "이지스레지던스리츠",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "이지스리츠",
+    "레지던스리츠"
+   ],
+   "popularity": 276,
+   "assetType": "stock"
+  },
+  {
+   "sym": "094800.KS",
+   "ticker": "094800",
+   "name": "맵스리얼티1",
+   "market": "KR",
+   "category": "리츠·BDC",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "맵스리얼티"
+   ],
+   "popularity": 277,
+   "assetType": "stock"
   }
  ]
 }
