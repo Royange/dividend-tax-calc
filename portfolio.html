@@ -1075,6 +1075,18 @@
   details.pf39-fold .card { box-shadow: none; border: 0; padding: 12px 0 0; margin: 0; background: transparent; }
   details.pf39-fold .card + .card { border-top: 1px dashed var(--v-line); margin-top: 12px; }
 
+  /* v44-14: 예상 배당 · 한도 자세히 — 현재 계좌·별칭 필터 기준 배지 */
+  .pf14-badge {
+    display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
+    background: var(--v-accent, #9b4f2b); color: #fffdfa;
+  }
+  .pf14-badge[hidden] { display: none; }
+  details.pf39-fold > summary .pf14-badge { margin-left: auto; margin-right: 8px; }
+  .sum-k .pf14-badge { padding: 2px 7px; }
+  .pf14-ledger-note { margin: 6px 2px 0; font-size: 10.5px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
+  .pf14-ledger-note[hidden] { display: none; }
+
   /* ===== 바텀 시트 (자산 추가 · 검색 · CSV · 캡처 · 관리) ===== */
   .pf39-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(30,21,14,.32); }
   .pf39-scrim[hidden] { display: none; }
@@ -1411,11 +1423,11 @@
 
     <!-- 접힌 상세 ① 예상 배당 · 한도 자세히 (기존 요약 카드 그대로 이동) -->
     <details class="pf39-fold" id="pfKpiFold">
-      <summary>예상 배당 · 한도 자세히</summary>
+      <summary><span class="pf14-sum-title">예상 배당 · 한도 자세히</span><span class="pf14-badge" id="kpiFilterBadge" hidden></span></summary>
       <div class="aux-body">
         <section class="card sumhead" id="sumHead" aria-label="내 자산 요약">
         <div class="sum-hero">
-        <div class="sum-k">총 평가액 <span class="type-pill" id="summaryPill">3종목</span></div>
+        <div class="sum-k">총 평가액 <span class="pf14-badge" id="sumHeadBadge" hidden></span> <span class="type-pill" id="summaryPill">3종목</span></div>
         <div class="sum-v num" id="heroValue">—</div>
         <div class="sum-m" id="heroSub">보유 종목을 불러오는 중…</div>
         </div>
@@ -1431,6 +1443,8 @@
         <span class="sum-m2" id="sumLimitSub">—</span>
         </button>
         </div>
+        <!-- v44-14: 필터가 걸리면 위 예상 지표만 필터 기준 · 배당 기록 기반 두 칸은 전체 기준임을 알림 -->
+        <div class="pf14-ledger-note" id="kpiGlobalNote" hidden>올해 실수령 배당 · 남은 안전 한도는 배당 기록 전체 기준이에요</div>
         <div class="sum-gauge" aria-hidden="true"><div class="bar-track"><div class="limit-fill" id="sumLimitFill"></div></div></div>
         <button type="button" class="basis-switch-hint" id="sumBasisHint" hidden>예상 기준 · 배당 기록 탭에서 입력하면 실수령 기준으로 전환돼요 →</button>
         <div class="dc-warn" id="sumLimitWarn" role="status" hidden></div>
@@ -2297,6 +2311,9 @@
     resetBtn: document.getElementById("resetBtn"),
     holdingCountPill: document.getElementById("pfCount"),
     summaryPill: document.getElementById("summaryPill"),
+    kpiFilterBadge: document.getElementById("kpiFilterBadge"),
+    sumHeadBadge: document.getElementById("sumHeadBadge"),
+    kpiGlobalNote: document.getElementById("kpiGlobalNote"),
     calSuggest: document.getElementById("calSuggest"),
     calSuggestMsg: document.getElementById("calSuggestMsg"),
     calSuggestBtn: document.getElementById("calSuggestBtn"),
@@ -3188,30 +3205,90 @@
     }
   }
 
-  function renderSummary(model, rows) {
-    var activeCount = 0;
-    for (var i = 0; i < state.items.length; i++) {
-      if (String(state.items[i].symbol || "").trim()) activeCount++;
+  /* v44-14: #pfKpiFold(예상 배당 · 한도 자세히) 전용 필터 집계 —
+     계좌·별칭 필터(pfView.acct AND pfView.memo)에 해당하는 종목만 합산한다.
+     원본 model · lastSummary · 저장 데이터(localStorage) · 다른 탭 연동은 전체 종목 기준 그대로 둔다. */
+  function kpiItemMatch(it) {
+    if (!it) return false;
+    return acctFilterMatch(it.acct, pfView.acct) && memoFilterMatch(it.memo, pfView.memo);
+  }
+  function kpiScopeOf(model) {
+    var active = (pfView.acct !== "all") || (pfView.memo !== "all");
+    var tickers = [];
+    if (model && model.tickers) {
+      for (var i = 0; i < model.tickers.length; i++) {
+        var t = model.tickers[i];
+        if (active && !(acctFilterMatch(t.acct, pfView.acct) && memoFilterMatch(t.memo, pfView.memo))) continue;
+        tickers.push(t);
+      }
     }
-    els.summaryPill.textContent = activeCount + "종목";
+    var totalValue = 0, totalBefore = 0, totalAfter = 0, held = 0;
+    for (var j = 0; j < tickers.length; j++) {
+      var x = tickers[j];
+      var v = Number(x.valueKrw), b = Number(x.annualBefore), a = Number(x.annualAfter);
+      totalValue += isFinite(v) ? v : 0;
+      totalBefore += isFinite(b) ? b : 0;
+      totalAfter += isFinite(a) ? a : 0;
+      if (x.shares > 0) held++;
+    }
+    var itemCount = 0;
+    for (var k = 0; k < state.items.length; k++) {
+      var it = state.items[k];
+      if (!String(it.symbol || "").trim()) continue;
+      if (active && !kpiItemMatch(it)) continue;
+      itemCount++;
+    }
+    var loadingCount = 0;
+    if (model && model.loading) {
+      for (var l = 0; l < model.loading.length; l++) {
+        var lr = model.loading[l];
+        if (!active || kpiItemMatch(state.items[lr.idx])) loadingCount++;
+      }
+    }
+    return {
+      active: active,
+      tickers: tickers,
+      itemCount: itemCount,
+      held: held,
+      loadingCount: loadingCount,
+      totalValue: totalValue,
+      totalBefore: totalBefore,
+      totalAfter: totalAfter,
+      yieldPct: totalValue > 0 ? (totalBefore / totalValue) * 100 : 0,
+      monthlyAfter: totalAfter / 12,
+      monthlyBefore: totalBefore / 12
+    };
+  }
+
+  function renderSummary(model, rows) {
+    /* v44-14: 필터(계좌·별칭)가 걸리면 #pfKpiFold 안의 예상 지표만 그 종목들로 집계 */
+    var scope = kpiScopeOf(model);
+    var active = scope.active;
+    var badgeTxt = active ? (filterLabelOf() + " 기준") : "";
+    if (els.kpiFilterBadge) { els.kpiFilterBadge.textContent = badgeTxt; els.kpiFilterBadge.hidden = !active; }
+    if (els.sumHeadBadge) { els.sumHeadBadge.textContent = badgeTxt; els.sumHeadBadge.hidden = !active; }
+    if (els.kpiGlobalNote) els.kpiGlobalNote.hidden = !active;
+
+    els.summaryPill.textContent = scope.itemCount + "종목";
     els.holdingCountPill.textContent = state.items.length + "종목";
 
-    var anyLoading = model.loading.length > 0;
-    if (model.tickers.length === 0 && anyLoading) {
+    var anyLoading = scope.loadingCount > 0;
+    if (scope.tickers.length === 0 && anyLoading) {
       els.heroValue.textContent = "—";
       els.heroSub.textContent = "시세·배당 데이터를 불러오는 중…";
     } else {
-      els.heroValue.textContent = fmtWon(model.totalValue);
-      var sub = activeCount + "종목 · 환율 " + fmtFx(state.fxRate) + "원 기준";
-      if (model.count > 0) sub += " · 최근 1년 배당(TTM) 반영";
+      els.heroValue.textContent = fmtWon(scope.totalValue);
+      var sub = scope.itemCount + "종목 · 환율 " + fmtFx(state.fxRate) + "원 기준";
+      if (scope.held > 0) sub += " · 최근 1년 배당(TTM) 반영";
       els.heroSub.textContent = sub;
     }
 
     // v27: 계좌별 보유 요약 스트립 — 절세계좌 보유분이 1개 이상일 때만 표시 (전부 일반계좌면 기존처럼 숨김)
+    // v44-14: 필터가 걸리면 선택된 종목 안에서의 계좌별 요약
     if (els.acctStrip) {
-      var agg = computeAcctAgg(model);
+      var agg = computeAcctAgg({ tickers: scope.tickers });
       var tfVal = agg.isa.value + agg.pension.value + agg.irp.value;
-      if (tfVal > 0 && model.totalValue > 0) {
+      if (tfVal > 0 && scope.totalValue > 0) {
         var stripBits = [];
         if (agg.general.value > 0) {
           stripBits.push("일반계좌 " + fmtManShort(agg.general.value) + " <span class=\"as-muted\">(연 배당 " + fmtManShort(agg.general.annualBefore) + ")</span>");
@@ -3231,21 +3308,29 @@
       }
     }
 
-    els.kpiAnnualAfter.textContent = fmtWonCompact(model.totalAfter);
-    els.kpiAnnualAfterSub.textContent = "세전 " + fmtWonCompact(model.totalBefore);
-    els.kpiYield.textContent = (model.totalValue > 0 ? model.yieldPct.toFixed(2) : "0.00") + "%";
-    els.kpiMonthly.textContent = fmtWonCompact(model.monthlyAfter);
-    els.kpiMonthlySub.textContent = "세전 " + fmtWonCompact(model.monthlyBefore);
+    els.kpiAnnualAfter.textContent = fmtWonCompact(scope.totalAfter);
+    els.kpiAnnualAfterSub.textContent = "세전 " + fmtWonCompact(scope.totalBefore);
+    els.kpiYield.textContent = (scope.totalValue > 0 ? scope.yieldPct.toFixed(2) : "0.00") + "%";
+    els.kpiMonthly.textContent = fmtWonCompact(scope.monthlyAfter);
+    els.kpiMonthlySub.textContent = "세전 " + fmtWonCompact(scope.monthlyBefore);
 
     // v28: 금융소득 2,000만 원 문턱 게이지 — 일반계좌 세전 연 배당만 반영 (ISA·연금저축·IRP 분리과세·과세이연 제외)
-    var sc = acctScope(model);
+    // v44-14: 필터가 걸리면 선택된 종목 중 일반계좌 배당만
+    var sc = acctScope({ tickers: scope.tickers });
     var genAnnual = sc.genAnnual;
     var pct = FIN_LIMIT > 0 ? (genAnnual / FIN_LIMIT) * 100 : 0;
+    if (!isFinite(pct) || pct < 0) pct = 0;
     els.limitPct.textContent = pct.toFixed(1) + "%";
     els.limitFill.style.width = Math.min(100, Math.max(0, pct)) + "%";
     els.limitSub.textContent = "일반계좌 세전 연 배당 " + fmtWon(genAnnual) + " / 20,000,000원";
+    var allTaxFree = sc.hasTf && genAnnual === 0 && sc.generalHeld === 0;
+    var emptyFilter = active && scope.tickers.length === 0 && !anyLoading;
     if (els.limitBasis) {
-      if (sc.hasTf) {
+      if (emptyFilter) {
+        els.limitBasis.textContent = "선택한 조건(" + filterLabelOf() + ")에 해당하는 종목이 없어요 · 2,000만 문턱 제외";
+      } else if (active && allTaxFree) {
+        els.limitBasis.innerHTML = "<strong>절세계좌만 선택됨 · 2,000만 문턱 제외</strong> · " + esc(sc.tfNames.join("·")) + "(분리과세·과세이연)";
+      } else if (sc.hasTf) {
         els.limitBasis.innerHTML = "<strong>일반계좌 배당만 반영</strong> · " + esc(sc.tfNames.join("·")) + "(분리과세·과세이연) " + (sc.tfAnnual > 0 ? esc(fmtManWon(sc.tfAnnual)).replace(/ /g, "&nbsp;") + "&nbsp;제외" : "보유분&nbsp;제외");
       } else {
         els.limitBasis.textContent = "일반계좌 기준 · ISA·연금·IRP 제외";
@@ -3254,16 +3339,19 @@
 
     els.limitBox.classList.remove("warn", "over", "clear");
     var msg = "";
-    var allTaxFree = sc.hasTf && genAnnual === 0 && sc.generalHeld === 0;
-    if (allTaxFree) {
+    if (emptyFilter) {
+      msg = "ℹ️ 선택한 조건에 해당하는 종목이 없어 합계가 0원이에요. 위 칩에서 다른 조건을 골라 보세요.";
+    } else if (allTaxFree) {
       els.limitBox.classList.add("clear");
-      msg = "✅ 보유 종목이 전부 절세계좌라 종합과세·건보료 대상 배당이 0원이에요.";
+      msg = active
+        ? "✅ 선택한 종목이 전부 절세계좌(" + esc(sc.tfNames.join("·")) + ")라 2,000만 원 문턱(종합과세·건보료) 대상 배당이 0원이에요."
+        : "✅ 보유 종목이 전부 절세계좌라 종합과세·건보료 대상 배당이 0원이에요.";
     } else if (pct >= 100) {
       els.limitBox.classList.add("over");
-      msg = "금융소득 2,000만 원 문턱을 넘었어요. 초과분은 다른 소득과 합산해 종합과세되고, 직장가입자도 건보료가 추가로 붙을 수 있어요. <a href=\"" + calcHref(model) + "\">배당·세금 계산기에서 확인 →</a>";
+      msg = (active ? "선택한 일반계좌는 금융소득 2,000만 원 문턱을 넘었어요." : "금융소득 2,000만 원 문턱을 넘었어요.") + " 초과분은 다른 소득과 합산해 종합과세되고, 직장가입자도 건보료가 추가로 붙을 수 있어요. <a href=\"" + calcHref(model) + "\">배당·세금 계산기에서 확인 →</a>";
     } else if (pct >= 80) {
       els.limitBox.classList.add("warn");
-      msg = "문턱의 " + pct.toFixed(0) + "%를 썼어요. 남은 여유 " + fmtWon(Math.max(0, FIN_LIMIT - genAnnual)) + " — ISA·연금저축으로 옮기면 이 한도에서 빠져요.";
+      msg = (active ? "선택한 일반계좌가 문턱의 " : "문턱의 ") + pct.toFixed(0) + "%를 썼어요. 남은 여유 " + fmtWon(Math.max(0, FIN_LIMIT - genAnnual)) + " — ISA·연금저축으로 옮기면 이 한도에서 빠져요.";
     }
     if (msg) {
       els.limitMsg.innerHTML = msg;
@@ -3311,8 +3399,8 @@
       };
     }
     updateRowUI(rows, model);
-    renderSummary(model, rows);
     renderMemoChips();
+    renderSummary(model, rows);
     currentView = buildView(model);
     renderWeightCard(model, currentView);
     renderAssetList(model, rows, currentView);
