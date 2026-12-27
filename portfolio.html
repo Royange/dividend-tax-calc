@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("rl_theme_v1");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}window.rlIsDark=function(){var t=d.getAttribute("data-theme");return t==="dark"||(t!=="light"&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));};window.rlThemeListen=function(fn){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);}catch(e){}window.addEventListener("rl-theme-change",fn);};})();</script>
 <!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
 <script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
@@ -27,7 +28,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="description" content="SCHD·JEPI·O 등 보유 종목과 수량만 넣으면 현재 평가액, 예상 연 배당(세전·세후), 배당수익률, 월평균 배당, 금융소득 2,000만 원 문턱 사용률을 자동으로 계산하고 월별 배당·세금 계산기·백테스트·ETF 비교로 바로 넘겨 줍니다. 로그인 없이 이 기기 브라우저에만 저장됩니다." />
+<meta name="description" content="SCHD·JEPI·O 등 보유 종목과 수량만 넣으면 현재 평가액, 예상 연 배당(세전·세후), 배당수익률, 월평균 배당, 금융소득 2,000만 원 문턱 사용률을 계산하고 월별 배당·세금 계산기·백테스트·ETF 비교로 바로 넘겨 줍니다. 로그인 없이 이 기기에만 저장됩니다." />
 <meta name="keywords" content="내 포트폴리오, 배당 포트폴리오, 보유 종목 관리, 연 배당금 계산, 배당수익률, 월평균 배당, 금융소득 2000만원, SCHD, JEPI, 리얼티인컴, 원화 환산" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/portfolio.html" />
@@ -908,7 +909,7 @@
   .wc-item.is-sel .wc-name { color: var(--v-accent-ink, #8a4423); }
   /* ================= v39: 내 자산(포트폴리오) — 토스·도미노급 초심플 ================= */
   .v39pf {
-    --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #7a6b5d; --v-faint: #a99a8b;
+    --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #74665b; --v-faint: #74665b; /* v44-26: 라이트 대비 4.5:1+ */
     --v-line: #ece3d4; --v-accent: #9b4f2b; --v-accent-ink: #8a4423; --v-accent-soft: #f7ece0;
     --v-soft: #f6efe4; --v-good: #3c7a55; --v-bad: #b84a3c; --v-track: #ece1cf;
   }
@@ -1308,7 +1309,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-26" />
 </head>
 <body>
 <div class="wrap">
@@ -1808,7 +1809,7 @@
         <button type="button" class="link-btn" id="lgCsvBtn">CSV 내보내기</button>
         <button type="button" class="link-btn" id="lgJsonBtn">JSON 내보내기</button>
         <button type="button" class="link-btn" id="lgImportBtn">JSON 불러오기</button>
-        <input type="file" id="lgImportFile" accept="application/json,.json" hidden />
+        <input type="file" id="lgImportFile" accept="application/json,.json" hidden aria-label="배당 기록 JSON 파일 선택" />
       </div>
       <div class="backup-msg" id="lgBackupMsg" role="status"></div>
       <p class="device-note">🔒 기록은 이 기기 브라우저(localStorage · rl_dividend_log_v1)에만 저장돼요. USD 기록은 적용 환율로 원화 환산해 집계합니다.</p>
@@ -4428,7 +4429,7 @@
     return (s0 || nm || "?").charAt(0).toUpperCase();
   }
   var DARK_MONOGRAM_COLORS = ["#2F5A85", "#9B4A2B", "#23665A", "#694A80", "#8A6218", "#9E4553", "#566C2C", "#6E6860"]; /* v44-25: 다크 모드에서 흰 글씨 대비 4.5:1+ */
-  function pfIsDark() { try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
+  function pfIsDark() { try { if (typeof window.rlIsDark === "function") return !!window.rlIsDark(); return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; } }
   function monoColorOf(sym) {
     var t = String(sym || ""), h = 0;
     for (var i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) >>> 0;
@@ -6862,6 +6863,9 @@
     isDemoBannerVisible: function () { return !!(els.pfDemoBanner && !els.pfDemoBanner.hidden); },
     endDemo: endDemoFromPortfolio
   };
+
+  /* v44-26: 더보기 시트의 화면 테마 토글(시스템·라이트·다크) → 모노그램·비중 팔레트 다시 그림 */
+  if (window.rlThemeListen) window.rlThemeListen(function () { try { refreshNow(); } catch (e) {} });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);

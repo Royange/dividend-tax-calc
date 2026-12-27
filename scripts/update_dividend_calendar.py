@@ -678,6 +678,11 @@ def main():
             items[k] = kept
             extra_kr_kept.append(k)
 
+    # v44-26: protected(공식 공시 보존 · 예: 088980.KS) 항목은 이번 실행에서 조회를 건너뛰어 ok 목록에 없다.
+    #        count == usCount + krCount 가 되도록 보존 항목을 시장별로 합산한다.
+    protected_kr_n = sum(1 for k in protected_kept if (items.get(k) or {}).get("market") == "KR")
+    protected_us_n = len(protected_kept) - protected_kr_n
+
     if not results and prev_items:
         print("no symbol fetched this run — keeping previous %s untouched" % OUT_PATH)
         return 0
@@ -703,8 +708,8 @@ def main():
                     len(us_metas), us_etf_n, us_stock_n, len(kr_metas), kr_etf_n, kr_stock_n)
                 + SCHEMA_NOTE + " · " + (NOTE_KR % (len(kr_metas), kr_etf_n, kr_stock_n)) + " · 투자 권유 아님",
         "count": len(items),
-        "usCount": len(ok_us),
-        "krCount": len(ok_kr),
+        "usCount": len(ok_us) + protected_us_n,
+        "krCount": len(ok_kr) + protected_kr_n,
         "usTarget": len(us_metas),
         "krTarget": len(kr_metas),
         "usEtf": us_etf_n,

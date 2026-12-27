@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("rl_theme_v1");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}window.rlIsDark=function(){var t=d.getAttribute("data-theme");return t==="dark"||(t!=="light"&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));};window.rlThemeListen=function(fn){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);}catch(e){}window.addEventListener("rl-theme-change",fn);};})();</script>
 <!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
 <script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
@@ -822,7 +823,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-26" />
 </head>
 <body>
 <div class="wrap">
@@ -1182,7 +1183,7 @@
           <input id="ageInput" type="number" min="20" max="80" step="1" value="38" inputmode="numeric" />
           <span class="unit">세</span>
         </div>
-        <input id="ageRange" type="range" min="20" max="80" step="1" value="38" />
+        <input id="ageRange" type="range" min="20" max="80" step="1" value="38" aria-label="현재 나이 슬라이더" />
       </div>
       <div class="field">
         <div class="field-top">
@@ -1193,7 +1194,7 @@
           <input id="targetAgeInput" type="number" min="20" max="90" step="1" value="50" inputmode="numeric" />
           <span class="unit">세</span>
         </div>
-        <input id="targetAgeRange" type="range" min="20" max="90" step="1" value="50" />
+        <input id="targetAgeRange" type="range" min="20" max="90" step="1" value="50" aria-label="희망 은퇴 나이 슬라이더" />
         <details class="info-tip">
           <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
           <p class="hint">은퇴 가능 시점은 자동 계산하고, 희망 나이와 비교해 부족한 저축액을 알려드려요.</p>
@@ -1210,7 +1211,7 @@
         <input id="assetsInput" type="number" min="0" max="500000" step="100" value="20000" inputmode="numeric" />
         <span class="unit">만 원</span>
       </div>
-      <input id="assetsRange" type="range" min="0" max="100000" step="1000" value="20000" />
+      <input id="assetsRange" type="range" min="0" max="100000" step="1000" value="20000" aria-label="투자 자산 슬라이더" />
       <div class="chip-row" id="assetsChips">
         <button type="button" class="chip" data-val="0">0원</button>
         <button type="button" class="chip" data-val="5000">5천</button>
@@ -1234,7 +1235,7 @@
         <input id="monthlyInput" type="number" min="0" max="2000" step="10" value="200" inputmode="numeric" />
         <span class="unit">만 원</span>
       </div>
-      <input id="monthlyRange" type="range" min="0" max="500" step="10" value="200" />
+      <input id="monthlyRange" type="range" min="0" max="500" step="10" value="200" aria-label="월 저축·투자액 슬라이더" />
       <div class="chip-row" id="monthlyChips">
         <button type="button" class="chip" data-val="50">50</button>
         <button type="button" class="chip" data-val="100">100</button>
@@ -1254,7 +1255,7 @@
         <input id="retInput" type="number" min="0.5" max="15" step="0.1" value="6" inputmode="decimal" />
         <span class="unit">%</span>
       </div>
-      <input id="retRange" type="range" min="0.5" max="15" step="0.1" value="6" />
+      <input id="retRange" type="range" min="0.5" max="15" step="0.1" value="6" aria-label="예상 연 실질수익률 슬라이더" />
       <div class="chip-row" id="retChips">
         <button type="button" class="chip" data-val="4">보수 4%</button>
         <button type="button" class="chip" data-val="6">기본 6%</button>
@@ -1275,7 +1276,7 @@
         <input id="livingInput" type="number" min="0" max="2000" step="10" value="250" inputmode="numeric" />
         <span class="unit">만 원</span>
       </div>
-      <input id="livingRange" type="range" min="0" max="1000" step="10" value="250" />
+      <input id="livingRange" type="range" min="0" max="1000" step="10" value="250" aria-label="은퇴 후 목표 월 생활비 슬라이더" />
       <div class="chip-row" id="livingChips">
         <button type="button" class="chip" data-val="150">150</button>
         <button type="button" class="chip" data-val="200">200</button>
@@ -1304,7 +1305,7 @@
         <input id="swrInput" type="number" min="2" max="8" step="0.1" value="4" inputmode="decimal" />
         <span class="unit">%</span>
       </div>
-      <input id="swrRange" type="range" min="2" max="8" step="0.1" value="4" />
+      <input id="swrRange" type="range" min="2" max="8" step="0.1" value="4" aria-label="배당수익률 슬라이더" />
       <div class="chip-row" id="swrChips">
         <button type="button" class="chip" data-val="3">3.00%</button>
         <button type="button" class="chip" data-val="4">4.00%</button>
@@ -1360,7 +1361,7 @@
           <input id="finIncomeInput" type="number" min="0" max="50000" step="100" value="3000" inputmode="numeric" />
           <span class="unit">만 원 / 년</span>
         </div>
-        <input id="finIncomeRange" type="range" min="0" max="20000" step="100" value="3000" />
+        <input id="finIncomeRange" type="range" min="0" max="20000" step="100" value="3000" aria-label="은퇴 후 연 금융소득 슬라이더" />
         <div class="chip-row" id="finIncomeChips">
           <button type="button" class="chip" data-val="0">0원</button>
           <button type="button" class="chip" data-val="1000">1천</button>
@@ -1419,7 +1420,7 @@
           <input id="propertyInput" type="number" min="0" max="300000" step="100" value="0" inputmode="numeric" />
           <span class="unit">만 원</span>
         </div>
-        <input id="propertyRange" type="range" min="0" max="200000" step="1000" value="0" />
+        <input id="propertyRange" type="range" min="0" max="200000" step="1000" value="0" aria-label="재산세 과세표준 슬라이더" />
         <div class="chip-row" id="propertyChips">
           <button type="button" class="chip" data-val="0">0원</button>
           <button type="button" class="chip" data-val="10000">1억</button>
@@ -1447,7 +1448,7 @@
         <input id="pensionInput" type="number" min="0" max="500" step="5" value="0" inputmode="numeric" />
         <span class="unit">만 원 / 월</span>
       </div>
-      <input id="pensionRange" type="range" min="0" max="500" step="5" value="0" />
+      <input id="pensionRange" type="range" min="0" max="500" step="5" value="0" aria-label="국민연금 예상 월 수령액 슬라이더" />
       <div class="chip-row" id="pensionChips">
         <button type="button" class="chip" data-val="0">0</button>
         <button type="button" class="chip" data-val="50">50</button>
@@ -2804,7 +2805,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     var css = getComputedStyle(document.documentElement);
-    var isDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); /* v44-25: 공식 다크 테마 차트 색 */
+    var isDark = (typeof window.rlIsDark === "function") ? !!window.rlIsDark() : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); /* v44-26: 3단 테마(수동 data-theme 포함) 차트 색 */
     var ink = (css.getPropertyValue("--ink") || "#2d241e").trim();
     var muted = (css.getPropertyValue("--muted") || "#74665b").trim();
     var line = (css.getPropertyValue("--line") || "#e8dfd1").trim();
@@ -3075,8 +3076,8 @@
     resizeTimer = setTimeout(function () { render(); }, 120);
   });
   try {
-    var mqDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-    if (mqDark && mqDark.addEventListener) mqDark.addEventListener("change", function () { render(); });
+    /* v44-26: OS 다크 변경 + 수동 테마 토글(data-theme) 모두 render() */
+    if (window.rlThemeListen) window.rlThemeListen(function () { render(); });
   } catch (e) {}
 
 

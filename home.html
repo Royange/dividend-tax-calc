@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("rl_theme_v1");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}window.rlIsDark=function(){var t=d.getAttribute("data-theme");return t==="dark"||(t!=="light"&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));};window.rlThemeListen=function(fn){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);}catch(e){}window.addEventListener("rl-theme-change",fn);};})();</script>
 <!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
 <script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
@@ -764,6 +765,15 @@
   }
   .h39-edit-msg { margin: 6px 0 0; font-size: 11.5px; font-weight: 600; color: var(--bad); }
   .h39-edit-msg:empty { display: none; }
+  /* v44-26: 목표 끄기(숨기기) / 다시 켜기 */
+  .h39-offrow { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--v-line); display: flex; justify-content: flex-end; }
+  .h39-goaloff {
+    border: 0; background: none; padding: 6px 2px; font: inherit; font-size: 12.5px; font-weight: 800;
+    color: var(--v-muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .h39-goaloff:active { opacity: .7; }
+  .h39-goaloff:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; border-radius: 6px; }
   .h39-tabs { display: flex; gap: 6px; }
   .h39-tab {
     flex: 1 1 0; min-width: 0; height: 34px; padding: 0 4px; border-radius: 999px;
@@ -880,7 +890,7 @@
   .mc39-all { font-size: 12px; font-weight: 700; color: var(--v-accent); text-decoration: none; white-space: nowrap; }
   .mc39-all:active { opacity: .7; }
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-26" />
 </head>
 <body>
 <div class="wrap v39">
@@ -912,7 +922,7 @@
       <p class="h39-k" id="heroLabel">이번 달 실수령 배당 <em>(세후)</em></p>
       <p class="h39-big num"><span id="heroAmount">0</span><span class="u">원</span></p>
       <button type="button" class="h39-goal" id="heroGoalBtn" aria-controls="heroGoalEdit" aria-expanded="false" aria-label="올해 배당 목표 설정">
-        <span class="h39-meta" id="heroMeta">올해 예상 0원 · 목표 1,200만 원의 0%</span>
+        <span class="h39-meta" id="heroMeta">0만원 / 1,200만원 (0%)</span>
         <span class="h39-caret">목표 설정</span>
       </button>
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
@@ -946,6 +956,9 @@
         </div>
         <p class="h39-hint" id="heroGoalHint">올해 받은(또는 예상) 세후 배당과 비교해요</p>
         <p class="h39-edit-msg" id="heroGoalMsg" role="status"></p>
+        <div class="h39-offrow" id="heroGoalOffRow">
+          <button type="button" class="h39-goaloff" id="heroGoalOff">목표 끄기(숨기기)</button>
+        </div>
       </div>
     </div>
 
@@ -1043,6 +1056,7 @@
   var GOAL_DCA_KEY = "rl_goal_dca_v1";           // v40: 월 적립 매수 목표(만 원/월)
   var GOAL_DCA_ACTUAL_KEY = "rl_goal_dca_actual_v1";        // v41: 이번 달 실제 적립액(만 원)
   var GOAL_TAXFREE_ACTUAL_KEY = "rl_goal_taxfree_actual_v1"; // v41: 올해 실제 절세계좌 납입액(만 원 · 선택)
+  var GOAL_ENABLED_KEY = "rl_goal_enabled_v1";               // v44-26: "1" = 목표 표시(기본) · "0" = 목표 끄기(숨기기)
   var GOAL_DEFAULT_ASSET_MAN = 20000;   // 2억 원 (v39 저장값 호환용 — 새 4종에는 미사용)
   var GOAL_DEFAULT_TAXFREE_MAN = 900;   // 연금+IRP 900만 원
   var GOAL_DEFAULT_MONTHLY_MAN = 100;   // 월 배당 100만 원
@@ -1078,6 +1092,17 @@
     }
     var v = x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
     return v.toLocaleString("ko-KR") + "만 원";
+  }
+  /* v44-26: 홈 목표 진행률 간결 금액 — 218만원 / 300만원 (72.5%) · 2,429만원 / 1,800만원 (134.9%) */
+  function fmtGoalAmtShort(man) {
+    var x = Number(man) || 0;
+    if (x < 0) x = 0;
+    if (x >= 10000) {
+      var eok = Math.floor(x / 10000), rest = Math.round((x % 10000) * 10) / 10;
+      return eok.toLocaleString("ko-KR") + "억" + (rest > 0 ? " " + rest.toLocaleString("ko-KR") + "만원" : "원");
+    }
+    var v = x >= 10 ? Math.round(x) : Math.round(x * 10) / 10;
+    return v.toLocaleString("ko-KR") + "만원";
   }
   function fmtPct(pct) {
     var p = Number(pct) || 0;
@@ -1117,6 +1142,8 @@
     heroGoalLabel: document.getElementById("heroGoalLabel"),
     heroGoalPresets: document.getElementById("heroGoalPresets"),
     heroGoalHint: document.getElementById("heroGoalHint"),
+    heroGoalOff: document.getElementById("heroGoalOff"),
+    heroGoalOffRow: document.getElementById("heroGoalOffRow"),
     heroLimBar: document.getElementById("heroLimBar"),
     heroLimFill: document.getElementById("heroLimFill"),
     heroActualWrap: document.getElementById("heroActualWrap"),
@@ -1479,6 +1506,11 @@
     } catch (e) { return null; }
   }
   function clearKey(key) { try { localStorage.removeItem(key); } catch (e) {} }
+  /* v44-26: 목표 켜짐/꺼짐 — 저장값이 없으면 켜짐(기본) */
+  function readGoalEnabled() {
+    try { return localStorage.getItem(GOAL_ENABLED_KEY) !== "0"; } catch (e) { return true; }
+  }
+  function writeGoalEnabled(on) { try { localStorage.setItem(GOAL_ENABLED_KEY, on ? "1" : "0"); } catch (e) {} }
   function writeGoalMan(man) { writeManKey(GOAL_KEY, man); }
   var GOAL_TYPES = ["monthly", "dividend", "dca", "taxfree"];
   function readGoalType() {
@@ -1612,13 +1644,21 @@
       if (tfAct !== null) { gCurMan = tfAct; gNowLabel = "올해 납입"; }
       else { gCurMan = pvT ? pvT.taxFreeValue / 10000 : 0; gNowLabel = "절세계좌 보유"; }
     }
-    if (goalBarWrap) goalBarWrap.hidden = false;
+    var goalOn = readGoalEnabled();
     var pct = gGoalMan > 0 ? (gCurMan / gGoalMan) * 100 : 0;
-    els.heroMeta.innerHTML =
-      gNowLabel + " <b>" + esc(fmtGoalAmt(gCurMan)) + "</b>" +
-      " · 목표 " + esc(fmtGoalAmt(gGoalMan)) + "의 <b class=\"ac\">" + esc(fmtPct(pct)) + "</b>";
-    els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
-    if (els.heroGoalBar.parentNode && els.heroGoalBar.parentNode.classList) els.heroGoalBar.parentNode.classList.toggle("is-done", gGoalMan > 0 && pct >= 100);
+    if (goalOn) {
+      /* v44-26: 사용자 확정 포맷 — 현재 예상 금액 / 목표 금액 (퍼센트%) */
+      if (goalBarWrap) goalBarWrap.hidden = false;
+      els.heroMeta.innerHTML =
+        esc(fmtGoalAmtShort(gCurMan)) + " / " + esc(fmtGoalAmtShort(gGoalMan)) +
+        " (<b class=\"ac\">" + esc(fmtPct(pct)) + "</b>)";
+      els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
+      if (els.heroGoalBar.parentNode && els.heroGoalBar.parentNode.classList) els.heroGoalBar.parentNode.classList.toggle("is-done", gGoalMan > 0 && pct >= 100);
+    } else {
+      /* 목표 끄기(숨기기) — 진행 막대·퍼센트 없이 현재 예상 금액 한 줄만 */
+      if (goalBarWrap) goalBarWrap.hidden = true;
+      els.heroMeta.textContent = gNowLabel + " " + fmtGoalAmtShort(gCurMan);
+    }
 
     var lim = L.computeLimit(log, L.loadPrefs(), { fxRate: fx });
     var preTax = lim.total; // 일반계좌 배당(세전) + 기타 금융소득
@@ -1970,6 +2010,7 @@
         tabs[i].setAttribute("aria-selected", on ? "true" : "false");
       }
       if (els.heroGoalMsg) els.heroGoalMsg.textContent = "";
+      if (els.heroGoalOff) els.heroGoalOff.textContent = readGoalEnabled() ? "목표 끄기(숨기기)" : "목표 켜기";
     }
     function openEdit(open) {
       els.heroGoalEdit.hidden = !open;
@@ -2008,10 +2049,16 @@
         }
       }
       writeGoalType(editType);
+      writeGoalEnabled(true);
       openEdit(false);
       renderAll();
     }
     els.heroGoalBtn.addEventListener("click", function () { openEdit(els.heroGoalEdit.hidden); });
+    if (els.heroGoalOff) els.heroGoalOff.addEventListener("click", function () {
+      writeGoalEnabled(!readGoalEnabled());
+      openEdit(false);
+      renderAll();
+    });
     els.heroGoalSave.addEventListener("click", doSave);
     els.heroGoalInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); doSave(); } });
     if (els.heroGoalTabs) {
@@ -2136,6 +2183,7 @@
       return {
         goalMan: readGoalMan(), current: goalCurrentState(),
         type: readGoalType(),
+        enabled: readGoalEnabled(),
         monthlyMan: readManKey(GOAL_MONTHLY_KEY, GOAL_DEFAULT_MONTHLY_MAN),
         dcaMan: readManKey(GOAL_DCA_KEY, GOAL_DEFAULT_DCA_MAN),
         dcaActual: readActualMan(GOAL_DCA_ACTUAL_KEY),
@@ -2152,7 +2200,9 @@
         amount: els.heroAmount ? els.heroAmount.textContent : "",
         meta: els.heroMeta ? els.heroMeta.textContent : "",
         foot: els.heroFoot ? els.heroFoot.textContent : "",
-        barWidth: els.heroGoalBar ? els.heroGoalBar.style.width : ""
+        barWidth: els.heroGoalBar ? els.heroGoalBar.style.width : "",
+        barHidden: !!(els.heroGoalBar && els.heroGoalBar.parentNode && els.heroGoalBar.parentNode.hidden),
+        goalEnabled: readGoalEnabled()
       };
     },
     getDivNow: function () { return JSON.parse(JSON.stringify(computeDivNow())); },

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("rl_theme_v1");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}window.rlIsDark=function(){var t=d.getAttribute("data-theme");return t==="dark"||(t!=="light"&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));};window.rlThemeListen=function(fn){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);}catch(e){}window.addEventListener("rl-theme-change",fn);};})();</script>
 <!-- v38: beforeinstallprompt 조기 캡처 — defer 스크립트(pwa-banner.js)가 뜨기 전에 이벤트가 와도 놓치지 않도록 head 맨 위에서 잡아 둡니다 -->
 <script>window.__rlDeferredPrompt=window.__rlDeferredPrompt||null;window.addEventListener("beforeinstallprompt",function(e){try{e.preventDefault();}catch(_){}window.__rlDeferredPrompt=e;});window.addEventListener("appinstalled",function(){window.__rlDeferredPrompt=null;});</script>
 <!-- Google tag (gtag.js) -->
@@ -563,7 +564,7 @@
   .seo-guide a:hover { text-decoration: underline; }
   /* ================= v39: 월별 배당 — 첫 화면 결과 직행 ================= */
   .cal39 {
-    --c-card: #ffffff; --c-ink: #2a2119; --c-muted: #7a6b5d; --c-faint: #a99a8b;
+    --c-card: #ffffff; --c-ink: #2a2119; --c-muted: #74665b; --c-faint: #74665b; /* v44-26: 라이트 대비 4.5:1+ */
     --c-line: #ece3d4; --c-accent: #9b4f2b; --c-accent-ink: #8a4423; --c-accent-soft: #f7ece0;
     --c-soft: #f6efe4; --c-good: #3c7a55;
   }
@@ -775,7 +776,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-25" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-26" />
 </head>
 <body>
 <div class="wrap cal39">
@@ -4175,13 +4176,12 @@
         ro.observe(els.chartWrap);
       } catch (e) {}
     }
-    if (window.matchMedia) {
+    {
       try {
-        var mq = window.matchMedia("(prefers-color-scheme: dark)");
         var onDarkChange = function () { drawChart(); };
         document.addEventListener("rl-hide-change", function () { setTimeout(drawChart, 0); });
-        if (mq.addEventListener) mq.addEventListener("change", onDarkChange);
-        else if (mq.addListener) mq.addListener(onDarkChange);
+        /* v44-26: OS 다크 변경 + 더보기 시트의 [시스템|라이트|다크] 수동 토글 모두 같은 redraw */
+        if (window.rlThemeListen) window.rlThemeListen(onDarkChange);
       } catch (e) {}
     }
 

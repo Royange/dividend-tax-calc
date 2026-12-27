@@ -1,5 +1,6 @@
 /*
  * 로냥랩 배당 연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v44-26: 더보기 시트에 화면 테마 3단 토글 [시스템 | 라이트 | 다크] (localStorage rl_theme_v1 · html[data-theme])
  *   v43: 세금 탭 기준 연봉 직접 입력·직장/지역 토글 · 잔고 캡처 OCR 베타 · 직접 저장한 플랜만 칩으로(빈 상태+예시 체험)
  *   v42: 계좌 배분·목표 월배당·파이어 앱형 개편(시나리오 칩 바 + 바텀시트 입력 · 첫 화면 결과 직행)
  *   v41: 용어 개편(배당 기록 · 월별 배당) · 더보기 시트 하단 버전 표시 · 금액 가리기(👁/🙈) · 맨 위로 버튼(탭 바 위)
@@ -114,11 +115,11 @@
     ]
   };
 
-  var APP_VERSION = "v44";
+  var APP_VERSION = "v44-26";
   var UPDATES = [
-    { ver: "v43", text: "세금 탭 기준 연봉 바로 입력·직장/지역 토글 · 포트폴리오 잔고 캡처 OCR(베타) · 첫 플랜 만들기/예시 체험", date: "2026-12-26" },
-    { ver: "v42", text: "계좌 배분·목표 월배당·파이어 앱형 개편 · 시나리오 저장/전환 · 홈 월별 배당/일정 바로가기", date: "2026-12-26" },
-    { ver: "v41", text: "전수 QA 반영 · 용어 개편(월별 배당·배당 기록) · 금액 가리기 👁", date: "2026-12-26" }
+    { ver: "v44-26", text: "배당락 확정(채운 주황)·추정(회청색 빈 원) 구분 · 화면 테마 [시스템|라이트|다크] · 홈 목표 끄기", date: "2026-12-28" },
+    { ver: "v44-25", text: "정식 웜 다크모드 · 홈 [리스트] 확정 공시 통일 · 배지 실선/점선", date: "2026-12-28" },
+    { ver: "v44-24", text: "다가오는 배당 카드에 월간 배당 달력 뷰 · [내 종목|전체] + [리스트|달력]", date: "2026-12-28" }
   ];
 
   var GUIDE_TILES = [
@@ -158,14 +159,12 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
-    ":root{color-scheme:light dark;--rl-nav-h:62px;--rl-tab:#9b4f2b;--rl-tab-off:#a99a8b;--rl-sub-off:#8f8174;",
+    ":root{color-scheme:light dark;--rl-nav-h:62px;--rl-tab:#9b4f2b;--rl-tab-off:#74665b;--rl-sub-off:#74665b;",
     "--rl-top-bg:rgba(251,247,240,.94);--rl-bar-bg:rgba(255,255,255,.97);--rl-scrim:rgba(30,21,14,.30);}",
-
     "/* 기존 10탭 가로 스크롤은 SEO 링크만 남기고 숨김 */",
     "nav.top-tabs{display:none!important}",
     "html.rl-more-open,html.rl-more-open body{overflow:hidden}",
     "body{padding-bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px) + 28px)!important}",
-
     "/* 상단 얇은 브랜드 헤더 */",
     ".rl-top{position:sticky;top:0;z-index:45;background:var(--rl-top-bg);",
     "-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);",
@@ -210,7 +209,6 @@
     ".rl-topbtn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
     ".rl-topbtn svg{width:20px;height:20px;display:block}",
     "@media (min-width:768px){.rl-topbtn{right:calc(50% - 280px + 14px);bottom:calc(14px + 62px + 12px)}}",
-
     "/* 상단 서브탭 (그룹 페이지 전용) */",
     ".rl-subtabs{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:44;",
     "background:var(--rl-top-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);",
@@ -225,7 +223,6 @@
     ".rl-subtab.is-active::after{content:\"\";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);",
     "width:30px;height:3px;border-radius:3px 3px 0 0;background:var(--rl-tab)}",
     "@media (max-width:359px){.rl-subtab{font-size:12.2px;letter-spacing:-.04em}}",
-
     "/* 하단 플로팅 라운드 5탭 바 (v39) */",
     ".rl-tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147480003;",
     "height:var(--rl-nav-h);border-radius:31px;box-sizing:border-box;",
@@ -246,14 +243,12 @@
     ".rl-tab.is-active svg{stroke-width:2.15}",
     ".rl-tab.is-active .rl-ic-on{display:block}",
     ".rl-tab.is-active .rl-ic-off{display:none}",
-
     "/* PC(>=768px): 560px 중앙 정렬 플로팅 도크 */",
     "@media (min-width:768px){",
     "body{padding-bottom:calc(var(--rl-nav-h) + 44px)!important}",
     ".rl-tabbar{left:50%;right:auto;bottom:14px;width:min(560px,calc(100% - 32px));",
     "transform:translateX(-50%);overflow:hidden}",
     "}",
-
     "/* 더보기 바텀 시트 */",
     ".rl-more-scrim{position:fixed;inset:0;z-index:2147480001;background:var(--rl-scrim);",
     "opacity:0;visibility:hidden;transition:opacity .22s ease,visibility 0s linear .22s;",
@@ -327,45 +322,83 @@
     ".rl-add-btn:active{filter:brightness(.95)}",
     ".rl-add-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
     ".rl-add-btn svg{width:19px;height:19px;flex:0 0 auto}",
-    ".rl-sheet-note{margin-top:8px;text-align:center;font-size:10px;color:#9c8f82;letter-spacing:-.01em}",
+    ".rl-sheet-note{margin-top:8px;text-align:center;font-size:10px;color:#74665b;letter-spacing:-.01em}",
     ".rl-sheet-ver{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line,#e8dfd1);",
     "text-align:center;font-size:11px;font-weight:700;color:var(--muted,#74665b);letter-spacing:-.01em}",
     ".rl-sheet-ver b{color:var(--accent-ink,#a8501f);font-weight:800}",
-
+    /* v44-26: 더보기 시트 화면 테마 3단 토글 (시스템 · 라이트 · 다크) */
+    ".rl-theme-blk{margin-top:10px}",
+    ".rl-theme-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:14px;background:#f3ece1}",
+    ".rl-theme-seg button{appearance:none;border:0;height:36px;padding:0 4px;border-radius:11px;background:transparent;color:#74665b;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-theme-seg button[aria-pressed=\"true\"]{background:#fffdfa;color:#b85a34;font-weight:800;box-shadow:0 1px 3px rgba(42,33,25,.12)}",
+    ".rl-theme-seg button:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
     "/* v44-25: 공식 웜 다크 테마 — 강제 반전 대신 로냥랩 다크 팔레트 */",
+    /* v44-26: 3단 테마 다크 규칙 — (1) 시스템 다크[라이트 강제 제외]  (2) data-theme=dark */
     "@media (prefers-color-scheme: dark){",
-    ":root{color-scheme:dark;--rl-nav-h:62px;--rl-tab:#E08B63;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0;",
-    "--rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
-    ".rl-top{border-bottom-color:#322C26}",
-    ".rl-brand{color:#F3EDE6}",
-    ".rl-brand-logo{background:#1E1B18;border-color:#322C26}",
-    ".rl-top-meta{color:#B6ABA0}",
-    ".rl-hide-btn{background:#26221E;color:#F3EDE6}",
-    ".rl-hide-btn[aria-pressed=\"true\"]{background:#35231B;color:#F0A27B}",
-    ".rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
-    ".rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
-    ".rl-subtabs{border-bottom-color:#322C26}",
-    ".rl-more-scrim{background:var(--rl-scrim)}",
-    ".rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
-    ".rl-sheet-handle{background:#4A4138}",
-    ".rl-sheet-close{background:#26221E;color:#B6ABA0}",
-    ".rl-sheet-close:active{background:#35231B}",
-    ".rl-notice,.rl-cafe,.rl-tile{background:#1E1B18;border-color:#322C26}",
-    ".rl-nrow{border-top-color:#322C26}",
-    ".rl-nrow .rl-ver{background:#35231B;color:#F0A27B}",
-    ".rl-ndate{color:#B6ABA0}",
-    ".rl-ico-bub{background:#35231B;color:#F0A27B}",
-    ".rl-cafe-t small{color:#B6ABA0}",
-    ".rl-cafe .rl-chev-ext,.rl-tile .rl-ti{color:#F0A27B}",
-    ".rl-tile .rl-chev{color:#9A8F85}",
-    ".rl-add-btn{background:linear-gradient(180deg,#E08B63 0%,#C96D46 100%);color:#1A120E;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
-    ".rl-sheet-note{color:#9A8F85}",
-    ".rl-sheet-ver{border-top-color:#322C26;color:#B6ABA0}",
-    ".rl-sheet-ver b{color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]){color-scheme:dark;--rl-nav-h:62px;--rl-tab:#E08B63;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
+    "  :root:not([data-theme=\"light\"]) .rl-top{border-bottom-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-brand{color:#F3EDE6}",
+    "  :root:not([data-theme=\"light\"]) .rl-brand-logo{background:#1E1B18;border-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-top-meta{color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-hide-btn{background:#26221E;color:#F3EDE6}",
+    "  :root:not([data-theme=\"light\"]) .rl-hide-btn[aria-pressed=\"true\"]{background:#35231B;color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
+    "  :root:not([data-theme=\"light\"]) .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
+    "  :root:not([data-theme=\"light\"]) .rl-subtabs{border-bottom-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-more-scrim{background:var(--rl-scrim)}",
+    "  :root:not([data-theme=\"light\"]) .rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-handle{background:#4A4138}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-close{background:#26221E;color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-close:active{background:#35231B}",
+    "  :root:not([data-theme=\"light\"]) .rl-notice, :root:not([data-theme=\"light\"]) .rl-cafe, :root:not([data-theme=\"light\"]) .rl-tile{background:#1E1B18;border-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-nrow{border-top-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-nrow .rl-ver{background:#35231B;color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-ndate{color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-ico-bub{background:#35231B;color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-cafe-t small{color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-cafe .rl-chev-ext, :root:not([data-theme=\"light\"]) .rl-tile .rl-ti{color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-tile .rl-chev{color:#9A8F85}",
+    "  :root:not([data-theme=\"light\"]) .rl-add-btn{background:linear-gradient(180deg,#E08B63 0%,#C96D46 100%);color:#1A120E;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-note{color:#9A8F85}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-ver{border-top-color:#322C26;color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-ver b{color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-theme-seg{background:#26221E}",
+    "  :root:not([data-theme=\"light\"]) .rl-theme-seg button{color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-theme-seg button[aria-pressed=\"true\"]{background:#C96D46;color:#1A120E;box-shadow:none}",
     "}",
+    ":root[data-theme=\"dark\"]{color-scheme:dark;--rl-nav-h:62px;--rl-tab:#E08B63;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
+    ":root[data-theme=\"dark\"] .rl-top{border-bottom-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-brand{color:#F3EDE6}",
+    ":root[data-theme=\"dark\"] .rl-brand-logo{background:#1E1B18;border-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-top-meta{color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-hide-btn{background:#26221E;color:#F3EDE6}",
+    ":root[data-theme=\"dark\"] .rl-hide-btn[aria-pressed=\"true\"]{background:#35231B;color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
+    ":root[data-theme=\"dark\"] .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
+    ":root[data-theme=\"dark\"] .rl-subtabs{border-bottom-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-more-scrim{background:var(--rl-scrim)}",
+    ":root[data-theme=\"dark\"] .rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
+    ":root[data-theme=\"dark\"] .rl-sheet-handle{background:#4A4138}",
+    ":root[data-theme=\"dark\"] .rl-sheet-close{background:#26221E;color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-sheet-close:active{background:#35231B}",
+    ":root[data-theme=\"dark\"] .rl-notice, :root[data-theme=\"dark\"] .rl-cafe, :root[data-theme=\"dark\"] .rl-tile{background:#1E1B18;border-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-nrow{border-top-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-nrow .rl-ver{background:#35231B;color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-ndate{color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-ico-bub{background:#35231B;color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-cafe-t small{color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-cafe .rl-chev-ext, :root[data-theme=\"dark\"] .rl-tile .rl-ti{color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-tile .rl-chev{color:#9A8F85}",
+    ":root[data-theme=\"dark\"] .rl-add-btn{background:linear-gradient(180deg,#E08B63 0%,#C96D46 100%);color:#1A120E;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
+    ":root[data-theme=\"dark\"] .rl-sheet-note{color:#9A8F85}",
+    ":root[data-theme=\"dark\"] .rl-sheet-ver{border-top-color:#322C26;color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-sheet-ver b{color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-theme-seg{background:#26221E}",
+    ":root[data-theme=\"dark\"] .rl-theme-seg button{color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-theme-seg button[aria-pressed=\"true\"]{background:#C96D46;color:#1A120E;box-shadow:none}",
     "/* 앵커 이동 시 sticky 헤더에 가리지 않도록 */",
     "#changelog,#rl-updates,.article h2,article.card[id]{scroll-margin-top:76px!important}",
-    "@media (prefers-reduced-motion:reduce){.rl-more-scrim,.rl-more-sheet,.rl-more-scrim.is-open,.rl-more-sheet.is-open{transition:none}}"
+    "@media (prefers-reduced-motion:reduce){.rl-more-scrim,.rl-more-sheet,.rl-more-scrim.is-open,.rl-more-sheet.is-open{transition:none}}",
   ].join("");
 
   function injectStyle() {
@@ -609,6 +642,14 @@
           "</div>" +
           '<div class="rl-notice">' + rows + "</div>" +
         "</div>" +
+        '<div class="rl-theme-blk">' +
+          '<div class="rl-blk-head"><span class="rl-blk-t plain">화면 테마</span></div>' +
+          '<div class="rl-theme-seg" id="rlThemeSeg" role="group" aria-label="화면 테마 (시스템 · 라이트 · 다크)">' +
+            '<button type="button" data-rl-theme="system" aria-pressed="true">시스템</button>' +
+            '<button type="button" data-rl-theme="light" aria-pressed="false">라이트</button>' +
+            '<button type="button" data-rl-theme="dark" aria-pressed="false">다크</button>' +
+          "</div>" +
+        "</div>" +
         '<a class="rl-cafe" href="' + CAFE_URL + '" target="_blank" rel="noopener">' +
           '<span class="rl-ico-bub">' + svgIcon("i-chat") + "</span>" +
           '<span class="rl-cafe-t"><b>네이버 카페 (질문·요청)</b><small>계산 질문 · 새 기능 요청 · 버그 제보</small></span>' +
@@ -640,7 +681,66 @@
     for (var k = 0; k < links.length; k++) {
       links[k].addEventListener("click", function () { closeMore(false); });
     }
+    bindTheme();
   }
+
+  /* ---------- v44-26: 화면 테마 3단 토글 (시스템 · 라이트 · 다크) ----------
+   *  · localStorage rl_theme_v1 = 'system' | 'light' | 'dark' (기본 system)
+   *  · system : html 의 data-theme 속성을 없앰 → rl-dark.css 의 @media (prefers-color-scheme: dark) 를 따름
+   *  · light  : html[data-theme="light"] → OS 가 다크여도 완전 라이트
+   *  · dark   : html[data-theme="dark"]  → OS 가 라이트여도 완전 다크
+   *  · FOUC 방지: 각 HTML <head> 의 짧은 인라인 스크립트가 같은 키를 먼저 읽어 data-theme 을 바로 적용한다
+   *  · 바꾸면 window 에 'rl-theme-change' 이벤트 → 캔버스 차트가 다시 그림 (rlThemeListen) */
+  var THEME_KEY = "rl_theme_v1";
+  function normTheme(t) { return (t === "light" || t === "dark") ? t : "system"; }
+  function readTheme() { try { return normTheme(localStorage.getItem(THEME_KEY)); } catch (e) { return "system"; } }
+  function currentTheme() {
+    var a = document.documentElement.getAttribute("data-theme");
+    return (a === "light" || a === "dark") ? a : "system";
+  }
+  function syncThemeSeg() {
+    var seg = document.getElementById("rlThemeSeg");
+    if (!seg) return;
+    var cur = currentTheme();
+    var bs = seg.querySelectorAll("button[data-rl-theme]");
+    for (var i = 0; i < bs.length; i++) bs[i].setAttribute("aria-pressed", bs[i].getAttribute("data-rl-theme") === cur ? "true" : "false");
+  }
+  function applyTheme(t) {
+    t = normTheme(t);
+    try {
+      if (t === "system") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+    syncThemeSeg();
+    try { window.dispatchEvent(new CustomEvent("rl-theme-change", { detail: { theme: t } })); } catch (e) {}
+  }
+  function setTheme(t) {
+    t = normTheme(t);
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    applyTheme(t);
+  }
+  function bindTheme() {
+    var seg = document.getElementById("rlThemeSeg");
+    if (!seg) return;
+    syncThemeSeg();
+    seg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-rl-theme]") : null;
+      if (!b) return;
+      setTheme(b.getAttribute("data-rl-theme"));
+    });
+  }
+  window.RLTheme = {
+    get: readTheme,
+    current: currentTheme,
+    set: setTheme,
+    isDark: function () {
+      if (typeof window.rlIsDark === "function") return !!window.rlIsDark();
+      var t = currentTheme();
+      if (t === "dark") return true;
+      if (t === "light") return false;
+      try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; }
+    }
+  };
 
   function onAddHomeClick() {
     // pwa-banner.js 가 노출한 설치/안내 진입점
