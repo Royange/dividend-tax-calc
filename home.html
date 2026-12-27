@@ -988,7 +988,10 @@
       <h2 id="weekTitle">다가오는 배당</h2>
       <a class="s39-all" id="weekAllLink" href="./calendar.html#upNext">전체 →</a>
     </div>
+    <!-- v44-24: [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 배당 달력 뷰 (rl-calview.js) -->
+    <div class="rlcal-ctrls" id="weekCtrls"></div>
     <ul id="weekList"></ul>
+    <div class="rlcal-cal" id="weekCal" hidden></div>
     <p class="wk39-note" id="weekNote">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</p>
   </section>
 
@@ -1017,6 +1020,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
+<script src="./rl-calview.js?v=44"></script>
 <script>
 (function () {
   "use strict";
@@ -1085,6 +1089,12 @@
     if (!(man > 0)) return "";
     if (man >= 1) return Math.round(man).toLocaleString("ko-KR") + "만";
     return (Math.round(man * 10) / 10) + "만";
+  }
+  /* v44-24: Asia/Seoul 오늘 날짜(YYYY-MM-DD) — 월간 배당 달력(rl-calview.js)의 오늘 강조·지급 확정 판정 */
+  function pad2n(n) { return (n < 10 ? "0" : "") + n; }
+  function seoulTodayYmdStr() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    return d.getUTCFullYear() + "-" + pad2n(d.getUTCMonth() + 1) + "-" + pad2n(d.getUTCDate());
   }
 
   var els = {
@@ -1681,6 +1691,11 @@
   var SCHED_MAX = 3;
   var schedToken = 0;
   var schedState = { items: [], source: "", note: "", settled: false, mode: "week" };
+  /* v44-24: 월간 배당 달력 뷰 — 보유 종목 주기 추정용 Yahoo 이력 맵 · [전체] 확정 공시 파일 */
+  var schedEventsMap = {};
+  var schedLastArgs = null;
+  var homeCalview = null;
+  var homeDivCal = { state: "idle", data: null, asOf: "" };
 
   function sharesMap() {
     var pf = L.readPortfolio();
@@ -1718,7 +1733,7 @@
 
   function renderSched(list, source, settled, note) {
     if (!els.weekSec) return;
-    if (visitState.first) { els.weekSec.hidden = true; return; }
+    if (visitState.first) { els.weekSec.hidden = true; if (homeCalview) homeCalview.refresh(); return; }
     els.weekSec.hidden = false;
     var shares = sharesMap();
     var fx = effectiveFx();
@@ -1739,6 +1754,8 @@
     }
     if (els.weekNote) els.weekNote.hidden = show.length === 0;
     schedState = { items: show, source: source, note: note || "", settled: !!settled, mode: mode };
+    schedLastArgs = [all, source, !!settled, note || ""];
+    if (homeCalview) homeCalview.refresh();
   }
 
   function fetchSchedEvents(sym) {
@@ -1780,6 +1797,7 @@
     var source = held.length ? "holdings" : "popular";
     var symbols = held.length ? held.slice(0, 50) : L.POPULAR.slice(0, 6).map(function (p) { return p.symbol; });
     var fb = L.fallbackMap(symbols);
+    schedEventsMap = fb; /* v44-24: 달력 뷰의 배당락 추정(최근 1년 주기) 이력 */
 
     // 저장된 이력으로 먼저 그리고, Worker 응답으로 최신 이력이 오면 다시 계산
     var quick = L.estimateUpcoming(fb, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
@@ -1800,6 +1818,7 @@
           okCount += 1;
         }
       }
+      schedEventsMap = map; /* v44-24: 최신 Yahoo 이력으로 추정 갱신 */
       var list = L.estimateUpcoming(map, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
       var note = "";
       if (!list.length && source === "holdings") {
@@ -1813,6 +1832,25 @@
       }
       renderSched(list, source, true, note);
     });
+  }
+
+  /* v44-24: 확정 배당 일정(공식 공시 · data/dividend-calendar.json) — [전체] 목록 · 달력 뷰용 */
+  function fetchHomeDividendCalendar() {
+    if (homeDivCal.state === "loading" || homeDivCal.state === "done") return;
+    homeDivCal.state = "loading";
+    fetch("./data/dividend-calendar.json", { method: "GET", headers: { "Accept": "application/json" }, cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (j) {
+        if (j && j.items && typeof j.items === "object") {
+          homeDivCal.data = j;
+          homeDivCal.asOf = String(j.asOf || "");
+          homeDivCal.state = "done";
+        } else {
+          homeDivCal.state = "error";
+        }
+        if (homeCalview) homeCalview.refresh();
+      })
+      .catch(function () { homeDivCal.state = "error"; if (homeCalview) homeCalview.refresh(); });
   }
 
   /* ---------- 방문 모드 ---------- */
@@ -1998,9 +2036,53 @@
     renderAll();
     loadSchedule();
   });
+  /* v44-24: 다가오는 배당 카드 안 [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 달력 뷰 */
+  homeCalview = (window.RLCalView && typeof window.RLCalView.mount === "function") ? window.RLCalView.mount({
+    id: "home",
+    root: document.getElementById("weekSec"),
+    controlsEl: document.getElementById("weekCtrls"),
+    calEl: document.getElementById("weekCal"),
+    listEl: document.getElementById("weekList"),
+    kind: "wk",
+    listMax: 3,
+    getTodayYmd: seoulTodayYmdStr,
+    getCalendar: function () { return homeDivCal.data; },
+    getCalendarState: function () { return homeDivCal.state; },
+    getHoldings: function () {
+      var pf = L.readPortfolio();
+      if (!pf || !pf.items || !pf.items.length) return [];
+      return pf.items.map(function (it) { return { sym: it.symbol, qty: it.shares, acct: it.acct, memo: it.memo }; });
+    },
+    filter: null,
+    getTaxMode: function () { return "after"; }, /* 홈은 세후 기준 */
+    getUsd: function () { return false; },       /* 홈은 원화 기준 */
+    getFx: effectiveFx,
+    getEstimate: function (sym) {
+      var m = schedEventsMap[sym];
+      if (!m || !m.events || !m.events.length) return null;
+      if (typeof L === "undefined" || !L.estimateNext) return null;
+      var est = L.estimateNext(m.events, new Date());
+      if (!est) return null;
+      return { date: est.date, amount: est.avgAmount, freqLabel: est.freqLabel };
+    },
+    nameOf: function (sym, fb) { return (typeof L !== "undefined" && L.nameOf) ? L.nameOf(sym, fb || sym) : (fb || sym); },
+    codeOf: function (sym) { return (typeof L !== "undefined" && L.codeOf) ? L.codeOf(sym) : String(sym || "").replace(/\.(KS|KQ)$/i, ""); },
+    currencyOf: function (sym, calIt) {
+      var m = schedEventsMap[sym];
+      if (m && m.currency) return String(m.currency).toUpperCase();
+      if (calIt && calIt.currency) return String(calIt.currency).toUpperCase();
+      return /\.(KS|KQ)$/.test(sym) ? "KRW" : "USD";
+    },
+    onMineListNeeded: function () {
+      if (schedLastArgs) renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
+      else loadSchedule();
+    }
+  }) : null;
+
   renderAll();
   loadSchedule();
   fetchFx();
+  fetchHomeDividendCalendar();
 
   // 검증용 훅
   window.__home = {
@@ -2037,6 +2119,9 @@
     getLedgerSummary: function () { return L.summarize(L.loadLog(), { fxRate: effectiveFx() }); },
     getLimit: function () { return L.computeLimit(L.loadLog(), L.loadPrefs(), { fxRate: effectiveFx() }); },
     getSchedule: function () { return JSON.parse(JSON.stringify(schedState)); },
+    getCalView: function () { return homeCalview ? homeCalview.getState() : null; },
+    getCalViewEvents: function (ymd) { return homeCalview ? homeCalview.getDayEvents(ymd) : null; },
+    getHomeDivCal: function () { return { state: homeDivCal.state, asOf: homeDivCal.asOf, count: (homeDivCal.data && homeDivCal.data.items) ? Object.keys(homeDivCal.data.items).length : 0 }; },
     reloadSchedule: loadSchedule,
     isDemoActive: isDemoActive,
     isFirstVisit: isFirstVisit,

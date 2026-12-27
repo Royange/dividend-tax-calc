@@ -867,7 +867,10 @@
   <!-- v44-19: 다가오는 배당 · 배당락 일정 (공식 공시 확정 일정 우선 · 없으면 최근 1년 배당락 주기 추정) -->
   <section class="c39-up" id="upNext" aria-label="다가오는 배당 · 배당락 일정" hidden>
     <div class="c39-up-h"><h2>다가오는 배당 · 배당락 일정</h2><span id="upNextCount">—</span></div>
+    <!-- v44-24: [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 배당 달력 뷰 (rl-calview.js) -->
+    <div class="rlcal-ctrls" id="upNextCtrls"></div>
     <ul id="upNextList"></ul>
+    <div class="rlcal-cal" id="upNextCal" hidden></div>
     <p class="c39-upfoot">확정 배지: 공식 공시 기준 · 배당락 추정: 최근 1년 배당락 주기 추정 (실제 입금일은 며칠~1주일 뒤)<span id="upNextAsOf"></span></p>
   </section>
 
@@ -1064,6 +1067,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
+<script src="./rl-calview.js?v=44"></script>
 <script>
 (function () {
   "use strict";
@@ -2577,18 +2581,21 @@
 
   /* ---------- v44-19: 다가오는 배당 · 배당락 일정 (공식 공시 확정 일정 우선 · 없으면 배당락 주기 추정) ---------- */
   var upNextLast = [];
+  var calview = null; // v44-24: [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 배당 달력 뷰 (rl-calview.js)
   function renderUpNext(model) {
     var box = document.getElementById("upNext");
     var listEl = document.getElementById("upNextList");
     var cntEl = document.getElementById("upNextCount");
     var asOfEl = document.getElementById("upNextAsOf");
     if (!box || !listEl) return;
+    var mineList = !calview || calview.isMineList(); /* v44-24: 달력 뷰·전체 목록에서는 rl-calview.js가 카드 내용을 그린다 */
     /* v44-18: 과거 연도(배당 기록장) 보기에서는 ‘다가오는 배당 일정’ 숨김 — 현재 보유 종목 기준 일정이라 */
     if (model && model.yearMode === "past") {
       box.hidden = true;
-      listEl.innerHTML = "";
+      if (mineList) listEl.innerHTML = "";
       upNextLast = [];
-      if (cntEl) cntEl.textContent = "";
+      if (mineList && cntEl) cntEl.textContent = "";
+      if (calview) calview.refresh();
       return;
     }
     var heroNow = document.getElementById("v39Hero");
@@ -2659,7 +2666,7 @@
     });
     var nSure = 0, nEst = 0;
     for (var ci = 0; ci < items.length; ci++) { if (items[ci].kind === "confirmed") nSure++; else nEst++; }
-    if (cntEl) {
+    if (cntEl && mineList) {
       var cparts = [];
       if (nSure) cparts.push("확정 " + nSure);
       if (nEst) cparts.push("추정 " + nEst);
@@ -2677,7 +2684,8 @@
       if (anyLoading) emptyMsg = "배당 일정을 불러오는 중…";
       else if (filterOn && matchedQty <= 0) emptyMsg = "선택한 조건(" + esc(calFilterLabel()) + ")에 해당하는 배당 일정이 없어요.";
       else emptyMsg = "향후 120일 내 예정된 배당·배당락 일정이 없어요.";
-      listEl.innerHTML = '<li class="c39-upempty">' + emptyMsg + "</li>";
+      if (mineList) listEl.innerHTML = '<li class="c39-upempty">' + emptyMsg + "</li>";
+      if (calview) calview.refresh();
       return;
     }
     var html = "";
@@ -2716,7 +2724,8 @@
         '<span class="c39-upa"><b>' + esc(fmtMoney(it.amount)) + '</b><small class="' + amountCls + '">' + amountLabel + '</small></span>' +
       '</li>';
     }
-    listEl.innerHTML = html;
+    if (mineList) listEl.innerHTML = html;
+    if (calview) calview.refresh();
   }
 
   function syncV39TaxToggle() {
@@ -4250,6 +4259,43 @@
       } catch (e) {}
     }
 
+    /* v44-24: 다가오는 배당 · 배당락 일정 카드 안 [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 달력 뷰 */
+    calview = (window.RLCalView && typeof window.RLCalView.mount === "function") ? window.RLCalView.mount({
+      id: "calendar",
+      root: document.getElementById("upNext"),
+      controlsEl: document.getElementById("upNextCtrls"),
+      calEl: document.getElementById("upNextCal"),
+      listEl: document.getElementById("upNextList"),
+      countEl: document.getElementById("upNextCount"),
+      kind: "c39",
+      listMax: 5,
+      getTodayYmd: seoulTodayYmdStr,
+      getCalendar: function () { return divCal.data; },
+      getCalendarState: function () { return divCal.state; },
+      getHoldings: function () { return state.holdings; },
+      filter: { active: calFilterActive, match: calFilterMatch, label: calFilterLabel },
+      getTaxMode: function () { return state.taxMode; },
+      getUsd: isUsdMode,
+      getFx: function () { return state.fxRate || DEFAULT_FX; },
+      getEstimate: function (sym) {
+        var d = dataCache[sym];
+        if (!d || d.status !== "done" || !d.events || !d.events.length) return null;
+        if (typeof L === "undefined" || !L.estimateNext) return null;
+        var est = L.estimateNext(d.events, new Date());
+        if (!est) return null;
+        return { date: est.date, amount: est.avgAmount, freqLabel: est.freqLabel };
+      },
+      nameOf: function (sym, fb) { return (typeof L !== "undefined" && L.nameOf) ? L.nameOf(sym, fb || sym) : (fb || sym); },
+      codeOf: function (sym) { return (typeof L !== "undefined" && L.codeOf) ? L.codeOf(sym) : String(sym || "").replace(/\.(KS|KQ)$/i, ""); },
+      currencyOf: function (sym, calIt) {
+        var d = dataCache[sym];
+        if (d && d.currency) return String(d.currency).toUpperCase();
+        if (calIt && calIt.currency) return String(calIt.currency).toUpperCase();
+        return /\.(KS|KQ)$/.test(sym) ? "KRW" : "USD";
+      },
+      onMineListNeeded: function () { renderUpNext(currentModel); }
+    }) : null;
+
     refreshNow();
     /* v44-19: 확정 배당 일정 파일(공식 공시 배당락일·지급일) 불러오기 — 실패·오프라인이면 조용히 추정치 폴백 */
     fetchDividendCalendar();
@@ -4261,6 +4307,8 @@
       isV39ResultFirst: function () { var h = document.getElementById("v39Hero"); return !!(h && !h.hidden); },
       getUpNext: function () { return document.getElementById("upNextList") ? document.getElementById("upNextList").textContent : ""; },
       getUpNextItems: function () { return upNextLast.slice(); },
+      getCalView: function () { return calview ? calview.getState() : null; },
+      getCalViewEvents: function (ymd) { return calview ? calview.getDayEvents(ymd) : null; },
       getDivCal: function () {
         return {
           state: divCal.state, asOf: divCal.asOf,
