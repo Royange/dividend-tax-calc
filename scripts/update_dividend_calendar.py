@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 배당 연구소 v44-21 — 미국 87종 + 국내 33종 = 120종 확정 배당 일정(배당락일·기준일·지급일) 일일 수집 스크립트.
+"""로냥랩 배당 연구소 v44-22 — 미국 115종 + 국내 53종 = 168종 확정 배당 일정(배당락일·기준일·지급일) 일일 수집 스크립트.
 
+- 랭킹 목록(`data/dividend-etfs.json` · 120종)은 그대로 두고, 이 수집기의 '확정 배당락·기준일·지급일' 대상만 확대한다.
 - 입력: data/etf-universe.json 의 market == "US" 종목 전체(87종)
+        + EXTRA_US — 인기 미국 빅테크·배당주 30종(기존 87종과 겹치는 XOM·CVX 자동 제거 → 28종 추가)
         data/dividend-etfs.json 의 market == "KR" 국내 ETF 33종(심볼 예: 458730.KS · 0052D0.KS · 088980.KS)
+        + EXTRA_KR — 국내 대표 고배당주 20종(한글명 매핑 포함 · 기존 33종과 중복 시 자동 제거 · 예: 005930.KS 삼성전자)
 - 출력: data/dividend-calendar.json
     { note, items: { "SCHD": { symbol, ticker, name, market, currency, source, updatedAt, checkedAt,
                          events: [{ exDate, recordDate, payDate, amount, status }, ...] } } }
@@ -61,9 +64,74 @@ UTC = timezone.utc
 # data/dividend-calendar.json meta.note 에 그대로 들어가는 약관 주의 문구 (필수)
 SCHEMA_NOTE = ("미국 주식·ETF는 추후 공개 앱 재표시 허용 API로 교체 가능하도록 어댑터 구조 유지 · "
                "국내 ETF는 DART(일반 주식용)와 별도로 SEIBro/운용사 공시 소스 필요")
-NOTE_KR = ("국내 33종 배당 일정은 StockAnalysis KRX 공개 페이지(quote/krx/{코드}/dividend)에서 수집 · "
+NOTE_KR = ("국내 %d종(ETF 33종 + 대표 고배당주 %d종) 배당 일정은 StockAnalysis KRX 공개 페이지(quote/krx/{코드}/dividend)에서 수집 · "
            "공식 공시 고정 항목(source *_public_notice / pinned)은 다른 값이 와도 덮어쓰지 않고 보존 · "
-           "국내 ETF 공식 공시 소스(SEIBro/운용사)로 교체 가능하도록 어댑터 구조 유지")
+           "국내 종목 공식 공시 소스(SEIBro/DART/운용사)로 교체 가능하도록 어댑터 구조 유지")
+
+# ---------------------------------------------------------------- v44-22 추가 수집 대상
+# 랭킹 목록(120종)은 그대로 유지하고 확정 배당 일정 수집 대상만 늘린다(차단 걱정 없는 선 · 총 +48종 → 168종).
+#  · EXTRA_US — 인기 미국 빅테크·배당주 30종(기존 87종과 중복(XOM·CVX)은 자동 제거)
+#  · EXTRA_KR — 국내 대표 고배당주 20종(한글명 매핑 포함 · 기존 국내 ETF 33종과 중복 시 자동 제거)
+#    ※ 088980.KS 맥쿼리인프라 공식 공시 350원 보호 규칙(protected)은 이 목록과 무관하게 절대 유지된다.
+EXTRA_US = {
+    "AAPL": "애플",
+    "MSFT": "마이크로소프트",
+    "AVGO": "브로드컴",
+    "NVDA": "엔비디아",
+    "META": "메타",
+    "GOOGL": "알파벳(구글)",
+    "COST": "코스트코",
+    "V": "비자",
+    "MA": "마스터카드",
+    "HD": "홈디포",
+    "MCD": "맥도날드",
+    "SBUX": "스타벅스",
+    "WMT": "월마트",
+    "XOM": "엑슨모빌",
+    "CVX": "셰브론",
+    "JPM": "JP모건",
+    "BAC": "뱅크오브아메리카",
+    "IBM": "IBM",
+    "TXN": "텍사스인스트루먼트",
+    "QCOM": "퀄컴",
+    "INTC": "인텔",
+    "CSCO": "시스코",
+    "MRK": "머크",
+    "LLY": "일라이릴리",
+    "UNH": "유나이티드헬스",
+    "NEE": "넥스트에라에너지",
+    "LOW": "로우스",
+    "TGT": "타깃",
+    "CAT": "캐터필러",
+    "HON": "허니웰",
+}
+
+EXTRA_KR = {
+    "005930.KS": "삼성전자",
+    "005935.KS": "삼성전자우",
+    "105560.KS": "KB금융",
+    "055550.KS": "신한지주",
+    "086790.KS": "하나금융지주",
+    "316140.KS": "우리금융지주",
+    "024110.KS": "기업은행",
+    "017670.KS": "SK텔레콤",
+    "030200.KS": "KT",
+    "032640.KS": "LG유플러스",
+    "005380.KS": "현대차",
+    "005387.KS": "현대차2우B",
+    "000270.KS": "기아",
+    "005490.KS": "POSCO홀딩스",
+    "033780.KS": "KT&G",
+    "000660.KS": "SK하이닉스",
+    "035420.KS": "NAVER",
+    "051910.KS": "LG화학",
+    "015760.KS": "한국전력",
+    "086280.KS": "현대글로비스",
+}
+
+# 요청 사이 랜덤 슬립(차단 방지) — v44-22: 0.15~0.35s
+SLEEP_MIN = 0.15
+SLEEP_MAX = 0.35
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
@@ -234,7 +302,7 @@ def fetch_krx_symbol(meta):
     """국내 1종목 수집(1회 재시도) → (sym, result, err). result = {events, source} or None."""
     sym = meta["sym"]
     code = meta["code"]
-    time.sleep(random.uniform(0.1, 0.3))
+    time.sleep(random.uniform(SLEEP_MIN, SLEEP_MAX))
     evs, err = None, None
     for attempt in range(2):
         evs, err = fetch_stockanalysis_krx(code)
@@ -324,7 +392,7 @@ def fetch_nasdaq(sym):
 def fetch_symbol(meta, nasdaq_on):
     """한 종목 수집 → (sym, result, err). result = {events, source} or None."""
     sym = meta["sym"]
-    time.sleep(random.uniform(0.1, 0.3))
+    time.sleep(random.uniform(SLEEP_MIN, SLEEP_MAX))
     sa, err = None, None
     for attempt in range(2):
         sa, err = fetch_stockanalysis(sym)
@@ -353,6 +421,16 @@ def main():
         universe = json.load(f)
     us_metas = [it for it in universe.get("items", []) if it.get("market") == "US"]
 
+    # v44-22: 인기 미국 빅테크·배당주(EXTRA_US) 추가 — 기존 87종과 중복(대소문자 무시)은 자동 제거
+    us_have = {str(m.get("sym") or "").upper() for m in us_metas}
+    extra_us_added = []
+    for sym, nm in EXTRA_US.items():
+        if sym.upper() in us_have:
+            continue
+        us_have.add(sym.upper())
+        us_metas.append({"sym": sym, "name": nm})
+        extra_us_added.append(sym)
+
     # v44-21: 국내 33종 — data/dividend-etfs.json 의 market == "KR" 종목(심볼 예: 458730.KS · 0052D0.KS · 088980.KS)
     kr_metas = []
     try:
@@ -369,6 +447,21 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("KR list load failed: %s: %s" % (type(e).__name__, e), flush=True)
         kr_metas = []
+
+    # v44-22: 국내 대표 고배당주(EXTRA_KR) 추가 — 기존 국내 ETF 33종과 중복 시 자동 제거 · 한글명 매핑 사용
+    kr_have = {m["sym"] for m in kr_metas}
+    extra_kr_added = []
+    for sym, nm in EXTRA_KR.items():
+        code = str(sym).split(".")[0].strip()
+        if sym in kr_have or not code:
+            continue
+        kr_have.add(sym)
+        kr_metas.append({"sym": sym, "code": code, "name": nm})
+        extra_kr_added.append(sym)
+
+    print("targets: US %d (기본 %d + EXTRA_US %d) · KR %d (기본 %d + EXTRA_KR %d)" % (
+        len(us_metas), len(us_metas) - len(extra_us_added), len(extra_us_added),
+        len(kr_metas), len(kr_metas) - len(extra_kr_added), len(extra_kr_added)), flush=True)
 
     prev_items = {}
     if os.path.exists(OUT_PATH):
@@ -530,22 +623,30 @@ def main():
     us_failed = [s for s in failed if s not in kr_failed]
 
     payload = {
-        "version": "v44-21",
+        "version": "v44-22",
         "updatedAt": now_iso,
         "asOf": as_of,
-        "source": "StockAnalysis dividend history pages (87 US tickers) + StockAnalysis KRX pages (33 KR tickers)"
+        "source": "StockAnalysis dividend history pages (%d US tickers) + StockAnalysis KRX pages (%d KR tickers)" % (len(us_metas), len(kr_metas))
                   + (" + Nasdaq public quote API (merged)" if nasdaq_on else " · Nasdaq API unreachable (skipped)"),
         "sources": src_counts,
         "nasdaqProbe": "ok" if nasdaq_on else "blocked",
-        "note": "확정 배당락일(exDate)·기준일(recordDate)·지급일(payDate)·주당 배당금(amount) · 최근 이력 + 공시된 예정 일정 · 미국 87종(USD) + 국내 33종(KRW) · "
-                + SCHEMA_NOTE + " · " + NOTE_KR + " · 투자 권유 아님",
+        "note": "확정 배당락일(exDate)·기준일(recordDate)·지급일(payDate)·주당 배당금(amount) · 최근 이력 + 공시된 예정 일정 · 미국 %d종(USD · ETF 87 + 빅테크·배당주 %d) + 국내 %d종(KRW · ETF 33 + 대표 고배당주 %d) · " % (
+                    len(us_metas), len(extra_us_added), len(kr_metas), len(extra_kr_added))
+                + SCHEMA_NOTE + " · " + (NOTE_KR % (len(kr_metas), len(extra_kr_added))) + " · 투자 권유 아님",
         "count": len(items),
         "usCount": len(ok_us),
         "krCount": len(ok_kr),
+        "usTarget": len(us_metas),
+        "krTarget": len(kr_metas),
+        "extraUS": extra_us_added,
+        "extraKR": extra_kr_added,
         "protectedCount": len(protected_kept),
         "protected": protected_kept,
         "staleCount": len(stale),
         "failedCount": len(failed),
+        "failedUS": len(us_failed),
+        "failedKR": len(kr_failed),
+        "failed": failed,
         "upcomingCount": upcoming,
         "items": items,
     }
@@ -556,15 +657,17 @@ def main():
         f.write("\n")
     os.replace(tmp_path, OUT_PATH)
 
-    print("wrote %s — %d items (US ok %d/%d · KR ok %d/%d · protected %d · stale %d · failed %d [US %d · KR %d] · extra KR kept %d) · upcoming %d · sources %s · %.1fs" % (
-        OUT_PATH, len(items), len(ok_us), len(us_metas), len(ok_kr), len(kr_metas), len(protected_kept),
+    print("wrote %s — %d items (US ok %d/%d [기본 %d + 추가 %d] · KR ok %d/%d [기본 %d + 추가 %d] · protected %d · stale %d · failed %d [US %d · KR %d] · extra KR kept %d) · upcoming %d · sources %s · %.1fs" % (
+        OUT_PATH, len(items), len(ok_us), len(us_metas), len(us_metas) - len(extra_us_added), len(extra_us_added),
+        len(ok_kr), len(kr_metas), len(kr_metas) - len(extra_kr_added), len(extra_kr_added), len(protected_kept),
         len(stale), len(failed), len(us_failed), len(kr_failed), len(extra_kr_kept), upcoming,
         json.dumps(src_counts, ensure_ascii=False), time.time() - t0), flush=True)
     if protected_kept:
         print("protected (공식 공시 보존):", ", ".join(protected_kept), flush=True)
     if failed:
         print("failed symbols:", ", ".join("%s(%s)" % (k, v) for k, v in list(failed.items())[:20]), flush=True)
-    for s in ("JEPQ", "SCHD", "O", "458730.KS", "486290.KS", "0052D0.KS", "088980.KS"):
+    for s in ("JEPQ", "SCHD", "O", "458730.KS", "486290.KS", "0052D0.KS", "088980.KS",
+              "AAPL", "MSFT", "005930.KS", "105560.KS", "017670.KS", "033780.KS"):
         if s in items:
             print("sample %s:" % s, json.dumps(items[s]["events"][-3:], ensure_ascii=False), "| source", items[s].get("source"), flush=True)
     if "088980.KS" in items:
