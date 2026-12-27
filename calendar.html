@@ -698,6 +698,14 @@
   .c39-upa small { font-size: 10.5px; color: var(--c-muted); font-weight: 600; }
   .c39-upfoot { margin: 6px 0 0; font-size: 10.5px; color: var(--c-faint); letter-spacing: -0.01em; word-break: keep-all; }
   .c39-upempty { padding: 12px 0 6px; font-size: 13px; color: var(--c-muted); }
+  /* v44-19: 확정 공시 / 배당락 추정 구분 배지 · 배당락 M/D (확정) · 지급 M/D (예정) 표기 */
+  .c39-upn small.c39-sub { display: flex; align-items: flex-start; gap: 4px; min-width: 0; white-space: normal; }
+  .c39-upn small.c39-sub .c39-subtx { min-width: 0; line-height: 15px; white-space: normal; word-break: keep-all; }
+  .c39-subtx .c39-dp { white-space: nowrap; }
+  .c39-bdg { flex: none; display: inline-flex; align-items: center; margin-top: 1px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 15px; letter-spacing: -0.01em; white-space: nowrap; }
+  .c39-bdg.sure { background: #e7f2ea; color: var(--c-good, #3c7a55); }
+  .c39-bdg.est { background: var(--c-accent-soft, #f7ece0); color: var(--c-accent-ink, #8a4423); }
+  .c39-upa small.sure { color: var(--c-good, #3c7a55); }
   /* v42-1: 해시·월 딥링크로 들어왔을 때 상단 고정 헤더(브랜드 56 + 서브탭 46)에 가리지 않게 */
   #monthChartCard, #upNext { scroll-margin-top: 116px; }
 
@@ -852,15 +860,15 @@
       <p class="ics-note">다운로드한 .ics 파일을 누르면 삼성/구글/아이폰 캘린더에 바로 등록돼요</p>
     </div>
 
-    <p class="hint">막대에 마우스를 올리거나 눌러 그 달의 종목별 내역을 볼 수 있어요. <strong>월배당 포함 모든 종목을 최근 1년 실제 지급월별 배당금 기준</strong>으로 넣었습니다. 월배당은 한 달에 두 번 잡히고 인접한 달이 비면 월 경계 배당락 1회를 빈 달로 옮겨 1~12월에 한 번씩 보이게 보정했어요(금액·연간 합계는 그대로).</p>
+    <p class="hint">막대에 마우스를 올리거나 눌러 그 달의 종목별 내역을 볼 수 있어요. <strong>월배당 포함 모든 종목을 최근 1년 배당락월 기준</strong>으로 넣었습니다(지급일과 소폭 차이 있을 수 있음). 월배당은 한 달에 두 번 잡히고 인접한 달이 비면 월 경계 배당락 1회를 빈 달로 옮겨 1~12월에 한 번씩 보이게 보정했어요(금액·연간 합계는 그대로).</p>
     <p class="hint" id="planBadgeHint"><span class="mc-plan-pill" aria-hidden="true">예정</span> 배지는 최근 1년 배당 이벤트가 아직 지급 전이라 추정으로 남은 달이에요. 지급일이 지나거나 <a href="./portfolio.html#ledger">배당 기록장</a>에 실제 입금을 남기면 그 달의 배지는 자동으로 사라집니다.</p>
   </section>
 
-  <!-- v39: 다가오는 배당 일정 (지급 주기 기반 추정) -->
-  <section class="c39-up" id="upNext" aria-label="다가오는 배당 일정" hidden>
-    <div class="c39-up-h"><h2>다가오는 배당 일정</h2><span id="upNextCount">—</span></div>
+  <!-- v44-19: 다가오는 배당 · 배당락 일정 (공식 공시 확정 일정 우선 · 없으면 최근 1년 배당락 주기 추정) -->
+  <section class="c39-up" id="upNext" aria-label="다가오는 배당 · 배당락 일정" hidden>
+    <div class="c39-up-h"><h2>다가오는 배당 · 배당락 일정</h2><span id="upNextCount">—</span></div>
     <ul id="upNextList"></ul>
-    <p class="c39-upfoot">지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인</p>
+    <p class="c39-upfoot">확정 배지: 공식 공시 기준 · 배당락 추정: 최근 1년 배당락 주기 추정 (실제 입금일은 며칠~1주일 뒤)<span id="upNextAsOf"></span></p>
   </section>
 
   <!-- v39: 보유 종목별 연간 예상 배당 -->
@@ -994,7 +1002,7 @@
     <div class="limit-note">
       <p><strong>Yahoo Finance의 최근 1년 실제 지급 내역을 바탕으로 계산한 예상치입니다.</strong> 실제 다음 달 확정 배당금·배당락일·환율과 차이가 있을 수 있으며, ISA·연금계좌의 과세 이연은 반영하지 않았습니다.</p>
       <p>· <strong>세율</strong>: 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했습니다. 해외계좌 직접 보유·외국납부세액공제·종합과세·고배당 분리과세는 반영하지 않았습니다.</p>
-      <p>· <strong>월별 배분</strong>: 월배당 포함 모든 종목을 최근 1년 실제 지급월별 배당금 기준으로 넣었습니다. 월배당(최근 1년 10~13회)은 한 달에 두 번 잡히고 인접한 달이 비어 있으면 월말 배당락은 다음 달로, 월초 배당락은 전 달로 1회만 옮겨 1~12월에 한 번씩 보이게 보정합니다. 금액은 그대로 두므로 연간 합계는 변하지 않습니다.</p>
+      <p>· <strong>월별 배분</strong>: 월배당 포함 모든 종목을 최근 1년 배당락월 기준(지급일과 소폭 차이 있을 수 있음)으로 넣었습니다. 월배당(최근 1년 10~13회)은 한 달에 두 번 잡히고 인접한 달이 비어 있으면 월말 배당락은 다음 달로, 월초 배당락은 전 달로 1회만 옮겨 1~12월에 한 번씩 보이게 보정합니다. 금액은 그대로 두므로 연간 합계는 변하지 않습니다.</p>
       <p>· <strong>환율</strong>: ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용합니다. 직접 수정한 값은 브라우저(localStorage)에만 저장됩니다. 상단 표시 통화를 달러로 바꾸면 같은 환율로 나눈 달러($) 환산액으로 볼 수 있어요(금융소득 2,000만 원 한도는 원화 기준).</p>
       <p>· <strong>지급 횟수</strong>: 월배당 종목은 연 12회로 보고, 그 외 종목은 최근 1년 실제 지급 횟수로 셉니다.</p>
     </div>
@@ -1004,7 +1012,7 @@
   <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
     <h2 class="card-title"><span>계산 방법 · 간단 예시 · 자주 묻는 질문</span></h2>
     <h3>계산 방법</h3>
-    <p>보유 종목마다 최근 1년 실제 지급된 주당 배당(TTM) × 수량으로 연간 예상 배당을 구해요. 월배당 포함 모든 종목을 최근 1년 실제 지급월별 배당금 기준으로 지급된 달에 배치하고, 월배당은 월 경계 배당락 1회를 인접한 빈 달로 옮겨 1~12월에 한 번씩 보이게 보정해요. 세후 금액은 미국 배당 <strong>15%</strong>, 국내 배당 <strong>15.4%</strong>를 차감하고, 달러 배당은 ECB 기준 환율(실패 시 1,350원)로 원화 환산해요. 상단에서 달러($) 표시로도 전환할 수 있어요.</p>
+    <p>보유 종목마다 최근 1년 실제 지급된 주당 배당(TTM) × 수량으로 연간 예상 배당을 구해요. 월배당 포함 모든 종목을 최근 1년 배당락월 기준(지급일과 소폭 차이 있을 수 있음)으로 배당락이 있는 달에 배치하고, 월배당은 월 경계 배당락 1회를 인접한 빈 달로 옮겨 1~12월에 한 번씩 보이게 보정해요. 세후 금액은 미국 배당 <strong>15%</strong>, 국내 배당 <strong>15.4%</strong>를 차감하고, 달러 배당은 ECB 기준 환율(실패 시 1,350원)로 원화 환산해요. 상단에서 달러($) 표시로도 전환할 수 있어요.</p>
     <h3>간단 예시</h3>
     <p>미국 ETF에서 1년에 400달러 배당을 받으면 환율 1,350원 기준 연 54만 원, 15% 원천징수 후 약 <strong>45.9만 원</strong>(월평균 약 3.8만 원)이에요. 세전 연 배당이 <strong>2,000만 원</strong>을 넘으면 금융소득 종합과세와 건보료(직장가입자 2,000만 원 초과분 소득월액, 지역가입자 1,000만 원 초과 시 전체 합산) 문턱을 넘게 돼요.</p>
     <h3>자주 묻는 질문</h3>
@@ -1013,7 +1021,7 @@
     <p class="faq-q">Q. 배당락일이란 무엇인가요?</p>
     <p>배당금을 받을 권리가 사라지는 날로, 이날 주가는 배당금만큼 떨어지는 경우가 많아요. 배당은 배당락일 전일까지 보유해야 받아요.</p>
     <p class="faq-q">Q. 월별 배당이 0원인 달이 있는데 괜찮나요?</p>
-    <p>네. 최근 1년 실제 지급월별 배당금을 그대로 반영해요. 분기·반기·연배당 종목은 지급월에만 금액이 잡히고, 월배당(최근 1년 10~13회)은 한 달에 두 번 잡히고 인접한 달이 비면 월 경계 배당락 1회를 빈 달로 옮겨 1~12월에 한 번씩 보이게 보정해요. 금액은 그대로라 연간 합계는 바뀌지 않아요.</p>
+    <p>네. 최근 1년 배당락월별 배당금을 그대로 반영해요(지급일과 소폭 차이 있을 수 있음). 분기·반기·연배당 종목은 배당락이 있는 달에만 금액이 잡히고, 월배당(최근 1년 10~13회)은 한 달에 두 번 잡히고 인접한 달이 비면 월 경계 배당락 1회를 빈 달로 옮겨 1~12월에 한 번씩 보이게 보정해요. 금액은 그대로라 연간 합계는 바뀌지 않아요.</p>
     <p class="seo-links">세율과 건보료 기준은 <a href="./guide.html">계산 원리 · FAQ</a>, 연봉별 사례는 <a href="./cases.html">한도표 · 사례집</a>에서 확인하세요.</p>
   </section>
 
@@ -1629,6 +1637,66 @@
         dataCache[sym] = { status: "error", message: "네트워크 오류로 불러오지 못했어요. 잠시 후 다시 시도해 주세요." };
         refreshNow();
       });
+  }
+
+  /* ================================================================
+   * v44-19: 확정 배당 일정 (data/dividend-calendar.json · GitHub Actions 매일 갱신)
+   *   공식 공시 배당락일(exDate) · 지급일(payDate) · 주당 배당금(amount)
+   *   — 오늘(Asia/Seoul) 기준 아직 도래하지 않았거나 진행 중인 일정이 있으면 ‘확정’으로 우선 표시
+   *   — 파일을 못 불러와도(오프라인·실패) 조용히 기존 추정치로 폴백한다(에러 표시 없음)
+   * ================================================================ */
+  var divCal = { state: "idle", data: null, asOf: "" }; // idle | loading | done | error
+  function fetchDividendCalendar() {
+    if (divCal.state === "loading" || divCal.state === "done") return;
+    divCal.state = "loading";
+    fetch("./data/dividend-calendar.json", { method: "GET", headers: { "Accept": "application/json" }, cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (j) {
+        if (j && j.items && typeof j.items === "object") {
+          divCal.data = j;
+          divCal.asOf = String(j.asOf || "");
+          divCal.state = "done";
+        } else {
+          divCal.state = "error";
+        }
+        refreshNow();
+      })
+      .catch(function () { divCal.state = "error"; refreshNow(); });
+  }
+  function pad2num(n) { return (n < 10 ? "0" : "") + n; }
+  function seoulTodayYmdStr() {
+    var t = seoulTodayYMD();
+    return t.y + "-" + pad2num(t.m + 1) + "-" + pad2num(t.d);
+  }
+  function ymdDiffDays(fromYmd, toYmd) {
+    var a = String(fromYmd || "").split("-"), b = String(toYmd || "").split("-");
+    if (a.length !== 3 || b.length !== 3) return NaN;
+    var ta = Date.UTC(Number(a[0]), Number(a[1]) - 1, Number(a[2]));
+    var tb = Date.UTC(Number(b[0]), Number(b[1]) - 1, Number(b[2]));
+    return Math.round((tb - ta) / 86400000);
+  }
+  /* 오늘(Asia/Seoul) 기준 확정 일정 1건 — 배당락일 >= 오늘 이면 배당락일이, 배당락이 지났고 지급일 >= 오늘이면 지급일이 기준일 */
+  function confirmedNextOf(sym, todayYmd) {
+    if (!divCal.data || !divCal.data.items) return null;
+    var it = divCal.data.items[sym];
+    if (!it || !Array.isArray(it.events) || !it.events.length) return null;
+    var best = null;
+    for (var i = 0; i < it.events.length; i++) {
+      var ev = it.events[i] || {};
+      var ex = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.exDate || "")) ? String(ev.exDate) : "";
+      var pay = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.payDate || "")) ? String(ev.payDate) : "";
+      var amt = Number(ev.amount);
+      if (!(amt > 0)) continue;
+      var exFuture = !!ex && ex >= todayYmd;
+      var payFuture = !!pay && pay >= todayYmd;
+      if (!exFuture && !payFuture) continue;
+      var refDate = exFuture ? ex : pay;
+      var days = ymdDiffDays(todayYmd, refDate);
+      if (!(days >= 0)) continue;
+      var cand = { exDate: ex, payDate: pay, amount: amt, refDate: refDate, daysUntil: days };
+      if (!best || cand.daysUntil < best.daysUntil || (cand.daysUntil === best.daysUntil && cand.refDate < best.refDate)) best = cand;
+    }
+    return best;
   }
 
   /* ================================================================
@@ -2499,16 +2567,19 @@
     renderUpNext(model);
   }
 
-  /* ---------- v39: 다가오는 배당 일정 (보유 종목별 다음 배당락 추정) ---------- */
+  /* ---------- v44-19: 다가오는 배당 · 배당락 일정 (공식 공시 확정 일정 우선 · 없으면 배당락 주기 추정) ---------- */
+  var upNextLast = [];
   function renderUpNext(model) {
     var box = document.getElementById("upNext");
     var listEl = document.getElementById("upNextList");
     var cntEl = document.getElementById("upNextCount");
+    var asOfEl = document.getElementById("upNextAsOf");
     if (!box || !listEl) return;
     /* v44-18: 과거 연도(배당 기록장) 보기에서는 ‘다가오는 배당 일정’ 숨김 — 현재 보유 종목 기준 일정이라 */
     if (model && model.yearMode === "past") {
       box.hidden = true;
       listEl.innerHTML = "";
+      upNextLast = [];
       if (cntEl) cntEl.textContent = "";
       return;
     }
@@ -2516,6 +2587,7 @@
     box.hidden = !((heroNow && !heroNow.hidden) || calWantHash === "upNext");
     var items = [];
     var today = new Date();
+    var todayYmd = seoulTodayYmdStr();
     var before = state.taxMode === "before";
     /* v44-9: 같은 종목이 여러 계좌에 나뉘어 있으면 주수를 합산해 일정 한 줄로 */
     /* v44-15: 계좌·별칭 필터가 걸리면 선택된 종목만 일정에 포함 */
@@ -2535,25 +2607,58 @@
     for (var oi = 0; oi < order.length; oi++) {
       var sym = order[oi];
       var qty = bySym[sym];
-      var d = dataCache[sym];
+      var d = dataCache[sym] || null;
+      var calIt = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
+      var cur = (d && d.currency) ? d.currency
+        : ((calIt && calIt.currency) ? String(calIt.currency).toUpperCase()
+          : (/\.(KS|KQ)$/.test(sym) ? "KRW" : "USD"));
+      var rate = cur === "USD" ? (state.fxRate || DEFAULT_FX) : 1;
+      var tax = cur === "USD" ? TAX_RATE_USD : TAX_RATE_KRW;
+      var name = (typeof L !== "undefined" && typeof L.nameOf === "function")
+        ? L.nameOf(sym, (d && d.name) || (calIt && calIt.name) || sym)
+        : ((d && d.name) || (calIt && calIt.name) || sym);
+
+      /* ① 확정 일정(공식 공시 배당락일·지급일) — 오늘(Asia/Seoul) 기준 도래 전이거나 지급 대기 중인 일정 */
+      var cf = confirmedNextOf(sym, todayYmd);
+      if (cf && cf.daysUntil <= 120) {
+        var wcf = cf.amount * qty * rate * (before ? 1 : (1 - tax));
+        items.push({
+          kind: "confirmed", sym: sym, name: name, currency: cur,
+          date: cf.refDate, daysUntil: cf.daysUntil,
+          exDate: cf.exDate, payDate: cf.payDate,
+          freqLabel: "확정 공시", amount: Math.round(wcf)
+        });
+        continue;
+      }
+
+      /* ② 확정 일정이 없으면 최근 1년 배당락 주기(Yahoo 이력) 추정으로 폴백 */
       if (!d || d.status !== "done" || !d.events || !d.events.length) continue;
       if (typeof L === "undefined" || !L.estimateNext) continue;
       var est = L.estimateNext(d.events, today);
       if (!est || est.daysUntil < 0 || est.daysUntil > 120) continue;
-      var rate = d.currency === "USD" ? (state.fxRate || DEFAULT_FX) : 1;
-      var tax = d.currency === "USD" ? TAX_RATE_USD : TAX_RATE_KRW;
       var perShare = est.avgAmount || 0;
       var won = perShare * qty * rate * (before ? 1 : (1 - tax));
       items.push({
-        sym: sym, name: (typeof L.nameOf === "function" ? L.nameOf(sym, d.name) : (d.name || sym)), currency: d.currency,
+        kind: "estimate", sym: sym, name: name, currency: cur,
         date: est.date, daysUntil: est.daysUntil, freqLabel: est.freqLabel, amount: Math.round(won)
       });
     }
     items.sort(function (a, b) { return (a.daysUntil - b.daysUntil) || (a.sym < b.sym ? -1 : 1); });
     items = items.slice(0, 5);
-    if (cntEl) cntEl.textContent = items.length ? "최대 5건 · 추정" : "";
+    upNextLast = items.map(function (it) {
+      return { kind: it.kind, sym: it.sym, date: it.date, daysUntil: it.daysUntil, exDate: it.exDate || "", payDate: it.payDate || "", amount: it.amount };
+    });
+    var nSure = 0, nEst = 0;
+    for (var ci = 0; ci < items.length; ci++) { if (items[ci].kind === "confirmed") nSure++; else nEst++; }
+    if (cntEl) {
+      var cparts = [];
+      if (nSure) cparts.push("확정 " + nSure);
+      if (nEst) cparts.push("추정 " + nEst);
+      cntEl.textContent = cparts.length ? cparts.join(" · ") : "";
+    }
+    if (asOfEl) asOfEl.textContent = (divCal.state === "done" && divCal.asOf) ? (" · 확정 일정 " + divCal.asOf + " 기준") : "";
     if (!items.length) {
-      var anyLoading = false;
+      var anyLoading = divCal.state === "loading" || divCal.state === "idle";
       for (var j = 0; j < state.holdings.length; j++) {
         if (filterOn && !calFilterMatch(state.holdings[j] && state.holdings[j].acct, state.holdings[j] && state.holdings[j].memo)) continue;
         var cc = dataCache[String(state.holdings[j].symbol || "").toUpperCase()];
@@ -2562,7 +2667,7 @@
       var emptyMsg;
       if (anyLoading) emptyMsg = "배당 일정을 불러오는 중…";
       else if (filterOn && matchedQty <= 0) emptyMsg = "선택한 조건(" + esc(calFilterLabel()) + ")에 해당하는 배당 일정이 없어요.";
-      else emptyMsg = "향후 120일 내 예정된 추정 배당이 없어요.";
+      else emptyMsg = "향후 120일 내 예정된 배당·배당락 일정이 없어요.";
       listEl.innerHTML = '<li class="c39-upempty">' + emptyMsg + "</li>";
       return;
     }
@@ -2572,10 +2677,27 @@
       var p = L.parseYMD(it.date);
       var mm = p ? p.m + 1 : 0, dd = p ? p.d : 0;
       var dday = it.daysUntil === 0 ? "오늘" : "D-" + it.daysUntil;
+      var bdg, subHtml, amountLabel, amountCls = "";
+      if (it.kind === "confirmed") {
+        var exP = it.exDate ? L.parseYMD(it.exDate) : null;
+        var payP = it.payDate ? L.parseYMD(it.payDate) : null;
+        var dps = [];
+        /* v44-19 표기 규칙: 배당락 M/D (확정) · 지급 M/D (예정) — 증권사 실제 입금은 예정일보다 1~3영업일 늦을 수 있음 */
+        if (exP) dps.push('<span class="c39-dp">배당락 ' + (exP.m + 1) + '/' + exP.d + ' (확정)</span>');
+        if (payP) dps.push('<span class="c39-dp">지급 ' + (payP.m + 1) + '/' + payP.d + ' (예정)</span>');
+        subHtml = dps.join(' · ');
+        bdg = '<span class="c39-bdg sure">확정</span>';
+        amountLabel = before ? "확정·세전" : "확정·세후";
+        amountCls = "sure";
+      } else {
+        subHtml = esc((typeof L.codeOf === "function" ? L.codeOf(it.sym) : it.sym) + " · " + it.freqLabel);
+        bdg = '<span class="c39-bdg est">배당락 추정</span>';
+        amountLabel = before ? "예상·세전" : "예상·세후";
+      }
       html += '<li>' +
         '<span class="c39-upd"><b>' + mm + '/' + dd + '</b><em>' + dday + '</em></span>' +
-        '<span class="c39-upn"><b>' + esc(it.name || it.sym) + '</b><small>' + esc((typeof L.codeOf === "function" ? L.codeOf(it.sym) : it.sym)) + ' · ' + esc(it.freqLabel) + '</small></span>' +
-        '<span class="c39-upa"><b>' + esc(fmtMoney(it.amount)) + '</b><small>' + (before ? "예상·세전" : "예상·세후") + '</small></span>' +
+        '<span class="c39-upn"><b>' + esc(it.name || it.sym) + '</b><small class="c39-sub">' + bdg + '<span class="c39-subtx">' + subHtml + '</span></small></span>' +
+        '<span class="c39-upa"><b>' + esc(fmtMoney(it.amount)) + '</b><small class="' + amountCls + '">' + amountLabel + '</small></span>' +
       '</li>';
     }
     listEl.innerHTML = html;
@@ -3698,10 +3820,10 @@
       for (var i = 0; i < mo.items.length; i++) {
         itemsTxt.push((typeof L.codeOf === "function" ? L.codeOf(mo.items[i].symbol) : mo.items[i].symbol) + " " + fmtWon(mo.items[i].amount));
       }
-      var desc = y + "년 " + (m + 1) + "월 예상 배당금 (" + modeText + " 기준 · 최근 1년 지급월 기반)\n" +
+      var desc = y + "년 " + (m + 1) + "월 예상 배당금 (" + modeText + " 기준 · 최근 1년 배당락월 기반)\n" +
         "합계 약 " + fmtWon(mo.total) + "\n" +
         (itemsTxt.length ? "종목별: " + itemsTxt.join(" · ") + "\n" : "") +
-        "지급월 기준 예상 일정이며 실제 지급일은 종목마다 다를 수 있어요.\n" +
+        "배당락월 기준 예상 일정이며 실제 지급일은 종목마다 다를 수 있어요.\n" +
         "https://ronyanglab.com/dividend-tax-calc/calendar.html";
       lines.push("BEGIN:VEVENT");
       lines.push("UID:ronyanglab-dividend-" + y + icsPad2(m + 1) + "@ronyanglab.com");
@@ -4077,7 +4199,7 @@
     window.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) refreshSharedFilter(); });
     window.addEventListener("storage", function (ev) { if (!ev || ev.key === PF_FILTER_KEY) refreshSharedFilter(); });
     /* v44-17: 다른 탭·뒤로가기 캐시에서 돌아왔을 때 배당 기록장(rl_dividend_log_v1) 변경을 ‘예정’ 배지에 다시 반영 */
-    window.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) refreshNow(); });
+    window.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) { if (divCal.state === "error") { divCal.state = "idle"; fetchDividendCalendar(); } refreshNow(); } });
     window.addEventListener("storage", function (ev) { if (!ev || ev.key === "rl_dividend_log_v1") refreshNow(); });
     /* v42-1: 딥링크 스크롤 뒤 사용자가 직접 움직이면 더 이상 끌어오지 않음 */
     var markUserScrolled = function () { if (calDeepLinkPending || calMonthScrollGuard) calDeepLinkUserScrolled = true; };
@@ -4113,6 +4235,8 @@
     }
 
     refreshNow();
+    /* v44-19: 확정 배당 일정 파일(공식 공시 배당락일·지급일) 불러오기 — 실패·오프라인이면 조용히 추정치 폴백 */
+    fetchDividendCalendar();
     if (!state.fxManual) fetchFx();
 
     // 검증용 훅
@@ -4120,6 +4244,14 @@
       buildIcs: function () { return buildDividendIcs(currentModel); },
       isV39ResultFirst: function () { var h = document.getElementById("v39Hero"); return !!(h && !h.hidden); },
       getUpNext: function () { return document.getElementById("upNextList") ? document.getElementById("upNextList").textContent : ""; },
+      getUpNextItems: function () { return upNextLast.slice(); },
+      getDivCal: function () {
+        return {
+          state: divCal.state, asOf: divCal.asOf,
+          count: (divCal.data && divCal.data.items) ? Object.keys(divCal.data.items).length : 0,
+          today: seoulTodayYmdStr()
+        };
+      },
       getV39: function () {
         return {
           annual: (document.getElementById("v39AnnualNum") || {}).textContent || "",
