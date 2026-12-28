@@ -1419,8 +1419,11 @@
     return out;
   }
   /* v44-29: Yahoo 1년 배당 이력 + 공시 달력 확정 이벤트 병합 — SPYI 2026-12-16 처럼 Yahoo 응답에 빠진 월 배당 복구
-   *  · 최근 1년(오늘 기준 365일) 안의 '이미 지난' 확정 이벤트만, 같은 날짜(±3일) 이력이 없을 때만 추가
-   *  · Yahoo 1년 창이 전년 12월 이벤트를 함께 돌려줘도 연말 중복이 생기지 않게 365일 밖 이력은 먼저 덜어낸다 */
+   *  · 최근 1년(오늘 기준 365일) 안의 '이미 지난' 확정 이벤트만 추가
+   *  · Yahoo 1년 창이 전년 12월 이벤트를 함께 돌려줘도 연말 중복이 생기지 않게 365일 밖 이력은 먼저 덜어낸다
+   * v44-30: 같은 날짜(±3일)에 Yahoo 이벤트가 이미 있어도, 공시 달력 확정 이벤트의 정밀 단가·정확한 날짜로 덮어쓴다
+   *  · Yahoo는 단가를 소수 2자리로 반올림해 주므로(예: JEPQ $0.64 ↔ 공시 $0.64041) 1원 오차가 났다
+   *  · 한 공시 이벤트가 덮어쓰는 Yahoo 이벤트는 가장 가까운 1건만 — Yahoo에만 있는 이벤트는 그대로 유지 */
   function homeYmdToSec(ymd) {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
     if (!m) return 0;
@@ -1429,18 +1432,19 @@
   function homeMergedDivEvents(sym, yahooEvents) {
     var todaySec = homeYmdToSec(seoulTodayYmdStr());
     var minSec = todaySec - 365 * 86400;
-    var out = [];
+    var yahoo = [];
     var src = Array.isArray(yahooEvents) ? yahooEvents : [];
     for (var i = 0; i < src.length; i++) {
       var ev = src[i] || {};
       var t = Number(ev.t), amt = Number(ev.amount);
       if (!(t > 0) || !(amt > 0)) continue;
       if (t < minSec || t > todaySec + 86400) continue;
-      out.push({ t: t, amount: amt });
+      yahoo.push({ t: t, amount: amt });
     }
     var calItems = (homeDivCal && homeDivCal.data && homeDivCal.data.items) ? homeDivCal.data.items : null;
     var it = calItems ? calItems[sym] : null;
     var cevs = (it && Array.isArray(it.events)) ? it.events : [];
+    var calEvs = [];
     for (var j = 0; j < cevs.length; j++) {
       var ce = cevs[j] || {};
       if (ce.status === "estimated") continue;
@@ -1450,12 +1454,23 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
       var ct = homeYmdToSec(exS);
       if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
-      var dup = false;
-      for (var k = 0; k < out.length; k++) {
-        if (Math.abs(Math.floor(out[k].t / 86400) - Math.floor(ct / 86400)) <= 3) { dup = true; break; }
-      }
-      if (!dup) out.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+      calEvs.push({ t: ct + 14 * 3600 + 1800, amount: ca });
     }
+    /* v44-30: 공시 확정 이벤트가 있으면 ±3일 내 가장 가까운 Yahoo 이벤트를 정밀 단가·정확한 날짜로 교체 */
+    var replaced = [];
+    for (var k = 0; k < yahoo.length; k++) replaced.push(false);
+    for (var c = 0; c < calEvs.length; c++) {
+      var cDay = Math.floor(calEvs[c].t / 86400), bestK = -1, bestDiff = 4;
+      for (var y = 0; y < yahoo.length; y++) {
+        if (replaced[y]) continue;
+        var diff = Math.abs(Math.floor(yahoo[y].t / 86400) - cDay);
+        if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+      }
+      if (bestK >= 0) replaced[bestK] = true;
+    }
+    var out = [];
+    for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
+    for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
     out.sort(function (a, b) { return a.t - b.t; });
     return out;
   }
