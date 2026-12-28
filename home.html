@@ -898,7 +898,7 @@
         <span class="h39-caret">목표 설정</span>
       </button>
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
-      <p class="h39-foot" id="heroFoot">2,000만 문턱(세전·일반계좌)까지 — 남음</p>
+      <p class="h39-foot" id="heroFoot">금융소득종합과세(2,000만)까지 — 남음</p>
       <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i id="heroLimFill" style="width:0%"></i></div>
       <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip">🧾 배당 월급명세서 보기</a>
       <div class="h39-edit" id="heroGoalEdit" hidden>
@@ -1672,9 +1672,9 @@
     var preTax = lim.total; // 일반계좌 배당(세전) + 기타 금융소득
     var limPct = FIN_LIMIT > 0 ? (preTax / FIN_LIMIT) * 100 : 0;
     if (preTax > FIN_LIMIT) {
-      els.heroFoot.innerHTML = "2,000만 문턱(세전·일반계좌) <b>초과 " + esc(fmtMan(preTax - FIN_LIMIT)) + "</b>";
+      els.heroFoot.innerHTML = "금융소득종합과세(2,000만) <b>초과 " + esc(fmtMan(preTax - FIN_LIMIT)) + "</b>";
     } else {
-      els.heroFoot.innerHTML = "2,000만 문턱(세전·일반계좌)까지 <b>" + esc(fmtMan(FIN_LIMIT - preTax)) + "</b> 남음";
+      els.heroFoot.innerHTML = "금융소득종합과세(2,000만)까지 <b>" + esc(fmtMan(FIN_LIMIT - preTax)) + "</b> 남음";
     }
     /* v41: 문턱 진행 막대 — 80%↑ 또는 잔여 400만 원 이하 주의(앰버) · 95%↑ 또는 초과 위험(코랄/레드) */
     if (els.heroLimBar && els.heroLimFill) {

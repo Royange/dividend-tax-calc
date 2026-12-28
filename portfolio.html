@@ -996,6 +996,11 @@
     .pf39-seg button { font-size: 11.5px; padding: 0 6px; }
     .pf39-seg.cur button { padding: 0 6px; }
   }
+  /* v44-34: 배당 보기 전용 [세후 | 세전] 칩 토글 — 컨트롤 바 아래 우측 정렬 */
+  .pf39-taxrow { display: flex; justify-content: flex-end; padding: 8px 0 0; }
+  .pf39-taxrow[hidden] { display: none; }
+  .pf39-seg.pf39-taxseg { height: 30px; padding: 2px; }
+  .pf39-seg.pf39-taxseg button { height: 26px; padding: 0 10px; font-size: 11.5px; font-weight: 700; }
   .pf39-sortmenu {
     position: absolute; left: 0; top: 56px; z-index: 20; min-width: 170px; padding: 6px;
     border-radius: 16px; background: var(--v-card); box-shadow: 0 10px 28px rgba(42,33,25,.18), 0 0 0 1px var(--v-line);
@@ -1372,7 +1377,7 @@
       <p class="pf39-sub">
         <span id="pfProfitWrap" hidden><b id="pfProfit" class="num">—</b></span>
         <span id="pfProfitSep" class="sep" hidden>·</span>
-        <span>연 세후 배당 <b id="pfAnnualAfter" class="num">—</b></span>
+        <span><span id="pfAnnualLabel">연 세후 배당</span> <b id="pfAnnualAfter" class="num">—</b></span>
       </p>
       <p class="pf39-asof" id="pfAsOf">현재가 기준: 2026-12-24 종가 기준 (실시간 아님)</p>
     </section>
@@ -1403,10 +1408,18 @@
       </div>
     </div>
 
+    <!-- v44-34: 배당 보기 전용 [세후 | 세전] 토글 — 배당 모드일 때만 표시 -->
+    <div class="pf39-taxrow" id="taxRow" hidden>
+      <div class="pf39-seg pf39-taxseg" id="taxModeSeg" role="group" aria-label="배당 세후·세전 기준">
+        <button type="button" data-tax="after" class="on" aria-pressed="true">세후</button>
+        <button type="button" data-tax="before" aria-pressed="false">세전</button>
+      </div>
+    </div>
+
     <!-- v39: 깔끔한 종목 리스트 (박스 없는 얇은 구분선) -->
     <ul class="pf39-list" id="assetList" aria-label="보유 종목"></ul>
     <p class="pf39-empty" id="assetEmpty" hidden>아직 등록한 종목이 없어요. 아래 <b>+ 자산 추가</b>로 종목을 넣어 보세요.<br><small>배당이 없는 성장주(VOO·삼성전자 등)도 비중에는 들어가고 배당·세금엔 0원으로 계산돼요.</small></p>
-    <p class="pf39-dvnote" id="divNote" hidden><span>연·월 배당 · 세후(최근 1년 배당 기준)</span><span>시가 · 최근 1년 배당 ÷ 현재가</span><span>투자(YoC) · 최근 1년 배당 ÷ 매수 평단가</span></p>
+    <p class="pf39-dvnote" id="divNote" hidden><span id="divNoteBasis">연·월 배당 · 세후(최근 1년 배당 기준)</span><span>시가 · 최근 1년 배당 ÷ 현재가</span><span>투자(YoC) · 최근 1년 배당 ÷ 매수 평단가</span></p>
 
     <!-- v40: 컬러 스택 비중 바 + [📊 비중 보기] 알약 버튼 ▸ 도넛·비중 목록 펼침 -->
     <section class="pf39-wbar" id="weight" aria-label="보유 비중">
@@ -2600,6 +2613,10 @@
     pfProfit: document.getElementById("pfProfit"),
     pfProfitSep: document.getElementById("pfProfitSep"),
     pfAnnualAfter: document.getElementById("pfAnnualAfter"),
+    pfAnnualLabel: document.getElementById("pfAnnualLabel"),
+    taxRow: document.getElementById("taxRow"),
+    taxModeSeg: document.getElementById("taxModeSeg"),
+    divNoteBasis: document.getElementById("divNoteBasis"),
     acctChips: document.getElementById("acctChips"),
     memoChips: document.getElementById("memoChips"),
     sortBtn: document.getElementById("sortBtn"),
@@ -3663,24 +3680,27 @@
 
     var rows = [], totalAmt = 0, itemCount = 0, noDiv = false;
 
+    var taxBefore = pfView.taxMode === "before";
+    var taxKey = taxBefore ? "annualBefore" : "annualAfter";
+    var taxName = taxBefore ? "세전" : "세후";
     if (mode === "div") {
-      /* 배당 비중 — 종목별 예상 연 배당금(세후) ÷ 총 연 배당(세후). 배당 0원 종목은 0.0%·0원으로 안전 표시 */
-      var totalAfter = 0;
+      /* v44-34: 배당 비중 — 선택한 세후·세전 기준 연 배당금 ÷ 총 연 배당금. 배당 0원 종목은 0.0%·0원으로 안전 표시 */
+      var totalTax = 0;
       for (var a = 0; a < vis.length; a++) {
-        var af = Number(vis[a].annualAfter);
-        if (isFinite(af) && af > 0) totalAfter += af;
+        var af = Number(vis[a][taxKey]);
+        if (isFinite(af) && af > 0) totalTax += af;
       }
-      totalAmt = totalAfter;
-      if (!(totalAfter > 0)) {
+      totalAmt = totalTax;
+      if (!(totalTax > 0)) {
         noDiv = vis.length > 0;
       } else {
         var all = [];
         for (var b = 0; b < vis.length; b++) {
           var tb = vis[b];
-          var aft = Number(tb.annualAfter);
+          var aft = Number(tb[taxKey]);
           if (!isFinite(aft) || aft < 0) aft = 0;
           if (!(aft > 0) && !(tb.valueKrw > 0)) continue;
-          all.push({ t: tb, aft: aft, raw: (aft / totalAfter) * 100 });
+          all.push({ t: tb, aft: aft, raw: (aft / totalTax) * 100 });
         }
         all.sort(function (x, y) { return (y.aft - x.aft) || (y.t.valueKrw - x.t.valueKrw) || (x.t.idx - y.t.idx); });
         /* 최대잔여법: 소수 1자리 합계가 정확히 100.0%가 되도록 (배당 0원은 0.0 고정) */
@@ -3759,11 +3779,11 @@
     if (pickEl) pickEl.hidden = !(showDonut && selRow);
     if (subEl) subEl.textContent = (mode === "div" ? "배당 기준" : "평가액 기준") + " · " + itemCount + "종목" + (fLbl ? " · " + fLbl : "");
     if (formulaEl) formulaEl.textContent = mode === "div"
-      ? "비중 = 종목 연 배당(세후) ÷ 총 연 배당(세후) · 합계 100%"
+      ? "비중 = 종목 연 배당(" + taxName + ") ÷ 총 연 배당(" + taxName + ") · 합계 100%"
       : "비중 = 종목 평가금액 ÷ 총 평가금액 · 합계 100%";
     if (!showDonut) {
       if (cTop) cTop.textContent = "—";
-      if (cSub) cSub.textContent = mode === "div" ? "총 배당(세후)" : "총 평가액";
+      if (cSub) cSub.textContent = mode === "div" ? "총 배당(" + taxName + ")" : "총 평가액";
       wcState.rows = [];
       return;
     }
@@ -3783,7 +3803,7 @@
       if (wrap) wrap.classList.add("is-sel");
     } else {
       if (cTop) cTop.textContent = fmtWcCenter(totalAmt);
-      if (cSub) cSub.textContent = mode === "div" ? "총 배당(세후)" : "총 평가액";
+      if (cSub) cSub.textContent = mode === "div" ? "총 배당(" + taxName + ")" : "총 평가액";
       if (wrap) wrap.classList.remove("is-sel");
     }
 
@@ -4563,7 +4583,50 @@
    * v39: 초심플 자산 화면 — 계좌 필터 · 정렬 · 현재가/평가액 · $/원 · 관리/자산 추가 시트
    *   · v44-32: 평가금 → 평가액 용어 통일 (상단 토글 · 정렬 라벨)
    * ================================================================ */
-  var pfView = { acct: "all", memo: "all", sort: "value_desc", valMode: "value", curMode: "krw" };
+  var pfView = { acct: "all", memo: "all", sort: "value_desc", valMode: "value", curMode: "krw", taxMode: "after" };
+  /* v44-34: 세후·세전 보기 기준 — 월별 배당(calendar.html)과 공유 키 rl_tax_mode_v1
+     · 기본값 세후(after) · 기존 월별 배당 저장값(divcal_state_v1.taxMode)이 있으면 그 값을 이어받는다
+     · 토글 시 rl_tax_mode_v1에 저장하고, divcal_state_v1이 이미 있으면 taxMode만 함께 갱신(구조 보존) */
+  var TAX_MODE_KEY = "rl_tax_mode_v1";
+  function readSharedTaxMode() {
+    try { var v = localStorage.getItem(TAX_MODE_KEY); return (v === "before" || v === "after") ? v : null; } catch (e) { return null; }
+  }
+  function readCalSavedTaxMode() {
+    try {
+      var raw = localStorage.getItem(CAL_STORAGE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (s && (s.taxMode === "before" || s.taxMode === "after")) return s.taxMode;
+    } catch (e) {}
+    return null;
+  }
+  function resolveTaxMode() { return readSharedTaxMode() || readCalSavedTaxMode() || "after"; }
+  function saveTaxMode(mode) {
+    mode = mode === "before" ? "before" : "after";
+    try { localStorage.setItem(TAX_MODE_KEY, mode); } catch (e) {}
+    try {
+      var raw = localStorage.getItem(CAL_STORAGE_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && typeof s === "object" && Array.isArray(s.holdings)) {
+          s.taxMode = mode;
+          localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(s));
+        }
+      }
+    } catch (e) {}
+  }
+  function syncTaxModeUI() {
+    var show = pfView.valMode === "div";
+    if (els.taxRow) els.taxRow.hidden = !show;
+    if (els.taxModeSeg) {
+      var nodes = els.taxModeSeg.querySelectorAll("button[data-tax]");
+      for (var i = 0; i < nodes.length; i++) {
+        var on = nodes[i].getAttribute("data-tax") === (pfView.taxMode === "before" ? "before" : "after");
+        nodes[i].classList.toggle("on", on);
+        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+  }
   var MONOGRAM_COLORS = ["#3B6FA0", "#B85A34", "#2E7D6F", "#7E5A9B", "#D49A2A", "#C95B6B", "#6F8A3A", "#A8A29A"];
   var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
   var currentSheet = null;
@@ -4784,9 +4847,11 @@
       return (rb - ra) || (b.valueKrw - a.valueKrw);
     });
     else if (pfView.sort === "name_asc") arr.sort(function (a, b) { return String(a.name || a.sym).localeCompare(String(b.name || b.sym), "ko"); });
-    /* v44-11: 연 배당(세후) 높은 순 · 배당수익률(시가배당률) 높은 순 — 값이 없거나 NaN이면 맨 뒤 */
+    /* v44-11: 연 배당 높은 순(세후·세전 선택 기준) · 배당수익률(시가배당률) 높은 순 — 값이 없거나 NaN이면 맨 뒤 */
     else if (pfView.sort === "div_desc") arr.sort(function (a, b) {
-      var da = isFinite(a.annualAfter) ? a.annualAfter : -Infinity, db = isFinite(b.annualAfter) ? b.annualAfter : -Infinity;
+      var va = pfView.taxMode === "before" ? a.annualBefore : a.annualAfter;
+      var vb = pfView.taxMode === "before" ? b.annualBefore : b.annualAfter;
+      var da = isFinite(va) ? va : -Infinity, db = isFinite(vb) ? vb : -Infinity;
       return (db - da) || (b.valueKrw - a.valueKrw) || (a.idx - b.idx);
     });
     else if (pfView.sort === "yield_desc") arr.sort(function (a, b) {
@@ -4802,11 +4867,13 @@
     if (!view) view = buildView(model);
     var vis = view.vis;
     var vw = view.weightByIdx || {};
-    var totalValue = 0, totalAfter = 0, totalProfit = 0, totalCost = 0, hasCost = false;
+    var taxBefore = pfView.taxMode === "before";
+    var totalValue = 0, totalAfter = 0, totalBefore = 0, totalProfit = 0, totalCost = 0, hasCost = false;
     for (var i = 0; i < vis.length; i++) {
       var t = vis[i];
       totalValue += t.valueKrw;
       totalAfter += t.annualAfter;
+      totalBefore += t.annualBefore;
       if (t.profitKrw != null) { totalProfit += t.profitKrw; totalCost += t.costKrw; hasCost = true; }
     }
     var totalReturnPct = (hasCost && totalCost > 0) ? (totalProfit / totalCost * 100) : null;
@@ -4833,12 +4900,15 @@
         if (els.pfProfitSep) els.pfProfitSep.hidden = true;
       }
     }
-    if (els.pfAnnualAfter) els.pfAnnualAfter.textContent = fmtMoneyMode(totalAfter);
+    if (els.pfAnnualAfter) els.pfAnnualAfter.textContent = fmtMoneyMode(taxBefore ? totalBefore : totalAfter);
+    if (els.pfAnnualLabel) els.pfAnnualLabel.textContent = taxBefore ? "연 세전 배당" : "연 세후 배당";
     if (els.pfCount) {
       var fLbl0 = filterLabelOf();
       els.pfCount.textContent = vis.length + "종목" + (fLbl0 ? " · " + fLbl0 : "");
     }
     if (els.divNote) els.divNote.hidden = pfView.valMode !== "div";
+    if (els.divNoteBasis) els.divNoteBasis.textContent = "연·월 배당 · " + (taxBefore ? "세전" : "세후") + "(최근 1년 배당 기준)";
+    syncTaxModeUI();
 
     var html = "";
     for (var k = 0; k < vis.length; k++) {
@@ -4847,11 +4917,13 @@
       var mainVal = pfView.valMode === "price" ? fmtPriceMode(tk) : fmtMoneyMode(tk.valueKrw);
       var sec = "";
       if (pfView.valMode === "div") {
-        /* v44-11: 배당 보기 — 오른쪽 큰 숫자 = 연 예상 배당(세후), 작은 줄 = 월 배당(세후) */
-        var hasDiv = isFinite(tk.annualAfter) && tk.annualAfter > 0;
-        mainVal = hasDiv ? "연 " + fmtMoneyMode(tk.annualAfter) : "배당 없음";
-        /* v44-29: 배당 보기 월 배당 줄에 '세후' 표기 추가 */
-        sec = "세후 · 월 " + fmtMonthlyMode(hasDiv ? tk.annualAfter / 12 : 0);
+        /* v44-34: 세후·세전 선택 기준 — 오른쪽 큰 숫자 = 연 예상 배당, 작은 줄 = 월 배당 */
+        var divAmt = taxBefore ? tk.annualBefore : tk.annualAfter;
+        var hasDiv = isFinite(divAmt) && divAmt > 0;
+        mainVal = hasDiv ? "연 " + fmtMoneyMode(divAmt) : "배당 없음";
+        sec = taxBefore
+          ? "세전 · 월 " + fmtMoneyMode(hasDiv ? divAmt / 12 : 0)
+          : "세후 · 월 " + fmtMonthlyMode(hasDiv ? divAmt / 12 : 0);
       } else {
         if (tk.returnPct != null) {
           var up = tk.returnPct >= 0;
@@ -5815,6 +5887,16 @@
       /* v44-13: $ / 원 토글 — 비중 보기 도넛·목록 금액도 같이 전환 */
       renderWeightCard(currentModel, currentView);
     });
+    /* v44-34: 배당 보기 전용 [세후 | 세전] 토글 — 히어로·종목 리스트·비중 도넛을 같은 기준으로 전환 */
+    if (els.taxModeSeg) els.taxModeSeg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-tax]") : null;
+      if (!b) return;
+      var m = b.getAttribute("data-tax") === "before" ? "before" : "after";
+      if (pfView.taxMode === m) return;
+      pfView.taxMode = m;
+      saveTaxMode(m);
+      refreshNow();
+    });
     if (els.manageBtn) els.manageBtn.addEventListener("click", function () { openSheet("manageSheet"); });
     if (els.addAssetBtn) els.addAssetBtn.addEventListener("click", function () { openSheet("addSheet"); });
     document.addEventListener("click", function (ev) {
@@ -6050,6 +6132,8 @@
   function init() {
     var saved = loadState();
     state = saved || defaultState();
+    /* v44-34: 세후·세전 보기 기준 복원 (월별 배당과 공유 키 rl_tax_mode_v1 · 기본 세후) */
+    pfView.taxMode = resolveTaxMode();
     /* v44-15: 월별 배당에서 공유한 계좌·별칭 필터([전체 보기]로 초기화된 값 포함)를 복원 */
     applySharedFilterFromStorage();
     // v33: 저장값이 없거나 기본 예시(autoSeed)·샘플 체험이면 사용자가 실제로 수정하기 전까지 저장하지 않음
@@ -6095,7 +6179,10 @@
     /* v44-15: 월별 배당 [전체 보기] 등 다른 페이지·탭에서 바꾼 공유 필터를 돌아왔을 때 반영 */
     window.addEventListener("pageshow", function (ev) {
       if (!ev || !ev.persisted) return;
-      if (applySharedFilterFromStorage()) refreshNow();
+      var needRefresh = applySharedFilterFromStorage();
+      var taxNow = resolveTaxMode();
+      if (taxNow !== pfView.taxMode) { pfView.taxMode = taxNow; needRefresh = true; }
+      if (needRefresh) refreshNow();
       /* v44-16: 다른 화면에서 [체험 끝내기]를 누른 뒤 뒤로가기로 돌아온 경우 배너·샘플 정리 */
       var wasDemo = demoBannerShown;
       if (!syncDemoBanner() && wasDemo) {
@@ -6111,6 +6198,11 @@
       }
     });
     window.addEventListener("storage", function (ev) {
+      if (ev && ev.key === TAX_MODE_KEY) {
+        var taxNext = resolveTaxMode();
+        if (taxNext !== pfView.taxMode) { pfView.taxMode = taxNext; refreshNow(); }
+        return;
+      }
       if (ev && ev.key !== PF_FILTER_KEY) return;
       if (applySharedFilterFromStorage()) refreshNow();
     });
@@ -7005,6 +7097,7 @@
       };
     },
     getMemos: function () { return memoListOf(state.items); },
+    getTaxMode: function () { return pfView.taxMode; },
     getWc: function () { return { mode: wcState.mode, sel: wcState.sel, rows: JSON.parse(JSON.stringify(wcState.rows)) }; },
     getSheet: function () { return currentSheet; },
     parseCsvText: parseHoldingsCsv,
