@@ -6141,6 +6141,13 @@
           var key = hit.getAttribute("data-wc-key");
           wcState.sel = (wcState.sel === key) ? null : key;
           renderWeightCard(currentModel, currentView);
+          return;
+        }
+        /* v44-33: 선택 상태에서 도넛 바깥(비중 카드 여백 · 도넛 가운데 빈 원)을 누르면 선택 해제 → 전체 요약 복귀 */
+        if (wcState.sel) {
+          if (t.closest("button, a, input, select, textarea, label, summary")) return;
+          wcState.sel = null;
+          renderWeightCard(currentModel, currentView);
         }
       });
       weightBody.addEventListener("keydown", function (ev) {
@@ -6162,6 +6169,16 @@
         } catch (e2) {}
       });
     }
+    /* v44-33: 비중 도넛 종목 선택 상태에서 카드 바깥(페이지 여백 등)을 누르면 선택 해제 — 토글·버튼 등 다른 조작은 방해하지 않음 */
+    document.addEventListener("click", function (ev) {
+      if (!wcState.sel) return;
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (weightBody && weightBody.contains(t)) return; /* 카드 안쪽은 위 weightBody 핸들러가 처리 */
+      if (t.closest("button, a, input, select, textarea, label, summary, [role=\"button\"], [data-wc-key]")) return;
+      wcState.sel = null;
+      renderWeightCard(currentModel, currentView);
+    });
     if (location.hash === "#weight") {
       var wdEl = document.getElementById("weight");
       if (wdEl) {

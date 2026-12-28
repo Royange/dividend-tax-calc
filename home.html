@@ -835,8 +835,6 @@
   /* 섹션 헤더 */
   .s39-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .s39-h h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
-  .s39-all { font-size: 12px; font-weight: 700; color: var(--v-muted); text-decoration: none; white-space: nowrap; }
-  .s39-all:active { opacity: .7; }
 
   /* 이번 주 배당 */
   .wk39 { padding: 28px 20px 0; }
@@ -863,32 +861,6 @@
   .wk39-empty { padding: 14px 0; font-size: 13px; color: var(--v-muted); }
   .wk39-empty a { color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
 
-  /* 월별 배당 미니 차트 */
-  .mc39 {
-    margin: 24px 20px 0; background: var(--v-card); border-radius: 24px;
-    padding: 18px 18px 12px; box-shadow: 0 1px 3px rgba(42,33,25,.05);
-  }
-  .mc39[hidden] { display: none; }
-  .mc39-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .mc39-h h3 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.03em; }
-  .mc39-h span { font-size: 12px; font-weight: 500; color: var(--v-faint); white-space: nowrap; }
-  .mc39-chart { margin-top: 12px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; align-items: end; }
-  .mc39 .bcol { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-  .mc39 .val { height: 17px; font-size: 11px; font-weight: 800; color: var(--v-accent); line-height: 17px; letter-spacing: -0.02em; white-space: nowrap; }
-  .mc39 .bar { display: block; width: 100%; max-width: 22px; border-radius: 4px; background: var(--v-track); }
-  .mc39 .bcol.now .bar { background: var(--v-accent); }
-  .mc39 .mo { height: 18px; line-height: 18px; font-size: 11px; font-weight: 600; color: var(--v-faint); font-variant-numeric: tabular-nums; }
-  .mc39 .bcol.now .mo { color: var(--v-accent); font-weight: 800; }
-  .mc39-foot { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; }
-  /* v42-1: 월별 배당 카드 → 월별 배당 화면(calendar.html) 바로가기 (카드 전체 탭 · 막대는 그 달 ?month=N) */
-  .mc39 { cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .mc39:active { transform: scale(0.995); }
-  .mc39 .bcol { cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
-  .mc39 .bcol:active { background: var(--v-soft); }
-  .mc39 .bcol:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 1px; }
-  .mc39-h-right { display: inline-flex; align-items: baseline; gap: 6px; }
-  .mc39-all { font-size: 12px; font-weight: 700; color: var(--v-accent); text-decoration: none; white-space: nowrap; }
-  .mc39-all:active { opacity: .7; }
 </style>
   <link rel="stylesheet" href="./rl-dark.css?v=44-27" />
 </head>
@@ -1001,23 +973,12 @@
   <section class="wk39" id="weekSec" aria-label="다가오는 배당" hidden>
     <div class="s39-h">
       <h2 id="weekTitle">다가오는 배당</h2>
-      <a class="s39-all" id="weekAllLink" href="./calendar.html#upNext">전체 →</a>
     </div>
     <!-- v44-24: [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 배당 달력 뷰 (rl-calview.js) -->
     <div class="rlcal-ctrls" id="weekCtrls"></div>
     <ul id="weekList"></ul>
     <div class="rlcal-cal" id="weekCal" hidden></div>
     <p class="wk39-note" id="weekNote">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
-  </section>
-
-  <!-- ④ 월별 배당 미니 막대 차트 -->
-  <section class="mc39" id="monthCard" aria-label="월별 배당" hidden>
-    <div class="mc39-h">
-      <h3>월별 배당</h3>
-      <span class="mc39-h-right"><span id="mcSub">2026년 · 예상 (세후) · 만 원</span><a class="mc39-all" id="monthAllLink" href="./calendar.html">전체 →</a></span>
-    </div>
-    <div class="mc39-chart" id="homeChart" role="group" aria-label="1월부터 12월까지 월별 배당 막대 차트 (월을 누르면 월별 배당 화면으로 이동)"></div>
-    <p class="mc39-foot" id="mcFoot">최근 1년 실제 지급 월 기준 예상치 · 세후</p>
   </section>
 
   <footer class="site-footer">
@@ -1111,12 +1072,6 @@
     /* v44: goal.html의 목표 달성률과 같은 표기(소수 1자리)로 통일 */
     return (Math.round(p * 10) / 10) + "%";
   }
-  function fmtChartVal(krw) {
-    var man = Number(krw) / 10000;
-    if (!(man > 0)) return "";
-    if (man >= 1) return Math.round(man).toLocaleString("ko-KR") + "만";
-    return (Math.round(man * 10) / 10) + "만";
-  }
   /* v44-24: Asia/Seoul 오늘 날짜(YYYY-MM-DD) — 월간 배당 달력(rl-calview.js)의 오늘 강조·지급 확정 판정 */
   function pad2n(n) { return (n < 10 ? "0" : "") + n; }
   function seoulTodayYmdStr() {
@@ -1156,10 +1111,6 @@
     weekTitle: document.getElementById("weekTitle"),
     weekList: document.getElementById("weekList"),
     weekNote: document.getElementById("weekNote"),
-    monthCard: document.getElementById("monthCard"),
-    mcSub: document.getElementById("mcSub"),
-    homeChart: document.getElementById("homeChart"),
-    mcFoot: document.getElementById("mcFoot")
   };
 
   /* ---------- 저장된 내 포트폴리오 판별 (v33 autoSeed 가드 유지) ---------- */
@@ -1741,51 +1692,6 @@
     }
   }
 
-  /* ---------- 월별 배당 미니 막대 차트 ---------- */
-  function renderChart(sumOpt, rOpt) {
-    if (!els.monthCard) return;
-    if (visitState.first) { els.monthCard.hidden = true; return; }
-
-    var fx = effectiveFx();
-    var log = L.loadLog();
-    var sum = sumOpt || L.summarize(log, { fxRate: fx });
-    var r = (rOpt !== undefined) ? rOpt : homeDivCompute();
-
-    var months12 = null, sub = "", foot = "";
-    if (sum.yearCount > 0) {
-      months12 = sum.byMonth;
-      sub = sum.year + "년 · 올해 실수령 (세후) · 만 원";
-      foot = "배당 기록에 적은 올해 실수령 금액 기준";
-    } else if (r) {
-      months12 = r.months;
-      sub = new Date().getFullYear() + "년 · 예상 (세후) · 만 원";
-      foot = "최근 1년 실제 지급 월 기준 예상치 · 세후";
-    }
-    if (!months12) { els.monthCard.hidden = true; return; }
-    els.monthCard.hidden = false;
-    els.mcSub.textContent = sub;
-
-    var maxV = 0;
-    for (var i = 0; i < 12; i++) if ((months12[i] || 0) > maxV) maxV = months12[i];
-    var nowM = new Date().getMonth();
-    var html = "";
-    for (var m = 0; m < 12; m++) {
-      var v = months12[m] || 0;
-      var h = maxV > 0 ? Math.max(3, Math.round(v / maxV * 58)) : 3;
-      var val = (m === nowM && v > 0) ? fmtChartVal(v) : "";
-      html +=
-        '<div class="bcol' + (m === nowM ? " now" : "") + '" data-month="' + (m + 1) + '" role="button" tabindex="0" aria-label="' + (m + 1) + '월 월별 배당 보기">' +
-          '<span class="val">' + esc(val) + '</span>' +
-          '<i class="bar" style="height:' + h + 'px"></i>' +
-          '<span class="mo">' + (m + 1) + '</span>' +
-        '</div>';
-    }
-    els.homeChart.innerHTML = html;
-    if (maxV > 0) els.mcFoot.textContent = foot;
-    else if (r && r.pending > 0) els.mcFoot.textContent = "배당 지급월 데이터를 불러오는 중…";
-    else els.mcFoot.textContent = foot;
-  }
-
   /* ---------- 이번 주 배당 (지급 주기 기반 추정 · 최대 3줄) ---------- */
   var SCHED_MAX = 3;
   var schedToken = 0;
@@ -1854,7 +1760,7 @@
       } else if (!settled || homeDivCal.state === "loading" || homeDivCal.state === "idle") {
         els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
       } else {
-        els.weekList.innerHTML = '<li class="wk39-empty">120일 내 예정된 배당 일정이 없어요. <a href="./calendar.html#upNext">월별 배당에서 전체 일정 보기 →</a></li>';
+        els.weekList.innerHTML = '<li class="wk39-empty">120일 내 예정된 배당 일정이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
       }
       if (els.weekNote) {
         els.weekNote.hidden = mine.length === 0;
@@ -1877,7 +1783,7 @@
       for (var k = 0; k < show.length; k++) html += schedRowHtml(show[k], shares, fx);
       els.weekList.innerHTML = html;
     } else if (settled) {
-      els.weekList.innerHTML = '<li class="wk39-empty">30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html#upNext">월별 배당에서 전체 일정 보기 →</a></li>';
+      els.weekList.innerHTML = '<li class="wk39-empty">30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
     } else {
       els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
     }
@@ -1969,7 +1875,7 @@
   /* v44-24: 확정 배당 일정(공식 공시 · data/dividend-calendar.json) — [전체] 목록 · 달력 뷰용 */
   function refreshAfterHomeDivCal() {
     /* 확정 공시 파일이 도착하면 달력·전체 목록뿐 아니라 [내 종목 | 리스트]도 다시 그린다 */
-    renderAll(); /* v44-29: 공시 달력 확정 이벤트를 '이번 달 예상 배당'·월별 배당 막대에 병합 반영 */
+    renderAll(); /* v44-29: 공시 달력 확정 이벤트를 '이번 달 예상 배당'에 병합 반영 */
     if (schedLastArgs) renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
     else if (homeCalview) homeCalview.refresh();
   }
@@ -2000,7 +1906,6 @@
     if (els.heroSaved) els.heroSaved.hidden = first;
     if (els.heroOnboard) els.heroOnboard.hidden = !first;
     if (els.weekSec) els.weekSec.hidden = first;
-    if (els.monthCard) els.monthCard.hidden = first;
   }
 
   function renderAll() {
@@ -2010,7 +1915,6 @@
     var sum = L.summarize(log, { fxRate: fx });
     var r = homeDivCompute();
     renderHero(sum, r);
-    renderChart(sum, r);
   }
 
   /* ---------- 목표 설정 인라인 시트 (목표 종류 3개 · 숫자 1칸 · 저장) ---------- */
@@ -2145,35 +2049,9 @@
     if (els.demoEndBtn) els.demoEndBtn.addEventListener("click", function () { endDemo(); });
   }
 
-  /* ---------- v42-1: 월별 배당 카드 → 월별 배당 화면(calendar.html) 바로가기 ----------
-   *  - 카드 아무 곳(제목·막대·설명)을 눌러도 이동, 특정 월 막대를 누르면 calendar.html?month=N 으로 그 달 포커스
-   *  - 카드 안의 '전체 →' 링크는 기본 링크 이동에 맡긴다(중복 이동 방지) */
-  function bindMonthCardNav() {
-    var card = els.monthCard;
-    if (!card) return;
-    function goMonth(m) {
-      window.location.href = "./calendar.html" + (m ? ("?month=" + m) : "");
-    }
-    card.addEventListener("click", function (ev) {
-      var t = ev.target;
-      if (t && t.closest && t.closest("a")) return;
-      var col = t && t.closest ? t.closest(".bcol[data-month]") : null;
-      if (col) { goMonth(Number(col.getAttribute("data-month"))); return; }
-      goMonth(0);
-    });
-    card.addEventListener("keydown", function (ev) {
-      if (ev.key !== "Enter" && ev.key !== " ") return;
-      var col = ev.target && ev.target.closest ? ev.target.closest(".bcol[data-month]") : null;
-      if (!col) return;
-      ev.preventDefault();
-      goMonth(Number(col.getAttribute("data-month")));
-    });
-  }
-
   applyVisitMode();
   bindGoal();
   bindDemo();
-  bindMonthCardNav();
   /* v44-16: 뒤로가기 캐시(bfcache)로 돌아오면 체험 상태를 다시 읽어 배너·히어로를 맞춘다 (자산 탭에서 체험을 끝낸 경우 등) */
   window.addEventListener("pageshow", function (ev) {
     if (!ev || !ev.persisted) return;
