@@ -2324,6 +2324,92 @@
    * ================================================================ */
   var dataCache = {}; // sym -> { status: "loading"|"done"|"error", ... }
 
+  /* ================================================================
+   * v44-31: 확정 배당 일정 (./data/dividend-calendar.json · GitHub Actions 매일 갱신)
+   *   home.html · calendar.html · rl-calview.js 와 같은 공시 정밀 단가 병합 규칙을
+   *   내 포트폴리오의 최근 1년 배당(TTM) · 연 세전/세후 · 월 평균 · 배당수익률 · 투자배당률(YoC)에도 적용한다.
+   *   — 파일을 못 불러오거나(오프라인·실패) 미수집 종목이면 기존 Yahoo 1년 TTM 값으로 조용히 폴백한다.
+   * ================================================================ */
+  var divCal = { state: "idle", data: null, asOf: "" };
+  function fetchDividendCalendar() {
+    if (divCal.state === "loading" || divCal.state === "done") return;
+    divCal.state = "loading";
+    try {
+      fetch("./data/dividend-calendar.json", { method: "GET", headers: { "Accept": "application/json" }, cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (j) {
+          if (j && j.items && typeof j.items === "object") {
+            divCal.data = j;
+            divCal.asOf = String(j.asOf || "");
+            divCal.state = "done";
+          } else {
+            divCal.state = "error";
+          }
+          refreshNow();
+        })
+        .catch(function () { divCal.state = "error"; refreshNow(); });
+    } catch (e) { divCal.state = "error"; }
+  }
+  function pfSeoulTodayYmd() {
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var m = d.getUTCMonth() + 1, day = d.getUTCDate();
+    return d.getUTCFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+  }
+  function pfYmdToSec(ymd) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+    if (!m) return 0;
+    return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 1000);
+  }
+  /* home.html homeMergedDivEvents / calendar.html mergedTickerEvents 와 동일 규칙 (v44-30)
+   *  · 최근 1년(오늘 기준 365일) 안의 '이미 지난' 확정 이벤트만 대상 · status === "estimated" 제외
+   *  · ±3일 내 가장 가까운 Yahoo 이벤트 1건을 공시 정밀 단가 · 정확한 날짜로 덮어쓰기
+   *  · Yahoo에 없는 확정 이벤트(예: SPYI 2026-12-16 $0.4866)는 추가
+   *  · 병합할 공시 확정 이벤트가 없으면 null → 호출부는 기존 Yahoo TTM 값 그대로 유지 */
+  function pfMergedDivEvents(sym, yahooEvents) {
+    var todaySec = pfYmdToSec(pfSeoulTodayYmd());
+    var minSec = todaySec - 365 * 86400;
+    var yahoo = [];
+    var src = Array.isArray(yahooEvents) ? yahooEvents : [];
+    for (var i = 0; i < src.length; i++) {
+      var ev = src[i] || {};
+      var t = Number(ev.t), amt = Number(ev.amount);
+      if (!(t > 0) || !(amt > 0)) continue;
+      if (t < minSec || t > todaySec + 86400) continue;
+      yahoo.push({ t: t, amount: amt });
+    }
+    var it = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
+    var cevs = (it && Array.isArray(it.events)) ? it.events : [];
+    var calEvs = [];
+    for (var j = 0; j < cevs.length; j++) {
+      var ce = cevs[j] || {};
+      if (ce.status === "estimated") continue;
+      var ca = Number(ce.amount);
+      if (!(ca > 0)) continue;
+      var exS = String(ce.exDate || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
+      var ct = pfYmdToSec(exS);
+      if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
+      calEvs.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+    }
+    if (!calEvs.length) return null;
+    var replaced = [];
+    for (var k = 0; k < yahoo.length; k++) replaced.push(false);
+    for (var c = 0; c < calEvs.length; c++) {
+      var cDay = Math.floor(calEvs[c].t / 86400), bestK = -1, bestDiff = 4;
+      for (var y = 0; y < yahoo.length; y++) {
+        if (replaced[y]) continue;
+        var diff = Math.abs(Math.floor(yahoo[y].t / 86400) - cDay);
+        if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+      }
+      if (bestK >= 0) replaced[bestK] = true;
+    }
+    var out = [];
+    for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
+    for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+
   function fetchTickerData(sym) {
     if (dataCache[sym]) return;
     dataCache[sym] = { status: "loading" };
@@ -2355,7 +2441,8 @@
             exchange: String(r.body.exchange || ""),
             close: (isFinite(lastClose) && lastClose > 0) ? lastClose : 0,
             dps: dps,
-            divCount: divCount
+            divCount: divCount,
+            events: divs /* v44-31: 공시 달력 정밀 단가 병합용 Yahoo 1년 배당 이력 */
           };
         } else {
           var msg = (r.body && r.body.error) ? String(r.body.error)
@@ -3005,8 +3092,27 @@
       var taxRate = isUsd ? TAX_RATE_USD : TAX_RATE_KRW;
       var priceKrw = d.close * rate;
       var valueKrw = priceKrw * r.shares;
-      var annualBefore = d.dps * r.shares * rate;
-      var annualAfter = annualBefore * (1 - taxRate);
+      /* v44-31: 확정 배당 일정(정밀 단가)을 Yahoo 1년 이력에 병합 — 홈·월별 배당·달력과 같은 규칙.
+         병합 종목은 지급(배당락)월별 세후 반올림 합계로 연 세후 배당을 구해 홈·월별 배당과 1원까지 일치시킨다.
+         달력 로딩 실패 · 미수집 종목은 기존 Yahoo TTM(dps) 그대로 폴백. */
+      var mergedEv = (divCal.state === "done" && Array.isArray(d.events)) ? pfMergedDivEvents(r.sym, d.events) : null;
+      var dps = d.dps;
+      var annualBefore = 0, annualAfter = 0;
+      if (mergedEv) {
+        dps = 0;
+        var grossByMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+        for (var ei = 0; ei < mergedEv.length; ei++) {
+          var ea = Number(mergedEv[ei].amount) || 0;
+          if (!(ea > 0)) continue;
+          dps += ea;
+          grossByMonth[new Date(mergedEv[ei].t * 1000).getUTCMonth()] += ea * r.shares * rate;
+        }
+        annualBefore = dps * r.shares * rate;
+        for (var em = 0; em < 12; em++) annualAfter += Math.round(grossByMonth[em] * (1 - taxRate));
+      } else {
+        annualBefore = d.dps * r.shares * rate;
+        annualAfter = annualBefore * (1 - taxRate);
+      }
       var yieldPct = valueKrw > 0 ? (annualBefore / valueKrw) * 100 : 0;
       var itemRef = state.items[r.idx] || {};
       var avgPrice = Number(itemRef.avgPrice);
@@ -3015,14 +3121,14 @@
       var profitKrw = costKrw > 0 ? (valueKrw - costKrw) : null;
       var returnPct = costKrw > 0 ? ((valueKrw - costKrw) / costKrw * 100) : null;
       /* v44-11: 투자배당률(YoC) = 주당 최근 1년 배당(TTM) ÷ 매수 평단가 × 100 — 평단가가 있는 종목만 */
-      var yocPct = (avgPrice > 0 && isFinite(d.dps)) ? (d.dps / avgPrice * 100) : null;
+      var yocPct = (avgPrice > 0 && isFinite(dps)) ? (dps / avgPrice * 100) : null;
 
       /* v44-8: 워커는 국내 종목을 영문명으로 주므로, 목록에 있는 종목은 한글명(배당 ETF 데이터셋·내장 목록)을 우선한다 */
       var dispName = catalogNameOf(r.sym) || d.name;
       var tk = {
         idx: r.idx, sym: r.sym, shares: r.shares,
         name: dispName, exchange: d.exchange, currency: d.currency,
-        close: d.close, dps: d.dps, divCount: d.divCount,
+        close: d.close, dps: dps, divCount: mergedEv ? mergedEv.length : d.divCount,
         priceKrw: priceKrw, valueKrw: valueKrw,
         annualBefore: annualBefore, annualAfter: annualAfter,
         yieldPct: yieldPct, yocPct: yocPct, weight: 0,
@@ -5980,6 +6086,7 @@
     resetLedgerForm();
     fillSymbolDatalist();
     loadEtfCatalog();
+    fetchDividendCalendar(); /* v44-31: 공시 정밀 단가 병합용 확정 배당 일정 */
     setTabFromUrl();
     if (weightPillBtn) weightPillBtn.addEventListener("click", function () { setWeightOpen(weightBody && weightBody.hidden); });
     /* v44-13: 비중 보기 — [평가액 | 배당] 토글 · 도넛 조각/목록 줄 탭 선택 강조 */
@@ -6861,6 +6968,7 @@
     csvText: ledgerCsv,
     importLedgerJsonText: importLedgerJsonText,
     /* v44-16: 샘플 체험 검증용 */
+    getDivCal: function () { return { state: divCal.state, asOf: divCal.asOf, count: (divCal.data && divCal.data.items) ? Object.keys(divCal.data.items).length : 0 }; },
     isDemoSession: function () { return isDemoSessionActive(); },
     isDemoBannerVisible: function () { return !!(els.pfDemoBanner && !els.pfDemoBanner.hidden); },
     endDemo: endDemoFromPortfolio
