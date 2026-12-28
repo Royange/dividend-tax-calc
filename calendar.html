@@ -1070,7 +1070,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44"></script>
+<script src="./rl-calview.js?v=44-29"></script>
 <script>
 (function () {
   "use strict";
@@ -1715,6 +1715,52 @@
   }
 
   /* ================================================================
+   * v44-29: Yahoo 1년 배당 이력이 빠뜨린 '공시 달력 확정 이벤트' 병합
+   *   — 사례: SPYI 2026-12-16 배당락 $0.4866 이 Yahoo 응답에 없어 12월 월별 배당이 통째로 빠졌음
+   *   — 최근 1년(오늘 기준 365일) 안의 '이미 지난' 확정 이벤트만, 같은 날짜(±3일) 이력이 없을 때만 추가한다.
+   *     (Yahoo 1년 창이 전년 12월 이벤트를 함께 돌려줘도 연말 중복이 생기지 않게 365일 밖 이력은 먼저 덜어낸다)
+   * ================================================================ */
+  function calYmdToSec(ymd) {
+    var p = (typeof L !== "undefined" && L.parseYMD) ? L.parseYMD(ymd) : null;
+    if (p) return Math.floor(Date.UTC(p.y, p.m, p.d) / 1000);
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+    if (!m) return 0;
+    return Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 1000);
+  }
+  function mergedTickerEvents(sym, yahooEvents) {
+    var todaySec = calYmdToSec(seoulTodayYmdStr());
+    var minSec = todaySec - 365 * 86400;
+    var out = [];
+    var src = Array.isArray(yahooEvents) ? yahooEvents : [];
+    for (var i = 0; i < src.length; i++) {
+      var ev = src[i] || {};
+      var t = Number(ev.t), amt = Number(ev.amount);
+      if (!(t > 0) || !(amt > 0)) continue;
+      if (t < minSec || t > todaySec + 86400) continue;
+      out.push({ t: t, amount: amt });
+    }
+    var it = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
+    var cevs = (it && Array.isArray(it.events)) ? it.events : [];
+    for (var j = 0; j < cevs.length; j++) {
+      var ce = cevs[j] || {};
+      if (ce.status === "estimated") continue;
+      var ca = Number(ce.amount);
+      if (!(ca > 0)) continue;
+      var exS = String(ce.exDate || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
+      var ct = calYmdToSec(exS);
+      if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
+      var dup = false;
+      for (var k = 0; k < out.length; k++) {
+        if (Math.abs(Math.floor(out[k].t / 86400) - Math.floor(ct / 86400)) <= 3) { dup = true; break; }
+      }
+      if (!dup) out.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+    }
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+
+  /* ================================================================
    * DOM 참조
    * ================================================================ */
   var els = {
@@ -2023,9 +2069,11 @@
     var rate = (ccy === "USD") ? state.fxRate : 1;
     var taxRate = (ccy === "KRW") ? TAX_RATE_KRW : TAX_RATE_USD;
 
-    var n = d.events.length;
+    /* v44-29: Yahoo 이력 + 공시 달력 확정 이벤트 병합(빠진 월 배당 복구) */
+    var evs = mergedTickerEvents(row.sym, d.events);
+    var n = evs.length;
     var dps = 0;
-    for (var i = 0; i < n; i++) dps += d.events[i].amount;
+    for (var i = 0; i < n; i++) dps += evs[i].amount;
 
     var freq, paymentCount, isMonthly = false;
     if (n === 0) {
@@ -2044,13 +2092,13 @@
 
     /* v44-3: 월배당도 12개월 균등 분배하지 않고, 최근 1년 실제 배당 이벤트(d.events)를 지급월(UTC)별로 그대로 합산
      * v44-5-2: 월배당(10~13회)은 divEventMonths()로 빈 달 1회 보정 — 월 경계 이벤트 1개를 인접 빈 달로만 옮긴다(금액 그대로) */
-    var evMonths = divEventMonths(d.events);
+    var evMonths = divEventMonths(evs);
     var grossOrigPerMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     var grossBeforeFix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     var firstDest = -1;
     for (var j = 0; j < n; j++) {
-      var origM = utcMonth(d.events[j].t);
-      var grossJ = d.events[j].amount * qty;
+      var origM = utcMonth(evs[j].t);
+      var grossJ = evs[j].amount * qty;
       grossBeforeFix[origM] += grossJ;
       grossOrigPerMonth[evMonths[j]] += grossJ;
       if (evMonths[j] !== origM && firstDest < 0) firstDest = evMonths[j];
@@ -2078,7 +2126,7 @@
     var tdy = seoulTodayYMD();
     var confirmedMonths = [false, false, false, false, false, false, false, false, false, false, false, false];
     for (var cj = 0; cj < n; cj++) {
-      var evDt = new Date(Number(d.events[cj].t) * 1000);
+      var evDt = new Date(Number(evs[cj].t) * 1000);
       var evY = evDt.getUTCFullYear(), evM = evDt.getUTCMonth(), evD = evDt.getUTCDate();
       if (evY !== tdy.y) continue;
       if (!(evM < tdy.m || (evM === tdy.m && evD <= tdy.d))) continue;
@@ -4207,7 +4255,7 @@
         var d = dataCache[sym];
         if (!d || d.status !== "done" || !d.events || !d.events.length) return null;
         if (typeof L === "undefined" || !L.estimateNext) return null;
-        var est = L.estimateNext(d.events, new Date());
+        var est = L.estimateNext(mergedTickerEvents(sym, d.events), new Date());
         if (!est) return null;
         return { date: est.date, amount: est.avgAmount, freqLabel: est.freqLabel };
       },

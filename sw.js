@@ -7,7 +7,7 @@
  *  - 오프라인이거나 네트워크가 실패했을 때만 캐시를 반환합니다.
  *  - 외부 도메인(GA4, Cloudflare Worker 등)과 GET 외 요청은 가로채지 않고 그대로 통과시킵니다.
  */
-const CACHE_NAME = 'ronyanglab-shell-v44-28';
+const CACHE_NAME = 'ronyanglab-shell-v44-29';
 const OFFLINE_FALLBACK = './index.html';
 const PRECACHE_URLS = [
   './home.html',
@@ -31,7 +31,7 @@ const PRECACHE_URLS = [
   './pwa-banner.js?v=44',
   './nav-drawer.js?v=44',
   './rl-ledger.js?v=44',
-  './rl-calview.js?v=44',
+  './rl-calview.js?v=44-29',
   './rl-dark.css?v=44-27',
   './demo-session.js?v=44',
   './manifest.webmanifest',

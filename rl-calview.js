@@ -30,6 +30,7 @@
   var FEATURED = { "005930.KS": 0, "088980.KS": 1, "039490.KS": 2, "005935.KS": 3, "BTI": 4, "AMT": 5 };
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
   var DETAIL_INITIAL = 4;
+  var LIST_MORE_STEP = 20; /* v44-29: [전체 | 리스트] '+ 20건 더 보기' 펼침 단위 */
 
   /* ---------------------------------------------------------------- 공통 유틸 */
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -151,6 +152,7 @@
     ".rlcal-amt small{font-size:10px;font-weight:600;line-height:14px;color:#74665b;white-space:nowrap}",
     ".rlcal-more{appearance:none;display:block;width:100%;margin:8px 0 0;padding:9px 8px;border:1px dashed #e0d5c6;border-radius:12px;background:transparent;color:#74665b;font:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rlcal-more:active{background:#f5ebe2}",
+    ".rlcal-listmore[hidden]{display:none}",
     ".rlcal-empty{margin:8px 0 2px;padding:8px 0 4px;text-align:center;font-size:12.5px;line-height:18px;color:#74665b;word-break:keep-all}",
     ".c39-bdg.exs{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
     ".c39-bdg.est{background:#EFF6FF;color:#1D4ED8;border:1px dashed #3B82F6}",
@@ -302,6 +304,8 @@
       if (a.ymd !== b.ymd) return a.ymd < b.ymd ? -1 : 1;
       var ka = a.kind === "ex" ? 0 : 1, kb = b.kind === "ex" ? 0 : 1;
       if (ka !== kb) return ka - kb;
+      var ea = a.determ === "estimated" ? 1 : 0, eb = b.determ === "estimated" ? 1 : 0;
+      if (ea !== eb) return ea - eb;
       var fa = FEATURED[a.sym], fb = FEATURED[b.sym];
       fa = fa == null ? 999 : fa; fb = fb == null ? 999 : fb;
       if (fa !== fb) return fa - fb;
@@ -340,7 +344,25 @@
     var listMax = Math.max(1, Number(opts.listMax) || (kind === "wk" ? 3 : 5));
     var emptyLiClass = kind === "wk" ? "wk39-empty" : "c39-upempty";
 
-    var state = { scope: "mine", view: "list", monthY: 0, monthM: 0, monthInit: false, selectedYmd: "", expanded: false };
+    var state = { scope: "mine", view: "list", monthY: 0, monthM: 0, monthInit: false, selectedYmd: "", expanded: false, listAllExpandedCount: listMax };
+    /* v44-29: [전체 | 리스트] 더 보기 버튼 — 리스트 바로 아래에 만든다(달력 뷰에서는 숨김) */
+    var moreEl = null;
+    if (listEl && listEl.parentNode) {
+      moreEl = document.createElement("button");
+      moreEl.type = "button";
+      moreEl.className = "rlcal-more rlcal-listmore";
+      moreEl.setAttribute("data-rlcal-listmore", "1");
+      moreEl.hidden = true;
+      listEl.parentNode.insertBefore(moreEl, listEl.nextSibling);
+      moreEl.addEventListener("click", function () {
+        var todayStr = todayYmd();
+        var idx = getAllIndex(todayStr);
+        var total = idx.nextList.length;
+        if (state.listAllExpandedCount >= total) state.listAllExpandedCount = listMax;
+        else state.listAllExpandedCount = Math.min(total, Math.max(listMax, state.listAllExpandedCount) + LIST_MORE_STEP);
+        if (state.scope === "all" && state.view === "list") renderAllList(todayStr);
+      });
+    }
     var mounted = true;
 
     /* ----- 옵션 기본값 ----- */
@@ -406,12 +428,59 @@
     }
     loadPrefs();
 
-    /* ----- 전체(확정 공시) 인덱스 — calendar 데이터 참조가 바뀌거나 날짜가 바뀌면 다시 만든다 ----- */
+    /* ----- [전체] 병합용 도우미 (v44-29) -----
+     *  · calItemHasFutureConfirmed: 공시 달력 항목에 오늘 이후 확정(추정 제외) 일정이 있는지
+     *  · getHeldSymsForAll: 현재 보유(계좌·별칭 필터 적용) 종목의 중복 없는 심볼 목록 */
+    function calItemHasFutureConfirmed(calIt, todayStr) {
+      if (!calIt || !Array.isArray(calIt.events)) return false;
+      for (var i = 0; i < calIt.events.length; i++) {
+        var ev = calIt.events[i] || {};
+        if (ev.status === "estimated") continue;
+        var amt = Number(ev.amount);
+        if (!(amt > 0)) continue;
+        var ex = validYmd(ev.exDate), pay = validYmd(ev.payDate), rec = validYmd(ev.recordDate);
+        if (ex && ex >= todayStr) return true;
+        if (pay && pay >= todayStr) return true;
+        if (!pay && rec && rec >= todayStr) return true;
+      }
+      return false;
+    }
+    function getHeldSymsForAll() {
+      var raw = opts.getHoldings ? (opts.getHoldings() || []) : [];
+      var out = [], seen = {};
+      for (var i = 0; i < raw.length; i++) {
+        var h = raw[i] || {};
+        var sym = normSym(h.sym != null ? h.sym : (h.symbol != null ? h.symbol : ""));
+        var qty = Math.floor(Number(h.qty != null ? h.qty : h.shares) || 0);
+        if (!sym || qty <= 0) continue;
+        if (!filterMatch(h.acct, h.memo)) continue;
+        if (!seen[sym]) { seen[sym] = true; out.push(sym); }
+      }
+      return out;
+    }
+
+    /* ----- 전체(확정 공시 + 내 종목 배당락 추정) 인덱스 — calendar 데이터 참조·날짜·보유/추정이 바뀌면 다시 만든다 ----- */
     var allCache = null;
     function getAllIndex(todayStr) {
       var cal = getCalendar();
-      if (allCache && allCache.cal === cal && allCache.today === todayStr) return allCache;
-      var idx = { cal: cal, today: todayStr, exByYmd: {}, payByYmd: {}, nextList: [], nextBySym: {}, totalCount: 0, upcomingSymCount: 0, ok: !!(cal && cal.items) };
+      var calItems = (cal && cal.items) ? cal.items : null;
+      /* v44-29: [전체]에도 '내 종목'의 배당락 추정(파란 점)을 병합 — 확정 공시 미래 일정이 없는 보유 종목만 */
+      var heldSyms = getHeldSymsForAll();
+      var ests = [], estParts = [];
+      for (var he = 0; he < heldSyms.length; he++) {
+        var hsym = heldSyms[he];
+        var hcal = calItems ? calItems[hsym] : null;
+        if (calItemHasFutureConfirmed(hcal, todayStr)) continue;
+        var hest = null;
+        if (opts.getEstimate) { try { hest = opts.getEstimate(hsym); } catch (e) { hest = null; } }
+        if (hest && validYmd(hest.date) && hest.date >= todayStr && Number(hest.amount) > 0) {
+          ests.push({ sym: hsym, date: String(hest.date), amount: Number(hest.amount), freqLabel: hest.freqLabel || "" });
+          estParts.push(hsym + "|" + hest.date + "|" + hest.amount + "|" + (hest.freqLabel || ""));
+        }
+      }
+      var estSig = estParts.join(";");
+      if (allCache && allCache.cal === cal && allCache.today === todayStr && allCache.estSig === estSig) return allCache;
+      var idx = { cal: cal, today: todayStr, exByYmd: {}, payByYmd: {}, nextList: [], nextBySym: {}, totalCount: 0, upcomingSymCount: 0, confirmedUpcomingCount: 0, estCount: 0, estSig: estSig, ok: !!(cal && cal.items) };
       if (cal && cal.items) {
         var syms = Object.keys(cal.items);
         idx.totalCount = syms.length;
@@ -450,6 +519,24 @@
             }
           }
           if (best) idx.nextBySym[sym] = best;
+        }
+        idx.nextList = Object.keys(idx.nextBySym).map(function (k) { return idx.nextBySym[k]; });
+        idx.confirmedUpcomingCount = idx.nextList.length;
+        /* 내 종목 추정 이벤트 병합 — [전체] 달력·리스트에 파란 점(배당락 추정)으로 표시 */
+        for (var e2i = 0; e2i < ests.length; e2i++) {
+          var e2 = ests[e2i];
+          var e2it = calItems ? calItems[e2.sym] : null;
+          var e2cur = currencyOf(e2.sym, e2it);
+          var e2nm = nameOf(e2.sym, (e2it && e2it.name) || null);
+          var e2cd = codeOf(e2.sym);
+          var e2ev = { kind: "ex", determ: "estimated", sym: e2.sym, code: e2cd, name: e2nm, cur: e2cur, perShare: e2.amount, ymd: e2.date, exDate: "", payDate: "", recordDate: "", freqLabel: e2.freqLabel || "", fromMine: true };
+          addDay(idx.exByYmd, e2.date, e2ev);
+          if (!idx.nextBySym[e2.sym]) {
+            var e2next = {};
+            for (var e2k in e2ev) if (Object.prototype.hasOwnProperty.call(e2ev, e2k)) e2next[e2k] = e2ev[e2k];
+            idx.nextBySym[e2.sym] = e2next;
+          }
+          idx.estCount++;
         }
         idx.nextList = Object.keys(idx.nextBySym).map(function (k) { return idx.nextBySym[k]; });
         sortNextList(idx.nextList);
@@ -628,6 +715,7 @@
       if (state.scope === scope) return;
       state.scope = scope;
       state.expanded = false;
+      state.listAllExpandedCount = listMax;
       savePrefs();
       if (isMineList()) callMineList();
       refresh();
@@ -637,6 +725,7 @@
       if (state.view === view) return;
       state.view = view;
       state.expanded = false;
+      state.listAllExpandedCount = listMax;
       savePrefs();
       if (isMineList()) callMineList();
       refresh();
@@ -673,7 +762,8 @@
       }
       var sub;
       if (it.kind === "ex") {
-        if (it.refRec) sub = (it.exDate ? "배당락 " + mmdd(it.exDate) + " (확정) · " : "") + "지급 공시 전";
+        if (it.determ === "estimated") sub = (it.freqLabel ? it.freqLabel + " · " : "") + "내 종목";
+        else if (it.refRec) sub = (it.exDate ? "배당락 " + mmdd(it.exDate) + " (확정) · " : "") + "지급 공시 전";
         else if (it.payDate) sub = "지급 " + mmdd(it.payDate);
         else if (it.recordDate) sub = "기준일 " + mmdd(it.recordDate) + " · 지급 공시 전";
         else sub = "지급 공시 전";
@@ -701,22 +791,47 @@
       if (!listEl) return;
       var calState = getCalendarState();
       var idx = getAllIndex(todayStr);
-      if (countEl) countEl.textContent = idx.ok ? ("확정 " + idx.upcomingSymCount + "종") : (calState === "error" ? "—" : "—");
+      /* v44-29: [전체] 건수 — 확정 공시 + 내 종목 배당락 추정 병합 건수 */
+      if (countEl) countEl.textContent = idx.ok
+        ? (idx.estCount > 0 ? ("확정 " + idx.confirmedUpcomingCount + "종 · 추정 " + idx.estCount + "종") : ("확정 " + idx.confirmedUpcomingCount + "종"))
+        : "—";
       if (!idx.ok) {
         var msg = calState === "error"
           ? "확정 배당 일정을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
           : "확정 배당 일정을 불러오는 중…";
         listEl.innerHTML = '<li class="' + emptyLiClass + '">' + msg + '</li>';
+        if (moreEl) moreEl.hidden = true;
         return;
       }
       if (!idx.nextList.length) {
         listEl.innerHTML = '<li class="' + emptyLiClass + '">다가오는 확정 배당 일정이 없어요.</li>';
+        if (moreEl) moreEl.hidden = true;
         return;
       }
-      var show = idx.nextList.slice(0, listMax);
+      var total = idx.nextList.length;
+      var showCount = Math.max(listMax, Number(state.listAllExpandedCount) || listMax);
+      var show = idx.nextList.slice(0, showCount);
       var html = "";
       for (var i = 0; i < show.length; i++) html += allListRowHtml(show[i], todayStr);
       listEl.innerHTML = html;
+      /* v44-29: [전체 | 리스트] '+ 더 보기' 펼치기/접기 버튼 */
+      if (moreEl) {
+        if (total > listMax) {
+          moreEl.hidden = false;
+          if (show.length >= total) {
+            moreEl.textContent = "접기";
+            moreEl.setAttribute("aria-expanded", "true");
+          } else {
+            var remain = total - show.length;
+            moreEl.textContent = (remain > LIST_MORE_STEP)
+              ? ("+ " + LIST_MORE_STEP + "건 더 보기 (남은 " + remain + "건)")
+              : ("+ " + remain + "건 더 보기");
+            moreEl.setAttribute("aria-expanded", "false");
+          }
+        } else {
+          moreEl.hidden = true;
+        }
+      }
     }
 
     /* ----- 달력 ----- */
@@ -733,7 +848,8 @@
       var isMineScope = forceMine || state.scope === "mine";
       if (!isMineScope) {
         if (ev.kind === "ex") {
-          if (ev.payDate) sub = ev.code + " · 지급 " + mmdd(ev.payDate);
+          if (ev.determ === "estimated") sub = ev.code + (ev.freqLabel ? " · " + ev.freqLabel : "") + " · 내 종목";
+          else if (ev.payDate) sub = ev.code + " · 지급 " + mmdd(ev.payDate);
           else if (ev.recordDate) sub = ev.code + " · 기준일 " + mmdd(ev.recordDate) + " · 지급 공시 전";
           else sub = ev.code + " · 지급 공시 전";
         } else {
@@ -854,7 +970,7 @@
 
       var legendRight = isMine
         ? ((filterActive() ? filterLabel() + " · " : "") + "내 보유 " + idx.symCount + "종")
-        : ("확정 공시 기준 · " + idx.totalCount + "종");
+        : (idx.estCount > 0 ? ("확정 " + idx.totalCount + "종 · 내 종목 추정 " + idx.estCount + "건") : ("확정 공시 기준 · " + idx.totalCount + "종"));
 
       var html = "";
       html += '<div class="rlcal-nav">' +
@@ -960,6 +1076,7 @@
       if (listEl) listEl.hidden = isCal;
       if (calEl) calEl.hidden = !isCal;
       if (countEl) countEl.hidden = isCal;
+      if (moreEl && (isCal || state.scope !== "all")) moreEl.hidden = true;
       if (isCal) renderCalendarNow();
       else if (state.scope === "all") renderAllList(todayStr);
       /* 내 종목 + 리스트는 각 페이지 기존 렌더러가 그린다 */
@@ -984,6 +1101,9 @@
         calendarState: getCalendarState(),
         allCount: getAllIndex(todayStr).totalCount,
         upcomingSymCount: getAllIndex(todayStr).upcomingSymCount,
+        confirmedUpcomingCount: getAllIndex(todayStr).confirmedUpcomingCount,
+        estCount: getAllIndex(todayStr).estCount,
+        listAllExpandedCount: state.listAllExpandedCount,
         symCount: idx.symCount,
         monthEx: mEx, monthPay: mPay,
         selectedEx: selEx.length, selectedPay: selPay.length,

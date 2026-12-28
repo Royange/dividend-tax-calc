@@ -4703,7 +4703,8 @@
         /* v44-11: 배당 보기 — 오른쪽 큰 숫자 = 연 예상 배당(세후), 작은 줄 = 월 배당(세후) */
         var hasDiv = isFinite(tk.annualAfter) && tk.annualAfter > 0;
         mainVal = hasDiv ? "연 " + fmtMoneyMode(tk.annualAfter) : "배당 없음";
-        sec = "월 " + fmtMonthlyMode(hasDiv ? tk.annualAfter / 12 : 0);
+        /* v44-29: 배당 보기 월 배당 줄에 '세후' 표기 추가 */
+        sec = "세후 · 월 " + fmtMonthlyMode(hasDiv ? tk.annualAfter / 12 : 0);
       } else {
         if (tk.returnPct != null) {
           var up = tk.returnPct >= 0;
@@ -4834,7 +4835,8 @@
     if (els.sheetScrim) els.sheetScrim.hidden = !name;
     currentSheet = name || null;
     document.documentElement.classList.toggle("pf39-open", !!name);
-    if (name === "searchSheet") { resetSearchForm(); try { els.addSearchInput.focus(); } catch (e) {} }
+    /* v44-29: '직접 검색해서 추가' 시트를 열 때 입력칸 자동 포커스(키보드 팝업) 제거 — 사용자가 종목명 칸을 직접 터치할 때만 키보드를 띄운다 */
+    if (name === "searchSheet") { resetSearchForm(); }
   }
   function closeSheets() { openSheet(null); }
   function toast(msg) {
