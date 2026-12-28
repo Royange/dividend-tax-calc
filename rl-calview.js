@@ -1,5 +1,5 @@
 /*
- * 로냥랩 배당 연구소 — v44-26 공용 월간 배당 달력 모듈 (rl-calview.js)
+ * 로냥랩 배당 연구소 — v44-27 공용 월간 배당 달력 모듈 (rl-calview.js)
  * ------------------------------------------------------------------------------------
  * home.html · calendar.html 의 기존 ‘다가오는 배당 · 배당락 일정’ 카드 안에
  *   [내 종목 | 전체]  +  [리스트 | 달력]  토글과 월간 달력 뷰를 그립니다.
@@ -8,8 +8,8 @@
  *  - 리스트 뷰(전체)  : data/dividend-calendar.json 의 전체 277종 확정 공시 기준 — 종목별 가장 가까운
  *                        다가오는 일정 1줄(1주당 배당금 · 세전)을 limit 만큼 보여 줍니다.
  *  - 달력 뷰          : 월간 달력(일~토) · 날짜별 점(배당락 확정=채운 테라코타 점 #B85A34 /
- *                        배당락 추정=회청색 속 빈 링 #6E7885 / 지급=채운 초록 점 #2E7D6F — 다크는 #E08B63·#9AA5B1·#4EB39E)
- *                        과 건수 · 날짜 탭 상세 리스트(배당락 확정=실선 주황 / 배당락 추정=점선 회청색 · 지급 예정/확정 배지).
+ *                        배당락 추정=채운 파란 점 #2563EB / 지급=채운 초록 점 #2E7D6F — 다크는 #E08B63·#60A5FA·#4EB39E)
+ *                        과 건수 · 날짜 탭 상세 리스트(배당락 확정=실선 주황 / 배당락 추정=점선 파란색 · 지급 예정/확정 배지).
  *                        상세 리스트는 최대 4건 뒤 ‘+ 외 N건 더 보기’ 로 펼칩니다.
  *
  *  데이터 규칙
@@ -113,7 +113,7 @@
     ".rlcal-legend-r{white-space:nowrap;font-weight:700;color:#74665b}",
     ".rlcal-dot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;box-sizing:border-box;background:#b85a34}",
     ".rlcal-dot.dot-ex-c{background:#b85a34}",
-    ".rlcal-dot.dot-ex-e{background:transparent;border:1.5px solid #6E7885}",
+    ".rlcal-dot.dot-ex-e{background:#2563EB;border:none}",
     ".rlcal-dot.dot-pay{background:#2e7d6f}",
     ".rlcal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px}",
     ".rlcal-dow{text-align:center;padding:4px 0 6px;font-size:11px;font-weight:700;color:#74665b}",
@@ -140,7 +140,7 @@
     ".rlcal-row{display:flex;align-items:center;gap:8px;min-width:0;padding:9px 10px;border:1px solid #ede5da;border-radius:14px;background:#faf6f0}",
     ".rlcal-bdg{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:56px;padding:2px 6px;border-radius:9px;font-size:10px;font-weight:800;line-height:14px;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}",
     ".rlcal-bdg.ex-c{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
-    ".rlcal-bdg.ex-e{background:#EEF1F5;color:#3F4A57;border:1px dashed #6E7885}",
+    ".rlcal-bdg.ex-e{background:#EFF6FF;color:#1D4ED8;border:1px dashed #3B82F6}",
     ".rlcal-bdg.pay-w{background:#e8f3f0;color:#1f6357;border:1px solid #1f6357}",
     ".rlcal-bdg.pay-d{background:#dcf0ea;color:#1f6357;border:1px solid #1f6357}",
     ".rlcal-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}",
@@ -153,18 +153,18 @@
     ".rlcal-more:active{background:#f5ebe2}",
     ".rlcal-empty{margin:8px 0 2px;padding:8px 0 4px;text-align:center;font-size:12.5px;line-height:18px;color:#74665b;word-break:keep-all}",
     ".c39-bdg.exs{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
-    ".c39-bdg.est{background:#EEF1F5;color:#3F4A57;border:1px dashed #6E7885}",
+    ".c39-bdg.est{background:#EFF6FF;color:#1D4ED8;border:1px dashed #3B82F6}",
     ".c39-bdg.pay{background:#e2f1ed;color:#1f6357;border:1px solid #1f6357}",
     ".wn39 small.rlcal-wsub{display:flex;align-items:center;gap:4px;min-width:0;white-space:nowrap}",
     ".c39-sub .rlcal-bdg,.rlcal-wsub .rlcal-bdg{margin-top:0}",
     ".rlcal-wbdg{flex:none;display:inline-flex;align-items:center;padding:1px 5px;border-radius:999px;font-size:9.5px;font-weight:800;line-height:14px;letter-spacing:-.01em;white-space:nowrap;border:1px solid transparent}",
     ".rlcal-wbdg.exs{background:#f5ebe2;color:#a14a27;border:1px solid #a14a27}",
-    ".rlcal-wbdg.est{background:#EEF1F5;color:#3F4A57;border:1px dashed #6E7885}",
+    ".rlcal-wbdg.est{background:#EFF6FF;color:#1D4ED8;border:1px dashed #3B82F6}",
     ".rlcal-wbdg.pay{background:#e2f1ed;color:#1f6357;border:1px solid #1f6357}",
     ".rlcal-wsubtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:600;color:#74665b}",
     ".rlcal-amtlab{font-weight:700}",
     ".rlcal-amtlab.sure{color:#2e7d6f}",
-    ".rlcal-amtlab.est{color:#4A5664}",
+    ".rlcal-amtlab.est{color:#1D4ED8}",
     /* v44-26: 3단 테마 다크 규칙 — (1) 시스템 다크[라이트 강제 제외]  (2) data-theme=dark */
     "@media (prefers-color-scheme: dark){",
     "  :root:not([data-theme=\"light\"]) .rlcal-scope{background:#26221E}",
@@ -180,7 +180,7 @@
     "  :root:not([data-theme=\"light\"]) .rlcal-legend-r{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rlcal-dot{background:#E08B63;box-sizing:border-box}",
     "  :root:not([data-theme=\"light\"]) .rlcal-dot.dot-ex-c{background:#E08B63}",
-    "  :root:not([data-theme=\"light\"]) .rlcal-dot.dot-ex-e{background:transparent;border:1.5px solid #9AA5B1}",
+    "  :root:not([data-theme=\"light\"]) .rlcal-dot.dot-ex-e{background:#60A5FA;border:none}",
     "  :root:not([data-theme=\"light\"]) .rlcal-dot.dot-pay{background:#4EB39E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-dow{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rlcal-dow.sun{color:#F08A9A}",
@@ -199,7 +199,7 @@
     "  :root:not([data-theme=\"light\"]) .rlcal-det-h span{color:#E08B63}",
     "  :root:not([data-theme=\"light\"]) .rlcal-row{border-color:#322C26;background:#26221E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-bdg.ex-c{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
-    "  :root:not([data-theme=\"light\"]) .rlcal-bdg.ex-e{background:#232A31;color:#C7D1DC;border:1px dashed #9AA5B1}",
+    "  :root:not([data-theme=\"light\"]) .rlcal-bdg.ex-e{background:#172554;color:#93C5FD;border:1px dashed #60A5FA}",
     "  :root:not([data-theme=\"light\"]) .rlcal-bdg.pay-w{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-bdg.pay-d{background:#1C3B34;color:#8AE0CB;border:1px solid #4EB39E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-info b{color:#F3EDE6}",
@@ -210,14 +210,14 @@
     "  :root:not([data-theme=\"light\"]) .rlcal-more:active{background:#26221E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-empty{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .c39-bdg.exs{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
-    "  :root:not([data-theme=\"light\"]) .c39-bdg.est{background:#232A31;color:#C7D1DC;border:1px dashed #9AA5B1}",
+    "  :root:not([data-theme=\"light\"]) .c39-bdg.est{background:#172554;color:#93C5FD;border:1px dashed #60A5FA}",
     "  :root:not([data-theme=\"light\"]) .c39-bdg.pay{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-wbdg.exs{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
-    "  :root:not([data-theme=\"light\"]) .rlcal-wbdg.est{background:#232A31;color:#C7D1DC;border:1px dashed #9AA5B1}",
+    "  :root:not([data-theme=\"light\"]) .rlcal-wbdg.est{background:#172554;color:#93C5FD;border:1px dashed #60A5FA}",
     "  :root:not([data-theme=\"light\"]) .rlcal-wbdg.pay{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
     "  :root:not([data-theme=\"light\"]) .rlcal-wsubtx{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rlcal-amtlab.sure{color:#6FD0BA}",
-    "  :root:not([data-theme=\"light\"]) .rlcal-amtlab.est{color:#B7C2CE}",
+    "  :root:not([data-theme=\"light\"]) .rlcal-amtlab.est{color:#93C5FD}",
     "}",
     ":root[data-theme=\"dark\"] .rlcal-scope{background:#26221E}",
     ":root[data-theme=\"dark\"] .rlcal-scope button{color:#B6ABA0}",
@@ -232,7 +232,7 @@
     ":root[data-theme=\"dark\"] .rlcal-legend-r{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rlcal-dot{background:#E08B63;box-sizing:border-box}",
     ":root[data-theme=\"dark\"] .rlcal-dot.dot-ex-c{background:#E08B63}",
-    ":root[data-theme=\"dark\"] .rlcal-dot.dot-ex-e{background:transparent;border:1.5px solid #9AA5B1}",
+    ":root[data-theme=\"dark\"] .rlcal-dot.dot-ex-e{background:#60A5FA;border:none}",
     ":root[data-theme=\"dark\"] .rlcal-dot.dot-pay{background:#4EB39E}",
     ":root[data-theme=\"dark\"] .rlcal-dow{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rlcal-dow.sun{color:#F08A9A}",
@@ -251,7 +251,7 @@
     ":root[data-theme=\"dark\"] .rlcal-det-h span{color:#E08B63}",
     ":root[data-theme=\"dark\"] .rlcal-row{border-color:#322C26;background:#26221E}",
     ":root[data-theme=\"dark\"] .rlcal-bdg.ex-c{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
-    ":root[data-theme=\"dark\"] .rlcal-bdg.ex-e{background:#232A31;color:#C7D1DC;border:1px dashed #9AA5B1}",
+    ":root[data-theme=\"dark\"] .rlcal-bdg.ex-e{background:#172554;color:#93C5FD;border:1px dashed #60A5FA}",
     ":root[data-theme=\"dark\"] .rlcal-bdg.pay-w{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
     ":root[data-theme=\"dark\"] .rlcal-bdg.pay-d{background:#1C3B34;color:#8AE0CB;border:1px solid #4EB39E}",
     ":root[data-theme=\"dark\"] .rlcal-info b{color:#F3EDE6}",
@@ -262,14 +262,14 @@
     ":root[data-theme=\"dark\"] .rlcal-more:active{background:#26221E}",
     ":root[data-theme=\"dark\"] .rlcal-empty{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .c39-bdg.exs{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
-    ":root[data-theme=\"dark\"] .c39-bdg.est{background:#232A31;color:#C7D1DC;border:1px dashed #9AA5B1}",
+    ":root[data-theme=\"dark\"] .c39-bdg.est{background:#172554;color:#93C5FD;border:1px dashed #60A5FA}",
     ":root[data-theme=\"dark\"] .c39-bdg.pay{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
     ":root[data-theme=\"dark\"] .rlcal-wbdg.exs{background:#35231B;color:#F0A27B;border:1px solid #E08B63}",
-    ":root[data-theme=\"dark\"] .rlcal-wbdg.est{background:#232A31;color:#C7D1DC;border:1px dashed #9AA5B1}",
+    ":root[data-theme=\"dark\"] .rlcal-wbdg.est{background:#172554;color:#93C5FD;border:1px dashed #60A5FA}",
     ":root[data-theme=\"dark\"] .rlcal-wbdg.pay{background:#16322D;color:#6FD0BA;border:1px solid #4EB39E}",
     ":root[data-theme=\"dark\"] .rlcal-wsubtx{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rlcal-amtlab.sure{color:#6FD0BA}",
-    ":root[data-theme=\"dark\"] .rlcal-amtlab.est{color:#B7C2CE}",
+    ":root[data-theme=\"dark\"] .rlcal-amtlab.est{color:#93C5FD}",
   ].join("\n");
 
   function injectCss() {

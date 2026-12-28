@@ -890,7 +890,7 @@
   .mc39-all { font-size: 12px; font-weight: 700; color: var(--v-accent); text-decoration: none; white-space: nowrap; }
   .mc39-all:active { opacity: .7; }
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-26" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-27" />
 </head>
 <body>
 <div class="wrap v39">
@@ -922,7 +922,7 @@
       <p class="h39-k" id="heroLabel">이번 달 실수령 배당 <em>(세후)</em></p>
       <p class="h39-big num"><span id="heroAmount">0</span><span class="u">원</span></p>
       <button type="button" class="h39-goal" id="heroGoalBtn" aria-controls="heroGoalEdit" aria-expanded="false" aria-label="올해 배당 목표 설정">
-        <span class="h39-meta" id="heroMeta">0만원 / 1,200만원 (0%)</span>
+        <span class="h39-meta" id="heroMeta">연 목표 0만원 / 1,200만원 (0%)</span>
         <span class="h39-caret">목표 설정</span>
       </button>
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
@@ -1647,10 +1647,11 @@
     var goalOn = readGoalEnabled();
     var pct = gGoalMan > 0 ? (gCurMan / gGoalMan) * 100 : 0;
     if (goalOn) {
-      /* v44-26: 사용자 확정 포맷 — 현재 예상 금액 / 목표 금액 (퍼센트%) */
+      /* v44-27: 앞에 목표 종류 라벨 — 월 목표 20만원 / 300만원 (6.6%) · 연 목표 2,429만원 / 1,800만원 (134.9%) */
+      var goalLabel = gType === "monthly" ? "월 목표" : (gType === "dca" ? "월 적립 목표" : (gType === "taxfree" ? "절세계좌 목표" : "연 목표"));
       if (goalBarWrap) goalBarWrap.hidden = false;
       els.heroMeta.innerHTML =
-        esc(fmtGoalAmtShort(gCurMan)) + " / " + esc(fmtGoalAmtShort(gGoalMan)) +
+        esc(goalLabel) + " " + esc(fmtGoalAmtShort(gCurMan)) + " / " + esc(fmtGoalAmtShort(gGoalMan)) +
         " (<b class=\"ac\">" + esc(fmtPct(pct)) + "</b>)";
       els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
       if (els.heroGoalBar.parentNode && els.heroGoalBar.parentNode.classList) els.heroGoalBar.parentNode.classList.toggle("is-done", gGoalMan > 0 && pct >= 100);
