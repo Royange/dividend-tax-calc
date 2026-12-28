@@ -1377,15 +1377,15 @@
       <p class="pf39-asof" id="pfAsOf">현재가 기준: 2026-12-24 종가 기준 (실시간 아님)</p>
     </section>
 
-    <!-- v39: 정렬 · 현재가/평가금 · $/원 토글 -->
+    <!-- v39: 정렬 · 현재가/평가액 · $/원 토글 (v44-32: 값 기준 용어를 평가액으로 통일) -->
     <div class="pf39-tools">
       <button type="button" class="pf39-sort" id="sortBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sortMenu">
-        <span id="sortLabel">평가금 높은 순</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span id="sortLabel">평가액 높은 순</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </button>
       <div class="pf39-tools-r">
         <div class="pf39-seg" id="valModeSeg" role="group" aria-label="값 기준">
           <button type="button" data-val="price" aria-pressed="false">현재가</button>
-          <button type="button" data-val="value" class="on" aria-pressed="true">평가금</button>
+          <button type="button" data-val="value" class="on" aria-pressed="true">평가액</button>
           <button type="button" data-val="div" aria-pressed="false">배당</button>
         </div>
         <div class="pf39-seg cur" id="curModeSeg" role="group" aria-label="통화">
@@ -1394,8 +1394,8 @@
         </div>
       </div>
       <div class="pf39-sortmenu" id="sortMenu" role="listbox" aria-label="정렬 기준" hidden>
-        <button type="button" role="option" data-sort="value_desc" aria-selected="true">평가금 높은 순</button>
-        <button type="button" role="option" data-sort="value_asc" aria-selected="false">평가금 낮은 순</button>
+        <button type="button" role="option" data-sort="value_desc" aria-selected="true">평가액 높은 순</button>
+        <button type="button" role="option" data-sort="value_asc" aria-selected="false">평가액 낮은 순</button>
         <button type="button" role="option" data-sort="return_desc" aria-selected="false">수익률 높은 순</button>
         <button type="button" role="option" data-sort="div_desc" aria-selected="false">연 배당 높은 순</button>
         <button type="button" role="option" data-sort="yield_desc" aria-selected="false">배당수익률 높은 순</button>
@@ -3599,6 +3599,15 @@
    *   · 비중은 필터(계좌·별칭) 기준 보정값 · 고대비 팔레트(순위별) · 기타 #A8A29A
    * ================================================================ */
   var wcState = { mode: "value", sel: null, rows: [] };
+  /* v44-32: 도넛 목록 종목명도 위 리스트와 같은 한글 표시명(RLLedger.nameOf · NAME_MAP 우선)으로 통일 */
+  function wcRowName(sym, name, other) {
+    var raw = name || "";
+    if (other || !sym) return raw;
+    if (!L) return raw;
+    var out = L.nameOf(sym, raw);
+    if (!raw && out === L.codeOf(sym)) return "";
+    return out || "";
+  }
   function fmtWcMoney(krw) {
     if (pfView.curMode === "usd") {
       var u = pfUsd(krw);
@@ -3692,7 +3701,7 @@
           var ten = tenths[k].fl;
           topTenD += ten;
           rows.push({
-            key: "i" + all[k].t.idx, sym: all[k].t.sym, name: all[k].t.name || "", memo: all[k].t.memo || "",
+            key: "i" + all[k].t.idx, sym: all[k].t.sym, name: wcRowName(all[k].t.sym, all[k].t.name, false), memo: all[k].t.memo || "",
             color: all[k].aft > 0 ? weightColorOf(k) : WEIGHT_OTHER, ten: ten, amountKrw: all[k].aft
           });
         }
@@ -3715,7 +3724,7 @@
         var ten2 = Math.round(it.weightAdj * 10);
         topTen2 += ten2;
         rows.push({
-          key: "i" + it.idx, sym: it.sym, name: it.name || "", memo: it.memo || "",
+          key: "i" + it.idx, sym: it.sym, name: wcRowName(it.sym, it.name, false), memo: it.memo || "",
           color: it.color, ten: ten2, amountKrw: it.valueKrw
         });
       }
@@ -3872,6 +3881,37 @@
     wcState.rows = rows.map(function (x) {
       return { key: x.key, sym: x.sym, name: x.name || "", memo: x.memo || "", ten: x.ten, pct: x.ten / 10, amountKrw: Math.round(x.amountKrw || 0), color: x.color, other: !!x.other };
     });
+  }
+
+  /* ================================================================
+   * v44-32: 상단 리스트 토글 [현재가 | 평가액 | 배당] ↔ 아래 비중 도넛 토글 [평가액 | 배당] 양방향 연동
+   *   · 상단에서 평가액·배당을 누르면 → wcState.mode도 함께 전환 + renderWeightCard()
+   *   · 도넛에서 평가액·배당을 누르면 → 상단 pfView.valMode도 함께 전환 + renderAssetList()
+   *   · 상단 '현재가'는 도넛 기준을 건드리지 않음
+   *   · 서로를 직접 호출(플래그)로 처리 — 클릭 이벤트를 재발행하지 않아 루프 없음
+   * ================================================================ */
+  function syncValModeButtons() {
+    if (!els.valModeSeg) return;
+    var nodes = els.valModeSeg.querySelectorAll("button[data-val]");
+    for (var i = 0; i < nodes.length; i++) {
+      var on = nodes[i].getAttribute("data-val") === pfView.valMode;
+      nodes[i].classList.toggle("on", on);
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function setTopValMode(mode, fromWc) {
+    pfView.valMode = mode;
+    syncValModeButtons();
+    renderAssetList(currentModel, currentRows());
+    if (!fromWc && (mode === "value" || mode === "div")) {
+      if (wcState.mode !== mode) { wcState.mode = mode; wcState.sel = null; }
+      renderWeightCard(currentModel, currentView);
+    }
+  }
+  function setWcModeAndSyncTop(mode) {
+    if (wcState.mode !== mode) { wcState.mode = mode; wcState.sel = null; }
+    renderWeightCard(currentModel, currentView);
+    if (pfView.valMode !== mode) setTopValMode(mode, true);
   }
 
   /* ================================================================
@@ -4520,11 +4560,12 @@
 
 
   /* ================================================================
-   * v39: 초심플 자산 화면 — 계좌 필터 · 정렬 · 현재가/평가금 · $/원 · 관리/자산 추가 시트
+   * v39: 초심플 자산 화면 — 계좌 필터 · 정렬 · 현재가/평가액 · $/원 · 관리/자산 추가 시트
+   *   · v44-32: 평가금 → 평가액 용어 통일 (상단 토글 · 정렬 라벨)
    * ================================================================ */
   var pfView = { acct: "all", memo: "all", sort: "value_desc", valMode: "value", curMode: "krw" };
   var MONOGRAM_COLORS = ["#3B6FA0", "#B85A34", "#2E7D6F", "#7E5A9B", "#D49A2A", "#C95B6B", "#6F8A3A", "#A8A29A"];
-  var SORT_LABELS = { value_desc: "평가금 높은 순", value_asc: "평가금 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
+  var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
   var currentSheet = null;
   var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet"];
 
@@ -5579,7 +5620,7 @@
           acctHtml +
           '<div class="pf39-ocr-fields">' +
             '<label>수량 (주)<input type="number" inputmode="numeric" min="1" step="1" data-ocr-qty="' + i + '" value="' + (r.shares > 0 ? r.shares : "") + '" /></label>' +
-            '<label>평가금 (' + (ccy === "USD" ? "$" : "원") + ')<input type="text" inputmode="decimal" data-ocr-val="' + i + '" value="' + esc(fmtOcrValue(r.value, ccy)) + '" /></label>' +
+            '<label>평가액 (' + (ccy === "USD" ? "$" : "원") + ')<input type="text" inputmode="decimal" data-ocr-val="' + i + '" value="' + esc(fmtOcrValue(r.value, ccy)) + '" /></label>' +
             '<label>평단 (선택)<input type="number" inputmode="decimal" min="0" step="0.01" data-ocr-avg="' + i + '" value="' + (r.avg != null ? r.avg : "") + '" /></label>' +
           '</div>' +
           (r.reasons.length ? '<div class="pf39-ocr-why">' + esc(r.reasons.join(" · ")) + ' → 값이 맞는지 한 번 봐 주세요</div>' : '') +
@@ -5757,14 +5798,8 @@
     if (els.valModeSeg) els.valModeSeg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-val]") : null;
       if (!b) return;
-      pfView.valMode = b.getAttribute("data-val") === "price" ? "price" : (b.getAttribute("data-val") === "div" ? "div" : "value");
-      var nodes = els.valModeSeg.querySelectorAll("button[data-val]");
-      for (var i = 0; i < nodes.length; i++) {
-        var on = nodes[i].getAttribute("data-val") === pfView.valMode;
-        nodes[i].classList.toggle("on", on);
-        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
-      renderAssetList(currentModel, currentRows());
+      /* v44-32: 평가액·배당은 아래 비중 도넛 토글도 함께 전환 (현재가는 도넛 유지) */
+      setTopValMode(b.getAttribute("data-val") === "price" ? "price" : (b.getAttribute("data-val") === "div" ? "div" : "value"), false);
     });
     if (els.curModeSeg) els.curModeSeg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-cur]") : null;
@@ -6097,11 +6132,8 @@
         var mb = t.closest("#wcModeSeg button[data-wcmode]");
         if (mb) {
           var m = mb.getAttribute("data-wcmode") === "div" ? "div" : "value";
-          if (m !== wcState.mode) {
-            wcState.mode = m;
-            wcState.sel = null;
-            renderWeightCard(currentModel, currentView);
-          }
+          /* v44-32: 도넛 기준 전환 → 상단 리스트 보기 모드도 value/div로 함께 이동 */
+          setWcModeAndSyncTop(m);
           return;
         }
         var hit = t.closest("[data-wc-key]");
