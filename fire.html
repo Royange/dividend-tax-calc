@@ -522,30 +522,6 @@
   .detail-body p { margin: 0 0 6px; word-break: keep-all; }
   .detail-body strong { color: var(--ink); }
 
-  .feedback-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); color: var(--accent-ink);
-    font-size: 14px; font-weight: 700; text-decoration: none;
-  }
-  .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
-
-  .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .footer-links {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
-    margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
-  }
-  .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
-  .footer-note .fn-meta { font-size: 11px; color: #5C6963; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
-  .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
-  .disclaimer {
-    margin: 12px 0 0; padding: 10px 12px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--card);
-    font-size: 11.5px; color: var(--muted); line-height: 1.55; word-break: keep-all;
-  }
-
   /* ===== v42: 앱형 시나리오 바 + 바텀시트 입력 ===== */
   @media (max-width: 480px) {
     .wrap { padding-top: 12px; }
@@ -833,7 +809,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-48" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-49" />
 </head>
 <body>
 <div class="wrap">
@@ -1068,10 +1044,6 @@
     <div class="nhis-note" id="nhisBasisNote">—</div>
     <div class="nhis-note" id="nhisExtraNote" hidden></div>
 
-    <details id="healthDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
-      <summary>건보료 계산 기준 · 주의사항 보기 ▾</summary>
-      <div class="detail-body" id="healthDetailBody" style="margin-top:8px;"></div>
-    </details>
   </section>
 
   <!-- ④ 차트 -->
@@ -1117,44 +1089,6 @@
     <p class="hint" id="scenarioNote"></p>
   </section>
 
-  <section class="card">
-    <details id="basisDetails">
-      <summary>2026년 적용 기준 · 가정 · 유의사항 보기 ▾</summary>
-      <div class="detail-body">
-        <p><strong>건강보험료·장기요양보험료:</strong> 2026년 건강보험료율 <strong>7.19%</strong> + 장기요양보험료율 <strong>0.9448%</strong>(소득 대비, 건강보험료 × 0.9448 ÷ 7.19)를 배당·세금 계산기와 동일하게 적용했습니다. 지역가입자 소득분은 연 금융소득이 <strong>1,000만 원을 1원이라도 넘으면 전액</strong>이 소득월액에 합산되고, 1,000만 원 이하면 0원입니다. 소득월액·지역 건보료 월 상한 <strong>4,591,740원</strong>을 적용합니다.</p>
-        <p><strong>재산보험료(선택):</strong> 재산세 과세표준에서 <strong>1억 원을 공제</strong>한 금액을 국민건강보험법 시행령 별표 4의 60개 등급표에 넣어 부과점수를 구하고, <strong>점수 × 211.5원</strong>(10원 미만 절사)을 재산보험료로 더했습니다. 자동차보험료, 임대·전월세, 주택 수·감면·농어촌 경감 등은 반영하지 않으므로 실제 고지액과 다를 수 있습니다.</p>
-        <p><strong>배당소득세 반영(기본 ON):</strong> 필요 자산은 “세후·건보 후 실수령 ≥ 목표 연 생활비”가 되는 <strong>최소 세전 배당</strong>을 이분탐색으로 찾아 배당수익률(또는 안전 인출률)로 나눈 금액입니다. 배당소득세는 <strong>배당·세금 계산기</strong>와 같은 공식으로 연봉 0원(지역가입자), 배당 유형 ‘이자·국내ETF 등’(가산 없음), 기본 소득공제 150만 원 기준으로 계산합니다. 15.4%(소득세 14% + 지방소득세 1.4%)를 원천징수하고, 금융소득이 연 2,000만 원을 넘으면 <strong>A안(초과분 종합합산)과 B안(전액 14% 분리과세) 중 큰 금액(비교과세)</strong>을 적용해 추가 종합소득세를 냅니다. ‘미반영(비교용)’으로 바꾸면 기존처럼 (연 생활비 + 연 건보료) ÷ 인출률로 계산하고 결과 옆에 <strong>※ 배당세 미반영</strong> 배지가 표시됩니다.</p>
-        <p><strong>필요 자산(FIRE Number) · 국민연금:</strong> 은퇴 후 자산은 실질수익률로 운용하고, 매달 (세전 필요 배당 ÷ 12 − 65세 이후 국민연금)만큼 인출해 세금·건보료를 내고 생활비로 쓴다고 보고 90세까지 시뮬레이션합니다. 국민연금을 입력하면 65세부터 연금만큼 인출이 줄어드는 만큼의 현재가치를 차감합니다.</p>
-        <p><strong>단순화한 부분:</strong> 배당가산(Gross-up)·배당세액공제(국내 일반배당 선택 시), ISA·연금계좌 과세, 연금소득의 세금·건보료 50% 반영, 피부양자 자격, 물가·수익률 변동, 인출 순서, 월별 세금 정산(연 단위 계산)은 반영하지 않았습니다. 배우자 금융소득은 세대 건보료 합산에만 반영하고 배당소득세는 본인 배당에만 계산합니다.</p>
-      </div>
-    </details>
-  </section>
-
-  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
-
-  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
-    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
-      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <p class="disclaimer">본 계산은 2026년 공식 요율에 따른 간편 시뮬레이션이에요. 재산·자동차·피부양자·감면 여부, 수익률과 물가 변동 등 개별 변수에 따라 실제 부과액과 은퇴 가능 시점은 달라질 수 있습니다.</p>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 안내">
-      <a href="./guide.html">계산 원리 · FAQ</a>
-      <a href="./cases.html">한도표 · 사례집</a>
-      <a href="./about.html">사이트 소개 · 면책</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
-    </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
-  </footer>
 </div>
 
 <!-- v42: 시나리오 입력 바텀시트 (기존 입력 항목을 모두 여기로 이동 · 계산 로직/ID 그대로) -->
@@ -2671,7 +2605,7 @@
     nhisExtraNote.className = "nhis-note" + (nhis.isCapped ? " warn" : "");
     nhisExtraNote.innerHTML = extras.join("<br>");
 
-    healthDetailBody.innerHTML =
+    if (healthDetailBody) healthDetailBody.innerHTML =
       "<p><strong>소득분:</strong> 연 금융소득 " + fmtMan(res.finIncome / 10000) + " → " +
       (nhis.overLocalThreshold ? "1,000만 원 초과로 전액 반영 " + fmtMan(res.finIncome / 10000) : "1,000만 원 이하로 0원") +
       " × 7.19% ÷ 12 = 월 " + fmtWon(nhis.incomeHealthApplied) + "</p>" +
@@ -3508,8 +3442,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-48" defer></script>
-<script src="./nav-drawer.js?v=44-48" defer></script>
+<script src="./pwa-banner.js?v=44-49" defer></script>
+<script src="./nav-drawer.js?v=44-49" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

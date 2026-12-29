@@ -380,24 +380,6 @@
   .detail-body li { margin-bottom: 4px; }
   .detail-body strong { color: var(--ink); }
 
-  .feedback-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); color: var(--accent-ink);
-    font-size: 14px; font-weight: 700; text-decoration: none;
-  }
-  .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
-
-  .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .footer-links {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
-    margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
-  }
-  .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
-  .footer-note .fn-meta { font-size: 11px; color: #5C6963; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
-  .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
 
   /* 종목 자동완성 드롭다운 */
   .ac-list {
@@ -586,7 +568,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-48" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-49" />
 </head>
 <body>
 <div class="wrap">
@@ -913,57 +895,7 @@
         <p class="hint" id="dataWindowNote"></p>
       </details>
     </section>
-
-    <section class="card">
-      <details>
-        <summary>계산 방식 · 가정 · 한계 보기 ▾</summary>
-        <div class="detail-body">
-          <p><strong>데이터</strong> · Yahoo Finance 차트 API의 종가(분할 조정)·배당 지급 이벤트(세전)를 Cloudflare Worker(1시간 캐시)를 거쳐 불러옵니다. 종목별 데이터 시작·종료가 다르면 <strong>모든 종목이 함께 존재하는 공통 기간</strong>만 사용합니다. 20년·30년·전체는 월봉(max) 데이터를 받아 최근 20년·30년 구간만 클라이언트에서 잘라 계산하며, 상장일이 늦은 종목 때문에 공통 기간이 선택한 기간보다 짧아지면 결과 맨 위 배너로 알려 줍니다.</p>
-          <p><strong>투자 규칙</strong></p>
-          <ul>
-            <li>첫 데이터 시점에 초기 투자금을 입력 비중대로 매수하고, 이후 <strong>매월 첫 데이터 시점</strong>마다 월 적립금을 비중대로 추가 매수합니다.</li>
-            <li><strong>배당 재투자 ON</strong>: 배당락일 이후 첫 데이터 시점의 종가로 배당금(세전)을 같은 종목에 재투자합니다.</li>
-            <li><strong>배당 재투자 OFF</strong>: 배당금을 현금으로 보관(이자 없음)하고 최종 자산에 합산합니다. 두 모드는 항상 함께 계산해 차이를 보여 줍니다.</li>
-          </ul>
-          <p><strong>지표</strong></p>
-          <ul>
-            <li><strong>총수익률</strong> = (최종 자산 − 총 투자원금) ÷ 총 투자원금</li>
-            <li><strong>CAGR</strong> = 매달 적립한 시점을 모두 반영한 연평균 내부수익률(XIRR)</li>
-            <li><strong>MDD(최대 낙폭)</strong> = 적립 효과를 제거한 시간가중 지수 기준 고점 대비 최대 하락률</li>
-            <li><strong>누적 배당</strong> = 기간 중 받은 배당금 합계(세전, 재투자분 포함)</li>
-          </ul>
-          <p><strong>과거 수익률 비교 (실제 데이터만)</strong> · 위 ③ 차트는 실제 과거 시세·배당으로 계산한 곡선만 보여 줍니다. 실선은 내 포트폴리오(선택한 배당 재투자 ON/OFF), 점선은 반대 설정의 비교 곡선(현금 수령 OFF는 남은 주식 평가액 + 수령한 배당금), 투자 원금, 선택한 벤치마크입니다. 과거 구간에는 보수적·낙관적 가정 곡선을 넣지 않습니다. 대신 과거 봉별 수익률의 변동성으로 표준오차 σ/√분석기간을 구해 2~5%p로 제한한 값(시나리오 폭)을 아래 ④ 미래 시뮬레이션의 보수·낙관 폭에 사용합니다.</p>
-          <p><strong>벤치마크 비교</strong> · 선택한 벤치마크(SPY·VOO·QQQ·SCHD 또는 직접 입력한 티커)를 내 포트폴리오와 같은 기간·초기 투자금·월 적립금·배당 재투자 설정으로 단독 보유했다고 가정한 곡선입니다. 통화가 다르면 환율을 반영하지 않으므로 비교하지 않으며, 벤치마크 시세를 불러오지 못해도 내 포트폴리오 결과는 그대로 보여 줍니다.</p>
-          <p><strong>미래 복리 시뮬레이션 (보수·기본·낙관 3가지 가정 시나리오)</strong> · 과거 백테스트와 별개의 가정 계산입니다. 입력한 예상 연평균 주가 상승률 g를 기본 시나리오로 두고, <strong>보수적 = g − 시나리오 폭</strong>, <strong>낙관적 = g + 시나리오 폭</strong>으로 계산합니다. 시나리오 폭은 과거 백테스트의 표준오차 σ/√분석기간(2~5%p 제한)을 그대로 쓰며, 과거 결과가 없으면 3.0%p를 적용합니다(보수적 주가 상승률은 최소 −50%). 연 배당수익률 d는 세 시나리오에 같게 적용합니다. 연평균 주가 상승률 g는 월 성장률 (1+g)^(1/12)−1로, 연 배당수익률 d는 월 배당률 d÷12로 바꿉니다. 매달 초에 월 적립금을 더하고 → 그 달 주가 성장률을 반영하고 → 월말 평가액에 월 배당률을 곱해 배당금을 계산합니다. <strong>재투자 ON</strong>은 그 배당금을 바로 다시 투자해 다음 달 평가액에 합치고, <strong>현금 수령 OFF</strong>는 배당금을 주식에 더하지 않고 누적 수령 배당금으로 따로 쌓습니다(합계 = 남은 주식 평가액 + 누적 수령 배당금, 이자 미반영). 10·20·30년 표와 현금 수령 OFF 곡선은 기본 시나리오 기준이며, 3열 요약 카드와 차트의 보수·낙관 곡선은 같은 계산을 가정 성장률만 바꿔 보여 줍니다. 세전·수수료 미반영이며, 실제 수익률은 매년 달라질 수 있습니다.</p>
-          <p><strong>한계</strong> · 배당소득세·양도소득세·거래 수수료·환율 변동은 반영하지 않았습니다. 서로 다른 통화(USD·KRW) 종목은 함께 계산하지 않습니다. Yahoo Finance 데이터의 오류·지연·배당 변경이 있을 수 있으며, 상장·합병·분할 등 기업 이벤트는 Yahoo 기준으로 반영됩니다. 이 페이지는 참고용 정보이며 투자 조언이 아닙니다.</p>
-        </div>
-      </details>
-    </section>
   </div>
-
-  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
-
-  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
-    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
-      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 안내">
-      <a href="./guide.html">계산 원리 · FAQ</a>
-      <a href="./cases.html">한도표 · 사례집</a>
-      <a href="./about.html">사이트 소개 · 면책</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
-    </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="btFnAsOf">최신</span> 종가 (실시간 아님)</span></div>
-  </footer>
 </div>
 
 <script>
@@ -4319,8 +4251,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-48" defer></script>
-<script src="./nav-drawer.js?v=44-48" defer></script>
+<script src="./pwa-banner.js?v=44-49" defer></script>
+<script src="./nav-drawer.js?v=44-49" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

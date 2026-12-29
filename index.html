@@ -380,26 +380,6 @@
   details[open] summary { margin-bottom: 8px; }
   .detail-body { font-size: 12px; color: var(--muted); line-height: 1.55; }
   .detail-body p { margin: 0 0 6px; }
-  .footer-note {
-    text-align: center; font-size: 11px; color: var(--muted);
-    margin-top: 8px;
-  }
-  .feedback-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); color: var(--accent-ink);
-    font-size: 14px; font-weight: 700; text-decoration: none;
-  }
-  .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
-
-  .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .footer-links {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
-    margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
-  }
-  .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
 
   @media (min-width: 720px) {
     .grid-2 {
@@ -742,7 +722,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-48" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-49" />
 </head>
 <body>
 <div class="wrap">
@@ -1100,43 +1080,6 @@
     <p class="tier-note" id="tierNote">※ 이자·국내ETF 등(15.4% 원천징수) 기준 · 총 부담률은 위 결과 카드의 ‘실효 부담률’을 참고하세요.</p>
   </section>
 
-  <section class="card">
-    <details>
-      <summary>④ 2026년 적용 기준 · 출처 · 유의사항 보기 ▾</summary>
-      <div class="detail-body">
-        <p><strong>건강보험료·장기요양보험료:</strong> 2026년 건강보험료율 <strong>7.19%</strong> + 장기요양보험료율 <strong>0.9448%</strong>(소득 대비, 건보료 × 0.9448 ÷ 7.19). 소득월액·지역 건보료 월 상한 <strong>4,591,740원</strong> 적용. (2026년 배당은 2027년 11월 이후 보험료에 반영되므로 추정치입니다.)</p>
-        <p><strong>가정 &amp; 부과 기준 주의:</strong> 연봉 &gt; 0이면 직장가입자, 0이면 지역가입자로 가정합니다. 직장가입자의 2,000만 원 기준에는 금융소득 외 <strong>사업·기타소득 등 다른 보수 외 소득도 포함</strong>됩니다. 연봉 0원이라도 피부양자·임의계속가입자일 수 있으며, 피부양자 자격 상실 시 재산보험료까지 새로 생길 수 있습니다. 지역가입자는 1,000만 원 초과 시 전액 합산되는 문턱 구조입니다.</p>
-        <p><strong>종합소득세·배당세액공제:</strong> 6~45% 8단계 누진세율표(소득세법 제55조), 지방소득세 10% 포함, 근로소득공제표(제47조, 한도 2,000만 원). <strong>국내 일반배당</strong>은 법인세가 과세된 이익에서 받은 국내 법인 배당을 뜻하며(리츠·펀드·ETF 분배금·감액배당 제외), 2026년 지급분 가산율 <strong>10%</strong> 및 배당세액공제 min(가산액, A안−B안)을 반영했습니다. <strong>2027년 지급분은 가산율 11%라 이 계산기를 그대로 쓸 수 없습니다.</strong></p>
-        <p><strong>미국 배당(국내 증권사 수령) · 외국납부세액공제:</strong> 한미 조세조약상 미국에서 <strong>15%</strong>를 먼저 원천징수하고, 국내 원천징수는 소득세 14%에서 외국세액을 뺀 차액만(소득세법 제129조 제4항) → 미국 배당은 국내 원천징수·지방소득세 0원입니다. 금융소득 2,000만 원 초과 종합과세에서는 <strong>외국납부세액공제(제57조) = min(미국에서 낸 15%, 종합소득 산출세액 × 국외원천소득 ÷ 종합소득금액)</strong>을 반영하고, 개인지방소득세는 국세 공제액의 10%를 별도로 공제합니다(지방세특례제한법 제97조). 한도를 넘는 외국세액은 10년 이월되며 이 계산기는 이월분을 반영하지 않습니다. 비교과세가 적용되는 해의 한도 기준 ‘산출세액’은 신고서 산출세액(비교과세 큰 금액)으로 계산했으며, 이 경우를 직접 다룬 국세청 해석은 없어 신고 전 홈택스·세무서 확인을 권합니다. 미국·국내 배당 구분은 <strong>내 포트폴리오 자동 연동</strong> 또는 직접 입력에서 <strong>미국 직투 (15%)</strong>·<strong>혼합 입력</strong>을 고를 때 적용됩니다(기본 직접 입력은 국내 15.4% 기준).</p>
-        <p><strong>근로소득세액공제(소득세법 제59조):</strong> 연봉이 있고 금융소득 2,000만 원을 넘어 종합과세되는 해에는 <strong>근로소득분 산출세액의 55%(130만 원 초과분은 71.5만 원 + 초과분 30%)</strong>를 공제하며, 총급여에 따라 한도가 있습니다(3,300만 원 이하 74만 원 · 3,300만~7,000만 원 74만 원 − (총급여 − 3,300만) × 0.008, 최소 66만 · 7,000만~1.2억 원 66만 원 − (총급여 − 7,000만) × 0.5, 최소 50만 · 1.2억 원 초과 50만 원 − (총급여 − 1.2억) × 0.5, 최소 20만). 종합합산 시에는 <strong>근로소득분 산출세액 = 산출세액 × 근로소득금액 ÷ (근로소득금액 + 금융소득)</strong>에 같은 공제율·한도를 적용하고, 연말정산에서 이미 반영된 단독 공제와의 차이만큼 추가 종합소득세를 줄입니다. 2,000만 원 이하(원천징수 과세 종결)·연봉 0원은 적용되지 않습니다.</p>
-        <p><strong>별도 예외(미반영):</strong> <strong>해외 직접배당</strong>(해외 증권사·해외 은행 계좌: 국내 원천징수가 없어 2,000만 원 이하라도 종합과세 대상), 2026년 신설 고배당기업 분리과세(선택 신청 — <strong>고배당 분리과세를 선택해도 건보료에서 제외된다고 보지 마세요</strong>), 국내 상장 해외 ETF 외국납부세액 반영, ISA·연금계좌 비과세/분리과세(2,000만 원 합산 제외), 자녀·연금계좌·특별세액공제 등 그 외 연말정산 세액공제·세액감면은 제외된 간편 추정치입니다.</p>
-      </div>
-    </details>
-  </section>
-
-  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
-
-  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
-    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
-      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 안내">
-      <a href="./guide.html">계산 원리 · FAQ</a>
-      <a href="./cases.html">한도표 · 사례집</a>
-      <a href="./about.html">사이트 소개 · 면책</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
-    </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율</span></div>
-  </footer>
 </div>
 
 <div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
@@ -3427,8 +3370,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-48" defer></script>
-<script src="./nav-drawer.js?v=44-48" defer></script>
+<script src="./pwa-banner.js?v=44-49" defer></script>
+<script src="./nav-drawer.js?v=44-49" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
