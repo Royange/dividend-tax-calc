@@ -98,6 +98,113 @@
   var INQ_ENTRY = { type: "entry.1100313133", detail: "entry.1096486355", contact: "entry.878424370" };
   var INQ_TYPES = ["기능 요청", "계산·오류 제보", "문구·UI 개선", "기타 의견"];
 
+  /* ---------- v44-53: 공용 뒤로가기 스택 (window.RLBackStack) ----------
+   *  바텀시트 · 모달 · 드로어를 열면 history.pushState 로 히스토리 한 칸을 쌓고,
+   *  휴대폰/브라우저 뒤로가기(popstate)를 누르면 페이지를 벗어나지 않고 맨 위에 열린 것만 닫는다.
+   *    · push(id, onBack)  : 레이어를 쌓는다 (같은 id 가 이미 열려 있으면 중복으로 쌓지 않음)
+   *    · close(id, after)  : UI 에서 닫을 때 호출 — 쌓아 둔 히스토리 한 칸을 history.back() 으로 되돌린다
+   *                          (맨 위가 아니거나 다른 back 이 처리 중이면 순서가 될 때까지 대기, after 는 돌아온 뒤 실행)
+   *    · onBack            : 사용자가 뒤로가기로 닫을 때 호출 (히스토리는 이미 한 칸 뒤로 간 상태)
+   *    · reset()           : bfcache 복원 등에서 상태만 초기화
+   *  전 페이지 공통이라 nav-drawer.js 맨 위에서 정의하고, 각 화면의 시트 open/close 가 이걸 부른다. */
+  var RLBackStack = (function () {
+    var layers = [];
+    var pendingClose = [];
+    var suppressStack = [];
+    var seq = 0;
+
+    function idxOf(id) {
+      for (var i = 0; i < layers.length; i++) if (layers[i].id === id) return i;
+      return -1;
+    }
+    function curUrl() { return location.pathname + location.search + location.hash; }
+    function hasPending(id) {
+      for (var i = 0; i < pendingClose.length; i++) if (pendingClose[i].id === id) return true;
+      return false;
+    }
+
+    function push(id, onBack) {
+      var i = idxOf(id);
+      if (i >= 0) {
+        if (typeof onBack === "function") layers[i].onBack = onBack;
+        return false;
+      }
+      seq++;
+      try { history.pushState({ rlBack: id, rlBackSeq: seq }, ""); } catch (e) { return false; }
+      layers.push({ id: id, onBack: (typeof onBack === "function") ? onBack : null });
+      return true;
+    }
+
+    function close(id, after) {
+      var i = idxOf(id);
+      if (i < 0) return false;
+      if (i !== layers.length - 1 || suppressStack.length) {
+        if (!hasPending(id)) pendingClose.push({ id: id, after: (typeof after === "function") ? after : null });
+        return true;
+      }
+      layers.splice(i, 1);
+      suppressStack.push({ url: curUrl(), after: (typeof after === "function") ? after : null });
+      try { history.back(); } catch (e) { suppressStack.pop(); }
+      return true;
+    }
+
+    function flush() {
+      if (!pendingClose.length || suppressStack.length) return;
+      var head = pendingClose[0];
+      var i = idxOf(head.id);
+      if (i < 0) { pendingClose.shift(); flush(); return; }
+      if (i !== layers.length - 1) return;
+      pendingClose.shift();
+      close(head.id, head.after);
+    }
+
+    function onPop(ev) {
+      if (suppressStack.length) {
+        var sup = suppressStack.shift();
+        try { ev.stopImmediatePropagation(); } catch (e) {}
+        try { if (sup && sup.url && sup.url !== curUrl()) history.replaceState(null, "", sup.url); } catch (e2) {}
+        if (sup && typeof sup.after === "function") { try { sup.after(); } catch (e3) {} }
+        flush();
+        return;
+      }
+      if (!layers.length) return;
+      var top = layers.pop();
+      try { ev.stopImmediatePropagation(); } catch (e4) {}
+      if (top && typeof top.onBack === "function") { try { top.onBack(); } catch (e5) {} }
+      flush();
+    }
+
+    function reset() { layers = []; pendingClose = []; suppressStack = []; }
+
+    /* 새로고침으로 남은 이전 pushState 흔적 정리 */
+    try {
+      if (history.state && typeof history.state === "object" && history.state.rlBack) {
+        history.replaceState(null, "", curUrl());
+      }
+    } catch (e0) {}
+
+    window.addEventListener("popstate", onPop, true);
+    window.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) reset(); });
+
+    var api = {
+      push: push,
+      close: close,
+      has: function (id) { return idxOf(id) >= 0; },
+      top: function () { return layers.length ? layers[layers.length - 1].id : null; },
+      count: function () { return layers.length; },
+      reset: reset,
+      debug: function () {
+        return {
+          layers: layers.map(function (l) { return l.id; }),
+          pending: pendingClose.map(function (p) { return p.id; }),
+          suppress: suppressStack.length
+        };
+      }
+    };
+    window.RLBackStack = api;
+    return api;
+  })();
+
   /* ---------- 현재 페이지 ---------- */
   function currentFile() {
     var p = (window.location.pathname || "/").toLowerCase();
@@ -146,8 +253,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-52";
+  var APP_VERSION = "v44-53";
   var UPDATES = [
+    { ver: "v44-53", text: "전 화면 시트 뒤로가기 통일 및 예시 체험 끝내기 버튼 추가", date: "2026-12-30" },
     { ver: "v44-52", text: "세금 탭 직접 입력 안내 문구 및 초기값 정리", date: "2026-12-30" },
     { ver: "v44-51", text: "네이티브 앱 대개편 — 부부 50:50 분산 계산 수정(배우자 피부양자 2,000만 기준 · 3,000만 배당 시 연 813,480원 절약) · 멀티 포트폴리오 [전체 | 내 계좌 | + 추가] 저장·전환(전 탭 공유) · 세금 탭 기본 자동 반영 + [직접 입력] 토글 · 계좌 배분 결과 카드 → 리밸런싱 가이드 · 파이어·목표 월배당 결론 화면 + [직접 계산하기] · 월별 배당 중복 제거 · 자산 탭 도미노식 타이포·통화 평단 입력 안내 · 하단 탭 `분석` · `발굴` · `배당 실수령 기록`", date: "2026-12-30" },
     { ver: "v44-50", text: "홈 `이번 달 예상 배당`에 `[세전 | 세후]` 토글 추가(내 포트폴리오·월별 배당과 공유 · 월 목표 게이지 연동) · 더보기의 카페 줄과 기능 요청 링크를 `💬 문의하기` 카드 하나로 통합 — 앱 안 바텀시트(분류·제목·내용·답변받을 이메일 + [보내기] · 구글 폼 새 창 없음) · `플랜 추가` 뒤로가기 시 이전 탭으로 튕기던 버그 수정", date: "2026-12-30" },
@@ -865,8 +973,8 @@
 
     var pwaBtn = sheet.querySelector("#" + PWA_BTN_ID);
     if (pwaBtn) pwaBtn.addEventListener("click", function () {
-      closeMore(false);
-      onAddHomeClick();
+      /* v44-53: 히스토리 되돌림이 끝난 뒤 설치 안내 모달을 연다 (back 직후 pushState 경합 방지) */
+      closeMore(false, false, function () { onAddHomeClick(); });
     });
 
     // 시트 안 링크로 이동하면 열림 상태 정리
@@ -877,7 +985,7 @@
     bindTheme();
     /* v44-50: `💬 문의하기` 카드 → 더보기 시트를 닫고 앱 내 문의하기 바텀시트 열기 */
     var inqBtn = sheet.querySelector("#" + INQ_OPEN_ID);
-    if (inqBtn) inqBtn.addEventListener("click", function () { closeMore(false); openInquiry(); });
+    if (inqBtn) inqBtn.addEventListener("click", function () { closeMore(false, true); openInquiry(); });
   }
 
   /* ---------- v44-50: 앱 내 문의하기 바텀시트 ----------
@@ -889,7 +997,7 @@
    *      - entry.878424370 = 답변 받을 연락처 (선택) ← 이메일을 입력했을 때만
    *  · 성공(no-cors opaque 응답 resolve) 시 시트 안 완료 화면 · 실패(네트워크) 시에만 구글 폼 새 창 링크 폴백
    *  · 백드롭 탭 · ✕ · ESC · 뒤로가기(popstate)로 닫힘 */
-  var inqSheetEl = null, inqScrimEl = null, inqOpen = false, inqLastFocus = null, inqSending = false, inqSent = false, inqHistPushed = false;
+  var inqSheetEl = null, inqScrimEl = null, inqOpen = false, inqLastFocus = null, inqSending = false, inqSent = false;
 
   function buildInquirySheet() {
     if (inqSheetEl) return;
@@ -1058,8 +1166,8 @@
     inqScrimEl.classList.add("is-open");
     inqSheetEl.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("rl-more-open");
-    /* 뒤로가기 = 시트 닫기 (다른 페이지로 튕기지 않게) */
-    try { history.pushState({ rlInqSheet: 1 }, ""); inqHistPushed = true; } catch (e) {}
+    /* v44-53: 뒤로가기 = 시트 닫기 (RLBackStack — 더보기 시트에서 넘어오면 같은 히스토리 칸을 그대로 쓴다) */
+    RLBackStack.push("rlNavOverlay", navOverlayBack);
     try { var s = document.getElementById("rlInqType"); if (s) s.focus({ preventScroll: true }); } catch (e2) {}
   }
 
@@ -1070,17 +1178,17 @@
     inqScrimEl.classList.remove("is-open");
     inqSheetEl.setAttribute("aria-hidden", "true");
     document.documentElement.classList.remove("rl-more-open");
-    if (inqHistPushed) { inqHistPushed = false; try { history.back(); } catch (e) {} }
+    RLBackStack.close("rlNavOverlay");
     if (restoreFocus !== false) {
       try { if (inqLastFocus && inqLastFocus.focus) inqLastFocus.focus({ preventScroll: true }); } catch (e2) {}
     }
   }
 
-  window.addEventListener("popstate", function () {
-    if (!inqOpen || !inqHistPushed) return;
-    inqHistPushed = false;
-    closeInquiry(true);
-  });
+  /* v44-53: 뒤로가기(popstate) → 열려 있는 내비 시트(문의하기 / 더보기)만 닫는다 (RLBackStack 이 호출) */
+  function navOverlayBack() {
+    if (inqOpen) closeInquiry(true);
+    if (moreOpen) closeMore(true);
+  }
 
   /* ---------- v44-26: 화면 테마 3단 토글 (시스템 · 라이트 · 다크) ----------
    *  · localStorage rl_theme_v1 = 'system' | 'light' | 'dark' (기본 system)
@@ -1180,9 +1288,11 @@
     }
     try { (closeEl || sheetEl).focus({ preventScroll: true }); }
     catch (e) { try { (closeEl || sheetEl).focus(); } catch (e2) {} }
+    /* v44-53: 뒤로가기 = 더보기 시트 닫기 (페이지 이탈 X) */
+    RLBackStack.push("rlNavOverlay", navOverlayBack);
   }
 
-  function closeMore(restoreFocus) {
+  function closeMore(restoreFocus, keepHistory, after) {
     if (!moreOpen || !sheetEl) return;
     moreOpen = false;
     sheetEl.classList.remove("is-open");
@@ -1193,6 +1303,7 @@
       moreBtnEl.setAttribute("aria-expanded", "false");
       if (GROUP !== "more") moreBtnEl.classList.remove("is-active");
     }
+    if (!keepHistory) RLBackStack.close("rlNavOverlay", after);
     if (restoreFocus !== false) {
       var target = (lastFocus && lastFocus.focus && lastFocus !== document.body) ? lastFocus : moreBtnEl;
       try { if (target) target.focus({ preventScroll: true }); }

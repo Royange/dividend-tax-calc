@@ -95,8 +95,11 @@
   }
 
   function closeModal() {
-    if (modalEl && modalEl.parentNode) modalEl.parentNode.removeChild(modalEl);
+    if (!modalEl) return;
+    if (modalEl.parentNode) modalEl.parentNode.removeChild(modalEl);
     modalEl = null;
+    /* v44-53: 뒤로가기로 닫았으면 RLBackStack 이 이미 레이어를 뺐으므로 no-op */
+    if (window.RLBackStack) window.RLBackStack.close("pwaGuide");
   }
 
   function copyCurrentUrl(btn) {
@@ -200,6 +203,8 @@
     backdrop.appendChild(sheet);
     document.body.appendChild(backdrop);
     modalEl = backdrop;
+    /* v44-53: 뒤로가기 = 설치 안내 모달만 닫기 (페이지 이탈 X) */
+    if (window.RLBackStack) window.RLBackStack.push("pwaGuide", function () { closeModal(); });
   }
 
   /* v38: head 인라인 스크립트가 가장 먼저 잡아 둔 window.__rlDeferredPrompt 도 함께 확인 */

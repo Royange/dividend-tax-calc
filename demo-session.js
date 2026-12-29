@@ -129,8 +129,12 @@
     return "none";
   }
 
-  /* [샘플로 체험하기] 시작 — 세션 표시 */
-  function startSession() { return sessionMark(); }
+  /* [샘플로 체험하기] 시작 — 세션 표시 (v44-53: 공용 배너도 바로 갱신) */
+  function startSession() {
+    var ok = sessionMark();
+    try { refreshBanner(); } catch (e) {}
+    return ok;
+  }
 
   /* [체험 끝내기] — 순수 샘플일 때만 포트폴리오를 비우고, 표시·세션을 모두 지운다 */
   function clearDemo() {
@@ -138,6 +142,7 @@
     if (isPureDemoPortfolio(pf)) removeKey(PORTFOLIO_KEY);
     removeKey(FLAG_KEY);
     sessionClear();
+    try { refreshBanner(); } catch (e) {}
     return true;
   }
 
@@ -145,7 +150,78 @@
   function promoteToUser() {
     removeKey(FLAG_KEY);
     sessionClear();
+    try { refreshBanner(); } catch (e) {}
     return true;
+  }
+
+  /* ================================================================
+   * v44-53: 전 화면 공용 샘플 체험 배너 ([체험 끝내기])
+   *   - home/portfolio 처럼 페이지마다 따로 있던 배너를 한 곳으로 모아,
+   *     calendar · index · allocate · fire · goal 등 어느 탭에서도 항상 같은 배너로 끝낼 수 있다.
+   *   - [체험 끝내기] → clearDemo() 후 `rl-demo-cleared` 이벤트 발행
+   *     (home/portfolio 는 그 자리에서 화면을 다시 그리고 preventDefault 로 새로고침 생략,
+   *      그 외 화면은 새로고침으로 빈 상태를 깨끗이 반영)
+   * ================================================================ */
+  var BANNER_ID = "rlDemoBanner";
+  var BANNER_CSS =
+    "#rlDemoBanner{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:14px;" +
+    "background:var(--accent-soft,#EBF2EE);color:var(--accent-ink,#163A2B);font-size:12.5px;font-weight:700;letter-spacing:-.02em;" +
+    "font-family:\"Pretendard Variable\",Pretendard,-apple-system,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif}" +
+    "#rlDemoBanner[hidden]{display:none}" +
+    "#rlDemoBanner .rl-demo-txt{flex:1 1 auto;min-width:0}" +
+    "#rlDemoBanner .rl-demo-go{color:inherit;font-weight:800;text-decoration:underline;white-space:nowrap}" +
+    "#rlDemoBanner .rl-demo-end{flex:0 0 auto;border:0;background:var(--card,#fff);color:var(--accent-ink,#163A2B);" +
+    "font:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}" +
+    "#rlDemoBanner .rl-demo-end:active{transform:scale(.97)}";
+
+  function ensureBanner() {
+    if (!root.document || !root.document.body) return null;
+    var ex = root.document.getElementById(BANNER_ID);
+    if (ex) return ex;
+    if (!root.document.getElementById("rlDemoBannerCss")) {
+      var st = root.document.createElement("style");
+      st.id = "rlDemoBannerCss";
+      st.textContent = BANNER_CSS;
+      (root.document.head || root.document.documentElement).appendChild(st);
+    }
+    var b = root.document.createElement("div");
+    b.id = BANNER_ID;
+    b.setAttribute("role", "status");
+    b.hidden = true;
+    b.innerHTML = '<span class="rl-demo-txt">샘플 포트폴리오 체험 중이에요</span>' +
+      '<a class="rl-demo-go" href="./portfolio.html">내 종목 넣기 →</a>' +
+      '<button type="button" class="rl-demo-end">체험 끝내기</button>';
+    var wrap = root.document.querySelector(".wrap") || root.document.body;
+    wrap.insertBefore(b, wrap.firstChild);
+    var btn = b.querySelector(".rl-demo-end");
+    if (btn) btn.addEventListener("click", function () { endFromBanner(); });
+    try {
+      if (/portfolio\.html/i.test(root.location.pathname || "")) {
+        var go = b.querySelector(".rl-demo-go");
+        if (go) go.style.display = "none";
+      }
+    } catch (e) {}
+    return b;
+  }
+
+  function refreshBanner() {
+    var b = ensureBanner();
+    if (!b) return;
+    b.hidden = !isActive();
+  }
+
+  function endFromBanner() {
+    clearDemo();
+    if (root.RLPortfolio && typeof root.RLPortfolio.clearDemoIfAny === "function") {
+      try { root.RLPortfolio.clearDemoIfAny(); } catch (e) {}
+    }
+    var handled = false;
+    try {
+      var ev = new CustomEvent("rl-demo-cleared", { cancelable: true });
+      handled = !root.dispatchEvent(ev);
+    } catch (e2) {}
+    refreshBanner();
+    if (!handled) { try { root.location.reload(); } catch (e3) {} }
   }
 
   var api = {
@@ -160,7 +236,9 @@
     promoteToUser: promoteToUser,
     readPortfolio: function () { return readJSON(PORTFOLIO_KEY); },
     readFlag: function () { return readJSON(FLAG_KEY); },
-    sessionAvailable: function () { return sessionGet() !== null; }
+    sessionAvailable: function () { return sessionGet() !== null; },
+    refreshBanner: refreshBanner,
+    endFromBanner: endFromBanner
   };
   root.RLDemoSession = api;
 
@@ -172,4 +250,15 @@
   if (root.RLPortfolio && typeof root.RLPortfolio.onDemoReconcile === "function") {
     try { root.RLPortfolio.onDemoReconcile(); } catch (e) {}
   }
+
+  /* v44-53: 공용 배너 초기화 · 다른 탭/저장소 변화/bfcache 복원 때마다 상태 동기화 */
+  try {
+    if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", refreshBanner);
+    else refreshBanner();
+    root.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) refreshBanner(); });
+    root.addEventListener("rl-portfolio-change", refreshBanner);
+    root.addEventListener("storage", function (ev) {
+      if (ev && (ev.key === SESSION_KEY || ev.key === PORTFOLIO_KEY || ev.key === FLAG_KEY)) refreshBanner();
+    });
+  } catch (e0) {}
 })(typeof window !== "undefined" ? window : this);

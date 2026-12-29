@@ -740,13 +740,22 @@
   .lg-act:active { transform: scale(0.96); }
   .lg-act.danger { background: var(--bad); border-color: var(--bad); color: #FFFFFF; }
   .lg-list-empty { padding: 10px 2px; font-size: 12px; color: var(--muted); }
-  .lg-demo-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
-    margin-top: 10px; padding: 8px 10px; border-radius: 10px;
-    background: var(--soft); border: 1px solid var(--line);
-    font-size: 11.5px; font-weight: 700; color: var(--muted);
+  /* v44-53: 예시 데이터 체험 중 상단 1줄 배너 — 탭 바로 아래 sticky 로 스크롤해도 눈에 띄게 */
+  .lg-demo-head {
+    position: sticky; top: calc(102px + env(safe-area-inset-top, 0px)); z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 0 0 10px; padding: 9px 12px; border-radius: 12px;
+    background: var(--accent-soft); border: 1px solid rgba(28, 72, 54, 0.22);
+    color: var(--accent-ink); font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em;
+    box-shadow: 0 2px 10px rgba(12, 20, 17, 0.08);
   }
-  .lg-demo-bar[hidden] { display: none; }
+  .lg-demo-head[hidden] { display: none; }
+  .lg-demo-head-t { flex: 1 1 auto; min-width: 0; }
+  .lg-demo-head-end {
+    flex: 0 0 auto; border: 0; border-radius: 999px; background: var(--accent-ink); color: var(--card);
+    font: inherit; font-size: 11.5px; font-weight: 800; padding: 6px 12px; cursor: pointer;
+  }
+  .lg-demo-head-end:active { transform: scale(0.97); }
   .lg-backup { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
   .lg-backup .backup-msg { margin-top: 0; }
 
@@ -1380,7 +1389,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
 </head>
 <body>
 <div class="wrap">
@@ -1410,12 +1419,6 @@
 
   <!-- ============ 패널 1: 보유 종목 (v39 초심플 자산 화면) ============ -->
   <div class="tab-panel v39pf" id="panelHoldings" role="tabpanel" aria-labelledby="tabHoldings">
-
-    <!-- v44-16: 샘플 체험 중 배너 — 같은 세션에서 자산 탭으로 넘어와도 언제든 한 번에 끝낼 수 있게 -->
-    <div class="pf39-demo" id="pfDemoBanner" role="status" hidden>
-      <span class="dm-txt">샘플 포트폴리오 체험 중이에요</span>
-      <button type="button" id="pfDemoEndBtn">체험 끝내기</button>
-    </div>
 
     <!-- v44-51: 멀티 포트폴리오 칩 바 [전체 | 내 계좌 | 아내 계좌 | + 추가] -->
     <div class="pfp-bar" id="pfpBar" role="group" aria-label="포트폴리오 선택">
@@ -1861,6 +1864,11 @@
   <!-- ============ 패널 2: 배당 수령 기록장 ============ -->
   <div class="tab-panel" id="panelLedger" role="tabpanel" aria-labelledby="tabLedger" hidden>
     <span class="hash-anchor" id="ledger" aria-hidden="true"></span>
+    <!-- v44-53: 예시 데이터 체험 중 상단 1줄 배너 (탭 바로 아래 · sticky) -->
+    <div class="lg-demo-head" id="lgDemoBanner" role="status" hidden>
+      <span class="lg-demo-head-t">예시 데이터 체험 중</span>
+      <button type="button" class="lg-demo-head-end" id="lgDemoEndBtn">끝내기</button>
+    </div>
     <!-- ⓪ 기록 0건: 단순 화면 (한 줄 + [첫 배당 기록하기]) — v41 -->
     <section class="card lg-zero" id="ledgerZeroCard" aria-label="배당 기록 시작">
       <p class="lg-zero-msg">실제 받은 배당을 적어 보세요</p>
@@ -1919,12 +1927,6 @@
         <span class="lg-list-sub" id="lgListSub">최신순</span>
       </div>
       <div id="lgList" class="lg-list"></div>
-
-      <!-- 예시 데이터 표시줄 -->
-      <div class="lg-demo-bar" id="lgDemoBar" hidden>
-        <span id="lgDemoMsg">지금은 예시 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
-        <button type="button" class="link-btn" id="lgDemoClearBtn">예시 끝내기</button>
-      </div>
 
       <!-- 백업 -->
       <div class="lg-backup">
@@ -2063,7 +2065,7 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-52"></script>
+<script src="./rl-portfolio.js?v=44-53"></script>
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
@@ -2748,9 +2750,8 @@
     pfFnAsOf: document.getElementById("pfFnAsOf"),
     pfAsOfDate: document.getElementById("pfAsOfDate"),
     pfBasisAsOf: document.getElementById("pfBasisAsOf"),
-    lgDemoBar: document.getElementById("lgDemoBar"),
-    lgDemoMsg: document.getElementById("lgDemoMsg"),
-    lgDemoClearBtn: document.getElementById("lgDemoClearBtn"),
+    lgDemoBanner: document.getElementById("lgDemoBanner"),
+    lgDemoEndBtn: document.getElementById("lgDemoEndBtn"),
     lgFormWrap: document.getElementById("lgFormWrap"),
     lgFormSummary: document.getElementById("lgFormSummary"),
     lgForm: document.getElementById("lgForm"),
@@ -4274,6 +4275,7 @@
   }
   function setTopValMode(mode, fromWc) {
     pfView.valMode = mode;
+    saveValMode(pfView.valMode); /* v44-53: 새로고침해도 유지 */
     syncValModeButtons();
     renderAssetList(currentModel, currentRows());
     if (!fromWc && (mode === "value" || mode === "div")) {
@@ -4290,14 +4292,8 @@
   /* v44-46: [원 | $] 표시 통화 전환 — 상단 도구줄·비중 카드 토글 공용 */
   function setCurMode(mode) {
     pfView.curMode = mode === "usd" ? "usd" : "krw";
-    if (els.curModeSeg) {
-      var nodes = els.curModeSeg.querySelectorAll("button[data-cur]");
-      for (var i = 0; i < nodes.length; i++) {
-        var on = nodes[i].getAttribute("data-cur") === pfView.curMode;
-        nodes[i].classList.toggle("on", on);
-        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
-    }
+    saveCurMode(pfView.curMode); /* v44-53: 새로고침해도 유지 */
+    syncCurModeUI();
     renderAssetList(currentModel, currentRows());
     /* v44-13: $ / 원 토글 — 비중 보기 도넛·목록 금액도 같이 전환 */
     renderWeightCard(currentModel, currentView);
@@ -5024,10 +5020,52 @@
       }
     }
   }
+  /* v44-53: [원 | $] 표시 통화 선택 유지 — 새로고침해도 $ 모드 유지 (TAX_MODE_KEY 와 같은 패턴) */
+  var CUR_MODE_KEY = "rl_cur_mode_v1";
+  function resolveCurMode() {
+    try { return localStorage.getItem(CUR_MODE_KEY) === "usd" ? "usd" : "krw"; } catch (e) { return "krw"; }
+  }
+  function saveCurMode(mode) {
+    try { localStorage.setItem(CUR_MODE_KEY, mode === "usd" ? "usd" : "krw"); } catch (e) {}
+  }
+  function syncCurModeUI() {
+    var cur = pfView.curMode === "usd" ? "usd" : "krw";
+    if (els.curModeSeg) {
+      var nodes = els.curModeSeg.querySelectorAll("button[data-cur]");
+      for (var i = 0; i < nodes.length; i++) {
+        var on = nodes[i].getAttribute("data-cur") === cur;
+        nodes[i].classList.toggle("on", on);
+        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    var wcSeg = document.getElementById("wcCurSeg");
+    if (wcSeg) {
+      var wcbs = wcSeg.querySelectorAll("button[data-wccur]");
+      for (var j = 0; j < wcbs.length; j++) {
+        var wcon = wcbs[j].getAttribute("data-wccur") === cur;
+        wcbs[j].classList.toggle("on", wcon);
+        wcbs[j].setAttribute("aria-pressed", wcon ? "true" : "false");
+      }
+    }
+  }
+  /* v44-53: [현재가 | 평가액 | 배당] 값 기준 선택도 새로고침 뒤 유지 (rl_val_mode_v1) */
+  var VAL_MODE_KEY = "rl_val_mode_v1";
+  function resolveValMode() {
+    try {
+      var v = localStorage.getItem(VAL_MODE_KEY);
+      return (v === "price" || v === "div") ? v : "value";
+    } catch (e) { return "value"; }
+  }
+  function saveValMode(mode) {
+    try { localStorage.setItem(VAL_MODE_KEY, (mode === "price" || mode === "div") ? mode : "value"); } catch (e) {}
+  }
   var MONOGRAM_COLORS = ["#3B6FA0", "#1C4836", "#2E7D6F", "#7E5A9B", "#8A6218", "#A04452", "#5E7A32", "#6E6860"];
   var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
   var currentSheet = null;
   var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet", "pfInfoSheet"];
+  /* v44-53: 열려 있는 시트 레이어 스택 — 뒤로가기로 맨 위 시트만 닫히도록 RLBackStack 에 쌓는다 */
+  var pfSheetStack = [];
+  var sheetLayerSeq = 0;
 
   function monogramOf(sym, name, currency) {
     var nm = String(name || "").trim();
@@ -5487,6 +5525,31 @@
     if (exceptName !== "csvSheet") resetCsvSheet();
     if (exceptName !== "captureSheet") resetCaptureSheet();
   }
+  /* v44-53: 시트 표시만 바꾸는 순수 UI 부분 */
+  function applySheetVisibility(name) {
+    for (var i = 0; i < SHEET_IDS.length; i++) {
+      var el = els[SHEET_IDS[i]];
+      if (el) el.hidden = SHEET_IDS[i] !== name;
+    }
+    if (els.sheetScrim) els.sheetScrim.hidden = !name;
+    currentSheet = name || null;
+    document.documentElement.classList.toggle("pf39-open", !!name);
+    if (els.pfAsOf) els.pfAsOf.setAttribute("aria-expanded", name === "pfInfoSheet" ? "true" : "false");
+  }
+  /* v44-53: 뒤로가기(popstate)로 이 시트 레이어가 닫힐 때 — 바로 아래 시트(예: 자산 추가)로 돌아가거나 닫는다 */
+  function pfSheetHistoryBack(layerId) {
+    var k = -1;
+    for (var i = 0; i < pfSheetStack.length; i++) if (pfSheetStack[i].id === layerId) k = i;
+    if (k >= 0) pfSheetStack.length = k;
+    var prev = pfSheetStack.length ? pfSheetStack[pfSheetStack.length - 1].name : null;
+    resetSheetTemp(prev || "");
+    if (prev === "csvSheet") resetCsvSheet();
+    if (prev === "captureSheet") resetCaptureSheet();
+    manageSingleIdx = null;
+    applyManageSheetMode();
+    if (prev === "searchSheet") resetSearchForm();
+    applySheetVisibility(prev);
+  }
   function openSheet(name) {
     /* v44-51: [전체] 합산 보기에서는 종목 편집 시트를 열지 않는다 (계좌를 고르고 수정) */
     if (name && name !== "pfInfoSheet" && window.RLPortfolio && window.RLPortfolio.isAll()) {
@@ -5499,16 +5562,29 @@
     /* v44-47: 시트를 새로 열 때는 관리 시트를 전체 모드로 되돌린다(단일 종목 모드는 openManageFor가 따로 켠다) */
     manageSingleIdx = null;
     applyManageSheetMode();
-    for (var i = 0; i < SHEET_IDS.length; i++) {
-      var el = els[SHEET_IDS[i]];
-      if (el) el.hidden = SHEET_IDS[i] !== name;
-    }
-    if (els.sheetScrim) els.sheetScrim.hidden = !name;
-    currentSheet = name || null;
-    document.documentElement.classList.toggle("pf39-open", !!name);
-    if (els.pfAsOf) els.pfAsOf.setAttribute("aria-expanded", name === "pfInfoSheet" ? "true" : "false");
     /* v44-29: '직접 검색해서 추가' 시트를 열 때 입력칸 자동 포커스(키보드 팝업) 제거 — 사용자가 종목명 칸을 직접 터치할 때만 키보드를 띄운다 */
     if (name === "searchSheet") { resetSearchForm(); }
+    applySheetVisibility(name || null);
+
+    /* v44-53: 뒤로가기 스택 — 시트를 열면 히스토리 한 칸, 하위 시트(검색·CSV·캡처)는 한 칸 더 쌓아
+       뒤로가기 시 바로 이전 시트(자산 추가)로 돌아가고, 닫으면 쌓은 만큼 되돌린다 */
+    if (window.RLBackStack) {
+      if (!name) {
+        for (var a = pfSheetStack.length - 1; a >= 0; a--) window.RLBackStack.close(pfSheetStack[a].id);
+        pfSheetStack.length = 0;
+      } else {
+        var idx = -1;
+        for (var b = pfSheetStack.length - 1; b >= 0; b--) if (pfSheetStack[b].name === name) { idx = b; break; }
+        if (idx >= 0) {
+          for (var c = pfSheetStack.length - 1; c > idx; c--) window.RLBackStack.close(pfSheetStack[c].id);
+          pfSheetStack.length = idx + 1;
+        } else {
+          var lid = "pfSheet:" + name + ":" + (++sheetLayerSeq);
+          pfSheetStack.push({ id: lid, name: name });
+          window.RLBackStack.push(lid, (function (lidCopy) { return function () { pfSheetHistoryBack(lidCopy); }; })(lid));
+        }
+      }
+    }
   }
   function closeSheets() { openSheet(null); }
   function toast(msg) {
@@ -6906,9 +6982,15 @@
     pfpEls.msg.textContent = "";
     if (pfpEls.del) pfpEls.del.hidden = !(mode === "edit" && PFP.list().length > 1);
     pfpEls.scrim.hidden = false; pfpEls.sheet.hidden = false;
+    /* v44-53: 뒤로가기 = 포트폴리오 추가·이름 수정 시트만 닫기 (페이지 이탈 X) */
+    if (window.RLBackStack) window.RLBackStack.push("pfpSheet", function () { pfpCloseSheet(); });
     setTimeout(function () { try { pfpEls.name.focus(); } catch (e) {} }, 40);
   }
-  function pfpCloseSheet() { if (!pfpEls.sheet) return; pfpEls.sheet.hidden = true; pfpEls.scrim.hidden = true; }
+  function pfpCloseSheet() {
+    if (!pfpEls.sheet || pfpEls.sheet.hidden) return;
+    pfpEls.sheet.hidden = true; pfpEls.scrim.hidden = true;
+    if (window.RLBackStack) window.RLBackStack.close("pfpSheet");
+  }
   function pfpBind() {
     if (!PFP || !pfpEls.bar) return;
     pfpEls.chips.addEventListener("click", function (ev) {
@@ -6957,6 +7039,13 @@
     state = saved || defaultState();
     /* v44-34: 세후·세전 보기 기준 복원 (월별 배당과 공유 키 rl_tax_mode_v1 · 기본 세후) */
     pfView.taxMode = resolveTaxMode();
+    /* v44-53: [원 | $] 표시 통화 복원 + 버튼 상태 초기화 (rl_cur_mode_v1) */
+    pfView.curMode = resolveCurMode();
+    try { syncCurModeUI(); } catch (e) {}
+    /* v44-53: [현재가 | 평가액 | 배당] 값 기준 복원 + 버튼 상태 초기화 (rl_val_mode_v1) */
+    pfView.valMode = resolveValMode();
+    try { syncValModeButtons(); } catch (e) {}
+    if (pfView.valMode === "value" || pfView.valMode === "div") wcState.mode = pfView.valMode;
     /* v44-15: 월별 배당에서 공유한 계좌·별칭 필터([전체 보기]로 초기화된 값 포함)를 복원 */
     applySharedFilterFromStorage();
     // v33: 저장값이 없거나 기본 예시(autoSeed)·샘플 체험이면 사용자가 실제로 수정하기 전까지 저장하지 않음
@@ -6993,8 +7082,11 @@
     bindStaticEvents();
     bindV39();
     pfpBind(); /* v44-51: 멀티 포트폴리오 칩 바 */
-    /* v44-16: 같은 세션에서 샘플 체험 중이면 자산 탭 상단에 안내 배너 + [체험 끝내기] */
-    if (els.pfDemoEndBtn) els.pfDemoEndBtn.addEventListener("click", endDemoFromPortfolio);
+    /* v44-53: 샘플 체험 공용 배너(demo-session.js)의 [체험 끝내기] → 이 화면에서 바로 반영 */
+    window.addEventListener("rl-demo-cleared", function (ev) {
+      try { if (ev && ev.cancelable) ev.preventDefault(); } catch (e) {}
+      endDemoFromPortfolio();
+    });
     syncDemoBanner();
     syncFxInput();
     updateFxLabel(false);
@@ -7164,12 +7256,14 @@
     for (var j = 0; j < demo.length; j++) if (!have[demo[j].id]) out.push(demo[j]);
     return out;
   }
-  /* v41-1: 예시 체험 끝내기 (저장값은 건드리지 않음 · 화면만 실제 기록으로 되돌림) */
+  /* v41-1: 예시 체험 끝내기 (저장값은 건드리지 않음 · 화면만 실제 기록으로 되돌림)
+     v44-53: 체험을 시작할 때 쌓아 둔 히스토리 한 칸도 함께 되돌린다 (뒤로가기로 끝난 경우는 이미 되돌아간 상태라 no-op) */
   function endLedgerDemo(skipRender) {
     if (!ledgerDemoPreview) return false;
     ledgerDemoPreview = false;
     ledgerPendingDel = "";
     if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
+    if (window.RLBackStack) window.RLBackStack.close("lgDemo");
     if (!skipRender) renderLedger();
     return true;
   }
@@ -7326,10 +7420,8 @@
     /* ---- 목록 · 빈 상태 · 예시 데이터 바 ---- */
     renderLedgerList();
     els.lgEmpty.hidden = view.length > 0;
-    var demoCount = 0;
-    for (var di = 0; di < view.length; di++) if (view[di].demo) demoCount++;
-    els.lgDemoBar.hidden = demoCount === 0;
-    if (demoCount > 0) els.lgDemoMsg.textContent = "지금은 예시 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요";
+    /* v44-53: 예시 데이터 체험 중 상단 1줄 배너 (탭 바로 아래 sticky) */
+    if (els.lgDemoBanner) els.lgDemoBanner.hidden = !ledgerDemoPreview;
     els.lgListSub.textContent = view.length ? view.length + "건 · 최신순" : "최신순";
 
     syncLedgerLayout(); // 먼저 보이게 한 뒤 그래프를 그려야 숨김 탭에서 폭 0으로 건너뛰지 않음
@@ -7349,7 +7441,7 @@
   /* v42-1: 배당 기록 ↔ 내 포트폴리오 · 월별 배당 · 하단 탭 · 해시/뒤로가기 등 어떤 경로로 오가든
      열린 입력 폼(첫 배당 기록하기 · 기록 추가)과 임시 입력값 · 예시 체험 · 수정/삭제 대기 상태를 기본(빈) 상태로 되돌린다 */
   function resetLedgerUIState() {
-    ledgerDemoPreview = false;
+    if (ledgerDemoPreview) endLedgerDemo(true);
     ledgerPendingDel = "";
     if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
     ledgerEditingId = null;
@@ -7357,11 +7449,28 @@
     if (els.lgFormWrap) els.lgFormWrap.open = false;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
     syncLedgerLayout();
+    /* v44-53: 기록 입력 폼 레이어가 열려 있었다면 함께 되돌린다 */
+    syncLedgerFormLayer();
+  }
+  /* v44-53: 배당 기록 입력·수정 폼(펼침)도 뒤로가기로 접는다 — 페이지를 벗어나지 않는다 */
+  function onLedgerFormBack() {
+    resetLedgerForm();
+    if (els.lgFormWrap) els.lgFormWrap.open = false;
+    if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    syncLedgerLayout();
+    renderLedgerList();
+    if (els.panelLedger && !els.panelLedger.hidden) renderLedger();
+  }
+  function syncLedgerFormLayer() {
+    if (!window.RLBackStack || !els.lgFormWrap) return;
+    if (els.lgFormWrap.open) window.RLBackStack.push("lgForm", onLedgerFormBack);
+    else window.RLBackStack.close("lgForm");
   }
   function openLedgerAdd() {
     if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = true;
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
     if (els.lgFormWrap) els.lgFormWrap.open = true;
+    syncLedgerFormLayer();
     try { els.lgDate.focus(); } catch (e) {}
     try { (els.ledgerAddCard || els.lgFormWrap).scrollIntoView({ block: "nearest" }); } catch (e) {}
   }
@@ -7572,12 +7681,15 @@
       savedMsg = "저장했어요.";
     }
     /* v41-1: 실제 기록을 저장하면 예시 체험 모드는 자동 해제 */
-    if (ledgerDemoPreview) { ledgerDemoPreview = false; ledgerPendingDel = ""; }
+    var wasDemoPreview = ledgerDemoPreview;
     ledgerEntries = L.saveLog(ledgerEntries);
     resetLedgerForm();
     /* v41: 저장 후에는 입력 폼을 접고 누적 금액·월별 그래프를 맨 위에 보여 준다 */
     if (els.lgFormWrap) els.lgFormWrap.open = false;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    /* v44-53: 위에서부터 차례로 — 폼 레이어 먼저 닫고, 예시 체험이었으면 그 레이어도 닫는다 */
+    syncLedgerFormLayer();
+    if (wasDemoPreview) endLedgerDemo(true);
     renderLedger();
     toast(savedMsg);
   }
@@ -7589,6 +7701,7 @@
     ledgerPendingDel = "";
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
     if (els.lgFormWrap) els.lgFormWrap.open = true;
+    syncLedgerFormLayer();
     els.lgDate.value = e.date;
     els.lgAmount.value = String(e.amount);
     els.lgSymbol.value = e.symbol || "";
@@ -7627,7 +7740,7 @@
       }
       ledgerEntries = ledgerEntries.filter(function (e) { return e.id !== id; });
       ledgerEntries = L.saveLog(ledgerEntries);
-      if (ledgerDemoPreview) ledgerDemoPreview = false;
+      if (ledgerDemoPreview) endLedgerDemo(true);
       ledgerPendingDel = "";
       if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
       if (ledgerEditingId === id) resetLedgerForm();
@@ -7637,12 +7750,18 @@
 
   /* ---------- 예시 데이터 (v41-1: 저장하지 않는 메모리 전용 체험) ---------- */
   function onLedgerDemo() {
+    if (ledgerDemoPreview) return;
     ledgerDemoPreview = true;
     ledgerPendingDel = "";
     resetLedgerForm();
     if (els.lgFormWrap) els.lgFormWrap.open = false;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
     renderLedger();
+    /* v44-53: 뒤로가기 = 예시 체험 종료 (페이지 이탈 X · portfolio.html#ledger 유지) */
+    if (window.RLBackStack) window.RLBackStack.push("lgDemo", onLedgerDemoBack);
+  }
+  function onLedgerDemoBack() {
+    endLedgerDemo();
   }
   function onLedgerDemoClear() {
     endLedgerDemo();
@@ -7708,7 +7827,7 @@
     var raw = Array.isArray(p) ? p : (p && Array.isArray(p.entries) ? p.entries : null);
     if (!raw) { els.lgBackupMsg.textContent = "JSON 형식이 아니에요. ‘JSON 내보내기’로 저장한 파일을 골라 주세요."; return 0; }
     var clean = L.normalizeLog(raw);
-    ledgerDemoPreview = false;
+    if (ledgerDemoPreview) endLedgerDemo(true);
     var have = {};
     for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
     var added = 0, skipped = 0;
@@ -7728,7 +7847,7 @@
   }
   function mergeLedgerFromBackup(rawList) {
     var clean = L.normalizeLog(rawList);
-    ledgerDemoPreview = false;
+    if (ledgerDemoPreview) endLedgerDemo(true);
     var have = {};
     for (var i = 0; i < ledgerEntries.length; i++) have[ledgerEntries[i].id] = true;
     var added = 0;
@@ -7766,14 +7885,15 @@
     if (els.tabLedger) els.tabLedger.setAttribute("aria-selected", isLedger ? "true" : "false");
     if (els.panelHoldings) els.panelHoldings.hidden = isLedger;
     if (els.panelLedger) els.panelLedger.hidden = !isLedger;
+    /* v44-53: 주소(?tab=ledger)를 먼저 바꿔 둔다 — 닫히는 시트·폼 레이어의 히스토리 되돌림이 이 주소를 유지하도록 */
+    if (opts && opts.updateUrl) {
+      try { history.replaceState(null, "", location.pathname + (isLedger ? "?tab=ledger" : "")); } catch (e) {}
+    }
     /* v42-1: 배당 기록 · 내 포트폴리오 어느 쪽으로 옮겨도(내부 세그먼트 탭 · 하단 5탭 · 서브탭 · 해시 · 뒤로가기)
        열린 입력 폼과 임시 입력값 · 예시 체험 · 수정 상태를 기본(빈) 상태로 일괄 초기화 */
     resetLedgerUIState();
     /* v43: 탭을 벗어나면 열린 자산 시트(검색·CSV·캡처 OCR 미리보기/파일)도 깨끗이 초기화 */
     if (currentSheet) closeSheets();
-    if (opts && opts.updateUrl) {
-      try { history.replaceState(null, "", location.pathname + (isLedger ? "?tab=ledger" : "")); } catch (e) {}
-    }
     if (isLedger) {
       renderLedger();
       /* v42-1: #ledger 앵커로 들어왔을 때(홈 바로가기 '배당 기록' 등) 배당 기록 섹션으로 스크롤 */
@@ -7854,13 +7974,14 @@
       if (els.lgFormWrap) els.lgFormWrap.open = false;
       syncLedgerLayout();
       renderLedgerList();
+      syncLedgerFormLayer();
     });
     if (els.lgList) els.lgList.addEventListener("click", onLedgerListClick);
     if (els.lgDemoBtn) els.lgDemoBtn.addEventListener("click", onLedgerDemo);
     if (els.lgDemoBtnZero) els.lgDemoBtnZero.addEventListener("click", onLedgerDemo);
     if (els.lgFirstBtn) els.lgFirstBtn.addEventListener("click", openLedgerAdd);
-    if (els.lgFormWrap) els.lgFormWrap.addEventListener("toggle", syncLedgerLayout);
-    if (els.lgDemoClearBtn) els.lgDemoClearBtn.addEventListener("click", onLedgerDemoClear);
+    if (els.lgFormWrap) els.lgFormWrap.addEventListener("toggle", function () { syncLedgerLayout(); syncLedgerFormLayer(); });
+    if (els.lgDemoEndBtn) els.lgDemoEndBtn.addEventListener("click", onLedgerDemoClear);
     if (els.lgCsvBtn) els.lgCsvBtn.addEventListener("click", exportLedgerCsv);
     if (els.lgJsonBtn) els.lgJsonBtn.addEventListener("click", exportLedgerJson);
     if (els.lgImportBtn && els.lgImportFile) {
@@ -7885,7 +8006,7 @@
     });
     window.addEventListener("pagehide", function () { ledgerDemoPreview = false; if (ocrState.busy) resetCaptureSheet(); terminateOcrWorker(); });
     window.addEventListener("pageshow", function (ev) {
-      if (ev && ev.persisted) { ledgerDemoPreview = false; setTabFromUrl(); }
+      if (ev && ev.persisted) { ledgerDemoPreview = false; if (window.RLBackStack) window.RLBackStack.reset(); setTabFromUrl(); }
     });
     document.addEventListener("rl-hide-change", function () {
       if (els.panelLedger && !els.panelLedger.hidden) drawLedgerChart(ledgerModel().sum.byMonth, ledgerModel().sum.month);
@@ -7956,7 +8077,8 @@
     /* v44-16: 샘플 체험 검증용 */
     getDivCal: function () { return { state: divCal.state, asOf: divCal.asOf, count: (divCal.data && divCal.data.items) ? Object.keys(divCal.data.items).length : 0 }; },
     isDemoSession: function () { return isDemoSessionActive(); },
-    isDemoBannerVisible: function () { return !!(els.pfDemoBanner && !els.pfDemoBanner.hidden); },
+    isDemoBannerVisible: function () { var b = document.getElementById("rlDemoBanner"); return !!(b && !b.hidden); },
+    getBackStack: function () { return (window.RLBackStack && window.RLBackStack.debug) ? window.RLBackStack.debug() : null; },
     endDemo: endDemoFromPortfolio
   };
 
@@ -7971,8 +8093,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-52" defer></script>
-<script src="./nav-drawer.js?v=44-52" defer></script>
+<script src="./pwa-banner.js?v=44-53" defer></script>
+<script src="./nav-drawer.js?v=44-53" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

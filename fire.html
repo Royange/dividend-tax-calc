@@ -809,7 +809,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
 </head>
 <body>
 <div class="wrap">
@@ -893,11 +893,11 @@
   <section class="card" id="resultCard" aria-label="은퇴 가능 시점과 필요 자산">
     <h2 class="card-title">
       <span>은퇴 가능 시점 · 필요 자산</span>
-      <span class="type-pill" id="resultPill">실질수익률 6.0%</span>
+      <span class="type-pill" id="resultPill">연 기대수익률 6.0%</span>
     </h2>
 
     <div class="hero-main" id="fireHero">
-      <div class="hero-label" id="heroLabel">은퇴 가능 시점 (예상 연 실질수익률 6.0% 기준)</div>
+      <div class="hero-label" id="heroLabel">은퇴 가능 시점 (연 기대수익률 6.0% 기준)</div>
       <div class="hero-timing" id="retireTiming">—</div>
       <div class="hero-timing-sub" id="retireTimingSub" hidden></div>
       <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong><span class="tax-badge" id="taxBadge">배당세 반영</span></div>
@@ -1075,6 +1075,7 @@
       <canvas id="fireChart" role="img" aria-label="현재 나이부터 90세까지 보수·기본·낙관 자산 추이 곡선과 목표 FIRE 자산 수평선, 은퇴 시점 수직 마커를 보여 주는 차트"></canvas>
       <div class="tooltip" id="chartTooltip" hidden></div>
     </div>
+    <p class="hint chart-rate-warn" id="chartRateWarn" hidden style="color:var(--warn,#9c5a0c);font-weight:700;"></p>
     <p class="hint" id="chartNote"></p>
   </section>
 
@@ -1207,14 +1208,14 @@
 
     <div class="field">
       <div class="field-top">
-        <label for="retInput">예상 연 실질수익률</label>
+        <label for="retInput">연 기대수익률</label>
         <span class="field-val" id="retLabel">6.0%</span>
       </div>
       <div class="input-row">
         <input id="retInput" type="number" min="0.5" max="15" step="0.1" value="6" inputmode="decimal" />
         <span class="unit">%</span>
       </div>
-      <input id="retRange" type="range" min="0.5" max="15" step="0.1" value="6" aria-label="예상 연 실질수익률 슬라이더" />
+      <input id="retRange" type="range" min="0.5" max="15" step="0.1" value="6" aria-label="연 기대수익률 슬라이더" />
       <div class="chip-row" id="retChips">
         <button type="button" class="chip" data-val="4">보수 4%</button>
         <button type="button" class="chip" data-val="6">기본 6%</button>
@@ -1222,7 +1223,7 @@
       </div>
       <details class="info-tip">
         <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
-        <p class="hint">물가 상승을 뺀 <strong>실질수익률</strong> 기준이에요. 보수 4% · 기본 6% · 낙관 8%로 비교합니다.</p>
+        <p class="hint">물가 상승을 뺀 <strong>배당 포함 총수익률</strong>이에요. 보수 4% · 기본 6% · 낙관 8%로 비교합니다.</p>
       </details>
     </div>
 
@@ -1255,16 +1256,16 @@
         <label for="swrInput" id="swrFieldLabel">배당수익률</label>
         <span class="field-val" id="swrLabel">4.00%</span>
       </div>
-      <p class="hint" id="rateModeLine" style="margin:0 0 6px;">원금을 유지하고 매년 배당으로 생활비를 충당할 때 필요한 자산 = 연 생활비 ÷ 배당수익률 (예: 4% → ×25배, 세전 기준)이에요. 안전 인출률 기준은 매년 자산에서 꺼내 쓸 비율(연 생활비 ÷ 안전인출률)이에요.</p>
+      <p class="hint" id="rateModeLine" style="margin:0 0 6px;">기대수익률 ≥ 배당률일 때 원금이 유지돼요. 이때 필요한 자산 = 연 생활비 ÷ 배당수익률 (예: 4% → ×25배, 세전 기준)이에요. 안전 인출률 기준은 매년 자산에서 꺼내 쓸 비율(연 생활비 ÷ 안전인출률)이에요.</p>
       <div class="seg" id="rateModeSeg" role="group" aria-label="인출률 기준">
         <button type="button" data-mode="swr">안전 인출률 기준</button>
         <button type="button" data-mode="yield" class="active">배당수익률 기준</button>
       </div>
       <div class="input-row" style="margin-top:8px;">
-        <input id="swrInput" type="number" min="2" max="8" step="0.1" value="4" inputmode="decimal" />
+        <input id="swrInput" type="number" min="2" max="15" step="0.1" value="4" inputmode="decimal" />
         <span class="unit">%</span>
       </div>
-      <input id="swrRange" type="range" min="2" max="8" step="0.1" value="4" aria-label="배당수익률 슬라이더" />
+      <input id="swrRange" type="range" min="2" max="15" step="0.1" value="4" aria-label="배당수익률 슬라이더" />
       <div class="chip-row" id="swrChips">
         <button type="button" class="chip" data-val="3">3.00%</button>
         <button type="button" class="chip" data-val="4">4.00%</button>
@@ -1272,7 +1273,7 @@
       </div>
       <details class="info-tip">
         <summary><span class="info-ico" aria-hidden="true">ⓘ</span><span class="info-open">설명 보기</span><span class="info-close">설명 접기</span></summary>
-        <p class="hint" id="swrHint"><strong>배당수익률</strong> 기준으로 은퇴를 시뮬레이션해요. 원금을 유지하고 매년 배당으로 생활비를 충당한다고 볼 때, 필요한 배당 자산을 계산합니다.</p>
+        <p class="hint" id="swrHint"><strong>배당수익률</strong> 기준으로 은퇴를 시뮬레이션해요. 기대수익률 ≥ 배당률일 때 원금이 유지돼요. 이때 필요한 배당 자산을 계산합니다.</p>
       </details>
     </div>
 
@@ -1438,7 +1439,7 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-52"></script>
+<script src="./rl-portfolio.js?v=44-53"></script>
 <script src="./demo-session.js?v=44"></script>
 <script>
 (function () {
@@ -1521,7 +1522,7 @@
       v = Number(o.monthly); if (isFinite(v) && v >= 0 && v <= 2000) target.monthly = v;
       v = Number(o.retPct); if (isFinite(v) && v >= 0.5 && v <= 15) target.retPct = v;
       v = Number(o.living); if (isFinite(v) && v >= 0 && v <= 2000) target.living = v;
-      v = Number(o.swrPct); if (isFinite(v) && v >= 2 && v <= 8) target.swrPct = v;
+      v = Number(o.swrPct); if (isFinite(v) && v >= 2 && v <= 15) target.swrPct = v; /* v44-53: 상한 8 → 15 (고배당 포트폴리오) */
       // v21: 기본값이 '배당수익률 기준'으로 바뀌었으므로, 사용자가 직접 고른 경우(rateModeChosen)만 저장값을 복원
       if ((o.rateMode === "swr" || o.rateMode === "yield") && o.rateModeChosen === true) target.rateMode = o.rateMode;
       if (o.taxMode === "on" || o.taxMode === "off") target.taxMode = o.taxMode;
@@ -1653,13 +1654,13 @@
       changed = true;
     }
     // v21: 포트폴리오 평균 배당수익률(세전 연 배당 ÷ 평가액)을 '배당수익률' 칸에 자동 반영
-    //      배당수익률 입력 범위(2.0~8.0%)에 맞춰 보정하고, 인출률 기준은 '배당수익률 기준'으로 맞춘다.
+    // v44-53: 배당수익률 입력 범위(2.0~15.0%)에 맞춰 보정하고, 인출률 기준은 '배당수익률 기준'으로 맞춘다.
     pfLoaded.yieldRaw = null; pfLoaded.yieldClamped = null;
     if (p.totalValue > 0 && p.totalBefore > 0) {
       var rawYieldPct = (p.totalBefore / p.totalValue) * 100;
       if (isFinite(rawYieldPct)) {
         var roundedYield = round(rawYieldPct, 2);
-        var clampedYield = clamp(roundedYield, 2, 8);
+        var clampedYield = clamp(roundedYield, 2, 15);
         state.swrPct = clampedYield;
         state.rateMode = "yield";
         pfLoaded.yieldRaw = roundedYield;
@@ -2075,6 +2076,7 @@
   var ddayOpts = $("ddayOpts"), ddayVal10 = $("ddayVal10"), ddayVal30 = $("ddayVal30"), ddayNote = $("ddayNote");
   var lastDday = null;
   var chartBadge = $("chartBadge"), chartNote = $("chartNote"), chartWrap = $("chartWrap"), canvas = $("fireChart"), chartTooltip = $("chartTooltip");
+  var chartRateWarnEl = $("chartRateWarn");
 
   /* ---------- 입력 동기화 ---------- */
   function syncNumber(el, val) {
@@ -2140,7 +2142,7 @@
   bindNumberRange(monthlyInput, monthlyRange, "monthly", 0, 2000, false);
   bindNumberRange(retInput, retRange, "retPct", 0.5, 15, false);
   bindNumberRange(livingInput, livingRange, "living", 0, 2000, false);
-  bindNumberRange(swrInput, swrRange, "swrPct", 2, 8, false);
+  bindNumberRange(swrInput, swrRange, "swrPct", 2, 15, false); /* v44-53: 상한 15 */
   bindNumberRange(finIncomeInput, finIncomeRange, "finIncome", 0, 50000, false);
   bindNumberRange(spouseInput, null, "spouseIncome", 0, 50000, false);
   bindNumberRange(propertyInput, propertyRange, "propertyBase", 0, 300000, false);
@@ -2252,7 +2254,7 @@
       ddayPrefix.hidden = true;
       ddayNum.classList.add("warn");
       ddayNum.textContent = "90세까지 도달 어려움";
-      ddaySub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 실질수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요.";
+      ddaySub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 기대수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요.";
       fillDdayOptUnreach(ddayVal10, m10, d10);
       fillDdayOptUnreach(ddayVal30, m30, d30);
       ddayNote.textContent = "월 +10·+30만 원은 지금 조건에서 월 저축만 늘려 같은 시뮬레이션으로 다시 계산한 값이에요.";
@@ -2314,15 +2316,15 @@
     var isYield = st.rateMode === "yield";
     swrFieldLabel.textContent = isYield ? "배당수익률" : "안전 인출률";
     swrHint.innerHTML = isYield
-      ? "<strong>배당수익률</strong> 기준으로 은퇴를 시뮬레이션해요. 원금을 유지하고 매년 배당으로 생활비를 충당한다고 볼 때, 필요한 배당 자산을 계산합니다."
+      ? "<strong>배당수익률</strong> 기준으로 은퇴를 시뮬레이션해요. 기대수익률 ≥ 배당률일 때 원금이 유지돼요. 이때 필요한 배당 자산을 계산합니다."
       : "<strong>안전 인출률</strong>은 은퇴 자산에서 매년 꺼내 쓰는 비율이에요. 기본 4.0%는 30년 이상 자산을 유지하는 전통적인 기준이고, 낮출수록 필요한 자산은 늘지만 안전해져요.";
     if (rateModeLine) {
       rateModeLine.textContent = isYield
-        ? "원금을 유지하고 매년 배당으로 생활비를 충당할 때 필요한 자산 = 연 생활비 ÷ 배당수익률 (예: 4% → ×25배, 세전 기준)이에요."
+        ? "기대수익률 ≥ 배당률일 때 원금이 유지돼요. 이때 필요한 자산 = 연 생활비 ÷ 배당수익률 (예: 4% → ×25배, 세전 기준)이에요."
         : "매년 자산에서 꺼내 쓸 비율이에요. 연 생활비 ÷ 안전인출률 = 필요 자산 (예: 4% → ×25배)이에요.";
     }
     modePill.textContent = isYield ? "배당수익률 기준" : "안전 인출률 기준";
-    resultPill.textContent = "실질수익률 " + fmtPct(st.retPct, 1);
+    resultPill.textContent = "연 기대수익률 " + fmtPct(st.retPct, 1);
 
     var taxOn = st.taxMode !== "off";
     taxModeLabel.textContent = taxOn ? "반영 · 15.4% + 종합과세" : "미반영 (비교용)";
@@ -2369,7 +2371,7 @@
     // ---- ② 결과 ----
     var reached = mainProj.retireMonth >= 0;
     fireHero.classList.toggle("done", mainProj.retireMonth === 0);
-    heroLabel.textContent = "은퇴 가능 시점 (예상 연 실질수익률 " + fmtPct(st.retPct, 1) + " 기준)";
+    heroLabel.textContent = "은퇴 가능 시점 (연 기대수익률 " + fmtPct(st.retPct, 1) + " 기준)";
     /* v44-42: 위 `17년 2개월 뒤` 큰 딥그린 한 줄 + 아래 `55세 2개월 · 2044년 2월경` 서브 한 줄 */
     retireTimingSub.hidden = true;
     retireTimingSub.textContent = "";
@@ -2406,7 +2408,7 @@
     }
     // heroSub: 희망 나이 비교
     if (!reached) {
-      heroSub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 실질수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요. 저축·수익률·생활비를 조정해 보세요.";
+      heroSub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 기대수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요. 저축·수익률·생활비를 조정해 보세요.";
     } else if (mainProj.retireMonth === 0) {
       heroSub.textContent = "투자 자산 " + fmtMan(st.assets) + "만으로 이미 필요 자산을 채웠어요. " + fireSub;
     } else {
@@ -2559,7 +2561,7 @@
     steps += "</p>";
     steps += "<p><strong>" + (stepNo++) + ". 은퇴 가능 시점</strong><br>" +
       (reached
-        ? ("현재 " + fmtMan(st.assets) + " + 월 " + fmtMan(st.monthly) + " × 실질수익률 " + fmtPct(st.retPct, 1) + " 월복리 → " + fmtMonthsPeriod(mainProj.retireMonth) + " 뒤 (" + fmtAge(mainProj.retireAge) + ") 도달")
+        ? ("현재 " + fmtMan(st.assets) + " + 월 " + fmtMan(st.monthly) + " × 기대수익률 " + fmtPct(st.retPct, 1) + " 월복리 → " + fmtMonthsPeriod(mainProj.retireMonth) + " 뒤 (" + fmtAge(mainProj.retireAge) + ") 도달")
         : "90세까지 필요 자산에 도달하지 않아요") + "</p>";
     if (res.targetMonthlyNeed !== null) {
       steps += "<p><strong>" + (stepNo++) + ". 희망 은퇴 나이(" + res.targetAge + "세)까지 필요 월 저축</strong><br>월 <strong>" + fmtMan(res.targetMonthlyNeed / 10000) + "</strong> (현재 월 저축 " + fmtMan(st.monthly) + ")</p>";
@@ -2662,6 +2664,14 @@
 
     // ---- 차트 ----
     chartBadge.textContent = SCENARIO_RATES.map(function (v) { return v + "%"; }).join(" · ");
+    /* v44-53: 기대수익률 < 배당률이면 은퇴 후 평가액이 줄어든다는 1줄 안내 (아니면 숨김) */
+    if (chartRateWarnEl) {
+      var lowRet = Number(st.retPct) < Number(st.swrPct);
+      chartRateWarnEl.hidden = !lowRet;
+      chartRateWarnEl.textContent = lowRet
+        ? ("※ 기대수익률(" + fmtPct(Number(st.retPct), 0) + ")이 배당률(" + fmtPct(Number(st.swrPct), 0) + ")보다 낮아 은퇴 후 평가액이 줄어들어요.")
+        : "";
+    }
     chartNote.textContent = (taxOn
       ? "은퇴 후에는 매달 (세전 필요 배당 − 65세 이후 국민연금)만큼 인출해 배당소득세·건보료를 내고 생활비로 쓴다고 가정했어요. "
       : "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. ") + "세로축은 자산 차이를 한눈에 보려고 로그 눈금으로 표시했어요.";
@@ -2847,7 +2857,8 @@
 
     // 목표 FIRE 수평선
     var yTarget = yOfWon(fireTarget);
-    if (yTarget >= top - 0.5 && yTarget <= bottom + 0.5) {
+    var hasTargetLine = (yTarget >= top - 0.5 && yTarget <= bottom + 0.5);
+    if (hasTargetLine) {
       ctx.save();
       ctx.strokeStyle = warn;
       ctx.lineWidth = 1.5;
@@ -2857,14 +2868,10 @@
       ctx.lineTo(right, yTarget);
       ctx.stroke();
       ctx.restore();
-      ctx.font = "700 10px " + font;
-      ctx.fillStyle = warn;
-      ctx.textAlign = "right";
-      ctx.textBaseline = "bottom";
-      ctx.fillText("목표 " + fmtAxis(fireTarget / 10000), right - 2, Math.max(top + 10, yTarget - 4));
     }
 
-    // 은퇴 시점 수직 마커
+    // 은퇴 시점 수직 마커 (점선만 — 라벨 pill 은 곡선 위 최상단에 마지막으로 그린다)
+    var retireMark = null;
     if (res.mainProj.retireMonth >= 0 && res.mainProj.retireAge != null) {
       var mx = xOfAge(res.mainProj.retireAge);
       ctx.save();
@@ -2876,20 +2883,7 @@
       ctx.lineTo(mx, bottom);
       ctx.stroke();
       ctx.restore();
-      var label = "은퇴 " + fmtAge(res.mainProj.retireAge);
-      ctx.font = "700 10px " + font;
-      var tw = ctx.measureText(label).width + 12;
-      var bx = clamp(mx - tw / 2, left + 1, right - tw - 1);
-      ctx.fillStyle = isDark ? "#312924" : "#FFFFFF";
-      ctx.strokeStyle = isDark ? "#9c8b7d" : "#C3D0CA";
-      ctx.lineWidth = 1;
-      roundRect(ctx, bx, top + 1, tw, 17, 5);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = ink;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(label, bx + tw / 2, top + 9.5);
+      retireMark = { mx: mx, label: "은퇴 " + fmtAge(res.mainProj.retireAge) };
     }
 
     // 시리즈 3선
@@ -2931,6 +2925,42 @@
           ctx.stroke();
         }
       }
+    }
+
+    /* v44-53: 라벨은 곡선·점선을 다 그린 뒤 최상단 레이어에 불투명 pill 로 —
+       은퇴 배지가 곡선과 겹쳐 글자가 깨지고, 목표 라벨이 점선·곡선에 가려지던 문제 수정 */
+    var cardBg = (css.getPropertyValue("--card") || "").trim() || (isDark ? "#1E1B18" : "#FFFFFF");
+    if (hasTargetLine) {
+      var tLabel = "목표 " + fmtAxis(fireTarget / 10000);
+      ctx.font = "700 10px " + font;
+      var tTw = ctx.measureText(tLabel).width;
+      var tPad = 5, tH = 16;
+      var tBx = right - tTw - tPad * 2 - 2;
+      var tBy = Math.max(top, yTarget - 6 - tH);   /* 점선 바로 위(y − 6) */
+      ctx.fillStyle = cardBg;
+      roundRect(ctx, tBx, tBy, tTw + tPad * 2, tH, 5);
+      ctx.fill();
+      ctx.fillStyle = warn;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(tLabel, tBx + tPad, tBy + tH / 2 + 0.5);
+    }
+    if (retireMark) {
+      var rLabel = retireMark.label;
+      ctx.font = "700 10px " + font;
+      var rTw = ctx.measureText(rLabel).width + 12;
+      var rBx = clamp(retireMark.mx - rTw / 2, left + 1, right - rTw - 1);
+      var rBy = top + 1;
+      ctx.fillStyle = isDark ? "#312924" : "#FFFFFF";
+      ctx.strokeStyle = isDark ? "#9c8b7d" : "#C3D0CA";
+      ctx.lineWidth = 1;
+      roundRect(ctx, rBx, rBy, rTw, 17, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(rLabel, rBx + rTw / 2, rBy + 8.5);
     }
 
     chartModel = {
@@ -3052,7 +3082,7 @@
   /* v43-3: 조건 1줄 요약 — 실제 state와 DEMO_STATE 모두 같은 포맷(하드코딩 없음) */
   function condSummaryText(st) {
     var d = sanitizeState(st);
-    return d.age + "세 → 은퇴 " + d.targetAge + "세 · 투자 자산 " + fmtMan(d.assets) + " · 월 저축 " + fmtMan(d.monthly) + " · 생활비 월 " + fmtMan(d.living) + " · " + (d.rateMode === "yield" ? "배당수익률 " : "안전 인출률 ") + fmtPct(d.swrPct, 2) + " · 실질수익률 " + fmtPct(d.retPct, 1);
+    return d.age + "세 → 은퇴 " + d.targetAge + "세 · 투자 자산 " + fmtMan(d.assets) + " · 월 저축 " + fmtMan(d.monthly) + " · 생활비 월 " + fmtMan(d.living) + " · " + (d.rateMode === "yield" ? "배당수익률 " : "안전 인출률 ") + fmtPct(d.swrPct, 2) + " · 기대수익률 " + fmtPct(d.retPct, 1);
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
   /* v43-3 → v44-45: 일반 상태 — 적용 조건 카드 하나 (포트폴리오 연동 / 플랜명 / 기본값 배지 + 연동 상태 칩) */
@@ -3283,37 +3313,28 @@
   /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
   /* v44-50: 플랜 시트를 열면 같은 URL 로 히스토리 한 칸을 쌓고, 뒤로가기는 시트만 닫고 이 화면에 머문다
    *   (예전에는 시트가 열린 채 뒤로가기가 이전 탭 — 계좌 배분→세금, 파이어→계좌 배분 — 으로 튕겼다) */
-  var scnHistPushed = false;
-  function pushScnSheetHistory() {
-    if (scnHistPushed) return;
-    try { history.pushState({ rlScnSheet: 1 }, ""); scnHistPushed = true; } catch (e) {}
-  }
-  function popScnSheetHistory() {
-    if (!scnHistPushed) return;
-    scnHistPushed = false;
-    try { history.back(); } catch (e) {}
-  }
+  /* v44-53: RLBackStack — 시트를 열면 히스토리 한 칸을 쌓고, 뒤로가기(popstate)로 시트만 닫는다 */
   function openSheetUI() {
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = false;
     if (sh) sh.hidden = false;
     document.documentElement.classList.add("scn-open");
     var body = $("scnSheetBody"); if (body) body.scrollTop = 0;
-    pushScnSheetHistory();
+    if (window.RLBackStack) window.RLBackStack.push("scnSheet", onScnSheetBack);
   }
   function hideSheetUI() {
+    /* v44-53: 시트를 닫을 때 입력칸 포커스를 풀어 모바일 키보드를 내린다 */
+    try { var ae0 = document.activeElement; if (ae0 && ae0 !== document.body && ae0.blur) ae0.blur(); } catch (e0) {}
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = true;
     if (sh) sh.hidden = true;
     document.documentElement.classList.remove("scn-open");
-    popScnSheetHistory();
+    if (window.RLBackStack) window.RLBackStack.close("scnSheet");
   }
-  /* v44-50: 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
-  window.addEventListener("popstate", function () {
-    if (!scnHistPushed) return;
-    scnHistPushed = false;
+  /* 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
+  function onScnSheetBack() {
     if (draftMode) cancelScenarioSheet(); else hideSheetUI();
-  });
+  }
   function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
   function openScenarioSheet(isNew) {
     if (isNew && scnStore.items.length >= SCENARIO_MAX) {
@@ -3336,7 +3357,7 @@
     setLinkPfMsg("");
     openSheetUI();
     render();
-    try { if (nm) nm.focus(); } catch (e) {}
+    /* v44-53: 플랜 이름 입력칸 자동 focus 제거 — 시트를 열자마자 모바일 키보드가 화면을 가리지 않게 */
   }
   function cancelScenarioSheet() {
     if (!draftMode) { hideSheetUI(); return; }
@@ -3403,10 +3424,12 @@
   var rlpChipEl = $("rlpPfChip"), rlpPfNameEl = $("rlpPfName"), rlpPfMenuEl = $("rlpPfMenu"), rlpPfScrimEl = $("rlpPfScrim"), rlpDirectEl = $("rlpDirectBtn");
   function rlpEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function rlpRenderChip() { if (rlpPfNameEl) rlpPfNameEl.textContent = RLP ? RLP.activeName() : "내 계좌"; }
-  function rlpCloseMenu() {
+  function rlpCloseMenu(after) {
     if (rlpPfMenuEl) rlpPfMenuEl.hidden = true;
     if (rlpPfScrimEl) rlpPfScrimEl.hidden = true;
     if (rlpChipEl) rlpChipEl.setAttribute("aria-expanded", "false");
+    /* v44-53: RLBackStack — 메뉴가 열려 있으면 뒤로가기로 메뉴만 닫는다 */
+    if (window.RLBackStack) window.RLBackStack.close("rlpPfMenu", (typeof after === "function") ? after : null);
   }
   function rlpOpenMenu() {
     if (!RLP || !rlpPfMenuEl || !rlpChipEl) return;
@@ -3424,6 +3447,7 @@
     rlpPfMenuEl.hidden = false;
     if (rlpPfScrimEl) rlpPfScrimEl.hidden = false;
     rlpChipEl.setAttribute("aria-expanded", "true");
+    if (window.RLBackStack) window.RLBackStack.push("rlpPfMenu", function () { rlpCloseMenu(); });
   }
   function bindRlpTop() {
     rlpRenderChip();
@@ -3435,11 +3459,15 @@
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-rlp-pf]") : null;
       if (!b) return;
       var id = b.getAttribute("data-rlp-pf");
-      rlpCloseMenu();
-      if (!RLP || RLP.getActiveId() === id) return;
-      RLP.setActive(id);
-      try { clearPfManual(); } catch (e) {}
-      try { location.reload(); } catch (e) {}
+      if (!RLP || RLP.getActiveId() === id) { rlpCloseMenu(); return; }
+      /* v44-53: 히스토리 되돌림이 끝난 뒤 계좌를 바꾸고 새로고침 (back 직후 경합 방지) */
+      var applyPicked = function () {
+        RLP.setActive(id);
+        try { clearPfManual(); } catch (e) {}
+        try { location.reload(); } catch (e) {}
+      };
+      if (window.RLBackStack) rlpCloseMenu(applyPicked);
+      else { rlpCloseMenu(); applyPicked(); }
     });
     if (rlpDirectEl) rlpDirectEl.addEventListener("click", function () {
       try { openScenarioSheet(true); } catch (e) {}
@@ -3533,8 +3561,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-52" defer></script>
-<script src="./nav-drawer.js?v=44-52" defer></script>
+<script src="./pwa-banner.js?v=44-53" defer></script>
+<script src="./nav-drawer.js?v=44-53" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

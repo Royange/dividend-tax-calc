@@ -737,7 +737,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
 </head>
 <body>
 <div class="wrap">
@@ -989,9 +989,6 @@
         </div>
       </div>
 
-      <p class="hint" id="alertMsg" style="margin-top:10px;"></p>
-      <p class="hint" id="taxBasisLine" style="margin-top:6px; line-height:1.6;"></p>
-
       <div class="gauge-list" aria-label="종합과세·건보료 문턱 게이지">
         <div class="gauge" id="gaugeFin">
           <div class="gauge-top">
@@ -1028,6 +1025,9 @@
 
       <details id="breakdownDetails" style="margin-top:12px; border-top:1px solid var(--line, #E1E7E4); padding-top:10px;">
         <summary style="cursor:pointer; font-size:13px; font-weight:700;">계산 과정 자세히 보기 ▾</summary>
+        <!-- v44-53: 막대그래프 아래 4단락 세법 설명은 계산 과정 안으로 접어 첫 화면을 초깔끔하게 -->
+        <p class="hint" id="alertMsg" style="margin-top:8px;"></p>
+        <p class="hint" id="taxBasisLine" style="margin-top:6px; line-height:1.6;"></p>
         <div class="detail-body" id="breakdownBody" style="margin-top:8px; font-size:12.5px; line-height:1.6;"></div>
       </details>
     </section>
@@ -1125,7 +1125,7 @@
   </div>
 </div>
 
-<script src="./rl-portfolio.js?v=44-52"></script>
+<script src="./rl-portfolio.js?v=44-53"></script>
 <script src="./demo-session.js?v=44"></script>
 <script>
 (function () {
@@ -2294,9 +2294,11 @@
     if (shareModalStatusEl) shareModalStatusEl.textContent = msg || "";
   }
   function closeShareModal() {
-    if (!shareModalEl) return;
+    if (!shareModalEl || shareModalEl.hidden) return;
     shareModalEl.hidden = true;
     try { document.documentElement.classList.remove("rl-share-open"); } catch (e) {}
+    /* v44-53: 뒤로가기로 닫았으면 RLBackStack 이 이미 레이어를 뺐으므로 no-op */
+    if (window.RLBackStack) window.RLBackStack.close("shareModal");
   }
   function openShareModal(dataUrl, ctx) {
     if (!shareModalEl || !shareModalImgEl) return;
@@ -2312,6 +2314,8 @@
     setShareStatus("");
     shareModalEl.hidden = false;
     try { document.documentElement.classList.add("rl-share-open"); } catch (e) {}
+    /* v44-53: 뒤로가기 = 모달만 닫기 (페이지 이탈 X) */
+    if (window.RLBackStack) window.RLBackStack.push("shareModal", function () { closeShareModal(); });
     var closeBtn = document.getElementById("shareModalClose");
     if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -3505,8 +3509,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-52" defer></script>
-<script src="./nav-drawer.js?v=44-52" defer></script>
+<script src="./pwa-banner.js?v=44-53" defer></script>
+<script src="./nav-drawer.js?v=44-53" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

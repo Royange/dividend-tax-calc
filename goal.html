@@ -687,7 +687,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
 </head>
 <body>
 <div class="wrap">
@@ -1044,7 +1044,7 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-52"></script>
+<script src="./rl-portfolio.js?v=44-53"></script>
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
@@ -2315,37 +2315,28 @@
   /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
   /* v44-50: 플랜 시트를 열면 같은 URL 로 히스토리 한 칸을 쌓고, 뒤로가기는 시트만 닫고 이 화면에 머문다
    *   (예전에는 시트가 열린 채 뒤로가기가 이전 탭 — 계좌 배분→세금, 파이어→계좌 배분 — 으로 튕겼다) */
-  var scnHistPushed = false;
-  function pushScnSheetHistory() {
-    if (scnHistPushed) return;
-    try { history.pushState({ rlScnSheet: 1 }, ""); scnHistPushed = true; } catch (e) {}
-  }
-  function popScnSheetHistory() {
-    if (!scnHistPushed) return;
-    scnHistPushed = false;
-    try { history.back(); } catch (e) {}
-  }
+  /* v44-53: RLBackStack — 시트를 열면 히스토리 한 칸을 쌓고, 뒤로가기(popstate)로 시트만 닫는다 */
   function openSheetUI() {
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = false;
     if (sh) sh.hidden = false;
     document.documentElement.classList.add("scn-open");
     var body = $("scnSheetBody"); if (body) body.scrollTop = 0;
-    pushScnSheetHistory();
+    if (window.RLBackStack) window.RLBackStack.push("scnSheet", onScnSheetBack);
   }
   function hideSheetUI() {
+    /* v44-53: 시트를 닫을 때 입력칸 포커스를 풀어 모바일 키보드를 내린다 */
+    try { var ae0 = document.activeElement; if (ae0 && ae0 !== document.body && ae0.blur) ae0.blur(); } catch (e0) {}
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = true;
     if (sh) sh.hidden = true;
     document.documentElement.classList.remove("scn-open");
-    popScnSheetHistory();
+    if (window.RLBackStack) window.RLBackStack.close("scnSheet");
   }
-  /* v44-50: 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
-  window.addEventListener("popstate", function () {
-    if (!scnHistPushed) return;
-    scnHistPushed = false;
+  /* 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
+  function onScnSheetBack() {
     if (draftMode) cancelScenarioSheet(); else hideSheetUI();
-  });
+  }
   function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
   function openScenarioSheet(isNew) {
     if (isNew && scnStore.items.length >= SCENARIO_MAX) {
@@ -2368,7 +2359,7 @@
     setLinkPfMsg("");
     openSheetUI();
     render();
-    try { if (nm) nm.focus(); } catch (e) {}
+    /* v44-53: 플랜 이름 입력칸 자동 focus 제거 — 시트를 열자마자 모바일 키보드가 화면을 가리지 않게 */
   }
   function cancelScenarioSheet() {
     if (!draftMode) { hideSheetUI(); return; }
@@ -2435,10 +2426,12 @@
   var rlpChipEl = $("rlpPfChip"), rlpPfNameEl = $("rlpPfName"), rlpPfMenuEl = $("rlpPfMenu"), rlpPfScrimEl = $("rlpPfScrim"), rlpDirectEl = $("rlpDirectBtn");
   function rlpEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function rlpRenderChip() { if (rlpPfNameEl) rlpPfNameEl.textContent = RLP ? RLP.activeName() : "내 계좌"; }
-  function rlpCloseMenu() {
+  function rlpCloseMenu(after) {
     if (rlpPfMenuEl) rlpPfMenuEl.hidden = true;
     if (rlpPfScrimEl) rlpPfScrimEl.hidden = true;
     if (rlpChipEl) rlpChipEl.setAttribute("aria-expanded", "false");
+    /* v44-53: RLBackStack — 메뉴가 열려 있으면 뒤로가기로 메뉴만 닫는다 */
+    if (window.RLBackStack) window.RLBackStack.close("rlpPfMenu", (typeof after === "function") ? after : null);
   }
   function rlpOpenMenu() {
     if (!RLP || !rlpPfMenuEl || !rlpChipEl) return;
@@ -2456,6 +2449,7 @@
     rlpPfMenuEl.hidden = false;
     if (rlpPfScrimEl) rlpPfScrimEl.hidden = false;
     rlpChipEl.setAttribute("aria-expanded", "true");
+    if (window.RLBackStack) window.RLBackStack.push("rlpPfMenu", function () { rlpCloseMenu(); });
   }
   function bindRlpTop() {
     rlpRenderChip();
@@ -2467,11 +2461,15 @@
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-rlp-pf]") : null;
       if (!b) return;
       var id = b.getAttribute("data-rlp-pf");
-      rlpCloseMenu();
-      if (!RLP || RLP.getActiveId() === id) return;
-      RLP.setActive(id);
-      try { clearPfManual(); } catch (e) {}
-      try { location.reload(); } catch (e) {}
+      if (!RLP || RLP.getActiveId() === id) { rlpCloseMenu(); return; }
+      /* v44-53: 히스토리 되돌림이 끝난 뒤 계좌를 바꾸고 새로고침 (back 직후 경합 방지) */
+      var applyPicked = function () {
+        RLP.setActive(id);
+        try { clearPfManual(); } catch (e) {}
+        try { location.reload(); } catch (e) {}
+      };
+      if (window.RLBackStack) rlpCloseMenu(applyPicked);
+      else { rlpCloseMenu(); applyPicked(); }
     });
     if (rlpDirectEl) rlpDirectEl.addEventListener("click", function () {
       try { openScenarioSheet(true); } catch (e) {}
@@ -2563,8 +2561,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-52" defer></script>
-<script src="./nav-drawer.js?v=44-52" defer></script>
+<script src="./pwa-banner.js?v=44-53" defer></script>
+<script src="./nav-drawer.js?v=44-53" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

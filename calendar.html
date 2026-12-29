@@ -712,7 +712,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
 </head>
 <body>
 <div class="wrap cal39">
@@ -909,7 +909,7 @@
   </section>
 </div>
 
-<script src="./rl-portfolio.js?v=44-52"></script>
+<script src="./rl-portfolio.js?v=44-53"></script>
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
@@ -3897,6 +3897,8 @@
     if (btn) btn.setAttribute("aria-expanded", "true");
     var on = sheet.querySelector(".y18-opt.on");
     if (on) { try { on.focus(); } catch (e) {} }
+    /* v44-53: 뒤로가기 = 조회 기간 시트만 닫기 (페이지 이탈 X) */
+    if (window.RLBackStack) window.RLBackStack.push("yearSheet", function () { closeYearSheet(); });
   }
   function closeYearSheet() {
     var scrim = document.getElementById("yearSheetScrim");
@@ -3908,6 +3910,7 @@
     document.documentElement.classList.remove("cal39-open");
     var btn = document.getElementById("calYearBtn");
     if (btn) { btn.setAttribute("aria-expanded", "false"); try { btn.focus(); } catch (e) {} }
+    if (window.RLBackStack) window.RLBackStack.close("yearSheet");
   }
   function bindYearSheet() {
     var btn = document.getElementById("calYearBtn");
@@ -4146,8 +4149,8 @@
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-52" defer></script>
-<script src="./nav-drawer.js?v=44-52" defer></script>
+<script src="./pwa-banner.js?v=44-53" defer></script>
+<script src="./nav-drawer.js?v=44-53" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

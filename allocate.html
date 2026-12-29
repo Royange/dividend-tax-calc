@@ -823,6 +823,41 @@
   }
   .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
 
+  /* v44-53: 적용 조건 카드 — 절세계좌 체크 칩 [✓ 연금저축] [✓ IRP] [✓ ISA] + [조건 수정 →] */
+  .scn-cond-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; border-radius: 14px; }
+  .scn-cond-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .scn-cond-headbtn { padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  .scn-cond-headbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+  .scn-acct-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .scn-acct-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .scn-acct-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 36px; padding: 0 12px 0 9px; border: 1.5px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 800;
+    letter-spacing: -0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .scn-acct-chip .ck {
+    display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px;
+    border: 1.5px solid var(--line); border-radius: 50%; background: var(--card); color: transparent;
+    font-size: 10px; font-weight: 900; line-height: 1;
+  }
+  .scn-acct-chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+  .scn-acct-chip[aria-pressed="true"] .ck { border-color: var(--accent-ink); background: var(--accent-ink); color: var(--on-accent, #FFFFFF); }
+  .scn-acct-chip:active { transform: scale(0.97); }
+  .scn-acct-hint { display: block; font-size: 11px; font-weight: 700; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
+  .scn-acct-hint[hidden] { display: none; }
+  .scn-plans-fold { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .scn-plans-sum { display: flex; align-items: center; gap: 8px; padding: 11px 14px; cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+  .scn-plans-sum::-webkit-details-marker { display: none; }
+  .scn-plans-sum .spf-t { flex: 0 0 auto; }
+  .scn-plans-sum .spf-t small { margin-left: 2px; font-weight: 700; color: var(--muted); }
+  .scn-plans-sum .spf-hint { flex: 1 1 auto; min-width: 0; text-align: right; font-size: 11.5px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .scn-plans-sum .spf-caret { flex: 0 0 auto; font-size: 11px; color: var(--muted); transition: transform .15s; }
+  .scn-plans-fold[open] .scn-plans-sum .spf-caret { transform: rotate(180deg); }
+  .scn-plans-body { display: flex; flex-direction: column; gap: 8px; padding: 0 10px 10px; }
+  .scn-plans-body .scn-bar { margin: 0; padding: 0; border: 0; background: transparent; }
+  .scn-plans-body .scn-empty { margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+
   /* v43-3: 시트 상단 내 포트폴리오 연동 버튼 */
   .scn-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -10px 0 16px; }
   .scn-link-btn {
@@ -933,7 +968,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
 </head>
 <body>
 <div class="wrap">
@@ -968,16 +1003,6 @@
   <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
   <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
 
-  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
-  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
-      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
-    </span>
-    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
-    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
-  </section>
-
   <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
   <div class="scn-demo-bar" id="scnDemoBar" hidden>
     <div class="scn-demo-top">
@@ -988,30 +1013,27 @@
     <button type="button" class="scn-demo-edit" id="scnDemoEditBtn">이 조건으로 수정 →</button>
   </div>
 
-  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
-  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
-    <div class="scn-row">
-      <span class="scn-title">📁 내 시나리오 <small id="scnCount">0</small></span>
-      <span class="scn-acts">
-        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
-        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
-      </span>
-    </div>
-    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
-  </div>
-
-
-  <!-- v44-44: 적용 조건 카드 하나 — 포트폴리오 연동 상태(칩 1줄)까지 카드 안에 통합 (상단 초록 연동 배너 삭제) -->
+  <!-- v44-53: 적용 조건 카드 — 긴 조건 나열은 숨기고, 절세계좌 체크 칩 [✓ 연금저축][✓ IRP][✓ ISA] + [조건 수정 →] -->
   <div class="scn-cond-bar" id="scnCondBar" aria-label="적용 조건 요약">
     <div class="scn-cond-body">
-      <button type="button" class="scn-cond-main" id="scnCondOpen" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">
-        <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
+      <div class="scn-cond-top">
+        <button type="button" class="scn-cond-headbtn" id="scnCondOpen" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">
+          <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
+        </button>
         <span class="scn-cond-chip" id="scnCondChip" hidden></span>
-        <span class="scn-cond-text" id="scnCondText"></span>
-      </button>
+        <span class="scn-cond-text" id="scnCondText" hidden></span>
+      </div>
+      <div class="scn-acct-row">
+        <div class="scn-acct-chips" id="scnAcctChips" role="group" aria-label="사용할 절세계좌 선택">
+          <button type="button" class="scn-acct-chip" data-acct-use="pension" aria-pressed="true"><span class="ck" aria-hidden="true">✓</span>연금저축</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="irp" aria-pressed="true"><span class="ck" aria-hidden="true">✓</span>IRP</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="isa" aria-pressed="true"><span class="ck" aria-hidden="true">✓</span>ISA</button>
+        </div>
+        <button type="button" class="scn-cond-edit" id="scnCondEditBtn">조건 수정 →</button>
+      </div>
+      <span class="scn-acct-hint" id="scnAcctHint" hidden></span>
       <button type="button" class="scn-cond-restore" id="scnCondRestore" hidden></button>
     </div>
-    <button type="button" class="scn-cond-edit" id="scnCondEditBtn">수정하기</button>
   </div>
 
   <!-- v44-51: 큰 한 줄 액션 결론 카드 — 탭하면 리밸런싱 단계별 가이드가 열림 -->
@@ -1032,6 +1054,36 @@
     <ul class="rlp-acctlist" id="acctBarList"></ul>
     <p class="rlp-acctsum" id="acctBarSum">연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.</p>
   </section>
+
+  <!-- v44-53: 저장한 플랜 관리 — 첫 화면에서는 접힘 1줄 (첫 화면 = 절세계좌 칩 → 절세액 → 추천 배분 4칸) -->
+  <details class="scn-plans-fold" id="scnPlansFold">
+    <summary class="scn-plans-sum"><span class="spf-t">📁 내 플랜 <small id="scnPlansCount">0</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
+    <div class="scn-plans-body">
+  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
+  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
+    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
+      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
+    </span>
+    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
+    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
+  </section>
+
+  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
+  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
+    <div class="scn-row">
+      <span class="scn-title">📁 내 시나리오 <small id="scnCount">0</small></span>
+      <span class="scn-acts">
+        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
+        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
+      </span>
+    </div>
+    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
+  </div>
+
+
+    </div>
+  </details>
 
   <!-- v27: 절세계좌 보유분은 리밸런싱에서 제외 — 연동 + 절세계좌 보유분이 있을 때만 표시 -->
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
@@ -1436,7 +1488,7 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-52"></script>
+<script src="./rl-portfolio.js?v=44-53"></script>
 <script src="./demo-session.js?v=44"></script>
 <script>
 (function () {
@@ -2401,6 +2453,7 @@
   var useIsa = $("useIsa"), isaBox = $("isaBox"), isaAnnualInput = $("isaAnnualInput"), isaTotalInput = $("isaTotalInput"), isaTypeNote = $("isaTypeNote");
   var usePension = $("usePension"), pensionBox = $("pensionBox"), pensionRoomInput = $("pensionRoomInput");
   var useIrp = $("useIrp"), irpBox = $("irpBox"), irpRoomInput = $("irpRoomInput");
+  var scnAcctChipsEl = $("scnAcctChips"); /* v44-53: 첫 화면 절세계좌 체크 칩 */
   var mixA = $("mixA"), mixB = $("mixB"), mixC = $("mixC"), mixD = $("mixD");
   var mixAVal = $("mixAVal"), mixBVal = $("mixBVal"), mixCVal = $("mixCVal"), mixDVal = $("mixDVal");
   var mixSum = $("mixSum"), mixSumText = $("mixSumText"), mixSumSub = $("mixSumSub");
@@ -2468,6 +2521,16 @@
     useIsa.checked = !!state.useIsa;
     usePension.checked = !!state.usePension;
     useIrp.checked = !!state.useIrp;
+    /* v44-53: 첫 화면 절세계좌 체크 칩 ↔ 플랜 시트 체크박스 같은 상태(양방향) */
+    if (scnAcctChipsEl) {
+      var acChips = scnAcctChipsEl.querySelectorAll("button[data-acct-use]");
+      for (var aci = 0; aci < acChips.length; aci++) {
+        var acKey = acChips[aci].getAttribute("data-acct-use");
+        var acOn = acKey === "isa" ? !!state.useIsa : (acKey === "pension" ? !!state.usePension : !!state.useIrp);
+        acChips[aci].setAttribute("aria-pressed", acOn ? "true" : "false");
+        acChips[aci].setAttribute("aria-label", (acKey === "isa" ? "ISA" : (acKey === "pension" ? "연금저축" : "IRP")) + (acOn ? " 사용 중 · 누르면 끄기" : " 사용 안 함 · 누르면 켜기"));
+      }
+    }
     isaBox.classList.toggle("off", !state.useIsa);
     pensionBox.classList.toggle("off", !state.usePension);
     irpBox.classList.toggle("off", !state.useIrp);
@@ -3661,7 +3724,7 @@
   var rlpChipEl = $("rlpPfChip"), rlpPfNameEl = $("rlpPfName"), rlpPfMenuEl = $("rlpPfMenu"), rlpPfScrimEl = $("rlpPfScrim");
   var rlpDirectEl = $("rlpDirectBtn"), actCardEl = $("actCard");
   var rebalSheetEl = $("rebalSheet"), rebalScrimEl = $("rebalScrim"), rebalBodyEl = $("rebalBody"), rebalCloseEl = $("rebalClose"), guideSlotEl = $("guideSlot");
-  var rebalOpen = false, rebalHistPushed = false;
+  var rebalOpen = false;
 
   function rlpIsDark() { try { return !!(window.rlIsDark && window.rlIsDark()); } catch (e) { return false; } }
   function rlpFmtAmt(won) {
@@ -3715,16 +3778,28 @@
     if (basisEl) basisEl.textContent = "올해 기준 · " + rem.refMonth + "월";
     var sumEl = $("acctBarSum");
     if (sumEl) sumEl.textContent = "합계 " + rlpFmtAmt(total) + " · 연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.";
+    /* v44-53: 켜져 있는데 0원인 절세계좌는 이유를 1줄로 알려 준다 (state 꺼짐과 구분) */
+    var hintEl = $("scnAcctHint");
+    if (hintEl) {
+      var zeroNotes = [];
+      if (state.useIrp && !(sums.irp > 0)) zeroNotes.push("IRP는 안전자산(채권·CD금리) 30% 이상이 필요해요");
+      if (state.useIsa && !(sums.isa > 0)) zeroNotes.push("ISA는 남은 한도나 담을 금액이 없어요");
+      if (state.usePension && !(sums.pension > 0)) zeroNotes.push("연금저축은 남은 한도나 담을 금액이 없어요");
+      hintEl.hidden = zeroNotes.length === 0;
+      hintEl.textContent = zeroNotes.length ? ("0원 계좌 · " + zeroNotes.join(" · ")) : "";
+    }
   }
 
   function rlpRenderChip() {
     if (!rlpPfNameEl) return;
     rlpPfNameEl.textContent = RLP ? RLP.activeName() : "내 계좌";
   }
-  function rlpCloseMenu() {
+  function rlpCloseMenu(after) {
     if (rlpPfMenuEl) rlpPfMenuEl.hidden = true;
     if (rlpPfScrimEl) rlpPfScrimEl.hidden = true;
     if (rlpChipEl) rlpChipEl.setAttribute("aria-expanded", "false");
+    /* v44-53: RLBackStack — 메뉴가 열려 있으면 뒤로가기로 메뉴만 닫는다 */
+    if (window.RLBackStack) window.RLBackStack.close("rlpPfMenu", (typeof after === "function") ? after : null);
   }
   function rlpOpenMenu() {
     if (!RLP || !rlpPfMenuEl || !rlpChipEl) return;
@@ -3742,6 +3817,7 @@
     rlpPfMenuEl.hidden = false;
     if (rlpPfScrimEl) rlpPfScrimEl.hidden = false;
     rlpChipEl.setAttribute("aria-expanded", "true");
+    if (window.RLBackStack) window.RLBackStack.push("rlpPfMenu", function () { rlpCloseMenu(); });
   }
   function rlpOpenRebal() {
     if (!rebalSheetEl || !rebalBodyEl) return;
@@ -3750,7 +3826,8 @@
     rebalSheetEl.hidden = false;
     if (rebalScrimEl) rebalScrimEl.hidden = false;
     rebalOpen = true;
-    if (!rebalHistPushed) { try { history.pushState({ rlRebal: 1 }, ""); rebalHistPushed = true; } catch (e) {} }
+    /* v44-53: RLBackStack — 뒤로가기(popstate)로 시트만 닫고 이 화면에 머문다 */
+    if (window.RLBackStack) window.RLBackStack.push("rebalSheet", function () { rlpCloseRebal(true); });
     try { rebalBodyEl.scrollTop = 0; } catch (e) {}
   }
   function rlpCloseRebal(fromPop) {
@@ -3760,13 +3837,8 @@
     if (rebalScrimEl) rebalScrimEl.hidden = true;
     var gc = $("guideCard");
     if (gc && guideSlotEl) guideSlotEl.appendChild(gc);
-    if (!fromPop && rebalHistPushed) { rebalHistPushed = false; try { history.back(); } catch (e) {} }
+    if (!fromPop && window.RLBackStack) window.RLBackStack.close("rebalSheet");
   }
-  window.addEventListener("popstate", function () {
-    if (!rebalHistPushed) return;
-    rebalHistPushed = false;
-    rlpCloseRebal(true);
-  });
 
   function bindRlpUI() {
     rlpRenderChip();
@@ -3778,11 +3850,15 @@
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-rlp-pf]") : null;
       if (!b) return;
       var id = b.getAttribute("data-rlp-pf");
-      rlpCloseMenu();
-      if (!RLP || RLP.getActiveId() === id) return;
-      RLP.setActive(id);
-      try { clearPfManual(); } catch (e) {}
-      try { location.reload(); } catch (e) {}
+      if (!RLP || RLP.getActiveId() === id) { rlpCloseMenu(); return; }
+      /* v44-53: 히스토리 되돌림이 끝난 뒤 계좌를 바꾸고 새로고침 (back 직후 경합 방지) */
+      var applyPicked = function () {
+        RLP.setActive(id);
+        try { clearPfManual(); } catch (e) {}
+        try { location.reload(); } catch (e) {}
+      };
+      if (window.RLBackStack) rlpCloseMenu(applyPicked);
+      else { rlpCloseMenu(); applyPicked(); }
     });
     if (rlpDirectEl) rlpDirectEl.addEventListener("click", function () {
       try { openScenarioSheet(true); } catch (e) {}
@@ -3844,6 +3920,20 @@
   useIsa.addEventListener("change", function () { state.useIsa = useIsa.checked; saveState(); render(); });
   usePension.addEventListener("change", function () { state.usePension = usePension.checked; saveState(); render(); });
   useIrp.addEventListener("change", function () { state.useIrp = useIrp.checked; saveState(); render(); });
+  /* v44-53: 첫 화면 절세계좌 체크 칩 — 1탭으로 켜고 끄면 절세액·추천 계좌 배분 4칸이 즉시 다시 계산 */
+  if (scnAcctChipsEl) {
+    scnAcctChipsEl.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-acct-use]") : null;
+      if (!b) return;
+      var which = b.getAttribute("data-acct-use");
+      if (which === "isa") state.useIsa = !state.useIsa;
+      else if (which === "pension") state.usePension = !state.usePension;
+      else if (which === "irp") state.useIrp = !state.useIrp;
+      else return;
+      saveState();
+      render();
+    });
+  }
   if (substToggle) substToggle.addEventListener("click", function () {
     state.subst = !state.subst;
     saveState();
@@ -4151,6 +4241,13 @@
       chips.innerHTML = html;
     }
     var cnt = $("scnCount"); if (cnt) cnt.textContent = String(n);
+    /* v44-53: 접힘 1줄 요약 — 내 플랜 개수 + 지금 플랜 이름 */
+    var pCount = $("scnPlansCount"); if (pCount) pCount.textContent = String(n);
+    var pHint = $("scnPlansHint");
+    if (pHint) {
+      var pAct = scnActive();
+      pHint.textContent = demoPreview ? "예시 체험 중" : (n === 0 ? "플랜 없음 · 첫 플랜 만들기" : (pAct ? pAct.name : ""));
+    }
     var delBtn = $("scnDelBtn"); if (delBtn) delBtn.disabled = n === 0;
     var editBtn = $("scnEditBtn"); if (editBtn) editBtn.disabled = n === 0;
   }
@@ -4225,37 +4322,28 @@
   /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
   /* v44-50: 플랜 시트를 열면 같은 URL 로 히스토리 한 칸을 쌓고, 뒤로가기는 시트만 닫고 이 화면에 머문다
    *   (예전에는 시트가 열린 채 뒤로가기가 이전 탭 — 계좌 배분→세금, 파이어→계좌 배분 — 으로 튕겼다) */
-  var scnHistPushed = false;
-  function pushScnSheetHistory() {
-    if (scnHistPushed) return;
-    try { history.pushState({ rlScnSheet: 1 }, ""); scnHistPushed = true; } catch (e) {}
-  }
-  function popScnSheetHistory() {
-    if (!scnHistPushed) return;
-    scnHistPushed = false;
-    try { history.back(); } catch (e) {}
-  }
+  /* v44-53: RLBackStack — 시트를 열면 히스토리 한 칸을 쌓고, 뒤로가기(popstate)로 시트만 닫는다 */
   function openSheetUI() {
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = false;
     if (sh) sh.hidden = false;
     document.documentElement.classList.add("scn-open");
     var body = $("scnSheetBody"); if (body) body.scrollTop = 0;
-    pushScnSheetHistory();
+    if (window.RLBackStack) window.RLBackStack.push("scnSheet", onScnSheetBack);
   }
   function hideSheetUI() {
+    /* v44-53: 시트를 닫을 때 입력칸 포커스를 풀어 모바일 키보드를 내린다 */
+    try { var ae0 = document.activeElement; if (ae0 && ae0 !== document.body && ae0.blur) ae0.blur(); } catch (e0) {}
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = true;
     if (sh) sh.hidden = true;
     document.documentElement.classList.remove("scn-open");
-    popScnSheetHistory();
+    if (window.RLBackStack) window.RLBackStack.close("scnSheet");
   }
-  /* v44-50: 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
-  window.addEventListener("popstate", function () {
-    if (!scnHistPushed) return;
-    scnHistPushed = false;
+  /* 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
+  function onScnSheetBack() {
     if (draftMode) cancelScenarioSheet(); else hideSheetUI();
-  });
+  }
   function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
   function openScenarioSheet(isNew) {
     if (isNew && scnStore.items.length >= SCENARIO_MAX) {
@@ -4278,7 +4366,7 @@
     setLinkPfMsg("");
     openSheetUI();
     render();
-    try { if (nm) nm.focus(); } catch (e) {}
+    /* v44-53: 플랜 이름 입력칸 자동 focus 제거 — 시트를 열자마자 모바일 키보드가 화면을 가리지 않게 */
   }
   function cancelScenarioSheet() {
     if (!draftMode) { hideSheetUI(); return; }
@@ -4432,8 +4520,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-52" defer></script>
-<script src="./nav-drawer.js?v=44-52" defer></script>
+<script src="./pwa-banner.js?v=44-53" defer></script>
+<script src="./nav-drawer.js?v=44-53" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
