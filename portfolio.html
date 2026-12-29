@@ -1037,7 +1037,9 @@
   .pf39-dvnote[hidden] { display: none; }
   .pf39-val { flex: none; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; }
   .pf39-val b { font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .pf39-val span { font-size: 12px; font-weight: 500; color: var(--v-muted); margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf39-val span { font-size: 11.5px; font-weight: 500; color: var(--v-muted); margin-top: 1px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf39-val span em { font-style: normal; white-space: nowrap; }
+  .pf39-val .pf39-vol-pct { white-space: nowrap; }
   .pf39-val em { font-style: normal; font-weight: 700; }
   .pf39-val em.up { color: var(--v-good); }
   .pf39-val em.dn { color: var(--v-bad); }
@@ -1070,6 +1072,49 @@
   .pf39-wpill[aria-expanded="true"] .pf39-wpill-caret { transform: rotate(180deg); }
   .pf39-wbar > .wc-body { padding: 10px 0 4px; margin-top: 10px; border-top: 1px dashed var(--v-line); }
   .pf39-wbar > .wc-body[hidden] { display: none; }
+
+  /* ================= v44-46: 비중 전용 화면 (계산 → 비중 · portfolio.html#weight) ================= */
+  body.pf-weight-mode .head,
+  body.pf-weight-mode .seg-tabs,
+  body.pf-weight-mode .pf39-demo,
+  body.pf-weight-mode .pf-suggest,
+  body.pf-weight-mode .pf39-hero,
+  body.pf-weight-mode .pf39-tools,
+  body.pf-weight-mode .pf39-taxrow,
+  body.pf-weight-mode .pf39-list,
+  body.pf-weight-mode .pf39-empty,
+  body.pf-weight-mode .pf39-dvnote,
+  body.pf-weight-mode .pf39-acts,
+  body.pf-weight-mode .pf39-more,
+  body.pf-weight-mode .seo-guide,
+  body.pf-weight-mode .feedback-btn,
+  body.pf-weight-mode .site-footer,
+  body.pf-weight-mode .wrap > details { display: none !important; }
+  body.pf-weight-mode .pf39-wbar {
+    margin: 4px 0 0; padding: 14px 15px 12px; border-radius: 20px;
+    background: var(--v-card); border: 1px solid var(--v-line);
+  }
+  body.pf-weight-mode .pf39-wtrack,
+  body.pf-weight-mode .pf39-wcap { display: none; }
+  body.pf-weight-mode .pf39-wbar > .wc-body { padding: 0; margin-top: 0; border-top: 0; }
+  body.pf-weight-mode .wc-top { justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding: 0 0 6px; }
+  .wc-top-r { display: flex; align-items: center; gap: 6px; }
+  .wc-tax-seg[hidden] { display: none; }
+  .wf-back { display: none; }
+  body.pf-weight-mode .wf-back {
+    display: flex; justify-content: center; align-items: center;
+    width: fit-content; margin: 14px auto 0; padding: 8px 12px;
+    font-size: 12.5px; font-weight: 700; color: var(--v-muted); text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body.pf-weight-mode .wf-back:active { opacity: .65; }
+  /* v44-46: 종목 행 탭 → [관리] 시트 해당 카드 하이라이트 */
+  @keyframes hrTargetFlash {
+    0% { box-shadow: 0 0 0 2px var(--v-accent, #1C4836); background: var(--v-accent-soft, #EBF2EE); }
+    100% { box-shadow: 0 0 0 2px transparent; background: transparent; }
+  }
+  .pf39-list .pf39-row { cursor: pointer; }
+  .hold-row.is-target { animation: hrTargetFlash 1.8s ease-out 1; }
 
   /* 관리 / 자산 추가 버튼 */
   .pf39-acts { display: flex; gap: 8px; padding: 18px 0 0; }
@@ -1361,14 +1406,14 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-45" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-46" />
 </head>
 <body>
 <div class="wrap">
   <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
     <a href="/">홈</a>
     <a href="./portfolio.html" aria-current="page">내 포트폴리오</a>
-    <a href="./">세금·건보료</a>
+    <a href="./">세금</a>
     <a href="./calendar.html">월별 배당</a>
     <a href="./ranking.html">ETF 랭킹</a>
     <a href="./compare.html">종목 비교</a>
@@ -1481,6 +1526,17 @@
             <button type="button" data-wcmode="value" class="on" aria-pressed="true">평가액</button>
             <button type="button" data-wcmode="div" aria-pressed="false">배당</button>
           </div>
+          <!-- v44-46: 비중 카드 전용 [세후 | 세전](배당 모드일 때만 표시) · [원 | $] 토글 -->
+          <div class="wc-top-r">
+            <div class="pf39-seg pf39-taxseg wc-tax-seg" id="wcTaxSeg" role="group" aria-label="배당 세후·세전 기준" hidden>
+              <button type="button" data-wctax="after" class="on" aria-pressed="true">세후</button>
+              <button type="button" data-wctax="before" aria-pressed="false">세전</button>
+            </div>
+            <div class="pf39-seg pf39-taxseg wc-cur-seg" id="wcCurSeg" role="group" aria-label="표시 통화">
+              <button type="button" data-wccur="krw" class="on" aria-pressed="true">원</button>
+              <button type="button" data-wccur="usd" aria-pressed="false">$</button>
+            </div>
+          </div>
         </div>
         <div class="wc-pick" id="wcPick" hidden aria-live="polite">
           <div class="wc-pick-head"><span class="wc-pick-dot" id="wcPickDot" aria-hidden="true"></span><b id="wcPickName">—</b><small id="wcPickSub"></small></div>
@@ -1496,6 +1552,9 @@
         <p class="wc-note"><span id="wcSub">평가액 기준</span> · <span id="wcFormula">비중 = 종목 평가금액 ÷ 총 평가금액 · 합계 100%</span></p>
       </div>
     </section>
+
+    <!-- v44-46: 비중 전용 화면 — 내 포트폴리오(자산)로 돌아가는 작은 링크 1개 -->
+    <a class="wf-back" id="wfBack" href="./portfolio.html">← 내 포트폴리오에서 종목 편집하기</a>
 
     <!-- v39: [관리] [+ 자산 추가] -->
     <div class="pf39-acts">
@@ -3148,8 +3207,8 @@
             bs[bi].setAttribute("aria-pressed", on ? "true" : "false");
           }
           avgHint.textContent = m === "krw"
-            ? "1주당 원화 평단가 · 매수 환율을 몰라도 환차손익이 포함된 실제 원화 수익률로 계산해요."
-            : "매수 환율을 비우면 환차손익 미반영(달러 수익률 기준) · 넣으면 환차손익까지 반영된 원화 수익률을 계산해요.";
+            ? "달러 평단과 원화 평단을 둘 다 넣으면 달러 보기·원화 보기 각각 정확히 계산돼요 · 원화 평단만 넣으면 환차손익 포함 원화 수익률."
+            : "달러 평단과 원화 평단을 둘 다 넣으면 달러 보기·원화 보기 각각 정확히 계산돼요 · 매수 환율을 비우면 환차손익 미반영.";
           avgInput = m === "krw" ? krwInput : usdInput;
         }
         ["usd", "krw"].forEach(function (m) {
@@ -3385,36 +3444,38 @@
       var avgPriceKrw = Number(itemRef.avgPriceKrw);
       if (!isFinite(avgPriceKrw) || avgPriceKrw <= 0) avgPriceKrw = 0;
       var avgMode = isUsd ? (itemRef.avgMode === "krw" ? "krw" : "usd") : "usd";
-      /* v44-40: 해외주식 원화 수익률(환차손익 포함) · 달러 수익률 분리 계산
+      /* v44-40 → v44-46: 해외주식 원화 수익률(환차손익 포함) · 달러 수익률을 가진 값으로 각각 독립 계산
          - 국내(KRW): 매입·평가 모두 원화(환차손익 없음) — 기존과 동일
-         - 해외(USD) 달러 평단 모드: 달러 수익률 = (현재가$ − 평단$) ÷ 평단$
-             · 매수 환율(avgFx) 있음 → 매입원화 = 평단$ × avgFx × 수량 (환차손익 포함)
-             · 없음 → 매입원화 = 평단$ × 현재 환율 × 수량 = 달러 수익률과 같은 % (환차손익 미반영 · fxUnreflected)
-         - 해외(USD) 원화 평단 모드: 매입원화 = avgPriceKrw × 수량 (환차손익 포함)
-             · 매수 환율을 알 수 없어 달러 수익률은 계산하지 않음(usdReturnUnknown) */
+         - 해외(USD) 원화 수익률: ① avgPriceKrw > 0 이면 항상 avgPriceKrw × 수량 (환차손익 포함 실제 원화 수익률)
+             · 없고 avgPrice > 0 && avgFx > 0 이면 avgPrice × avgFx × 수량 (환차손익 포함)
+             · 없고 avgPrice > 0 이면 avgPrice × 현재 환율 × 수량 (환차손익 미반영 · fxUnreflected)
+         - 해외(USD) 달러 수익률: ① avgPrice > 0 이면 항상 avgPrice 로 계산 (usdReturnUnknown = false)
+             · 없고 avgPriceKrw > 0 && avgFx > 0 이면 avgPriceKrw ÷ avgFx 로 역산
+             · 둘 다 없으면 그때만 usdReturnUnknown = true
+         → 달러 평단·원화 평단을 둘 다 넣으면 원 보기와 달러 보기 모두 정확히 표시된다 */
       var costKrw = 0, profitKrw = null, returnPctKrw = null;
       var costUsd = 0, profitUsd = null, returnPctUsd = null;
       var fxUnreflected = false, usdReturnUnknown = false;
       if (isUsd) {
-        if (avgMode === "krw") {
-          if (avgPriceKrw > 0) {
-            costKrw = avgPriceKrw * r.shares;
-            profitKrw = valueKrw - costKrw;
-            returnPctKrw = costKrw > 0 ? ((valueKrw - costKrw) / costKrw * 100) : null;
-            usdReturnUnknown = costKrw > 0;
-          }
+        var effUsdAvg = avgPrice > 0 ? avgPrice : ((avgPriceKrw > 0 && avgFx > 0) ? (avgPriceKrw / avgFx) : 0);
+        if (effUsdAvg > 0) {
+          costUsd = effUsdAvg * r.shares;
+          profitUsd = (d.close - effUsdAvg) * r.shares;
+          returnPctUsd = ((d.close - effUsdAvg) / effUsdAvg) * 100;
+        } else if (avgPriceKrw > 0) {
+          usdReturnUnknown = true;
+        }
+        if (avgPriceKrw > 0) {
+          costKrw = avgPriceKrw * r.shares;
+        } else if (avgPrice > 0 && avgFx > 0) {
+          costKrw = avgPrice * avgFx * r.shares;
         } else if (avgPrice > 0) {
-          costUsd = avgPrice * r.shares;
-          profitUsd = (d.close - avgPrice) * r.shares;
-          returnPctUsd = ((d.close - avgPrice) / avgPrice) * 100;
-          if (avgFx > 0) {
-            costKrw = avgPrice * avgFx * r.shares;
-          } else {
-            costKrw = avgPrice * rate * r.shares;
-            fxUnreflected = costKrw > 0;
-          }
+          costKrw = avgPrice * rate * r.shares;
+          fxUnreflected = costKrw > 0;
+        }
+        if (costKrw > 0) {
           profitKrw = valueKrw - costKrw;
-          returnPctKrw = costKrw > 0 ? ((valueKrw - costKrw) / costKrw * 100) : null;
+          returnPctKrw = ((valueKrw - costKrw) / costKrw) * 100;
         }
       } else if (avgPrice > 0) {
         costKrw = avgPrice * r.shares; // 국내는 rate = 1 (원화)
@@ -3428,8 +3489,14 @@
          v44-40: 원화 평단 모드는 (TTM 배당$ × 매수환율(없으면 현재환율)) ÷ 원화 평단가 */
       var yocPct = null;
       if (isFinite(dps)) {
-        if (!isUsd || avgMode === "usd") { if (avgPrice > 0) yocPct = dps / avgPrice * 100; }
-        else if (avgPriceKrw > 0) yocPct = dps * (avgFx > 0 ? avgFx : state.fxRate) / avgPriceKrw * 100;
+        /* v44-46: 고른 평단 방식 우선, 그 값이 없으면 다른 방식으로 폴백 (둘 다 저장 가능해졌으므로) */
+        if (!isUsd || avgMode === "usd") {
+          if (avgPrice > 0) yocPct = dps / avgPrice * 100;
+          else if (avgPriceKrw > 0) yocPct = dps * (avgFx > 0 ? avgFx : state.fxRate) / avgPriceKrw * 100;
+        } else {
+          if (avgPriceKrw > 0) yocPct = dps * (avgFx > 0 ? avgFx : state.fxRate) / avgPriceKrw * 100;
+          else if (avgPrice > 0) yocPct = dps / avgPrice * 100;
+        }
       }
 
       /* v44-8: 워커는 국내 종목을 영문명으로 주므로, 목록에 있는 종목은 한글명(배당 ETF 데이터셋·내장 목록)을 우선한다 */
@@ -3978,6 +4045,26 @@
     var taxBefore = pfView.taxMode === "before";
     var taxKey = taxBefore ? "annualBefore" : "annualAfter";
     var taxName = taxBefore ? "세전" : "세후";
+    /* v44-46: 비중 카드 전용 [세후 | 세전] · [원 | $] 토글 상태 동기화 */
+    var wcTaxSeg = document.getElementById("wcTaxSeg");
+    if (wcTaxSeg) {
+      wcTaxSeg.hidden = (mode !== "div");
+      var wtbs = wcTaxSeg.querySelectorAll("button[data-wctax]");
+      for (var wti = 0; wti < wtbs.length; wti++) {
+        var wton = wtbs[wti].getAttribute("data-wctax") === (taxBefore ? "before" : "after");
+        wtbs[wti].classList.toggle("on", wton);
+        wtbs[wti].setAttribute("aria-pressed", wton ? "true" : "false");
+      }
+    }
+    var wcCurSeg = document.getElementById("wcCurSeg");
+    if (wcCurSeg) {
+      var wcbs = wcCurSeg.querySelectorAll("button[data-wccur]");
+      for (var wci = 0; wci < wcbs.length; wci++) {
+        var wcon = wcbs[wci].getAttribute("data-wccur") === (pfView.curMode === "usd" ? "usd" : "krw");
+        wcbs[wci].classList.toggle("on", wcon);
+        wcbs[wci].setAttribute("aria-pressed", wcon ? "true" : "false");
+      }
+    }
     if (mode === "div") {
       /* v44-34: 배당 비중 — 선택한 세후·세전 기준 연 배당금 ÷ 총 연 배당금. 배당 0원 종목은 0.0%·0원으로 안전 표시 */
       var totalTax = 0;
@@ -4227,6 +4314,22 @@
     if (wcState.mode !== mode) { wcState.mode = mode; wcState.sel = null; }
     renderWeightCard(currentModel, currentView);
     if (pfView.valMode !== mode) setTopValMode(mode, true);
+  }
+
+  /* v44-46: [원 | $] 표시 통화 전환 — 상단 도구줄·비중 카드 토글 공용 */
+  function setCurMode(mode) {
+    pfView.curMode = mode === "usd" ? "usd" : "krw";
+    if (els.curModeSeg) {
+      var nodes = els.curModeSeg.querySelectorAll("button[data-cur]");
+      for (var i = 0; i < nodes.length; i++) {
+        var on = nodes[i].getAttribute("data-cur") === pfView.curMode;
+        nodes[i].classList.toggle("on", on);
+        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    renderAssetList(currentModel, currentRows());
+    /* v44-13: $ / 원 토글 — 비중 보기 도넛·목록 금액도 같이 전환 */
+    renderWeightCard(currentModel, currentView);
   }
 
   /* ================================================================
@@ -5262,14 +5365,19 @@
           ? "세전 · 월 " + fmtMoneyMode(hasDiv ? divAmt / 12 : 0)
           : "세후 · 월 " + fmtMonthlyMode(hasDiv ? divAmt / 12 : 0);
       } else {
-        /* v44-40: 보기 통화별 수익률 — 달러 보기(달러 기준) / 원 보기(환차손익 포함) */
+        /* v44-40 → v44-46: 보기 통화별 수익률 + 손익 금액(토스증권처럼) — 예: -365만 원 (-3.2%) / -$2,700 (-3.2%)
+           · 평단가 미입력(손익 없음)이면 기존처럼 비중만 표시 · 색상은 기존 up(상승)/dn(하락) 토큰 그대로 */
         var vRet = viewReturnPct(tk);
         if (vRet != null) {
           var up = vRet >= 0;
-          sec += '<em class="' + (up ? "up" : "dn") + '">' + (up ? "+" : "") + vRet.toFixed(1) + "%</em> · ";
+          var pAmt = useUsd ? tk.profitUsd : tk.profitKrw;
+          var lossTxt = (pAmt != null && isFinite(pAmt))
+            ? (useUsd ? fmtSignedUsd(pAmt, vRet) : fmtSignedMan(pAmt, vRet))
+            : ((up ? "+" : "") + vRet.toFixed(1) + "%");
+          sec += '<em class="' + (up ? "up" : "dn") + '">' + esc(lossTxt) + '</em> · ';
         }
         var wPct = (wRow && isFinite(wRow.weightAdj)) ? wRow.weightAdj : 0;
-        sec += '<span>' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
+        sec += '<span class="pf39-vol-pct">' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
       }
       /* v41: 종목명 표기 통일 — 한글 공식명 + 깔끔한 코드(.KS 제거) */
       var codeTxt = L.codeOf(tk.sym);
@@ -5445,10 +5553,10 @@
       els.addAvgInput.step = (krwDom || mode === "krw") ? "1" : "0.01";
     }
     if (els.addAvgHint) {
-      if (!sym) els.addAvgHint.textContent = "평단가를 넣으면 수익률이 표시돼요 · 해외 종목은 달러 평단가와 매수 환율, 또는 원화 평단가 중 편한 방식으로 입력해요.";
+      if (!sym) els.addAvgHint.textContent = "평단가를 넣으면 수익률이 표시돼요 · 해외 종목은 달러 평단과 원화 평단을 둘 다 넣으면 달러 보기·원화 보기 각각 정확히 계산돼요.";
       else if (krwDom) els.addAvgHint.textContent = "국내 종목 평단가는 원(₩)으로 입력해요.";
-      else if (mode === "krw") els.addAvgHint.textContent = "1주당 원화 평단가만 넣으면 매수 환율을 몰라도 환차손익이 포함된 실제 원화 수익률로 계산해요.";
-      else els.addAvgHint.textContent = "매수 환율을 비우면 환차손익 미반영(달러 수익률 기준)으로 계산해요 · 넣으면 환차손익까지 반영된 원화 수익률을 계산해요.";
+      else if (mode === "krw") els.addAvgHint.textContent = "달러 평단과 원화 평단을 둘 다 넣으면 달러 보기·원화 보기 각각 정확히 계산돼요 · 원화 평단만 넣으면 환차손익 포함 원화 수익률.";
+      else els.addAvgHint.textContent = "달러 평단과 원화 평단을 둘 다 넣으면 달러 보기·원화 보기 각각 정확히 계산돼요 · 매수 환율을 비우면 환차손익 미반영.";
     }
   }
 
@@ -5638,12 +5746,12 @@
     var existing = null;
     for (var i = 0; i < state.items.length; i++) if (String(state.items[i].symbol || "").toUpperCase() === sym && acctOf(state.items[i].acct) === acctKey && memoOf(state.items[i].memo) === memoKey) { existing = state.items[i]; break; }
     var addSh = Math.max(1, Math.floor(Number(it.shares) || 0));
-    /* v44-40: 새 입력의 평단 기준 — 달러 평단(avgPrice) | 원화 평단(avgPriceKrw) + 매수 환율(avgFx, 선택) */
+    /* v44-40 → v44-46: 새 입력의 평단 기준 — 달러 평단(avgPrice) · 원화 평단(avgPriceKrw) 둘 다 저장 가능 + 매수 환율(avgFx, 선택) */
     var newMode = it.avgMode === "krw" ? "krw" : "usd";
     var newAvg = Number(it.avgPrice) > 0 ? r4(it.avgPrice) : 0;
     var newKrw = Number(it.avgPriceKrw) > 0 ? r4(it.avgPriceKrw) : 0;
     var newFx = Number(it.avgFx) > 0 ? r4(it.avgFx) : 0;
-    var hasNewBasis = newMode === "krw" ? (newKrw > 0) : (newAvg > 0);
+    var hasNewBasis = (newAvg > 0 || newKrw > 0);
     if (existing) {
       var oldSh = Math.max(0, Math.floor(Number(existing.shares) || 0));
       var oldMode = existing.avgMode === "krw" ? "krw" : "usd";
@@ -5652,22 +5760,30 @@
       var oldFx = Number(existing.avgFx) > 0 ? Number(existing.avgFx) : 0;
       var oldHasBasis = oldMode === "krw" ? (oldKrw > 0) : (oldAvg > 0);
       if (hasNewBasis) {
-        if (oldHasBasis && oldMode === newMode && oldSh > 0) {
-          // 같은 방식이면 수량 가중평균으로 합산
-          if (newMode === "krw") existing.avgPriceKrw = r4((oldKrw * oldSh + newKrw * addSh) / (oldSh + addSh));
-          else existing.avgPrice = r4((oldAvg * oldSh + newAvg * addSh) / (oldSh + addSh));
-          if (oldFx > 0 && newFx > 0) existing.avgFx = r4((oldFx * oldSh + newFx * addSh) / (oldSh + addSh));
-          else if (newFx > 0) existing.avgFx = newFx;
-          existing.avgMode = newMode;
+        if (newAvg > 0 && newKrw > 0) {
+          /* v44-46: 두 평단을 함께 넣으면 각각 수량 가중평균으로 둘 다 저장 */
+          existing.avgPrice = (oldAvg > 0 && oldSh > 0) ? r4((oldAvg * oldSh + newAvg * addSh) / (oldSh + addSh)) : newAvg;
+          existing.avgPriceKrw = (oldKrw > 0 && oldSh > 0) ? r4((oldKrw * oldSh + newKrw * addSh) / (oldSh + addSh)) : newKrw;
+          if (newFx > 0) existing.avgFx = (oldFx > 0 && oldSh > 0) ? r4((oldFx * oldSh + newFx * addSh) / (oldSh + addSh)) : newFx;
+        } else if (newKrw > 0) {
+          var sameK = oldHasBasis && oldMode === "krw" && oldSh > 0;
+          existing.avgPriceKrw = sameK ? r4((oldKrw * oldSh + newKrw * addSh) / (oldSh + addSh)) : newKrw;
+          /* 원화 평단만 새로 넣었으면 예전 달러 평단은 새 수량과 섞이지 않게 비운다 */
+          existing.avgPrice = null;
+          existing.avgFx = null;
         } else {
-          // 방식이 다르거나 기존 평단이 없으면 새 입력 기준으로 교체
-          existing.avgMode = newMode;
-          if (newMode === "krw") existing.avgPriceKrw = newKrw;
-          else {
-            existing.avgPrice = newAvg;
-            if (newFx > 0) existing.avgFx = newFx;
+          var sameU = oldHasBasis && oldMode === "usd" && oldSh > 0;
+          existing.avgPrice = sameU ? r4((oldAvg * oldSh + newAvg * addSh) / (oldSh + addSh)) : newAvg;
+          if (sameU) {
+            if (oldFx > 0 && newFx > 0) existing.avgFx = r4((oldFx * oldSh + newFx * addSh) / (oldSh + addSh));
+            else if (newFx > 0) existing.avgFx = newFx;
+          } else {
+            existing.avgFx = newFx > 0 ? newFx : null;
           }
+          /* 달러 평단만 새로 넣었으면 예전 원화 평단은 새 수량과 섞이지 않게 비운다 */
+          existing.avgPriceKrw = null;
         }
+        existing.avgMode = newMode;
       }
       // 새 입력에 평단이 없으면 기존 평단·방식을 그대로 둔다
       existing.shares = oldSh + addSh;
@@ -5709,24 +5825,35 @@
     }
     var isKrwDom = addSymbolIsKrw(picked.symbol);
     var avgMode = isKrwDom ? "usd" : (addForm.avgMode === "krw" ? "krw" : "usd");
-    var avgRaw = String(els.addAvgInput ? els.addAvgInput.value : "").replace(/,/g, "").replace(/[$원₩\s]/g, "");
-    var avg = avgRaw === "" ? 0 : Number(avgRaw);
-    if (avgRaw !== "" && (!isFinite(avg) || avg < 0)) {
+    /* v44-46: [달러 | 원화] 탭을 전환해 입력한 두 값을 서로 지우지 않고 둘 다 저장 */
+    if (els.addAvgInput) {
+      if (isKrwDom) addAvgDraft.usd = els.addAvgInput.value;
+      else addAvgDraft[avgMode] = els.addAvgInput.value;
+    }
+    function parseAvgRaw(str) {
+      var s = String(str == null ? "" : str).replace(/,/g, "").replace(/[$원₩\s]/g, "");
+      if (s === "") return 0;
+      var n = Number(s);
+      return (isFinite(n) && n >= 0) ? n : NaN;
+    }
+    var avgUsdVal = parseAvgRaw(addAvgDraft.usd || "");
+    var avgKrwVal = isKrwDom ? 0 : parseAvgRaw(addAvgDraft.krw || "");
+    if (!isFinite(avgUsdVal) || !isFinite(avgKrwVal)) {
       if (els.addSearchMsg) els.addSearchMsg.textContent = "평단가는 0 이상의 숫자로 넣어 주세요.";
       return;
     }
     var fxRaw = String(els.addAvgFxInput ? els.addAvgFxInput.value : "").replace(/,/g, "").replace(/[원$₩\s]/g, "");
     var fx = fxRaw === "" ? 0 : Number(fxRaw);
-    if (!isKrwDom && avgMode === "usd" && fxRaw !== "" && (!isFinite(fx) || fx <= 0)) {
+    if (!isKrwDom && fxRaw !== "" && (!isFinite(fx) || fx <= 0)) {
       if (els.addSearchMsg) els.addSearchMsg.textContent = "매수 환율은 0보다 큰 숫자로 넣어 주세요.";
       return;
     }
     var res = addOrMergeHolding({
       symbol: picked.symbol, name: picked.name || catalogNameOf(picked.symbol), shares: qty,
-      avgPrice: (avg > 0 && (isKrwDom || avgMode === "usd")) ? avg : null,
+      avgPrice: avgUsdVal > 0 ? avgUsdVal : null,
       avgMode: avgMode,
-      avgFx: (!isKrwDom && avgMode === "usd" && isFinite(fx) && fx > 0) ? fx : null,
-      avgPriceKrw: (!isKrwDom && avgMode === "krw" && avg > 0) ? avg : null,
+      avgFx: (!isKrwDom && isFinite(fx) && fx > 0) ? fx : null,
+      avgPriceKrw: (!isKrwDom && avgKrwVal > 0) ? avgKrwVal : null,
       acct: addForm.acct,
       memo: memoOf(els.addMemoInput ? els.addMemoInput.value : "")
     });
@@ -6316,6 +6443,12 @@
   }
 
   function bindV39() {
+    /* v44-46: 종목 행(.pf39-row) 탭 → [관리] 시트를 열고 그 종목 카드로 스크롤 + 하이라이트 */
+    if (els.assetList) els.assetList.addEventListener("click", function (ev) {
+      var li = ev.target && ev.target.closest ? ev.target.closest("li.pf39-row[data-idx]") : null;
+      if (!li) return;
+      openManageFor(li.getAttribute("data-idx"));
+    });
     if (els.acctChips) els.acctChips.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-acct-filter]") : null;
       if (!b) return;
@@ -6374,16 +6507,7 @@
     if (els.curModeSeg) els.curModeSeg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-cur]") : null;
       if (!b) return;
-      pfView.curMode = b.getAttribute("data-cur") === "usd" ? "usd" : "krw";
-      var nodes = els.curModeSeg.querySelectorAll("button[data-cur]");
-      for (var i = 0; i < nodes.length; i++) {
-        var on = nodes[i].getAttribute("data-cur") === pfView.curMode;
-        nodes[i].classList.toggle("on", on);
-        nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
-      }
-      renderAssetList(currentModel, currentRows());
-      /* v44-13: $ / 원 토글 — 비중 보기 도넛·목록 금액도 같이 전환 */
-      renderWeightCard(currentModel, currentView);
+      setCurMode(b.getAttribute("data-cur") === "usd" ? "usd" : "krw");
     });
     /* v44-34: 배당 보기 전용 [세후 | 세전] 토글 — 히어로·종목 리스트·비중 도넛을 같은 기준으로 전환 */
     if (els.taxModeSeg) els.taxModeSeg.addEventListener("click", function (ev) {
@@ -6639,7 +6763,7 @@
     bindLedgerEvents();
   }
 
-  /* v40: [📊 비중 보기] 알약 버튼 — 도넛·비중 목록 펼침/접힘 */
+  /* v40: [📊 비중 보기] 알약 버튼 — v44-46: 누르면 비중 전용 화면(#weight)으로 이동 */
   var weightPillBtn = document.getElementById("weightPillBtn");
   var weightBody = document.getElementById("weightBody");
   function setWeightOpen(open) {
@@ -6649,6 +6773,37 @@
       var tx = weightPillBtn.querySelector(".pf39-wpill-tx");
       if (tx) tx.textContent = open ? "비중 접기" : "비중 보기";
     }
+  }
+  /* v44-46: 비중 전용 화면 — body.pf-weight-mode 로 자산 관리 UI를 숨기고 비중 도넛 카드만 보여 준다 */
+  function applyWeightMode(on) {
+    on = !!on;
+    if (document.body) document.body.classList.toggle("pf-weight-mode", on);
+    if (on) {
+      if (document.body) document.body.classList.remove("rl-ledger-tab");
+      if (els.panelHoldings) els.panelHoldings.hidden = false;
+      if (els.panelLedger) els.panelLedger.hidden = true;
+      setWeightOpen(true);
+    } else {
+      setWeightOpen(false);
+    }
+  }
+  /* v44-46: 종목 행 탭 → [관리] 시트 해당 종목 카드로 스크롤 + 잠깐 하이라이트 */
+  function openManageFor(idx) {
+    if (document.body && document.body.classList.contains("pf-weight-mode")) return;
+    idx = Number(idx);
+    if (!isFinite(idx) || idx < 0 || idx >= state.items.length) return;
+    openSheet("manageSheet");
+    setTimeout(function () {
+      var sheet = document.getElementById("manageSheet");
+      var row = sheet ? sheet.querySelector('#holdingList .hold-row[data-idx="' + idx + '"]') : null;
+      if (!row) return;
+      try { row.scrollIntoView({ block: "center" }); } catch (e) { try { row.scrollIntoView(); } catch (e2) {} }
+      row.classList.remove("is-target");
+      void row.offsetWidth;
+      row.classList.add("is-target");
+      if (openManageFor._t) clearTimeout(openManageFor._t);
+      openManageFor._t = setTimeout(function () { row.classList.remove("is-target"); }, 2000);
+    }, 80);
   }
 
   function init() {
@@ -6737,7 +6892,11 @@
     loadEtfCatalog();
     fetchDividendCalendar(); /* v44-31: 공시 정밀 단가 병합용 확정 배당 일정 */
     setTabFromUrl();
-    if (weightPillBtn) weightPillBtn.addEventListener("click", function () { setWeightOpen(weightBody && weightBody.hidden); });
+    /* v44-46: [비중 보기] → 비중 전용 화면(#weight)으로 이동 (자산 화면 안에서 도넛만 펼치던 방식 제거) */
+    if (weightPillBtn) weightPillBtn.addEventListener("click", function () {
+      if (location.hash === "#weight") { setWeightOpen(true); return; }
+      location.hash = "weight";
+    });
     /* v44-13: 비중 보기 — [평가액 | 배당] 토글 · 도넛 조각/목록 줄 탭 선택 강조 */
     if (weightBody) {
       weightBody.addEventListener("click", function (ev) {
@@ -6748,6 +6907,20 @@
           var m = mb.getAttribute("data-wcmode") === "div" ? "div" : "value";
           /* v44-32: 도넛 기준 전환 → 상단 리스트 보기 모드도 value/div로 함께 이동 */
           setWcModeAndSyncTop(m);
+          return;
+        }
+        /* v44-46: 비중 카드 전용 [세후 | 세전] 토글 — 상단 목록 토글과 같은 상태 공유 */
+        var tb = t.closest("#wcTaxSeg button[data-wctax]");
+        if (tb) {
+          var tm = tb.getAttribute("data-wctax") === "before" ? "before" : "after";
+          if (pfView.taxMode !== tm) { pfView.taxMode = tm; saveTaxMode(tm); refreshNow(); }
+          return;
+        }
+        /* v44-46: 비중 카드 전용 [원 | $] 토글 — 상단 [원 | $] 토글과 같은 상태 공유 */
+        var cb = t.closest("#wcCurSeg button[data-wccur]");
+        if (cb) {
+          var cm = cb.getAttribute("data-wccur") === "usd" ? "usd" : "krw";
+          if (pfView.curMode !== cm) setCurMode(cm);
           return;
         }
         var hit = t.closest("[data-wc-key]");
@@ -6793,19 +6966,15 @@
       wcState.sel = null;
       renderWeightCard(currentModel, currentView);
     });
-    if (location.hash === "#weight") {
-      var wdEl = document.getElementById("weight");
-      if (wdEl) {
-        setWeightOpen(true);
-        setTimeout(function () { try { wdEl.scrollIntoView({ block: "start" }); } catch (e) {} }, 150);
-      }
+    /* v44-46: #weight → 비중 전용 화면(계산 → 비중) · 그 외 해시 → 일반 자산 화면 */
+    function syncWeightModeFromHash() {
+      var on = location.hash === "#weight";
+      if (on && els.panelLedger && !els.panelLedger.hidden) setTab("holdings");
+      applyWeightMode(on);
+      if (on) { setWeightOpen(true); try { window.scrollTo(0, 0); } catch (e) {} }
     }
-    window.addEventListener("hashchange", function () {
-      if (location.hash === "#weight") {
-        var w = document.getElementById("weight");
-        if (w) { setWeightOpen(true); try { w.scrollIntoView({ block: "start" }); } catch (e) {} }
-      }
-    });
+    syncWeightModeFromHash();
+    window.addEventListener("hashchange", syncWeightModeFromHash);
 
     renderSyncStatus(false);
     setInterval(function () { if (els.syncAllStatus && !els.syncAllStatus.hidden) renderSyncTime(); }, 30000);
@@ -7653,8 +7822,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-45" defer></script>
-<script src="./nav-drawer.js?v=44-45" defer></script>
+<script src="./pwa-banner.js?v=44-46" defer></script>
+<script src="./nav-drawer.js?v=44-46" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

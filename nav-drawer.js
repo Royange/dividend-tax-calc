@@ -1,5 +1,6 @@
 /*
  * 로냥랩 배당 연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v44-46: 도미노급 5탭 통일 — 상단 서브탭을 홈 바로가기 5개와 1:1(`세금 | 월별 배당 | 비중 | 계좌 배분 | 파이어`) · `비중`은 자산에서 분리한 전용 화면(#weight · 하단 계산 활성) · 파이어·목표 월배당 슬림 세그먼트 · 자산 탭은 2탭 유지
  *   v44-45: 종가 기준일 하드코딩 제거(자산 히어로 기준일 · 푸터 데이터 기준일 · 환율 날짜 자동 연동) · 홈 목표 OFF 중복 문구 숨김(목표 설정만 오른쪽 1줄) · 파이어·목표 월배당 연동 배너를 `적용 조건` 카드 하나로 통합
  *   v44-44: 계좌 배분 중복 조건 통합(상단 초록 연동 배너 삭제 · `적용 조건` 카드 하나에 [포트폴리오 연동] 배지 + 연동 상태 칩 1줄 + 조건 요약 + 수정하기)
  *   v44-43: 도미노급 미니멀 다이어트(자산 히어로 `기준 YYYY-MM-DD 종가 ⓘ` 1줄 + 안내 시트 · 행 [환차손익 미반영] 알약 배지 삭제 · 하단 접힘 4종 얇은 링크 아코디언 1단 · 홈 `공시 기준 안내 ⓘ` 팝업)
@@ -21,8 +22,10 @@
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
  *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
  *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #1C4836)
- *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록(portfolio.html?tab=ledger) · 월별 배당(calendar.html)
- *      · 계산: index.html(./) — 세금·건보료 · 계좌 배분 · 목표 월배당 · 파이어
+ *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록(portfolio.html?tab=ledger) (2탭)
+ *      · 계산(v44-46 · 홈 바로가기 5개와 1:1): 세금 · 월별 배당 · 비중(portfolio.html#weight) · 계좌 배분 · 파이어
+ *          - fire.html · goal.html 은 5탭 바로 아래 슬림 세그먼트 [파이어 | 목표 월배당]
+ *          - portfolio.html#weight 는 계산(분석) 그룹으로 보고 하단 '계산' 탭 활성
  *      · 종목: ranking.html — ETF 랭킹 · 종목 비교 · 백테스트
  *  - 하단 고정 5탭 바(높이 62px + env(safe-area-inset-bottom), SVG 선 아이콘)
  *      · 홈('/') · 자산(portfolio.html) · 계산(./) · 종목(ranking.html) · 더보기(바텀 시트)
@@ -48,6 +51,7 @@
   var STYLE_ID = "rl-v37-nav-style";
   var TOP_ID = "rlTop";
   var SUB_ID = "rlSubtabs";
+  var SWITCH_ID = "rlSubSwitch";
   var BAR_ID = "rlTabbar";
   var MORE_BTN_ID = "rlMoreBtn";
   var SHEET_ID = "rlMoreSheet";
@@ -96,9 +100,10 @@
     { id: "home", label: "홈", href: "/", icon: "i-home",
       files: ["home.html"] },
     { id: "asset", label: "자산", href: "./portfolio.html", icon: "i-asset",
-      files: ["portfolio.html", "calendar.html"] },
+      files: ["portfolio.html"] },
+    /* v44-46: 계산(분석) 그룹 = 홈 바로가기 5개와 1:1 — 월별 배당도 계산 그룹 · portfolio.html#weight 는 currentGroup() 이 계산으로 */
     { id: "calc", label: "계산", href: "./", icon: "i-calc",
-      files: ["index.html", "allocate.html", "goal.html", "fire.html"] },
+      files: ["index.html", "calendar.html", "allocate.html", "goal.html", "fire.html"] },
     { id: "stocks", label: "종목", href: "./ranking.html", icon: "i-stocks",
       files: ["ranking.html", "compare.html", "backtest.html"] },
     { id: "more", label: "더보기", action: "more", icon: "i-more",
@@ -108,14 +113,15 @@
   var SUBTABS = {
     asset: [
       { key: "holdings", label: "내 포트폴리오", href: "./portfolio.html", files: ["portfolio.html"] },
-      { key: "ledger", label: "배당 기록", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] },
-      { key: "calendar", label: "월별 배당", href: "./calendar.html", files: ["calendar.html"] }
+      { key: "ledger", label: "배당 기록", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] }
     ],
+    /* v44-46: 홈 바로가기 5개와 1:1 — 세금 | 월별 배당 | 비중 | 계좌 배분 | 파이어 */
     calc: [
-      { key: "index", label: "세금·건보료", href: "./", files: ["index.html"] },
+      { key: "index", label: "세금", href: "./", files: ["index.html"] },
+      { key: "calendar", label: "월별 배당", href: "./calendar.html", files: ["calendar.html"] },
+      { key: "weight", label: "비중", href: "./portfolio.html#weight", files: [] },
       { key: "allocate", label: "계좌 배분", href: "./allocate.html", files: ["allocate.html"] },
-      { key: "goal", label: "목표 월배당", href: "./goal.html", files: ["goal.html"] },
-      { key: "fire", label: "파이어", href: "./fire.html", files: ["fire.html"] }
+      { key: "fire", label: "파이어", href: "./fire.html", files: ["fire.html", "goal.html"] }
     ],
     stocks: [
       { key: "ranking", label: "ETF 랭킹", href: "./ranking.html", files: ["ranking.html"] },
@@ -124,8 +130,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-45";
+  var APP_VERSION = "v44-46";
   var UPDATES = [
+    { ver: "v44-46", text: "도미노급 5탭 통일 — 상단 서브탭을 홈 바로가기 5개와 1:1(`세금 | 월별 배당 | 비중 | 계좌 배분 | 파이어`) · `비중`은 자산에서 분리한 전용 도넛 화면(#weight · 하단 `계산` 활성 · 종목 관리 최소화) · `파이어 · 목표 월배당` 슬림 세그먼트 토글 · 자산 탭은 `[내 포트폴리오 | 배당 기록]` 2탭 유지 · 해외 종목 달러·원화 평단 둘 다 있으면 각각 독립 계산 · 종목 행 탭 → 바로 수정 · 종목 행 손익 금액 표시", date: "2026-12-29" },
     { ver: "v44-45", text: "기준일 하드코딩 제거 — 자산 `기준 YYYY-MM-DD 종가` · 푸터 데이터 기준일 · 환율 날짜 자동 연동 · 홈 목표 OFF 때 중복 문구 숨기고 `목표 설정`만 오른쪽 1줄 · 파이어·목표 월배당 연동 배너를 `적용 조건` 카드 하나로 통합", date: "2026-12-29" },
     { ver: "v44-44", text: "계좌 배분 중복 조건 통합 — 상단 초록 연동 배너 삭제 · `적용 조건` 카드 하나에 [포트폴리오 연동] 배지 + `✓ 2종목 자동 연동 · 자산군 비중 반영` 칩 + 조건 요약 + 수정하기", date: "2026-12-29" },
     { ver: "v44-43", text: "도미노급 미니멀 다이어트 — 자산 히어로 `기준 YYYY-MM-DD 종가 ⓘ` 1줄 · 행 [환차손익 미반영] 알약 배지 삭제 · 하단 접힘 4종 얇은 링크 아코디언 1단 · 홈 `공시 기준 안내 ⓘ` · 백테스트 라벨 `연평균 수익률 (CAGR)`", date: "2026-12-29" },
@@ -247,6 +254,17 @@
     ".rl-subtab.is-active::after{content:\"\";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);",
     "width:30px;height:3px;border-radius:3px 3px 0 0;background:var(--rl-tab)}",
     "@media (max-width:359px){.rl-subtab{font-size:12.2px;letter-spacing:-.04em}}",
+    "/* v44-46: 5탭 한 줄 균등 배치 — 390px·320px 에서도 줄바꿈·가로 넘침 0 */",
+    ".rl-subtabs.five .rl-subtabs-in{padding:0 4px}",
+    ".rl-subtabs.five .rl-subtab{font-size:12.8px;padding:0 1px;letter-spacing:-.045em}",
+    "@media (max-width:359px){.rl-subtabs.five .rl-subtab{font-size:11.9px;letter-spacing:-.05em}}",
+    "/* v44-46: 파이어 · 목표 월배당 슬림 세그먼트 토글 */",
+    ".rl-subswitch{padding:8px 16px 0;box-sizing:border-box}",
+    ".rl-subswitch-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:999px;background:var(--soft,#EEF2F0)}",
+    ".rl-subsw{display:flex;align-items:center;justify-content:center;height:32px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--rl-sub-off);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}",
+    ".rl-subsw:active{opacity:.72}",
+    ".rl-subsw:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:-2px}",
+    ".rl-subsw.is-active{background:var(--rl-bar-bg);color:var(--rl-tab);font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
     "/* 하단 플로팅 라운드 5탭 바 (v39) */",
     ".rl-tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147480003;",
     "height:var(--rl-nav-h);border-radius:31px;box-sizing:border-box;",
@@ -371,6 +389,7 @@
     "  :root:not([data-theme=\"light\"]) .rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
     "  :root:not([data-theme=\"light\"]) .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
     "  :root:not([data-theme=\"light\"]) .rl-subtabs{border-bottom-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-subsw.is-active{background:#3E8A6B;color:#10201C;box-shadow:none}",
     "  :root:not([data-theme=\"light\"]) .rl-more-scrim{background:var(--rl-scrim)}",
     "  :root:not([data-theme=\"light\"]) .rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-handle{background:#4A4138}",
@@ -402,6 +421,7 @@
     ":root[data-theme=\"dark\"] .rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
     ":root[data-theme=\"dark\"] .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
     ":root[data-theme=\"dark\"] .rl-subtabs{border-bottom-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-subsw.is-active{background:#3E8A6B;color:#10201C;box-shadow:none}",
     ":root[data-theme=\"dark\"] .rl-more-scrim{background:var(--rl-scrim)}",
     ":root[data-theme=\"dark\"] .rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
     ":root[data-theme=\"dark\"] .rl-sheet-handle{background:#4A4138}",
@@ -448,6 +468,11 @@
     return null;
   }
   var GROUP = groupOf(CUR);
+  /* v44-46: portfolio.html 은 해시로 화면이 갈린다 — #weight 는 계산(분석) 그룹(5탭), 그 외는 자산 그룹(2탭) */
+  function currentGroup() {
+    if (CUR === "portfolio.html") return (window.location.hash === "#weight") ? "calc" : "asset";
+    return GROUP;
+  }
 
   /* ---------- 상단 브랜드 헤더 (+ 홈 우측 메타: USD 환율 · 버전) ---------- */
   function refreshTopMeta() {
@@ -483,17 +508,20 @@
 
   /* ---------- 상단 서브탭 ---------- */
   var subtabEls = {};
-  function buildSubtabs() {
-    if (!GROUP || !SUBTABS[GROUP]) return null;
-    var items = SUBTABS[GROUP];
+  var builtGroup = null;
+  function buildSubtabs(grp) {
+    grp = grp || currentGroup();
+    if (!grp || !SUBTABS[grp]) return null;
+    var items = SUBTABS[grp];
     var wrap = document.createElement("nav");
     wrap.id = SUB_ID;
-    wrap.className = "rl-subtabs";
+    wrap.className = "rl-subtabs" + (items.length === 5 ? " five" : "");
     wrap.setAttribute("aria-label", "하위 메뉴");
     var inner = document.createElement("div");
     inner.className = "rl-subtabs-in";
-    inner.style.gridTemplateColumns = "repeat(" + items.length + ",1fr)";
+    inner.style.gridTemplateColumns = "repeat(" + items.length + ",minmax(0,1fr))";
     subtabEls = {};
+    builtGroup = grp;
     for (var i = 0; i < items.length; i++) {
       (function (it) {
         var a = document.createElement("a");
@@ -507,7 +535,7 @@
             ev.preventDefault();
             var btn = document.getElementById(it.key === "ledger" ? "tabLedger" : "tabHoldings");
             if (btn) btn.click();
-            setAssetSub(it.key);
+            setSubActive(it.key);
             try { window.scrollTo(0, 0); } catch (e) {}
           }
         });
@@ -519,7 +547,7 @@
     return wrap;
   }
 
-  function setAssetSub(key) {
+  function setSubActive(key) {
     if (!subtabEls) return;
     for (var k in subtabEls) {
       if (!subtabEls.hasOwnProperty(k)) continue;
@@ -538,40 +566,99 @@
   }
 
   function markSubtabs() {
-    if (!GROUP || !SUBTABS[GROUP]) return;
-    var items = SUBTABS[GROUP];
-    if (GROUP === "asset" && CUR === "portfolio.html") {
+    var grp = currentGroup();
+    if (!grp || !SUBTABS[grp]) return;
+    var items = SUBTABS[grp];
+    if (grp === "asset" && CUR === "portfolio.html") {
       var tl = document.getElementById("tabLedger");
       // URL(#ledger · ?tab=ledger) 우선 — portfolio.html 내부 init 은 DOMContentLoaded 뒤에 돏기 때문
       var ledgerOn = isLedgerUrl();
       if (!ledgerOn && tl && tl.getAttribute("aria-selected") === "true") ledgerOn = true;
-      setAssetSub(ledgerOn ? "ledger" : "holdings");
+      setSubActive(ledgerOn ? "ledger" : "holdings");
       return;
     }
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      if (it.files.indexOf(CUR) !== -1) {
-        if (subtabEls[it.key]) {
-          subtabEls[it.key].classList.add("is-active");
-          subtabEls[it.key].setAttribute("aria-current", "page");
-        }
-        break;
+    var key = null;
+    if (grp === "calc" && CUR === "portfolio.html") key = "weight"; /* v44-46: #weight → 비중 활성 */
+    else {
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].files.indexOf(CUR) !== -1) { key = items[i].key; break; }
       }
     }
+    if (key) setSubActive(key);
+  }
+
+  /* v44-46: portfolio.html 안에서 해시(#weight ↔ 일반 자산)가 바뀌면 상단 서브탭·하단 탭 활성을 함께 스왑 */
+  function syncPortfolioChrome() {
+    if (CUR !== "portfolio.html") return;
+    var grp = currentGroup();
+    if (grp !== builtGroup) {
+      var old = document.getElementById(SUB_ID);
+      var fresh = buildSubtabs(grp);
+      if (old && fresh) old.parentNode.replaceChild(fresh, old);
+      else if (old && !fresh) old.parentNode.removeChild(old);
+      else if (!old && fresh) {
+        var topEl = document.getElementById(TOP_ID);
+        if (topEl && topEl.parentNode) topEl.parentNode.insertBefore(fresh, topEl.nextSibling);
+      }
+    }
+    markSubtabs();
+    syncTabbarActive();
   }
 
   function bindPortfolioSync() {
     if (CUR !== "portfolio.html") return;
     var th = document.getElementById("tabHoldings");
     var tl = document.getElementById("tabLedger");
-    if (th) th.addEventListener("click", function () { setAssetSub("holdings"); });
-    if (tl) tl.addEventListener("click", function () { setAssetSub("ledger"); });
+    if (th) th.addEventListener("click", function () { setSubActive("holdings"); });
+    if (tl) tl.addEventListener("click", function () { setSubActive("ledger"); });
     window.addEventListener("hashchange", function () {
       if (window.location.hash === "#ledger" && tl) {
         if (tl.getAttribute("aria-selected") !== "true") tl.click();
-        setAssetSub("ledger");
       }
+      syncPortfolioChrome();
     });
+  }
+
+  /* v44-46: 파이어 · 목표 월배당 슬림 세그먼트 토글 — 상단 5탭 바로 아래 */
+  function buildSubSwitch() {
+    if (CUR !== "fire.html" && CUR !== "goal.html") return null;
+    var items = [
+      { key: "fire", label: "파이어", href: "./fire.html", file: "fire.html" },
+      { key: "goal", label: "목표 월배당", href: "./goal.html", file: "goal.html" }
+    ];
+    var nav = document.createElement("nav");
+    nav.id = SWITCH_ID;
+    nav.className = "rl-subswitch";
+    nav.setAttribute("aria-label", "파이어 · 목표 월배당");
+    var inner = document.createElement("div");
+    inner.className = "rl-subswitch-in";
+    for (var i = 0; i < items.length; i++) {
+      var a = document.createElement("a");
+      a.className = "rl-subsw" + (CUR === items[i].file ? " is-active" : "");
+      a.href = resolve(items[i].href);
+      a.textContent = items[i].label;
+      a.setAttribute("data-subsw", items[i].key);
+      if (CUR === items[i].file) a.setAttribute("aria-current", "page");
+      inner.appendChild(a);
+    }
+    nav.appendChild(inner);
+    return nav;
+  }
+
+  /* v44-46: 하단 5탭 활성 — portfolio.html#weight 는 '계산', 일반 portfolio.html 은 '자산' */
+  function syncTabbarActive() {
+    var grp = currentGroup();
+    var bar = document.getElementById(BAR_ID);
+    if (!bar) return;
+    var tabs = bar.querySelectorAll(".rl-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute("data-tab") === grp;
+      tabs[i].classList.toggle("is-active", on);
+      if (tabs[i].tagName === "A") {
+        if (on) tabs[i].setAttribute("aria-current", "page");
+        else tabs[i].removeAttribute("aria-current");
+      }
+    }
   }
 
   /* ---------- 하단 5탭 바 ---------- */
@@ -585,7 +672,7 @@
 
     for (var i = 0; i < TABS.length; i++) {
       var t = TABS[i];
-      var isActive = GROUP === t.id;
+      var isActive = currentGroup() === t.id;
       var el;
       if (t.action === "more") {
         el = document.createElement("button");
@@ -1075,6 +1162,8 @@
     var anchor = document.body.firstChild;
     document.body.insertBefore(top, anchor);
     if (subs) document.body.insertBefore(subs, top.nextSibling);
+    var subsw = buildSubSwitch();
+    if (subsw) document.body.insertBefore(subsw, subs ? subs.nextSibling : top.nextSibling);
     document.body.appendChild(bar);
     moreBtnEl = bar.querySelector("#" + MORE_BTN_ID);
     if (moreBtnEl) {
