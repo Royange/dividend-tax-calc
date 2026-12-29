@@ -49,13 +49,13 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #fbf7f0;
-    --card: #fffdfa;
-    --ink: #2d241e;
-    --muted: #74665b;
-    --line: #e8dfd1;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
+    --ink: #121916;
+    --muted: #5C6963;
+    --line: #E1E7E4;
     --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
@@ -73,7 +73,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -301,7 +301,7 @@
   }
   .hero-label { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
   .hero-num {
-    font-size: 28px; font-weight: 800; letter-spacing: -0.02em;
+    font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
   }
   .hero-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -332,7 +332,7 @@
     display: flex; background: var(--line);
   }
   .seg-net { background: var(--good); }
-  .seg-wht { background: #a39080; }
+  .seg-wht { background: #7A8A84; }
   .seg-add { background: var(--warn); }
   .seg-nhis { background: var(--bad); }
   .legend {
@@ -620,34 +620,34 @@
   /* ================= v39: 세금·건보료 계산기 — 자동 연동 시 결과 요약 최상단 ================= */
   .c39s {
     margin: 4px 0 12px; padding: 18px 18px 14px; border-radius: 24px;
-    background: #ffffff; box-shadow: 0 1px 3px rgba(42,33,25,.06); color: #2a2119;
+    background: #ffffff; box-shadow: 0 1px 3px rgba(18,25,22,.06); color: #121916;
   }
   .c39s[hidden] { display: none; }
   .c39s-k { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
   .c39s-k b { color: inherit; font-weight: 800; }
   .c39s-k em { font-style: normal; color: var(--muted); opacity: .75; }
   .c39s-big {
-    margin: 2px 0 0; font-size: 40px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
+    margin: 2px 0 0; font-size: 40px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .c39s-big .u { font-size: 27px; font-weight: 800; margin-left: 3px; letter-spacing: -0.03em; }
+  .c39s-big .u { font-size: 27px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
   @media (max-width: 359px) { .c39s-big { font-size: 34px; } .c39s-big .u { font-size: 23px; } }
   .c39s-sub { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
   .c39s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
-  .c39s-cell { padding: 12px 13px; border-radius: 16px; background: var(--soft, #f5efe4); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .c39s-cell { padding: 12px 13px; border-radius: 16px; background: var(--soft, #EEF2F0); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .c39s-ck { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
   .c39s-cell b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c39s-cell b.good { color: var(--good, #3c7a55); }
   .c39s-cell b.bad { color: var(--bad, #b84a3c); }
   .c39s-cell small { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* v43: 기준 연봉 직접 입력 + 직장/지역가입자 토글 — 결과 카드 안에서 바로 고치고 즉시 재계산 */
-  .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #e8dfd1); }
+  .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #E1E7E4); }
   .c39s-salary-row { display: flex; align-items: center; gap: 8px; }
-  .c39s-salary-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--ink, #2a2119); letter-spacing: -0.02em; white-space: nowrap; }
+  .c39s-salary-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--ink, #121916); letter-spacing: -0.02em; white-space: nowrap; }
   .c39s-salary-field {
     flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px;
-    height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #e8dfd1);
-    background: var(--bg, #fbf7f0); color: var(--ink, #2a2119);
+    height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #E1E7E4);
+    background: var(--bg, #F4F6F5); color: var(--ink, #121916);
   }
   .c39s-salary-field:focus-within { border-color: var(--accent, #1C4836); box-shadow: 0 0 0 3px var(--accent-soft, #EBF2EE); }
   .c39s-salary-field input {
@@ -662,11 +662,11 @@
   .c39s-typechips { display: flex; gap: 6px; margin-top: 8px; }
   .c39s-typebtn {
     flex: 1 1 0; min-height: 38px; padding: 0 10px; border-radius: 999px;
-    border: 1.5px solid var(--line, #e8dfd1); background: var(--card, #fffdfa); color: var(--muted);
+    border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #FFFFFF); color: var(--muted);
     font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: var(--on-accent, #fffdfa); }
+  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: var(--on-accent, #FFFFFF); }
   .c39s-typebtn:active { transform: scale(.98); }
   .c39s-typebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* v40: 자동 연동 중에는 ② 결과 카드의 큰 숫자를 접어 상단 요약과 중복을 줄임 */
@@ -677,8 +677,8 @@
   details.c39s-fold { border: 0; padding: 0; margin: 0; }
   details.c39s-fold > summary { display: none; }
   body.rl-calc-auto details.c39s-fold {
-    border-radius: 20px; background: var(--card, #fffdfa); overflow: hidden;
-    border: 1px solid var(--line, #e8dfd1);
+    border-radius: 20px; background: var(--card, #FFFFFF); overflow: hidden;
+    border: 1px solid var(--line, #E1E7E4);
   }
   body.rl-calc-auto details.c39s-fold > summary {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -742,7 +742,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-40" />
 </head>
 <body>
 <div class="wrap">
@@ -982,7 +982,7 @@
         </div>
         <div class="legend">
           <span><i class="dot" style="background:var(--good)"></i>실수령</span>
-          <span><i class="dot" style="background:#a39080"></i>원천징수</span>
+          <span><i class="dot" style="background:#7A8A84"></i>원천징수</span>
           <span><i class="dot" style="background:var(--warn)"></i>추가 세금</span>
           <span><i class="dot" style="background:var(--bad)"></i>추가 건보료</span>
         </div>
@@ -1023,7 +1023,7 @@
         <button type="button" class="share-btn payslip-btn" id="payslipBtn">🧾 배당 월급명세서 저장</button>
       </div>
 
-      <details id="breakdownDetails" style="margin-top:12px; border-top:1px solid var(--line, #e8dfd1); padding-top:10px;">
+      <details id="breakdownDetails" style="margin-top:12px; border-top:1px solid var(--line, #E1E7E4); padding-top:10px;">
         <summary style="cursor:pointer; font-size:13px; font-weight:700;">계산 과정 자세히 보기 ▾</summary>
         <div class="detail-body" id="breakdownBody" style="margin-top:8px; font-size:12.5px; line-height:1.6;"></div>
       </details>
@@ -1885,13 +1885,13 @@
     var c = document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    var ink = "#2d241e", muted = "#74665b", line = "#e8dfd1", accent = "#1C4836";
+    var ink = "#121916", muted = "#5C6963", line = "#E1E7E4", accent = "#1C4836";
 
-    ctx.fillStyle = "#fbf7f0";
+    ctx.fillStyle = "#F4F6F5";
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = accent;
     ctx.fillRect(0, 0, W, 14);
-    drawRoundedBox(ctx, 48, 56, W - 96, H - 112, 40, "#fffdfa", line, 2);
+    drawRoundedBox(ctx, 48, 56, W - 96, H - 112, 40, "#FFFFFF", line, 2);
 
     var L = 104, R = W - 104, CW = R - L;
     ctx.textAlign = "left";
@@ -1917,7 +1917,7 @@
 
     // 핵심 조건
     var condTop = 300, condH = 216;
-    drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#f5efe4", line, 2);
+    drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#EEF2F0", line, 2);
     var col1X = L + 32, col2X = L + 32 + 436;
     var typeLabel = divType === "us" ? "미국 직투 배당 (15%)" : (divType === "domestic" ? "국내 일반배당 (가산 10%)" : (divType === "mixed" ? "혼합 입력 (미국+ETF+국내배당)" : "이자·국내ETF 등 (가산 없음)"));
     var conds = [
@@ -1946,7 +1946,7 @@
     var netText = fmt(r.netMonth);
     fitCanvasFont(ctx, netText, CW - 72, "800", 84, 44);
     ctx.fillText(netText, L + 36, heroTop + 148);
-    ctx.fillStyle = "#74665b";
+    ctx.fillStyle = "#5C6963";
     ctx.font = "600 30px " + shareFont;
     ctx.fillText("연 실수령 " + fmt(r.netYear), L + 36, heroTop + 204);
 
@@ -1960,7 +1960,7 @@
     ];
     for (var ki = 0; ki < kpis.length; ki++) {
       var kx = L + ki * (bw + gap);
-      drawRoundedBox(ctx, kx, kpiTop, bw, kpiH, 24, "#f5efe4", line, 2);
+      drawRoundedBox(ctx, kx, kpiTop, bw, kpiH, 24, "#EEF2F0", line, 2);
       ctx.fillStyle = muted;
       ctx.font = "600 21px " + shareFont;
       ctx.fillText(kpis[ki].label, kx + 22, kpiTop + 54);
@@ -2003,7 +2003,7 @@
     ctx.fillStyle = muted;
     ctx.font = "800 27px " + shareFont;
     ctx.fillText("ronyanglab.com · 2026년 기준 간편 추정", W / 2, 1198);
-    ctx.fillStyle = "#9c8b7d";
+    ctx.fillStyle = "#5C6963";
     ctx.font = "500 21px " + shareFont;
     ctx.fillText("실제 세금·건보료는 개인 조건에 따라 달라질 수 있습니다", W / 2, 1238);
     ctx.textAlign = "left";
@@ -2053,9 +2053,9 @@
     var c = document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    var cocoa = "#2d241e", muted = "#74665b", line = "#e8dfd1";
+    var cocoa = "#121916", muted = "#5C6963", line = "#E1E7E4";
     var accent = "#1C4836", accentSoft = "#EBF2EE", gold = "#C9972C", goldSoft = "#FDF5E2", goldInk = "#8A6218", sage = "#2f6b47", sageSoft = "#eaf3ec";
-    var cream = "#fbf7f0", paper = "#fffdfa";
+    var cream = "#F4F6F5", paper = "#FFFFFF";
 
     ctx.fillStyle = cream;
     ctx.fillRect(0, 0, W, H);
@@ -2117,7 +2117,7 @@
     // 헤더 굵은 괘선
     ctx.fillStyle = cocoa;
     ctx.fillRect(L, 254, CW, 4);
-    ctx.fillStyle = "#d8cdbd";
+    ctx.fillStyle = "#D5DFDA";
     ctx.fillRect(L, 264, CW, 2);
 
     var nums = payslipMonthlyNumbers(r);
@@ -2198,7 +2198,7 @@
     dedRow(802, "추가 건강보험료 (건강+장기요양)", nhisSub, nums.nhisM);
 
     ctx.save();
-    ctx.strokeStyle = "#d8cdbd"; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.strokeStyle = "#D5DFDA"; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
     ctx.beginPath(); ctx.moveTo(L, 862); ctx.lineTo(R, 862); ctx.stroke();
     ctx.restore();
 
@@ -2218,7 +2218,7 @@
     ctx.fillStyle = "#dcebdf";
     ctx.font = "700 26px " + shareFont;
     ctx.fillText("차인지급액 (실수령액)", L + 36, boxY + 54);
-    ctx.fillStyle = "#fffdfa";
+    ctx.fillStyle = "#FFFFFF";
     var netStr = wonText(nums.netM);
     fitCanvasFont(ctx, netStr, 560, "900", 78, 46);
     ctx.fillText(netStr, L + 36, boxY + 142);
@@ -2227,7 +2227,7 @@
     ctx.fillStyle = "#dcebdf";
     ctx.font = "700 22px " + shareFont;
     ctx.fillText("실효 부담률", R - 36, boxY + 54);
-    ctx.fillStyle = "#fffdfa";
+    ctx.fillStyle = "#FFFFFF";
     ctx.font = "800 46px " + shareFont;
     ctx.fillText((r.effRate * 100).toFixed(1) + "%", R - 36, boxY + 120);
     ctx.fillStyle = "#dcebdf";
@@ -3427,8 +3427,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-39" defer></script>
-<script src="./nav-drawer.js?v=44-39" defer></script>
+<script src="./pwa-banner.js?v=44-40" defer></script>
+<script src="./nav-drawer.js?v=44-40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

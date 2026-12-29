@@ -48,13 +48,13 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #fbf7f0;
-    --card: #fffdfa;
-    --ink: #2d241e;
-    --muted: #74665b;
-    --line: #e8dfd1;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
+    --ink: #121916;
+    --muted: #5C6963;
+    --line: #E1E7E4;
     --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4; --cons: #cf9a2e;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0; --cons: #cf9a2e;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
@@ -72,7 +72,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -291,7 +291,7 @@
   }
   .hero-main .hero-label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); }
   .hero-main .hero-timing {
-    font-size: clamp(25px, 7.2vw, 32px); font-weight: 800; letter-spacing: -0.02em;
+    font-size: clamp(25px, 7.2vw, 32px); font-weight: 700; letter-spacing: -0.02em;
     line-height: 1.18; font-variant-numeric: tabular-nums; word-break: keep-all;
   }
   .hero-main .hero-fire {
@@ -299,7 +299,7 @@
     margin-top: 2px; font-variant-numeric: tabular-nums;
   }
   .hero-main .hero-fire .hf-k { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .hero-main .hero-fire strong { font-size: 20px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.02em; word-break: keep-all; }
+  .hero-main .hero-fire strong { font-size: 20px; font-weight: 700; color: var(--accent-ink); letter-spacing: -0.02em; word-break: keep-all; }
   .tax-badge {
     display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
     font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
@@ -542,7 +542,7 @@
     margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
-  .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
+  .footer-note .fn-meta { font-size: 11px; color: #5C6963; }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
   .disclaimer {
@@ -595,9 +595,9 @@
   .scn-empty-msg { margin: 0 0 14px; font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; word-break: keep-all; }
   .scn-empty-first {
     width: 100%; min-height: 48px; border: 0; border-radius: 999px;
-    background: var(--accent-ink); color: var(--on-accent, #fffdfa);
+    background: var(--accent-ink); color: var(--on-accent, #FFFFFF);
     font: inherit; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
-    box-shadow: 0 8px 18px rgba(155,79,43,.22);
+    box-shadow: 0 8px 18px rgba(28,72,54,.22);
   }
   .scn-empty-first:active { transform: scale(.98); }
   .scn-empty-demo { display: block; width: 100%; margin: 10px auto 0; padding: 8px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; }
@@ -605,7 +605,7 @@
   .scn-empty-pf {
     display: flex; align-items: center; justify-content: center; gap: 7px;
     width: fit-content; max-width: 100%; margin: 0 auto 14px; padding: 8px 13px;
-    border: 1px solid var(--line); border-radius: 14px; background: var(--soft, #f5efe4);
+    border: 1px solid var(--line); border-radius: 14px; background: var(--soft, #EEF2F0);
     color: var(--muted); text-align: center;
     font-size: 12.5px; font-weight: 800; line-height: 1.45; letter-spacing: -0.02em;
   }
@@ -620,7 +620,7 @@
     border-color: #9ccdab; background: var(--good-soft, #eaf3ec); color: var(--good, #43714f);
     box-shadow: 0 0 0 3px rgba(67,113,79,.09);
   }
-  .scn-empty-pf.is-linked .sepf-ic { background: var(--good, #43714f); color: var(--card, #fffdfa); font-size: 12px; }
+  .scn-empty-pf.is-linked .sepf-ic { background: var(--good, #43714f); color: var(--card, #FFFFFF); font-size: 12px; }
   .scn-empty-pf.is-manual { border-style: dashed; }
 
   /* v44: 빈 상태 카드 → 한 줄 슬림 바 ([자동 연동 배지] + [+ 첫 플랜 만들기] + [예시]) */
@@ -667,16 +667,16 @@
   .scn-demo-bar[hidden] { display: none; }
   .scn-demo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .scn-demo-msg { flex: 1 1 auto; min-width: 0; line-height: 1.45; word-break: keep-all; }
-  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #1C4836); border-radius: 999px; background: var(--card, #fffdfa); color: var(--accent-ink, #163A2B); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #1C4836); border-radius: 999px; background: var(--card, #FFFFFF); color: var(--accent-ink, #163A2B); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
   .scn-demo-cond {
-    margin: 0; padding: 6px 9px; border-radius: 9px; background: var(--card, #fffdfa);
-    font-size: 12px; font-weight: 700; line-height: 1.5; color: #6b5c4f; letter-spacing: -0.01em;
+    margin: 0; padding: 6px 9px; border-radius: 9px; background: var(--card, #FFFFFF);
+    font-size: 12px; font-weight: 700; line-height: 1.5; color: #5C6963; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-demo-cond b { margin-right: 5px; color: var(--accent-ink, #163A2B); font-weight: 800; }
   .scn-demo-edit {
     display: block; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
-    background: var(--accent-ink, #163A2B); color: var(--on-accent, #fffdfa);
+    background: var(--accent-ink, #163A2B); color: var(--on-accent, #FFFFFF);
     font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
   }
   .scn-demo-edit:active { transform: scale(0.98); }
@@ -703,7 +703,7 @@
   }
   .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #163A2B); }
   .scn-cond-text {
-    font-size: 12px; font-weight: 700; line-height: 1.5; color: #6b5c4f; letter-spacing: -0.01em;
+    font-size: 12px; font-weight: 700; line-height: 1.5; color: #5C6963; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-cond-edit {
@@ -711,7 +711,7 @@
     background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800;
     white-space: nowrap; cursor: pointer;
   }
-  .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #fffdfa); }
+  .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
 
   /* v43-3: 시트 상단 내 포트폴리오 연동 버튼 */
   .scn-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -10px 0 16px; }
@@ -725,7 +725,7 @@
   .scn-link-msg.is-ok { color: var(--accent-ink, #163A2B); }
 
   /* 바텀시트 (입력) */
-  .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(22,15,10,0.52); }
+  .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,17,14,0.52); }
   .scn-sheet {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; margin: 0 auto;
     width: 100%; max-width: 720px; max-height: 92vh; max-height: 92dvh;
@@ -823,7 +823,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-40" />
 </head>
 <body>
 <div class="wrap">
@@ -2806,16 +2806,16 @@
 
     var css = getComputedStyle(document.documentElement);
     var isDark = (typeof window.rlIsDark === "function") ? !!window.rlIsDark() : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); /* v44-26: 3단 테마(수동 data-theme 포함) 차트 색 */
-    var ink = (css.getPropertyValue("--ink") || "#2d241e").trim();
-    var muted = (css.getPropertyValue("--muted") || "#74665b").trim();
-    var line = (css.getPropertyValue("--line") || "#e8dfd1").trim();
+    var ink = (css.getPropertyValue("--ink") || "#121916").trim();
+    var muted = (css.getPropertyValue("--muted") || "#5C6963").trim();
+    var line = (css.getPropertyValue("--line") || "#E1E7E4").trim();
     var accent = isDark ? "#4EA885" : "#1C4836";
     var good = isDark ? "#4EB39E" : "#43714f";
     var warn = isDark ? "#E8B45E" : "#9c5a0c";
     var cCons = (css.getPropertyValue("--cons") || "#cf9a2e").trim() || "#cf9a2e";
     var cBase = accent;
     var cOpt = good;
-    var font = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    var font = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif';
 
     ctx.clearRect(0, 0, w, h);
 
@@ -2926,7 +2926,7 @@
     if (res.mainProj.retireMonth >= 0 && res.mainProj.retireAge != null) {
       var mx = xOfAge(res.mainProj.retireAge);
       ctx.save();
-      ctx.strokeStyle = isDark ? "#cdbfb0" : "#74665b";
+      ctx.strokeStyle = isDark ? "#cdbfb0" : "#5C6963";
       ctx.lineWidth = 1.4;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -2938,8 +2938,8 @@
       ctx.font = "700 10px " + font;
       var tw = ctx.measureText(label).width + 12;
       var bx = clamp(mx - tw / 2, left + 1, right - tw - 1);
-      ctx.fillStyle = isDark ? "#312924" : "#fffdfa";
-      ctx.strokeStyle = isDark ? "#9c8b7d" : "#c9bba9";
+      ctx.fillStyle = isDark ? "#312924" : "#FFFFFF";
+      ctx.strokeStyle = isDark ? "#9c8b7d" : "#C3D0CA";
       ctx.lineWidth = 1;
       roundRect(ctx, bx, top + 1, tw, 17, 5);
       ctx.fill();
@@ -2984,7 +2984,7 @@
           ctx.arc(rx, ry, 3.5, 0, Math.PI * 2);
           ctx.fillStyle = lineColors[s];
           ctx.fill();
-          ctx.strokeStyle = isDark ? "#1c1714" : "#fffdfa";
+          ctx.strokeStyle = isDark ? "#1c1714" : "#FFFFFF";
           ctx.lineWidth = 1.5;
           ctx.stroke();
         }
@@ -3495,8 +3495,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-39" defer></script>
-<script src="./nav-drawer.js?v=44-39" defer></script>
+<script src="./pwa-banner.js?v=44-40" defer></script>
+<script src="./nav-drawer.js?v=44-40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

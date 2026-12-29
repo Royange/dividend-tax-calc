@@ -48,20 +48,20 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #fbf7f0;
-    --card: #fffdfa;
-    --ink: #2d241e;
-    --muted: #74665b;
-    --line: #e8dfd1;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
+    --ink: #121916;
+    --muted: #5C6963;
+    --line: #E1E7E4;
     --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
     --warn-soft: #fef3c7;
     --bad: #b83c32;
     --bad-soft: #fdecec;
-    --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
+    --shadow: 0 1px 2px rgba(18,25,22,0.04), 0 10px 28px rgba(18,25,22,0.06);
   }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
   input, select, textarea, button { color-scheme: light dark; }
@@ -72,7 +72,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -587,14 +587,14 @@
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11.5px; color: var(--muted); line-height: 1.6; padding: 0 20px; }
-  .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
+  .footer-note .fn-meta { font-size: 11px; color: #5C6963; }
 
   /* ================= v38: 🎯 올해 배당 목표 카드 (home · goal 공통) ================= */
   .goal-card-box {
     display: block; min-width: 0;
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
     padding: 12px 13px; margin: 0 0 10px;
-    box-shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
+    box-shadow: 0 1px 2px rgba(18,25,22,0.04), 0 10px 28px rgba(18,25,22,0.06);
   }
   .goal-card-box[hidden] { display: none; }
   .goal-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
@@ -615,7 +615,7 @@
   }
   .goal-edit-btn:active { transform: scale(0.97); background: var(--accent-soft); }
   .goal-now-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 6px; margin: 5px 0 0; }
-  .goal-now { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent-ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
+  .goal-now { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; color: var(--accent-ink); font-variant-numeric: tabular-nums; line-height: 1.2; }
   .goal-sep { font-size: 13px; font-weight: 700; color: var(--muted); }
   .goal-target { font-size: 14px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .goal-pct { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -680,9 +680,9 @@
 <style>
   /* ================= v39: 홈 — 토스·도미노급 초심플 (웜톤 유지) ================= */
   .v39 {
-    --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #5c4e41; --v-faint: #6b5c4f;
-    --v-line: #ece3d4; --v-accent: #1C4836; --v-accent-ink: #163A2B; --v-accent-soft: #EBF2EE;
-    --v-soft: #f6efe4; --v-bar: #eee4d3; --v-track: #ece1cf; --v-good: #3c7a55;
+    --v-card: #ffffff; --v-ink: #121916; --v-muted: #5C6963; --v-faint: #5C6963;
+    --v-line: #E1E7E4; --v-accent: #1C4836; --v-accent-ink: #163A2B; --v-accent-soft: #EBF2EE;
+    --v-soft: #EEF2F0; --v-bar: #E1E7E4; --v-track: #DCE4E0; --v-good: #3c7a55;
     --v-warn: #b96a00; --v-over: #c94a3c;
   }
   .wrap.v39 { padding: 0 0 22px; }
@@ -722,10 +722,10 @@
   }
   .h39-ledger:active { transform: scale(.96); }
   .h39-big {
-    margin: 2px 0 0; font-size: 42px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
+    margin: 2px 0 0; font-size: 42px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em;
     color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .h39-big .u { font-size: 28px; font-weight: 800; margin-left: 3px; letter-spacing: -0.03em; }
+  .h39-big .u { font-size: 28px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
   @media (max-width: 359px) { .h39-big { font-size: 36px; } .h39-big .u { font-size: 24px; } }
   .h39-goal {
     display: flex; align-items: center; gap: 8px; width: 100%; margin: 8px 0 0; padding: 0;
@@ -760,7 +760,7 @@
     text-decoration: none; text-align: center; word-break: keep-all;
   }
   .h39-payslip:active { transform: scale(0.98); }
-  .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: 0 1px 2px rgba(42,33,25,.05); }
+  .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: 0 1px 2px rgba(18,25,22,.05); }
   .h39-edit[hidden] { display: none; }
   .h39-edit label { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted); }
   .h39-edit-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
@@ -772,7 +772,7 @@
   .h39-edit-row .unit { font-size: 13px; font-weight: 600; color: var(--v-muted); }
   .h39-save {
     height: 42px; padding: 0 16px; border-radius: 12px; border: 0; background: var(--v-accent);
-    color: #fffdfa; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    color: #FFFFFF; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
   }
   .h39-edit-msg { margin: 6px 0 0; font-size: 11.5px; font-weight: 600; color: var(--bad); }
   .h39-edit-msg:empty { display: none; }
@@ -792,7 +792,7 @@
     font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer;
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #fbf7f0; font-weight: 800; }
+  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #F4F6F5; font-weight: 800; }
   .h39-tabs + label { margin-top: 10px; }
   .h39-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .h39-presets[hidden] { display: none; }
@@ -810,7 +810,7 @@
   /* 첫 방문 온보딩 카드 */
   .ob39 {
     margin-top: 2px; padding: 22px 20px 14px; border-radius: 24px;
-    background: var(--v-card); box-shadow: 0 1px 3px rgba(42,33,25,.05);
+    background: var(--v-card); box-shadow: 0 1px 3px rgba(18,25,22,.05);
   }
   .ob39-badge {
     display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
@@ -820,8 +820,8 @@
   .ob39-sub { margin: 8px 0 0; font-size: 13px; color: var(--v-muted); line-height: 1.55; word-break: keep-all; }
   .ob39-cta {
     display: flex; align-items: center; justify-content: center; gap: 6px; height: 50px; margin-top: 16px;
-    border-radius: 999px; background: var(--v-accent); color: #fffdfa; font-size: 15px; font-weight: 800;
-    text-decoration: none; letter-spacing: -0.02em; box-shadow: 0 8px 18px rgba(155,79,43,.24);
+    border-radius: 999px; background: var(--v-accent); color: #FFFFFF; font-size: 15px; font-weight: 800;
+    text-decoration: none; letter-spacing: -0.02em; box-shadow: 0 8px 18px rgba(28,72,54,.24);
   }
   .ob39-cta:active { filter: brightness(.96); }
   .ob39-cta svg { width: 18px; height: 18px; }
@@ -873,7 +873,7 @@
   .wk39-empty a { color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-40" />
 </head>
 <body>
 <div class="wrap v39">
@@ -1010,7 +1010,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-39"></script>
+<script src="./rl-calview.js?v=44-40"></script>
 <script>
 (function () {
   "use strict";
@@ -2178,8 +2178,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-39" defer></script>
-<script src="./nav-drawer.js?v=44-39" defer></script>
+<script src="./pwa-banner.js?v=44-40" defer></script>
+<script src="./nav-drawer.js?v=44-40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

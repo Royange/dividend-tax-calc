@@ -48,20 +48,20 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #fbf7f0;
-    --card: #fffdfa;
-    --ink: #2d241e;
-    --muted: #74665b;
-    --line: #e8dfd1;
+    --bg: #F4F6F5;
+    --card: #FFFFFF;
+    --ink: #121916;
+    --muted: #5C6963;
+    --line: #E1E7E4;
     --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
     --warn-soft: #fef3c7;
     --bad: #b83c32;
     --bad-soft: #fdecec;
-    --shadow: 0 1px 2px rgba(45,36,30,0.04), 0 10px 28px rgba(45,36,30,0.06);
+    --shadow: 0 1px 2px rgba(18,25,22,0.04), 0 10px 28px rgba(18,25,22,0.06);
   }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
   input, select, textarea, button { color-scheme: light dark; }
@@ -72,7 +72,7 @@
   html, body {
     margin: 0; padding: 0;
     background: var(--bg); color: var(--ink);
-    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
     line-height: 1.45;
   }
   .wrap {
@@ -310,7 +310,7 @@
   .acct-chip.on { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
   .rc-add-go {
     flex: 1 1 100%; min-height: 40px; border: 0; border-radius: 10px; background: var(--accent);
-    color: #fffdfa; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    color: #FFFFFF; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
   .rc-add-msg { flex: 1 1 100%; margin: 2px 0 0; font-size: 11px; font-weight: 700; color: var(--ink); line-height: 1.45; }
   .rc-add-msg:empty { display: none; }
@@ -349,7 +349,7 @@
     margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
   }
   .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
-  .footer-note .fn-meta { font-size: 11px; color: #6b5c4f; }
+  .footer-note .fn-meta { font-size: 11px; color: #5C6963; }
   .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
   .footer-note { text-align: center; font-size: 11px; color: var(--muted); }
   /* 하단 설명 글 */
@@ -408,7 +408,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-40" />
 </head>
 <body>
 <div class="wrap">
@@ -1521,8 +1521,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-39" defer></script>
-<script src="./nav-drawer.js?v=44-39" defer></script>
+<script src="./pwa-banner.js?v=44-40" defer></script>
+<script src="./nav-drawer.js?v=44-40" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
