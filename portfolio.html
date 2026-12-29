@@ -1152,6 +1152,16 @@
   .pf39-accchips { display: flex; gap: 6px; flex-wrap: wrap; }
   .pf39-accchips button { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--v-line, #E1E7E4); background: var(--v-card, #fff); color: var(--v-muted, #5C6963); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
   .pf39-accchips button.on { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #F4F6F5); font-weight: 800; }
+  /* v44-41: 계좌 별칭 · 증권사 원탭 칩 — 내 기존 별칭(맨 앞) + 기본 증권사 추천 */
+  .pf39-qc { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .pf39-qc[hidden] { display: none; }
+  .pf39-qc-row { display: flex; align-items: flex-start; gap: 6px; }
+  .pf39-qc-lbl { flex: none; min-width: 42px; padding-top: 8px; font-size: 11px; font-weight: 800; color: var(--v-muted, #5C6963); letter-spacing: -0.01em; white-space: nowrap; }
+  .pf39-qc-list { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pf39-qchip { display: inline-flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--v-line, #E1E7E4); background: var(--v-card, #fff); color: var(--v-ink, #121916); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pf39-qchip:active { transform: scale(.97); }
+  .pf39-qchip.is-mine { border-color: var(--v-accent, #1C4836); background: var(--v-accent-soft, #EBF2EE); color: var(--v-accent-ink, #163A2B); font-weight: 800; }
+  .pf39-qchip.on, .pf39-qchip.is-mine.on { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #F4F6F5); font-weight: 800; }
   .pf39-hint { margin: 8px 0 0; font-size: 12px; font-weight: 500; color: var(--v-muted, #5C6963); line-height: 1.55; word-break: keep-all; }
   .pf39-hint b { color: var(--v-ink, #121916); }
   .pf39-msg { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: var(--v-bad, #b84a3c); min-height: 0; }
@@ -1331,7 +1341,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-40" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-41" />
 </head>
 <body>
 <div class="wrap">
@@ -1631,7 +1641,7 @@
     <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
     <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
     <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
-    <p>· <strong>별칭/메모</strong>: 같은 계좌 안에서도 ‘배당계좌·직투계좌·키움’처럼 종목 행을 나눠 관리하는 이름표예요. 별칭이 다르면 같은 종목도 별도 행으로 저장되고, 상단 2줄 별칭 칩으로 골라 볼 수 있어요. 세금·건보료 계산은 계좌(일반·ISA·연금저축·IRP) 기준 그대로예요.</p>
+    <p>· <strong>계좌 별칭 · 증권사</strong>: 같은 계좌 안에서도 ‘키움·토스·배당계좌’처럼 종목 행을 나눠 관리하는 이름표예요. 별칭이 다르면 같은 종목도 별도 행으로 저장되고, 상단 2줄 별칭 칩으로 골라 볼 수 있어요. 한 번 쓴 별칭은 다음 종목 추가 때 맨 앞 원탭 칩으로 자동 표시돼요. 세금·건보료 계산은 계좌(일반·ISA·연금저축·IRP) 기준 그대로예요.</p>
     <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1 · 배당 기록 rl_dividend_log_v1)에만 저장되며 서버로 보내지 않아요.</p>
     </div>
     </div>
@@ -1699,8 +1709,10 @@
       <input id="addAvgFxInput" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 1,350" />
     </div>
     <p class="pf39-hint" id="addAvgHint">평단가를 넣으면 수익률이 표시돼요 · 해외 종목은 달러 평단가와 매수 환율, 또는 원화 평단가 중 편한 방식으로 입력해요.</p>
-    <label class="pf39-lbl" for="addMemoInput">별칭/메모 (선택)</label>
+    <label class="pf39-lbl" for="addMemoInput">계좌 별칭 · 증권사 (선택)</label>
     <input id="addMemoInput" type="text" maxlength="16" autocomplete="off" placeholder="예: 키움 · 토스 · 배당계좌 (다르면 따로 저장)" />
+    <!-- v44-41: 내 기존 별칭(맨 앞) + 기본 증권사 원탭 칩 -->
+    <div class="pf39-qc" id="addMemoChips" role="group" aria-label="계좌 별칭 · 증권사 원탭 선택" hidden></div>
     <p class="pf39-hint" id="addMemoHint">별칭이 다르면 같은 종목도 합산되지 않고 따로 저장돼요.</p>
     <span class="pf39-lbl">계좌</span>
     <div class="pf39-accchips" id="addAcctChips" role="group" aria-label="계좌 선택">
@@ -1762,7 +1774,7 @@
       <h2 id="manageSheetTitle">관리</h2>
       <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
     </div>
-    <p class="pf39-hint">티커를 바꾸거나 수량 −/＋, 계좌 · 별칭(메모) · 평단가를 고치면 바로 저장되고 다른 탭에도 자동 연동돼요. 해외 종목 평단가는 <b>달러 평단가 + 매수 환율(선택)</b> 또는 <b>원화 평단가</b> 중 편한 방식으로 넣어요. 최대 50종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
+    <p class="pf39-hint">티커를 바꾸거나 수량 −/＋, 계좌 · 계좌 별칭(증권사) · 평단가를 고치면 바로 저장되고 다른 탭에도 자동 연동돼요. 해외 종목 평단가는 <b>달러 평단가 + 매수 환율(선택)</b> 또는 <b>원화 평단가</b> 중 편한 방식으로 넣어요. 최대 50종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
     <div id="holdingList" aria-label="보유 종목 목록"></div>
     <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
     <div class="pf39-manage-tools">
@@ -2691,6 +2703,7 @@
     addFxWrap: document.getElementById("addFxWrap"),
     addAvgFxInput: document.getElementById("addAvgFxInput"),
     addMemoInput: document.getElementById("addMemoInput"),
+    addMemoChips: document.getElementById("addMemoChips"),
     addMemoHint: document.getElementById("addMemoHint"),
     addAvgHint: document.getElementById("addAvgHint"),
     addAcctChips: document.getElementById("addAcctChips"),
@@ -2933,14 +2946,14 @@
       var memoRow = document.createElement("div");
       memoRow.className = "hr-memo";
       var memoLbl = document.createElement("label");
-      memoLbl.textContent = "별칭/메모 (선택)";
+      memoLbl.textContent = "계좌 별칭 · 증권사 (선택)";
       var memoInput = document.createElement("input");
       memoInput.type = "text";
       memoInput.maxLength = MEMO_MAX;
       memoInput.autocomplete = "off";
-      memoInput.placeholder = "예: 배당계좌 · 직투계좌 · 키움";
+      memoInput.placeholder = "예: 키움 · 토스 · 배당계좌";
       memoInput.value = memoOf(h.memo);
-      memoInput.setAttribute("aria-label", (idx + 1) + "번 종목 별칭/메모(선택)");
+      memoInput.setAttribute("aria-label", (idx + 1) + "번 종목 계좌 별칭·증권사(선택)");
       memoInput.addEventListener("input", function () {
         var v = memoOf(memoInput.value);
         if (memoOf(state.items[idx].memo) !== v) {
@@ -5338,6 +5351,68 @@
       nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
   }
+  /* v44-41: 계좌 별칭 · 증권사 원탭 칩 — 내 기존 별칭을 맨 앞에 자동 노출하고 기본 증권사 추천과 중복을 뺀다 */
+  var ADD_BROKER_CHIPS = ["키움", "토스", "미래에셋", "삼성", "NH", "KB"];
+  var ADD_MEMO_CHIP_MAX = 8;
+  function collectMyMemoAliases() {
+    var out = [], seen = {};
+    for (var i = state.items.length - 1; i >= 0; i--) {
+      var m = memoOf(state.items[i] && state.items[i].memo);
+      if (!m) continue;
+      var k = m.toLowerCase();
+      if (seen[k]) continue;
+      seen[k] = 1;
+      out.push(m);
+      if (out.length >= ADD_MEMO_CHIP_MAX) break;
+    }
+    return out;
+  }
+  function renderAddMemoChips() {
+    var box = els.addMemoChips;
+    if (!box) return;
+    var mine = collectMyMemoAliases();
+    var seen = {};
+    for (var i = 0; i < mine.length; i++) seen[mine[i].toLowerCase()] = 1;
+    var brokers = [];
+    for (var j = 0; j < ADD_BROKER_CHIPS.length; j++) {
+      if (seen[ADD_BROKER_CHIPS[j].toLowerCase()]) continue;
+      brokers.push(ADD_BROKER_CHIPS[j]);
+    }
+    var html = "";
+    if (mine.length) {
+      html += '<div class="pf39-qc-row"><span class="pf39-qc-lbl">내 별칭</span><div class="pf39-qc-list">';
+      for (var a = 0; a < mine.length; a++) html += '<button type="button" class="pf39-qchip is-mine" data-memo-chip="' + esc(mine[a]) + '" aria-pressed="false">' + esc(mine[a]) + '</button>';
+      html += '</div></div>';
+    }
+    if (brokers.length) {
+      html += '<div class="pf39-qc-row"><span class="pf39-qc-lbl">증권사</span><div class="pf39-qc-list">';
+      for (var c = 0; c < brokers.length; c++) html += '<button type="button" class="pf39-qchip" data-memo-chip="' + esc(brokers[c]) + '" aria-pressed="false">' + esc(brokers[c]) + '</button>';
+      html += '</div></div>';
+    }
+    box.innerHTML = html;
+    box.hidden = !html;
+    syncAddMemoChips();
+  }
+  function syncAddMemoChips() {
+    var box = els.addMemoChips;
+    if (!box) return;
+    var cur = memoOf(els.addMemoInput ? els.addMemoInput.value : "").toLowerCase();
+    var btns = box.querySelectorAll("button[data-memo-chip]");
+    for (var i = 0; i < btns.length; i++) {
+      var on = cur !== "" && memoOf(btns[i].getAttribute("data-memo-chip")).toLowerCase() === cur;
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function tapAddMemoChip(btn) {
+    if (!btn || !els.addMemoInput) return;
+    var val = memoOf(btn.getAttribute("data-memo-chip"));
+    if (!val) return;
+    var cur = memoOf(els.addMemoInput.value);
+    els.addMemoInput.value = (cur.toLowerCase() === val.toLowerCase()) ? "" : val;
+    addForm.memo = memoOf(els.addMemoInput.value);
+    syncAddMemoChips();
+  }
   function resetSearchForm() {
     addForm = { acct: "general", symbol: "", name: "", memo: "", avgMode: "usd" };
     addAvgDraft = { usd: "", krw: "" };
@@ -5350,6 +5425,7 @@
     if (els.addSearchSugg) { els.addSearchSugg.hidden = true; els.addSearchSugg.innerHTML = ""; }
     syncAddAvgUI();
     syncAddAcctChips();
+    renderAddMemoChips();
   }
   function catalogNameOf(sym) {
     for (var i = 0; i < TICKER_CATALOG.length; i++) if (TICKER_CATALOG[i].symbol === sym) return TICKER_CATALOG[i].name;
@@ -6232,6 +6308,16 @@
       if (!b) return;
       addForm.acct = acctOf(b.getAttribute("data-acct"));
       syncAddAcctChips();
+    });
+    /* v44-41: 계좌 별칭 · 증권사 원탭 칩 — 탭하면 입력칸 채움 · 같은 칩 재탭이면 해제 · 직접 입력도 그대로 */
+    if (els.addMemoInput) els.addMemoInput.addEventListener("input", function () {
+      addForm.memo = memoOf(els.addMemoInput.value);
+      syncAddMemoChips();
+    });
+    if (els.addMemoChips) els.addMemoChips.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-memo-chip]") : null;
+      if (!b) return;
+      tapAddMemoChip(b);
     });
     /* v44-40: 해외 종목 평단가 입력 방식 [달러 | 원화] 토글 — 입력 중인 값은 방식별로 보관해 되살림 */
     if (els.addAvgModeSeg) els.addAvgModeSeg.addEventListener("click", function (ev) {
@@ -7456,8 +7542,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-40" defer></script>
-<script src="./nav-drawer.js?v=44-40" defer></script>
+<script src="./pwa-banner.js?v=44-41" defer></script>
+<script src="./nav-drawer.js?v=44-41" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

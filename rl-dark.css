@@ -95,6 +95,9 @@
   :root:not([data-theme="light"]) .pf39-sugg { background: #1E1B18; }
   :root:not([data-theme="light"]) .pf39-sugg li:hover, :root:not([data-theme="light"]) .pf39-sugg li:active { background: #152E24; }
   :root:not([data-theme="light"]) .pf39-accchips button.on { background: #4EA885; border-color: #4EA885; color: #10201C; }
+  :root:not([data-theme="light"]) .pf39-qchip { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+  :root:not([data-theme="light"]) .pf39-qchip.is-mine { background: #152E24; border-color: #2F6B55; color: #5EBD97; }
+  :root:not([data-theme="light"]) .pf39-qchip.on, :root:not([data-theme="light"]) .pf39-qchip.is-mine.on { background: #4EA885; border-color: #4EA885; color: #10201C; }
   :root:not([data-theme="light"]) .pf39-ocr-status.is-err { background: #3B1F1D; border-color: #E57368; color: #F09A90; }
   :root:not([data-theme="light"]) .pf39-ocr-badge { background: #3D2C18; color: #E8B45E; }
   :root:not([data-theme="light"]) .pf39-ocr-acct button[aria-pressed="true"], :root:not([data-theme="light"]) .pf39-ocr-ccy button[aria-pressed="true"] { background: #4EA885; border-color: #4EA885; color: #10201C; }
@@ -217,6 +220,9 @@
   :root[data-theme="dark"] .pf39-sugg { background: #1E1B18; }
   :root[data-theme="dark"] .pf39-sugg li:hover, :root[data-theme="dark"] .pf39-sugg li:active { background: #152E24; }
   :root[data-theme="dark"] .pf39-accchips button.on { background: #4EA885; border-color: #4EA885; color: #10201C; }
+  :root[data-theme="dark"] .pf39-qchip { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+  :root[data-theme="dark"] .pf39-qchip.is-mine { background: #152E24; border-color: #2F6B55; color: #5EBD97; }
+  :root[data-theme="dark"] .pf39-qchip.on, :root[data-theme="dark"] .pf39-qchip.is-mine.on { background: #4EA885; border-color: #4EA885; color: #10201C; }
   :root[data-theme="dark"] .pf39-ocr-status.is-err { background: #3B1F1D; border-color: #E57368; color: #F09A90; }
   :root[data-theme="dark"] .pf39-ocr-badge { background: #3D2C18; color: #E8B45E; }
   :root[data-theme="dark"] .pf39-ocr-acct button[aria-pressed="true"], :root[data-theme="dark"] .pf39-ocr-ccy button[aria-pressed="true"] { background: #4EA885; border-color: #4EA885; color: #10201C; }
