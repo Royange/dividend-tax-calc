@@ -1108,13 +1108,8 @@
     -webkit-tap-highlight-color: transparent;
   }
   body.pf-weight-mode .wf-back:active { opacity: .65; }
-  /* v44-46: 종목 행 탭 → [관리] 시트 해당 카드 하이라이트 */
-  @keyframes hrTargetFlash {
-    0% { box-shadow: 0 0 0 2px var(--v-accent, #1C4836); background: var(--v-accent-soft, #EBF2EE); }
-    100% { box-shadow: 0 0 0 2px transparent; background: transparent; }
-  }
+  /* v44-47-1: 단일 종목 시트에서는 카드가 1장만 뜨므로 초록 깜빡임(하이라이트) 없음 */
   .pf39-list .pf39-row { cursor: pointer; }
-  .hold-row.is-target { animation: hrTargetFlash 1.8s ease-out 1; }
 
   /* 관리 / 자산 추가 버튼 */
   .pf39-acts { display: flex; gap: 8px; padding: 18px 0 0; }
@@ -6865,13 +6860,6 @@
     setTimeout(function () {
       var sheet = document.getElementById("manageSheet");
       if (sheet) sheet.scrollTop = 0;
-      var row = sheet ? sheet.querySelector('#holdingList .hold-row[data-idx="' + idx + '"]') : null;
-      if (!row) return;
-      row.classList.remove("is-target");
-      void row.offsetWidth;
-      row.classList.add("is-target");
-      if (openManageFor._t) clearTimeout(openManageFor._t);
-      openManageFor._t = setTimeout(function () { row.classList.remove("is-target"); }, 2000);
     }, 80);
   }
 
