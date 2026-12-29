@@ -1380,7 +1380,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-51" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
 </head>
 <body>
 <div class="wrap">
@@ -1420,8 +1420,8 @@
     <!-- v44-51: 멀티 포트폴리오 칩 바 [전체 | 내 계좌 | 아내 계좌 | + 추가] -->
     <div class="pfp-bar" id="pfpBar" role="group" aria-label="포트폴리오 선택">
       <div class="pfp-chips" id="pfpChips"></div>
-      <button type="button" class="pfp-edit" id="pfpEditBtn" hidden>이름 · 삭제</button>
-      <button type="button" class="pfp-add" id="pfpAddBtn">＋ 추가</button>
+      <!-- v44-52: 별도 [이름 · 삭제] 버튼 제거 → 선택된 계좌 칩 안의 연필 아이콘(✎)으로 이동 -->
+      <button type="button" class="pfp-add" id="pfpAddBtn">＋ 포트폴리오 추가</button>
     </div>
     <div class="pfp-allnote" id="pfpAllNote" hidden>전체 보기는 모든 계좌를 합산한 화면이에요. 종목을 추가·수정하려면 계좌 칩을 선택하세요.</div>
 
@@ -2063,7 +2063,7 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-51"></script>
+<script src="./rl-portfolio.js?v=44-52"></script>
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
@@ -6846,7 +6846,7 @@
   var pfpSheetMode = "add", pfpEditId = null;
   var pfpEls = {
     bar: document.getElementById("pfpBar"), chips: document.getElementById("pfpChips"),
-    addBtn: document.getElementById("pfpAddBtn"), editBtn: document.getElementById("pfpEditBtn"),
+    addBtn: document.getElementById("pfpAddBtn"),
     allNote: document.getElementById("pfpAllNote"),
     scrim: document.getElementById("pfpScrim"), sheet: document.getElementById("pfpSheet"),
     title: document.getElementById("pfpSheetTitle"), name: document.getElementById("pfpNameInput"),
@@ -6855,6 +6855,8 @@
     close: document.getElementById("pfpSheetClose")
   };
   function pfpIsAll() { return !!(PFP && PFP.isAll()); }
+  /* v44-52: 연필 라인 아이콘 — 선택된 계좌 칩 안(오른쪽 끝)에만 표시. 누르면 이름 수정·삭제 시트 */
+  var PFP_PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
   function pfpRender() {
     if (!PFP || !pfpEls.chips) return;
     var act = PFP.getActiveId();
@@ -6862,10 +6864,13 @@
     var html = '<button type="button" class="pfp-chip' + (act === PFP.ALL_ID ? " is-on" : "") + '" data-pfp="' + PFP.ALL_ID + '" aria-pressed="' + (act === PFP.ALL_ID ? "true" : "false") + '">전체</button>';
     for (var i = 0; i < items.length; i++) {
       var on = items[i].id === act;
-      html += '<button type="button" class="pfp-chip' + (on ? " is-on" : "") + '" data-pfp="' + esc(items[i].id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(items[i].name) + (items[i].count > 0 ? '<span class="pfp-n">' + items[i].count + '</span>' : '') + '</button>';
+      /* v44-52: 칩 옆 종목 수 숫자 제거(계좌 번호로 오해) · 선택된 계좌 칩에만 연필 아이콘 */
+      html += '<span class="pfp-chipbox' + (on ? " has-pen" : "") + '">' +
+        '<button type="button" class="pfp-chip' + (on ? " is-on" : "") + '" data-pfp="' + esc(items[i].id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(items[i].name) + '</button>' +
+        (on ? '<button type="button" class="pfp-pen" data-pfp-edit="' + esc(items[i].id) + '" aria-label="' + esc(items[i].name) + ' 이름 수정 · 삭제" title="이름 · 삭제">' + PFP_PEN_SVG + '</button>' : '') +
+        '</span>';
     }
     pfpEls.chips.innerHTML = html;
-    if (pfpEls.editBtn) pfpEls.editBtn.hidden = (act === PFP.ALL_ID);
     if (pfpEls.allNote) pfpEls.allNote.hidden = !(act === PFP.ALL_ID);
     document.body.classList.toggle("pfp-all-mode", act === PFP.ALL_ID);
   }
@@ -6907,6 +6912,9 @@
   function pfpBind() {
     if (!PFP || !pfpEls.bar) return;
     pfpEls.chips.addEventListener("click", function (ev) {
+      /* v44-52: 선택된 계좌 칩 안 연필 아이콘 → 이름 수정·삭제 시트 */
+      var pen = ev.target && ev.target.closest ? ev.target.closest("button[data-pfp-edit]") : null;
+      if (pen) { ev.preventDefault(); pfpOpenSheet("edit", pen.getAttribute("data-pfp-edit")); return; }
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-pfp]") : null;
       if (!b) return;
       pfpSetActive(b.getAttribute("data-pfp"));
@@ -6914,10 +6922,6 @@
     if (pfpEls.addBtn) pfpEls.addBtn.addEventListener("click", function () {
       if (PFP.list().length >= PFP.MAX) { toast("포트폴리오는 최대 " + PFP.MAX + "개까지 만들 수 있어요"); return; }
       pfpOpenSheet("add", null);
-    });
-    if (pfpEls.editBtn) pfpEls.editBtn.addEventListener("click", function () {
-      var a = PFP.getActive();
-      if (a && a.id !== PFP.ALL_ID) pfpOpenSheet("edit", a.id);
     });
     if (pfpEls.scrim) pfpEls.scrim.addEventListener("click", pfpCloseSheet);
     if (pfpEls.close) pfpEls.close.addEventListener("click", pfpCloseSheet);
@@ -7967,8 +7971,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-51" defer></script>
-<script src="./nav-drawer.js?v=44-51" defer></script>
+<script src="./pwa-banner.js?v=44-52" defer></script>
+<script src="./nav-drawer.js?v=44-52" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

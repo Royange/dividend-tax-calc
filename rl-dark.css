@@ -282,6 +282,12 @@
 .pfp-chip { flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #fff); color: var(--muted, #5C6963); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
 .pfp-chip.is-on { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: #fff; }
 .pfp-chip .pfp-n { opacity: .65; font-weight: 600; margin-left: 4px; font-size: 11.5px; }
+/* v44-52: 선택된 계좌 칩 안 연필 아이콘 — 칩 오른쪽 끝에 겹처 놓는다 */
+.pfp-chipbox { position: relative; flex: 0 0 auto; display: inline-flex; }
+.pfp-chipbox.has-pen .pfp-chip { padding-right: 38px; }
+.pfp-pen { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pfp-pen svg { width: 14px; height: 14px; display: block; }
+.pfp-pen:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .pfp-add, .pfp-edit { flex: 0 0 auto; height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px dashed var(--accent, #1C4836); background: transparent; color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
 .pfp-edit { border-style: solid; border-color: var(--line, #E1E7E4); color: var(--muted, #5C6963); font-weight: 700; }
 .pfp-allnote { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); font-size: 12px; font-weight: 600; line-height: 1.5; }
@@ -351,6 +357,8 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .pfp-chip { background: #1E1B18; border-color: #322C26; color: #B6ABA0; }
   :root:not([data-theme="light"]) .pfp-chip.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+  :root:not([data-theme="light"]) .pfp-pen { color: #08170F; background: rgba(8, 23, 15, .14); }
+  :root:not([data-theme="light"]) .pfp-pen:focus-visible { outline-color: #08170F; }
   :root:not([data-theme="light"]) .pfp-add { color: #5EBD97; border-color: #5EBD97; }
   :root:not([data-theme="light"]) .pfp-edit { color: #B6ABA0; border-color: #322C26; }
   :root:not([data-theme="light"]) .pfp-sheet { background: #1E1B18; color: #F3EDE6; }
@@ -377,6 +385,8 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 }
 :root[data-theme="dark"] .pfp-chip { background: #1E1B18; border-color: #322C26; color: #B6ABA0; }
 :root[data-theme="dark"] .pfp-chip.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+:root[data-theme="dark"] .pfp-pen { color: #08170F; background: rgba(8, 23, 15, .14); }
+:root[data-theme="dark"] .pfp-pen:focus-visible { outline-color: #08170F; }
 :root[data-theme="dark"] .pfp-add { color: #5EBD97; border-color: #5EBD97; }
 :root[data-theme="dark"] .pfp-edit { color: #B6ABA0; border-color: #322C26; }
 :root[data-theme="dark"] .pfp-allnote { background: #26221E; color: #B6ABA0; }

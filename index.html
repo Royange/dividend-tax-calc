@@ -728,7 +728,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-51" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-52" />
 </head>
 <body>
 <div class="wrap">
@@ -811,7 +811,7 @@
       </div>
     </div>
     <div class="c39s-footrow">
-      <p class="c39s-note" style="margin:0;">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 반영 · 연봉·유형·공제를 바꾸면 즉시 다시 계산돼요</p>
+      <p class="c39s-note" id="c39sNote" style="margin:0;">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 반영 · 연봉·유형·공제를 바꾸면 즉시 다시 계산돼요</p>
       <button type="button" class="c39s-direct" id="calcDirectBtn" aria-pressed="false">직접 입력</button>
     </div>
   </section>
@@ -1118,7 +1118,7 @@
   </div>
 </div>
 
-<script src="./rl-portfolio.js?v=44-51"></script>
+<script src="./rl-portfolio.js?v=44-52"></script>
 <script src="./demo-session.js?v=44"></script>
 <script>
 (function () {
@@ -1567,13 +1567,18 @@
     var splitBurden = s.splitBurden;
     var saving = Math.round(r.totalBurden - splitBurden);
     if (subEl) {
-      var tail = "";
+      /* v44-52: 부부 분산 서브 설명을 만 원 단위 2줄로 — 1줄 세금+건보료 총액 → 분산 후, 2줄 배우자 연 배당과 건보료 */
+      var abMan = function (won) { return (Math.round((Number(won) || 0) / 10000)).toLocaleString("ko-KR"); };
+      var abLine1 = "세금+건보료: <b>" + abMan(r.totalBurden) + "만</b> → <b>" + abMan(splitBurden) + "만 원</b>";
+      var abLine2;
       if (salary > 0) {
-        tail = s.spouseDependent
-          ? " · 배우자 몫 " + fmt(half) + "은 피부양자 유지 → 건보료 0원"
-          : " · 배우자 몫 " + fmt(half) + "은 2,000만 초과 → 피부양자 탈락(지역가입자 전환)";
+        abLine2 = s.spouseDependent
+          ? "배우자 연 배당 " + abMan(half) + "만 원 → 건보료 0원 (피부양자 유지)"
+          : "배우자 연 배당 " + abMan(half) + "만 원 → 피부양자 탈락 (지역가입자 전환)";
+      } else {
+        abLine2 = "배우자 연 배당 " + abMan(half) + "만 원 → 지역가입자 세대 합산";
       }
-      subEl.innerHTML = "총 부담 <b>" + fmt(r.totalBurden) + "</b> → <b>" + fmt(splitBurden) + "</b>" + tail;
+      subEl.innerHTML = abLine1 + "<br>" + abLine2;
     }
     if (salary === 0 && noteEl) {
       noteEl.textContent = "지역가입자는 세대별 합산으로 건보료가 매겨져요 · 각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정";
@@ -2617,6 +2622,18 @@
   function isCalcManual() { try { return localStorage.getItem(CALC_MANUAL_KEY) === "1"; } catch (e) { return false; } }
   function setCalcManual() { try { localStorage.setItem(CALC_MANUAL_KEY, "1"); } catch (e) {} }
   function clearCalcManual() { try { localStorage.removeItem(CALC_MANUAL_KEY); } catch (e) {} }
+  /* v44-52: v44-51 이하에서 남아 있던 rl_calc_manual_v1=1(예: 예전 직접 입력 8,000만) 때문에 세금 탭이
+     자동 반영 문구를 띄운 채 직접 입력 금액으로 열리던 문제 — 포트폴리오가 있으면 1회만 자동 반영으로 되돌린다.
+     이후 사용자가 다시 [직접 입력]을 켜면 그 선택은 유지된다(마이그레이션 키가 이미 1). */
+  var CALC_DIRECT_MIG_KEY = "rl_calc_direct_mig_v44_52";
+  function migrateCalcDirectV4452() {
+    try {
+      if (localStorage.getItem(CALC_DIRECT_MIG_KEY) === "1") return;
+      if (!readPortfolioForCalc()) return;
+      clearCalcManual();
+      localStorage.setItem(CALC_DIRECT_MIG_KEY, "1");
+    } catch (e) {}
+  }
   function queryFromParam() {
     try { return new URLSearchParams(window.location.search).get("from") || ""; } catch (e) { return ""; }
   }
@@ -2660,10 +2677,15 @@
 
   /* v39: 자동 연동 상태면 요약 카드 표시 + 입력칸 접힘, 직접 입력이면 입력칸 펼침 */
   /* v44-51: 요약 카드 [직접 입력] 1탭 토글 버튼 상태 */
+  /* v44-52: 안내 문구도 모드에 맞게 — 직접 입력 중에는 자동 반영 문구를 띄우지 않는다 */
+  var CALC_NOTE_AUTO = "내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 반영 · 연봉·유형·공제를 바꾸면 즉시 다시 계산돼요";
+  var CALC_NOTE_DIRECT = "직접 입력한 배당액으로 계산 중 · 닫으면 내 포트폴리오 자동 반영";
   function syncDirectBtn() {
     var btn = document.getElementById("calcDirectBtn");
-    if (!btn) return;
     var on = document.body.classList.contains("rl-calc-auto") && document.body.classList.contains("rl-direct") && isCalcManual();
+    var note = document.getElementById("c39sNote");
+    if (note) note.textContent = on ? CALC_NOTE_DIRECT : CALC_NOTE_AUTO;
+    if (!btn) return;
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.textContent = on ? "직접 입력 닫기" : "직접 입력";
@@ -3343,6 +3365,7 @@
     render();
   });
 
+  migrateCalcDirectV4452(); // v44-52: 예전 직접 입력 상태 1회 정리(포트폴리오가 있을 때만)
   loadSaved();
   applyQueryParams();
   applyPortfolioSync();
@@ -3486,8 +3509,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-51" defer></script>
-<script src="./nav-drawer.js?v=44-51" defer></script>
+<script src="./pwa-banner.js?v=44-52" defer></script>
+<script src="./nav-drawer.js?v=44-52" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
