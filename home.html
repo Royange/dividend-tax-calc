@@ -904,7 +904,7 @@
   .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-51" />
 </head>
 <body>
 <div class="wrap v39">
@@ -1044,9 +1044,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
+<script src="./rl-portfolio.js?v=44-51"></script>
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-50"></script>
+<script src="./rl-calview.js?v=44-51"></script>
 <script>
 (function () {
   "use strict";
@@ -1269,7 +1270,13 @@
     if (hasUserPortfolio() || !isFirstVisit()) return false;
     var payload = buildDemoPayload();
     try {
-      localStorage.setItem("rl_portfolio_v1", JSON.stringify(payload));
+      /* v44-51: 멀티 포트폴리오 저장소가 있으면 활성 계좌에 저장(미러 rl_portfolio_v1 도 같이 갱신) */
+      var demoStored = false;
+      if (window.RLPortfolio) {
+        if (window.RLPortfolio.isAll()) { var lst0 = window.RLPortfolio.list(); if (lst0.length) window.RLPortfolio.setActive(lst0[0].id); }
+        demoStored = window.RLPortfolio.saveActiveData(payload);
+      }
+      if (!demoStored) localStorage.setItem("rl_portfolio_v1", JSON.stringify(payload));
       localStorage.setItem(DEMO_KEY, JSON.stringify({ v: 1, active: true, startedAt: Date.now(), sample: { items: sampleItemsOf(payload) } }));
     } catch (e) { return false; }
     /* v44-16: 이 탭(세션)에서만 샘플 체험이 유지되도록 세션 표시 — 앱/브라우저를 닫으면 다음 진입 때 자동 정리 */
@@ -1283,6 +1290,7 @@
     /* v44-16: 순수 샘플 포트폴리오 · 체험 플래그 · 세션 표시를 한 번에 정리 (직접 고친 포트폴리오는 유지) */
     if (window.RLDemoSession) {
       window.RLDemoSession.clearDemo();
+      if (window.RLPortfolio && window.RLPortfolio.clearDemoIfAny) window.RLPortfolio.clearDemoIfAny();
     } else {
       var cur = rawPortfolio();
       if (cur && isDemoPortfolio(cur)) {
@@ -2330,8 +2338,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-50" defer></script>
-<script src="./nav-drawer.js?v=44-50" defer></script>
+<script src="./pwa-banner.js?v=44-51" defer></script>
+<script src="./nav-drawer.js?v=44-51" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

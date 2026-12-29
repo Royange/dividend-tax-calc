@@ -168,4 +168,8 @@
   api.lastReconcile = (function () {
     try { return reconcile(); } catch (e) { return "none"; }
   })();
+  /* v44-51: 멀티 포트폴리오 저장소(rl-portfolio.js)와 미러(rl_portfolio_v1)를 같은 상태로 맞춘다 */
+  if (root.RLPortfolio && typeof root.RLPortfolio.onDemoReconcile === "function") {
+    try { root.RLPortfolio.onDemoReconcile(); } catch (e) {}
+  }
 })(typeof window !== "undefined" ? window : this);

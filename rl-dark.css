@@ -273,3 +273,174 @@
   :root[data-theme="dark"] .pf39-mono { color: #F3EDE6; }
   :root[data-theme="dark"] .pf39-mono.is-light { color: #141210; }
 
+
+
+/* ── v44-51: 멀티 포트폴리오 칩 바 · 네이티브 앱 대개편 공용 부품 ───────────── */
+.pfp-bar { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; flex-wrap: wrap; }
+.pfp-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; flex: 1 1 auto; min-width: 0; padding: 2px 0; }
+.pfp-chips::-webkit-scrollbar { display: none; }
+.pfp-chip { flex: 0 0 auto; height: 36px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #fff); color: var(--muted, #5C6963); font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.pfp-chip.is-on { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: #fff; }
+.pfp-chip .pfp-n { opacity: .65; font-weight: 600; margin-left: 4px; font-size: 11.5px; }
+.pfp-add, .pfp-edit { flex: 0 0 auto; height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px dashed var(--accent, #1C4836); background: transparent; color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
+.pfp-edit { border-style: solid; border-color: var(--line, #E1E7E4); color: var(--muted, #5C6963); font-weight: 700; }
+.pfp-allnote { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); font-size: 12px; font-weight: 600; line-height: 1.5; }
+body.pfp-all-mode .pf39-list .pf39-row { cursor: default; }
+body.pfp-all-mode #addAssetBtn, body.pfp-all-mode #addRowBtn, body.pfp-all-mode #resetBtn, body.pfp-all-mode #manageBtn { opacity: .45; }
+/* 포트폴리오 추가·이름 수정·삭제 시트 */
+.pfp-scrim { position: fixed; inset: 0; background: rgba(10, 16, 14, .42); z-index: 2147480050; }
+.pfp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480051; background: var(--card, #fff); color: var(--ink, #121916); border-radius: 24px 24px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 40px rgba(0, 0, 0, .18); }
+.pfp-sheet[hidden], .pfp-scrim[hidden] { display: none !important; }
+@media (min-width: 768px) { .pfp-sheet { left: 50%; right: auto; bottom: 24px; width: min(420px, calc(100% - 32px)); transform: translateX(-50%); border-radius: 22px; } }
+.pfp-sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.pfp-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.pfp-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); font-size: 15px; cursor: pointer; }
+.pfp-sheet label { display: block; margin: 0 0 6px 2px; font-size: 12.5px; font-weight: 800; color: var(--muted, #5C6963); }
+.pfp-sheet input { width: 100%; height: 48px; border-radius: 14px; border: 1.5px solid var(--line, #E1E7E4); background: var(--bg, #F4F6F5); color: var(--ink, #121916); padding: 0 14px; font: inherit; font-size: 16px; font-weight: 700; box-sizing: border-box; text-align: left; }
+.pfp-sheet input:focus { outline: none; border-color: var(--accent, #1C4836); box-shadow: 0 0 0 3px var(--accent-soft, #EBF2EE); }
+.pfp-msg { min-height: 16px; margin: 8px 2px 0; font-size: 12px; font-weight: 600; color: var(--bad, #b84a3c); }
+.pfp-btns { display: flex; gap: 8px; margin-top: 10px; }
+.pfp-btns button { height: 46px; border-radius: 14px; border: 0; font: inherit; font-size: 14px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; }
+.pfp-del { flex: 0 0 auto; padding: 0 14px; background: #FBEAE7; color: #B84A3C; }
+.pfp-cancel { flex: 1 1 0; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); }
+.pfp-save { flex: 1.4 1 0; background: var(--accent-ink, #163A2B); color: #fff; }
+
+/* 다른 탭(계좌 배분 · 파이어 · 목표 월배당) 상단 포트폴리오 선택 칩 + 직접 계산하기 */
+.rlp-topbar { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; flex-wrap: wrap; }
+.rlp-chip { display: inline-flex; align-items: center; gap: 4px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #fff); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.rlp-chip small { font-size: 10.5px; font-weight: 600; color: var(--muted, #5C6963); margin-left: 2px; }
+.rlp-chip .rlp-caret { color: var(--muted, #5C6963); font-size: 11px; margin-left: 2px; }
+.rlp-btn { display: inline-flex; align-items: center; gap: 5px; height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--accent-ink, #163A2B); background: var(--accent-ink, #163A2B); color: #fff; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.rlp-btn.ghost { background: transparent; color: var(--accent-ink, #163A2B); }
+.rlp-menu { position: absolute; z-index: 2147480040; min-width: 180px; padding: 6px; border-radius: 16px; background: var(--card, #fff); color: var(--ink, #121916); border: 1px solid var(--line, #E1E7E4); box-shadow: 0 12px 32px rgba(0, 0, 0, .18); }
+.rlp-menu[hidden] { display: none !important; }
+.rlp-menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 40px; padding: 0 12px; border: 0; border-radius: 11px; background: transparent; color: inherit; font: inherit; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; }
+.rlp-menu button.is-on { background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font-weight: 800; }
+.rlp-menu button small { font-size: 11px; color: var(--muted, #5C6963); font-weight: 600; }
+.rlp-menu-scrim { position: fixed; inset: 0; z-index: 2147480039; }
+
+/* 세금 탭 요약 카드의 기본 소득공제 칩 + [직접 입력] 토글 */
+.c39s-dedrow { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line, #E1E7E4); }
+.c39s-dedlbl { display: flex; align-items: center; justify-content: space-between; margin: 0 0 6px; font-size: 12.5px; font-weight: 800; color: var(--ink, #121916); letter-spacing: -.02em; }
+.c39s-dedlbl span { font-size: 11.5px; font-weight: 600; color: var(--muted, #5C6963); }
+.c39s-dedchips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.c39s-dedchips button { height: 38px; border-radius: 999px; border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #fff); color: var(--muted, #5C6963); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; padding: 0 4px; }
+.c39s-dedchips button.is-on { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: #fff; }
+.c39s-footrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.c39s-direct { flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--accent-ink, #163A2B); background: transparent; color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
+.c39s-direct.is-on { background: var(--accent-ink, #163A2B); color: #fff; }
+body.rl-calc-auto:not(.rl-direct) #v39InputFold { display: none !important; }
+body.rl-calc-auto.rl-direct details.c39s-fold > summary { display: none !important; }
+body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4836); }
+
+/* 부부 50:50 분산 카드 (v44-51 리뉴얼) */
+.ab-teaser { margin-top: 14px; padding: 16px 16px 14px; border-radius: 20px; background: #FFFFFF; border: 1.5px solid #1C4836; box-shadow: 0 2px 10px rgba(28, 72, 54, .08); }
+.ab-teaser .ab-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.ab-teaser .ab-title { font-size: 13px; font-weight: 800; color: var(--accent-ink, #163A2B); letter-spacing: -.02em; }
+.ab-teaser .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink, #121916); word-break: keep-all; }
+.ab-teaser .ab-result.good { color: #1C4836; }
+.ab-teaser .ab-result .ab-big { display: block; margin-top: 2px; font-size: 27px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #1C4836; font-variant-numeric: tabular-nums; word-break: keep-all; }
+.ab-teaser .ab-result.muted { color: var(--muted, #5C6963); font-weight: 600; }
+.ab-teaser .ab-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted, #5C6963); font-variant-numeric: tabular-nums; word-break: keep-all; }
+.ab-teaser .ab-sub b { color: var(--ink, #121916); font-weight: 700; }
+.ab-teaser .ab-tip { margin: 10px 0 0; padding: 9px 11px; border-radius: 12px; background: #FDF5E2; color: #7A5A12; font-size: 11.5px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+.ab-teaser[hidden] { display: none; }
+.ab-teaser .ab-note { margin: 8px 0 0; font-size: 10.5px; font-weight: 500; color: var(--muted, #5C6963); line-height: 1.5; word-break: keep-all; }
+.ab-teaser .ab-regnote { margin: 6px 0 0; font-size: 11px; font-weight: 600; color: var(--muted, #5C6963); word-break: keep-all; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pfp-chip { background: #1E1B18; border-color: #322C26; color: #B6ABA0; }
+  :root:not([data-theme="light"]) .pfp-chip.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+  :root:not([data-theme="light"]) .pfp-add { color: #5EBD97; border-color: #5EBD97; }
+  :root:not([data-theme="light"]) .pfp-edit { color: #B6ABA0; border-color: #322C26; }
+  :root:not([data-theme="light"]) .pfp-sheet { background: #1E1B18; color: #F3EDE6; }
+  :root:not([data-theme="light"]) .pfp-sheet input { background: #17140F; border-color: #322C26; color: #F3EDE6; }
+  :root:not([data-theme="light"]) .pfp-x, :root:not([data-theme="light"]) .pfp-cancel { background: #2A251F; color: #B6ABA0; }
+  :root:not([data-theme="light"]) .pfp-save { background: #35A472; color: #08170F; }
+  :root:not([data-theme="light"]) .pfp-del { background: #3A2320; color: #F08A9A; }
+  :root:not([data-theme="light"]) .rlp-chip { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+  :root:not([data-theme="light"]) .rlp-btn { background: #35A472; border-color: #35A472; color: #08170F; }
+  :root:not([data-theme="light"]) .rlp-btn.ghost { background: transparent; color: #5EBD97; }
+  :root:not([data-theme="light"]) .rlp-menu { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+  :root:not([data-theme="light"]) .rlp-menu button.is-on { background: #152E24; color: #5EBD97; }
+  :root:not([data-theme="light"]) .c39s-dedchips button { background: #1E1B18; border-color: #322C26; color: #B6ABA0; }
+  :root:not([data-theme="light"]) .c39s-dedchips button.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+  :root:not([data-theme="light"]) .c39s-direct { color: #5EBD97; border-color: #5EBD97; }
+  :root:not([data-theme="light"]) .c39s-direct.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+  :root:not([data-theme="light"]) .ab-teaser { background: #1E1B18; border-color: #35A472; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-title { color: #5EBD97; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-result { color: #F3EDE6; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-result.good { color: #5EBD97; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-result .ab-big { color: #35A472; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-result.muted { color: #B6ABA0; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-tip { background: #3B2F15; color: #F0C75E; }
+}
+:root[data-theme="dark"] .pfp-chip { background: #1E1B18; border-color: #322C26; color: #B6ABA0; }
+:root[data-theme="dark"] .pfp-chip.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+:root[data-theme="dark"] .pfp-add { color: #5EBD97; border-color: #5EBD97; }
+:root[data-theme="dark"] .pfp-edit { color: #B6ABA0; border-color: #322C26; }
+:root[data-theme="dark"] .pfp-allnote { background: #26221E; color: #B6ABA0; }
+:root[data-theme="dark"] .pfp-sheet { background: #1E1B18; color: #F3EDE6; }
+:root[data-theme="dark"] .pfp-sheet input { background: #17140F; border-color: #322C26; color: #F3EDE6; }
+:root[data-theme="dark"] .pfp-x, :root[data-theme="dark"] .pfp-cancel { background: #2A251F; color: #B6ABA0; }
+:root[data-theme="dark"] .pfp-save { background: #35A472; color: #08170F; }
+:root[data-theme="dark"] .pfp-del { background: #3A2320; color: #F08A9A; }
+:root[data-theme="dark"] .rlp-chip { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+:root[data-theme="dark"] .rlp-btn { background: #35A472; border-color: #35A472; color: #08170F; }
+:root[data-theme="dark"] .rlp-btn.ghost { background: transparent; color: #5EBD97; }
+:root[data-theme="dark"] .rlp-menu { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+:root[data-theme="dark"] .rlp-menu button.is-on { background: #152E24; color: #5EBD97; }
+:root[data-theme="dark"] .c39s-dedchips button { background: #1E1B18; border-color: #322C26; color: #B6ABA0; }
+:root[data-theme="dark"] .c39s-dedchips button.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+:root[data-theme="dark"] .c39s-direct { color: #5EBD97; border-color: #5EBD97; }
+:root[data-theme="dark"] .c39s-direct.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
+:root[data-theme="dark"] .ab-teaser { background: #1E1B18; border-color: #35A472; }
+:root[data-theme="dark"] .ab-teaser .ab-title { color: #5EBD97; }
+:root[data-theme="dark"] .ab-teaser .ab-result { color: #F3EDE6; }
+:root[data-theme="dark"] .ab-teaser .ab-result.good { color: #5EBD97; }
+:root[data-theme="dark"] .ab-teaser .ab-result .ab-big { color: #35A472; }
+:root[data-theme="dark"] .ab-teaser .ab-result.muted { color: #B6ABA0; }
+:root[data-theme="dark"] .ab-teaser .ab-tip { background: #3B2F15; color: #F0C75E; }
+
+/* ── v44-51: 계좌 배분 — 액션 결론 카드 · 계좌 4칸 컬러 바 · 리밸런싱 가이드 시트 ── */
+.rlp-act { display: block; width: 100%; text-align: left; margin: 0 0 12px; padding: 18px 18px 16px; border-radius: 22px; border: 1.5px solid var(--accent-ink, #163A2B); background: var(--accent-ink, #163A2B); color: #fff; cursor: pointer; box-shadow: 0 10px 24px rgba(22, 58, 43, .22); -webkit-tap-highlight-color: transparent; font: inherit; }
+.rlp-act:active { transform: scale(.992); }
+.rlp-act-k { display: block; font-size: 12px; font-weight: 700; opacity: .78; letter-spacing: -.01em; }
+.rlp-act-main { display: block; margin-top: 4px; font-size: 27px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; word-break: keep-all; }
+.rlp-act-sub { display: block; margin-top: 6px; font-size: 12px; font-weight: 600; opacity: .82; line-height: 1.5; word-break: keep-all; }
+.rlp-act-go { display: inline-flex; align-items: center; margin-top: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .16); font-size: 12px; font-weight: 800; }
+.rlp-acctcard { margin: 0 0 12px; }
+.rlp-acctbar { display: flex; height: 16px; border-radius: 999px; overflow: hidden; background: var(--soft, #EEF2F0); gap: 2px; }
+.rlp-acctbar span { display: block; height: 100%; min-width: 4px; }
+.rlp-acctlist { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.rlp-acctlist li { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; background: var(--soft, #EEF2F0); min-width: 0; }
+.rlp-acctlist .k { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--muted, #5C6963); }
+.rlp-acctlist .k i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.rlp-acctlist .v { font-size: 15px; font-weight: 800; color: var(--ink, #121916); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rlp-acctlist .p { font-size: 11px; font-weight: 600; color: var(--muted, #5C6963); }
+.rlp-acctsum { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--muted, #5C6963); line-height: 1.5; word-break: keep-all; }
+.rlp-sheet-scrim { position: fixed; inset: 0; background: rgba(10, 16, 14, .46); z-index: 2147480050; }
+.rlp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480051; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; background: var(--bg, #F4F6F5); color: var(--ink, #121916); border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .22); }
+.rlp-sheet[hidden], .rlp-sheet-scrim[hidden] { display: none !important; }
+@media (min-width: 768px) { .rlp-sheet { left: 50%; right: auto; bottom: 24px; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); border-radius: 22px; } }
+.rlp-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; border-bottom: 1px solid var(--line, #E1E7E4); }
+.rlp-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; }
+.rlp-sheet-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); font-size: 15px; cursor: pointer; }
+.rlp-sheet-body { overflow-y: auto; padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.rlp-sheet-body #guideCard { box-shadow: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rlp-act { background: #35A472; border-color: #35A472; color: #08170F; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+  :root:not([data-theme="light"]) .rlp-sheet-head { border-bottom-color: #322C26; }
+  :root:not([data-theme="light"]) .rlp-sheet-x { background: #26221E; color: #B6ABA0; }
+}
+:root[data-theme="dark"] .rlp-act { background: #35A472; border-color: #35A472; color: #08170F; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+:root[data-theme="dark"] .rlp-sheet-head { border-bottom-color: #322C26; }
+:root[data-theme="dark"] .rlp-sheet-x { background: #26221E; color: #B6ABA0; }
+
+/* ── v44-51: 파이어 · 목표 월배당 — 세부 표 접힘 ── */
+.rlp-more { margin: 4px 0 12px; }
+.rlp-more > summary { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 14px; background: var(--soft, #EEF2F0); cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 800; color: var(--muted, #5C6963); letter-spacing: -.01em; -webkit-tap-highlight-color: transparent; }
+.rlp-more > summary::-webkit-details-marker { display: none; }
+.rlp-more > summary::after { content: "▾"; font-size: 11px; }
+.rlp-more[open] > summary::after { content: "▴"; }
+.rlp-more > .card { margin-top: 10px; }

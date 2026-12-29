@@ -933,7 +933,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-51" />
 </head>
 <body>
 <div class="wrap">
@@ -959,6 +959,14 @@
     <p class="sub-lead">연금저축·IRP·ISA·일반계좌, 세금을 아끼는 최적의 배분 방향을 제시해요.</p>
     <p class="sub">투자금과 배당 ETF 구성을 넣으면 일반계좌·중개형 ISA·연금저축·IRP에 어떻게 나눠 담는 게 세금·건보료 면에서 가장 유리한지 비교하고 최적 배분안을 제안합니다.</p>
   </header>
+
+  <!-- v44-51: 상단 포트폴리오 칩 [전체 / 내 계좌 ▾] + [직접 계산하기] -->
+  <div class="rlp-topbar" id="rlpTopbar">
+    <button type="button" class="rlp-chip" id="rlpPfChip" aria-haspopup="listbox" aria-expanded="false" aria-controls="rlpPfMenu"><span id="rlpPfName">내 계좌</span><span class="rlp-caret" aria-hidden="true">▾</span></button>
+    <button type="button" class="rlp-btn ghost" id="rlpDirectBtn">직접 계산하기</button>
+  </div>
+  <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
+  <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
 
   <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
   <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
@@ -1006,10 +1014,30 @@
     <button type="button" class="scn-cond-edit" id="scnCondEditBtn">수정하기</button>
   </div>
 
+  <!-- v44-51: 큰 한 줄 액션 결론 카드 — 탭하면 리밸런싱 단계별 가이드가 열림 -->
+  <button type="button" class="rlp-act" id="actCard" aria-haspopup="dialog" aria-controls="rebalSheet">
+    <span class="rlp-act-k" id="actKicker">리밸런싱 결론</span>
+    <span class="rlp-act-main" id="actMain">—</span>
+    <span class="rlp-act-sub" id="actSub">—</span>
+    <span class="rlp-act-go" id="actGo">어떻게 바꾸는지 보기 →</span>
+  </button>
+
+  <!-- v44-51: 계좌 4칸 컬러 배분 바 (연금저축 · IRP · ISA · 일반) + 추천 배치 요약 -->
+  <section class="card rlp-acctcard" id="acctBarCard" aria-label="추천 계좌 배분 요약">
+    <h2 class="card-title">
+      <span>추천 계좌 배분</span>
+      <span class="tsub" id="acctBarBasis">올해 기준</span>
+    </h2>
+    <div class="rlp-acctbar" id="acctBar" role="img" aria-label="계좌별 추천 배분 비중"></div>
+    <ul class="rlp-acctlist" id="acctBarList"></ul>
+    <p class="rlp-acctsum" id="acctBarSum">연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.</p>
+  </section>
+
   <!-- v27: 절세계좌 보유분은 리밸런싱에서 제외 — 연동 + 절세계좌 보유분이 있을 때만 표시 -->
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
 
-  <!-- ④ 계좌별 실행 가이드 (v22 → v23: 올해(1년 차) / N년 누적 구분 · v43-6: 결과 카드보다 위로 — 이렇게 배분해 보세요 → 추천 최적 배분 결과 순서) -->
+  <!-- ④ 계좌별 실행 가이드 (v44-51: [#actCard] 탭 → 리밸런싱 가이드 시트로 열림) -->
+  <div id="guideSlot" hidden>
   <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
     <h2 class="card-title">
       <span class="guide-title">✅ 이렇게 배분해 보세요</span>
@@ -1025,6 +1053,7 @@
     </div>
     <div id="guideBody"></div>
   </section>
+  </div>
 
   <!-- ⑤ 결과 — v43-6: '이렇게 배분해 보세요' 가이드 카드 아래로 이동 -->
   <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
@@ -1175,6 +1204,16 @@
   </section>
 
 </div>
+
+<!-- v44-51: 리밸런싱 단계별 가이드 시트 (액션 카드 탭 → 열림) -->
+<div class="rlp-sheet-scrim" id="rebalScrim" hidden></div>
+<section class="rlp-sheet" id="rebalSheet" role="dialog" aria-modal="true" aria-labelledby="rebalTitle" hidden>
+  <div class="rlp-sheet-head">
+    <h2 id="rebalTitle">이렇게 리밸런싱하세요</h2>
+    <button type="button" class="rlp-sheet-x" id="rebalClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="rlp-sheet-body" id="rebalBody"></div>
+</section>
 
 <!-- v42: 시나리오 입력 바텀시트 (기존 입력 항목을 모두 여기로 이동 · 계산 로직/ID 그대로) -->
 <div class="scn-scrim" id="scnScrim" hidden></div>
@@ -1387,59 +1426,6 @@
     <p class="hint" id="capacityHint">절세계좌 사용 가능 한도: ISA 2,000만 + 연금저축 600만 + IRP 300만 = 2,900만 원</p>
   </section>
 
-  <!-- ③ 자산군 비중 -->
-  <section class="card" aria-label="자산군 비중 입력">
-    <h2 class="card-title">
-      <span>③ 자산군 비중</span>
-      <span class="tsub">합계가 100%가 아니면 비율로 자동 환산</span>
-    </h2>
-
-    <div class="mix-row">
-      <div class="mix-top">
-        <label for="mixA">국내 상장 해외주식형 ETF</label>
-        <span class="mix-val" id="mixAVal">40%</span>
-      </div>
-      <input id="mixA" type="range" min="0" max="100" step="5" value="40" aria-label="국내 상장 해외주식형 ETF 비중" />
-      <p class="hint">예: TIGER 미국배당다우존스, S&amp;P500 · 배당·매매차익 15.4% → <strong>ISA·연금저축 최우선 배치</strong></p>
-    </div>
-
-    <div class="mix-row">
-      <div class="mix-top">
-        <label for="mixB">미국 직투 배당 ETF</label>
-        <span class="mix-val" id="mixBVal">20%</span>
-      </div>
-      <input id="mixB" type="range" min="0" max="100" step="5" value="20" aria-label="미국 직투 배당 ETF 비중" />
-      <p class="hint">예: SCHD, JEPI, JEPQ · 미국 15% 원천징수 → <strong>ISA·연금 매수 불가, 일반계좌 배치</strong></p>
-    </div>
-
-    <div class="mix-row">
-      <div class="mix-top">
-        <label for="mixC">국내 고배당 · 리츠 · 커버드콜</label>
-        <span class="mix-val" id="mixCVal">20%</span>
-      </div>
-      <input id="mixC" type="range" min="0" max="100" step="5" value="20" aria-label="국내 고배당·리츠·커버드콜 비중" />
-      <p class="hint">예: 맥쿼리인프라, 국내 고배당주 · 배당소득세 15.4%, <strong>매매차익 비과세(국내주식형)</strong></p>
-    </div>
-
-    <div class="mix-row">
-      <div class="mix-top">
-        <label for="mixD">안전자산 · 채권 · CD금리</label>
-        <span class="mix-val" id="mixDVal">20%</span>
-      </div>
-      <input id="mixD" type="range" min="0" max="100" step="5" value="20" aria-label="안전자산·채권·CD금리 비중" />
-      <p class="hint">예: TIGER CD금리, 미국단기국채 국내 상장 ETF · <strong>IRP 안전자산 30% 의무 채우기</strong></p>
-    </div>
-
-    <div class="sum-pill" id="mixSum"><span id="mixSumText">합계 100%</span><span id="mixSumSub">그대로 반영</span></div>
-    <div class="chip-row" id="mixPresetChips" role="group" aria-label="자산군 비중 프리셋">
-      <button type="button" class="chip active" data-mix="40,20,20,20">배당 성장형 40·20·20·20</button>
-      <button type="button" class="chip" data-mix="20,50,20,10">미국 배당 집중 20·50·20·10</button>
-      <button type="button" class="chip" data-mix="20,20,40,20">고배당·커버드콜 20·20·40·20</button>
-      <button type="button" class="chip" data-mix="30,10,20,40">안정 혼합 30·10·20·40</button>
-    </div>
-  </section>
-
-
   </div>
   <div class="scn-sheet-foot">
     <p class="scn-sheet-msg" id="scnSheetMsg" role="status"></p>
@@ -1450,6 +1436,7 @@
   </div>
 </section>
 
+<script src="./rl-portfolio.js?v=44-51"></script>
 <script src="./demo-session.js?v=44"></script>
 <script>
 (function () {
@@ -2494,29 +2481,32 @@
     syncNum(pensionRoomInput, state.pensionRoom);
     syncNum(irpRoomInput, state.irpRoom);
 
-    mixA.value = String(state.mix.a); mixB.value = String(state.mix.b);
-    mixC.value = String(state.mix.c); mixD.value = String(state.mix.d);
-    mixAVal.textContent = state.mix.a + "%"; mixBVal.textContent = state.mix.b + "%";
-    mixCVal.textContent = state.mix.c + "%"; mixDVal.textContent = state.mix.d + "%";
-    var ms = state.mix.a + state.mix.b + state.mix.c + state.mix.d;
-    mixSum.classList.remove("ok", "warn");
-    if (ms === 100) {
-      mixSum.classList.add("ok");
-      mixSumText.textContent = "합계 100%";
-      mixSumSub.textContent = "그대로 반영";
-    } else if (ms <= 0) {
-      mixSum.classList.add("warn");
-      mixSumText.textContent = "합계 0%";
-      mixSumSub.textContent = "각 25%로 균등 환산";
-    } else {
-      mixSum.classList.add("warn");
-      mixSumText.textContent = "합계 " + ms + "%";
-      mixSumSub.textContent = "100%로 비율 환산해 계산";
-    }
-    var presetBtns = document.querySelectorAll("#mixPresetChips .chip");
-    for (var p = 0; p < presetBtns.length; p++) {
-      var vals = presetBtns[p].getAttribute("data-mix").split(",").map(Number);
-      presetBtns[p].classList.toggle("active", vals[0] === state.mix.a && vals[1] === state.mix.b && vals[2] === state.mix.c && vals[3] === state.mix.d);
+    /* v44-51: ③ 자산군 비중 슬라이더 제거 — 입력 요소가 없으면 UI 동기화를 건너뛴다 (state.mix 는 그대로 계산에 사용) */
+    if (mixA && mixB && mixC && mixD && mixAVal && mixBVal && mixCVal && mixDVal && mixSum && mixSumText && mixSumSub) {
+      mixA.value = String(state.mix.a); mixB.value = String(state.mix.b);
+      mixC.value = String(state.mix.c); mixD.value = String(state.mix.d);
+      mixAVal.textContent = state.mix.a + "%"; mixBVal.textContent = state.mix.b + "%";
+      mixCVal.textContent = state.mix.c + "%"; mixDVal.textContent = state.mix.d + "%";
+      var ms = state.mix.a + state.mix.b + state.mix.c + state.mix.d;
+      mixSum.classList.remove("ok", "warn");
+      if (ms === 100) {
+        mixSum.classList.add("ok");
+        mixSumText.textContent = "합계 100%";
+        mixSumSub.textContent = "그대로 반영";
+      } else if (ms <= 0) {
+        mixSum.classList.add("warn");
+        mixSumText.textContent = "합계 0%";
+        mixSumSub.textContent = "각 25%로 균등 환산";
+      } else {
+        mixSum.classList.add("warn");
+        mixSumText.textContent = "합계 " + ms + "%";
+        mixSumSub.textContent = "100%로 비율 환산해 계산";
+      }
+      var presetBtns = document.querySelectorAll("#mixPresetChips .chip");
+      for (var p = 0; p < presetBtns.length; p++) {
+        var vals = presetBtns[p].getAttribute("data-mix").split(",").map(Number);
+        presetBtns[p].classList.toggle("active", vals[0] === state.mix.a && vals[1] === state.mix.b && vals[2] === state.mix.c && vals[3] === state.mix.d);
+      }
     }
 
     var rate = creditRateOf(state.salary * 10000);
@@ -3661,6 +3651,150 @@
     renderBreakdown(r);
     drawChart(r);
     renderCondBar();
+    renderRlpSummary(r); /* v44-51: 액션 결론 카드 + 계좌 4칸 컬러 배분 바 */
+  }
+
+  /* ================================================================
+   * v44-51: 포트폴리오 칩 · 액션 결론 카드 · 계좌 4칸 컬러 바 · 리밸런싱 가이드 시트
+   * ================================================================ */
+  var RLP = window.RLPortfolio || null;
+  var rlpChipEl = $("rlpPfChip"), rlpPfNameEl = $("rlpPfName"), rlpPfMenuEl = $("rlpPfMenu"), rlpPfScrimEl = $("rlpPfScrim");
+  var rlpDirectEl = $("rlpDirectBtn"), actCardEl = $("actCard");
+  var rebalSheetEl = $("rebalSheet"), rebalScrimEl = $("rebalScrim"), rebalBodyEl = $("rebalBody"), rebalCloseEl = $("rebalClose"), guideSlotEl = $("guideSlot");
+  var rebalOpen = false, rebalHistPushed = false;
+
+  function rlpIsDark() { try { return !!(window.rlIsDark && window.rlIsDark()); } catch (e) { return false; } }
+  function rlpFmtAmt(won) {
+    var a = Math.abs(Math.round(Number(won) || 0));
+    if (a === 0) return "0원";
+    if (a >= 1e8) { var eok = Math.floor(a / 1e8), man = Math.round((a % 1e8) / 1e4); return eok.toLocaleString("ko-KR") + "억" + (man > 0 ? " " + man.toLocaleString("ko-KR") + "만 원" : " 원"); }
+    if (a >= 1e4) { var m = Math.round(a / 1e4); if (m >= 10000) return "1억 원"; return m.toLocaleString("ko-KR") + "만 원"; }
+    return a.toLocaleString("ko-KR") + "원";
+  }
+  var RLP_ACCT_DEF = [
+    { key: "pension", name: "연금저축", c: "#1C4836", cd: "#5EBD97" },
+    { key: "irp", name: "IRP", c: "#2E7D6F", cd: "#57C4B8" },
+    { key: "isa", name: "ISA", c: "#C9972C", cd: "#E6B84C" },
+    { key: "general", name: "일반계좌", c: "#9AA7A1", cd: "#B6ABA0" }
+  ];
+  function renderRlpSummary(r) {
+    /* ① 큰 한 줄 액션 결론 카드 — 예) 연 XXX만 원 아껴요! (탭 → 리밸런싱 가이드 시트) */
+    var kicker = $("actKicker"), main = $("actMain"), sub = $("actSub");
+    if (actCardEl && main) {
+      var N = r.input.N;
+      var savingAvg = Math.round(Number(r.savingAvg) || 0);
+      if (savingAvg > 0) {
+        kicker.textContent = "이렇게 배분하면";
+        main.textContent = "연 " + rlpFmtAmt(savingAvg) + " 아껴요!";
+        sub.textContent = "일반계좌 몰빵 대비 " + N + "년 누적 " + rlpFmtAmt(r.savingN) + " 절약 · 탭해서 리밸런싱 순서 보기";
+      } else {
+        kicker.textContent = "지금 조건이면";
+        main.textContent = "이미 최적에 가까워요";
+        sub.textContent = "추천 배분과 세금 차이가 거의 없어요 · 탭해서 배치 순서 보기";
+      }
+    }
+    /* ② 계좌 4칸 컬러 배분 바 (연금저축 · IRP · ISA · 일반) + 추천 배치 요약 */
+    var barEl = $("acctBar"), listEl = $("acctBarList");
+    if (!barEl || !listEl) return;
+    var rem = buildYearRemain(r);
+    var al = rem.alloc;
+    var sums = { pension: sum4(al.pension), irp: sum4(al.irp), isa: sum4(al.isa), general: sum4(al.general) };
+    var total = sums.pension + sums.irp + sums.isa + sums.general;
+    var dark = rlpIsDark();
+    var bars = "", list = "";
+    for (var i = 0; i < RLP_ACCT_DEF.length; i++) {
+      var d = RLP_ACCT_DEF[i], amt = sums[d.key] || 0;
+      var pct = total > 0 ? (amt / total) * 100 : 0;
+      var col = dark ? d.cd : d.c;
+      if (amt > 0) bars += '<span style="flex:' + Math.max(1, Math.round(amt)) + ' 0 0;background:' + col + '"></span>';
+      list += '<li><span class="k"><i style="background:' + col + '"></i>' + d.name + '</span><span class="v">' + rlpFmtAmt(amt) + '</span><span class="p">' + pct.toFixed(pct >= 10 || pct === 0 ? 0 : 1) + '%</span></li>';
+    }
+    barEl.innerHTML = bars || '<span style="flex:1 0 0;background:var(--soft,#EEF2F0)"></span>';
+    listEl.innerHTML = list;
+    var basisEl = $("acctBarBasis");
+    if (basisEl) basisEl.textContent = "올해 기준 · " + rem.refMonth + "월";
+    var sumEl = $("acctBarSum");
+    if (sumEl) sumEl.textContent = "합계 " + rlpFmtAmt(total) + " · 연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.";
+  }
+
+  function rlpRenderChip() {
+    if (!rlpPfNameEl) return;
+    rlpPfNameEl.textContent = RLP ? RLP.activeName() : "내 계좌";
+  }
+  function rlpCloseMenu() {
+    if (rlpPfMenuEl) rlpPfMenuEl.hidden = true;
+    if (rlpPfScrimEl) rlpPfScrimEl.hidden = true;
+    if (rlpChipEl) rlpChipEl.setAttribute("aria-expanded", "false");
+  }
+  function rlpOpenMenu() {
+    if (!RLP || !rlpPfMenuEl || !rlpChipEl) return;
+    var act = RLP.getActiveId(), items = RLP.list();
+    var html = '<button type="button" data-rlp-pf="all" class="' + (act === RLP.ALL_ID ? "is-on" : "") + '"><span>전체</span><small>모든 계좌 합산</small></button>';
+    for (var i = 0; i < items.length; i++) {
+      html += '<button type="button" data-rlp-pf="' + escHtml(items[i].id) + '" class="' + (items[i].id === act ? "is-on" : "") + '"><span>' + escHtml(items[i].name) + '</span><small>' + items[i].count + '종목</small></button>';
+    }
+    rlpPfMenuEl.innerHTML = html;
+    var r = rlpChipEl.getBoundingClientRect();
+    rlpPfMenuEl.style.position = "fixed";
+    rlpPfMenuEl.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 210)) + "px";
+    rlpPfMenuEl.style.top = (r.bottom + 6) + "px";
+    rlpPfMenuEl.style.minWidth = "190px";
+    rlpPfMenuEl.hidden = false;
+    if (rlpPfScrimEl) rlpPfScrimEl.hidden = false;
+    rlpChipEl.setAttribute("aria-expanded", "true");
+  }
+  function rlpOpenRebal() {
+    if (!rebalSheetEl || !rebalBodyEl) return;
+    var gc = $("guideCard");
+    if (gc) rebalBodyEl.appendChild(gc);
+    rebalSheetEl.hidden = false;
+    if (rebalScrimEl) rebalScrimEl.hidden = false;
+    rebalOpen = true;
+    if (!rebalHistPushed) { try { history.pushState({ rlRebal: 1 }, ""); rebalHistPushed = true; } catch (e) {} }
+    try { rebalBodyEl.scrollTop = 0; } catch (e) {}
+  }
+  function rlpCloseRebal(fromPop) {
+    if (!rebalOpen) return;
+    rebalOpen = false;
+    if (rebalSheetEl) rebalSheetEl.hidden = true;
+    if (rebalScrimEl) rebalScrimEl.hidden = true;
+    var gc = $("guideCard");
+    if (gc && guideSlotEl) guideSlotEl.appendChild(gc);
+    if (!fromPop && rebalHistPushed) { rebalHistPushed = false; try { history.back(); } catch (e) {} }
+  }
+  window.addEventListener("popstate", function () {
+    if (!rebalHistPushed) return;
+    rebalHistPushed = false;
+    rlpCloseRebal(true);
+  });
+
+  function bindRlpUI() {
+    rlpRenderChip();
+    if (rlpChipEl) rlpChipEl.addEventListener("click", function () {
+      if (rlpPfMenuEl && !rlpPfMenuEl.hidden) rlpCloseMenu(); else rlpOpenMenu();
+    });
+    if (rlpPfScrimEl) rlpPfScrimEl.addEventListener("click", rlpCloseMenu);
+    if (rlpPfMenuEl) rlpPfMenuEl.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-rlp-pf]") : null;
+      if (!b) return;
+      var id = b.getAttribute("data-rlp-pf");
+      rlpCloseMenu();
+      if (!RLP || RLP.getActiveId() === id) return;
+      RLP.setActive(id);
+      try { clearPfManual(); } catch (e) {}
+      try { location.reload(); } catch (e) {}
+    });
+    if (rlpDirectEl) rlpDirectEl.addEventListener("click", function () {
+      try { openScenarioSheet(true); } catch (e) {}
+    });
+    if (actCardEl) actCardEl.addEventListener("click", function () { rlpOpenRebal(); });
+    if (rebalScrimEl) rebalScrimEl.addEventListener("click", function () { rlpCloseRebal(false); });
+    if (rebalCloseEl) rebalCloseEl.addEventListener("click", function () { rlpCloseRebal(false); });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key !== "Escape" && ev.key !== "Esc") return;
+      if (rebalOpen) rlpCloseRebal(false);
+      if (rlpPfMenuEl && !rlpPfMenuEl.hidden) rlpCloseMenu();
+    });
   }
 
   /* ---------- 이벤트 ---------- */
@@ -3763,8 +3897,10 @@
   bindPlainNum(pensionRoomInput, "pensionRoom", 0, 1800);
   bindPlainNum(irpRoomInput, "irpRoom", 0, 900);
 
+  /* v44-51: 자산군 비중 슬라이더·프리셋 제거 — 요소가 있을 때만 바인딩 (없으면 건너뜀) */
   var mixEls = [[mixA, "a"], [mixB, "b"], [mixC, "c"], [mixD, "d"]];
   for (var mi = 0; mi < mixEls.length; mi++) {
+    if (!mixEls[mi][0]) continue;
     (function (el, k) {
       el.addEventListener("input", function () {
         markPfManual();
@@ -4261,6 +4397,7 @@
   loadState();
   initScenarios(); // v43: 사용자가 저장한 플랜만 로드 (자동 '내 기본 플랜' 없음)
   bindScenarioUI();
+  bindRlpUI(); /* v44-51: 포트폴리오 칩 · 직접 계산하기 · 액션 카드 → 리밸런싱 가이드 */
   pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -4295,8 +4432,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-50" defer></script>
-<script src="./nav-drawer.js?v=44-50" defer></script>
+<script src="./pwa-banner.js?v=44-51" defer></script>
+<script src="./nav-drawer.js?v=44-51" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -687,7 +687,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-51" />
 </head>
 <body>
 <div class="wrap">
@@ -712,6 +712,14 @@
     <h1>목표 월배당 설계기</h1>
     <p class="sub">세후 월 200만 원·300만 원을 받으려면 필요한 총 시드와 모아야 하는 기간을 계산합니다.</p>
   </header>
+
+  <!-- v44-51: 포트폴리오 칩 [전체 / 내 계좌 ▾] + [직접 계산하기] — 평소엔 결론 카드만, 세부 입력 폼은 누를 때만 -->
+  <div class="rlp-topbar" id="rlpTopbar">
+    <button type="button" class="rlp-chip" id="rlpPfChip" aria-haspopup="listbox" aria-expanded="false" aria-controls="rlpPfMenu"><span id="rlpPfName">내 계좌</span><span class="rlp-caret" aria-hidden="true">▾</span></button>
+    <button type="button" class="rlp-btn ghost" id="rlpDirectBtn">직접 계산하기</button>
+  </div>
+  <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
+  <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
 
   <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) · 결과 카드가 첫 화면에 바로 보이도록 -->
   <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
@@ -849,6 +857,9 @@
       <p class="goal-note">내가 세운 올해 목표 달성률 · 2,000만 원 종합과세 문턱을 감시하는 <b>실수령 한도 트래커</b>와는 별개예요</p>
     </div>
 
+  <!-- v44-51: 배당률별 비교는 접힘 (평소 결론 카드 + 게이지·차트만) -->
+  <details class="rlp-more" id="goalMoreFold">
+  <summary>배당률별 비교 자세히 보기</summary>
   <!-- ③ 배당률별 비교 -->
   <section class="card" aria-label="배당수익률별 필요 시드 비교">
     <h2 class="card-title">
@@ -870,6 +881,7 @@
     </div>
     <p class="hint">투자 자산·월 적립금·주가 상승률·재투자 설정은 그대로 두고 배당수익률만 바꿔 비교했어요. 고배당일수록 필요한 시드는 줄지만 주가 변동·배당 삭감 위험은 커집니다.</p>
   </section>
+  </details>
 
   <!-- ④ 차트 -->
   <section class="card" aria-label="목표 시드 도달 경로 차트">
@@ -1032,6 +1044,7 @@
   </div>
 </section>
 
+<script src="./rl-portfolio.js?v=44-51"></script>
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
@@ -2414,6 +2427,60 @@
     if (chips && act) chips.scrollLeft = Math.max(0, act.offsetLeft - chips.clientWidth / 2 + act.offsetWidth / 2);
   }
 
+
+  /* ================================================================
+   * v44-51: 상단 포트폴리오 칩 + [직접 계산하기] (세부 입력 시트는 누를 때만 열림)
+   * ================================================================ */
+  var RLP = window.RLPortfolio || null;
+  var rlpChipEl = $("rlpPfChip"), rlpPfNameEl = $("rlpPfName"), rlpPfMenuEl = $("rlpPfMenu"), rlpPfScrimEl = $("rlpPfScrim"), rlpDirectEl = $("rlpDirectBtn");
+  function rlpEsc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function rlpRenderChip() { if (rlpPfNameEl) rlpPfNameEl.textContent = RLP ? RLP.activeName() : "내 계좌"; }
+  function rlpCloseMenu() {
+    if (rlpPfMenuEl) rlpPfMenuEl.hidden = true;
+    if (rlpPfScrimEl) rlpPfScrimEl.hidden = true;
+    if (rlpChipEl) rlpChipEl.setAttribute("aria-expanded", "false");
+  }
+  function rlpOpenMenu() {
+    if (!RLP || !rlpPfMenuEl || !rlpChipEl) return;
+    var act = RLP.getActiveId(), items = RLP.list();
+    var html = '<button type="button" data-rlp-pf="all" class="' + (act === RLP.ALL_ID ? "is-on" : "") + '"><span>전체</span><small>모든 계좌 합산</small></button>';
+    for (var i = 0; i < items.length; i++) {
+      html += '<button type="button" data-rlp-pf="' + rlpEsc(items[i].id) + '" class="' + (items[i].id === act ? "is-on" : "") + '"><span>' + rlpEsc(items[i].name) + '</span><small>' + items[i].count + '종목</small></button>';
+    }
+    rlpPfMenuEl.innerHTML = html;
+    var r = rlpChipEl.getBoundingClientRect();
+    rlpPfMenuEl.style.position = "fixed";
+    rlpPfMenuEl.style.left = Math.max(8, Math.min(r.left, window.innerWidth - 210)) + "px";
+    rlpPfMenuEl.style.top = (r.bottom + 6) + "px";
+    rlpPfMenuEl.style.minWidth = "190px";
+    rlpPfMenuEl.hidden = false;
+    if (rlpPfScrimEl) rlpPfScrimEl.hidden = false;
+    rlpChipEl.setAttribute("aria-expanded", "true");
+  }
+  function bindRlpTop() {
+    rlpRenderChip();
+    if (rlpChipEl) rlpChipEl.addEventListener("click", function () {
+      if (rlpPfMenuEl && !rlpPfMenuEl.hidden) rlpCloseMenu(); else rlpOpenMenu();
+    });
+    if (rlpPfScrimEl) rlpPfScrimEl.addEventListener("click", rlpCloseMenu);
+    if (rlpPfMenuEl) rlpPfMenuEl.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-rlp-pf]") : null;
+      if (!b) return;
+      var id = b.getAttribute("data-rlp-pf");
+      rlpCloseMenu();
+      if (!RLP || RLP.getActiveId() === id) return;
+      RLP.setActive(id);
+      try { clearPfManual(); } catch (e) {}
+      try { location.reload(); } catch (e) {}
+    });
+    if (rlpDirectEl) rlpDirectEl.addEventListener("click", function () {
+      try { openScenarioSheet(true); } catch (e) {}
+    });
+    document.addEventListener("keydown", function (ev) {
+      if ((ev.key === "Escape" || ev.key === "Esc") && rlpPfMenuEl && !rlpPfMenuEl.hidden) rlpCloseMenu();
+    });
+  }
+
   function bindScenarioUI() {
     var chips = $("scnChips");
     if (chips) {
@@ -2473,6 +2540,7 @@
   loadState();
   initScenarios(); // v43: 사용자가 저장한 플랜만 로드 (자동 '내 기본 플랜' 없음)
   bindScenarioUI();
+  bindRlpTop(); /* v44-51: 포트폴리오 칩 · 직접 계산하기 */
   pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -2495,8 +2563,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-50" defer></script>
-<script src="./nav-drawer.js?v=44-50" defer></script>
+<script src="./pwa-banner.js?v=44-51" defer></script>
+<script src="./nav-drawer.js?v=44-51" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

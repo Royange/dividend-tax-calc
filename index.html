@@ -223,17 +223,23 @@
   .gauge.over .gauge-foot strong { color: var(--bad); }
   .gauge[hidden] { display: none; }
 
-  /* 부부 반반 분산 비교 */
+  /* 부부 반반 분산 비교 — v44-51: 화이트 카드 + 딥그린 1px 테두리 · 큰 딥그린 절약액 */
   .ab-teaser {
-    margin-top: 12px; padding: 12px; border-radius: 12px;
-    border: 1px dashed var(--line); background: var(--bg);
+    margin-top: 14px; padding: 16px 16px 14px; border-radius: 20px;
+    border: 1.5px solid #1C4836; background: #FFFFFF;
   }
   .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
-  .ab-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-  .ab-result { margin: 0 0 4px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
-  .ab-result.good { color: var(--good); }
-  .ab-result.muted { color: var(--muted); }
-  .ab-note { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .ab-title { font-size: 13px; font-weight: 800; color: var(--accent-ink, #163A2B); }
+  .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .ab-result.good { color: #1C4836; }
+  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 27px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #1C4836; }
+  .ab-result.muted { color: var(--muted); font-weight: 600; }
+  .ab-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .ab-sub b { color: var(--ink); font-weight: 700; }
+  .ab-tip { margin: 10px 0 0; padding: 9px 11px; border-radius: 12px; background: #FDF5E2; color: #7A5A12; font-size: 11.5px; font-weight: 600; line-height: 1.5; word-break: keep-all; }
+  .ab-tip[hidden] { display: none; }
+  .ab-note { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+  .ab-sub + .ab-note { margin-top: 8px; }
 
   /* 결과 이미지 저장·공유 */
   .share-row { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -722,7 +728,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-51" />
 </head>
 <body>
 <div class="wrap">
@@ -763,13 +769,7 @@
     <p class="lb-note" id="linkBannerNote"></p>
   </div>
 
-  <!-- v38: 내 포트폴리오 자동 연동 배지 — 포트폴리오가 있으면 버튼 없이 열자마자 자동 입력 (v43-4: 세이지 체크 톤 강조) -->
-  <div class="pf-auto-badge" id="calcPfBadge" role="status" hidden>
-    <span class="pab-ic" id="calcPfBadgeIc" aria-hidden="true">✓</span>
-    <span class="pab-main" id="calcPfBadgeMsg">내 포트폴리오 자동 연동 적용됨 (일반계좌 기준)</span>
-    <span class="pab-amt" id="calcPfBadgeAmt"></span>
-    <button type="button" class="pab-toggle" id="calcPfToggle">직접 입력으로 전환</button>
-  </div>
+  <!-- v44-51: [연동] 배지 삭제 — 포트폴리오가 있으면 버튼·배지 없이 열자마자 조용히 자동 반영 -->
 
   <!-- v39: 내 포트폴리오 자동 연동 시 계산 결과 요약을 화면 최상단에 바로 -->
   <section class="c39s" id="v39CalcSummary" aria-label="내 포트폴리오 계산 결과 요약" hidden>
@@ -801,7 +801,19 @@
         <button type="button" class="c39s-typebtn" data-member="regional" aria-pressed="false">지역가입자</button>
       </div>
     </div>
-    <p class="c39s-note">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 입력 기준 · 연봉·가입자 유형은 여기서 바로 바꾸면 즉시 다시 계산돼요</p>
+    <!-- v44-51: 기본 소득공제 3개 원탭 선택 칩 [150만 | 600만 | 1,000만] -->
+    <div class="c39s-dedrow" id="c39sDedRow">
+      <p class="c39s-dedlbl">기본 소득공제 <span id="c39sDedVal">150만 원</span></p>
+      <div class="c39s-dedchips" id="c39sDedChips" role="group" aria-label="기본 소득공제 빠른 선택">
+        <button type="button" data-val="150" aria-pressed="true">150만</button>
+        <button type="button" data-val="600" aria-pressed="false">600만</button>
+        <button type="button" data-val="1000" aria-pressed="false">1,000만</button>
+      </div>
+    </div>
+    <div class="c39s-footrow">
+      <p class="c39s-note" style="margin:0;">내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 반영 · 연봉·유형·공제를 바꾸면 즉시 다시 계산돼요</p>
+      <button type="button" class="c39s-direct" id="calcDirectBtn" aria-pressed="false">직접 입력</button>
+    </div>
   </section>
 
   <div class="grid-2">
@@ -995,7 +1007,9 @@
           <span class="ab-title">부부 50:50 분산 vs 한 사람 몰빵</span>
         </div>
         <p class="ab-result" id="abResult">—</p>
-        <p class="ab-note">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
+        <p class="ab-sub" id="abSub"></p>
+        <p class="ab-tip" id="abTip" hidden></p>
+        <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
       </div>
 
       <div class="share-row">
@@ -1104,6 +1118,7 @@
   </div>
 </div>
 
+<script src="./rl-portfolio.js?v=44-51"></script>
 <script src="./demo-session.js?v=44"></script>
 <script>
 (function () {
@@ -1516,30 +1531,67 @@
     }
     return computeWithSplit(salary, halfDiv, ded);
   }
+  /* v44-51: 부부 반반 분산 — 배우자 쪽 부담 계산 (세법 수정)
+   *  · 본인이 직장가입자(salary > 0)이고 배우자 근로소득 0원 → 배우자는 본인 밑 피부양자
+   *      - 배우자 몫 half <= 2,000만 원: 피부양자 유지 → 배우자 건보료 0원
+   *      - 배우자 몫 half > 2,000만 원: 피부양자 탈락 → 독립 지역가입자(금융소득 전액 기준 건보료)
+   *  · 본인이 지역가입자(salary === 0)면 기존 지역가입자 기준 유지 (세대 합산 안내 1줄) */
+  function splitHalfTeaser(salary, half, ded) {
+    var a = splitHalfCompute(salary, half, ded);
+    var b = splitHalfCompute(0, half, ded);
+    var spouseBurden = b.totalBurden;
+    var spouseDependent = false;
+    if (salary > 0 && half <= RATES.finThreshold) {
+      spouseBurden = b.totalBurden - b.nhis; /* 피부양자 유지 → 배우자 건보료 0원 */
+      spouseDependent = true;
+    }
+    return { a: a, b: b, spouseBurden: spouseBurden, spouseDependent: spouseDependent, splitBurden: a.totalBurden + spouseBurden };
+  }
   function updateAbTeaser(r, salary, div, ded) {
     var el = document.getElementById("abResult");
     if (!el) return;
+    var subEl = document.getElementById("abSub");
+    var tipEl = document.getElementById("abTip");
+    var noteEl = document.getElementById("abNote");
     el.classList.remove("good", "muted");
+    if (subEl) subEl.innerHTML = "";
+    if (tipEl) { tipEl.hidden = true; tipEl.textContent = ""; }
+    if (noteEl) noteEl.textContent = "각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교";
     if (div <= 0) {
       el.classList.add("muted");
       el.textContent = "배당·이자 금액을 넣으면 부부 반반 분산 효과를 계산해 드려요.";
       return;
     }
     var half = div / 2;
-    var a = splitHalfCompute(salary, half, ded);
-    var b = splitHalfCompute(0, half, ded);
-    var splitBurden = a.totalBurden + b.totalBurden;
+    var s = splitHalfTeaser(salary, half, ded);
+    var splitBurden = s.splitBurden;
     var saving = Math.round(r.totalBurden - splitBurden);
-    /* v41: 원 단위 반올림 오차(±100원 이하)는 '연 1원 증가' 같은 어색한 문구 없이 차이 없음으로 표기 */
+    if (subEl) {
+      var tail = "";
+      if (salary > 0) {
+        tail = s.spouseDependent
+          ? " · 배우자 몫 " + fmt(half) + "은 피부양자 유지 → 건보료 0원"
+          : " · 배우자 몫 " + fmt(half) + "은 2,000만 초과 → 피부양자 탈락(지역가입자 전환)";
+      }
+      subEl.innerHTML = "총 부담 <b>" + fmt(r.totalBurden) + "</b> → <b>" + fmt(splitBurden) + "</b>" + tail;
+    }
+    if (salary === 0 && noteEl) {
+      noteEl.textContent = "지역가입자는 세대별 합산으로 건보료가 매겨져요 · 각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정";
+    }
+    /* v44-51: 실제 계산값 기준으로 부호 판정 (saving > 100 절약 / saving < -100 증가) */
     if (saving > 100) {
       el.classList.add("good");
-      el.innerHTML = "부부 반반 분산 시 연 <strong>" + fmt(saving) + "</strong> 절약 (총 부담 " + fmt(r.totalBurden) + " → " + fmt(splitBurden) + ")";
+      el.innerHTML = '부부 반반 분산 시 <strong class="ab-big num">연 ' + fmt(saving) + " 절약!</strong>";
     } else if (saving >= -100) {
       el.classList.add("muted");
       el.textContent = "현재 금액에선 분산 효과 없음 (차이 없음)";
     } else {
       el.classList.add("muted");
       el.textContent = "현재 금액에선 분산 효과 없음 (분산 시 연 " + fmt(-saving) + " 증가)";
+    }
+    if (tipEl && div > 40000000) {
+      tipEl.hidden = false;
+      tipEl.textContent = "※ 연 4,000만 초과 시 반반보다 배우자 몫을 2,000만(증여 공제 10년 6억 내)에 맞추는 게 유리해요.";
     }
   }
 
@@ -2607,13 +2659,26 @@
   }
 
   /* v39: 자동 연동 상태면 요약 카드 표시 + 입력칸 접힘, 직접 입력이면 입력칸 펼침 */
+  /* v44-51: 요약 카드 [직접 입력] 1탭 토글 버튼 상태 */
+  function syncDirectBtn() {
+    var btn = document.getElementById("calcDirectBtn");
+    if (!btn) return;
+    var on = document.body.classList.contains("rl-calc-auto") && document.body.classList.contains("rl-direct") && isCalcManual();
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.textContent = on ? "직접 입력 닫기" : "직접 입력";
+  }
   function setCalcAutoUI(on) {
-    document.body.classList.toggle("rl-calc-auto", !!on);
+    on = !!on;
+    document.body.classList.toggle("rl-calc-auto", on);
+    if (!on) document.body.classList.remove("rl-direct");
+    var direct = document.body.classList.contains("rl-direct");
     var fold = document.getElementById("v39InputFold");
-    if (fold) fold.open = !on;
+    if (fold) fold.open = on ? !!direct : true;
     var box = document.getElementById("v39CalcSummary");
-    if (box && !on) box.hidden = true;
+    if (box) box.hidden = !on;
     syncFoldHint();
+    syncDirectBtn();
   }
 
   /* v43: 상단 [기준 연봉] 입력칸 + [직장가입자 | 지역가입자] 토글을 계산 결과(r)와 동기화 */
@@ -2633,6 +2698,17 @@
       chips[j].classList.toggle("active", on2);
       chips[j].setAttribute("aria-pressed", on2 ? "true" : "false");
     }
+    /* v44-51: 요약 카드의 기본 소득공제 [150만 | 600만 | 1,000만] 칩 동기화 */
+    var dedNow = Math.max(0, Number(dedInput.value) || 0);
+    var dedValEl = document.getElementById("c39sDedVal");
+    if (dedValEl) dedValEl.textContent = fmtMan(dedNow);
+    var dbtns = document.querySelectorAll("#c39sDedChips button[data-val]");
+    for (var d = 0; d < dbtns.length; d++) {
+      var onD = Number(dbtns[d].getAttribute("data-val")) === dedNow;
+      dbtns[d].classList.toggle("is-on", onD);
+      dbtns[d].setAttribute("aria-pressed", onD ? "true" : "false");
+    }
+    syncDirectBtn();
   }
 
   function renderCalcPfBadge(linked, info) {
@@ -2666,7 +2742,18 @@
 
   function applyPortfolioAutoLink() {
     if (queryFromParam()) { setCalcAutoUI(false); return false; } // ?from=... 로 넘어온 경우는 기존 배너·연동 로직이 처리
-    if (isCalcManual()) { renderCalcPfBadge(false, null); setCalcAutoUI(false); return false; }
+    if (isCalcManual()) {
+      /* v44-51: [직접 입력] 모드 — 포트폴리오가 있으면 요약 카드는 유지하고 배당 입력칸만 펼친다 */
+      var pfM = readPortfolioForCalc();
+      if (pfM) {
+        document.body.classList.add("rl-direct");
+        setCalcAutoUI(true);
+        var foldM = document.getElementById("v39InputFold");
+        if (foldM) foldM.open = true;
+        return false;
+      }
+      renderCalcPfBadge(false, null); setCalcAutoUI(false); return false;
+    }
     var pf = readPortfolioForCalc();
     if (!pf) { renderCalcPfBadge(false, null); setCalcAutoUI(false); return false; }
     var divMan = pf.divMan;
@@ -2700,9 +2787,20 @@
 
   function markCalcManualByUser() {
     whtSplit = null; // v41: 직접 입력으로 바꾸면 해외/국내 구분 해제 → 기본 15.4% 계산
-    if (isCalcManual()) return;
+    if (isCalcManual()) {
+      if (document.body.classList.contains("rl-calc-auto")) {
+        document.body.classList.add("rl-direct");
+        var fold0 = document.getElementById("v39InputFold"); if (fold0) fold0.open = true;
+        syncDirectBtn();
+      }
+      return;
+    }
     setCalcManual();
-    renderCalcPfBadge(false, null);
+    if (document.body.classList.contains("rl-calc-auto")) {
+      document.body.classList.add("rl-direct");
+      var fold = document.getElementById("v39InputFold"); if (fold) fold.open = true;
+    }
+    syncDirectBtn();
   }
 
   function applyQueryParams() {
@@ -3213,17 +3311,35 @@
     });
   }
 
-  var calcPfToggleEl = document.getElementById("calcPfToggle");
-  if (calcPfToggleEl) calcPfToggleEl.addEventListener("click", function () {
-    if (isCalcManual()) {
+  /* v44-51: 요약 카드 [직접 입력] 1탭 토글 — 누르면 배당액·유형 입력칸이 열리고, 다시 누르면 자동 반영으로 복귀 */
+  var calcDirectBtnEl = document.getElementById("calcDirectBtn");
+  if (calcDirectBtnEl) calcDirectBtnEl.addEventListener("click", function () {
+    var directOn = document.body.classList.contains("rl-direct") && isCalcManual();
+    if (directOn) {
       clearCalcManual();
+      document.body.classList.remove("rl-direct");
       applyPortfolioAutoLink();
+      render();
     } else {
       setCalcManual();
-      renderCalcPfBadge(false, null);
-      setCalcAutoUI(false);
+      document.body.classList.add("rl-direct");
+      if (readPortfolioForCalc()) document.body.classList.add("rl-calc-auto");
+      var fold = document.getElementById("v39InputFold");
+      if (fold) fold.open = true;
+      var box = document.getElementById("v39CalcSummary");
+      if (box && document.body.classList.contains("rl-calc-auto")) box.hidden = false;
+      syncDirectBtn();
       try { divInput.focus(); } catch (e) {}
+      render();
     }
+  });
+  var c39sDedChipsEl = document.getElementById("c39sDedChips");
+  if (c39sDedChipsEl) c39sDedChipsEl.addEventListener("click", function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest("button[data-val]") : null;
+    if (!b) return;
+    var val = b.getAttribute("data-val");
+    dedInput.value = val;
+    saveKey("ded_man", val);
     render();
   });
 
@@ -3370,8 +3486,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-50" defer></script>
-<script src="./nav-drawer.js?v=44-50" defer></script>
+<script src="./pwa-banner.js?v=44-51" defer></script>
+<script src="./nav-drawer.js?v=44-51" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

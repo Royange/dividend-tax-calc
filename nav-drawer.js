@@ -118,9 +118,9 @@
     { id: "asset", label: "자산", href: "./portfolio.html", icon: "i-asset",
       files: ["portfolio.html"] },
     /* v44-46: 계산(분석) 그룹 = 홈 바로가기 5개와 1:1 — 월별 배당도 계산 그룹 · portfolio.html#weight 는 currentGroup() 이 계산으로 */
-    { id: "calc", label: "계산", href: "./", icon: "i-calc",
+    { id: "calc", label: "분석", href: "./", icon: "i-calc",
       files: ["index.html", "calendar.html", "allocate.html", "goal.html", "fire.html"] },
-    { id: "stocks", label: "종목", href: "./ranking.html", icon: "i-stocks",
+    { id: "stocks", label: "발굴", href: "./ranking.html", icon: "i-stocks",
       files: ["ranking.html", "compare.html", "backtest.html"] },
     { id: "more", label: "더보기", action: "more", icon: "i-more",
       files: ["guide.html", "cases.html", "about.html", "privacy.html"] }
@@ -129,7 +129,7 @@
   var SUBTABS = {
     asset: [
       { key: "holdings", label: "내 포트폴리오", href: "./portfolio.html", files: ["portfolio.html"] },
-      { key: "ledger", label: "배당 기록", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] }
+      { key: "ledger", label: "배당 실수령 기록", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] }
     ],
     /* v44-46: 홈 바로가기 5개와 1:1 — 세금 | 월별 배당 | 비중 | 계좌 배분 | 파이어 */
     calc: [
@@ -146,8 +146,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-50";
+  var APP_VERSION = "v44-51";
   var UPDATES = [
+    { ver: "v44-51", text: "네이티브 앱 대개편 — 부부 50:50 분산 계산 수정(배우자 피부양자 2,000만 기준 · 3,000만 배당 시 연 813,480원 절약) · 멀티 포트폴리오 [전체 | 내 계좌 | + 추가] 저장·전환(전 탭 공유) · 세금 탭 기본 자동 반영 + [직접 입력] 토글 · 계좌 배분 결과 카드 → 리밸런싱 가이드 · 파이어·목표 월배당 결론 화면 + [직접 계산하기] · 월별 배당 중복 제거 · 자산 탭 도미노식 타이포·통화 평단 입력 안내 · 하단 탭 `분석` · `발굴` · `배당 실수령 기록`", date: "2026-12-30" },
     { ver: "v44-50", text: "홈 `이번 달 예상 배당`에 `[세전 | 세후]` 토글 추가(내 포트폴리오·월별 배당과 공유 · 월 목표 게이지 연동) · 더보기의 카페 줄과 기능 요청 링크를 `💬 문의하기` 카드 하나로 통합 — 앱 안 바텀시트(분류·제목·내용·답변받을 이메일 + [보내기] · 구글 폼 새 창 없음) · `플랜 추가` 뒤로가기 시 이전 탭으로 튕기던 버그 수정", date: "2026-12-30" },
     { ver: "v44-49", text: "홈 빈 상태(첫인상) 리뉴얼 — 다크모드 `[+ 내 종목 등록하기]` 밝은 에메랄드로 대비 강화 · `샘플로 체험하기` 아웃라인 보조 버튼 · 바로가기 5개 카드 그리드 · 전 탭 하단 웹 푸터·중복 설명·기능 요청 버튼·홈 화면 추가 안내 제거(가이드·사례집·소개·개인정보·카페·기능 요청은 더보기 그대로)", date: "2026-12-29" },
     { ver: "v44-48", text: "자산 탭 하단 다이어트 — 내 포트폴리오 맨 아래의 `계산 기준 · 한계` · `계산 방법 · 간단 예시 · 자주 묻는 질문` · `💡 기능 요청 / 오류 제보` 버튼 · `홈 화면에 추가하는 법` · 중복 푸터를 걷어 내고 내 종목 리스트 + [관리] · [+ 자산 추가] · `⚙ 환율 · 백업 · 복원 +`만 남김 · `기능 요청 / 오류 제보`는 더보기 시트에 1줄 추가", date: "2026-12-29" },
