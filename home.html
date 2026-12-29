@@ -703,6 +703,18 @@
   /* v44-35: 히어로 제목 줄 오른쪽 [+ 실수령 입력] 알약 버튼 (이번 달 기록이 있으면 '실수령 수정') */
   .h39-krow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .h39-krow .h39-k { flex: 1 1 auto; min-width: 0; }
+  /* v44-50: 홈 `이번 달 예상 배당` [세전 | 세후] 세그먼트 토글 — 내 포트폴리오·월별 배당과 공유 키 rl_tax_mode_v1 */
+  .h39-ktitle { display: flex; align-items: center; gap: 7px; flex: 1 1 auto; min-width: 0; }
+  .h39-ktitle .h39-k { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .h39-taxseg { flex: 0 0 auto; display: inline-flex; align-items: center; height: 26px; padding: 2px; border-radius: 999px; background: var(--v-soft); }
+  .h39-taxseg[hidden] { display: none; }
+  .h39-taxseg button {
+    height: 22px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent;
+    color: var(--v-muted); font: inherit; font-size: 11px; font-weight: 700; line-height: 1;
+    letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .h39-taxseg button.on { background: var(--v-card); color: var(--v-accent-ink); font-weight: 800; box-shadow: 0 1px 2px rgba(18,25,22,.12); }
+  .h39-taxseg button:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 1px; }
   .h39-ledger {
     flex: 0 0 auto; display: inline-flex; align-items: center;
     padding: 4px 10px; border-radius: 999px; border: 1px solid var(--v-line);
@@ -892,7 +904,7 @@
   .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-49" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
 </head>
 <body>
 <div class="wrap v39">
@@ -922,7 +934,13 @@
   <section class="h39" aria-label="이번 달 실수령 배당">
     <div id="heroSaved" hidden>
       <div class="h39-krow">
-        <p class="h39-k" id="heroLabel">이번 달 실수령 배당 <em>(세후)</em></p>
+        <div class="h39-ktitle">
+          <p class="h39-k" id="heroLabel">이번 달 예상 배당</p>
+          <div class="h39-taxseg" id="heroTaxSeg" role="group" aria-label="배당 세전·세후 기준">
+            <button type="button" data-tax="before" aria-pressed="false">세전</button>
+            <button type="button" data-tax="after" class="on" aria-pressed="true">세후</button>
+          </div>
+        </div>
         <a class="h39-ledger" id="heroLedgerBtn" href="./portfolio.html#ledger" aria-label="이번 달 실수령 배당 기록하기">+ 실수령 입력</a>
       </div>
       <p class="h39-big num"><span id="heroAmount">0</span><span class="u">원</span></p>
@@ -1028,7 +1046,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-49"></script>
+<script src="./rl-calview.js?v=44-50"></script>
 <script>
 (function () {
   "use strict";
@@ -1116,6 +1134,7 @@
     heroSaved: document.getElementById("heroSaved"),
     heroOnboard: document.getElementById("heroOnboard"),
     heroLabel: document.getElementById("heroLabel"),
+    heroTaxSeg: document.getElementById("heroTaxSeg"),
     heroLedgerBtn: document.getElementById("heroLedgerBtn"),
     heroAmount: document.getElementById("heroAmount"),
     heroMeta: document.getElementById("heroMeta"),
@@ -1326,6 +1345,39 @@
   var divNowPfFx = 0;
   var divNowMonth = new Date().getMonth();
 
+  /* v44-50: 홈 `이번 달 예상 배당` [세전 | 세후] 기준 — 내 포트폴리오(portfolio.html)·월별 배당(calendar.html)과 같은 공유 키
+   *   rl_tax_mode_v1 을 읽고 쓴다(기본 세후 · divcal_state_v1.taxMode 가 있으면 그 값을 이어받음). */
+  var TAX_MODE_KEY = "rl_tax_mode_v1";
+  var CAL_STORAGE_KEY = "divcal_state_v1";
+  function readSharedTaxMode() {
+    try { var v = localStorage.getItem(TAX_MODE_KEY); return (v === "before" || v === "after") ? v : null; } catch (e) { return null; }
+  }
+  function readCalSavedTaxMode() {
+    try {
+      var raw = localStorage.getItem(CAL_STORAGE_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (s && (s.taxMode === "before" || s.taxMode === "after")) return s.taxMode;
+    } catch (e) {}
+    return null;
+  }
+  function resolveTaxMode() { return readSharedTaxMode() || readCalSavedTaxMode() || "after"; }
+  function saveHomeTaxMode(mode) {
+    mode = mode === "before" ? "before" : "after";
+    try { localStorage.setItem(TAX_MODE_KEY, mode); } catch (e) {}
+    try {
+      var raw = localStorage.getItem(CAL_STORAGE_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && typeof s === "object" && Array.isArray(s.holdings)) {
+          s.taxMode = mode;
+          localStorage.setItem(CAL_STORAGE_KEY, JSON.stringify(s));
+        }
+      }
+    } catch (e) {}
+  }
+  var heroTaxMode = resolveTaxMode();
+
   function readDivNowPortfolio() {
     var p = rawPortfolio();
     if (!p || !Array.isArray(p.items)) return null;
@@ -1478,6 +1530,7 @@
   function computeDivNow() {
     var fx = divNowPfFx || fxState.rate || DEFAULT_FX;
     var months = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var monthsBefore = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; /* v44-50: 세전 기준 월별 합계 */
     var done = 0, failed = 0, pending = 0;
     for (var i = 0; i < divNowItems.length; i++) {
       var it = divNowItems[i];
@@ -1503,21 +1556,27 @@
         if (evMonths[k] !== origM && firstDest < 0) firstDest = evMonths[k];
       }
       var arr = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
-      var annualAfterFix = 0;
+      var arrBefore = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; /* v44-50: 세전 — calendar.html computeTicker 와 같은 식(반올림·보정 잔차 동일) */
+      var annualAfterFix = 0, annualBeforeFix = 0;
       for (var gm = 0; gm < 12; gm++) {
         arr[gm] = Math.round(grossByMonth[gm] * (1 - taxRate));
+        arrBefore[gm] = Math.round(grossByMonth[gm]);
         annualAfterFix += Math.round(grossBeforeFix[gm] * (1 - taxRate));
+        annualBeforeFix += Math.round(grossBeforeFix[gm]);
       }
       if (firstDest >= 0) {
-        var arrSum = 0;
-        for (var am = 0; am < 12; am++) arrSum += arr[am];
+        var arrSum = 0, arrBeforeSum = 0;
+        for (var am = 0; am < 12; am++) { arrSum += arr[am]; arrBeforeSum += arrBefore[am]; }
         arr[firstDest] += annualAfterFix - arrSum;
+        arrBefore[firstDest] += annualBeforeFix - arrBeforeSum;
       }
-      for (var m = 0; m < 12; m++) months[m] += arr[m];
+      for (var m = 0; m < 12; m++) { months[m] += arr[m]; monthsBefore[m] += arrBefore[m]; }
     }
-    var annualAfter = 0;
-    for (var s = 0; s < 12; s++) annualAfter += months[s];
-    return { months: months, done: done, failed: failed, pending: pending, monthAmount: months[divNowMonth], annualAfter: annualAfter };
+    var annualAfter = 0, annualBefore = 0;
+    for (var s = 0; s < 12; s++) { annualAfter += months[s]; annualBefore += monthsBefore[s]; }
+    return { months: months, monthsBefore: monthsBefore, done: done, failed: failed, pending: pending,
+      monthAmount: months[divNowMonth], monthBeforeAmount: monthsBefore[divNowMonth],
+      annualAfter: annualAfter, annualBefore: annualBefore };
   }
 
   function homeDivCompute() {
@@ -1652,6 +1711,39 @@
   }
 
   /* ---------- 히어로 렌더 ---------- */
+  /* v44-50: [세전 | 세후] 토글 UI 동기화 · 클릭 시 즉시 숫자·월 목표 게이지 전환 + localStorage 저장 */
+  function syncHeroTaxUI() {
+    if (!els.heroTaxSeg) return;
+    var nodes = els.heroTaxSeg.querySelectorAll("button[data-tax]");
+    for (var i = 0; i < nodes.length; i++) {
+      var on = nodes[i].getAttribute("data-tax") === (heroTaxMode === "before" ? "before" : "after");
+      nodes[i].classList.toggle("on", on);
+      nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function bindHeroTax() {
+    if (!els.heroTaxSeg) return;
+    syncHeroTaxUI();
+    els.heroTaxSeg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-tax]") : null;
+      if (!b) return;
+      var m = b.getAttribute("data-tax") === "before" ? "before" : "after";
+      if (heroTaxMode === m) return;
+      heroTaxMode = m;
+      saveHomeTaxMode(m);
+      renderAll();
+      if (homeCalview && typeof homeCalview.refresh === "function") homeCalview.refresh();
+    });
+    /* 다른 탭(내 포트폴리오·월별 배당)에서 바꿈 → 홈 숫자도 같은 기준으로 */
+    window.addEventListener("storage", function (ev) {
+      if (!ev || ev.key !== TAX_MODE_KEY) return;
+      var m2 = resolveTaxMode();
+      if (m2 === heroTaxMode) return;
+      heroTaxMode = m2;
+      renderAll();
+      if (homeCalview && typeof homeCalview.refresh === "function") homeCalview.refresh();
+    });
+  }
   function renderHero(sumOpt, rOpt) {
     if (!els.heroSaved) return;
     if (visitState.first) {
@@ -1668,20 +1760,26 @@
     var r = (rOpt !== undefined) ? rOpt : homeDivCompute();
 
     var actual = sum.monthCount > 0;
-    var monthAmt = 0, loading = false;
-    if (actual) monthAmt = sum.monthAfter;
+    var taxBefore = heroTaxMode === "before";
+    var monthAmt = 0, monthBeforeAmt = 0, loading = false;
+    if (actual) { monthAmt = sum.monthAfter; monthBeforeAmt = sum.monthGross; }
     else if (r) {
-      if (r.done > 0) monthAmt = r.monthAmount;
-      else if (divNowTotalBefore > 0) monthAmt = Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12);
+      if (r.done > 0) { monthAmt = r.monthAmount; monthBeforeAmt = r.monthBeforeAmount; }
+      else if (divNowTotalBefore > 0) { monthAmt = Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12); monthBeforeAmt = Math.round(divNowTotalBefore / 12); }
       else if (r.pending > 0) loading = true;
     }
-    els.heroLabel.innerHTML = actual ? "이번 달 실수령 배당 <em>(세후)</em>" : "이번 달 예상 배당 <em>(세후)</em>";
+    var shownAmt = taxBefore ? monthBeforeAmt : monthAmt;
+    /* v44-50: 라벨의 (세후) 고정 표기 대신 [세전 | 세후] 토글이 기준을 보여 준다 · 실수령 기록의 세전은 환산값 */
+    els.heroLabel.textContent = actual
+      ? (taxBefore ? "이번 달 배당 기록 (세전 환산)" : "이번 달 실수령 배당")
+      : "이번 달 예상 배당";
+    syncHeroTaxUI();
     /* v44-35: 이번 달(YYYY-MM) 배당 기록이 이미 있으면 '실수령 수정'으로 자동 변경 */
     if (els.heroLedgerBtn) {
       els.heroLedgerBtn.textContent = actual ? "실수령 수정" : "+ 실수령 입력";
       els.heroLedgerBtn.setAttribute("aria-label", actual ? "이번 달 실수령 배당 수정하기" : "이번 달 실수령 배당 기록하기");
     }
-    els.heroAmount.textContent = loading ? "…" : fmtDigits(monthAmt);
+    els.heroAmount.textContent = loading ? "…" : fmtDigits(shownAmt);
 
     var goalMan = readGoalMan();
     var cur = goalCurrentState(null); /* v44: 목표 탭(goal.html)과 같은 환율 규칙(goalFxRate)로 올해 합계 계산 */
@@ -1691,7 +1789,7 @@
     if (gType === "monthly") {
       // v40: 월 배당 목표 — 이번 달 세후 배당(첫 방문·로딩 제외)과 비교
       gGoalMan = readManKey(GOAL_MONTHLY_KEY, GOAL_DEFAULT_MONTHLY_MAN);
-      gCurMan = loading ? 0 : (Number(monthAmt) || 0) / 10000;
+      gCurMan = loading ? 0 : (Number(shownAmt) || 0) / 10000;
       gNowLabel = actual ? "이번 달 실수령" : "이번 달 예상";
     } else if (gType === "dca") {
       // v41: 목표 월 적립액 + 이번 달 실제 적립액(실적) → 진행 막대·달성률까지 완성
@@ -2126,6 +2224,7 @@
   window.addEventListener("pageshow", function (ev) {
     if (!ev || !ev.persisted) return;
     applyVisitMode();
+    heroTaxMode = resolveTaxMode(); /* v44-50: 다른 탭에서 바꾼 세전·세후 기준 복원 */
     renderAll();
     loadSchedule();
   });
@@ -2147,7 +2246,7 @@
       return pf.items.map(function (it) { return { sym: it.symbol, qty: it.shares, acct: it.acct, memo: it.memo }; });
     },
     filter: null,
-    getTaxMode: function () { return "after"; }, /* 홈은 세후 기준 */
+    getTaxMode: function () { return heroTaxMode === "before" ? "before" : "after"; }, /* v44-50: 홈 상단 [세전 | 세후] 토글과 연동 */
     getUsd: function () { return false; },       /* 홈은 원화 기준 */
     getFx: effectiveFx,
     getEstimate: function (sym) {
@@ -2172,6 +2271,7 @@
     }
   }) : null;
 
+  bindHeroTax(); /* v44-50: 홈 이번 달 예상 배당 [세전 | 세후] 토글 */
   renderAll();
   loadSchedule();
   fetchFx();
@@ -2204,6 +2304,7 @@
     getHero: function () {
       return {
         label: els.heroLabel ? els.heroLabel.textContent : "",
+        taxMode: heroTaxMode,
         amount: els.heroAmount ? els.heroAmount.textContent : "",
         meta: els.heroMeta ? els.heroMeta.textContent : "",
         foot: els.heroFoot ? els.heroFoot.textContent : "",
@@ -2229,8 +2330,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-49" defer></script>
-<script src="./nav-drawer.js?v=44-49" defer></script>
+<script src="./pwa-banner.js?v=44-50" defer></script>
+<script src="./nav-drawer.js?v=44-50" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -222,7 +222,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-49" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
 </head>
 <body>
 <div class="wrap">
@@ -338,6 +338,7 @@
     <h2 id="changelog-title"><span class="num">7</span>최근 업데이트</h2>
     <div class="card">
       <ul class="update-list">
+        <li><span class="update-date">2026-12-30</span><span class="update-text">v44-50 — <b>홈 세전·세후 토글 + 앱 내 문의하기 시트 + 플랜 추가 뒤로가기 수정</b>: 홈 <code>이번 달 예상 배당</code> 옆에 <code>[세전 | 세후]</code> 세그먼트 토글을 넣어 누르면 즉시 숫자·월 목표 게이지가 바뀌고 내 포트폴리오·월별 배당과 같은 기준(<code>rl_tax_mode_v1</code>)을 공유 · 더보기 시트의 <code>네이버 카페 (질문·요청)</code>과 <code>💡 기능 요청 / 오류 제보</code> 줄을 <code>💬 문의하기</code> 카드 하나로 통합하고, 앱 안 문의하기 바텀시트(분류·제목·내용·답변받을 이메일(선택) + <code>[보내기]</code>)에서 기존 Google Form 으로 백그라운드 전송 후 완료 화면 표시(외부 구글 폼 새 창 없음) · <code>계좌 배분</code>·<code>파이어</code>·<code>목표 월배당</code>에서 <code>플랜 추가</code> 후 뒤로가기를 누르면 이전 탭으로 튕기지 않고 그 화면에서 시트만 닫힘 · 서비스워커 캐시 <code>ronyanglab-shell-v44-50</code> · <code>nav-drawer.js?v=44-50</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-49 — <b>홈 빈 상태(첫인상) 리뉴얼 + 전 탭 하단 다이어트</b>: 다크모드 <code>[+ 내 종목 등록하기]</code>를 밝은 에메랄드(<code>#35A472</code>)+진한 잉크로 대비 강화 · <code>샘플로 체험하기</code>를 아웃라인 보조 버튼으로 승격 · 바로가기 5개(세금·월별 배당·비중·계좌 배분·파이어) 카드 그리드 · 홈·세금(계산기)·월별 배당·계좌 배분·파이어·목표 월배당·랭킹·종목 비교·백테스트 하단의 <code>footer.site-footer</code>(<code>.footer-links</code>·<code>.footer-note</code>) · <code>💡 기능 요청 / 오류 제보</code> 버튼 · <code>홈 화면에 추가하는 법</code> 박스 · 중복 설명 카드(<code>계산 기준 · 한계</code>·<code>계산 방법 · 간단 예시 · FAQ</code>·<code>적용 기준 · 유의사항</code>·<code>계산 방식 · 가정 · 한계</code>·랭킹 ETF 가이드)를 제거하고 가이드·사례집·소개(면책)·개인정보·네이버 카페·기능 요청·홈 화면 추가는 <b>더보기</b>로 통합 · 서비스워커 캐시 <code>ronyanglab-shell-v44-49</code> · <code>nav-drawer.js?v=44-49</code> · <code>rl-dark.css?v=44-49</code> · <code>rl-calview.js?v=44-49</code> · <code>pwa-banner.js?v=44-49</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-48 — <b>자산 탭 하단 다이어트</b>: <code>내 포트폴리오</code>(<code>portfolio.html</code>) 맨 아래에서 <code>계산 기준 · 한계</code> 접힘 · <code>계산 방법 · 간단 예시 · 자주 묻는 질문</code> 카드 · <code>💡 기능 요청 / 오류 제보</code> 버튼 · <code>홈 화면에 추가하는 법</code> 박스 · 중복 푸터를 모두 걷어 내고 <b>내 종목 리스트 + [관리] · [+ 자산 추가] · <code>⚙ 환율 · 백업 · 복원 +</code></b>만 남김 · <code>기능 요청 / 오류 제보</code>(Google 설문)는 <b>더보기</b> 시트에 1줄 추가 · 홈 화면에 추가 버튼 · 가이드(계산 원리·FAQ) · 개인정보 · 소개(면책)는 기존 더보기 그대로 · 서비스워커 캐시 <code>ronyanglab-shell-v44-48</code> · <code>nav-drawer.js?v=44-48</code> · <code>rl-dark.css?v=44-48</code> · <code>rl-calview.js?v=44-48</code> · <code>pwa-banner.js?v=44-48</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-47 — <b>종목 1개만 수정 시트 + 계좌 배분 부제목·금액 표기</b>: <code>내 포트폴리오</code>에서 종목 행(<code>.pf39-row</code>)을 탭하면 <code>[관리]</code> 시트가 <b>그 종목 1개만 수정하는 모드</b>로 열려요 — 상단 제목 <code>{종목명 또는 티커} 수정</code>(예: <code>SPYI 수정</code>) · 긴 안내 문구와 <code>＋ 종목 추가</code> · <code>초기화</code> · <code>전체 탭 한 번에 연동하기</code> 도구 줄 숨김 · <code>#holdingList</code>에는 해당 종목 카드 1장만 표시 · 하단에 <code>[닫기(저장 완료)]</code> 버튼과 <code>전체 종목 관리 보기 →</code> 링크(누르면 즉시 전체 관리 모드로 전환) · 수량 · 평단가(달러+매수환율 / 원화 독립 저장) · 계좌 · 별칭 · 삭제(<code>×</code>)는 기존과 동일하게 즉시 저장 · <code>[관리]</code> 버튼으로 열 때는 기존 전체 종목 목록·안내·도구 줄 그대로 · <b>계좌 배분</b> <code>계좌 배분 최적화</code> 제목 바로 아래 1줄 부제목 <code>연금저축·IRP·ISA에 얼마씩 나눠 담으면 세금을 제일 아끼는지 계산해요.</code> · STEP 1 <code>나머지 22,283만 원</code> → <code>2억 2,283만 원</code> 억·만 표기 통일 · 서비스워커 캐시 <code>ronyanglab-shell-v44-47</code> · <code>rl-dark.css?v=44-47</code>·<code>nav-drawer.js?v=44-47</code>·<code>rl-calview.js?v=44-47</code>·<code>pwa-banner.js?v=44-47</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
@@ -430,8 +431,8 @@
     <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="aboutFnAsOf">최신</span> 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-49" defer></script>
-<script src="./nav-drawer.js?v=44-49" defer></script>
+<script src="./pwa-banner.js?v=44-50" defer></script>
+<script src="./nav-drawer.js?v=44-50" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -34,6 +34,9 @@
   :root:not([data-theme="light"]) .h39-save { background: #4EA885; color: #10201C; }
   :root:not([data-theme="light"]) .h39-tab.on { background: #F3EDE6; border-color: #F3EDE6; color: #141210; }
   :root:not([data-theme="light"]) .ob39-cta { background: #35A472; color: #08170F; box-shadow: 0 8px 22px rgba(53,164,114,.32); }
+:root:not([data-theme="light"]) .h39-taxseg { background: #26221E; }
+:root:not([data-theme="light"]) .h39-taxseg button { color: #B6ABA0; }
+:root:not([data-theme="light"]) .h39-taxseg button.on { background: #35A472; color: #08170F; box-shadow: none; }
   :root:not([data-theme="light"]) .ob39-demo { background: #17211D; border-color: #3A6C59; color: #8FE0C6; }
   :root:not([data-theme="light"]) .mc39 { background: #1E1B18; }
   :root:not([data-theme="light"]) .mc39 .val { color: #F3EDE6; }
@@ -160,6 +163,9 @@
   :root[data-theme="dark"] .h39-save { background: #4EA885; color: #10201C; }
   :root[data-theme="dark"] .h39-tab.on { background: #F3EDE6; border-color: #F3EDE6; color: #141210; }
   :root[data-theme="dark"] .ob39-cta { background: #35A472; color: #08170F; box-shadow: 0 8px 22px rgba(53,164,114,.32); }
+:root[data-theme="dark"] .h39-taxseg { background: #26221E; }
+:root[data-theme="dark"] .h39-taxseg button { color: #B6ABA0; }
+:root[data-theme="dark"] .h39-taxseg button.on { background: #35A472; color: #08170F; box-shadow: none; }
   :root[data-theme="dark"] .ob39-demo { background: #17211D; border-color: #3A6C59; color: #8FE0C6; }
   :root[data-theme="dark"] .mc39 { background: #1E1B18; }
   :root[data-theme="dark"] .mc39 .val { color: #F3EDE6; }

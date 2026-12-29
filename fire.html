@@ -809,7 +809,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-49" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-50" />
 </head>
 <body>
 <div class="wrap">
@@ -3265,19 +3265,39 @@
   }
 
   /* ---------- 바텀시트 열기 / 닫기 / 저장 ---------- */
+  /* v44-50: 플랜 시트를 열면 같은 URL 로 히스토리 한 칸을 쌓고, 뒤로가기는 시트만 닫고 이 화면에 머문다
+   *   (예전에는 시트가 열린 채 뒤로가기가 이전 탭 — 계좌 배분→세금, 파이어→계좌 배분 — 으로 튕겼다) */
+  var scnHistPushed = false;
+  function pushScnSheetHistory() {
+    if (scnHistPushed) return;
+    try { history.pushState({ rlScnSheet: 1 }, ""); scnHistPushed = true; } catch (e) {}
+  }
+  function popScnSheetHistory() {
+    if (!scnHistPushed) return;
+    scnHistPushed = false;
+    try { history.back(); } catch (e) {}
+  }
   function openSheetUI() {
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = false;
     if (sh) sh.hidden = false;
     document.documentElement.classList.add("scn-open");
     var body = $("scnSheetBody"); if (body) body.scrollTop = 0;
+    pushScnSheetHistory();
   }
   function hideSheetUI() {
     var sc = $("scnScrim"), sh = $("scnSheet");
     if (sc) sc.hidden = true;
     if (sh) sh.hidden = true;
     document.documentElement.classList.remove("scn-open");
+    popScnSheetHistory();
   }
+  /* v44-50: 뒤로가기(popstate) → 시트만 닫는다 (히스토리는 이미 한 칸 뒤로 갔으므로 다시 back() 하지 않음) */
+  window.addEventListener("popstate", function () {
+    if (!scnHistPushed) return;
+    scnHistPushed = false;
+    if (draftMode) cancelScenarioSheet(); else hideSheetUI();
+  });
   function setSheetMsg(t) { var m = $("scnSheetMsg"); if (m) m.textContent = t || ""; }
   function openScenarioSheet(isNew) {
     if (isNew && scnStore.items.length >= SCENARIO_MAX) {
@@ -3442,8 +3462,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-49" defer></script>
-<script src="./nav-drawer.js?v=44-49" defer></script>
+<script src="./pwa-banner.js?v=44-50" defer></script>
+<script src="./nav-drawer.js?v=44-50" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -1,5 +1,6 @@
 /*
  * 로냥랩 배당 연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v44-50: 더보기 시트 `네이버 카페 (질문·요청)` · `💡 기능 요청 / 오류 제보` 링크를 `💬 문의하기` 카드 1개로 통합 — 앱 안 문의하기 바텀시트(분류·제목·내용·답변받을 이메일 + [보내기] → 기존 Google Form formResponse 백그라운드 전송 · 완료 화면 내장 · 실패 시에만 구글 폼 새 창 링크)
  *   v44-49: 홈 빈 상태(첫인상) 리뉴얼 — 다크모드 CTA 밝은 에메랄드 · `샘플로 체험하기` 아웃라인 버튼 · 바로가기 5개 카드 그리드 · 전 탭 하단 웹 푸터·중복 설명·기능 요청 버튼·홈 화면 추가 안내 제거(더보기로 통합)
  *   v44-48: 자산 탭 하단 다이어트 — 내 포트폴리오 맨 아래의 계산 기준·한계·계산 방법/FAQ 카드·기능 요청 버튼·홈 화면 추가 안내·중복 푸터 제거(더보기로 통합) · 더보기 시트에 `기능 요청 / 오류 제보` 1줄 추가
  *   v44-47: 종목 1개만 수정 시트 — 종목 행 탭 → 그 종목 카드 1장만(제목 `{종목명 또는 티커} 수정` · 안내·＋종목 추가·초기화·전체 연동 숨김 · 하단 [닫기(저장 완료)] + [전체 종목 관리 보기 →]) · 계좌 배분 H1 아래 1줄 부제목 · STEP 1 나머지 금액 억·만 표기
@@ -36,7 +37,7 @@
  *      · PC(>=768px)에서는 max-width 560px 중앙 정렬 플로팅 도크로 보기 좋게 처리
  *  - 더보기 시트: 블러 배경(scrim) 위로 올라오는 바텀 시트
  *      · 공지·업데이트 최근 3줄(v38/v37/v36) + 전체 업데이트 보기 → about.html#changelog
- *      · 네이버 카페 (질문·요청) 새 창 링크
+ *      · 💬 문의하기 카드 → 앱 내 문의하기 바텀시트 (v44-50 · 기존 네이버 카페 링크는 더보기에서 제거)
  *      · 가이드·정보 2×2 타일(가이드 · 사례집 · 소개 · 개인정보)
  *      · '앱처럼 홈 화면에 추가' 버튼(pwa-banner.js 의 window.RLPwa.install 연동)
  *      · 닫기: X 버튼 · 배경(scrim) 탭 · ESC · 현재 탭 재탭
@@ -61,6 +62,9 @@
   var SCRIM_ID = "rlMoreScrim";
   var CLOSE_ID = "rlMoreClose";
   var PWA_BTN_ID = "rlPwaAddBtn";
+  var INQ_OPEN_ID = "rlInqOpen";
+  var INQ_SHEET_ID = "rlInqSheet";
+  var INQ_SCRIM_ID = "rlInqScrim";
 
   /* ---------- 베이스 경로 ---------- */
   function detectBasePath() {
@@ -85,6 +89,14 @@
   var LOGO_SRC = BASE + "icons/icon-192.png?v=44-39";
   var CAFE_URL = "https://cafe.naver.com/ronyanglab";
   var FEEDBACK_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform";
+  /* v44-50: 앱 내 문의하기 바텀시트 → 기존 Google Form 으로 백그라운드 전송 (로그인·백엔드 0)
+   *   · formResponse URL 과 entry.* ID·선택값 문자열은 viewform HTML의 FB_PUBLIC_LOAD_DATA_에서 추출해 검증함
+   *   · 문의 유형(entry.1100313133 · 필수 라디오): 기능 요청 | 계산·오류 제보 | 문구·UI 개선 | 기타 의견
+   *   · 상세 내용(entry.1096486355 · 필수): 제목이 있으면 `[제목] …` 한 줄을 앞에 붙여 함께 보낸다
+   *   · 답변 받을 연락처 (선택)(entry.878424370) */
+  var FORM_RESPONSE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/formResponse";
+  var INQ_ENTRY = { type: "entry.1100313133", detail: "entry.1096486355", contact: "entry.878424370" };
+  var INQ_TYPES = ["기능 요청", "계산·오류 제보", "문구·UI 개선", "기타 의견"];
 
   /* ---------- 현재 페이지 ---------- */
   function currentFile() {
@@ -134,8 +146,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-49";
+  var APP_VERSION = "v44-50";
   var UPDATES = [
+    { ver: "v44-50", text: "홈 `이번 달 예상 배당`에 `[세전 | 세후]` 토글 추가(내 포트폴리오·월별 배당과 공유 · 월 목표 게이지 연동) · 더보기의 카페 줄과 기능 요청 링크를 `💬 문의하기` 카드 하나로 통합 — 앱 안 바텀시트(분류·제목·내용·답변받을 이메일 + [보내기] · 구글 폼 새 창 없음) · `플랜 추가` 뒤로가기 시 이전 탭으로 튕기던 버그 수정", date: "2026-12-30" },
     { ver: "v44-49", text: "홈 빈 상태(첫인상) 리뉴얼 — 다크모드 `[+ 내 종목 등록하기]` 밝은 에메랄드로 대비 강화 · `샘플로 체험하기` 아웃라인 보조 버튼 · 바로가기 5개 카드 그리드 · 전 탭 하단 웹 푸터·중복 설명·기능 요청 버튼·홈 화면 추가 안내 제거(가이드·사례집·소개·개인정보·카페·기능 요청은 더보기 그대로)", date: "2026-12-29" },
     { ver: "v44-48", text: "자산 탭 하단 다이어트 — 내 포트폴리오 맨 아래의 `계산 기준 · 한계` · `계산 방법 · 간단 예시 · 자주 묻는 질문` · `💡 기능 요청 / 오류 제보` 버튼 · `홈 화면에 추가하는 법` · 중복 푸터를 걷어 내고 내 종목 리스트 + [관리] · [+ 자산 추가] · `⚙ 환율 · 백업 · 복원 +`만 남김 · `기능 요청 / 오류 제보`는 더보기 시트에 1줄 추가", date: "2026-12-29" },
     { ver: "v44-47", text: "종목 1개만 수정 시트 — 내 포트폴리오에서 종목 행을 탭하면 [관리] 시트에 그 종목 카드 1장만(제목 `SPYI 수정` · 안내·＋ 종목 추가·초기화·전체 연동 숨김 · 하단 [닫기(저장 완료)] + [전체 종목 관리 보기 →]) · [관리] 버튼은 전체 목록 그대로 · 계좌 배분 제목 아래 1줄 부제목 · STEP 1 나머지 금액을 억·만 표기(2억 2,283만 원)", date: "2026-12-29" },
@@ -185,6 +198,7 @@
     "i-shield": '<path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.3 4.5 5.2v6.8c0 5.7 7.5 9.5 7.5 9.5z"/><path d="m9 11.8 2.1 2.1 4-4.2"/>',
     "i-phone": '<rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M10.5 18.3h3"/><path d="M12 6.5v6"/><path d="m9.4 9.1 2.6 2.6 2.6-2.6"/>',
     "i-close": '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
+    "i-check": '<path d="m5 12.5 4.5 4.5L19 7"/>',
     "i-up": '<path d="M12 19V5"/><path d="m5 12 7-7 7 7"/>'
   };
 
@@ -383,6 +397,38 @@
     ".rl-theme-seg button{appearance:none;border:0;height:36px;padding:0 4px;border-radius:11px;background:transparent;color:#5C6963;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rl-theme-seg button[aria-pressed=\"true\"]{background:#FFFFFF;color:#163A2B;font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
     ".rl-theme-seg button:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
+    /* v44-50: 더보기 → 💬 문의하기 카드(버튼) + 앱 내 문의하기 바텀시트 (분류·제목·내용·답변받을 이메일 + [보내기]) */
+    ".rl-cafe.rl-inq-open{width:100%;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-cafe .rl-chev{width:18px;height:18px;color:var(--accent-ink,#163A2B);flex:0 0 auto}",
+    ".rl-inq-scrim{z-index:2147480005!important}",
+    ".rl-inq-sheet{z-index:2147480006!important;bottom:0!important;max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important;border-radius:24px 24px 0 0!important}",
+    "@media (min-width:768px){.rl-inq-sheet{bottom:24px!important;border-radius:22px!important;max-height:calc(100vh - 48px)!important}}",
+    ".rl-inq-lead{margin:0 0 2px;font-size:12.5px;font-weight:600;color:var(--muted,#5C6963);line-height:1.5;letter-spacing:-.01em;word-break:keep-all}",
+    ".rl-inq-field{margin-top:12px}",
+    ".rl-inq-field label{display:block;margin-bottom:6px;padding-left:2px;font-size:12.5px;font-weight:800;color:var(--ink,#121916);letter-spacing:-.02em}",
+    ".rl-inq-field label .opt{margin-left:4px;font-weight:700;color:var(--muted,#5C6963)}",
+    ".rl-inq-field select,.rl-inq-field input,.rl-inq-field textarea{display:block;width:100%;box-sizing:border-box;border:1px solid var(--line,#E1E7E4);border-radius:12px;background-color:var(--card,#FFFFFF);color:var(--ink,#121916);font:inherit;font-size:14.5px;font-weight:600;letter-spacing:-.02em;padding:0 12px}",
+    ".rl-inq-field select,.rl-inq-field input{height:46px}",
+    ".rl-inq-field select{-webkit-appearance:none;appearance:none;padding-right:36px;background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C6963' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\");background-repeat:no-repeat;background-position:right 12px center;background-size:16px 16px}",
+    ".rl-inq-field textarea{min-height:132px;padding:11px 12px;line-height:1.55;resize:vertical}",
+    ".rl-inq-field select:focus,.rl-inq-field input:focus,.rl-inq-field textarea:focus{outline:2px solid var(--accent,#1C4836);outline-offset:-1px}",
+    ".rl-inq-field ::placeholder{color:#8B9792;opacity:1;font-weight:500}",
+    ".rl-inq-msg{margin:10px 0 0;font-size:12px;font-weight:700;color:#c94a3c;letter-spacing:-.01em}",
+    ".rl-inq-msg:empty{display:none}",
+    ".rl-inq-send{width:100%;height:50px;margin-top:14px;border:0;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:linear-gradient(180deg,#25604A 0%,#1C4836 100%);color:#FFFFFF;font:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;box-shadow:0 8px 18px rgba(28,72,54,.26)}",
+    ".rl-inq-send:active{filter:brightness(.95)}",
+    ".rl-inq-send:disabled{opacity:.6;cursor:default}",
+    ".rl-inq-send:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
+    ".rl-inq-fallback{margin:10px 0 0;text-align:center;font-size:12px;font-weight:700;color:var(--muted,#5C6963);letter-spacing:-.01em;word-break:keep-all}",
+    ".rl-inq-fallback[hidden]{display:none}",
+    ".rl-inq-fallback a{color:var(--accent-ink,#163A2B);font-weight:800;text-decoration:underline;text-underline-offset:2px}",
+    ".rl-inq-done{display:flex;flex-direction:column;align-items:center;text-align:center;padding:22px 6px 6px}",
+    ".rl-inq-done[hidden]{display:none}",
+    ".rl-inq-done .rl-inq-ic{width:58px;height:58px;border-radius:50%;background:var(--accent-soft,#EBF2EE);color:var(--accent-ink,#163A2B);display:grid;place-items:center}",
+    ".rl-inq-done .rl-inq-ic svg{width:30px;height:30px}",
+    ".rl-inq-done h3{margin:14px 0 0;font-size:18px;font-weight:800;letter-spacing:-.03em}",
+    ".rl-inq-done p{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--muted,#5C6963);line-height:1.55;letter-spacing:-.01em;word-break:keep-all}",
+    ".rl-inq-form[hidden]{display:none}",
     "/* v44-25: 공식 웜 다크 테마 — 강제 반전 대신 로냥랩 다크 팔레트 */",
     /* v44-26: 3단 테마 다크 규칙 — (1) 시스템 다크[라이트 강제 제외]  (2) data-theme=dark */
     "@media (prefers-color-scheme: dark){",
@@ -417,6 +463,17 @@
     "  :root:not([data-theme=\"light\"]) .rl-theme-seg{background:#26221E}",
     "  :root:not([data-theme=\"light\"]) .rl-theme-seg button{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rl-theme-seg button[aria-pressed=\"true\"]{background:#3E8A6B;color:#10201C;box-shadow:none}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-field select,:root:not([data-theme=\"light\"]) .rl-inq-field input,:root:not([data-theme=\"light\"]) .rl-inq-field textarea{background-color:#26221E;border-color:#322C26;color:#F3EDE6}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-field select{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6ABA0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-field label{color:#F3EDE6}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-field label .opt,:root:not([data-theme=\"light\"]) .rl-inq-lead,:root:not([data-theme=\"light\"]) .rl-inq-fallback{color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-fallback a{color:#5EBD97}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-done .rl-inq-ic{background:#152E24;color:#5EBD97}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-done p{color:#B6ABA0}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-field ::placeholder{color:#8E8277}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-send{background:#35A472;color:#08170F;box-shadow:0 8px 18px rgba(53,164,114,.3)}",
+    "  :root:not([data-theme=\"light\"]) .rl-cafe.rl-inq-open .rl-chev{color:#5EBD97}",
+    "  :root:not([data-theme=\"light\"]) .rl-inq-field select:focus,:root:not([data-theme=\"light\"]) .rl-inq-field input:focus,:root:not([data-theme=\"light\"]) .rl-inq-field textarea:focus{outline-color:#5EBD97}",
     "}",
     ":root[data-theme=\"dark\"]{color-scheme:dark;--rl-nav-h:62px;--rl-tab:#4EA885;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
     ":root[data-theme=\"dark\"] .rl-top{border-bottom-color:#322C26}",
@@ -449,6 +506,17 @@
     ":root[data-theme=\"dark\"] .rl-theme-seg{background:#26221E}",
     ":root[data-theme=\"dark\"] .rl-theme-seg button{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rl-theme-seg button[aria-pressed=\"true\"]{background:#3E8A6B;color:#10201C;box-shadow:none}",
+    ":root[data-theme=\"dark\"] .rl-inq-field select,:root[data-theme=\"dark\"] .rl-inq-field input,:root[data-theme=\"dark\"] .rl-inq-field textarea{background-color:#26221E;border-color:#322C26;color:#F3EDE6}",
+    ":root[data-theme=\"dark\"] .rl-inq-field select{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6ABA0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E\")}",
+    ":root[data-theme=\"dark\"] .rl-inq-field label{color:#F3EDE6}",
+    ":root[data-theme=\"dark\"] .rl-inq-field label .opt,:root[data-theme=\"dark\"] .rl-inq-lead,:root[data-theme=\"dark\"] .rl-inq-fallback{color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-inq-fallback a{color:#5EBD97}",
+    ":root[data-theme=\"dark\"] .rl-inq-done .rl-inq-ic{background:#152E24;color:#5EBD97}",
+    ":root[data-theme=\"dark\"] .rl-inq-done p{color:#B6ABA0}",
+    ":root[data-theme=\"dark\"] .rl-inq-field ::placeholder{color:#8E8277}",
+    ":root[data-theme=\"dark\"] .rl-inq-send{background:#35A472;color:#08170F;box-shadow:0 8px 18px rgba(53,164,114,.3)}",
+    ":root[data-theme=\"dark\"] .rl-cafe.rl-inq-open .rl-chev{color:#5EBD97}",
+    ":root[data-theme=\"dark\"] .rl-inq-field select:focus,:root[data-theme=\"dark\"] .rl-inq-field input:focus,:root[data-theme=\"dark\"] .rl-inq-field textarea:focus{outline-color:#5EBD97}",
     "/* 앵커 이동 시 sticky 헤더에 가리지 않도록 */",
     "#changelog,#rl-updates,.article h2,article.card[id]{scroll-margin-top:76px!important}",
     "@media (prefers-reduced-motion:reduce){.rl-more-scrim,.rl-more-sheet,.rl-more-scrim.is-open,.rl-more-sheet.is-open{transition:none}}",
@@ -772,12 +840,12 @@
             '<button type="button" data-rl-theme="dark" aria-pressed="false">다크</button>' +
           "</div>" +
         "</div>" +
-        '<a class="rl-cafe" href="' + CAFE_URL + '" target="_blank" rel="noopener">' +
+        /* v44-50: `네이버 카페 (질문·요청)` · `💡 기능 요청 / 오류 제보` 두 줄을 `💬 문의하기` 카드 하나로 통합 — 앱 안 바텀시트에서 바로 문의 */
+        '<button type="button" class="rl-cafe rl-inq-open" id="' + INQ_OPEN_ID + '">' +
           '<span class="rl-ico-bub">' + svgIcon("i-chat") + "</span>" +
-          '<span class="rl-cafe-t"><b>네이버 카페 (질문·요청)</b><small>계산 질문 · 새 기능 요청 · 버그 제보</small></span>' +
-          svgIcon("i-arrow-up-right", "rl-chev-ext") +
-        "</a>" +
-        '<a class="rl-nmore rl-fb-link" href="' + FEEDBACK_URL + '" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보 →</a>' +
+          '<span class="rl-cafe-t"><b>💬 문의하기</b><small>기능 요청 · 오류 제보 · 기타 의견</small></span>' +
+          svgIcon("i-chevron", "rl-chev") +
+        "</button>" +
         '<div class="rl-guide-blk">' +
           '<div class="rl-blk-head"><span class="rl-blk-t plain">가이드·정보</span></div>' +
           '<div class="rl-guide-grid">' + tiles + "</div>" +
@@ -805,7 +873,212 @@
       links[k].addEventListener("click", function () { closeMore(false); });
     }
     bindTheme();
+    /* v44-50: `💬 문의하기` 카드 → 더보기 시트를 닫고 앱 내 문의하기 바텀시트 열기 */
+    var inqBtn = sheet.querySelector("#" + INQ_OPEN_ID);
+    if (inqBtn) inqBtn.addEventListener("click", function () { closeMore(false); openInquiry(); });
   }
+
+  /* ---------- v44-50: 앱 내 문의하기 바텀시트 ----------
+   *  · 더보기 시트 `💬 문의하기` 카드에서 열림 — 외부 구글 폼 새 창 없이 앱 안에서 완료
+   *  · 구성: 분류(필수 select) · 제목(선택) · 내용(필수 textarea) · 답변받을 이메일(선택) + [보내기]
+   *  · 전송: 기존 Google Form 의 formResponse 로 fetch(POST · no-cors · URLSearchParams → application/x-www-form-urlencoded)
+   *      - entry.1100313133 = 문의 유형 (필수 라디오 · 정확한 선택값: 기능 요청 | 계산·오류 제보 | 문구·UI 개선 | 기타 의견)
+   *      - entry.1096486355 = 상세 내용 (필수) ← 제목이 있으면 `[제목] 제목` 줄을 앞에 붙여 함께 보낸다
+   *      - entry.878424370 = 답변 받을 연락처 (선택) ← 이메일을 입력했을 때만
+   *  · 성공(no-cors opaque 응답 resolve) 시 시트 안 완료 화면 · 실패(네트워크) 시에만 구글 폼 새 창 링크 폴백
+   *  · 백드롭 탭 · ✕ · ESC · 뒤로가기(popstate)로 닫힘 */
+  var inqSheetEl = null, inqScrimEl = null, inqOpen = false, inqLastFocus = null, inqSending = false, inqSent = false, inqHistPushed = false;
+
+  function buildInquirySheet() {
+    if (inqSheetEl) return;
+    var scrim = document.createElement("div");
+    scrim.id = INQ_SCRIM_ID;
+    scrim.className = "rl-more-scrim rl-inq-scrim";
+    scrim.setAttribute("aria-hidden", "true");
+    scrim.addEventListener("click", function () { closeInquiry(true); });
+    document.body.appendChild(scrim);
+
+    var sheet = document.createElement("section");
+    sheet.id = INQ_SHEET_ID;
+    sheet.className = "rl-more-sheet rl-inq-sheet";
+    sheet.setAttribute("role", "dialog");
+    sheet.setAttribute("aria-modal", "true");
+    sheet.setAttribute("aria-label", "문의하기");
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.setAttribute("tabindex", "-1");
+
+    var opts = "";
+    for (var i = 0; i < INQ_TYPES.length; i++) {
+      opts += '<option value="' + INQ_TYPES[i] + '">' + INQ_TYPES[i] + "</option>";
+    }
+
+    sheet.innerHTML =
+      '<div class="rl-sheet-handle" aria-hidden="true"></div>' +
+      '<div class="rl-sheet-head">' +
+        "<h2>문의하기</h2>" +
+        '<button type="button" class="rl-sheet-close" id="rlInqClose" aria-label="닫기">' + svgIcon("i-close") + "</button>" +
+      "</div>" +
+      '<div class="rl-sheet-body">' +
+        '<form class="rl-inq-form" id="rlInqForm" novalidate>' +
+          '<p class="rl-inq-lead">기능 요청·오류 제보·기타 의견을 자유롭게 남겨 주세요. 로그인 없이 보낼 수 있어요.</p>' +
+          '<div class="rl-inq-field">' +
+            '<label for="rlInqType">분류</label>' +
+            '<select id="rlInqType" name="type" required><option value="" selected>선택해주세요</option>' + opts + "</select>" +
+          "</div>" +
+          '<div class="rl-inq-field">' +
+            '<label for="rlInqTitle">제목<span class="opt">(선택)</span></label>' +
+            '<input id="rlInqTitle" name="title" type="text" maxlength="80" autocomplete="off" placeholder="무엇을 도와드릴까요?" />' +
+          "</div>" +
+          '<div class="rl-inq-field">' +
+            '<label for="rlInqBody">내용</label>' +
+            '<textarea id="rlInqBody" name="body" required maxlength="2000" placeholder="어떤 화면에서 무엇이 불편했는지 적어 주세요. 오류라면 입력했던 값(연봉·배당 등)과 보이는 숫자를 함께 적어 주시면 빠르게 확인할 수 있어요."></textarea>' +
+          "</div>" +
+          '<div class="rl-inq-field">' +
+            '<label for="rlInqEmail">답변받을 이메일<span class="opt">(선택)</span></label>' +
+            '<input id="rlInqEmail" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" placeholder="답변을 받고 싶을 때만 적어 주세요" />' +
+          "</div>" +
+          '<p class="rl-inq-msg" id="rlInqMsg" role="alert"></p>' +
+          '<button type="submit" class="rl-inq-send" id="rlInqSend">보내기</button>' +
+          '<p class="rl-inq-fallback" id="rlInqFallback" hidden>바로 전송되지 않으면 <a href="' + FEEDBACK_URL + '" target="_blank" rel="noopener">구글 폼으로 보내기 →</a></p>' +
+        "</form>" +
+        '<div class="rl-inq-done" id="rlInqDone" hidden>' +
+          '<span class="rl-inq-ic">' + svgIcon("i-check") + "</span>" +
+          "<h3>접수되었습니다!</h3>" +
+          "<p>남겨 주신 의견은 빠르게 확인하고<br>다음 업데이트에 반영할게요.</p>" +
+          '<button type="button" class="rl-inq-send" id="rlInqDoneClose">닫기</button>' +
+        "</div>" +
+      "</div>";
+
+    document.body.appendChild(sheet);
+    inqSheetEl = sheet;
+    inqScrimEl = scrim;
+
+    var xBtn = sheet.querySelector("#rlInqClose");
+    if (xBtn) xBtn.addEventListener("click", function () { closeInquiry(true); });
+    var doneBtn = sheet.querySelector("#rlInqDoneClose");
+    if (doneBtn) doneBtn.addEventListener("click", function () { closeInquiry(true); });
+    var form = sheet.querySelector("#rlInqForm");
+    if (form) {
+      form.addEventListener("submit", submitInquiry);
+      /* 고치기 시작하면 이전 안내 문구는 지운다 */
+      form.addEventListener("input", function () { inqSetMsg(""); });
+      form.addEventListener("change", function () { inqSetMsg(""); });
+    }
+  }
+
+  function inqSetMsg(t) { var m = document.getElementById("rlInqMsg"); if (m) m.textContent = t || ""; }
+
+  function resetInquiryForm() {
+    var f = document.getElementById("rlInqForm"), d = document.getElementById("rlInqDone");
+    if (f) f.hidden = false;
+    if (d) d.hidden = true;
+    var fb = document.getElementById("rlInqFallback"); if (fb) fb.hidden = true;
+    var s = document.getElementById("rlInqType"); if (s) s.value = "";
+    var t = document.getElementById("rlInqTitle"); if (t) t.value = "";
+    var b = document.getElementById("rlInqBody"); if (b) b.value = "";
+    var e = document.getElementById("rlInqEmail"); if (e) e.value = "";
+    var btn = document.getElementById("rlInqSend"); if (btn) { btn.disabled = false; btn.textContent = "보내기"; }
+    inqSetMsg("");
+    inqSending = false;
+    inqSent = false;
+  }
+
+  /* Google Form 필드 매핑 — 제목은 상세 내용 앞 `[제목] …` 줄로 (폼에 제목 항목이 없어 데이터 손실 없이 합쳐 보냄) */
+  function inquiryPayload(o) {
+    var params = new URLSearchParams();
+    params.set(INQ_ENTRY.type, o.type);
+    var detail = o.body;
+    if (o.title) detail = "[제목] " + o.title + "\n" + o.body;
+    params.set(INQ_ENTRY.detail, detail);
+    if (o.email) params.set(INQ_ENTRY.contact, o.email);
+    return params;
+  }
+
+  window.RLInquiry = {
+    open: function () { openInquiry(); },
+    close: function () { closeInquiry(true); },
+    isOpen: function () { return inqOpen; },
+    types: INQ_TYPES.slice(),
+    payload: function (o) {
+      var p = inquiryPayload(o || {});
+      return { url: FORM_RESPONSE_URL, encoded: p.toString(), fields: { type: INQ_ENTRY.type, detail: INQ_ENTRY.detail, contact: INQ_ENTRY.contact } };
+    }
+  };
+
+  function submitInquiry(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
+    if (inqSending) return;
+    var typeEl = document.getElementById("rlInqType");
+    var titleEl = document.getElementById("rlInqTitle");
+    var bodyEl = document.getElementById("rlInqBody");
+    var emailEl = document.getElementById("rlInqEmail");
+    var type = typeEl ? String(typeEl.value || "") : "";
+    var title = titleEl ? String(titleEl.value || "").replace(/\s+/g, " ").trim().slice(0, 80) : "";
+    var body = bodyEl ? String(bodyEl.value || "").trim() : "";
+    var email = emailEl ? String(emailEl.value || "").trim() : "";
+    if (INQ_TYPES.indexOf(type) === -1) { inqSetMsg("분류를 선택해 주세요."); try { if (typeEl) typeEl.focus(); } catch (e0) {} return; }
+    if (!body) { inqSetMsg("내용을 적어 주세요."); try { if (bodyEl) bodyEl.focus(); } catch (e1) {} return; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { inqSetMsg("이메일 주소 형식을 확인해 주세요."); try { if (emailEl) emailEl.focus(); } catch (e2) {} return; }
+    inqSetMsg("");
+    var fb = document.getElementById("rlInqFallback"); if (fb) fb.hidden = true;
+    var sendBtn = document.getElementById("rlInqSend");
+    inqSending = true;
+    if (sendBtn) { sendBtn.disabled = true; sendBtn.textContent = "보내는 중…"; }
+    var params = inquiryPayload({ type: type, title: title, body: body, email: email });
+    function done() {
+      inqSending = false;
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "보내기"; }
+      inqSent = true;
+      var f = document.getElementById("rlInqForm"), d = document.getElementById("rlInqDone");
+      if (f) f.hidden = true;
+      if (d) d.hidden = false;
+    }
+    function fail() {
+      inqSending = false;
+      if (sendBtn) { sendBtn.disabled = false; sendBtn.textContent = "보내기"; }
+      inqSetMsg("전송하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.");
+      var fb2 = document.getElementById("rlInqFallback"); if (fb2) fb2.hidden = false;
+    }
+    if (typeof fetch !== "function" || !FORM_RESPONSE_URL) { fail(); return; }
+    try {
+      fetch(FORM_RESPONSE_URL, { method: "POST", mode: "no-cors", body: params, keepalive: true })
+        .then(done, fail);
+    } catch (e3) { fail(); }
+  }
+
+  function openInquiry() {
+    if (!inqSheetEl) buildInquirySheet();
+    if (inqOpen || !inqSheetEl) return;
+    if (inqSent) resetInquiryForm();
+    inqOpen = true;
+    inqLastFocus = document.activeElement;
+    inqSheetEl.classList.add("is-open");
+    inqScrimEl.classList.add("is-open");
+    inqSheetEl.setAttribute("aria-hidden", "false");
+    document.documentElement.classList.add("rl-more-open");
+    /* 뒤로가기 = 시트 닫기 (다른 페이지로 튕기지 않게) */
+    try { history.pushState({ rlInqSheet: 1 }, ""); inqHistPushed = true; } catch (e) {}
+    try { var s = document.getElementById("rlInqType"); if (s) s.focus({ preventScroll: true }); } catch (e2) {}
+  }
+
+  function closeInquiry(restoreFocus) {
+    if (!inqOpen || !inqSheetEl) return;
+    inqOpen = false;
+    inqSheetEl.classList.remove("is-open");
+    inqScrimEl.classList.remove("is-open");
+    inqSheetEl.setAttribute("aria-hidden", "true");
+    document.documentElement.classList.remove("rl-more-open");
+    if (inqHistPushed) { inqHistPushed = false; try { history.back(); } catch (e) {} }
+    if (restoreFocus !== false) {
+      try { if (inqLastFocus && inqLastFocus.focus) inqLastFocus.focus({ preventScroll: true }); } catch (e2) {}
+    }
+  }
+
+  window.addEventListener("popstate", function () {
+    if (!inqOpen || !inqHistPushed) return;
+    inqHistPushed = false;
+    closeInquiry(true);
+  });
 
   /* ---------- v44-26: 화면 테마 3단 토글 (시스템 · 라이트 · 다크) ----------
    *  · localStorage rl_theme_v1 = 'system' | 'light' | 'dark' (기본 system)
@@ -926,6 +1199,14 @@
   }
 
   function onKeyDown(e) {
+    /* v44-50: 문의하기 시트가 열려 있으면 ESC = 닫기 */
+    if (inqOpen) {
+      if (e.key === "Escape" || e.key === "Esc") {
+        e.preventDefault();
+        closeInquiry(true);
+      }
+      return;
+    }
     if (!moreOpen) return;
     if (e.key === "Escape" || e.key === "Esc") {
       e.preventDefault();
@@ -1181,6 +1462,7 @@
       });
     }
     buildMoreSheet();
+    buildInquirySheet();
     initHideAmount();
     initTopButton();
     markSubtabs();
