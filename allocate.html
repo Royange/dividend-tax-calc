@@ -37,12 +37,12 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" />
-<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
+<meta name="theme-color" content="#1C4836" />
+<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
+<meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
 <title>계좌 배분 최적화 — 일반·ISA·연금저축·IRP 세금 최적 배분 | 로냥랩 배당 연구소</title>
 <style>
@@ -53,8 +53,8 @@
     --ink: #2d241e;
     --muted: #74665b;
     --line: #e8dfd1;
-    --accent: #c86d3b;
-    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent: #1C4836;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
@@ -801,22 +801,22 @@
   /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
     display: flex; flex-direction: column; gap: 7px;
-    margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent, #c86d3b);
-    background: var(--accent-soft, #faece2); font-size: 12px; font-weight: 700; color: var(--accent-ink, #a8501f);
+    margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent, #1C4836);
+    background: var(--accent-soft, #EBF2EE); font-size: 12px; font-weight: 700; color: var(--accent-ink, #163A2B);
   }
   .scn-demo-bar[hidden] { display: none; }
   .scn-demo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .scn-demo-msg { flex: 1 1 auto; min-width: 0; line-height: 1.45; word-break: keep-all; }
-  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #c86d3b); border-radius: 999px; background: var(--card, #fffdfa); color: var(--accent-ink, #a8501f); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #1C4836); border-radius: 999px; background: var(--card, #fffdfa); color: var(--accent-ink, #163A2B); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
   .scn-demo-cond {
     margin: 0; padding: 6px 9px; border-radius: 9px; background: var(--card, #fffdfa);
     font-size: 12px; font-weight: 700; line-height: 1.5; color: #6b5c4f; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: anywhere;
   }
-  .scn-demo-cond b { margin-right: 5px; color: var(--accent-ink, #a8501f); font-weight: 800; }
+  .scn-demo-cond b { margin-right: 5px; color: var(--accent-ink, #163A2B); font-weight: 800; }
   .scn-demo-edit {
     display: block; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
-    background: var(--accent-ink, #a8501f); color: var(--on-accent, #fffdfa);
+    background: var(--accent-ink, #163A2B); color: var(--on-accent, #fffdfa);
     font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
   }
   .scn-demo-edit:active { transform: scale(0.98); }
@@ -835,20 +835,20 @@
   }
   .scn-cond-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
   .scn-cond-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
-  .scn-cond-label { font-size: 11px; font-weight: 800; color: var(--accent-ink, #a8501f); letter-spacing: -0.01em; }
+  .scn-cond-label { font-size: 11px; font-weight: 800; color: var(--accent-ink, #163A2B); letter-spacing: -0.01em; }
   .scn-cond-badge {
     display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px;
     background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.5;
   }
-  .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #a8501f); }
+  .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #163A2B); }
   .scn-cond-text {
     font-size: 12px; font-weight: 700; line-height: 1.5; color: #6b5c4f; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-cond-edit {
-    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #c86d3b); border-radius: 999px;
-    background: var(--accent-soft, #faece2); color: var(--accent-ink, #a8501f); font: inherit; font-size: 12.5px; font-weight: 800;
+    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #1C4836); border-radius: 999px;
+    background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800;
     white-space: nowrap; cursor: pointer;
   }
   .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #fffdfa); }
@@ -856,13 +856,13 @@
   /* v43-3: 시트 상단 내 포트폴리오 연동 버튼 */
   .scn-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -10px 0 16px; }
   .scn-link-btn {
-    min-height: 36px; padding: 0 12px; border: 1px dashed var(--accent, #c86d3b); border-radius: 999px;
-    background: var(--card); color: var(--accent-ink, #a8501f); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    min-height: 36px; padding: 0 12px; border: 1px dashed var(--accent, #1C4836); border-radius: 999px;
+    background: var(--card); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
   .scn-link-btn:active { transform: scale(0.97); background: var(--accent-soft); }
   .scn-link-msg { font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--muted); word-break: keep-all; }
   .scn-link-msg:empty { display: none; }
-  .scn-link-msg.is-ok { color: var(--accent-ink, #a8501f); }
+  .scn-link-msg.is-ok { color: var(--accent-ink, #163A2B); }
 
   /* 바텀시트 (입력) */
   .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(22,15,10,0.52); }
@@ -963,7 +963,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-27" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
 </head>
 <body>
 <div class="wrap">
@@ -3613,7 +3613,7 @@
       ink: cssVar("--ink") || "#2d241e",
       muted: cssVar("--muted") || "#74665b",
       line: cssVar("--line") || "#e8dfd1",
-      accent: cssVar("--accent") || "#c86d3b",
+      accent: cssVar("--accent") || "#1C4836",
       good: cssVar("--good") || "#43714f",
       warn: cssVar("--warn") || "#9c5a0c"
     };
@@ -4333,8 +4333,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44" defer></script>
-<script src="./nav-drawer.js?v=44" defer></script>
+<script src="./pwa-banner.js?v=44-39" defer></script>
+<script src="./nav-drawer.js?v=44-39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

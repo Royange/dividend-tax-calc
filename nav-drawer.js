@@ -1,5 +1,6 @@
 /*
  * 로냥랩 배당 연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v44-39: 딥 포레스트 그린+골드 테마 · 새 배당연구소 아이콘 로고 · 헤더 브랜드명 배당연구소
  *   v44-27: 배당락 추정 점·배지 파란색(#2563EB/#60A5FA) · 홈 목표 진행률 앞에 월 목표/연 목표 라벨
  *   v44-26: 더보기 시트에 화면 테마 3단 토글 [시스템 | 라이트 | 다크] (localStorage rl_theme_v1 · html[data-theme])
  *   v43: 세금 탭 기준 연봉 직접 입력·직장/지역 토글 · 잔고 캡처 OCR 베타 · 직접 저장한 플랜만 칩으로(빈 상태+예시 체험)
@@ -12,13 +13,13 @@
  * ------------------------------------------------------------
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
  *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
- *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #9b4f2b)
+ *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #1C4836)
  *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록(portfolio.html?tab=ledger) · 월별 배당(calendar.html)
  *      · 계산: index.html(./) — 세금·건보료 · 계좌 배분 · 목표 월배당 · 파이어
  *      · 종목: ranking.html — ETF 랭킹 · 종목 비교 · 백테스트
  *  - 하단 고정 5탭 바(높이 62px + env(safe-area-inset-bottom), SVG 선 아이콘)
  *      · 홈('/') · 자산(portfolio.html) · 계산(./) · 종목(ranking.html) · 더보기(바텀 시트)
- *      · 활성 #9b4f2b + 굵은 아이콘/라벨, 비활성 #9d9084 (다크 모드는 웜톤 액센트로 분기)
+ *      · 활성 #1C4836 + 굵은 아이콘/라벨, 비활성 #9d9084 (다크 모드는 웜톤 액센트로 분기)
  *      · PC(>=768px)에서는 max-width 560px 중앙 정렬 플로팅 도크로 보기 좋게 처리
  *  - 더보기 시트: 블러 배경(scrim) 위로 올라오는 바텀 시트
  *      · 공지·업데이트 최근 3줄(v38/v37/v36) + 전체 업데이트 보기 → about.html#changelog
@@ -67,7 +68,7 @@
   function resolve(href) {
     return (typeof href === "string" && href.indexOf("./") === 0) ? (BASE + href.slice(2)) : href;
   }
-  var LOGO_SRC = BASE + "icons/ronyangi-logo-96.png";
+  var LOGO_SRC = BASE + "icons/icon-192.png?v=44-39";
   var CAFE_URL = "https://cafe.naver.com/ronyanglab";
 
   /* ---------- 현재 페이지 ---------- */
@@ -116,8 +117,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-35";
+  var APP_VERSION = "v44-39";
   var UPDATES = [
+    { ver: "v44-39", text: "딥 포레스트 그린+골드 테마 통일 · 새 배당연구소 아이콘 로고 · 헤더 브랜드명 배당연구소 · 달력 확정 골드/추정 파랑/지급 초록", date: "2026-12-29" },
     { ver: "v44-35", text: "홈 바로가기 세금·월별 배당·비중·계좌 배분·파이어 + [+ 실수령 입력] 버튼 · 계좌 배분 올해 남은 기간 자동 플랜(매도 최소화 · STEP 1·2 · 억·만 표기)", date: "2026-12-29" },
     { ver: "v44-34", text: "자산 [배당] 보기 [세후|세전] 토글 — 히어로·종목 리스트·비중 도넛 연동(월별 배당과 공유) · 홈 라벨 '금융소득종합과세(2,000만)'", date: "2026-12-29" },
     { ver: "v44-33", text: "홈 월별 배당 막대 카드·월별 배당 다가오는 배당 카드 중복 제거 · 링크 정리 · 도넛 바깥·가운데 탭 시 선택 해제", date: "2026-12-29" },
@@ -167,7 +169,7 @@
 
   /* ---------- CSS ---------- */
   var CSS = [
-    ":root{color-scheme:light dark;--rl-nav-h:62px;--rl-tab:#9b4f2b;--rl-tab-off:#74665b;--rl-sub-off:#74665b;",
+    ":root{color-scheme:light dark;--rl-nav-h:62px;--rl-tab:#1C4836;--rl-tab-off:#74665b;--rl-sub-off:#74665b;",
     "--rl-top-bg:rgba(251,247,240,.94);--rl-bar-bg:rgba(255,255,255,.97);--rl-scrim:rgba(30,21,14,.30);}",
     "/* 기존 10탭 가로 스크롤은 SEO 링크만 남기고 숨김 */",
     "nav.top-tabs{display:none!important}",
@@ -182,8 +184,8 @@
     ".rl-brand{display:inline-flex;align-items:center;gap:9px;min-width:0;min-height:44px;",
     "text-decoration:none;color:var(--ink,#2a2119);border-radius:10px;-webkit-tap-highlight-color:transparent}",
     ".rl-brand:active{opacity:.72}",
-    ".rl-brand:focus-visible{outline:2px solid var(--accent,#9b4f2b);outline-offset:2px}",
-    ".rl-brand-logo{width:32px;height:32px;flex:0 0 auto;display:block;border-radius:50%;object-fit:cover;",
+    ".rl-brand:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
+    ".rl-brand-logo{width:32px;height:32px;flex:0 0 auto;display:block;border-radius:9px;object-fit:cover;",
     "border:1px solid var(--line,#ece3d4);background:#fff;box-sizing:border-box}",
     ".rl-brand-name{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.2;",
     "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
@@ -201,8 +203,8 @@
     ".rl-hide-btn[aria-pressed=\"true\"] .rl-eye-off{display:block}",
     ".rl-top-meta:not([hidden]) + .rl-hide-btn{margin-left:6px}",
     ".rl-hide-btn:active{transform:scale(.94)}",
-    ".rl-hide-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
-    ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f)}",
+    ".rl-hide-btn:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
+    ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#EBF2EE);color:var(--accent-ink,#163A2B)}",
     "@media (max-width:339px){.rl-hide-btn{padding:0 9px 0 7px;gap:4px;font-size:12px}.rl-hide-btn svg{width:16px;height:16px}}",
     "/* v41: 맨 위로 버튼 — 플로팅 5탭 바 위(절대 탭을 가리지 않음) */",
     ".rl-topbtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);",
@@ -214,7 +216,7 @@
     "-webkit-tap-highlight-color:transparent}",
     ".rl-topbtn.is-show{display:flex}",
     ".rl-topbtn:active{transform:scale(.94)}",
-    ".rl-topbtn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-topbtn:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
     ".rl-topbtn svg{width:20px;height:20px;display:block}",
     "@media (min-width:768px){.rl-topbtn{right:calc(50% - 280px + 14px);bottom:calc(14px + 62px + 12px)}}",
     "/* 상단 서브탭 (그룹 페이지 전용) */",
@@ -226,7 +228,7 @@
     "font-size:13px;font-weight:600;color:var(--rl-sub-off);letter-spacing:-.035em;line-height:1.2;",
     "text-align:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}",
     ".rl-subtab:active{opacity:.72}",
-    ".rl-subtab:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:-2px}",
+    ".rl-subtab:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:-2px}",
     ".rl-subtab.is-active{color:var(--rl-tab);font-weight:800}",
     ".rl-subtab.is-active::after{content:\"\";position:absolute;left:50%;bottom:-1px;transform:translateX(-50%);",
     "width:30px;height:3px;border-radius:3px 3px 0 0;background:var(--rl-tab)}",
@@ -244,7 +246,7 @@
     "font:inherit;font-size:10.5px;font-weight:600;letter-spacing:-.02em;line-height:1.2;",
     "text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rl-tab:active{opacity:.68}",
-    ".rl-tab:focus-visible{outline:2px solid var(--accent,#9b4f2b);outline-offset:-4px;border-radius:10px}",
+    ".rl-tab:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:-4px;border-radius:10px}",
     ".rl-tab svg{width:24px;height:24px;display:block;stroke-width:1.7;flex:0 0 auto}",
     ".rl-tab .rl-ic-on{display:none}",
     ".rl-tab.is-active{color:var(--rl-tab);font-weight:800}",
@@ -284,13 +286,13 @@
     "background:var(--soft,#f5efe4);color:var(--muted,#74665b);display:grid;place-items:center;",
     "cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rl-sheet-close svg{width:15px;height:15px}",
-    ".rl-sheet-close:active{background:var(--accent-soft,#faece2)}",
-    ".rl-sheet-close:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-sheet-close:active{background:var(--accent-soft,#EBF2EE)}",
+    ".rl-sheet-close:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
     ".rl-sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1 1 auto;min-height:0}",
     ".rl-blk-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;padding:0 2px}",
     ".rl-blk-t{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:-.02em}",
-    ".rl-blk-t svg{width:15px;height:15px;color:var(--accent-ink,#a8501f);flex:0 0 auto}",
-    ".rl-blk-link{font-size:11.5px;font-weight:800;color:var(--accent-ink,#a8501f);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}",
+    ".rl-blk-t svg{width:15px;height:15px;color:var(--accent-ink,#163A2B);flex:0 0 auto}",
+    ".rl-blk-link{font-size:11.5px;font-weight:800;color:var(--accent-ink,#163A2B);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}",
     ".rl-blk-t.plain{font-size:12px;font-weight:700;color:var(--muted,#74665b)}",
     ".rl-notice{background:var(--card,#fffdfa);border:1px solid var(--line,#e8dfd1);border-radius:16px;padding:3px 12px}",
     ".rl-nrow{display:flex;align-items:center;gap:8px;height:37px;border-top:1px dashed #ece3d5;",
@@ -298,7 +300,7 @@
     ".rl-nrow:first-child{border-top:0}",
     ".rl-nrow:active{opacity:.7}",
     ".rl-nrow .rl-ver{flex:0 0 auto;min-width:34px;text-align:center;padding:2px 6px 1px;border-radius:7px;",
-    "background:var(--accent-soft,#faece2);color:var(--accent-ink,#a8501f);font-size:10.5px;font-weight:800}",
+    "background:var(--accent-soft,#EBF2EE);color:var(--accent-ink,#163A2B);font-size:10.5px;font-weight:800}",
     ".rl-ntxt{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:700;letter-spacing:-.025em;",
     "white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
     ".rl-ndate{flex:0 0 auto;font-size:10.5px;color:var(--muted,#74665b);white-space:nowrap;font-variant-numeric:tabular-nums}",
@@ -306,50 +308,50 @@
     "background:var(--card,#fffdfa);border:1px solid var(--line,#e8dfd1);border-radius:16px;",
     "color:inherit;text-decoration:none}",
     ".rl-cafe:active{opacity:.75}",
-    ".rl-ico-bub{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#faece2);",
-    "color:var(--accent-ink,#a8501f);display:grid;place-items:center}",
+    ".rl-ico-bub{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#EBF2EE);",
+    "color:var(--accent-ink,#163A2B);display:grid;place-items:center}",
     ".rl-ico-bub svg{width:20px;height:20px}",
     ".rl-cafe-t{flex:1 1 auto;min-width:0;line-height:1.35}",
     ".rl-cafe-t b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.03em}",
     ".rl-cafe-t small{display:block;font-size:11px;color:var(--muted,#74665b);letter-spacing:-.02em;margin-top:1px}",
-    ".rl-cafe .rl-chev-ext{width:18px;height:18px;color:var(--accent-ink,#a8501f);flex:0 0 auto}",
+    ".rl-cafe .rl-chev-ext{width:18px;height:18px;color:var(--accent-ink,#163A2B);flex:0 0 auto}",
     ".rl-guide-blk{margin-top:11px}",
     ".rl-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}",
     ".rl-tile{display:flex;align-items:center;gap:8px;height:42px;padding:0 11px;",
     "background:var(--card,#fffdfa);border:1px solid var(--line,#e8dfd1);border-radius:13px;",
     "color:inherit;text-decoration:none;min-width:0}",
     ".rl-tile:active{opacity:.75}",
-    ".rl-tile .rl-ti{width:18px;height:18px;color:var(--accent-ink,#a8501f);flex:0 0 auto}",
+    ".rl-tile .rl-ti{width:18px;height:18px;color:var(--accent-ink,#163A2B);flex:0 0 auto}",
     ".rl-tile span{flex:1 1 auto;font-size:12.5px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}",
     ".rl-tile .rl-chev{width:14px;height:14px;color:#b7aa9b;flex:0 0 auto}",
     ".rl-add-btn{width:100%;height:50px;margin-top:13px;display:flex;align-items:center;justify-content:center;",
     "gap:8px;border:0;border-radius:15px;cursor:pointer;-webkit-tap-highlight-color:transparent;",
-    "background:linear-gradient(180deg,#a9572f 0%,#9b4f2b 100%);color:#fffdfa;",
+    "background:linear-gradient(180deg,#25604A 0%,#1C4836 100%);color:#fffdfa;",
     "font:inherit;font-size:14px;font-weight:800;letter-spacing:-.02em;",
     "box-shadow:0 8px 18px rgba(155,79,43,.26)}",
     ".rl-add-btn:active{filter:brightness(.95)}",
-    ".rl-add-btn:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-add-btn:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
     ".rl-add-btn svg{width:19px;height:19px;flex:0 0 auto}",
     ".rl-sheet-note{margin-top:8px;text-align:center;font-size:10px;color:#74665b;letter-spacing:-.01em}",
     ".rl-sheet-ver{margin-top:6px;padding-top:8px;border-top:1px dashed var(--line,#e8dfd1);",
     "text-align:center;font-size:11px;font-weight:700;color:var(--muted,#74665b);letter-spacing:-.01em}",
-    ".rl-sheet-ver b{color:var(--accent-ink,#a8501f);font-weight:800}",
+    ".rl-sheet-ver b{color:var(--accent-ink,#163A2B);font-weight:800}",
     /* v44-26: 더보기 시트 화면 테마 3단 토글 (시스템 · 라이트 · 다크) */
     ".rl-theme-blk{margin-top:10px}",
     ".rl-theme-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;border-radius:14px;background:#f3ece1}",
     ".rl-theme-seg button{appearance:none;border:0;height:36px;padding:0 4px;border-radius:11px;background:transparent;color:#74665b;font:inherit;font-size:12.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}",
-    ".rl-theme-seg button[aria-pressed=\"true\"]{background:#fffdfa;color:#b85a34;font-weight:800;box-shadow:0 1px 3px rgba(42,33,25,.12)}",
-    ".rl-theme-seg button:focus-visible{outline:2px solid var(--accent,#c86d3b);outline-offset:2px}",
+    ".rl-theme-seg button[aria-pressed=\"true\"]{background:#fffdfa;color:#163A2B;font-weight:800;box-shadow:0 1px 3px rgba(42,33,25,.12)}",
+    ".rl-theme-seg button:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
     "/* v44-25: 공식 웜 다크 테마 — 강제 반전 대신 로냥랩 다크 팔레트 */",
     /* v44-26: 3단 테마 다크 규칙 — (1) 시스템 다크[라이트 강제 제외]  (2) data-theme=dark */
     "@media (prefers-color-scheme: dark){",
-    "  :root:not([data-theme=\"light\"]){color-scheme:dark;--rl-nav-h:62px;--rl-tab:#E08B63;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
+    "  :root:not([data-theme=\"light\"]){color-scheme:dark;--rl-nav-h:62px;--rl-tab:#4EA885;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
     "  :root:not([data-theme=\"light\"]) .rl-top{border-bottom-color:#322C26}",
     "  :root:not([data-theme=\"light\"]) .rl-brand{color:#F3EDE6}",
     "  :root:not([data-theme=\"light\"]) .rl-brand-logo{background:#1E1B18;border-color:#322C26}",
     "  :root:not([data-theme=\"light\"]) .rl-top-meta{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rl-hide-btn{background:#26221E;color:#F3EDE6}",
-    "  :root:not([data-theme=\"light\"]) .rl-hide-btn[aria-pressed=\"true\"]{background:#35231B;color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-hide-btn[aria-pressed=\"true\"]{background:#152E24;color:#5EBD97}",
     "  :root:not([data-theme=\"light\"]) .rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
     "  :root:not([data-theme=\"light\"]) .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
     "  :root:not([data-theme=\"light\"]) .rl-subtabs{border-bottom-color:#322C26}",
@@ -357,30 +359,30 @@
     "  :root:not([data-theme=\"light\"]) .rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-handle{background:#4A4138}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-close{background:#26221E;color:#B6ABA0}",
-    "  :root:not([data-theme=\"light\"]) .rl-sheet-close:active{background:#35231B}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-close:active{background:#152E24}",
     "  :root:not([data-theme=\"light\"]) .rl-notice, :root:not([data-theme=\"light\"]) .rl-cafe, :root:not([data-theme=\"light\"]) .rl-tile{background:#1E1B18;border-color:#322C26}",
     "  :root:not([data-theme=\"light\"]) .rl-nrow{border-top-color:#322C26}",
-    "  :root:not([data-theme=\"light\"]) .rl-nrow .rl-ver{background:#35231B;color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-nrow .rl-ver{background:#152E24;color:#5EBD97}",
     "  :root:not([data-theme=\"light\"]) .rl-ndate{color:#B6ABA0}",
-    "  :root:not([data-theme=\"light\"]) .rl-ico-bub{background:#35231B;color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-ico-bub{background:#152E24;color:#5EBD97}",
     "  :root:not([data-theme=\"light\"]) .rl-cafe-t small{color:#B6ABA0}",
-    "  :root:not([data-theme=\"light\"]) .rl-cafe .rl-chev-ext, :root:not([data-theme=\"light\"]) .rl-tile .rl-ti{color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-cafe .rl-chev-ext, :root:not([data-theme=\"light\"]) .rl-tile .rl-ti{color:#5EBD97}",
     "  :root:not([data-theme=\"light\"]) .rl-tile .rl-chev{color:#9A8F85}",
-    "  :root:not([data-theme=\"light\"]) .rl-add-btn{background:linear-gradient(180deg,#E08B63 0%,#C96D46 100%);color:#1A120E;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
+    "  :root:not([data-theme=\"light\"]) .rl-add-btn{background:linear-gradient(180deg,#4EA885 0%,#3E8A6B 100%);color:#10201C;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-note{color:#9A8F85}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-ver{border-top-color:#322C26;color:#B6ABA0}",
-    "  :root:not([data-theme=\"light\"]) .rl-sheet-ver b{color:#F0A27B}",
+    "  :root:not([data-theme=\"light\"]) .rl-sheet-ver b{color:#5EBD97}",
     "  :root:not([data-theme=\"light\"]) .rl-theme-seg{background:#26221E}",
     "  :root:not([data-theme=\"light\"]) .rl-theme-seg button{color:#B6ABA0}",
-    "  :root:not([data-theme=\"light\"]) .rl-theme-seg button[aria-pressed=\"true\"]{background:#C96D46;color:#1A120E;box-shadow:none}",
+    "  :root:not([data-theme=\"light\"]) .rl-theme-seg button[aria-pressed=\"true\"]{background:#3E8A6B;color:#10201C;box-shadow:none}",
     "}",
-    ":root[data-theme=\"dark\"]{color-scheme:dark;--rl-nav-h:62px;--rl-tab:#E08B63;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
+    ":root[data-theme=\"dark\"]{color-scheme:dark;--rl-nav-h:62px;--rl-tab:#4EA885;--rl-tab-off:#9A8F85;--rl-sub-off:#B6ABA0; --rl-top-bg:rgba(20,18,16,.93);--rl-bar-bg:rgba(30,27,24,.97);--rl-scrim:rgba(0,0,0,.58);}",
     ":root[data-theme=\"dark\"] .rl-top{border-bottom-color:#322C26}",
     ":root[data-theme=\"dark\"] .rl-brand{color:#F3EDE6}",
     ":root[data-theme=\"dark\"] .rl-brand-logo{background:#1E1B18;border-color:#322C26}",
     ":root[data-theme=\"dark\"] .rl-top-meta{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rl-hide-btn{background:#26221E;color:#F3EDE6}",
-    ":root[data-theme=\"dark\"] .rl-hide-btn[aria-pressed=\"true\"]{background:#35231B;color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-hide-btn[aria-pressed=\"true\"]{background:#152E24;color:#5EBD97}",
     ":root[data-theme=\"dark\"] .rl-tabbar{border:1px solid #322C26;box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}",
     ":root[data-theme=\"dark\"] .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
     ":root[data-theme=\"dark\"] .rl-subtabs{border-bottom-color:#322C26}",
@@ -388,22 +390,22 @@
     ":root[data-theme=\"dark\"] .rl-more-sheet{background:#1E1B18;color:#F3EDE6;box-shadow:0 -14px 40px rgba(0,0,0,.6)}",
     ":root[data-theme=\"dark\"] .rl-sheet-handle{background:#4A4138}",
     ":root[data-theme=\"dark\"] .rl-sheet-close{background:#26221E;color:#B6ABA0}",
-    ":root[data-theme=\"dark\"] .rl-sheet-close:active{background:#35231B}",
+    ":root[data-theme=\"dark\"] .rl-sheet-close:active{background:#152E24}",
     ":root[data-theme=\"dark\"] .rl-notice, :root[data-theme=\"dark\"] .rl-cafe, :root[data-theme=\"dark\"] .rl-tile{background:#1E1B18;border-color:#322C26}",
     ":root[data-theme=\"dark\"] .rl-nrow{border-top-color:#322C26}",
-    ":root[data-theme=\"dark\"] .rl-nrow .rl-ver{background:#35231B;color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-nrow .rl-ver{background:#152E24;color:#5EBD97}",
     ":root[data-theme=\"dark\"] .rl-ndate{color:#B6ABA0}",
-    ":root[data-theme=\"dark\"] .rl-ico-bub{background:#35231B;color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-ico-bub{background:#152E24;color:#5EBD97}",
     ":root[data-theme=\"dark\"] .rl-cafe-t small{color:#B6ABA0}",
-    ":root[data-theme=\"dark\"] .rl-cafe .rl-chev-ext, :root[data-theme=\"dark\"] .rl-tile .rl-ti{color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-cafe .rl-chev-ext, :root[data-theme=\"dark\"] .rl-tile .rl-ti{color:#5EBD97}",
     ":root[data-theme=\"dark\"] .rl-tile .rl-chev{color:#9A8F85}",
-    ":root[data-theme=\"dark\"] .rl-add-btn{background:linear-gradient(180deg,#E08B63 0%,#C96D46 100%);color:#1A120E;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
+    ":root[data-theme=\"dark\"] .rl-add-btn{background:linear-gradient(180deg,#4EA885 0%,#3E8A6B 100%);color:#10201C;box-shadow:0 8px 18px rgba(0,0,0,.4)}",
     ":root[data-theme=\"dark\"] .rl-sheet-note{color:#9A8F85}",
     ":root[data-theme=\"dark\"] .rl-sheet-ver{border-top-color:#322C26;color:#B6ABA0}",
-    ":root[data-theme=\"dark\"] .rl-sheet-ver b{color:#F0A27B}",
+    ":root[data-theme=\"dark\"] .rl-sheet-ver b{color:#5EBD97}",
     ":root[data-theme=\"dark\"] .rl-theme-seg{background:#26221E}",
     ":root[data-theme=\"dark\"] .rl-theme-seg button{color:#B6ABA0}",
-    ":root[data-theme=\"dark\"] .rl-theme-seg button[aria-pressed=\"true\"]{background:#C96D46;color:#1A120E;box-shadow:none}",
+    ":root[data-theme=\"dark\"] .rl-theme-seg button[aria-pressed=\"true\"]{background:#3E8A6B;color:#10201C;box-shadow:none}",
     "/* 앵커 이동 시 sticky 헤더에 가리지 않도록 */",
     "#changelog,#rl-updates,.article h2,article.card[id]{scroll-margin-top:76px!important}",
     "@media (prefers-reduced-motion:reduce){.rl-more-scrim,.rl-more-sheet,.rl-more-scrim.is-open,.rl-more-sheet.is-open{transition:none}}",
@@ -449,9 +451,9 @@
     h.className = "rl-top";
     h.innerHTML =
       '<div class="rl-top-in">' +
-        '<a class="rl-brand" href="/" aria-label="로냥랩 배당 연구소 홈으로">' +
+        '<a class="rl-brand" href="/" aria-label="배당연구소 홈으로">' +
           '<img class="rl-brand-logo" src="' + LOGO_SRC + '" alt="" width="32" height="32" decoding="async" />' +
-          '<span class="rl-brand-name">' + (isHome ? "로냥랩" : "로냥랩 배당 연구소") + "</span>" +
+          '<span class="rl-brand-name">배당연구소</span>' +
         "</a>" +
         '<span class="rl-top-meta" id="rlTopMeta" hidden></span>' +
         '<button type="button" class="rl-hide-btn" id="rlHideBtn" aria-pressed="false" aria-label="금액 가리기" title="금액 가리기">' +

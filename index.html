@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" />
-<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
+<meta name="theme-color" content="#1C4836" />
+<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
+<meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="description" content="배당 계산기·배당금 계산기. 2026년 공식 요율 기준 배당소득세·건보료 계산기. 연봉과 연 배당금(미국 직투·이자·국내ETF·국내 일반배당)만 넣으면 금융소득 2,000만 원 초과 종합소득세, 배당세액공제(가산율 10%), 추가 건강보험료·장기요양보험료, 월 실수령액을 계산합니다." />
 <meta name="keywords" content="배당 계산기, 배당금 계산기, 배당소득세, 배당소득세 계산기, 배당소득세율, 금융소득종합과세 계산기, 배당금 세금, 배당세, 금융소득 종합과세, 금융소득 2000만원, 배당세액공제, 그로스업, 건보료, 건강보험료, 장기요양보험료, 피부양자, 배당 실수령액 계산기, 2026 세율, 절세" />
@@ -54,8 +54,8 @@
     --ink: #2d241e;
     --muted: #74665b;
     --line: #e8dfd1;
-    --accent: #c86d3b;
-    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent: #1C4836;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
@@ -649,7 +649,7 @@
     height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #e8dfd1);
     background: var(--bg, #fbf7f0); color: var(--ink, #2a2119);
   }
-  .c39s-salary-field:focus-within { border-color: var(--accent, #c86d3b); box-shadow: 0 0 0 3px var(--accent-soft, #faece2); }
+  .c39s-salary-field:focus-within { border-color: var(--accent, #1C4836); box-shadow: 0 0 0 3px var(--accent-soft, #EBF2EE); }
   .c39s-salary-field input {
     flex: 1 1 auto; width: 100%; min-width: 0; border: 0; outline: none; padding: 0; background: transparent;
     color: inherit; font: inherit; font-size: 18px; font-weight: 800; text-align: right;
@@ -666,7 +666,7 @@
     font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #a8501f); border-color: var(--accent-ink, #a8501f); color: var(--on-accent, #fffdfa); }
+  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: var(--on-accent, #fffdfa); }
   .c39s-typebtn:active { transform: scale(.98); }
   .c39s-typebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* v40: 자동 연동 중에는 ② 결과 카드의 큰 숫자를 접어 상단 요약과 중복을 줄임 */
@@ -687,7 +687,7 @@
   }
   body.rl-calc-auto details.c39s-fold > summary::-webkit-details-marker { display: none; }
   body.rl-calc-auto details.c39s-fold > summary::after { content: "▼"; color: var(--muted); font-size: 11px; font-weight: 700; }
-  body.rl-calc-auto details.c39s-fold[open] > summary::after { content: "▲"; color: var(--accent-ink, #a8501f); }
+  body.rl-calc-auto details.c39s-fold[open] > summary::after { content: "▲"; color: var(--accent-ink, #163A2B); }
   .c39s-foldhint { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-left: auto; padding-right: 6px; }
   body.rl-calc-auto details.c39s-fold > .card { box-shadow: none; border: 0; border-radius: 0; padding-top: 4px; margin: 0; }
   body.rl-calc-auto details.c39s-fold[open] > summary { border-bottom: 1px solid var(--line); }
@@ -742,7 +742,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-27" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
 </head>
 <body>
 <div class="wrap">
@@ -1885,7 +1885,7 @@
     var c = document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    var ink = "#2d241e", muted = "#74665b", line = "#e8dfd1", accent = "#c86d3b";
+    var ink = "#2d241e", muted = "#74665b", line = "#e8dfd1", accent = "#1C4836";
 
     ctx.fillStyle = "#fbf7f0";
     ctx.fillRect(0, 0, W, H);
@@ -1938,7 +1938,7 @@
 
     // 월 실수령액 히어로
     var heroTop = 540, heroH = 234;
-    drawRoundedBox(ctx, L, heroTop, CW, heroH, 28, "#faece2", "#e9c7ac", 2);
+    drawRoundedBox(ctx, L, heroTop, CW, heroH, 28, "#EBF2EE", "#BFD5C8", 2);
     ctx.fillStyle = accent;
     ctx.font = "700 27px " + shareFont;
     ctx.fillText("배당 월 실수령액 (세후·건보 후)", L + 36, heroTop + 52);
@@ -2030,7 +2030,7 @@
       };
       img.onload = function () { finish(true); };
       img.onerror = function () { finish(false); };
-      if (!img.src) img.src = "./icons/ronyangi-logo.png?v=44";
+      if (!img.src) img.src = "./icons/icon-192.png?v=44-39";
       if (img.complete) finish(img.naturalWidth > 0);
       setTimeout(function () { finish(img.complete && img.naturalWidth > 0); }, 1500);
     });
@@ -2054,12 +2054,12 @@
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
     var cocoa = "#2d241e", muted = "#74665b", line = "#e8dfd1";
-    var terra = "#a8501f", terraSoft = "#faece2", sage = "#2f6b47", sageSoft = "#eaf3ec";
+    var accent = "#1C4836", accentSoft = "#EBF2EE", gold = "#C9972C", goldSoft = "#FDF5E2", goldInk = "#8A6218", sage = "#2f6b47", sageSoft = "#eaf3ec";
     var cream = "#fbf7f0", paper = "#fffdfa";
 
     ctx.fillStyle = cream;
     ctx.fillRect(0, 0, W, H);
-    ctx.fillStyle = terra;
+    ctx.fillStyle = accent;
     ctx.fillRect(0, 0, W, 16);
     drawRoundedBox(ctx, 48, 48, W - 96, H - 96, 36, paper, line, 2);
 
@@ -2067,20 +2067,20 @@
     ctx.textAlign = "left";
     ctx.textBaseline = "alphabetic";
 
-    // 헤더: 로냥이 로고(원형) + 연구소 이름 + 제목 + 기준 연월
+    // 헤더: 배당연구소 로고(원형) + 연구소 이름 + 제목 + 기준 연월
     var logoSize = 128, logoX = L, logoY = 92;
     var cx = logoX + logoSize / 2, cy = logoY + logoSize / 2;
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, logoSize / 2, 0, Math.PI * 2);
     ctx.closePath();
-    ctx.fillStyle = terraSoft;
+    ctx.fillStyle = accentSoft;
     ctx.fill();
     ctx.clip();
     if (logoImg && logoImg.naturalWidth > 0) {
       ctx.drawImage(logoImg, logoX, logoY, logoSize, logoSize);
     } else {
-      ctx.fillStyle = terra;
+      ctx.fillStyle = accent;
       ctx.font = "900 64px " + shareFont;
       ctx.textAlign = "center";
       ctx.fillText("로", cx, cy + 24);
@@ -2090,13 +2090,13 @@
     ctx.save();
     ctx.beginPath();
     ctx.arc(cx, cy, logoSize / 2, 0, Math.PI * 2);
-    ctx.strokeStyle = "#e9c7ac";
+    ctx.strokeStyle = "#C9972C";
     ctx.lineWidth = 4;
     ctx.stroke();
     ctx.restore();
 
     var tx = logoX + logoSize + 28;
-    ctx.fillStyle = terra;
+    ctx.fillStyle = accent;
     ctx.font = "800 27px " + shareFont;
     ctx.fillText("로냥랩 배당 연구소", tx, 132);
     ctx.fillStyle = cocoa;
@@ -2160,8 +2160,8 @@
 
     // ---- 공제 내역 ----
     var sec2Y = 496;
-    drawRoundedBox(ctx, L, sec2Y, 148, 42, 21, terraSoft);
-    ctx.fillStyle = terra;
+    drawRoundedBox(ctx, L, sec2Y, 148, 42, 21, goldSoft);
+    ctx.fillStyle = goldInk;
     ctx.font = "800 22px " + shareFont;
     ctx.textAlign = "center";
     ctx.fillText("공제 내역", L + 74, sec2Y + 29);
@@ -2206,7 +2206,7 @@
     ctx.font = "800 29px " + shareFont;
     ctx.fillText("공제 합계", L, 918);
     ctx.textAlign = "right";
-    ctx.fillStyle = terra;
+    ctx.fillStyle = goldInk;
     var dedStr = wonMinus(nums.dedM);
     fitCanvasFont(ctx, dedStr, 360, "800", 38, 24);
     ctx.fillText(dedStr, R, 918);
@@ -2239,7 +2239,7 @@
     ctx.strokeStyle = line; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(L, 1178); ctx.lineTo(R, 1178); ctx.stroke();
     ctx.textAlign = "center";
-    ctx.fillStyle = terra;
+    ctx.fillStyle = accent;
     ctx.font = "800 30px " + shareFont;
     ctx.fillText("ronyanglab.com", W / 2, 1232);
     ctx.fillStyle = muted;
@@ -3427,8 +3427,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44" defer></script>
-<script src="./nav-drawer.js?v=44" defer></script>
+<script src="./pwa-banner.js?v=44-39" defer></script>
+<script src="./nav-drawer.js?v=44-39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

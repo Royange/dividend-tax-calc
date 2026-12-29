@@ -21,12 +21,12 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" />
-<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
+<meta name="theme-color" content="#1C4836" />
+<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
+<meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="description" content="SCHD·JEPI·O 등 보유 종목과 수량만 넣으면 현재 평가액, 예상 연 배당(세전·세후), 배당수익률, 월평균 배당, 금융소득 2,000만 원 문턱 사용률을 계산하고 월별 배당·세금 계산기·백테스트·ETF 비교로 바로 넘겨 줍니다. 로그인 없이 이 기기에만 저장됩니다." />
 <meta name="keywords" content="내 포트폴리오, 배당 포트폴리오, 보유 종목 관리, 연 배당금 계산, 배당수익률, 월평균 배당, 금융소득 2000만원, SCHD, JEPI, 리얼티인컴, 원화 환산" />
@@ -54,8 +54,8 @@
     --ink: #2d241e;
     --muted: #74665b;
     --line: #e8dfd1;
-    --accent: #c86d3b;
-    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent: #1C4836;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
@@ -608,7 +608,7 @@
   .seg-tab:active { transform: scale(0.99); }
   .seg-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .seg-tab[aria-selected="true"] {
-    background: #9b4f2b; border-color: #9b4f2b; color: #fffdfa;
+    background: #1C4836; border-color: #1C4836; color: #fffdfa;
     box-shadow: 0 2px 8px rgba(155, 79, 43, 0.28);
   }
   .seg-tab .tab-badge {
@@ -905,12 +905,12 @@
     transition: background-color .15s ease;
   }
   .wc-item:active { background: var(--soft, #f6efe4); }
-  .wc-item.is-sel { background: var(--v-accent-soft, #f7ece0); }
-  .wc-item.is-sel .wc-name { color: var(--v-accent-ink, #8a4423); }
+  .wc-item.is-sel { background: var(--v-accent-soft, #EBF2EE); }
+  .wc-item.is-sel .wc-name { color: var(--v-accent-ink, #163A2B); }
   /* ================= v39: 내 자산(포트폴리오) — 토스·도미노급 초심플 ================= */
   .v39pf {
     --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #74665b; --v-faint: #74665b; /* v44-26: 라이트 대비 4.5:1+ */
-    --v-line: #ece3d4; --v-accent: #9b4f2b; --v-accent-ink: #8a4423; --v-accent-soft: #f7ece0;
+    --v-line: #ece3d4; --v-accent: #1C4836; --v-accent-ink: #163A2B; --v-accent-soft: #EBF2EE;
     --v-soft: #f6efe4; --v-good: #3c7a55; --v-bad: #b84a3c; --v-track: #ece1cf;
   }
   /* v44-16: 샘플 포트폴리오 체험 중 배너 (home.html .v39-demo 와 같은 톤) */
@@ -1099,7 +1099,7 @@
   .pf14-badge {
     display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
     font-size: 10px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; white-space: nowrap;
-    background: var(--v-accent, #9b4f2b); color: #fffdfa;
+    background: var(--v-accent, #1C4836); color: #fffdfa;
   }
   .pf14-badge[hidden] { display: none; }
   details.pf39-fold > summary .pf14-badge { margin-left: auto; margin-right: 8px; }
@@ -1123,12 +1123,12 @@
   .pf39-handle { width: 40px; height: 4px; border-radius: 99px; background: #e7dccb; margin: 0 auto 14px; }
   .pf39-shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .pf39-shead h2 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.035em; }
-  .pf39-shead .pf39-beta { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--v-accent-soft, #f7ece0); color: var(--v-accent-ink, #8a4423); font-size: 11px; font-weight: 800; vertical-align: middle; }
+  .pf39-shead .pf39-beta { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--v-accent-soft, #EBF2EE); color: var(--v-accent-ink, #163A2B); font-size: 11px; font-weight: 800; vertical-align: middle; }
   .pf39-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--v-soft, #f6efe4); color: var(--v-muted, #7a6b5d); display: grid; place-items: center; font-size: 14px; cursor: pointer; }
   .pf39-opts { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
   .pf39-opt { display: flex; align-items: center; gap: 14px; padding: 14px; border: 0; border-radius: 20px; background: var(--bg, #fbf7f0); text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
   .pf39-opt:active { transform: scale(.99); }
-  .pf39-opt-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--v-card, #fff); display: grid; place-items: center; color: var(--v-accent, #9b4f2b); }
+  .pf39-opt-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--v-card, #fff); display: grid; place-items: center; color: var(--v-accent, #1C4836); }
   .pf39-opt-ic svg { width: 22px; height: 22px; }
   .pf39-opt-tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.32; }
   .pf39-opt-tx b { font-size: 15.5px; font-weight: 800; letter-spacing: -0.03em; color: var(--v-ink, #2a2119); }
@@ -1141,11 +1141,11 @@
     width: 100%; height: 46px; padding: 0 13px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4);
     background: var(--bg, #fbf7f0); color: var(--v-ink, #2a2119); font: inherit; font-size: 15px; font-weight: 700;
   }
-  .pf39-sheet input:focus { outline: 2px solid var(--v-accent, #9b4f2b); outline-offset: -1px; }
+  .pf39-sheet input:focus { outline: 2px solid var(--v-accent, #1C4836); outline-offset: -1px; }
   .pf39-search { position: relative; }
   .pf39-sugg { list-style: none; margin: 6px 0 0; padding: 4px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); max-height: 232px; overflow-y: auto; }
   .pf39-sugg li { display: flex; align-items: center; gap: 8px; padding: 9px 8px; border-radius: 10px; cursor: pointer; }
-  .pf39-sugg li:hover, .pf39-sugg li:active { background: var(--v-accent-soft, #f7ece0); }
+  .pf39-sugg li:hover, .pf39-sugg li:active { background: var(--v-accent-soft, #EBF2EE); }
   .pf39-sugg li b { font-size: 13.5px; font-weight: 800; color: var(--v-ink, #2a2119); white-space: nowrap; }
   .pf39-sugg li span { flex: 1 1 auto; min-width: 0; font-size: 12px; color: var(--v-muted, #7a6b5d); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .pf39-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1159,7 +1159,7 @@
   .pf39-msg.ok { color: var(--v-good, #3c7a55); }
   .pf39-primary {
     width: 100%; height: 50px; margin-top: 16px; border: 0; border-radius: 999px;
-    background: var(--v-accent, #9b4f2b); color: #fffdfa; font: inherit; font-size: 15px; font-weight: 800;
+    background: var(--v-accent, #1C4836); color: #fffdfa; font: inherit; font-size: 15px; font-weight: 800;
     letter-spacing: -0.02em; cursor: pointer; box-shadow: 0 8px 18px rgba(155,79,43,.26);
   }
   .pf39-primary:disabled { opacity: .45; box-shadow: none; cursor: default; }
@@ -1167,8 +1167,8 @@
   .pf39-back { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 0; background: none; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--v-muted, #7a6b5d); cursor: pointer; }
   .pf39-filebtn {
     display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; margin-top: 12px;
-    border-radius: 14px; border: 1px dashed var(--v-accent, #9b4f2b); background: var(--v-accent-soft, #f7ece0);
-    color: var(--v-accent-ink, #8a4423); font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: center;
+    border-radius: 14px; border: 1px dashed var(--v-accent, #1C4836); background: var(--v-accent-soft, #EBF2EE);
+    color: var(--v-accent-ink, #163A2B); font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: center;
   }
   .pf39-preview { margin-top: 10px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4); background: var(--bg, #fbf7f0); }
   .pf39-preview[hidden] { display: none; }
@@ -1177,7 +1177,7 @@
   .pf39-preview li:first-child { border-top: 0; }
   .pf39-preview li b { font-size: 13px; font-weight: 800; color: var(--v-ink, #2a2119); }
   .pf39-preview li span { flex: 1 1 auto; min-width: 0; color: var(--v-muted, #7a6b5d); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pf39-preview li em { flex: none; font-style: normal; font-size: 11px; font-weight: 800; color: var(--v-accent-ink, #8a4423); white-space: nowrap; }
+  .pf39-preview li em { flex: none; font-style: normal; font-size: 11px; font-weight: 800; color: var(--v-accent-ink, #163A2B); white-space: nowrap; }
   .pf39-preview img { display: block; max-width: 100%; max-height: 240px; margin: 8px auto; border-radius: 10px; }
   .pf39-preview .pf39-skipped { padding: 8px 0 4px; font-size: 11.5px; color: var(--v-faint, #a99a8b); }
   .pf39-sheet-tall { max-height: 90vh; }
@@ -1198,11 +1198,11 @@
     line-height: 1.5; word-break: keep-all;
   }
   .pf39-ocr-status[hidden] { display: none; }
-  .pf39-ocr-status.is-busy { color: var(--v-accent-ink, #8a4423); border-color: var(--v-accent, #9b4f2b); background: var(--v-accent-soft, #f7ece0); }
+  .pf39-ocr-status.is-busy { color: var(--v-accent-ink, #163A2B); border-color: var(--v-accent, #1C4836); background: var(--v-accent-soft, #EBF2EE); }
   .pf39-ocr-status.is-ok { color: var(--v-good, #3c7a55); }
   .pf39-ocr-status.is-err { color: var(--v-bad, #b84a3c); background: #fdecec; border-color: #f2c4c0; }
   .pf39-ocr-bar { height: 5px; margin-top: 7px; border-radius: 99px; background: rgba(122,107,93,.18); overflow: hidden; }
-  .pf39-ocr-bar i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--v-accent, #9b4f2b); transition: width .2s; }
+  .pf39-ocr-bar i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--v-accent, #1C4836); transition: width .2s; }
   .pf39-ocr-status.is-ok .pf39-ocr-bar, .pf39-ocr-status.is-err .pf39-ocr-bar { display: none; }
   .pf39-preview.pf39-ocr-preview { padding: 8px 10px 10px; }
   .pf39-ocr-head { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; color: var(--v-muted, #7a6b5d); }
@@ -1210,16 +1210,16 @@
   .pf39-ocr-row { display: flex; align-items: flex-start; gap: 8px; padding: 9px 9px 9px 4px; border-radius: 14px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); }
   .pf39-ocr-row.warn { border-color: #e7b98a; background: #fff8ef; }
   .pf39-ocr-chk { flex: none; display: grid; place-items: center; width: 30px; height: 32px; }
-  .pf39-ocr-chk input { width: 20px; height: 20px; accent-color: var(--v-accent, #9b4f2b); }
+  .pf39-ocr-chk input { width: 20px; height: 20px; accent-color: var(--v-accent, #1C4836); }
   .pf39-ocr-body { flex: 1 1 auto; min-width: 0; }
   .pf39-ocr-line1 { display: flex; align-items: center; gap: 6px; }
   .pf39-ocr-sym {
     width: 92px; height: 36px !important; padding: 0 9px !important; border-radius: 10px !important;
     font-size: 14px !important; font-weight: 800 !important; text-transform: uppercase;
   }
-  .pf39-ocr-badge { flex: none; padding: 3px 7px; border-radius: 999px; background: #f9e3c9; color: #8a4423; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .pf39-ocr-badge { flex: none; padding: 3px 7px; border-radius: 999px; background: #FDF5E2; color: #163A2B; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   .pf39-ocr-badge.ok { background: var(--v-soft, #f6efe4); color: var(--v-muted, #7a6b5d); }
-  .pf39-ocr-exists { flex: none; font-size: 10.5px; font-weight: 800; color: var(--v-accent-ink, #8a4423); white-space: nowrap; }
+  .pf39-ocr-exists { flex: none; font-size: 10.5px; font-weight: 800; color: var(--v-accent-ink, #163A2B); white-space: nowrap; }
   .pf39-ocr-acct { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .pf39-ocr-acct button { min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff); color: var(--v-muted, #7a6b5d); font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; cursor: pointer; }
   .pf39-ocr-acct button[aria-pressed="true"] { background: var(--v-ink, #2a2119); border-color: var(--v-ink, #2a2119); color: var(--v-bg, #fbf7f0); }
@@ -1236,7 +1236,7 @@
   .pf39-ocr-fallback-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pf39-ghostbtn {
     min-height: 42px; border-radius: 12px; border: 1px solid var(--v-line, #ece3d4); background: var(--v-card, #fff);
-    color: var(--v-accent-ink, #8a4423); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    color: var(--v-accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer;
   }
   .pf39-ghostbtn:active { transform: scale(.98); }
   .pf39-manage-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--v-line, #ece3d4); }
@@ -1314,7 +1314,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-27" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
 </head>
 <body>
 <div class="wrap">
@@ -2147,9 +2147,9 @@
   var weightsByItem = {}; // v44-9: 행 인덱스 기준 (같은 종목이 여러 계좌에 있어도 덮어쓰지 않음)
   // v38: 보유 비중 색상 팔레트 (도넛·리스트·종목 비중 배지 공통 · 웜톤)
   // v44-12: 1번부터 확 구분되는 고대비 조화 팔레트 (테라코타 → 틸 → 슬레이트블루 → 머스터드 → 플럼 → 로즈 → 올리브)
-  var WEIGHT_COLORS = ["#B85A34", "#2E7D6F", "#3B6FA0", "#D49A2A", "#7E5A9B", "#C95B6B", "#6F8A3A"];
+  var WEIGHT_COLORS = ["#1C4836", "#3B6FA0", "#C9972C", "#7E5A9B", "#C95B6B", "#6F8A3A", "#2E7D6F"];
   var WEIGHT_OTHER = "#A8A29A";
-  var DARK_WEIGHT_COLORS = ["#E08B63", "#4EB39E", "#7DB2E8", "#E8B45E", "#C79BE0", "#F08A9A", "#A8C46B"]; /* v44-25: 어두운 배경에서 선명한 차트·비중 팔레트 */
+  var DARK_WEIGHT_COLORS = ["#5EBD97", "#7DB2E8", "#E6B84C", "#C79BE0", "#F08A9A", "#A8C46B", "#57C4B8"]; /* v44-25: 어두운 배경에서 선명한 차트·비중 팔레트 */
   var DARK_WEIGHT_OTHER = "#B6ABA0";
   function weightColorOf(rank) {
     var pal = pfIsDark() ? DARK_WEIGHT_COLORS : WEIGHT_COLORS;
@@ -4627,7 +4627,7 @@
       }
     }
   }
-  var MONOGRAM_COLORS = ["#3B6FA0", "#B85A34", "#2E7D6F", "#7E5A9B", "#D49A2A", "#C95B6B", "#6F8A3A", "#A8A29A"];
+  var MONOGRAM_COLORS = ["#3B6FA0", "#1C4836", "#2E7D6F", "#7E5A9B", "#D49A2A", "#C95B6B", "#6F8A3A", "#A8A29A"];
   var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
   var currentSheet = null;
   var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet"];
@@ -6608,7 +6608,7 @@
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, w, h);
 
-    var accent = pfCssVar("--accent", "#c86d3b");
+    var accent = pfCssVar("--accent", "#1C4836");
     var ink = pfCssVar("--ink", "#2d241e");
     var muted = pfCssVar("--muted", "#74665b");
     var line = pfCssVar("--line", "#e8dfd1");
@@ -7127,8 +7127,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44" defer></script>
-<script src="./nav-drawer.js?v=44" defer></script>
+<script src="./pwa-banner.js?v=44-39" defer></script>
+<script src="./nav-drawer.js?v=44-39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

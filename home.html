@@ -37,12 +37,12 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#fbf7f0" />
-<meta name="theme-color" content="#141210" media="(prefers-color-scheme: dark)" />
-<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44" />
-<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44" />
+<meta name="theme-color" content="#1C4836" />
+<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="로냥랩 배당" />
+<meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
 <title>배당 계산기·배당 관리·배당 포트폴리오 | 로냥랩 배당 연구소</title>
 <style>
@@ -53,8 +53,8 @@
     --ink: #2d241e;
     --muted: #74665b;
     --line: #e8dfd1;
-    --accent: #c86d3b;
-    --accent-soft: #faece2; --accent-ink: #a8501f; --accent-hover: #b05b2d; --on-accent: #fffdfa; --soft: #f5efe4;
+    --accent: #1C4836;
+    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #fffdfa; --soft: #f5efe4;
     --good: #43714f;
     --good-soft: #eaf3ec;
     --warn: #9c5a0c;
@@ -621,7 +621,7 @@
   .goal-pct { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .goal-card-box.is-done .goal-pct { color: var(--good); }
   .goal-bar { height: 10px; margin-top: 7px; border-radius: 999px; overflow: hidden; background: var(--line); }
-  .goal-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #e09f6d 0%, #c86d3b 55%, #9b4f2b 100%); transition: width .3s ease; }
+  .goal-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3E8A6B 0%, #1C4836 55%, #163A2B 100%); transition: width .3s ease; }
   .goal-card-box.is-done .goal-fill { background: linear-gradient(90deg, #8fbf9a 0%, var(--good) 100%); }
   .goal-hint { margin: 7px 0 0; font-size: 11px; font-weight: 700; color: var(--accent-ink); line-height: 1.45; word-break: keep-all; }
   .goal-note { margin: 4px 0 0; font-size: 10px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
@@ -681,7 +681,7 @@
   /* ================= v39: 홈 — 토스·도미노급 초심플 (웜톤 유지) ================= */
   .v39 {
     --v-card: #ffffff; --v-ink: #2a2119; --v-muted: #5c4e41; --v-faint: #6b5c4f;
-    --v-line: #ece3d4; --v-accent: #9b4f2b; --v-accent-ink: #8a4423; --v-accent-soft: #f7ece0;
+    --v-line: #ece3d4; --v-accent: #1C4836; --v-accent-ink: #163A2B; --v-accent-soft: #EBF2EE;
     --v-soft: #f6efe4; --v-bar: #eee4d3; --v-track: #ece1cf; --v-good: #3c7a55;
     --v-warn: #b96a00; --v-over: #c94a3c;
   }
@@ -873,7 +873,7 @@
   .wk39-empty a { color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-27" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-39" />
 </head>
 <body>
 <div class="wrap v39">
@@ -1010,7 +1010,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-29"></script>
+<script src="./rl-calview.js?v=44-39"></script>
 <script>
 (function () {
   "use strict";
@@ -2178,8 +2178,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44" defer></script>
-<script src="./nav-drawer.js?v=44" defer></script>
+<script src="./pwa-banner.js?v=44-39" defer></script>
+<script src="./nav-drawer.js?v=44-39" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
