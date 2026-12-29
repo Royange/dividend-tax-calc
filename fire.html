@@ -62,7 +62,11 @@
     --bad: #b83c32;
     --bad-soft: #fdecec;
     --radius: 16px;
+    --edge: #D5E2DA;
   }
+  /* v44-42: 파이어 결과 카드 은은한 1px 테두리 — 라이트 #D5E2DA / 다크 #284035 */
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --edge: #284035; } }
+  :root[data-theme="dark"] { --edge: #284035; }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
   input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
@@ -283,17 +287,26 @@
   }
   .reset-btn:active { transform: scale(0.97); }
 
-  /* 결과 */
+  /* 결과 (v44-42: 은은한 1px 테두리 · 라운드 16 · 미세 그림자 + 2행 위계) */
   .hero-main {
     display: flex; flex-direction: column; gap: 4px;
-    padding: 16px; border-radius: 14px; background: var(--accent-soft);
+    padding: 16px; border-radius: 16px; background: var(--accent-soft);
+    border: 1px solid var(--edge);
+    box-shadow: 0 1px 2px rgba(18,25,22,.04), 0 6px 16px rgba(18,25,22,.05);
     margin-bottom: 10px;
   }
   .hero-main .hero-label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); }
   .hero-main .hero-timing {
-    font-size: clamp(25px, 7.2vw, 32px); font-weight: 700; letter-spacing: -0.02em;
-    line-height: 1.18; font-variant-numeric: tabular-nums; word-break: keep-all;
+    font-size: clamp(27px, 7.6vw, 34px); font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.14; color: var(--accent-ink);
+    font-variant-numeric: tabular-nums; word-break: keep-all; white-space: nowrap;
   }
+  .hero-main .hero-timing-sub {
+    margin-top: -1px; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+    color: var(--muted); line-height: 1.4;
+    font-variant-numeric: tabular-nums; word-break: keep-all; white-space: nowrap;
+  }
+  .hero-main .hero-timing-sub[hidden] { display: none; }
   .hero-main .hero-fire {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
     margin-top: 2px; font-variant-numeric: tabular-nums;
@@ -332,37 +345,48 @@
   .ts-cell.nhis .k, .ts-cell.nhis .v { color: var(--good); }
   .hero-main .hero-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.55; }
   .hero-main.done { background: var(--good-soft); }
-  .hero-main.done .hero-label, .hero-main.done .hero-fire strong { color: var(--good); }
+  .hero-main.done .hero-label, .hero-main.done .hero-timing, .hero-main.done .hero-fire strong { color: var(--good); }
 
-  /* 파이어 D-데이 카드 */
+  /* 파이어 D-데이 카드 (v44-42: 정돈된 28px 타이포 · 좌우 2칸 단축 카드 · 1px 테두리) */
   .dday-card {
     margin-bottom: 10px; padding: 15px 16px 14px;
-    border-radius: 14px; border: 1px solid var(--line);
+    border-radius: 16px; border: 1px solid var(--edge);
     background: linear-gradient(135deg, var(--accent-soft) 0%, var(--soft) 100%);
+    box-shadow: 0 1px 2px rgba(18,25,22,.04), 0 6px 16px rgba(18,25,22,.05);
   }
-  .dd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .dd-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
   .dd-kicker { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); }
-  .dd-when { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .dd-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
-  .dd-prefix { font-size: 13px; font-weight: 700; color: var(--ink); }
-  .dd-num {
-    font-size: clamp(30px, 9.4vw, 40px); font-weight: 900; letter-spacing: -0.03em;
-    line-height: 1.12; color: var(--accent-ink); font-variant-numeric: tabular-nums;
+  .dd-when {
+    display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px;
+    border: 1px solid var(--edge); background: var(--card);
+    font-size: 11px; font-weight: 700; letter-spacing: -0.01em; color: var(--accent-ink);
+    font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .dd-num.done { color: var(--good); font-size: clamp(22px, 6.4vw, 28px); letter-spacing: -0.02em; }
-  .dd-num.warn { color: var(--warn); font-size: clamp(21px, 6.2vw, 27px); letter-spacing: -0.02em; }
-  .dd-sub { margin: 4px 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
-  .dd-opts { display: grid; gap: 6px; margin-top: 10px; }
+  .dd-big { display: flex; align-items: baseline; gap: 7px; }
+  .dd-prefix { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .dd-num {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.03em;
+    line-height: 1.15; color: var(--accent-ink); font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .dd-num.done { color: var(--good); font-size: 22px; letter-spacing: -0.02em; }
+  .dd-num.warn { color: var(--warn); font-size: 21px; letter-spacing: -0.02em; }
+  .dd-sub { margin: 5px 0 0; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  .dd-sub[hidden] { display: none; }
+  .dd-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 11px; }
   .dd-opts[hidden] { display: none; }
   .dd-opt {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px;
-    padding: 9px 11px; border-radius: 10px; background: var(--card); border: 1px solid var(--line);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 0;
+    padding: 10px 12px 11px; border-radius: 12px; background: var(--card);
+    border: 1px solid var(--edge);
+    box-shadow: 0 1px 2px rgba(18,25,22,.04);
   }
-  .dd-opt-k { font-size: 12.5px; font-weight: 700; color: var(--ink); word-break: keep-all; }
-  .dd-opt-v { font-size: 12.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
-  .dd-opt-v strong { font-size: 15px; font-weight: 900; color: var(--good); letter-spacing: -0.02em; }
+  .dd-opt-k { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); white-space: nowrap; }
+  .dd-opt-s { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .dd-opt-v { margin-top: 4px; font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; line-height: 1.3; }
+  .dd-opt-v strong { font-size: 17px; font-weight: 800; color: var(--good); letter-spacing: -0.02em; white-space: nowrap; }
   .dd-opt.alt .dd-opt-v strong { color: var(--accent-ink); }
-  .dd-note { margin: 8px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .dd-note { margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
   .dd-note:empty { display: none; }
 
   .hero-grid {
@@ -823,7 +847,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-41" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-42" />
 </head>
 <body>
 <div class="wrap">
@@ -908,6 +932,7 @@
     <div class="hero-main" id="fireHero">
       <div class="hero-label" id="heroLabel">은퇴 가능 시점 (예상 연 실질수익률 6.0% 기준)</div>
       <div class="hero-timing" id="retireTiming">—</div>
+      <div class="hero-timing-sub" id="retireTimingSub" hidden></div>
       <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong><span class="tax-badge" id="taxBadge">배당세 반영</span></div>
       <div class="hero-sub" id="heroSub">—</div>
     </div>
@@ -931,11 +956,13 @@
       <p class="dd-sub" id="ddaySub">—</p>
       <div class="dd-opts" id="ddayOpts">
         <div class="dd-opt" id="ddayOpt10">
-          <span class="dd-opt-k">월 +10만 원 더 모으면</span>
+          <span class="dd-opt-k">월 +10만 원</span>
+          <span class="dd-opt-s">더 모으면</span>
           <span class="dd-opt-v" id="ddayVal10">—</span>
         </div>
         <div class="dd-opt alt" id="ddayOpt30">
-          <span class="dd-opt-k">월 +30만 원 더 모으면</span>
+          <span class="dd-opt-k">월 +30만 원</span>
+          <span class="dd-opt-s">더 모으면</span>
           <span class="dd-opt-v" id="ddayVal30">—</span>
         </div>
       </div>
@@ -2120,7 +2147,7 @@
   var pensionInput = $("pensionInput"), pensionRange = $("pensionRange"), pensionLabel = $("pensionLabel");
   var incomeModeLabel = $("incomeModeLabel"), householdLabel = $("householdLabel"), propModeLabel = $("propModeLabel"), modePill = $("modePill"), resultPill = $("resultPill");
 
-  var fireHero = $("fireHero"), heroLabel = $("heroLabel"), retireTiming = $("retireTiming"), fireNumberEl = $("fireNumber"), heroSub = $("heroSub");
+  var fireHero = $("fireHero"), heroLabel = $("heroLabel"), retireTiming = $("retireTiming"), retireTimingSub = $("retireTimingSub"), fireNumberEl = $("fireNumber"), heroSub = $("heroSub");
   var fireBreakdown = $("fireBreakdown"), fbFull = $("fbFull"), fbPension = $("fbPension"), fbFinal = $("fbFinal");
   var currentBox = $("currentBox"), currentAssetsVal = $("currentAssetsVal"), currentAssetsSub = $("currentAssetsSub");
   var gapBox = $("gapBox"), gapVal = $("gapVal"), gapSub = $("gapSub");
@@ -2300,6 +2327,7 @@
     ddayNum.classList.remove("done", "warn");
     ddayPrefix.hidden = false;
     ddayOpts.hidden = false;
+    ddaySub.hidden = false;
 
     if (m0 === 0) {
       ddayWhen.textContent = "지금";
@@ -2326,7 +2354,9 @@
 
     ddayWhen.textContent = dateAfterMonths(m0);
     ddayNum.textContent = "D-" + fmtDaysNum(d0) + "일";
-    ddaySub.textContent = fmtMonthsPeriod(m0) + " 뒤 · " + fmtAge(mainProj.retireAge);
+    /* v44-42: 위 은퇴 가능 시점 카드와 같은 내용(17년 2개월 뒤 · 55세 2개월)이라 D-데이 카드에서는 숨김 */
+    ddaySub.hidden = true;
+    ddaySub.textContent = "";
     fillDdayOptSaved(ddayVal10, d0, m10, d10);
     fillDdayOptSaved(ddayVal30, d0, m30, d30);
     ddayNote.textContent = "1개월 = 30.4375일 환산 · 월 +10·+30만 원은 월 저축만 늘려 같은 시뮬레이션으로 다시 계산했어요.";
@@ -2433,12 +2463,17 @@
     var reached = mainProj.retireMonth >= 0;
     fireHero.classList.toggle("done", mainProj.retireMonth === 0);
     heroLabel.textContent = "은퇴 가능 시점 (예상 연 실질수익률 " + fmtPct(st.retPct, 1) + " 기준)";
+    /* v44-42: 위 `17년 2개월 뒤` 큰 딥그린 한 줄 + 아래 `55세 2개월 · 2044년 2월경` 서브 한 줄 */
+    retireTimingSub.hidden = true;
+    retireTimingSub.textContent = "";
     if (!reached) {
       retireTiming.textContent = "90세까지 도달 어려움";
     } else if (mainProj.retireMonth === 0) {
       retireTiming.textContent = "이미 은퇴 가능 🎉";
     } else {
-      retireTiming.textContent = fmtMonthsPeriod(mainProj.retireMonth) + " 뒤 · " + fmtAge(mainProj.retireAge);
+      retireTiming.textContent = fmtMonthsPeriod(mainProj.retireMonth) + " 뒤";
+      retireTimingSub.hidden = false;
+      retireTimingSub.textContent = fmtAge(mainProj.retireAge) + " · " + dateAfterMonths(mainProj.retireMonth);
     }
     fireNumberEl.textContent = fmtMan(fire / 10000);
 
@@ -2473,7 +2508,7 @@
       if (diffToTarget > 0) targetText = "희망 은퇴 나이 " + res.targetAge + "세보다 " + fmtMonthsPeriod(diffToTarget) + " 빠르게 가능해요";
       else if (diffToTarget === 0) targetText = "희망 은퇴 나이 " + res.targetAge + "세에 딱 맞아요";
       else targetText = "희망 은퇴 나이 " + res.targetAge + "세보다 " + fmtMonthsPeriod(-diffToTarget) + " 늦어요";
-      heroSub.textContent = targetText + " · " + dateAfterMonths(mainProj.retireMonth) + " · " + fireSub;
+      heroSub.textContent = targetText + " · " + fireSub;
     }
 
     currentAssetsVal.textContent = fmtMan(st.assets);
@@ -3495,8 +3530,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-41" defer></script>
-<script src="./nav-drawer.js?v=44-41" defer></script>
+<script src="./pwa-banner.js?v=44-42" defer></script>
+<script src="./nav-drawer.js?v=44-42" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

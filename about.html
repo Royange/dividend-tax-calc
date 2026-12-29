@@ -222,7 +222,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-41" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-42" />
 </head>
 <body>
 <div class="wrap">
@@ -338,6 +338,7 @@
     <h2 id="changelog-title"><span class="num">7</span>최근 업데이트</h2>
     <div class="card">
       <ul class="update-list">
+        <li><span class="update-date">2026-12-29</span><span class="update-text">v44-42 — <b>파이어 결과 카드 디테일 폴리싱 + 줄바꿈 3곳 정리</b>: 은퇴 가능 시점을 <b>위 `17년 2개월 뒤` 큰 딥그린 한 줄 + 아래 `55세 2개월 · 2044년 2월경` 서브 한 줄</b>의 2행 위계로 정리하고, <code>파이어 D-데이</code> 카드는 <b>28px 정돈된 숫자</b> · <code>파이어까지</code> 베이스라인 · <code>2044년 2월경</code> 알약 배지와 <b>월 +10만 원 / 월 +30만 원 좌우 2칸 단축 카드</b>로 다듬었어요 · 은퇴 가능 시점 · 파이어 D-데이 · 단축 박스에 <b>은은한 1px 테두리</b>(라이트 <code>#D5E2DA</code> / 다크 <code>#284035</code>)와 라운드 16 · 미세 그림자 · 계좌 배분 <code>10년 누적 절세액</code> 라벨은 <code>(세금 + 건보료 − 연금소득세 + 세액공제)</code>를 둘째 줄로 고정해 외톨이 <code>제)</code> 줄바꿈을 없앴고 · 백테스트 하단 각주는 <code>word-break: keep-all</code>로 <code>세금·수수료 미반영</code>이 쪼개지지 않아요 · 서비스워커 캐시 <code>ronyanglab-shell-v44-42</code> · <code>rl-dark.css?v=44-42</code>·<code>nav-drawer.js?v=44-42</code>·<code>rl-calview.js?v=44-42</code>·<code>pwa-banner.js?v=44-42</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-41 — <b>계좌 별칭 · 증권사 + 기존 별칭 자동완성 원탭 칩</b>: 종목 추가 시트의 이름표를 <b>계좌 별칭 · 증권사 (선택)</b>으로 정리하고, <b>한 번 등록해 둔 내 별칭이 맨 앞 원탭 칩</b>으로 자동 표시돼요(예: <code>키움 배당</code>·<code>토스</code> → <b>[내 별칭]</b> 줄에 먼저 노출). 기본 증권사 추천 칩 <b>키움 · 토스 · 미래에셋 · 삼성 · NH · KB</b>도 함께 제공하되 내 별칭과 이름이 겹치면 빼서 깔끔하게 정렬해요 · 칩을 누르면 입력칸에 바로 채워지고 같은 칩을 다시 누르면 해제, 다른 칩은 교체 · 직접 입력도 그대로 · 별칭이 다르면 같은 종목(<code>SCHD</code> 등)도 합산되지 않고 따로 저장되는 기존 동작 유지(저장값 <code>rl_portfolio_v1</code> 100% 호환) · 관리 시트의 별칭 입력칸 라벨도 <b>계좌 별칭 · 증권사 (선택)</b>으로 통일 · 라이트 쿨 화이트+딥그린 / 다크 웜 차콜 양쪽 칩 스타일 · 서비스워커 캐시 <code>ronyanglab-shell-v44-41</code> · <code>rl-dark.css?v=44-41</code>·<code>nav-drawer.js?v=44-41</code>·<code>rl-calview.js?v=44-41</code>·<code>pwa-banner.js?v=44-41</code> · 데이터 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-40 — <b>해외주식 원화·달러 수익률 분리 + 라이트 쿨 화이트 테마</b>: 해외 종목 평단가를 <b>[달러 평단가 + 매수 환율(선택) | 원화 평단가]</b> 중 편한 방식으로 입력하면 <b>원 보기 = 환차손익이 포함된 실제 원화 수익률</b>, <b>달러 보기 = 달러 기준 수익률</b>로 나눠 보여 줘요(매수 환율을 비우면 <b>환차손익 미반영</b> 배지 · 원화 평단만 넣으면 달러 수익률 제외 배지 · 기존 저장값 그대로 호환) · 종목 추가 시트에 <b>“별칭이 다르면 같은 종목도 합산되지 않고 따로 저장돼요”</b> 안내 1줄 추가 · 라이트 테마를 베이지·크림에서 <b>쿨 화이트 <code>#FFFFFF</code> + 쿨 그린그레이 <code>#F4F6F5</code> · 딥그린 <code>#1C4836</code></b> 금융 앱 톤으로 전환(선 <code>#E1E7E4</code> · 보조 <code>#EEF2F0</code> · 글자 <code>#121916</code>/<code>#5C6963</code> · 골드 유지 · 다크 무수정) · 모든 글꼴 스택에 한글 고딕 폴백(<code>Apple SD Gothic Neo</code>·<code>Noto Sans KR</code>·<code>Malgun Gothic</code>)을 넣어 명조 폴백 제거 · 히어로 금액·큰 숫자 <b>font-weight 700 · 자간 <code>-0.025em</code></b>로 정리 · 서비스워커 캐시 <code>ronyanglab-shell-v44-40</code> · <code>rl-dark.css?v=44-40</code>·<code>nav-drawer.js?v=44-40</code>·<code>rl-calview.js?v=44-40</code>·<code>pwa-banner.js?v=44-40</code> · 데이터 3종 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-39 — <b>딥 포레스트 그린 + 골드 테마 통일 · 새 브랜드 로고</b>: 앱 전체 메인 포인트를 기존 테라코타 주황에서 새 앱 아이콘과 같은 <b>딥 포레스트 그린 <code>#1C4836</code></b>(hover <code>#163A2B</code> · 옅은 배경 <code>#EBF2EE</code>)으로, 보조 포인트는 <b>소프트 골드 <code>#C9972C</code></b>(<code>#FDF5E2</code>·<code>#8A6218</code>)로 통일했어요 · 라이트 배경(크림 <code>#FBF7F0</code> · 카드 <code>#FFFDFA</code>)은 그대로 · 다크 모드는 웜 다크 배경 위에 <b>소프트 에메랄드 <code>#4EA885</code> / <code>#5EBD97</code> + 골드 <code>#E6B84C</code></b>로 바꿔 WCAG AA 대비를 지켰어요 · 달력은 <b>배당락 확정 = 골드 점·실선 배지</b>(라이트 <code>#C9972C</code> · 다크 <code>#E6B84C</code>), <b>배당락 추정 = 파랑</b>(<code>#2563EB</code>), <b>지급 = 초록</b>(<code>#2E7D6F</code>)으로 한눈에 구분돼요 · 15개 페이지 + 루트 미러 상단 헤더의 브랜드 로고를 <b>딥그린 <code>배당연구소</code> 골드 비커 아이콘</b>(<code>icons/icon-192.png?v=44-39</code> · 둥근 사각 썸네일)으로 바꾸고 헤더 글씨도 <b><code>배당연구소</code></b>로 통일 · 공유 카드·배당 월급명세서 캔버스도 그린+골드로(공제 내역 = 골드) · <code>manifest.webmanifest</code> name/short_name <code>배당연구소</code> · <code>theme-color</code> <code>#1C4836</code> 통일 · 서비스워커 캐시 <code>ronyanglab-shell-v44-39</code> · <code>rl-dark.css?v=44-39</code>·<code>nav-drawer.js?v=44-39</code>·<code>rl-calview.js?v=44-39</code>·<code>pwa-banner.js?v=44-39</code> · 데이터 3종 무수정 · <code>compute()</code> 불변</span></li>
@@ -422,8 +423,8 @@
     <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 2026-12-24 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-41" defer></script>
-<script src="./nav-drawer.js?v=44-41" defer></script>
+<script src="./pwa-banner.js?v=44-42" defer></script>
+<script src="./nav-drawer.js?v=44-42" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
