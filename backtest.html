@@ -518,6 +518,110 @@
   .pf-bar-link { flex: 0 0 auto; margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
   .pf-bar-link:hover { text-decoration: underline; }
   .pf-bar-link[hidden] { display: none; }
+
+  /* ================= v44-54: 요약 조건 바 · 설정 바텀시트 · 결과 2탭 ================= */
+  .bt-condbar {
+    display: flex; align-items: center; gap: 6px;
+    margin: 0 0 10px; padding: 6px 6px 6px 11px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card);
+  }
+  .bt-cond-sum {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 11px; font-weight: 700; color: var(--ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    letter-spacing: -0.03em; font-variant-numeric: tabular-nums;
+  }
+  .bt-cond-btn {
+    flex: 0 0 auto; min-height: 34px; padding: 0 10px;
+    border: 0; border-radius: 999px;
+    background: var(--accent-ink); color: var(--on-accent);
+    font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    -webkit-tap-highlight-color: transparent; white-space: nowrap;
+  }
+  .bt-cond-btn:active { transform: scale(0.97); }
+  .bt-cond-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* 결과 상단 2탭 세그먼트 */
+  .bt-restabs {
+    display: flex; gap: 4px; padding: 4px;
+    margin: 0 0 12px;
+    border: 1px solid var(--line); border-radius: 14px;
+    background: var(--card);
+  }
+  .bt-restab {
+    flex: 1 1 0; min-height: 42px; padding: 0 10px;
+    border: 0; border-radius: 11px; background: transparent; color: var(--muted);
+    font: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .bt-restab.on { background: var(--accent-ink); color: var(--on-accent); }
+  .bt-restab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .bt-panel[hidden] { display: none !important; }
+
+  /* 핵심 지표 4칸 (최종 자산은 전체 폭 히어로) */
+  .bt-kpi4 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .bt-kpi4 .kpi { min-width: 0; padding: 11px 10px; }
+  .bt-kpi4 .kpi-hero { grid-column: 1 / -1; padding: 13px 14px; background: var(--accent-soft); border-color: transparent; }
+  .bt-kpi4 .kpi-hero .kpi-k { color: var(--accent-ink); font-size: 12.5px; font-weight: 700; }
+  .bt-kpi4 .kpi-hero .kpi-v { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.22; word-break: break-all; }
+  .bt-kpi4 .kpi-tag {
+    display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
+    background: var(--card); color: var(--accent-ink); font-size: 10.5px; font-weight: 800;
+    vertical-align: 1px; white-space: nowrap;
+  }
+  .bt-kpi4 .kpi-k { word-break: keep-all; line-height: 1.35; }
+  .bt-kpi4 .kpi-v { font-size: 15px; }
+
+  /* 설정 바텀시트 */
+  .bt-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,18,15,.32); }
+  .bt-scrim[hidden] { display: none; }
+  html.bt-open, html.bt-open body { overflow: hidden; }
+  .bt-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011;
+    display: flex; flex-direction: column;
+    max-height: 92vh;
+    background: var(--card); color: var(--ink);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -14px 44px rgba(12,20,17,.24);
+    box-sizing: border-box;
+  }
+  .bt-sheet[hidden] { display: none !important; }
+  @media (min-width: 768px) { .bt-sheet { left: 50%; right: auto; width: min(600px, calc(100% - 32px)); transform: translateX(-50%); } }
+  .bt-sheet-handle { flex: none; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 10px auto 0; }
+  .bt-sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 18px 8px; }
+  .bt-sheet-head h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+  .bt-sheet-x {
+    width: 34px; height: 34px; border: 0; border-radius: 50%;
+    background: var(--soft); color: var(--muted); font-size: 14px; cursor: pointer; flex: none;
+  }
+  .bt-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 18px 16px; }
+  .bt-sheet-body .hint { font-size: 11.5px; }
+  .bt-sheet-foot {
+    flex: none; display: flex; gap: 8px;
+    padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--line); background: var(--card);
+  }
+  .bt-sheet-foot button {
+    flex: 1 1 0; min-height: 50px; border-radius: 14px;
+    font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bt-sheet-cancel { flex: 0.7 1 0 !important; border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
+  .bt-sheet-apply { border: 0; background: var(--accent-ink); color: var(--on-accent); }
+  .bt-sheet-cancel:active, .bt-sheet-apply:active { transform: scale(0.99); }
+  .bt-sheet-apply:disabled { opacity: 0.65; cursor: default; }
+  .bt-sheet-sec { padding: 14px 0 2px; border-top: 1px dashed var(--line); margin-top: 14px; }
+  .bt-sheet-sec:first-child { border-top: 0; margin-top: 2px; padding-top: 4px; }
+
+  /* ⑤ 데이터 접힘 슬림 */
+  .bt-datacard { padding: 11px 14px; margin-bottom: 0; }
+  .bt-datacard details summary { padding: 0; font-size: 13px; color: var(--muted); }
+  .bt-datacard details[open] summary { margin-bottom: 8px; }
+
+  /* 시트(z-index 2147480011) 위로 자동완성 드롭다운이 보이도록 */
+  .ac-list { z-index: 2147480020; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -568,7 +672,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
 </head>
 <body>
 <div class="wrap">
@@ -591,8 +695,14 @@
       <span class="badge alt">배당 재투자 ON/OFF · 미래 시나리오 3종</span>
     </div>
     <h1>실제 종목 포트폴리오 백테스트</h1>
-    <p class="sub">좋아하는 종목을 최대 5개까지 넣으면 실제 과거 주가·배당으로 과거 성과와 최대 낙폭(MDD), 배당 재투자 ON/OFF 비교, 10·20·30년 미래 복리와 보수적·기본·낙관적 시나리오를 한눈에 보여 줍니다.</p>
+    <p class="sub">과거 성과와 미래 복리를 한 번에 비교해요.</p>
   </header>
+
+  <!-- v44-54: 1줄 요약 조건 바 + [직접 설정] -->
+  <div class="bt-condbar" id="condBar">
+    <span class="bt-cond-sum" id="condSummary">—</span>
+    <button type="button" class="bt-cond-btn" id="openCfgBtn">직접 설정</button>
+  </div>
 
   <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
   <div class="pf-bar" id="pfBar" role="status">
@@ -606,132 +716,30 @@
     <p>지금은 실제 시세가 아닌 <strong>예시(모의) 데이터</strong>로 화면을 보여 주고 있습니다. Cloudflare Worker 주소를 받으면 코드 안의 <code>WORKER_BASE_URL</code> 한 줄만 바꿔 실제 과거 시세(Yahoo Finance)로 바로 동작합니다.</p>
   </div>
 
-  <section class="card" aria-label="포트폴리오 입력">
-    <h2 class="card-title">
-      <span>① 포트폴리오 입력</span>
-      <span class="type-pill" id="currencyPill">통화 —</span>
-    </h2>
-
-    <div class="p-head" aria-hidden="true">
-      <span>티커 (미국 SCHD · 국내 005930.KS)</span>
-      <span>비중 %</span>
-      <span></span>
-    </div>
-    <div id="btRows"></div>
-
-    <div class="row-actions">
-      <button type="button" class="chip" id="addRowBtn">+ 종목 추가 (최대 5개)</button>
-      <button type="button" class="chip" id="resetPresetBtn">기본 조합 복원</button>
-    </div>
-    <p class="hint" id="weightHint">비중 합계 100%</p>
-
-    <div class="field" style="margin-top:14px;">
-      <div class="field-top">
-        <label>인기 종목 빠른 입력</label>
-        <span class="field-val">티커 칸을 누른 뒤 칩을 누르면 바로 들어가요</span>
-      </div>
-      <div class="chip-row" id="tickerChips">
-        <button type="button" class="chip" data-ticker="SCHD">미국 SCHD</button>
-        <button type="button" class="chip" data-ticker="QQQ">미국 QQQ</button>
-        <button type="button" class="chip" data-ticker="SPY">미국 SPY</button>
-        <button type="button" class="chip" data-ticker="JEPI">미국 JEPI</button>
-        <button type="button" class="chip" data-ticker="005930.KS">국내 005930.KS</button>
-        <button type="button" class="chip" data-ticker="360750.KS">국내 360750.KS</button>
-      </div>
-      <p class="hint" id="chipHint">미국 티커는 그대로(<strong>SCHD · QQQ · SPY · JEPI</strong>), 국내 종목은 거래소 접미사를 붙입니다 — 삼성전자 <code>005930.KS</code>, TIGER 미국S&amp;P500 <code>360750.KS</code>. 원화·달러 종목은 섞지 말고 같은 통화끼리 비교해 주세요.</p>
-    </div>
-
-    <div class="field">
-      <div class="field-top">
-        <label>투자 기간 (과거)</label>
-        <span class="field-val" id="periodLabel">최근 5년</span>
-      </div>
-      <div class="chip-row" id="periodChips">
-        <button type="button" class="chip" data-range="1y">1년</button>
-        <button type="button" class="chip" data-range="3y">3년</button>
-        <button type="button" class="chip active" data-range="5y">5년</button>
-        <button type="button" class="chip" data-range="10y">10년</button>
-        <button type="button" class="chip" data-range="20y">20년</button>
-        <button type="button" class="chip" data-range="30y">30년</button>
-        <button type="button" class="chip" data-range="max">전체</button>
-      </div>
-      <p class="hint">20년·30년·전체는 월봉(max) 데이터로 받아 최근 20년·30년 구간만 잘라 계산합니다. 종목마다 상장일이 달라 공통 기간이 짧아지면 결과 맨 위에 알려 드려요.</p>
-    </div>
-
-    <div class="grid-2">
-      <div class="field">
-        <div class="field-top">
-          <label for="initialInput">초기 투자금</label>
-          <span class="field-val" id="initialLabel">1,000만 원</span>
-        </div>
-        <div class="input-row">
-          <input id="initialInput" type="number" min="0" max="1000000" step="100" value="1000" inputmode="numeric" />
-          <span class="unit">만 원</span>
-        </div>
-        <div class="chip-row" id="initialChips">
-          <button type="button" class="chip" data-val="100">100만</button>
-          <button type="button" class="chip" data-val="1000">1,000만</button>
-          <button type="button" class="chip" data-val="5000">5,000만</button>
-          <button type="button" class="chip" data-val="10000">1억</button>
-        </div>
-      </div>
-      <div class="field">
-        <div class="field-top">
-          <label for="monthlyInput">월 적립금</label>
-          <span class="field-val" id="monthlyLabel">50만 원</span>
-        </div>
-        <div class="input-row">
-          <input id="monthlyInput" type="number" min="0" max="100000" step="10" value="50" inputmode="numeric" />
-          <span class="unit">만 원</span>
-        </div>
-        <div class="chip-row" id="monthlyChips">
-          <button type="button" class="chip" data-val="0">0원</button>
-          <button type="button" class="chip" data-val="30">30만</button>
-          <button type="button" class="chip" data-val="50">50만</button>
-          <button type="button" class="chip" data-val="100">100만</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="field" style="margin-top:14px;">
-      <div class="field-top">
-        <label>배당 재투자</label>
-        <span class="field-val" id="reinvestLabel">ON · 배당금으로 자동 재투자</span>
-      </div>
-      <div class="seg" role="group" aria-label="배당 재투자 설정">
-        <button type="button" class="seg-btn active" id="reinvestOn" aria-pressed="true">재투자 ON</button>
-        <button type="button" class="seg-btn" id="reinvestOff" aria-pressed="false">현금 수령 OFF</button>
-      </div>
-      <p class="hint">ON은 받은 배당금(세전)으로 같은 종목을 바로 다시 사고, OFF는 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
-    </div>
-
-    <button type="button" class="run-btn" id="runBtn">📈 백테스트 실행</button>
-    <p class="hint" id="statusHint">종목·기간·투자금을 바꾸면 자동으로 다시 계산합니다.</p>
-  </section>
-
   <div class="notice err" id="errorBox" role="alert" hidden></div>
   <div class="notice" id="loadingBox" hidden>⏳ 시세 데이터를 불러와 계산하는 중…</div>
 
   <div id="results" hidden>
+    <!-- v44-54: 결과 상단 세그먼트 탭 -->
+    <div class="bt-restabs" id="resTabs" role="tablist" aria-label="결과 보기 전환">
+      <button type="button" class="bt-restab on" id="tabPast" role="tab" aria-selected="true" aria-controls="panelPast">과거 성과</button>
+      <button type="button" class="bt-restab" id="tabFuture" role="tab" aria-selected="false" aria-controls="panelFuture">미래 복리</button>
+    </div>
+
+    <div class="bt-panel" id="panelPast" role="tabpanel" aria-labelledby="tabPast">
     <section class="card" aria-label="핵심 지표">
       <h2 class="card-title">
-        <span>② 핵심 지표</span>
+        <span>핵심 지표</span>
         <span class="sub" id="rangeSummary">—</span>
       </h2>
 
       <div class="notice warn range-adjust-banner" id="rangeAdjustNotice" role="status" hidden></div>
 
-      <div class="hero">
-        <div class="hero-label" id="heroLabel">최종 자산</div>
-        <div class="hero-num" id="heroValue">—</div>
-        <div class="hero-sub" id="heroSub">—</div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-k">총수익률</div>
-          <div class="kpi-v" id="kpiReturn">—</div>
-          <div class="kpi-m">평가손익 ÷ 투자원금</div>
+      <div class="bt-kpi4">
+        <div class="kpi kpi-hero">
+          <div class="kpi-k">최종 자산 <span class="kpi-tag" id="heroLabel">배당 재투자 ON</span></div>
+          <div class="kpi-v" id="heroValue">—</div>
+          <div class="kpi-m" id="heroSub">—</div>
         </div>
         <div class="kpi">
           <div class="kpi-k">연평균 수익률 (CAGR)</div>
@@ -739,12 +747,12 @@
           <div class="kpi-m">적립 시점 반영(XIRR)</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">MDD (최대 낙폭)</div>
+          <div class="kpi-k">최대 낙폭 (MDD)</div>
           <div class="kpi-v" id="kpiMdd">—</div>
           <div class="kpi-m">고점 대비 최대 하락</div>
         </div>
         <div class="kpi">
-          <div class="kpi-k">누적 배당</div>
+          <div class="kpi-k">배당 총액</div>
           <div class="kpi-v good" id="kpiDiv">—</div>
           <div class="kpi-m" id="kpiDivSub">세전</div>
         </div>
@@ -757,28 +765,9 @@
 
     <section class="card" aria-label="과거 수익률 비교 차트">
       <h2 class="card-title">
-        <span>③ 과거 수익률 비교 차트</span>
+        <span>과거 수익률 비교 차트</span>
         <span class="sub" id="scenarioBadge">실제 과거 데이터</span>
       </h2>
-      <div class="field" style="margin-bottom:10px;">
-        <div class="field-top">
-          <label>벤치마크 비교 곡선</label>
-          <span class="field-val" id="benchLabel">없음</span>
-        </div>
-        <div class="chip-row" id="benchChips" role="group" aria-label="벤치마크 빠른 선택">
-          <button type="button" class="chip active" data-bench="">없음</button>
-          <button type="button" class="chip" data-bench="SPY">SPY (S&amp;P 500)</button>
-          <button type="button" class="chip" data-bench="VOO">VOO (S&amp;P 500)</button>
-          <button type="button" class="chip" data-bench="QQQ">QQQ (나스닥 100)</button>
-          <button type="button" class="chip" data-bench="SCHD">SCHD (배당성장)</button>
-        </div>
-        <div class="bench-pick">
-          <input id="benchInput" class="bench-input" type="text" maxlength="30" autocomplete="off" spellcheck="false"
-                 placeholder="다른 티커 직접 입력(예: VOO, 360750.KS)" aria-label="벤치마크 티커 직접 입력"
-                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tickerAutocomplete" />
-        </div>
-        <p class="hint">선택한 벤치마크를 내 포트폴리오와 <strong>같은 기간·초기 투자금·월 적립금·배당 재투자 설정</strong>으로 단독 보유했다고 가정한 비교 곡선을 그립니다.</p>
-      </div>
       <div class="compare-box" id="benchSummary" aria-label="벤치마크 비교 요약" hidden></div>
       <div class="legend" id="chartLegend"></div>
       <div class="chart-wrap" id="chartWrap">
@@ -789,12 +778,15 @@
       <p class="hint" id="cashChartNote">곡선 설명 · "현금 수령 시 (비교)"는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
     </section>
 
+    </div><!-- /panelPast -->
+
+    <div class="bt-panel" id="panelFuture" role="tabpanel" aria-labelledby="tabFuture" hidden>
     <section class="card" id="futureCard" aria-label="미래 복리 시뮬레이션">
       <h2 class="card-title">
-        <span>④ 미래 복리 시뮬레이션</span>
+        <span>미래 복리 시뮬레이션</span>
         <span class="sub" id="simScenarioBadge">시나리오 ±3.0%p</span>
       </h2>
-      <p class="hint sim-lead">과거 백테스트와 별개로, 앞으로의 <strong>연평균 주가 상승률</strong>과 <strong>연 배당수익률</strong>을 가정해 <strong>배당 재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 계산합니다. 입력한 <strong>기본</strong> 연평균 주가 상승률을 중심으로 <strong>보수적(−시나리오 폭)</strong>과 <strong>낙관적(+시나리오 폭)</strong> 3가지 가정을 함께 보여 줍니다. 시나리오 폭은 과거 백테스트의 표준오차(2~5%p)를 그대로 쓰며, 과거 결과가 없으면 3.0%p를 적용합니다. 아래 값은 ① 입력과 과거 결과를 바탕으로 자동으로 채워지며 직접 고쳐도 됩니다.</p>
+      <p class="hint sim-lead">과거 백테스트와 별개로, 앞으로의 <strong>연평균 주가 상승률</strong>과 <strong>연 배당수익률</strong>을 가정해 <strong>배당 재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 계산합니다. 입력한 <strong>기본</strong> 연평균 주가 상승률을 중심으로 <strong>보수적(−시나리오 폭)</strong>과 <strong>낙관적(+시나리오 폭)</strong> 3가지 가정을 함께 보여 줍니다. 시나리오 폭은 과거 백테스트의 표준오차(2~5%p)를 그대로 쓰며, 과거 결과가 없으면 3.0%p를 적용합니다. 아래 값은 직접 설정 값과 과거 결과를 바탕으로 자동으로 채워지며 직접 고쳐도 됩니다.</p>
 
       <div class="grid-2">
         <div class="field">
@@ -841,7 +833,7 @@
 
       <div class="row-actions" style="margin-top:10px;">
         <button type="button" class="chip" id="simPullPastBtn">↩︎ 과거 백테스트 결과값 가져오기</button>
-        <button type="button" class="chip" id="simSyncCoreBtn">① 초기·월 적립금과 동기화</button>
+        <button type="button" class="chip" id="simSyncCoreBtn">초기·월 적립금과 동기화</button>
       </div>
       <p class="hint" id="simAutoHint"></p>
 
@@ -885,10 +877,11 @@
       <p class="hint">단순 연평균 수익률·배당률을 가정한 참고용 미래 시뮬레이션이며, 세금·수수료·환율·실제 변동성은 반영하지 않았습니다.</p>
       <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
     </section>
+    </div><!-- /panelFuture -->
 
-    <section class="card">
+    <section class="card bt-datacard">
       <details>
-        <summary>⑤ 사용한 데이터 · 종목별 요약 보기 ▾</summary>
+        <summary>⑤ 사용한 데이터 · 종목별 요약</summary>
         <div class="tbl-wrap">
           <table id="dataTable"></table>
         </div>
@@ -896,12 +889,150 @@
       </details>
     </section>
   </div>
+
+  <!-- v44-54: 백테스트 설정 바텀시트 (기존 ① 입력 폼 이동) -->
+  <div class="bt-scrim" id="cfgScrim" hidden></div>
+  <section class="bt-sheet" id="cfgSheet" role="dialog" aria-modal="true" aria-labelledby="cfgSheetTitle" hidden>
+    <div class="bt-sheet-handle" aria-hidden="true"></div>
+    <div class="bt-sheet-head">
+      <h2 id="cfgSheetTitle">백테스트 설정</h2>
+      <button type="button" class="bt-sheet-x" id="cfgCloseX" aria-label="닫기">✕</button>
+    </div>
+    <div class="bt-sheet-body" id="cfgSheetBody">
+      <div class="bt-sheet-sec">
+        <div class="field-top">
+          <label>포트폴리오 종목 (최대 5개)</label>
+          <span class="field-val" id="currencyPill">통화 —</span>
+        </div>
+        <div class="p-head" aria-hidden="true">
+          <span>티커 (미국 SCHD · 국내 005930.KS)</span>
+          <span>비중 %</span>
+          <span></span>
+        </div>
+        <div id="btRows"></div>
+        <div class="row-actions">
+          <button type="button" class="chip" id="addRowBtn">+ 종목 추가 (최대 5개)</button>
+          <button type="button" class="chip" id="resetPresetBtn">기본 조합 복원</button>
+        </div>
+        <p class="hint" id="weightHint">비중 합계 100%</p>
+
+        <div class="field" style="margin-top:14px;">
+          <div class="field-top">
+            <label>인기 종목 빠른 입력</label>
+            <span class="field-val">티커 칸을 누른 뒤 칩을 누르면 바로 들어가요</span>
+          </div>
+          <div class="chip-row" id="tickerChips">
+            <button type="button" class="chip" data-ticker="SCHD">미국 SCHD</button>
+            <button type="button" class="chip" data-ticker="QQQ">미국 QQQ</button>
+            <button type="button" class="chip" data-ticker="SPY">미국 SPY</button>
+            <button type="button" class="chip" data-ticker="JEPI">미국 JEPI</button>
+            <button type="button" class="chip" data-ticker="005930.KS">국내 005930.KS</button>
+            <button type="button" class="chip" data-ticker="360750.KS">국내 360750.KS</button>
+          </div>
+          <p class="hint" id="chipHint">미국 티커는 그대로(<strong>SCHD · QQQ · SPY · JEPI</strong>), 국내 종목은 거래소 접미사를 붙입니다 — 삼성전자 <code>005930.KS</code>, TIGER 미국S&amp;P500 <code>360750.KS</code>. 원화·달러 종목은 섞지 말고 같은 통화끼리 비교해 주세요.</p>
+        </div>
+      </div>
+
+      <div class="bt-sheet-sec">
+        <div class="field">
+          <div class="field-top">
+            <label>투자 기간 (과거)</label>
+            <span class="field-val" id="periodLabel">최근 5년</span>
+          </div>
+          <div class="chip-row" id="periodChips">
+            <button type="button" class="chip" data-range="1y">1년</button>
+            <button type="button" class="chip" data-range="3y">3년</button>
+            <button type="button" class="chip active" data-range="5y">5년</button>
+            <button type="button" class="chip" data-range="10y">10년</button>
+            <button type="button" class="chip" data-range="20y">20년</button>
+            <button type="button" class="chip" data-range="30y">30년</button>
+            <button type="button" class="chip" data-range="max">전체</button>
+          </div>
+          <p class="hint">20년·30년·전체는 월봉(max) 데이터로 받아 최근 20년·30년 구간만 잘라 계산합니다. 종목마다 상장일이 달라 공통 기간이 짧아지면 결과 맨 위에 알려 드려요.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <div class="field-top">
+              <label for="initialInput">초기 투자금</label>
+              <span class="field-val" id="initialLabel">1,000만 원</span>
+            </div>
+            <div class="input-row">
+              <input id="initialInput" type="number" min="0" max="1000000" step="100" value="1000" inputmode="numeric" />
+              <span class="unit">만 원</span>
+            </div>
+            <div class="chip-row" id="initialChips">
+              <button type="button" class="chip" data-val="100">100만</button>
+              <button type="button" class="chip" data-val="1000">1,000만</button>
+              <button type="button" class="chip" data-val="5000">5,000만</button>
+              <button type="button" class="chip" data-val="10000">1억</button>
+            </div>
+          </div>
+          <div class="field">
+            <div class="field-top">
+              <label for="monthlyInput">월 적립금</label>
+              <span class="field-val" id="monthlyLabel">50만 원</span>
+            </div>
+            <div class="input-row">
+              <input id="monthlyInput" type="number" min="0" max="100000" step="10" value="50" inputmode="numeric" />
+              <span class="unit">만 원</span>
+            </div>
+            <div class="chip-row" id="monthlyChips">
+              <button type="button" class="chip" data-val="0">0원</button>
+              <button type="button" class="chip" data-val="30">30만</button>
+              <button type="button" class="chip" data-val="50">50만</button>
+              <button type="button" class="chip" data-val="100">100만</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bt-sheet-sec">
+        <div class="field">
+          <div class="field-top">
+            <label>배당 재투자</label>
+            <span class="field-val" id="reinvestLabel">ON · 배당금으로 자동 재투자</span>
+          </div>
+          <div class="seg" role="group" aria-label="배당 재투자 설정">
+            <button type="button" class="seg-btn active" id="reinvestOn" aria-pressed="true">재투자 ON</button>
+            <button type="button" class="seg-btn" id="reinvestOff" aria-pressed="false">현금 수령 OFF</button>
+          </div>
+          <p class="hint">ON은 받은 배당금(세전)으로 같은 종목을 바로 다시 사고, OFF는 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label>벤치마크 비교 곡선</label>
+            <span class="field-val" id="benchLabel">없음</span>
+          </div>
+          <div class="chip-row" id="benchChips" role="group" aria-label="벤치마크 빠른 선택">
+            <button type="button" class="chip active" data-bench="">없음</button>
+            <button type="button" class="chip" data-bench="SPY">SPY (S&amp;P 500)</button>
+            <button type="button" class="chip" data-bench="VOO">VOO (S&amp;P 500)</button>
+            <button type="button" class="chip" data-bench="QQQ">QQQ (나스닥 100)</button>
+            <button type="button" class="chip" data-bench="SCHD">SCHD (배당성장)</button>
+          </div>
+          <div class="bench-pick">
+            <input id="benchInput" class="bench-input" type="text" maxlength="30" autocomplete="off" spellcheck="false"
+                   placeholder="다른 티커 직접 입력(예: VOO, 360750.KS)" aria-label="벤치마크 티커 직접 입력"
+                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tickerAutocomplete" />
+          </div>
+          <p class="hint">선택한 벤치마크를 내 포트폴리오와 <strong>같은 기간·초기 투자금·월 적립금·배당 재투자 설정</strong>으로 단독 보유했다고 가정한 비교 곡선을 그립니다.</p>
+        </div>
+      </div>
+      <p class="hint" id="statusHint" hidden></p>
+    </div>
+    <div class="bt-sheet-foot">
+      <button type="button" class="bt-sheet-cancel" id="cfgCancelBtn">취소</button>
+      <button type="button" class="bt-sheet-apply" id="cfgApplyBtn">계산하기</button>
+    </div>
+  </section>
 </div>
 
 <script>
 const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 </script>
-<script src="./demo-session.js?v=44-53"></script>
+<script src="./demo-session.js?v=44-54"></script>
 <script>
 (function () {
   "use strict";
@@ -1697,6 +1828,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    try { updateCondBar(); } catch (e2) {}
   }
 
   /* ================================================================
@@ -1824,13 +1956,28 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     bar.classList.toggle("is-linked", !!linked);
     bar.classList.toggle("is-auto", !!linked);
     bar.classList.toggle("is-manual", !linked && !!manual);
-    if (link) link.hidden = !linked;
-    if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
-    if (linked) msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
-    else if (manual) msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
-    else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본 조합으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
-    else if (count > 0) msg.textContent = "저장된 내 포트폴리오 " + count + "종목을 불러올 수 있어요";
-    else msg.textContent = "기기에 저장된 내 포트폴리오가 없어요 — 내 포트폴리오에서 종목을 추가해 보세요";
+    /* v44-54: 1줄 슬림 — 연결 전/연결 후 모두 한 줄로 정리 */
+    if (linked) {
+      if (link) { link.hidden = false; link.textContent = "수정 →"; }
+      if (btn) btn.hidden = true;
+      msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
+    } else if (manual && count > 0) {
+      if (link) link.hidden = true;
+      if (btn) { btn.hidden = false; btn.textContent = "포트폴리오 값으로 되돌리기"; }
+      msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
+    } else if (count > 0) {
+      if (link) link.hidden = true;
+      if (btn) { btn.hidden = false; btn.textContent = "내 포트폴리오 불러오기"; }
+      msg.textContent = "저장된 내 포트폴리오 " + count + "종목을 불러올 수 있어요";
+    } else if (missing) {
+      if (link) { link.hidden = false; link.textContent = "추가 →"; }
+      if (btn) btn.hidden = true;
+      msg.textContent = "저장된 내 포트폴리오가 없어 기본 조합으로 열었어요";
+    } else {
+      if (link) { link.hidden = false; link.textContent = "추가 →"; }
+      if (btn) btn.hidden = true;
+      msg.textContent = "저장된 내 포트폴리오가 없어요";
+    }
   }
 
   function applySavedPortfolio() {
@@ -1866,7 +2013,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var elReinvestOn = document.getElementById("reinvestOn");
   var elReinvestOff = document.getElementById("reinvestOff");
   var elReinvestLabel = document.getElementById("reinvestLabel");
-  var elRunBtn = document.getElementById("runBtn");
+  var elRunBtn = document.getElementById("cfgApplyBtn");
   var elStatusHint = document.getElementById("statusHint");
   var elDemoNotice = document.getElementById("demoNotice");
   var elErrorBox = document.getElementById("errorBox");
@@ -1895,6 +2042,202 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var elSimChartCanvas = document.getElementById("simChartCanvas");
   var elSimChartWrap = document.getElementById("simChartWrap");
   var elSimChartTooltip = document.getElementById("simChartTooltip");
+
+  /* ================================================================
+   * v44-54: 설정 바텀시트 · 결과 2탭 · 1줄 요약 조건 바
+   * ================================================================ */
+  var cfgSheetEl = document.getElementById("cfgSheet");
+  var cfgScrimEl = document.getElementById("cfgScrim");
+  var cfgOpenBtn = document.getElementById("openCfgBtn");
+  var cfgCancelBtn = document.getElementById("cfgCancelBtn");
+  var cfgApplyBtn = document.getElementById("cfgApplyBtn");
+  var cfgCloseX = document.getElementById("cfgCloseX");
+  var cfgSheetBody = document.getElementById("cfgSheetBody");
+  var condSummaryEl = document.getElementById("condSummary");
+  var resTabsEl = document.getElementById("resTabs");
+  var resTabPast = document.getElementById("tabPast");
+  var resTabFuture = document.getElementById("tabFuture");
+  var panelPast = document.getElementById("panelPast");
+  var panelFuture = document.getElementById("panelFuture");
+  var sheetOpen = false;
+  var pendingRun = false;
+  var sheetSnap = null;
+  var activeResultTab = "past";
+  var CFG_LAYER_ID = "btCfgSheet:1";
+
+  /* 공용 뒤로가기 스택(v44-53 RLBackStack)이 있으면 그대로 사용하고, 없을 때만 로컬 popstate 처리 */
+  var btBack = (function () {
+    var localOpen = false, localOnBack = null, localSuppressAfter = null;
+    window.addEventListener("popstate", function () {
+      if (window.RLBackStack && window.RLBackStack.push) return;
+      if (localSuppressAfter) { var f = localSuppressAfter; localSuppressAfter = null; if (f) f(); return; }
+      if (!localOpen) return;
+      localOpen = false;
+      var cb = localOnBack; localOnBack = null;
+      if (cb) cb();
+    });
+    return {
+      push: function (id, onBack) {
+        if (window.RLBackStack && window.RLBackStack.push) { localOpen = false; return window.RLBackStack.push(id, onBack); }
+        if (localOpen) { localOnBack = onBack; return false; }
+        try { history.pushState({ btSheet: id }, ""); } catch (e) { return false; }
+        localOpen = true; localOnBack = onBack;
+        return true;
+      },
+      close: function (id, after) {
+        if (window.RLBackStack && window.RLBackStack.close) return window.RLBackStack.close(id, after);
+        if (!localOpen) { if (typeof after === "function") after(); return false; }
+        localOpen = false; localOnBack = null;
+        localSuppressAfter = (typeof after === "function") ? after : null;
+        try { history.back(); } catch (e) { localSuppressAfter = null; if (typeof after === "function") after(); }
+        return true;
+      }
+    };
+  })();
+
+  function fmtManShort(man) {
+    var x = Math.round(Number(man) || 0);
+    if (x >= 10000) {
+      var eok = Math.floor(x / 10000);
+      var rest = Math.round(x % 10000);
+      return eok + "억" + (rest > 0 ? " " + rest.toLocaleString("ko-KR") + "만" : "");
+    }
+    return x.toLocaleString("ko-KR") + "만";
+  }
+
+  function updateCondBar() {
+    if (!condSummaryEl) return;
+    var syms = [];
+    state.portfolio.forEach(function (r) {
+      var sym = String(r.symbol || "").trim().toUpperCase();
+      if (!sym) return;
+      var w = Math.round((Number(r.weight) || 0) * 10) / 10;
+      syms.push(sym + " " + w);
+    });
+    var parts = [syms.length ? syms.join("·") : "종목 없음"];
+    var money = state.initialMan > 0 ? fmtManShort(state.initialMan) : "0원";
+    if (state.monthlyMan > 0) money += "+월" + fmtManShort(state.monthlyMan);
+    parts.push(money);
+    if (state.benchmark) parts.push("벤치 " + state.benchmark);
+    var rl = RANGE_LABEL[state.range] || state.range;
+    parts.push(String(rl).replace("최근 ", "").replace(" 기간", ""));
+    condSummaryEl.textContent = parts.join(" · ");
+    condSummaryEl.title = parts.join(" · ");
+  }
+
+  function setResultTab(tab) {
+    var isFuture = tab === "future";
+    activeResultTab = isFuture ? "future" : "past";
+    if (resTabPast) { resTabPast.classList.toggle("on", !isFuture); resTabPast.setAttribute("aria-selected", !isFuture ? "true" : "false"); }
+    if (resTabFuture) { resTabFuture.classList.toggle("on", isFuture); resTabFuture.setAttribute("aria-selected", isFuture ? "true" : "false"); }
+    if (panelPast) panelPast.hidden = isFuture;
+    if (panelFuture) panelFuture.hidden = !isFuture;
+    /* 숨김 → 표시 전환 직후 캔버스 폭이 0이었을 수 있어 한 번 다시 그립니다 */
+    if (isFuture) { if (lastFutureSim) { try { drawSimChart(); } catch (e) {} } }
+    else { if (chartData) { try { chartDraw(); } catch (e) {} } }
+  }
+
+  function capturePfBar() {
+    var bar = document.getElementById("pfBar"), msg = document.getElementById("pfBarMsg"),
+        link = document.getElementById("pfEditLink"), btn = document.getElementById("pfLoadBtn");
+    return { cls: bar ? bar.className : "", msg: msg ? msg.textContent : "", linkHidden: link ? link.hidden : false, linkText: link ? link.textContent : "", btnText: btn ? btn.textContent : "", btnHidden: btn ? btn.hidden : false };
+  }
+  function restorePfBar(s) {
+    if (!s) return;
+    var bar = document.getElementById("pfBar"), msg = document.getElementById("pfBarMsg"),
+        link = document.getElementById("pfEditLink"), btn = document.getElementById("pfLoadBtn");
+    if (bar) bar.className = s.cls;
+    if (msg) msg.textContent = s.msg;
+    if (link) { link.hidden = s.linkHidden; link.textContent = s.linkText; }
+    if (btn) { btn.textContent = s.btnText; btn.hidden = s.btnHidden; }
+  }
+
+  function hideCfgSheetUI() {
+    sheetOpen = false;
+    if (cfgScrimEl) cfgScrimEl.hidden = true;
+    if (cfgSheetEl) cfgSheetEl.hidden = true;
+    document.documentElement.classList.remove("bt-open");
+    closeAc();
+  }
+
+  function openCfgSheet() {
+    if (sheetOpen || !cfgSheetEl) return;
+    sheetOpen = true;
+    if (runTimer) { clearTimeout(runTimer); runTimer = null; pendingRun = true; }
+    sheetSnap = { snap: clone(state), pfManual: pfManual, pfBar: capturePfBar() };
+    closeAc();
+    if (cfgScrimEl) cfgScrimEl.hidden = false;
+    cfgSheetEl.hidden = false;
+    document.documentElement.classList.add("bt-open");
+    if (cfgSheetBody) cfgSheetBody.scrollTop = 0;
+    /* 열 때 자동 focus() 금지 — 키보드 팝업 없이 조용히 열림 */
+    btBack.push(CFG_LAYER_ID, function () { onBackFromSheet(); });
+  }
+
+  function restoreSheetSnapshot() {
+    if (!sheetSnap) return;
+    var s = sheetSnap.snap;
+    for (var k in state) {
+      if (!Object.prototype.hasOwnProperty.call(state, k)) continue;
+      if (!Object.prototype.hasOwnProperty.call(s, k)) continue;
+      state[k] = (k === "portfolio") ? clone(s[k]) : s[k];
+    }
+    pfManual = !!sheetSnap.pfManual;
+    try { if (pfManual) localStorage.setItem(PF_MANUAL_KEY, "1"); else localStorage.removeItem(PF_MANUAL_KEY); } catch (e) {}
+    restorePfBar(sheetSnap.pfBar);
+    sheetSnap = null;
+    saveState();
+    renderRows();
+    syncPeriodChips();
+    syncMoneyUI();
+    syncReinvestUI();
+    syncBenchUI();
+    syncSimInputsUI();
+    updateSimAutoHint();
+    if (lastAnalysis) renderFutureSim();
+    updateCondBar();
+  }
+
+  /* 뒤로가기(popstate)로 시트가 닫힐 때 — 히스토리는 이미 한 칸 뒤로 간 상태. 취소와 동일하게 되돌립니다. */
+  function onBackFromSheet() {
+    if (!sheetOpen) return;
+    hideCfgSheetUI();
+    restoreSheetSnapshot();
+    if (pendingRun) { pendingRun = false; scheduleRun(30); }
+  }
+
+  /* 취소 버튼 · X · 스크림 탭 */
+  function cancelCfgSheet() {
+    if (!sheetOpen) return;
+    hideCfgSheetUI();
+    restoreSheetSnapshot();
+    btBack.close(CFG_LAYER_ID, null);
+    if (pendingRun) { pendingRun = false; scheduleRun(30); }
+  }
+
+  /* [계산하기] → 시트 닫고 결과 갱신 */
+  function applyCfgSheet() {
+    if (!sheetOpen) return;
+    hideCfgSheetUI();
+    sheetSnap = null;
+    pendingRun = false;
+    saveState();
+    updateCondBar();
+    btBack.close(CFG_LAYER_ID, null);
+    var p = runBacktest();
+    if (p && typeof p.then === "function") {
+      p.then(function () {
+        if (elResults.hidden || !resTabsEl) return;
+        try {
+          /* 상단 고정 브랜드 바(rl-top 56px) + 서브탭 바(rl-subtabs 46px) 아래로 결과 탭이 보이도록 오프셋 스크롤 */
+          var stickyH = 112;
+          var y = resTabsEl.getBoundingClientRect().top + (window.pageYOffset || 0) - stickyH;
+          if (y < 0) y = 0;
+          window.scrollTo({ top: y, behavior: "smooth" });
+        } catch (e) { try { resTabsEl.scrollIntoView(); } catch (e2) {} }
+      });
+    }
+  }
 
   /* ================================================================
    * 입력 UI
@@ -2334,7 +2677,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function updateSimAutoHint(est) {
     if (!elSimAutoHint) return;
     var e = est || estimatePastForSim(lastAnalysis);
-    var moneyNote = (!state.simInitialTouched || !state.simMonthlyTouched) ? " 초기·월 적립금은 ① 입력과 연동됩니다." : "";
+    var moneyNote = (!state.simInitialTouched || !state.simMonthlyTouched) ? " 초기·월 적립금은 직접 설정 값과 연동됩니다." : "";
     if (e) {
       var autoNote = (!state.simGrowthTouched || !state.simYieldTouched)
         ? " 손대지 않은 가정값은 과거 결과에 맞춰 자동으로 채워집니다."
@@ -3225,6 +3568,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
    * 실행 · 결과 렌더
    * ================================================================ */
   function scheduleRun(delay) {
+    /* v44-54: 설정 시트가 열려 있는 동안은 결과를 다시 계산하지 않고 [계산하기] 때 한 번에 계산 */
+    if (sheetOpen) { pendingRun = true; return; }
     if (runTimer) clearTimeout(runTimer);
     runTimer = setTimeout(function () { runTimer = null; runBacktest(); }, delay);
   }
@@ -3236,8 +3581,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function hideError() { elErrorBox.hidden = true; elErrorBox.textContent = ""; }
   function hideResults() { elResults.hidden = true; }
   function setBusy(b) {
-    elRunBtn.disabled = b;
-    elRunBtn.textContent = b ? "⏳ 불러오는 중…" : "📈 백테스트 실행";
+    if (elRunBtn) {
+      elRunBtn.disabled = b;
+      elRunBtn.textContent = b ? "⏳ 불러오는 중…" : "계산하기";
+    }
     elLoadingBox.hidden = !b;
   }
 
@@ -3375,8 +3722,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       }
       var lateNames = esc(lateSyms.join("·"));
       var adjustTip = reqY
-        ? "→ <strong>" + reqY + "년 전체</strong>를 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 이대로 <strong>" + a.years.toFixed(1) + "년</strong> 결과로 보거나, 아래 <strong>④ 미래 복리 시뮬레이션</strong>으로 장기 수익을 확인할 수 있어요."
-        : "→ 더 긴 과거 기간을 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 아래 <strong>④ 미래 복리 시뮬레이션</strong>으로도 10~30년을 확인할 수 있어요.";
+        ? "→ <strong>" + reqY + "년 전체</strong>를 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 이대로 <strong>" + a.years.toFixed(1) + "년</strong> 결과로 보거나, 위 <strong>미래 복리</strong> 탭에서 장기 수익을 확인할 수 있어요."
+        : "→ 더 긴 과거 기간을 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 위 <strong>미래 복리</strong> 탭에서도 10~30년을 확인할 수 있어요.";
       adjustNote = prefix + " 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) + "년</strong>(" +
         fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 계산됐어요.";
       elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote + "<div style=\"margin-top:6px;font-weight:500;font-size:12.5px;line-height:1.5;\">" + adjustTip + "</div>" + altHtml;
@@ -3407,7 +3754,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     // Hero
     document.getElementById("heroLabel").textContent =
-      "최종 자산 (" + (a.activeMode === "on" ? "배당 재투자 ON" : "배당 현금 수령 OFF · 주식 평가액 + 수령 배당") + ")";
+      a.activeMode === "on" ? "배당 재투자 ON" : "현금 수령 OFF · 주식+수령 배당";
     document.getElementById("heroValue").textContent = fmtWonFull(a.base.finalValue);
     var profit = a.base.finalValue - a.base.totalInvested;
     document.getElementById("heroSub").textContent =
@@ -3415,11 +3762,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       " · 평가손익 " + (profit >= 0 ? "+" : "-") + fmtWonCompact(Math.abs(profit)).replace(/^-/, "") +
       " (" + fmtPct(a.base.totalInvested > 0 ? profit / a.base.totalInvested : 0) + ")";
 
-    // KPI
-    var retEl = document.getElementById("kpiReturn");
-    retEl.textContent = fmtPct(a.base.totalReturn);
-    retEl.className = "kpi-v " + (a.base.totalReturn >= 0 ? "good" : "bad");
-
+    // KPI (v44-54: 4칸 — 최종 자산 · CAGR · MDD · 배당 총액, 총수익률은 최종 자산 아래 평가손익 %로 표시)
     var cagrEl = document.getElementById("kpiCagr");
     cagrEl.textContent = fmtPct(a.base.cagr);
     cagrEl.className = "kpi-v " + (a.base.cagr >= 0 ? "good" : "bad");
@@ -3460,7 +3803,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     // 과거 차트: 실제 데이터 곡선만 (가정 시나리오 없음)
     var isOn = a.activeMode === "on";
     document.getElementById("scenarioNote").textContent =
-      "과거 구간의 실제 데이터 곡선만 표시합니다(가정 시나리오 없음). 미래 가정 시나리오는 아래 ④ 미래 복리 시뮬레이션에서 확인할 수 있어요.";
+      "과거 구간의 실제 데이터 곡선만 표시합니다(가정 시나리오 없음). 미래 가정 시나리오는 위 <strong>미래 복리</strong> 탭에서 확인할 수 있어요.";
 
     // 종목별 데이터 표
     var dh = "<thead><tr><th>티커</th><th>이름</th><th>통화</th><th>공통 기간 내 봉</th><th>마지막 종가</th><th>배당</th></tr></thead><tbody>";
@@ -4114,10 +4457,14 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       });
     }
 
-    elRunBtn.addEventListener("click", function () {
-      if (runTimer) { clearTimeout(runTimer); runTimer = null; }
-      runBacktest();
-    });
+    /* v44-54: 설정 바텀시트 열기/취소/계산하기 · 결과 2탭 */
+    if (cfgOpenBtn) cfgOpenBtn.addEventListener("click", openCfgSheet);
+    if (cfgCancelBtn) cfgCancelBtn.addEventListener("click", cancelCfgSheet);
+    if (cfgCloseX) cfgCloseX.addEventListener("click", cancelCfgSheet);
+    if (cfgScrimEl) cfgScrimEl.addEventListener("click", cancelCfgSheet);
+    if (cfgApplyBtn) cfgApplyBtn.addEventListener("click", applyCfgSheet);
+    if (resTabPast) resTabPast.addEventListener("click", function () { setResultTab("past"); });
+    if (resTabFuture) resTabFuture.addEventListener("click", function () { setResultTab("future"); });
 
     window.addEventListener("scroll", function (e) {
       if (e.target === acBox) return;
@@ -4199,7 +4546,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     syncBenchUI();
     syncSimInputsUI();
     updateSimAutoHint();
+    updateCondBar();
     bindEvents();
+    setResultTab("past");
     runBacktest();
     fetchDataAsOf();
   }
@@ -4241,7 +4590,15 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     futureScenarioSet: futureScenarioSet,
     futureScenarioBand: futureScenarioBand,
     estimatePastForSim: function (a) { return estimatePastForSim(a || lastAnalysis); },
-    getRangeAdjustNote: function () { return (elRangeAdjustNotice && !elRangeAdjustNotice.hidden) ? elRangeAdjustNotice.textContent : ""; }
+    getRangeAdjustNote: function () { return (elRangeAdjustNotice && !elRangeAdjustNotice.hidden) ? elRangeAdjustNotice.textContent : ""; },
+    /* v44-54 검증용 */
+    openCfg: function () { openCfgSheet(); },
+    cancelCfg: function () { cancelCfgSheet(); },
+    applyCfg: function () { applyCfgSheet(); },
+    isCfgOpen: function () { return sheetOpen; },
+    getCondSummary: function () { return condSummaryEl ? condSummaryEl.textContent : ""; },
+    getActiveTab: function () { return activeResultTab; },
+    setResultTab: function (t) { setResultTab(t); }
   };
 
   if (document.readyState === "loading") {
@@ -4251,8 +4608,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-53" defer></script>
-<script src="./nav-drawer.js?v=44-53" defer></script>
+<script src="./pwa-banner.js?v=44-54" defer></script>
+<script src="./nav-drawer.js?v=44-54" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

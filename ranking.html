@@ -332,6 +332,87 @@
     margin: 0 2px 14px; font-size: 11px; color: var(--muted); line-height: 1.5; word-break: keep-all;
   }
 
+
+  /* ================= v44-54: 첫 화면 상단 1줄(검색·필터·정렬) + 필터 바텀시트 ================= */
+  .f-topbar { display: flex; align-items: center; gap: 6px; }
+  .f-topbar .f-search { flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 8px 0 10px; }
+  .f-topbar #etfSearch { font-size: 13.5px; }
+  .f-topbar #etfSearch::placeholder { font-size: 11.5px; }
+  .f-filterbtn {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
+    height: 46px; padding: 0 10px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: inherit; font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .f-filterbtn svg { width: 14px; height: 14px; flex: none; }
+  .f-filterbtn.on { border-color: var(--accent-ink); background: var(--accent-soft); color: var(--accent-ink); }
+  .f-fcount {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+    background: var(--accent-ink); color: var(--on-accent); font-size: 10px; font-weight: 800; line-height: 1;
+  }
+  .f-fcount[hidden] { display: none; }
+  .f-topbar .f-sortwrap { flex: 0 0 auto; width: 108px; }
+  .f-topbar .f-sort { height: 46px; border-radius: 14px; padding: 0 22px 0 10px; font-size: 12px; }
+  .f-topbar .f-sortwrap::after { right: 8px; }
+
+  /* 필터 바텀시트 */
+  .rf-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,18,15,.32); }
+  .rf-scrim[hidden] { display: none; }
+  html.rf-open, html.rf-open body { overflow: hidden; }
+  .rf-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011;
+    display: flex; flex-direction: column;
+    height: 86vh; max-height: 740px;
+    background: var(--card); color: var(--ink);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -14px 44px rgba(12,20,17,.24);
+    box-sizing: border-box;
+  }
+  .rf-sheet[hidden] { display: none !important; }
+  @media (min-width: 768px) { .rf-sheet { left: 50%; right: auto; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); } }
+  .rf-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px 0; }
+  .rf-x {
+    width: 38px; height: 38px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--ink); font-size: 20px; line-height: 1;
+    cursor: pointer; display: grid; place-items: center;
+  }
+  .rf-reset {
+    border: 0; background: transparent; color: var(--accent-ink);
+    font: inherit; font-size: 13px; font-weight: 800; padding: 8px 6px; cursor: pointer;
+  }
+  .rf-title { flex: none; margin: 4px 18px 2px; font-size: 24px; font-weight: 800; letter-spacing: -0.04em; }
+  .rf-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 18px 16px; }
+  .rf-sec { padding: 14px 0 4px; }
+  .rf-sec + .rf-sec { border-top: 1px solid var(--line); }
+  .rf-lbl { font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: -0.01em; margin-bottom: 8px; }
+  .rf-lbl small { font-weight: 600; font-size: 11px; color: var(--muted); margin-left: 3px; }
+  .rf-opts { display: flex; flex-wrap: wrap; gap: 5px; }
+  .rf-opts .fchip { min-height: 38px; padding: 0 11px; font-size: 12px; }
+  .rf-ycustom { display: flex; align-items: center; gap: 5px; margin-top: 8px; }
+  .rf-ycustom[hidden] { display: none; }
+  .rf-ydir { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .rf-ycustom input {
+    width: 70px; height: 38px; padding: 0 8px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    font: inherit; font-size: 14px; font-weight: 700; text-align: right;
+    -moz-appearance: textfield; appearance: textfield;
+  }
+  .rf-ycustom input::-webkit-outer-spin-button,
+  .rf-ycustom input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .rf-ycustom input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .rf-yunit, .rf-ytilde { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .rf-hint { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+  .rf-hint[hidden] { display: none; }
+  .rf-foot { flex: none; padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--card); }
+  .rf-apply {
+    width: 100%; min-height: 52px; border: 0; border-radius: 14px;
+    background: var(--accent-ink); color: var(--on-accent);
+    font: inherit; font-size: 16px; font-weight: 800; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rf-apply:active { transform: scale(0.99); }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -382,7 +463,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-53" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
 </head>
 <body>
 <div class="wrap">
@@ -409,50 +490,23 @@
     <span class="live-text" id="liveText">데이터 불러오는 중…</span>
   </div>
 
-  <!-- v40: 원클릭 종목 발굴기 -->
+  <!-- v44-54: 첫 화면 상단 1줄 — 검색 + [⚙ 필터] + 정렬 -->
   <section class="finder" aria-label="종목 발굴기">
-    <div class="f-search">
-      <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.2 20.2-3.8-3.8"/></svg></span>
-      <input id="etfSearch" type="search" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="종목 검색" placeholder="티커·종목명·초성 검색 (예: 슈드, 젭큐, 리얼티, 458730)" />
-      <button type="button" class="f-clear" id="etfSearchClear" aria-label="검색어 지우기" hidden>✕</button>
-    </div>
-    <!-- v44-23: [전체 | ETF | 개별주] · [전체 | 미국 | 국내] 세그먼트 -->
-    <div class="f-segs" role="group" aria-label="종류·시장 필터">
-      <div class="f-seg">
-        <span class="f-segk" id="assetSegK">종류</span>
-        <span class="f-segbtns" id="assetSeg" role="group" aria-labelledby="assetSegK">
-          <button type="button" class="fseg on" data-asset="all" aria-pressed="true">전체</button>
-          <button type="button" class="fseg" data-asset="etf" aria-pressed="false">ETF</button>
-          <button type="button" class="fseg" data-asset="stock" aria-pressed="false">개별주</button>
-        </span>
+    <div class="f-topbar">
+      <div class="f-search">
+        <span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20.2 20.2-3.8-3.8"/></svg></span>
+        <input id="etfSearch" type="search" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="종목 검색" placeholder="티커·종목명·초성 검색" />
+        <button type="button" class="f-clear" id="etfSearchClear" aria-label="검색어 지우기" hidden>✕</button>
       </div>
-      <div class="f-seg">
-        <span class="f-segk" id="marketSegK">시장</span>
-        <span class="f-segbtns" id="marketSeg" role="group" aria-labelledby="marketSegK">
-          <button type="button" class="fseg on" data-market="all" aria-pressed="true">전체</button>
-          <button type="button" class="fseg" data-market="us" aria-pressed="false">미국</button>
-          <button type="button" class="fseg" data-market="kr" aria-pressed="false">국내</button>
-        </span>
-      </div>
-    </div>
-    <div class="f-chips" id="filterChips" role="group" aria-label="빠른 필터 (여러 개 선택 가능)">
-      <button type="button" class="fchip on" data-filter="all" aria-pressed="true">전체</button>
-      <button type="button" class="fchip" data-filter="monthly" aria-pressed="false">월배당만</button>
-      <button type="button" class="fchip" data-filter="isa" aria-pressed="false">ISA·연금 가능</button>
-      <button type="button" class="fchip" data-filter="high8" aria-pressed="false">연 8%+ 고배당</button>
-      <button type="button" class="fchip" data-filter="stable" aria-pressed="false">안정 배당성장</button>
-      <button type="button" class="fchip" data-filter="month50" aria-pressed="false">1억에 월 50만+</button>
-      <button type="button" class="fchip" data-filter="ultrashort" aria-pressed="false">초단기채·현금성</button>
-      <button type="button" class="fchip" data-filter="covered" aria-pressed="false">커버드콜</button>
-      <button type="button" class="fchip" data-filter="reit" aria-pressed="false">리츠·BDC</button>
-    </div>
-    <div class="f-sortrow">
-      <label class="f-sortk" for="etfSort">정렬</label>
+      <button type="button" class="f-filterbtn" id="openFilterBtn" aria-haspopup="dialog" aria-controls="filterSheet" aria-label="필터">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+        <span>필터</span><span class="f-fcount" id="filterCount" hidden>0</span>
+      </button>
       <span class="f-sortwrap">
-        <select id="etfSort" class="f-sort">
-          <option value="yield">배당수익률 높은 순</option>
-          <option value="monthly">1억 월 세후 높은 순</option>
-          <option value="popular" selected>시가총액·인기 순</option>
+        <select id="etfSort" class="f-sort" aria-label="정렬">
+          <option value="yield">배당률 높은 순</option>
+          <option value="monthly">월배당 높은 순</option>
+          <option value="popular" selected>인기 순</option>
           <option value="name">이름 순</option>
         </select>
       </span>
@@ -472,9 +526,94 @@
   <noscript><p class="disclaimer">기본 배당수익률과 종목 목록은 위 표에 기준일 예시값으로 표시되어 있으며, 검색·필터·정렬과 내 포트폴리오 추가 기능은 JavaScript가 켜져 있을 때 동작합니다.</p></noscript>
 
 </div>
+
+  <!-- v44-54: 필터 바텀시트 -->
+  <div class="rf-scrim" id="filterScrim" hidden></div>
+  <section class="rf-sheet" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterApplied" hidden>
+    <div class="rf-top">
+      <button type="button" class="rf-x" id="filterBackBtn" aria-label="필터 닫기">←</button>
+      <button type="button" class="rf-reset" id="filterResetBtn">필터 초기화</button>
+    </div>
+    <h2 class="rf-title" id="filterApplied">필터 0개 적용</h2>
+    <div class="rf-body" id="filterBody">
+      <div class="rf-sec">
+        <div class="rf-lbl">종류</div>
+        <div class="rf-opts" role="group" aria-label="종류">
+          <button type="button" class="fchip" data-fk="asset" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="asset" data-fv="etf" aria-pressed="false">ETF</button>
+          <button type="button" class="fchip" data-fk="asset" data-fv="stock" aria-pressed="false">개별주</button>
+        </div>
+      </div>
+      <div class="rf-sec">
+        <div class="rf-lbl">국가</div>
+        <div class="rf-opts" role="group" aria-label="국가">
+          <button type="button" class="fchip" data-fk="market" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="market" data-fv="us" aria-pressed="false">미국</button>
+          <button type="button" class="fchip" data-fk="market" data-fv="kr" aria-pressed="false">국내</button>
+        </div>
+      </div>
+      <div class="rf-sec">
+        <div class="rf-lbl">배당 수익률</div>
+        <div class="rf-opts" role="group" aria-label="배당 수익률 구간">
+          <button type="button" class="fchip" data-fk="yield" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="yield" data-fv="lt3" aria-pressed="false">3%↓</button>
+          <button type="button" class="fchip" data-fk="yield" data-fv="y3_6" aria-pressed="false">3~6%</button>
+          <button type="button" class="fchip" data-fk="yield" data-fv="y6_10" aria-pressed="false">6~10%</button>
+          <button type="button" class="fchip" data-fk="yield" data-fv="y10p" aria-pressed="false">10%+</button>
+          <button type="button" class="fchip" data-fk="yield" data-fv="direct" aria-pressed="false">직접</button>
+        </div>
+        <div class="rf-ycustom" id="yieldCustom" hidden>
+          <label class="rf-ydir" for="fYMinInput">최소</label>
+          <input id="fYMinInput" type="number" inputmode="decimal" min="0" max="300" step="0.1" placeholder="—" aria-label="최소 배당수익률(%)" />
+          <span class="rf-yunit">%</span>
+          <span class="rf-ytilde">~</span>
+          <label class="rf-ydir" for="fYMaxInput">최대</label>
+          <input id="fYMaxInput" type="number" inputmode="decimal" min="0" max="300" step="0.1" placeholder="—" aria-label="최대 배당수익률(%)" />
+          <span class="rf-yunit">%</span>
+        </div>
+        <p class="rf-hint" id="yieldCustomHint" hidden>한쪽만 입력하면 <b>X% 이상</b> 또는 <b>Y% 이하</b>로 찾아요.</p>
+      </div>
+      <div class="rf-sec">
+        <div class="rf-lbl">배당 주기</div>
+        <div class="rf-opts" role="group" aria-label="배당 주기">
+          <button type="button" class="fchip" data-fk="freq" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="freq" data-fv="monthly" aria-pressed="false">월배당만</button>
+        </div>
+      </div>
+      <div class="rf-sec">
+        <div class="rf-lbl">배당 성장률<small>최근 5년</small></div>
+        <div class="rf-opts" role="group" aria-label="배당 성장률">
+          <button type="button" class="fchip" data-fk="growth" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="growth" data-fv="plus" aria-pressed="false">플러스(+)</button>
+          <button type="button" class="fchip" data-fk="growth" data-fv="g5" aria-pressed="false">5% 이상</button>
+          <button type="button" class="fchip" data-fk="growth" data-fv="g10" aria-pressed="false">10% 이상</button>
+        </div>
+      </div>
+      <div class="rf-sec">
+        <div class="rf-lbl">유형<small>여러 개 선택 가능</small></div>
+        <div class="rf-opts" role="group" aria-label="유형">
+          <button type="button" class="fchip" data-fk="type" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="type" data-fv="covered" aria-pressed="false">커버드콜</button>
+          <button type="button" class="fchip" data-fk="type" data-fv="reit" aria-pressed="false">리츠·BDC</button>
+          <button type="button" class="fchip" data-fk="type" data-fv="ultrashort" aria-pressed="false">초단기채·현금성</button>
+          <button type="button" class="fchip" data-fk="type" data-fv="stable" aria-pressed="false">안정 배당성장</button>
+        </div>
+      </div>
+      <div class="rf-sec">
+        <div class="rf-lbl">계좌</div>
+        <div class="rf-opts" role="group" aria-label="계좌">
+          <button type="button" class="fchip" data-fk="acct" data-fv="all" aria-pressed="true">전체</button>
+          <button type="button" class="fchip" data-fk="acct" data-fv="isa" aria-pressed="false">ISA·연금 가능</button>
+        </div>
+      </div>
+    </div>
+    <div class="rf-foot">
+      <button type="button" class="rf-apply" id="filterApplyBtn"><span id="filterApplyCount">0</span>개 보기</button>
+    </div>
+  </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./demo-session.js?v=44-53"></script>
+<script src="./demo-session.js?v=44-54"></script>
 <script>
 (function () {
   "use strict";
@@ -764,7 +903,8 @@
   var FALLBACK = {"asOf":"2026-12-28","items":{"JEPQ":{"y":12.66,"r":6.87,"d":7.037,"c":12,"p":55.58,"asOf":"2026-12-28","cur":"USD","g":3.5,"m":896750},"SCHD":{"y":3.03,"r":30.09,"d":1.057,"c":4,"p":34.93,"asOf":"2026-12-28","cur":"USD","g":0.1,"m":214625},"458730.KS":{"y":2.91,"r":19.76,"d":431.0,"c":12,"p":14820.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":205155},"O":{"y":5.41,"r":10.11,"d":3.254,"c":12,"p":60.1,"asOf":"2026-12-28","cur":"USD","g":0.2,"m":383208},"JEPI":{"y":8.06,"r":7.23,"d":4.602,"c":12,"p":57.13,"asOf":"2026-12-28","cur":"USD","g":-7.6,"m":570917},"486290.KS":{"y":17.47,"r":-0.29,"d":1603.0,"c":12,"p":9175.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":1231635},"459580.KS":{"y":2.94,"r":2.95,"d":31641.0,"c":12,"p":1075985.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":207270},"QQQI":{"y":13.77,"r":6.75,"d":6.944,"c":11,"p":50.42,"asOf":"2026-12-28","cur":"USD","g":null,"m":975375},"VOO":{"y":1.13,"r":9.37,"d":7.701,"c":4,"p":679.22,"asOf":"2026-12-28","cur":"USD","g":0.7,"m":80042},"SPYI":{"y":11.33,"r":8.39,"d":5.785,"c":11,"p":51.06,"asOf":"2026-12-28","cur":"USD","g":0.0,"m":802542},"441640.KS":{"y":10.31,"r":-0.9,"d":1173.0,"c":12,"p":11380.0,"asOf":"2026-12-28","cur":"KRW","g":18.6,"m":726855},"472150.KS":{"y":32.97,"r":26.05,"d":4618.0,"c":12,"p":14005.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":2324385},"DIVO":{"y":6.59,"r":6.27,"d":2.993,"c":12,"p":45.45,"asOf":"2026-12-28","cur":"USD","g":10.0,"m":466792},"161510.KS":{"y":5.09,"r":7.38,"d":1109.0,"c":12,"p":21800.0,"asOf":"2026-12-28","cur":"KRW","g":-5.0,"m":358845},"VYM":{"y":1.69,"r":13.54,"d":2.729,"c":3,"p":161.5,"asOf":"2026-12-28","cur":"USD","g":-7.5,"m":119708},"DGRO":{"y":1.98,"r":16.33,"d":1.576,"c":4,"p":79.52,"asOf":"2026-12-28","cur":"USD","g":1.5,"m":140250},"329200.KS":{"y":10.53,"r":-8.63,"d":396.0,"c":12,"p":3760.0,"asOf":"2026-12-28","cur":"KRW","g":7.7,"m":742365},"XDTE":{"y":25.34,"r":8.67,"d":9.116,"c":51,"p":35.98,"asOf":"2026-12-28","cur":"USD","g":null,"m":1794917},"QDTE":{"y":37.34,"r":9.82,"d":9.63,"c":51,"p":25.79,"asOf":"2026-12-28","cur":"USD","g":null,"m":2644917},"GPIQ":{"y":10.9,"r":11.02,"d":5.749,"c":12,"p":52.73,"asOf":"2026-12-28","cur":"USD","g":null,"m":772083},"SPYD":{"y":4.51,"r":15.26,"d":2.166,"c":4,"p":47.98,"asOf":"2026-12-28","cur":"USD","g":-1.9,"m":319458},"VIG":{"y":1.56,"r":13.07,"d":3.831,"c":4,"p":245.36,"asOf":"2026-12-28","cur":"USD","g":5.5,"m":110500},"CONY":{"y":158.02,"r":-53.13,"d":15.454,"c":51,"p":9.78,"asOf":"2026-12-28","cur":"USD","g":null,"m":11193083},"GPIX":{"y":8.59,"r":10.28,"d":4.603,"c":12,"p":53.58,"asOf":"2026-12-28","cur":"USD","g":null,"m":608458},"HDV":{"y":2.99,"r":28.63,"d":0.9116,"c":8,"p":30.47,"asOf":"2026-12-28","cur":"USD","g":-0.9,"m":211792},"458760.KS":{"y":10.19,"r":20.2,"d":1094.0,"c":12,"p":10735.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":718395},"446720.KS":{"y":2.92,"r":19.73,"d":397.0,"c":12,"p":13590.0,"asOf":"2026-12-28","cur":"KRW","g":3.2,"m":205860},"482730.KS":{"y":12.79,"r":0.1,"d":1353.0,"c":13,"p":10575.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":901695},"QYLD":{"y":12.42,"r":8.99,"d":2.122,"c":12,"p":17.09,"asOf":"2026-12-28","cur":"USD","g":-4.6,"m":879750},"402970.KS":{"y":2.93,"r":20.08,"d":440.0,"c":12,"p":15040.0,"asOf":"2026-12-28","cur":"KRW","g":14.6,"m":206565},"489250.KS":{"y":2.92,"r":20.23,"d":372.0,"c":12,"p":12755.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":205860},"494300.KS":{"y":25.8,"r":-8.71,"d":1954.0,"c":12,"p":7575.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":1818900},"XYLD":{"y":10.76,"r":8.72,"d":4.282,"c":12,"p":39.81,"asOf":"2026-12-28","cur":"USD","g":-5.7,"m":762167},"DGRW":{"y":1.0,"r":7.3,"d":0.955,"c":11,"p":95.32,"asOf":"2026-12-28","cur":"USD","g":-6.1,"m":70833},"NOBL":{"y":2.16,"r":15.42,"d":1.273,"c":4,"p":58.92,"asOf":"2026-12-28","cur":"USD","g":4.2,"m":153000},"360750.KS":{"y":1.03,"r":0.47,"d":253.0,"c":4,"p":24560.0,"asOf":"2026-12-28","cur":"KRW","g":16.4,"m":72615},"379810.KS":{"y":1.18,"r":1.78,"d":290.0,"c":4,"p":24585.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":83190},"SGOV":{"y":3.66,"r":3.68,"d":3.669,"c":12,"p":100.37,"asOf":"2026-12-28","cur":"USD","g":15.0,"m":259250},"MSTY":{"y":234.84,"r":-57.7,"d":14.114,"c":51,"p":6.01,"asOf":"2026-12-28","cur":"USD","g":null,"m":16634500},"NVDY":{"y":72.34,"r":-24.46,"d":5.295,"c":51,"p":7.32,"asOf":"2026-12-28","cur":"USD","g":-26.9,"m":5124083},"481060.KS":{"y":13.18,"r":-4.41,"d":928.0,"c":12,"p":7040.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":929190},"RDVY":{"y":0.99,"r":8.58,"d":0.744,"c":4,"p":75.41,"asOf":"2026-12-28","cur":"USD","g":-9.2,"m":70125},"DVY":{"y":3.71,"r":12.1,"d":5.717,"c":4,"p":154.08,"asOf":"2026-12-28","cur":"USD","g":2.2,"m":262792},"SDY":{"y":2.45,"r":17.05,"d":3.906,"c":4,"p":159.72,"asOf":"2026-12-28","cur":"USD","g":-0.0,"m":173542},"SPHD":{"y":4.76,"r":12.54,"d":2.461,"c":12,"p":51.7,"asOf":"2026-12-28","cur":"USD","g":6.0,"m":337167},"SPY":{"y":1.07,"r":9.31,"d":7.927,"c":4,"p":738.58,"asOf":"2026-12-28","cur":"USD","g":0.3,"m":75792},"IVV":{"y":1.18,"r":9.36,"d":8.742,"c":4,"p":741.35,"asOf":"2026-12-28","cur":"USD","g":1.8,"m":83583},"VTV":{"y":1.91,"r":18.08,"d":4.271,"c":4,"p":223.16,"asOf":"2026-12-28","cur":"USD","g":-0.4,"m":135292},"KNG":{"y":8.34,"r":13.09,"d":4.274,"c":12,"p":51.26,"asOf":"2026-12-28","cur":"USD","g":11.4,"m":590750},"FDVV":{"y":2.2,"r":7.86,"d":1.321,"c":3,"p":60.17,"asOf":"2026-12-28","cur":"USD","g":-6.1,"m":155833},"CGDV":{"y":0.85,"r":9.96,"d":0.409,"c":3,"p":47.93,"asOf":"2026-12-28","cur":"USD","g":-0.1,"m":60208},"DHS":{"y":2.9,"r":15.67,"d":3.34,"c":11,"p":115.01,"asOf":"2026-12-28","cur":"USD","g":1.9,"m":205417},"DLN":{"y":1.53,"r":12.45,"d":1.5,"c":11,"p":98.06,"asOf":"2026-12-28","cur":"USD","g":-1.5,"m":108375},"RYLD":{"y":12.1,"r":11.51,"d":1.849,"c":12,"p":15.28,"asOf":"2026-12-28","cur":"USD","g":-8.3,"m":857083},"QDVO":{"y":11.24,"r":6.46,"d":3.148,"c":12,"p":28.0,"asOf":"2026-12-28","cur":"USD","g":null,"m":796167},"SVOL":{"y":24.27,"r":-3.94,"d":3.32,"c":12,"p":13.68,"asOf":"2026-12-28","cur":"USD","g":-3.8,"m":1719125},"RDTE":{"y":40.02,"r":10.66,"d":9.653,"c":51,"p":24.12,"asOf":"2026-12-28","cur":"USD","g":null,"m":2834750},"FEPI":{"y":26.0,"r":2.68,"d":9.577,"c":34,"p":36.84,"asOf":"2026-12-28","cur":"USD","g":null,"m":1841667},"AIPI":{"y":36.85,"r":6.92,"d":11.387,"c":34,"p":30.9,"asOf":"2026-12-28","cur":"USD","g":null,"m":2610208},"TSLY":{"y":70.52,"r":-13.35,"d":13.59,"c":51,"p":19.27,"asOf":"2026-12-28","cur":"USD","g":-39.0,"m":4995167},"YMAX":{"y":59.12,"r":-5.17,"d":3.63,"c":52,"p":6.14,"asOf":"2026-12-28","cur":"USD","g":null,"m":4187667},"ULTY":{"y":98.72,"r":-6.02,"d":18.579,"c":52,"p":18.82,"asOf":"2026-12-28","cur":"USD","g":null,"m":6992667},"BTCI":{"y":42.86,"r":-46.54,"d":8.064,"c":11,"p":18.815,"asOf":"2026-12-28","cur":"USD","g":null,"m":3035917},"JPIE":{"y":5.71,"r":1.99,"d":2.56,"c":12,"p":44.83,"asOf":"2026-12-28","cur":"USD","g":3.0,"m":404458},"TLTW":{"y":10.09,"r":0.12,"d":2.078,"c":11,"p":20.6,"asOf":"2026-12-28","cur":"USD","g":-21.3,"m":714708},"MAIN":{"y":7.2,"r":5.72,"d":4.35,"c":16,"p":60.38,"asOf":"2026-12-28","cur":"USD","g":8.1,"m":510000},"ARCC":{"y":10.43,"r":-0.22,"d":1.92,"c":4,"p":18.4,"asOf":"2026-12-28","cur":"USD","g":-4.1,"m":738792},"AGNC":{"y":17.71,"r":-15.36,"d":1.44,"c":12,"p":8.13,"asOf":"2026-12-28","cur":"USD","g":-1.6,"m":1254458},"NLY":{"y":16.08,"r":-12.59,"d":2.9,"c":4,"p":18.04,"asOf":"2026-12-28","cur":"USD","g":-8.0,"m":1139000},"VICI":{"y":7.51,"r":-7.5,"d":1.82,"c":4,"p":24.25,"asOf":"2026-12-28","cur":"USD","g":-0.8,"m":531958},"WPC":{"y":5.65,"r":6.27,"d":3.74,"c":4,"p":66.15,"asOf":"2026-12-28","cur":"USD","g":-6.3,"m":400208},"STAG":{"y":3.39,"r":6.06,"d":1.288,"c":4,"p":37.95,"asOf":"2026-12-28","cur":"USD","g":-4.1,"m":240125},"ADC":{"y":4.3,"r":7.11,"d":3.192,"c":12,"p":74.24,"asOf":"2026-12-28","cur":"USD","g":1.0,"m":304583},"NNN":{"y":5.84,"r":11.84,"d":2.44,"c":4,"p":41.79,"asOf":"2026-12-28","cur":"USD","g":2.5,"m":413667},"OBDC":{"y":12.97,"r":-6.19,"d":1.39,"c":6,"p":10.72,"asOf":"2026-12-28","cur":"USD","g":-2.8,"m":918708},"HTGC":{"y":11.63,"r":-3.46,"d":1.88,"c":4,"p":16.17,"asOf":"2026-12-28","cur":"USD","g":-5.3,"m":823792},"VNQ":{"y":3.47,"r":14.9,"d":3.401,"c":4,"p":98.08,"asOf":"2026-12-28","cur":"USD","g":1.1,"m":245792},"SCHH":{"y":2.87,"r":18.47,"d":0.689,"c":4,"p":24.04,"asOf":"2026-12-28","cur":"USD","g":2.6,"m":203292},"MO":{"y":4.16,"r":41.89,"d":3.23,"c":3,"p":77.56,"asOf":"2026-12-28","cur":"USD","g":-7.2,"m":294667},"BTI":{"y":5.5,"r":9.37,"d":3.254,"c":4,"p":59.18,"asOf":"2026-12-28","cur":"USD","g":-2.4,"m":389583},"PM":{"y":3.31,"r":19.9,"d":6.14,"c":4,"p":185.7,"asOf":"2026-12-28","cur":"USD","g":-0.6,"m":234458},"KO":{"y":2.23,"r":40.68,"d":2.12,"c":4,"p":94.86,"asOf":"2026-12-28","cur":"USD","g":4.0,"m":157958},"PEP":{"y":4.15,"r":3.5,"d":5.863,"c":4,"p":141.34,"asOf":"2026-12-28","cur":"USD","g":0.7,"m":293958},"JNJ":{"y":2.05,"r":27.62,"d":5.32,"c":4,"p":259.13,"asOf":"2026-12-28","cur":"USD","g":-1.0,"m":145208},"ABBV":{"y":2.36,"r":31.69,"d":6.92,"c":4,"p":293.21,"asOf":"2026-12-28","cur":"USD","g":-0.6,"m":167167},"PG":{"y":2.47,"r":27.26,"d":4.324,"c":4,"p":175.35,"asOf":"2026-12-28","cur":"USD","g":-0.9,"m":174958},"XOM":{"y":2.58,"r":35.08,"d":4.16,"c":4,"p":161.4,"asOf":"2026-12-28","cur":"USD","g":3.3,"m":182750},"CVX":{"y":3.34,"r":41.75,"d":7.12,"c":4,"p":213.21,"asOf":"2026-12-28","cur":"USD","g":-0.2,"m":236583},"VZ":{"y":5.48,"r":35.11,"d":2.814,"c":4,"p":51.33,"asOf":"2026-12-28","cur":"USD","g":1.8,"m":388167},"T":{"y":4.54,"r":4.43,"d":1.112,"c":4,"p":24.48,"asOf":"2026-12-28","cur":"USD","g":-3.9,"m":321583},"PFE":{"y":6.44,"r":13.22,"d":1.72,"c":4,"p":26.72,"asOf":"2026-12-28","cur":"USD","g":-3.1,"m":456167},"BIL":{"y":3.64,"r":3.61,"d":3.328,"c":12,"p":91.34,"asOf":"2026-12-28","cur":"USD","g":13.2,"m":257833},"SHV":{"y":3.67,"r":3.54,"d":4.034,"c":12,"p":109.97,"asOf":"2026-12-28","cur":"USD","g":13.8,"m":259958},"USFR":{"y":3.42,"r":3.52,"d":1.723,"c":11,"p":50.35,"asOf":"2026-12-28","cur":"USD","g":6.6,"m":242250},"TFLO":{"y":3.81,"r":3.87,"d":1.922,"c":12,"p":50.48,"asOf":"2026-12-28","cur":"USD","g":10.2,"m":269875},"TLT":{"y":4.89,"r":-4.1,"d":3.898,"c":12,"p":79.67,"asOf":"2026-12-28","cur":"USD","g":6.0,"m":346375},"HYG":{"y":6.23,"r":0.44,"d":4.752,"c":12,"p":76.29,"asOf":"2026-12-28","cur":"USD","g":2.2,"m":441292},"JNK":{"y":7.07,"r":0.58,"d":6.459,"c":12,"p":91.36,"asOf":"2026-12-28","cur":"USD","g":1.7,"m":500792},"BND":{"y":3.85,"r":-0.82,"d":2.721,"c":11,"p":70.73,"asOf":"2026-12-28","cur":"USD","g":6.0,"m":272708},"MINT":{"y":4.03,"r":4.01,"d":4.052,"c":12,"p":100.63,"asOf":"2026-12-28","cur":"USD","g":16.2,"m":285458},"JPST":{"y":4.31,"r":3.45,"d":2.17,"c":13,"p":50.34,"asOf":"2026-12-28","cur":"USD","g":18.3,"m":305292},"PFF":{"y":6.33,"r":-6.29,"d":1.748,"c":12,"p":27.63,"asOf":"2026-12-28","cur":"USD","g":-2.9,"m":448375},"PFFD":{"y":7.25,"r":-8.16,"d":1.2,"c":12,"p":16.55,"asOf":"2026-12-28","cur":"USD","g":-2.9,"m":513542},"474220.KS":{"y":11.58,"r":-9.54,"d":1510.0,"c":12,"p":13035.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":816390},"441680.KS":{"y":13.63,"r":-1.05,"d":1323.0,"c":12,"p":9710.0,"asOf":"2026-12-28","cur":"KRW","g":5.1,"m":960915},"483290.KS":{"y":12.65,"r":19.72,"d":1268.0,"c":12,"p":10020.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":891825},"483280.KS":{"y":18.25,"r":-12.46,"d":1769.0,"c":12,"p":9695.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":1286625},"466940.KS":{"y":4.85,"r":10.48,"d":1092.0,"c":12,"p":22500.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":341925},"441800.KS":{"y":10.31,"r":19.67,"d":2327.0,"c":12,"p":22560.0,"asOf":"2026-12-28","cur":"KRW","g":40.1,"m":726855},"490490.KS":{"y":3.01,"r":4.64,"d":325.0,"c":12,"p":10790.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":212205},"279530.KS":{"y":5.03,"r":18.95,"d":797.0,"c":12,"p":15845.0,"asOf":"2026-12-28","cur":"KRW","g":-5.3,"m":354615},"266160.KS":{"y":2.82,"r":22.48,"d":720.0,"c":4,"p":25565.0,"asOf":"2026-12-28","cur":"KRW","g":9.3,"m":198810},"211560.KS":{"y":2.82,"r":22.34,"d":916.0,"c":3,"p":32510.0,"asOf":"2026-12-28","cur":"KRW","g":7.9,"m":198810},"429000.KS":{"y":2.07,"r":6.36,"d":277.0,"c":12,"p":13380.0,"asOf":"2026-12-28","cur":"KRW","g":5.8,"m":145935},"452360.KS":{"y":2.7,"r":27.74,"d":369.0,"c":12,"p":13665.0,"asOf":"2026-12-28","cur":"KRW","g":3.4,"m":190350},"0052D0.KS":{"y":4.97,"r":14.99,"d":717.0,"c":12,"p":14430.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":350385},"423160.KS":{"y":2.73,"r":2.81,"d":3034.0,"c":12,"p":110950.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":192465},"481050.KS":{"y":3.1,"r":3.15,"d":31752.0,"c":12,"p":1024425.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":218550},"476800.KS":{"y":12.64,"r":-14.49,"d":474.0,"c":12,"p":3750.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":891120},"088980.KS":{"y":7.63,"r":-11.55,"d":730.0,"c":2,"p":9570.0,"asOf":"2026-12-28","cur":"KRW","g":-8.7,"m":537915},"AAPL":{"y":0.31,"r":27.29,"d":1.07,"c":4,"p":343.76,"asOf":"2026-12-28","cur":"USD","g":3.4,"m":21958},"MSFT":{"y":0.8,"r":-1.13,"d":3.71,"c":4,"p":463.73,"asOf":"2026-12-28","cur":"USD","g":3.0,"m":56667},"AVGO":{"y":0.66,"r":17.11,"d":2.67,"c":4,"p":404.12,"asOf":"2026-12-28","cur":"USD","g":4.6,"m":46750},"NVDA":{"y":0.54,"r":-24.59,"d":0.76,"c":4,"p":141.85,"asOf":"2026-12-28","cur":"USD","g":122.5,"m":38250},"META":{"y":0.29,"r":12.47,"d":2.1,"c":4,"p":729.11,"asOf":"2026-12-28","cur":"USD","g":null,"m":20542},"GOOGL":{"y":0.3,"r":-7.68,"d":0.87,"c":4,"p":290.16,"asOf":"2026-12-28","cur":"USD","g":null,"m":21250},"COST":{"y":3.39,"r":27.45,"d":35.71,"c":5,"p":1053.08,"asOf":"2026-12-28","cur":"USD","g":53.4,"m":240125},"V":{"y":0.62,"r":30.05,"d":2.79,"c":4,"p":447.08,"asOf":"2026-12-28","cur":"USD","g":6.8,"m":43917},"MA":{"y":0.51,"r":21.89,"d":3.48,"c":4,"p":682.01,"asOf":"2026-12-28","cur":"USD","g":6.6,"m":36125},"HD":{"y":2.81,"r":-1.4,"d":9.32,"c":4,"p":331.55,"asOf":"2026-12-28","cur":"USD","g":-0.8,"m":199042},"MCD":{"y":2.61,"r":-2.56,"d":7.51,"c":4,"p":287.81,"asOf":"2026-12-28","cur":"USD","g":0.9,"m":184875},"SBUX":{"y":2.31,"r":31.59,"d":2.49,"c":4,"p":107.89,"asOf":"2026-12-28","cur":"USD","g":-0.3,"m":163625},"WMT":{"y":0.8,"r":11.18,"d":0.992,"c":4,"p":124.33,"asOf":"2026-12-28","cur":"USD","g":1.2,"m":56667},"JPM":{"y":1.97,"r":-2.48,"d":6.15,"c":4,"p":311.42,"asOf":"2026-12-28","cur":"USD","g":4.2,"m":139542},"BAC":{"y":2.54,"r":-13.65,"d":1.2,"c":4,"p":47.23,"asOf":"2026-12-28","cur":"USD","g":2.2,"m":179917},"IBM":{"y":2.4,"r":-0.68,"d":6.75,"c":4,"p":281.79,"asOf":"2026-12-28","cur":"USD","g":-4.0,"m":170000},"TXN":{"y":1.96,"r":69.91,"d":5.78,"c":4,"p":295.19,"asOf":"2026-12-28","cur":"USD","g":4.3,"m":138833},"QCOM":{"y":2.22,"r":-2.93,"d":3.65,"c":4,"p":164.41,"asOf":"2026-12-28","cur":"USD","g":-0.2,"m":157250},"CSCO":{"y":1.26,"r":76.13,"d":1.67,"c":4,"p":132.2,"asOf":"2026-12-28","cur":"USD","g":-2.5,"m":89250},"MRK":{"y":2.48,"r":33.37,"d":3.43,"c":4,"p":138.22,"asOf":"2026-12-28","cur":"USD","g":-0.6,"m":175667},"LLY":{"y":0.51,"r":25.36,"d":6.92,"c":4,"p":1346.24,"asOf":"2026-12-28","cur":"USD","g":6.7,"m":36125},"UNH":{"y":2.58,"r":8.37,"d":9.17,"c":4,"p":355.21,"asOf":"2026-12-28","cur":"USD","g":2.8,"m":182750},"NEE":{"y":2.96,"r":7.02,"d":2.492,"c":4,"p":84.14,"asOf":"2026-12-28","cur":"USD","g":2.9,"m":209667},"LOW":{"y":2.23,"r":-9.04,"d":4.9,"c":4,"p":219.73,"asOf":"2026-12-28","cur":"USD","g":5.8,"m":157958},"TGT":{"y":2.84,"r":66.96,"d":4.6,"c":4,"p":162.17,"asOf":"2026-12-28","cur":"USD","g":-1.9,"m":201167},"CAT":{"y":1.07,"r":-1.19,"d":6.28,"c":4,"p":586.31,"asOf":"2026-12-28","cur":"USD","g":1.6,"m":75792},"HON":{"y":1.66,"r":16.25,"d":3.8961,"c":4,"p":234.9,"asOf":"2026-12-28","cur":"USD","g":-4.8,"m":117583},"005930.KS":{"y":3.31,"r":41.93,"d":5913.0,"c":4,"p":178700.0,"asOf":"2026-12-28","cur":"KRW","g":26.8,"m":233355},"005935.KS":{"y":3.86,"r":66.64,"d":5914.0,"c":4,"p":153100.0,"asOf":"2026-12-28","cur":"KRW","g":26.8,"m":272130},"105560.KS":{"y":3.53,"r":20.08,"d":5070.0,"c":4,"p":143500.0,"asOf":"2026-12-28","cur":"KRW","g":-0.3,"m":248865},"055550.KS":{"y":3.6,"r":16.02,"d":3100.0,"c":4,"p":86100.0,"asOf":"2026-12-28","cur":"KRW","g":-2.2,"m":253800},"086790.KS":{"y":4.28,"r":25.7,"d":4831.0,"c":4,"p":113000.0,"asOf":"2026-12-28","cur":"KRW","g":-3.4,"m":301740},"316140.KS":{"y":4.7,"r":12.05,"d":1420.0,"c":4,"p":30200.0,"asOf":"2026-12-28","cur":"KRW","g":-5.5,"m":331350},"024110.KS":{"y":6.76,"r":-5.2,"d":1258.0,"c":2,"p":18600.0,"asOf":"2026-12-28","cur":"KRW","g":-6.3,"m":476580},"017670.KS":{"y":3.36,"r":43.02,"d":2490.0,"c":3,"p":74000.0,"asOf":"2026-12-28","cur":"KRW","g":-12.9,"m":236880},"030200.KS":{"y":5.06,"r":-3.34,"d":2400.0,"c":4,"p":47450.0,"asOf":"2026-12-28","cur":"KRW","g":-9.1,"m":356730},"032640.KS":{"y":4.52,"r":8.91,"d":680.0,"c":2,"p":15050.0,"asOf":"2026-12-28","cur":"KRW","g":-7.4,"m":318660},"005380.KS":{"y":3.22,"r":6.72,"d":10000.0,"c":4,"p":311000.0,"asOf":"2026-12-28","cur":"KRW","g":-1.9,"m":227010},"005387.KS":{"y":6.31,"r":-21.39,"d":10100.0,"c":4,"p":160000.0,"asOf":"2026-12-28","cur":"KRW","g":-2.0,"m":444855},"000270.KS":{"y":6.24,"r":-5.74,"d":6800.0,"c":1,"p":108900.0,"asOf":"2026-12-28","cur":"KRW","g":0.9,"m":439920},"005490.KS":{"y":3.07,"r":-4.54,"d":8500.0,"c":4,"p":277000.0,"asOf":"2026-12-28","cur":"KRW","g":-12.9,"m":216435},"033780.KS":{"y":4.14,"r":17.86,"d":6600.0,"c":2,"p":159400.0,"asOf":"2026-12-28","cur":"KRW","g":-7.6,"m":291870},"000660.KS":{"y":2.0,"r":71.13,"d":22625.0,"c":4,"p":1134000.0,"asOf":"2026-12-28","cur":"KRW","g":52.5,"m":141000},"035420.KS":{"y":1.7,"r":-36.75,"d":2630.0,"c":1,"p":154600.0,"asOf":"2026-12-28","cur":"KRW","g":13.0,"m":119850},"051910.KS":{"y":0.75,"r":-16.36,"d":2000.0,"c":1,"p":268000.0,"asOf":"2026-12-28","cur":"KRW","g":-38.1,"m":52875},"015760.KS":{"y":5.65,"r":-41.29,"d":1542.0,"c":1,"p":27300.0,"asOf":"2026-12-28","cur":"KRW","g":null,"m":398325},"086280.KS":{"y":2.6,"r":26.72,"d":5800.0,"c":1,"p":223500.0,"asOf":"2026-12-28","cur":"KRW","g":4.1,"m":183300},"WFC":{"y":2.39,"r":-14.5,"d":1.9,"c":4,"p":79.61,"asOf":"2026-12-28","cur":"USD","g":6.4,"m":169292},"C":{"y":2.27,"r":-3.65,"d":2.54,"c":4,"p":112.05,"asOf":"2026-12-28","cur":"USD","g":-0.1,"m":160792},"GS":{"y":2.32,"r":-8.76,"d":19.0,"c":4,"p":817.37,"asOf":"2026-12-28","cur":"USD","g":11.0,"m":164333},"MS":{"y":2.56,"r":-5.58,"d":4.3,"c":4,"p":167.95,"asOf":"2026-12-28","cur":"USD","g":8.0,"m":181333},"BLK":{"y":2.01,"r":7.48,"d":22.92,"c":4,"p":1141.53,"asOf":"2026-12-28","cur":"USD","g":3.4,"m":142375},"TROW":{"y":5.48,"r":-4.35,"d":5.2,"c":4,"p":94.89,"asOf":"2026-12-28","cur":"USD","g":-3.0,"m":388167},"BEN":{"y":4.2,"r":36.8,"d":1.32,"c":4,"p":31.45,"asOf":"2026-12-28","cur":"USD","g":-2.0,"m":297500},"PRU":{"y":5.0,"r":3.39,"d":5.6,"c":4,"p":111.96,"asOf":"2026-12-28","cur":"USD","g":3.2,"m":354167},"MET":{"y":2.53,"r":18.63,"d":2.347,"c":4,"p":92.76,"asOf":"2026-12-28","cur":"USD","g":-1.1,"m":179208},"AFL":{"y":2.09,"r":8.2,"d":2.44,"c":4,"p":116.89,"asOf":"2026-12-28","cur":"USD","g":4.0,"m":148042},"CB":{"y":1.11,"r":18.73,"d":4.03,"c":4,"p":363.79,"asOf":"2026-12-28","cur":"USD","g":-0.5,"m":78625},"PGR":{"y":6.01,"r":9.11,"d":13.9,"c":4,"p":231.1,"asOf":"2026-12-28","cur":"USD","g":95.0,"m":425708},"SO":{"y":3.2,"r":11.89,"d":3.02,"c":4,"p":94.43,"asOf":"2026-12-28","cur":"USD","g":-2.3,"m":226667},"DUK":{"y":3.33,"r":13.77,"d":4.3,"c":4,"p":129.1,"asOf":"2026-12-28","cur":"USD","g":-3.0,"m":235875},"D":{"y":3.98,"r":18.06,"d":2.672,"c":4,"p":67.18,"asOf":"2026-12-28","cur":"USD","g":-4.5,"m":281917},"ED":{"y":3.02,"r":21.6,"d":3.552,"c":4,"p":117.78,"asOf":"2026-12-28","cur":"USD","g":-2.3,"m":213917},"AEP":{"y":3.01,"r":12.95,"d":3.82,"c":4,"p":126.9,"asOf":"2026-12-28","cur":"USD","g":-0.9,"m":213208},"EXC":{"y":3.8,"r":4.28,"d":1.68,"c":4,"p":44.16,"asOf":"2026-12-28","cur":"USD","g":-0.4,"m":269167},"XEL":{"y":2.95,"r":9.11,"d":2.349,"c":4,"p":79.64,"asOf":"2026-12-28","cur":"USD","g":-1.1,"m":208958},"KMB":{"y":4.98,"r":6.63,"d":5.12,"c":4,"p":102.89,"asOf":"2026-12-28","cur":"USD","g":2.1,"m":352750},"CL":{"y":2.2,"r":26.16,"d":2.11,"c":4,"p":95.72,"asOf":"2026-12-28","cur":"USD","g":-2.0,"m":155833},"GIS":{"y":7.78,"r":-26.68,"d":2.44,"c":4,"p":31.36,"asOf":"2026-12-28","cur":"USD","g":3.1,"m":551083},"KHC":{"y":6.5,"r":7.82,"d":1.6,"c":4,"p":24.61,"asOf":"2026-12-28","cur":"USD","g":-4.5,"m":460417},"HRL":{"y":6.19,"r":-14.57,"d":1.172,"c":4,"p":18.93,"asOf":"2026-12-28","cur":"USD","g":-2.3,"m":438458},"MDLZ":{"y":3.14,"r":23.02,"d":2.02,"c":4,"p":64.32,"asOf":"2026-12-28","cur":"USD","g":2.1,"m":222417},"SYY":{"y":2.74,"r":11.72,"d":2.18,"c":4,"p":79.43,"asOf":"2026-12-28","cur":"USD","g":-2.0,"m":194083},"ADM":{"y":3.32,"r":9.26,"d":2.08,"c":4,"p":62.74,"asOf":"2026-12-28","cur":"USD","g":5.5,"m":235167},"EMR":{"y":1.37,"r":23.13,"d":2.26,"c":4,"p":164.77,"asOf":"2026-12-28","cur":"USD","g":1.9,"m":97042},"ITW":{"y":2.32,"r":15.39,"d":6.55,"c":4,"p":282.54,"asOf":"2026-12-28","cur":"USD","g":0.8,"m":164333},"MMM":{"y":1.65,"r":19.15,"d":3.12,"c":4,"p":189.33,"asOf":"2026-12-28","cur":"USD","g":-13.3,"m":116875},"ADP":{"y":2.19,"r":29.86,"d":7.0,"c":4,"p":319.25,"asOf":"2026-12-28","cur":"USD","g":4.7,"m":155125},"GD":{"y":1.65,"r":12.84,"d":6.27,"c":4,"p":380.61,"asOf":"2026-12-28","cur":"USD","g":4.8,"m":116875},"LMT":{"y":2.24,"r":28.49,"d":13.95,"c":4,"p":623.61,"asOf":"2026-12-28","cur":"USD","g":-0.7,"m":158667},"RTX":{"y":1.37,"r":13.93,"d":2.87,"c":4,"p":210.25,"asOf":"2026-12-28","cur":"USD","g":1.2,"m":97042},"DE":{"y":1.01,"r":38.03,"d":6.48,"c":4,"p":639.28,"asOf":"2026-12-28","cur":"USD","g":3.1,"m":71542},"UPS":{"y":5.69,"r":21.42,"d":6.56,"c":4,"p":115.39,"asOf":"2026-12-28","cur":"USD","g":-3.2,"m":403042},"WM":{"y":1.56,"r":13.12,"d":3.78,"c":4,"p":242.98,"asOf":"2026-12-28","cur":"USD","g":2.9,"m":110500},"AMGN":{"y":2.12,"r":48.74,"d":10.08,"c":4,"p":474.83,"asOf":"2026-12-28","cur":"USD","g":0.4,"m":150167},"GILD":{"y":1.98,"r":39.35,"d":3.28,"c":4,"p":165.6,"asOf":"2026-12-28","cur":"USD","g":-2.3,"m":140250},"BMY":{"y":4.43,"r":9.93,"d":2.52,"c":4,"p":56.93,"asOf":"2026-12-28","cur":"USD","g":-1.6,"m":313792},"CVS":{"y":3.33,"r":2.89,"d":2.66,"c":4,"p":79.99,"asOf":"2026-12-28","cur":"USD","g":-1.1,"m":235875},"CI":{"y":2.35,"r":-2.72,"d":6.24,"c":4,"p":265.45,"asOf":"2026-12-28","cur":"USD","g":1.9,"m":166458},"MDT":{"y":3.07,"r":0.68,"d":2.87,"c":4,"p":93.56,"asOf":"2026-12-28","cur":"USD","g":-3.2,"m":217458},"EPR":{"y":6.05,"r":26.95,"d":3.675,"c":12,"p":60.76,"asOf":"2026-12-28","cur":"USD","g":1.0,"m":428542},"PSA":{"y":3.69,"r":30.99,"d":12.0,"c":4,"p":325.63,"asOf":"2026-12-28","cur":"USD","g":-13.6,"m":261375},"DLR":{"y":2.78,"r":16.52,"d":4.88,"c":4,"p":175.67,"asOf":"2026-12-28","cur":"USD","g":-4.5,"m":196917},"AMT":{"y":3.46,"r":20.48,"d":7.07,"c":4,"p":204.34,"asOf":"2026-12-28","cur":"USD","g":4.1,"m":245083},"CCI":{"y":4.63,"r":8.94,"d":4.252,"c":4,"p":91.83,"asOf":"2026-12-28","cur":"USD","g":-11.3,"m":327958},"ESS":{"y":3.67,"r":13.02,"d":10.34,"c":4,"p":282.03,"asOf":"2026-12-28","cur":"USD","g":-1.0,"m":259958},"LAND":{"y":9.0,"r":-26.69,"d":0.564,"c":12,"p":6.27,"asOf":"2026-12-28","cur":"USD","g":-1.0,"m":637500},"CSWC":{"y":10.78,"r":18.64,"d":2.556,"c":12,"p":23.71,"asOf":"2026-12-28","cur":"USD","g":-1.6,"m":763583},"TSLX":{"y":10.58,"r":-16.0,"d":1.74,"c":6,"p":16.44,"asOf":"2026-12-28","cur":"USD","g":-1.1,"m":749417},"GAIN":{"y":6.91,"r":6.31,"d":0.96,"c":12,"p":13.89,"asOf":"2026-12-28","cur":"USD","g":-6.7,"m":489458},"EPD":{"y":5.81,"r":26.23,"d":2.22,"c":4,"p":38.24,"asOf":"2026-12-28","cur":"USD","g":3.4,"m":411542},"ET":{"y":6.93,"r":26.62,"d":1.356,"c":4,"p":19.58,"asOf":"2026-12-28","cur":"USD","g":3.0,"m":490875},"MPLX":{"y":7.49,"r":19.12,"d":4.442,"c":4,"p":59.33,"asOf":"2026-12-28","cur":"USD","g":4.0,"m":530542},"IWMI":{"y":14.24,"r":8.4,"d":6.641,"c":11,"p":46.62,"asOf":"2026-12-28","cur":"USD","g":null,"m":1008667},"SPYT":{"y":21.82,"r":8.57,"d":3.454,"c":12,"p":15.83,"asOf":"2026-12-28","cur":"USD","g":null,"m":1545583},"QQQT":{"y":22.18,"r":9.32,"d":3.518,"c":12,"p":15.8587,"asOf":"2026-12-28","cur":"USD","g":null,"m":1571083},"YMAG":{"y":47.4,"r":0.11,"d":4.593,"c":52,"p":9.69,"asOf":"2026-12-28","cur":"USD","g":null,"m":3357500},"000810.KS":{"y":3.23,"r":26.36,"d":19500.0,"c":1,"p":603000.0,"asOf":"2026-12-28","cur":"KRW","g":-5.4,"m":227715},"005830.KS":{"y":4.26,"r":45.18,"d":7600.0,"c":1,"p":178300.0,"asOf":"2026-12-28","cur":"KRW","g":-1.3,"m":300330},"032830.KS":{"y":1.93,"r":75.62,"d":5300.0,"c":1,"p":274500.0,"asOf":"2026-12-28","cur":"KRW","g":-2.5,"m":136065},"138930.KS":{"y":6.04,"r":-8.9,"d":825.0,"c":4,"p":13660.0,"asOf":"2026-12-28","cur":"KRW","g":-7.0,"m":425820},"175330.KS":{"y":6.75,"r":-0.4,"d":1602.0,"c":4,"p":23750.0,"asOf":"2026-12-28","cur":"KRW","g":2.2,"m":475875},"139130.KS":{"y":4.36,"r":8.7,"d":700.0,"c":1,"p":16070.0,"asOf":"2026-12-28","cur":"KRW","g":-11.4,"m":307380},"071050.KS":{"y":5.93,"r":-8.26,"d":8690.0,"c":1,"p":146500.0,"asOf":"2026-12-28","cur":"KRW","g":0.6,"m":418065},"005940.KS":{"y":5.21,"r":21.76,"d":1300.0,"c":1,"p":24950.0,"asOf":"2026-12-28","cur":"KRW","g":-5.8,"m":367305},"016360.KS":{"y":5.0,"r":5.4,"d":4000.0,"c":1,"p":80000.0,"asOf":"2026-12-28","cur":"KRW","g":-6.2,"m":352500},"006800.KS":{"y":1.19,"r":3.63,"d":300.0,"c":1,"p":25250.0,"asOf":"2026-12-28","cur":"KRW","g":-9.6,"m":83895},"039490.KS":{"y":4.61,"r":-10.81,"d":11500.0,"c":1,"p":249500.0,"asOf":"2026-12-28","cur":"KRW","g":12.1,"m":325005},"003540.KS":{"y":5.22,"r":-12.33,"d":1200.0,"c":1,"p":23000.0,"asOf":"2026-12-28","cur":"KRW","g":-14.3,"m":368010},"003490.KS":{"y":2.55,"r":36.71,"d":750.0,"c":1,"p":29450.0,"asOf":"2026-12-28","cur":"KRW","g":-15.9,"m":179775},"036460.KS":{"y":3.11,"r":-3.26,"d":1154.0,"c":1,"p":37150.0,"asOf":"2026-12-28","cur":"KRW","g":-15.8,"m":219255},"071320.KS":{"y":8.98,"r":-22.17,"d":6157.0,"c":1,"p":68600.0,"asOf":"2026-12-28","cur":"KRW","g":50.5,"m":633090},"010950.KS":{"y":1.17,"r":20.98,"d":1130.0,"c":2,"p":96300.0,"asOf":"2026-12-28","cur":"KRW","g":-32.9,"m":82485},"012330.KS":{"y":1.44,"r":23.89,"d":6500.0,"c":2,"p":450500.0,"asOf":"2026-12-28","cur":"KRW","g":-1.5,"m":101520},"017800.KS":{"y":21.85,"r":-8.31,"d":15010.0,"c":4,"p":68700.0,"asOf":"2026-12-28","cur":"KRW","g":63.1,"m":1540425},"004020.KS":{"y":1.58,"r":4.76,"d":500.0,"c":1,"p":31600.0,"asOf":"2026-12-28","cur":"KRW","g":-24.2,"m":111390},"000100.KS":{"y":0.81,"r":-33.6,"d":600.0,"c":1,"p":74500.0,"asOf":"2026-12-28","cur":"KRW","g":-4.2,"m":57105},"021240.KS":{"y":4.27,"r":16.73,"d":4057.0,"c":4,"p":95000.0,"asOf":"2026-12-28","cur":"KRW","g":9.7,"m":301035},"097950.KS":{"y":3.24,"r":-7.89,"d":6000.0,"c":4,"p":185000.0,"asOf":"2026-12-28","cur":"KRW","g":-10.6,"m":228420},"004370.KS":{"y":1.66,"r":-14.15,"d":6000.0,"c":1,"p":362000.0,"asOf":"2026-12-28","cur":"KRW","g":-7.8,"m":117030},"005300.KS":{"y":3.28,"r":-20.31,"d":3400.0,"c":1,"p":103700.0,"asOf":"2026-12-28","cur":"KRW","g":-11.6,"m":231240},"000880.KS":{"y":1.57,"r":-12.79,"d":1454.3468,"c":1,"p":92700.0,"asOf":"2026-12-28","cur":"KRW","g":-6.0,"m":110685},"034730.KS":{"y":1.57,"r":101.09,"d":8000.0,"c":2,"p":509000.0,"asOf":"2026-12-28","cur":"KRW","g":-7.0,"m":110685},"003550.KS":{"y":2.91,"r":35.67,"d":3100.0,"c":2,"p":106400.0,"asOf":"2026-12-28","cur":"KRW","g":-11.8,"m":205155},"028260.KS":{"y":0.89,"r":28.37,"d":2800.0,"c":1,"p":314500.0,"asOf":"2026-12-28","cur":"KRW","g":-15.5,"m":62745},"001040.KS":{"y":2.68,"r":-27.79,"d":3300.0,"c":1,"p":123100.0,"asOf":"2026-12-28","cur":"KRW","g":-7.2,"m":188940},"018260.KS":{"y":1.05,"r":73.33,"d":3190.0,"c":1,"p":303500.0,"asOf":"2026-12-28","cur":"KRW","g":-10.6,"m":74025},"000150.KS":{"y":1.07,"r":-13.3,"d":7000.0,"c":4,"p":657000.0,"asOf":"2026-12-28","cur":"KRW","g":11.8,"m":75435},"241560.KS":{"y":3.52,"r":-12.57,"d":1700.0,"c":4,"p":48300.0,"asOf":"2026-12-28","cur":"KRW","g":-7.8,"m":248160},"009150.KS":{"y":0.26,"r":239.63,"d":2350.0,"c":1,"p":917000.0,"asOf":"2026-12-28","cur":"KRW","g":-11.0,"m":18330},"035720.KS":{"y":0.24,"r":-50.41,"d":75.0,"c":1,"p":30750.0,"asOf":"2026-12-28","cur":"KRW","g":-7.9,"m":16920},"011200.KS":{"y":2.96,"r":20.68,"d":700.0,"c":1,"p":23650.0,"asOf":"2026-12-28","cur":"KRW","g":-17.2,"m":208680},"330590.KS":{"y":7.59,"r":-8.32,"d":262.0,"c":2,"p":3450.0,"asOf":"2026-12-28","cur":"KRW","g":-10.5,"m":535095},"395400.KS":{"y":5.13,"r":-5.99,"d":274.0,"c":4,"p":5340.0,"asOf":"2026-12-28","cur":"KRW","g":-3.7,"m":361665},"357120.KS":{"y":5.49,"r":-30.01,"d":163.0,"c":1,"p":2970.0,"asOf":"2026-12-28","cur":"KRW","g":-23.3,"m":387045},"365550.KS":{"y":5.26,"r":-36.42,"d":139.0,"c":1,"p":2645.0,"asOf":"2026-12-28","cur":"KRW","g":-20.6,"m":370830},"293940.KS":{"y":6.41,"r":8.85,"d":366.0,"c":2,"p":5710.0,"asOf":"2026-12-28","cur":"KRW","g":-8.5,"m":451905},"348950.KS":{"y":9.73,"r":-58.45,"d":115.0,"c":1,"p":1182.0,"asOf":"2026-12-27","cur":"KRW","g":-27.2,"m":685965},"404990.KS":{"y":7.05,"r":7.98,"d":267.0,"c":2,"p":3785.0,"asOf":"2026-12-28","cur":"KRW","g":-8.0,"m":497025},"350520.KS":{"y":9.54,"r":-13.81,"d":300.0,"c":2,"p":3145.0,"asOf":"2026-12-28","cur":"KRW","g":-5.2,"m":672570},"094800.KS":{"y":5.84,"r":44.75,"d":412.0,"c":2,"p":7050.0,"asOf":"2026-12-27","cur":"KRW","g":-5.4,"m":411720}}};
   /* RANKING_DATA_END */
 
-  var state = { q: "", filters: [], sort: "popular", asset: "all", market: "all" };
+  /* v44-54: 필터 바텀시트용 배당수익률 구간(yPreset·yMin·yMax)·배당성장률(growth) 추가 */
+  var state = { q: "", filters: [], sort: "popular", asset: "all", market: "all", yPreset: "all", yMin: null, yMax: null, growth: "all" };
   var META = {};   // sym -> { sym, ticker, name, nameEn, market("us"|"kr"), category, isaEligible, stableGrowth, ultrashort, aliases, popularity, freq }
   var DATA = {};   // sym -> { y, r, d, c, p, asOf, cur, g, m }
   var SYMS = [];
@@ -781,10 +921,22 @@
   var liveText = document.getElementById("liveText");
   var searchEl = document.getElementById("etfSearch");
   var searchClearEl = document.getElementById("etfSearchClear");
-  var chipsEl = document.getElementById("filterChips");
-  var assetSegEl = document.getElementById("assetSeg");
-  var marketSegEl = document.getElementById("marketSeg");
   var sortEl = document.getElementById("etfSort");
+  /* v44-54: 필터 바텀시트 요소 */
+  var openFilterBtn = document.getElementById("openFilterBtn");
+  var filterCountEl = document.getElementById("filterCount");
+  var filterSheetEl = document.getElementById("filterSheet");
+  var filterScrimEl = document.getElementById("filterScrim");
+  var filterBodyEl = document.getElementById("filterBody");
+  var filterAppliedEl = document.getElementById("filterApplied");
+  var filterResetBtn = document.getElementById("filterResetBtn");
+  var filterBackBtn = document.getElementById("filterBackBtn");
+  var filterApplyBtn = document.getElementById("filterApplyBtn");
+  var filterApplyCountEl = document.getElementById("filterApplyCount");
+  var yieldCustomEl = document.getElementById("yieldCustom");
+  var yieldCustomHintEl = document.getElementById("yieldCustomHint");
+  var fYMinInput = document.getElementById("fYMinInput");
+  var fYMaxInput = document.getElementById("fYMaxInput");
   var trayEl = document.getElementById("compareTray");
   var toastEl = document.getElementById("toast");
 
@@ -975,31 +1127,52 @@
     // 초성 + 숫자/영문이 섞인 검색(예: "타미당2")은 따로 처리하지 않음
     return false;
   }
-  function passes(it) {
+  /* v44-54: st(기본 state)를 받아 필터 조건 통과 여부 판정 — 시트 드래프트 개수 계산에도 재사용 */
+  function passes(it, st) {
+    st = st || state;
     var d = DATA[it.sym];
     if (!d) return false;
-    if (state.asset !== "all" && it.assetType !== state.asset) return false;
-    if (state.market !== "all" && it.market !== state.market) return false;
-    if (!matchesQuery(it, d, state.q)) return false;
-    for (var i = 0; i < state.filters.length; i++) {
-      var fn = FILTER_FN[state.filters[i]];
+    if (st.asset !== "all" && it.assetType !== st.asset) return false;
+    if (st.market !== "all" && it.market !== st.market) return false;
+    if (st.growth && st.growth !== "all") {
+      if (d.g === null || d.g === undefined || !isFinite(Number(d.g))) return false;
+      var gv = Number(d.g);
+      if (st.growth === "plus" && !(gv > 0)) return false;
+      if (st.growth === "g5" && !(gv >= 5)) return false;
+      if (st.growth === "g10" && !(gv >= 10)) return false;
+    }
+    if (st.yPreset && st.yPreset !== "all") {
+      var yv = Number(d.y) || 0;
+      if (st.yPreset === "lt3") { if (!(yv < 3)) return false; }
+      else if (st.yPreset === "y3_6") { if (!(yv >= 3 && yv < 6)) return false; }
+      else if (st.yPreset === "y6_10") { if (!(yv >= 6 && yv < 10)) return false; }
+      else if (st.yPreset === "y10p") { if (!(yv >= 10)) return false; }
+      else if (st.yPreset === "direct") {
+        if (st.yMin != null && isFinite(Number(st.yMin)) && !(yv >= Number(st.yMin))) return false;
+        if (st.yMax != null && isFinite(Number(st.yMax)) && !(yv <= Number(st.yMax))) return false;
+      }
+    }
+    if (!matchesQuery(it, d, st.q)) return false;
+    for (var i = 0; i < st.filters.length; i++) {
+      var fn = FILTER_FN[st.filters[i]];
       if (fn && !fn(it, d)) return false;
     }
     return true;
   }
-  function visibleList() {
+  function visibleList(st) {
+    st = st || state;
     var arr = [];
     for (var i = 0; i < SYMS.length; i++) {
       var it = META[SYMS[i]];
-      if (it && passes(it)) arr.push(it);
+      if (it && passes(it, st)) arr.push(it);
     }
     arr.sort(function (a, b) {
       var da = DATA[a.sym], db = DATA[b.sym];
-      if (state.sort === "monthly") {
+      if (st.sort === "monthly") {
         if (db.m !== da.m) return db.m - da.m;
-      } else if (state.sort === "popular") {
+      } else if (st.sort === "popular") {
         if (a.popularity !== b.popularity) return a.popularity - b.popularity;
-      } else if (state.sort === "name") {
+      } else if (st.sort === "name") {
         try { var c = a.name.localeCompare(b.name, "ko"); if (c) return c; } catch (e) {}
       } else {
         if (db.y !== da.y) return db.y - da.y;
@@ -1008,6 +1181,14 @@
       return a.popularity - b.popularity;
     });
     return arr;
+  }
+  function countMatching(st) {
+    var n = 0;
+    for (var i = 0; i < SYMS.length; i++) {
+      var it = META[SYMS[i]];
+      if (it && passes(it, st)) n++;
+    }
+    return n;
   }
 
   /* ---------- 행 렌더 ---------- */
@@ -1088,7 +1269,7 @@
     var cnt = document.getElementById("listCount");
     var left = document.getElementById("listHeadLeft");
     var total = SYMS.length;
-    var narrowed = !!(state.filters.length || state.q || state.asset !== "all" || state.market !== "all");
+    var narrowed = !!(state.filters.length || state.q || state.asset !== "all" || state.market !== "all" || state.yPreset !== "all" || (state.growth && state.growth !== "all"));
     if (left) {
       if (narrowed) {
         left.innerHTML = '조건에 맞는 <strong class="num" id="listCount">' + list.length + '</strong>종 <span class="lh-muted">/ 전체 ' + total + '종</span>';
@@ -1107,37 +1288,204 @@
     updateLiveBar();
   }
 
-  /* ---------- 칩 · 정렬 상태 ---------- */
-  function syncSegs() {
-    if (assetSegEl) {
-      var ab = assetSegEl.querySelectorAll(".fseg");
-      for (var i = 0; i < ab.length; i++) {
-        var aon = ab[i].getAttribute("data-asset") === state.asset;
-        ab[i].classList.toggle("on", aon);
-        ab[i].setAttribute("aria-pressed", aon ? "true" : "false");
+  /* ---------- v44-54: 필터 바텀시트 · 적용 개수 ---------- */
+  var TYPE_FILTERS = ["covered", "reit", "ultrashort", "stable"];
+  var filterOpen = false;
+  var filterDraft = null;
+  var FSHEET_LAYER_ID = "rankFilterSheet:1";
+
+  /* 공용 뒤로가기 스택(v44-53 RLBackStack)이 있으면 그대로 사용하고, 없을 때만 로컬 popstate 처리 */
+  var rankBack = (function () {
+    var localOpen = false, localOnBack = null, localSuppressAfter = null;
+    window.addEventListener("popstate", function () {
+      if (window.RLBackStack && window.RLBackStack.push) return;
+      if (localSuppressAfter) { var f = localSuppressAfter; localSuppressAfter = null; if (f) f(); return; }
+      if (!localOpen) return;
+      localOpen = false;
+      var cb = localOnBack; localOnBack = null;
+      if (cb) cb();
+    });
+    return {
+      push: function (id, onBack) {
+        if (window.RLBackStack && window.RLBackStack.push) { localOpen = false; return window.RLBackStack.push(id, onBack); }
+        if (localOpen) { localOnBack = onBack; return false; }
+        try { history.pushState({ rankFilter: id }, ""); } catch (e) { return false; }
+        localOpen = true; localOnBack = onBack;
+        return true;
+      },
+      close: function (id, after) {
+        if (window.RLBackStack && window.RLBackStack.close) return window.RLBackStack.close(id, after);
+        if (!localOpen) { if (typeof after === "function") after(); return false; }
+        localOpen = false; localOnBack = null;
+        localSuppressAfter = (typeof after === "function") ? after : null;
+        try { history.back(); } catch (e) { localSuppressAfter = null; if (typeof after === "function") after(); }
+        return true;
       }
+    };
+  })();
+
+  /* 적용된 필터 '항목' 개수 (토스식 '필터 N개 적용' — 유형 다중 선택은 1개로 셈) */
+  function appliedFilterCount(st) {
+    st = st || state;
+    var n = 0;
+    if (st.asset !== "all") n++;
+    if (st.market !== "all") n++;
+    if (st.yPreset && st.yPreset !== "all") n++;
+    if (st.filters.indexOf("monthly") !== -1) n++;
+    if (st.growth && st.growth !== "all") n++;
+    for (var i = 0; i < TYPE_FILTERS.length; i++) {
+      if (st.filters.indexOf(TYPE_FILTERS[i]) !== -1) { n++; break; }
     }
-    if (marketSegEl) {
-      var mb = marketSegEl.querySelectorAll(".fseg");
-      for (var j = 0; j < mb.length; j++) {
-        var mon = mb[j].getAttribute("data-market") === state.market;
-        mb[j].classList.toggle("on", mon);
-        mb[j].setAttribute("aria-pressed", mon ? "true" : "false");
-      }
-    }
+    if (st.filters.indexOf("isa") !== -1) n++;
+    return n;
   }
+
+  function syncFilterBtn() {
+    if (!openFilterBtn) return;
+    var n = appliedFilterCount(state);
+    openFilterBtn.classList.toggle("on", n > 0);
+    if (filterCountEl) {
+      filterCountEl.hidden = n === 0;
+      if (n > 0) filterCountEl.textContent = String(n);
+    }
+    openFilterBtn.setAttribute("aria-label", n > 0 ? "필터 " + n + "개 적용됨" : "필터");
+  }
+
+  /* ---------- 칩 · 정렬 상태 ---------- */
   function syncChips() {
-    if (chipsEl) {
-      var btns = chipsEl.querySelectorAll(".fchip");
-      for (var i = 0; i < btns.length; i++) {
-        var f = btns[i].getAttribute("data-filter");
-        var on = (f === "all") ? state.filters.length === 0 : state.filters.indexOf(f) !== -1;
-        btns[i].classList.toggle("on", on);
-        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    if (sortEl) sortEl.value = state.sort;
+    syncFilterBtn();
+  }
+
+  function defaultDraft() {
+    return { asset: "all", market: "all", yPreset: "all", yMin: null, yMax: null, growth: "all", filters: [] };
+  }
+  function draftFromState() {
+    return { asset: state.asset, market: state.market, yPreset: state.yPreset, yMin: state.yMin, yMax: state.yMax, growth: state.growth, filters: state.filters.slice() };
+  }
+
+  /* 드래프트 기준으로 시트 안 버튼 on/off · 직접입력 표시 · 개수 갱신 */
+  function syncSheetUI() {
+    if (!filterDraft || !filterBodyEl) return;
+    var d = filterDraft;
+    var btns = filterBodyEl.querySelectorAll("button[data-fk]");
+    for (var i = 0; i < btns.length; i++) {
+      var b = btns[i];
+      var k = b.getAttribute("data-fk"), v = b.getAttribute("data-fv");
+      var on = false;
+      if (k === "asset") on = (d.asset === v);
+      else if (k === "market") on = (d.market === v);
+      else if (k === "yield") on = (d.yPreset === v);
+      else if (k === "growth") on = (d.growth === v);
+      else if (k === "freq") on = (v === "all") ? d.filters.indexOf("monthly") === -1 : d.filters.indexOf("monthly") !== -1;
+      else if (k === "acct") on = (v === "all") ? d.filters.indexOf("isa") === -1 : d.filters.indexOf("isa") !== -1;
+      else if (k === "type") {
+        if (v === "all") {
+          on = true;
+          for (var t = 0; t < TYPE_FILTERS.length; t++) if (d.filters.indexOf(TYPE_FILTERS[t]) !== -1) { on = false; break; }
+        } else {
+          on = d.filters.indexOf(v) !== -1;
+        }
+      }
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var direct = d.yPreset === "direct";
+    if (yieldCustomEl) yieldCustomEl.hidden = !direct;
+    if (yieldCustomHintEl) yieldCustomHintEl.hidden = !direct;
+    if (direct) {
+      if (fYMinInput && document.activeElement !== fYMinInput) fYMinInput.value = (d.yMin == null) ? "" : String(d.yMin);
+      if (fYMaxInput && document.activeElement !== fYMaxInput) fYMaxInput.value = (d.yMax == null) ? "" : String(d.yMax);
+    }
+    var n = appliedFilterCount(d);
+    if (filterAppliedEl) filterAppliedEl.textContent = "필터 " + n + "개 적용";
+    if (filterApplyCountEl) filterApplyCountEl.textContent = String(countMatching(d));
+  }
+
+  function hideFilterSheetUI() {
+    filterOpen = false;
+    if (filterScrimEl) filterScrimEl.hidden = true;
+    if (filterSheetEl) filterSheetEl.hidden = true;
+    document.documentElement.classList.remove("rf-open");
+  }
+  /* 뒤로가기(popstate) — 적용하지 않고 닫음(드래프트 폐기) */
+  function onFilterBackFromSheet() {
+    if (!filterOpen) return;
+    hideFilterSheetUI();
+    filterDraft = null;
+  }
+  /* ← 버튼 · 스크림 — 적용하지 않고 닫음 */
+  function closeFilterSheet() {
+    if (!filterOpen) return;
+    hideFilterSheetUI();
+    filterDraft = null;
+    rankBack.close(FSHEET_LAYER_ID, null);
+  }
+  function openFilterSheet() {
+    if (filterOpen || !filterSheetEl) return;
+    filterDraft = draftFromState();
+    filterOpen = true;
+    if (filterScrimEl) filterScrimEl.hidden = false;
+    filterSheetEl.hidden = false;
+    document.documentElement.classList.add("rf-open");
+    if (filterBodyEl) filterBodyEl.scrollTop = 0;
+    syncSheetUI();
+    /* 열 때 자동 focus() 금지 */
+    rankBack.push(FSHEET_LAYER_ID, function () { onFilterBackFromSheet(); });
+  }
+  function resetFilterSheet() {
+    if (!filterDraft) return;
+    filterDraft = defaultDraft();
+    if (fYMinInput) fYMinInput.value = "";
+    if (fYMaxInput) fYMaxInput.value = "";
+    syncSheetUI();
+  }
+  function applyFilterSheet() {
+    if (!filterOpen || !filterDraft) return;
+    state.asset = filterDraft.asset;
+    state.market = filterDraft.market;
+    state.yPreset = filterDraft.yPreset;
+    state.yMin = filterDraft.yMin;
+    state.yMax = filterDraft.yMax;
+    state.growth = filterDraft.growth;
+    state.filters = filterDraft.filters.slice();
+    hideFilterSheetUI();
+    filterDraft = null;
+    rankBack.close(FSHEET_LAYER_ID, null);
+    syncChips();
+    render();
+  }
+  function onFilterBodyClick(ev) {
+    if (!filterDraft) return;
+    var b = ev.target.closest ? ev.target.closest("button[data-fk]") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-fk"), v = b.getAttribute("data-fv");
+    if (k === "asset") filterDraft.asset = (v === "etf" || v === "stock") ? v : "all";
+    else if (k === "market") filterDraft.market = (v === "us" || v === "kr") ? v : "all";
+    else if (k === "yield") filterDraft.yPreset = (v === "lt3" || v === "y3_6" || v === "y6_10" || v === "y10p" || v === "direct") ? v : "all";
+    else if (k === "growth") filterDraft.growth = (v === "plus" || v === "g5" || v === "g10") ? v : "all";
+    else if (k === "freq") setDraftFlag("monthly", v === "monthly");
+    else if (k === "acct") setDraftFlag("isa", v === "isa");
+    else if (k === "type") {
+      if (v === "all") {
+        for (var t = 0; t < TYPE_FILTERS.length; t++) setDraftFlag(TYPE_FILTERS[t], false);
+      } else if (TYPE_FILTERS.indexOf(v) !== -1) {
+        setDraftFlag(v, filterDraft.filters.indexOf(v) === -1);
       }
     }
-    syncSegs();
-    if (sortEl) sortEl.value = state.sort;
+    syncSheetUI();
+  }
+  function setDraftFlag(flag, on) {
+    if (!filterDraft) return;
+    var i = filterDraft.filters.indexOf(flag);
+    if (on && i === -1) filterDraft.filters.push(flag);
+    if (!on && i !== -1) filterDraft.filters.splice(i, 1);
+  }
+  function parseYieldInput(v) {
+    if (v === "" || v == null) return null;
+    var n = parseFloat(v);
+    if (!isFinite(n)) return null;
+    return Math.max(0, Math.min(300, n));
   }
 
   /* ---------- 비교 바구니 ---------- */
@@ -1317,41 +1665,25 @@
         render();
       });
     }
-    if (assetSegEl) {
-      assetSegEl.addEventListener("click", function (ev) {
-        var b = ev.target.closest ? ev.target.closest(".fseg") : null;
-        if (!b) return;
-        var v = b.getAttribute("data-asset");
-        state.asset = (v === "etf" || v === "stock") ? v : "all";
-        syncChips();
-        render();
-      });
-    }
-    if (marketSegEl) {
-      marketSegEl.addEventListener("click", function (ev) {
-        var b = ev.target.closest ? ev.target.closest(".fseg") : null;
-        if (!b) return;
-        var v = b.getAttribute("data-market");
-        state.market = (v === "us" || v === "kr") ? v : "all";
-        syncChips();
-        render();
-      });
-    }
-    if (chipsEl) {
-      chipsEl.addEventListener("click", function (ev) {
-        var b = ev.target.closest ? ev.target.closest(".fchip") : null;
-        if (!b) return;
-        var f = b.getAttribute("data-filter");
-        if (f === "all") { state.filters = []; }
-        else {
-          var i = state.filters.indexOf(f);
-          if (i !== -1) state.filters.splice(i, 1);
-          else state.filters.push(f);
-        }
-        syncChips();
-        render();
-      });
-    }
+    /* v44-54: 필터 바텀시트 열기 · 초기화 · 적용 · 닫기 · 직접입력 */
+    if (openFilterBtn) openFilterBtn.addEventListener("click", openFilterSheet);
+    if (filterScrimEl) filterScrimEl.addEventListener("click", closeFilterSheet);
+    if (filterBackBtn) filterBackBtn.addEventListener("click", closeFilterSheet);
+    if (filterResetBtn) filterResetBtn.addEventListener("click", resetFilterSheet);
+    if (filterApplyBtn) filterApplyBtn.addEventListener("click", applyFilterSheet);
+    if (filterBodyEl) filterBodyEl.addEventListener("click", onFilterBodyClick);
+    if (fYMinInput) fYMinInput.addEventListener("input", function () {
+      if (!filterDraft) return;
+      filterDraft.yMin = parseYieldInput(fYMinInput.value);
+      if (filterAppliedEl) filterAppliedEl.textContent = "필터 " + appliedFilterCount(filterDraft) + "개 적용";
+      if (filterApplyCountEl) filterApplyCountEl.textContent = String(countMatching(filterDraft));
+    });
+    if (fYMaxInput) fYMaxInput.addEventListener("input", function () {
+      if (!filterDraft) return;
+      filterDraft.yMax = parseYieldInput(fYMaxInput.value);
+      if (filterAppliedEl) filterAppliedEl.textContent = "필터 " + appliedFilterCount(filterDraft) + "개 적용";
+      if (filterApplyCountEl) filterApplyCountEl.textContent = String(countMatching(filterDraft));
+    });
     if (sortEl) {
       sortEl.addEventListener("change", function () {
         state.sort = sortEl.value || "yield";
@@ -1445,6 +1777,10 @@
       if (patch.sort) state.sort = String(patch.sort);
       if (patch.asset !== undefined) state.asset = (patch.asset === "etf" || patch.asset === "stock") ? patch.asset : "all";
       if (patch.market !== undefined) state.market = (patch.market === "us" || patch.market === "kr") ? patch.market : "all";
+      if (patch.yPreset !== undefined) state.yPreset = ["lt3", "y3_6", "y6_10", "y10p", "direct"].indexOf(patch.yPreset) !== -1 ? patch.yPreset : "all";
+      if (patch.yMin !== undefined) state.yMin = (patch.yMin === null || patch.yMin === "") ? null : Number(patch.yMin);
+      if (patch.yMax !== undefined) state.yMax = (patch.yMax === null || patch.yMax === "") ? null : Number(patch.yMax);
+      if (patch.growth !== undefined) state.growth = ["plus", "g5", "g10"].indexOf(patch.growth) !== -1 ? patch.growth : "all";
       syncChips();
       render();
     },
@@ -1453,6 +1789,11 @@
     getVisible: function () { return visibleList().map(function (it) { return it.sym; }); },
     getDataset: function () { return { source: datasetSource, asOf: asOf, updatedAt: updatedAt, count: SYMS.length }; },
     refreshDataset: loadDataset,
+    getAppliedCount: function () { return appliedFilterCount(state); },
+    getSheetCount: function () { return filterDraft ? countMatching(filterDraft) : countMatching(state); },
+    isFilterOpen: function () { return filterOpen; },
+    openFilter: openFilterSheet,
+    closeFilter: closeFilterSheet,
     getBasket: function () { return basket.slice(); },
     toggleBasket: toggleBasket,
     addToPortfolio: addToPortfolio,
@@ -1461,8 +1802,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-53" defer></script>
-<script src="./nav-drawer.js?v=44-53" defer></script>
+<script src="./pwa-banner.js?v=44-54" defer></script>
+<script src="./nav-drawer.js?v=44-54" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
