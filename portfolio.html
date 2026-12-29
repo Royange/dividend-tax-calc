@@ -482,45 +482,6 @@
   }
   .ac-empty { padding: 10px; font-size: 12px; color: var(--muted); line-height: 1.5; }
 
-  /* ④ 기준·한계 */
-  .limit-note {
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--bg); padding: 12px;
-    font-size: 12.5px; color: var(--muted); line-height: 1.6; word-break: keep-all;
-  }
-  .limit-note p { margin: 0 0 8px; }
-  .limit-note p:last-child { margin-bottom: 0; }
-  .limit-note strong { color: var(--ink); }
-
-  .feedback-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%; min-height: 44px; margin-top: 12px; padding: 10px 14px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card); color: var(--accent-ink);
-    font-size: 14px; font-weight: 700; text-decoration: none;
-  }
-  .feedback-btn:active { transform: scale(0.98); background: var(--accent-soft); }
-
-  .site-footer { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
-  .footer-links {
-    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px;
-    margin: 0 auto 10px; padding: 0 20px; max-width: 560px; list-style: none; font-size: 12.5px; font-weight: 600;
-  }
-  .footer-links a { color: var(--muted); text-decoration: none; padding: 4px 2px; }
-  .footer-links a:active, .footer-links a:hover { color: var(--accent-ink); text-decoration: underline; }
-  .footer-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
-
-
-  /* 계산 방법 · 예시 · FAQ (정적 설명) */
-  .seo-guide h3 { margin: 14px 0 4px; font-size: 13px; font-weight: 800; color: var(--accent-ink); letter-spacing: -0.01em; }
-  .seo-guide h3:first-of-type { margin-top: 0; }
-  .seo-guide p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
-  .seo-guide p strong { color: var(--ink); }
-  .seo-guide .faq-q { margin: 10px 0 2px; font-weight: 700; color: var(--ink); }
-  .seo-guide .seo-links { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); }
-  .seo-guide a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
-  .seo-guide a:hover { text-decoration: underline; }
-
   /* ================= v30: 상단 요약 헤더 · 세그먼트 탭 · 배당 기록 ================= */
   .sumhead { padding: 13px 13px 12px; }
   .sum-hero { padding: 0 2px 10px; border-bottom: 1px solid var(--line); }
@@ -809,16 +770,6 @@
   }
   details.lg-form-wrap.lg-form-first[open] > summary.lg-form-head { border-radius: 14px; }
   details.lg-form-wrap.lg-form-first > summary.lg-form-head .type-pill { background: var(--soft); color: var(--muted); }
-  /* v41: FAQ 접기 */
-  details.faq-fold { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); padding: 0 12px; }
-  details.faq-fold > summary { cursor: pointer; list-style: none; padding: 11px 2px; font-size: 13px; font-weight: 800; color: var(--accent-ink); }
-  details.faq-fold > summary::-webkit-details-marker { display: none; }
-  details.faq-fold > summary::after { content: " ▾"; color: var(--muted); font-weight: 700; }
-  details.faq-fold[open] > summary::after { content: " ▴"; }
-  details.faq-fold[open] > summary { border-bottom: 1px dashed var(--line); margin-bottom: 6px; }
-  details.faq-fold > p { margin: 0 0 8px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
-  details.faq-fold > p.faq-q { margin: 10px 0 2px; font-weight: 700; color: var(--ink); }
-  .faq-fold-hint { font-size: 11px; font-weight: 600; color: var(--muted); }
   details.lg-form-wrap.lg-form-first > summary { display: flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
   details.lg-form-wrap.lg-form-first > summary .lg-form-title { flex: 1 1 auto; min-width: 0; }
   details.lg-form-wrap.lg-form-first > summary::after { flex: 0 0 auto; }
@@ -1086,9 +1037,6 @@
   body.pf-weight-mode .pf39-dvnote,
   body.pf-weight-mode .pf39-acts,
   body.pf-weight-mode .pf39-more,
-  body.pf-weight-mode .seo-guide,
-  body.pf-weight-mode .feedback-btn,
-  body.pf-weight-mode .site-footer,
   body.pf-weight-mode .wrap > details { display: none !important; }
   body.pf-weight-mode .pf39-wbar {
     margin: 4px 0 0; padding: 14px 15px 12px; border-radius: 20px;
@@ -1356,7 +1304,7 @@
   .pf39-info-list li { padding: 11px 13px; border-radius: 14px; background: var(--bg, #F4F6F5); font-size: 12.5px; font-weight: 500; color: var(--v-muted, #5C6963); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
   .pf39-info-list li b { color: var(--v-ink, #121916); font-weight: 800; }
   .pf39-info-go { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 14px; background: var(--v-accent-soft, #EBF2EE); color: var(--v-accent-ink, #163A2B); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; }
-  /* 하단 접힘 4종 — 묵직한 카드 → 얇은 텍스트 링크형 아코디언 1단 */
+  /* 하단 접힘 3종 — 묵직한 카드 → 얇은 텍스트 링크형 아코디언 1단 (v44-48) */
   .pf39-more { margin: 18px 0 0; border-top: 1px solid var(--v-line, #E1E7E4); border-bottom: 1px solid var(--v-line, #E1E7E4); }
   .pf39-more > details.pf39-fold, .pf39-more > details.aux { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
   .pf39-more > details + details { border-top: 1px solid var(--v-line, #E1E7E4); }
@@ -1417,7 +1365,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-47" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-48" />
 </head>
 <body>
 <div class="wrap">
@@ -1573,7 +1521,7 @@
       <button type="button" class="pf39-act pri" id="addAssetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>자산 추가</button>
     </div>
 
-    <!-- v44-43: 하단 접힘 4종 — 얇은 텍스트 링크형 아코디언 1단으로 다이어트 -->
+    <!-- v44-43: 하단 접힘 — 얇은 텍스트 링크형 아코디언 1단 (v44-48: 계산 기준·한계 제거 → 3종) -->
     <div class="pf39-more" id="pfMore">
     <!-- 접힌 상세 ① 예상 배당 · 한도 자세히 (기존 요약 카드 그대로 이동) -->
     <details class="pf39-fold" id="pfKpiFold">
@@ -1722,20 +1670,6 @@
     </div>
     </details>
 
-    <!-- 계산 기준 · 한계 (접이식) -->
-    <details class="aux" id="auxNotes">
-    <summary>계산 기준 · 한계</summary>
-    <div class="aux-body">
-    <div class="limit-note">
-    <p><strong>Yahoo Finance의 최근 1년 시세·배당 내역으로 계산한 참고용 금액입니다.</strong> 실제 배당 확정액·환율·세율과 차이가 있을 수 있고, 세무 신고용이 아닙니다.</p>
-    <p>· <strong>평가액</strong>: 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량(미국 종목은 원/달러 환율로 환산). 현재가 기준: <span id="pfBasisAsOf">최신</span> 종가 기준 (실시간 아님).</p>
-    <p>· <strong>연 배당</strong>: 최근 1년 실제 지급된 주당 배당 합계(TTM) × 수량. 미국(USD) 배당은 15%, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 세후 계산에 차감했어요.</p>
-    <p>· <strong>금융소득 2,000만 원 문턱</strong>: 일반계좌의 세전 연 배당(이자 포함) 기준이에요. ISA·연금계좌의 과세 이연과 해외계좌 직접 보유·외국납부세액공제·종합과세는 반영하지 않았어요.</p>
-    <p>· <strong>계좌 태그</strong>: 종목마다 계좌(일반·ISA·연금저축·IRP)를 골라 두면 계좌별 보유 금액·연 배당을 요약하고, 계좌 배분 최적화에서 절세계좌 보유분은 리밸런싱 대상에서 자동으로 빼요. 태그를 고르지 않으면 일반계좌로 봐요.</p>
-    <p>· <strong>계좌 별칭 · 증권사</strong>: 같은 계좌 안에서도 ‘키움·토스·배당계좌’처럼 종목 행을 나눠 관리하는 이름표예요. 별칭이 다르면 같은 종목도 별도 행으로 저장되고, 상단 2줄 별칭 칩으로 골라 볼 수 있어요. 한 번 쓴 별칭은 다음 종목 추가 때 맨 앞 원탭 칩으로 자동 표시돼요. 세금·건보료 계산은 계좌(일반·ISA·연금저축·IRP) 기준 그대로예요.</p>
-    <p>· <strong>저장</strong>: 모든 값은 이 브라우저의 localStorage(rl_portfolio_v1 · 배당 기록 rl_dividend_log_v1)에만 저장되며 서버로 보내지 않아요.</p>
-    </div>
-    </div>
     </details>
     </div>
   </div>
@@ -2081,49 +2015,6 @@
     </section>
   </div>
 
-
-  <!-- 계산 방법 · 간단 예시 · 자주 묻는 질문 (정적 HTML · JS 없이도 읽힘) -->
-  <section class="card seo-guide" aria-label="계산 방법과 자주 묻는 질문">
-    <h2 class="card-title"><span>계산 방법 · 간단 예시 · 자주 묻는 질문</span></h2>
-    <h3>계산 방법</h3>
-    <p>평가액은 최근 1년 주봉 데이터의 마지막 종가 × 보유 수량이며, 미국 종목은 원/달러 환율로 환산해요. 연 배당은 최근 1년 실제 지급된 주당 배당(TTM) × 수량으로 구하고, 세후 금액은 미국 배당 <strong>15%</strong>, 국내 배당 <strong>15.4%</strong>를 차감해요. 세전 연 배당이 <strong>2,000만 원</strong>을 넘으면 금융소득 종합과세·건보료 문턱에 닿고, 입력값은 이 브라우저(localStorage)에만 저장돼요.</p>
-    <h3>간단 예시</h3>
-    <p>미국 ETF 1,000만 원(배당수익률 4%)이면 연 세전 배당 40만 원, 15% 차감 후 약 34만 원이에요. 세전 연 배당이 2,000만 원을 넘으면 초과분이 5월 종합소득세와 건보료(직장가입자 2,000만 원 초과분 소득월액, 지역가입자 1,000만 원 초과 시 전체 합산)에 반영될 수 있어요.</p>
-    <details class="faq-fold" id="pfFaq">
-      <summary>자주 묻는 질문 3개 보기 <span class="faq-fold-hint">누르면 펼침</span></summary>
-      <p class="faq-q">Q. 종목·수량을 바꾸면 바로 반영되나요?</p>
-      <p>네. 입력이 끝나면 자동으로 저장되고 평가액·예상 배당·한도 게이지가 다시 계산돼요.</p>
-      <p class="faq-q">Q. '전체 탭 한 번에 연동하기'는 어떤 기능인가요?</p>
-      <p>지금 포트폴리오를 월별 배당·세금·건보료 계산기·백테스트·종목 비교·계좌 배분·목표 월배당·파이어 계산기에 한 번씩 자동으로 채워 주는 버튼이에요. 각 탭의 다른 설정은 그대로 두고 종목·금액만 갱신해요.</p>
-      <p class="faq-q">Q. 입력한 정보는 서버로 전송되나요?</p>
-      <p>아니에요. 모든 계산은 브라우저 안에서만 이뤄지고 서버에 저장하지 않아요.</p>
-    </details>
-    <p class="seo-links">세율과 건보료 기준은 <a href="./guide.html">계산 원리 · FAQ</a>, 연봉별 사례는 <a href="./cases.html">한도표 · 사례집</a>에서 확인하세요.</p>
-  </section>
-
-  <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
-
-  <details style="margin:12px 0 6px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:13px;color:var(--ink);">
-    <summary style="cursor:pointer;font-weight:700;list-style:none;">📱 앱처럼 홈 화면에 추가하는 법 ▾</summary>
-    <div style="margin-top:8px;line-height:1.65;color:var(--muted);font-size:12.5px;">
-      <p style="margin:0 0 4px;">바탕화면에 로냥랩 배당 연구소 아이콘을 추가하면 다음부터 바로 열 수 있어요. <strong style="color:var(--ink);">카톡 인앱 브라우저</strong>에선 먼저 브라우저로 열어 주세요.</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">크롬(안드로이드)</strong> : 우측 상단 ⋮ → 홈 화면에 추가</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">삼성 인터넷</strong> : 우측 하단 ≡ → 현재 페이지 추가 → 홈 화면</p>
-      <p style="margin:0;">· <strong style="color:var(--ink);">사파리(아이폰)</strong> : 하단 공유(↑) → 홈 화면에 추가</p>
-    </div>
-  </details>
-
-  <footer class="site-footer">
-    <nav class="footer-links" aria-label="사이트 안내">
-      <a href="./guide.html">계산 원리 · FAQ</a>
-      <a href="./cases.html">한도표 · 사례집</a>
-      <a href="./about.html">사이트 소개 · 면책</a>
-      <a href="./privacy.html">개인정보처리방침</a>
-      <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
-    </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="pfFnAsOf">최신</span> 종가 (실시간 아님) · 환율 <span id="pfFnFxDate">최신</span><span id="pfFnFxUnit"> ECB</span></span></div>
-  </footer>
 </div>
 
 <script src="./demo-session.js?v=44"></script>
@@ -7879,8 +7770,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-47" defer></script>
-<script src="./nav-drawer.js?v=44-47" defer></script>
+<script src="./pwa-banner.js?v=44-48" defer></script>
+<script src="./nav-drawer.js?v=44-48" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
