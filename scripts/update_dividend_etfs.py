@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 배당 연구소 v44-23 — 배당 ETF·개별주 276종 일일 데이터 갱신 스크립트.
+"""로냥랩 배당 연구소 v44-55 — 배당 ETF·개별주 277종 일일 데이터 갱신 스크립트.
 
-- 입력: data/etf-universe.json (종목·분류·별칭·assetType("etf"|"stock") 등 고정 메타데이터, 276종)
-- 출력: data/dividend-etfs.json (배당수익률·1년 수익률·TTM 배당·배당 5년 성장률·1억 월 세후 등 · 모든 항목에 assetType 포함)
-- 데이터: Yahoo Finance chart API (v8/finance/chart, range=5y, interval=1wk, events=div)
+- 입력: data/etf-universe.json (종목·분류·별칭·assetType("etf"|"stock") 등 고정 메타데이터, 277종)
+- 출력: data/dividend-etfs.json (배당수익률·1년 수익률·TTM 배당·배당 5년 성장률·시가총액·1억 월 세후 등 · 모든 항목에 assetType 포함)
+- 데이터: Yahoo Finance chart API (v8/finance/chart, range=10y, interval=1wk, events=div,split)
   · 추가 패키지 없이 파이썬 표준 라이브러리(urllib)만으로 동작합니다. (100% 무료)
   · 4개 워커로 나눠 요청하고 요청 사이에 짧은 지연을 둬서 속도 제한을 피합니다.
   · 조회에 실패한 종목은 직전 data/dividend-etfs.json의 값을 그대로 유지합니다(stale=true).
+- 시가총액(marketCap): Yahoo v7 quote 의 주식 marketCap · ETF `netAssets`(순자산)를 종목 통화 그대로 저장.
+  · 쿠키+crumb 이 필요한 공개 엔드포인트라 실패하면 직전 값 유지, 없으면 null(없는 종목은 정렬에서 하단 배치).
+  · 국내 ETF는 Yahoo 가 순자산을 주지 않아 null 로 둡니다(추정값을 넣지 않음).
 
-배당수익률(yieldPct) = 최근 1년 실제 지급 배당(TTM) ÷ 현재가
-1년 수익률(return1yPct) = 배당 재투자(수정종가) 기준 최근 1년
-divGrowth5y = 첫 1년 TTM → 최근 1년 TTM 연평균 성장률(≈5년 CAGR, 기록 3.5년 미만이면 null)
-monthlyAfterTaxPer100m = 1억 원 투자 시 월 세후 배당(미국 15% · 국내 15.4% 원천징수 차감) 원
+v44-55 계산 규칙 (2026-12-30 수정)
+- Yahoo chart 의 dividends 금액은 액면분할(split) 보정된 값입니다(예: SCHD 2024-10 3:1 분할 후 과거 배당도 1/3 로 조정 · 2022 년 0.1727 = 분할 전 0.518 ÷ 3).
+  따라서 별도 분할 보정은 하지 않습니다.
+- TTM 배당 = 최근 365일(+12시간 경계 허용) 지급 배당 합계. 연말 배당락(국내 12/29) 경계에서 1년 전 배당이 빠지거나
+  같은 연간 주기의 배당이 겹쳐 들어가지 않도록, 최근 지급 간격 평균으로 추정한 연간 지급 횟수(k)를 넘는 맨 앞 배당은 제거합니다.
+- divGrowth5y = 약 5년 전 TTM → 최근 TTM 의 연평균 성장률(CAGR).
+  · TTM 은 '최근 k 회 지급 배당 합계'(k = 직전 8개 지급 간격 평균으로 추정한 연간 지급 횟수)로 계산 —
+    분기 배당에서 1년 창에 5회가 들어가 성장률이 0.1% 로 눌리던 버그를 수정(v44-55, SCHD 0.1% → 7.1%).
+  · 기준점은 최근 지급일 − 5년에 가장 가까운 지급일. 기록이 5년 미만이면 첫 지급일부터 1년 안의 TTM 을 기준으로 하고,
+    비교 기간(년)이 2.5년 미만이면 null.
+- 1년 수익률(return1yPct) = 배당 재투자(수정종가) 기준 최근 1년
+- monthlyAfterTaxPer100m = 1억 원 투자 시 월 세후 배당(미국 15% · 국내 15.4% 원천징수 차감) 원
 """
+import http.cookiejar
 import json
 import math
 import os
@@ -21,6 +33,7 @@ import random
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
@@ -31,6 +44,9 @@ OUT_PATH = os.path.join(ROOT, "data", "dividend-etfs.json")
 
 KST = timezone(timedelta(hours=9))
 DAY = 86400
+YEAR = 365.25 * DAY
+FIVE_Y = 5 * YEAR
+TTM_SLACK = 12 * 3600  # 연말 배당락 경계(12/29) 허용
 HOSTS = ["https://query1.finance.yahoo.com", "https://query2.finance.yahoo.com"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
@@ -55,8 +71,11 @@ def freq_label(count):
     return "—"
 
 
-def http_json(url, timeout=25):
+def http_json(url, opener=None, timeout=25):
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
+    if opener is not None:
+        with opener.open(req, timeout=timeout) as res:
+            return json.loads(res.read().decode("utf-8"))
     with urllib.request.urlopen(req, timeout=timeout) as res:
         return json.loads(res.read().decode("utf-8"))
 
@@ -66,7 +85,7 @@ def fetch_chart(sym):
     for attempt in range(3):
         host = HOSTS[(attempt + (hash(sym) & 1)) % 2]
         url = (f"{host}/v8/finance/chart/{sym}"
-               "?range=5y&interval=1wk&events=div%2Csplit")
+               "?range=10y&interval=1wk&events=div%2Csplit")
         try:
             j = http_json(url)
             res = (j.get("chart") or {}).get("result")
@@ -77,6 +96,67 @@ def fetch_chart(sym):
             last_err = str(e)
         time.sleep(1.0 + attempt * 1.5)
     return {"error": last_err or "unknown"}
+
+
+def _k_at(divs, idx, lookback=8):
+    """idx 시점까지의 최근 지급 간격 평균으로 추정한 연간 지급 횟수 k (1~60)."""
+    if idx < 1:
+        return 1
+    gaps = [(divs[i][0] - divs[i - 1][0]) / DAY for i in range(max(1, idx - lookback + 1), idx + 1)]
+    if not gaps:
+        return 1
+    mean = sum(gaps) / len(gaps)
+    if mean <= 0:
+        return 1
+    return max(1, min(60, int(round(365.25 / mean))))
+
+
+def _ttm_at(divs, idx):
+    """idx 지급일까지의 TTM = 최근 k 회 지급 배당 합계 (k = 이 시점의 연간 지급 횟수)."""
+    k = min(_k_at(divs, idx), idx + 1)
+    return sum(a for _, a in divs[idx - k + 1:idx + 1]), k
+
+
+def compute_growth_5y(divs):
+    """약 5년 배당 성장률(CAGR %) — divs: [(timestamp, amount), ...] 오름차순."""
+    if len(divs) < 2:
+        return None
+    idx = len(divs) - 1
+    t_last = divs[idx][0]
+    cur, kc = _ttm_at(divs, idx)
+    if cur <= 0:
+        return None
+    anchor = t_last - FIVE_Y
+    j = min(range(len(divs)), key=lambda i: abs(divs[i][0] - anchor))
+    years = (t_last - divs[j][0]) / YEAR
+    if years >= 4.5 and j >= 1:
+        first, _kf = _ttm_at(divs, j)
+    else:
+        # 기록이 5년 미만(또는 기준점 부근에 지급이 거의 없음): 첫 지급일부터 1년 안의 TTM 을 기준으로
+        first_t = divs[0][0]
+        j = 0
+        for i2, (t2, _a2) in enumerate(divs):
+            if t2 <= first_t + 365 * DAY:
+                j = i2
+            else:
+                break
+        if j < 1:
+            return None
+        first, _kf = _ttm_at(divs, j)
+        years = (t_last - divs[j][0]) / YEAR
+    if years < 2.5 or first <= 0:
+        return None
+    growth = ((cur / first) ** (1.0 / years) - 1.0) * 100.0
+    if not isfinite(growth) or abs(growth) >= 999:
+        return None
+    return round(growth, 1)
+
+
+def isfinite(x):
+    try:
+        return math.isfinite(float(x))
+    except (TypeError, ValueError):
+        return False
 
 
 def compute_metrics(res):
@@ -104,8 +184,17 @@ def compute_metrics(res):
         if amt is not None and dt is not None and amt > 0 and int(dt) <= last_t:
             divs.append((int(dt), float(amt)))
     divs.sort()
-    ttm = sum(a for t, a in divs if t > last_t - 365 * DAY)
-    cnt = sum(1 for t, _ in divs if t > last_t - 365 * DAY)
+
+    # v44-55: TTM = 최근 365일(+12시간 경계 허용) 지급 배당 합계 —
+    #   연말 배당락(국내 12/29) 경계에서 1년 전 배당이 빠지거나 같은 연간 주기 배당이 겹치지 않도록
+    #   연간 지급 횟수(k)를 넘는 맨 앞 배당은 제거합니다.
+    cut = last_t - 365 * DAY
+    window = [(t, a) for t, a in divs if t > cut - TTM_SLACK]
+    k_trim = _k_at(divs, len(divs) - 1) if divs else 1
+    while len(window) > k_trim and window and window[0][0] <= cut:
+        window.pop(0)
+    ttm = sum(a for _, a in window)
+    cnt = len(window)
     if not (price > 0) or ttm <= 0:
         return None
 
@@ -121,15 +210,7 @@ def compute_metrics(res):
     a1 = float(adj[i]) if adj and i < len(adj) and adj[i] else price
     r1y = (a1 / a0 - 1.0) * 100.0 if a0 > 0 else 0.0
 
-    # 배당 성장률(≈5년 CAGR): 기록의 첫 1년 TTM → 최근 1년 TTM
-    growth = None
-    first_t = divs[0][0] if divs else None
-    if first_t is not None:
-        span_y = (last_t - first_t) / (365.0 * DAY)
-        if span_y >= 3.5:
-            first_ttm = sum(a for t, a in divs if first_t <= t <= first_t + 365 * DAY)
-            if first_ttm > 0:
-                growth = ((ttm / first_ttm) ** (1.0 / span_y) - 1.0) * 100.0
+    growth = compute_growth_5y(divs)
 
     cur = str(meta.get("currency") or "USD").upper()
     return {
@@ -139,10 +220,49 @@ def compute_metrics(res):
         "freqCount": cnt,
         "yieldPct": round(ttm / price * 100.0, 2),
         "return1yPct": round(r1y, 2),
-        "divGrowth5y": (round(growth, 1) if growth is not None and abs(growth) < 999 else None),
+        "divGrowth5y": growth,
         "asOf": time.strftime("%Y-%m-%d", time.gmtime(last_t)),
         "nameEn": (meta.get("longName") or meta.get("shortName") or "").strip(),
     }
+
+
+def fetch_market_caps(syms):
+    """Yahoo v7 quote 에서 시가총액(주식 marketCap · ETF netAssets)을 가져옵니다.
+    쿠키+crumb이 필요한 공개 엔드포인트 — 실패하면 빈 dict."""
+    out = {}
+    try:
+        cj = http.cookiejar.CookieJar()
+        opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+        opener.addheaders = [("User-Agent", UA)]
+        try:
+            opener.open("https://fc.yahoo.com", timeout=15).read()
+        except Exception:  # noqa: BLE001
+            pass
+        req = urllib.request.Request("https://query1.finance.yahoo.com/v1/test/getcrumb",
+                                     headers={"User-Agent": UA})
+        with opener.open(req, timeout=15) as r:
+            crumb = r.read().decode("utf-8").strip()
+        if not crumb or len(crumb) > 40:
+            return out
+    except Exception as e:  # noqa: BLE001
+        print("marketCap: crumb 실패 —", e)
+        return out
+    batch = 25
+    for i in range(0, len(syms), batch):
+        chunk = syms[i:i + batch]
+        url = ("https://query1.finance.yahoo.com/v7/finance/quote?symbols="
+               + urllib.parse.quote(",".join(chunk)) + "&crumb=" + urllib.parse.quote(crumb))
+        try:
+            j = http_json(url, opener=opener)
+            for it in (j.get("quoteResponse") or {}).get("result", []):
+                sym = it.get("symbol")
+                mc = it.get("marketCap") or it.get("netAssets")
+                if sym and mc:
+                    out[sym] = int(mc)
+        except Exception as e:  # noqa: BLE001
+            print("marketCap: batch 실패", i, e)
+        time.sleep(0.3)
+    return out
 
 
 def fetch_item(meta):
@@ -152,7 +272,7 @@ def fetch_item(meta):
     return sym, m
 
 
-def build_item(meta, m, prev):
+def build_item(meta, m, prev, mcap):
     market = meta["market"]
     out = dict(meta)
     # v44-23: 랭킹 [전체 | ETF | 개별주] 필터용 — 모든 항목에 assetType("etf" | "stock")을 정확히 부여
@@ -162,7 +282,9 @@ def build_item(meta, m, prev):
             return None
         out.update({k: prev.get(k) for k in (
             "nameEn", "freq", "freqCount", "yieldPct", "return1yPct", "ttmDiv",
-            "price", "cur", "asOf", "divGrowth5y", "monthlyAfterTaxPer100m")})
+            "price", "cur", "asOf", "divGrowth5y", "monthlyAfterTaxPer100m", "marketCap")})
+        if mcap is not None:
+            out["marketCap"] = mcap
         out["stale"] = True
         return out
     tax = TAX_US if market == "US" else TAX_KR
@@ -179,6 +301,7 @@ def build_item(meta, m, prev):
         "asOf": m["asOf"],
         "divGrowth5y": m["divGrowth5y"],
         "monthlyAfterTaxPer100m": monthly,
+        "marketCap": mcap if mcap is not None else (prev.get("marketCap") if prev else None),
     })
     return out
 
@@ -212,15 +335,23 @@ def main():
             if m is None:
                 failed.append(sym)
 
+    # v44-55: 시가총액(주식 marketCap · ETF netAssets) — 실패 종목은 직전 값 유지/null
+    caps = fetch_market_caps([m["sym"] for m in metas])
+
     items, stale, skipped = [], [], []
     for meta in metas:
-        it = build_item(meta, results.get(meta["sym"]), prev_map.get(meta["sym"]))
+        sym = meta["sym"]
+        prev = prev_map.get(sym)
+        mcap = caps.get(sym)
+        if mcap is None and prev is not None:
+            mcap = prev.get("marketCap")
+        it = build_item(meta, results.get(sym), prev, mcap)
         if it is None:
-            print("SKIP (no TTM dividend / no data, no previous):", meta["sym"])
-            skipped.append(meta["sym"])
+            print("SKIP (no TTM dividend / no data, no previous):", sym)
+            skipped.append(sym)
             continue
         if it.get("stale"):
-            stale.append(meta["sym"])
+            stale.append(sym)
         items.append(it)
 
     items.sort(key=lambda x: x.get("popularity", 999))
@@ -228,16 +359,20 @@ def main():
     now = datetime.now(KST)
     n_etf = sum(1 for it in items if it.get("assetType") == "etf")
     n_stock = sum(1 for it in items if it.get("assetType") == "stock")
+    n_cap = sum(1 for it in items if it.get("marketCap"))
     payload = {
-        "version": "v44-23",
+        "version": "v44-55",
         "asOf": as_of,
         "updatedAt": now.isoformat(timespec="seconds"),
-        "source": "Yahoo Finance chart API (5y weekly, TTM dividends)",
+        "source": "Yahoo Finance chart API (10y weekly, TTM dividends) · v7 quote (marketCap / netAssets)",
         "note": ("배당수익률=최근 1년 지급 배당(TTM)÷현재가 · 1년 수익률=배당 재투자 기준 · "
-                 "1억 월 세후=미국 15%·국내 15.4% 원천징수 후 · ETF·개별주(리츠·BDC 포함) 혼합 · 투자 권유 아님"),
+                 "5년 배당성장=약 5년 전 TTM 대비 연평균 성장률(지급 횟수 기준·액면분할 보정) · "
+                 "1억 월 세후=미국 15%·국내 15.4% 원천징수 후 · ETF·개별주(리츠·BDC 포함) 혼합 · "
+                 "marketCap=주식 시가총액·ETF 순자산(종목 통화, 일부 국내 ETF 는 null) · 투자 권유 아님"),
         "count": len(items),
         "etfCount": n_etf,
         "stockCount": n_stock,
+        "marketCapCount": n_cap,
         "targetCount": len(metas),
         "skippedCount": len(skipped),
         "skipped": skipped,
@@ -250,8 +385,8 @@ def main():
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     os.replace(tmp_path, OUT_PATH)
-    print("wrote %s — %d/%d items (ETF %d · 개별주 %d) · asOf %s · stale %d · failed %d · skipped %d" % (
-        OUT_PATH, len(items), len(metas), n_etf, n_stock, as_of, len(stale), len(failed), len(skipped)))
+    print("wrote %s — %d/%d items (ETF %d · 개별주 %d · marketCap %d) · asOf %s · stale %d · failed %d · skipped %d" % (
+        OUT_PATH, len(items), len(metas), n_etf, n_stock, n_cap, as_of, len(stale), len(failed), len(skipped)))
     if stale:
         print("stale:", ", ".join(stale))
     if skipped:

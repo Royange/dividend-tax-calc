@@ -723,12 +723,13 @@
     text-decoration: none; white-space: nowrap;
   }
   .h39-ledger:active { transform: scale(.96); }
+  /* v44-55: 토스 스타일 총액 타이포 축소 — 28px · 700 · -0.02em · 1원 단위 */
   .h39-big {
-    margin: 2px 0 0; font-size: 42px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em;
+    margin: 2px 0 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
     color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .h39-big .u { font-size: 28px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
-  @media (max-width: 359px) { .h39-big { font-size: 36px; } .h39-big .u { font-size: 24px; } }
+  .h39-big .u { font-size: 18px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
+  @media (max-width: 359px) { .h39-big { font-size: 25px; } .h39-big .u { font-size: 16px; } }
   .h39-goal {
     display: flex; align-items: center; gap: 8px; width: 100%; margin: 8px 0 0; padding: 0;
     border: 0; background: none; text-align: left; font: inherit; cursor: pointer; color: var(--v-muted);
@@ -904,7 +905,7 @@
   .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
 </head>
 <body>
 <div class="wrap v39">
@@ -1039,10 +1040,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-54"></script>
-<script src="./demo-session.js?v=44-54"></script>
+<script src="./rl-portfolio.js?v=44-55"></script>
+<script src="./demo-session.js?v=44-55"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-54"></script>
+<script src="./rl-calview.js?v=44-55"></script>
 <script>
 (function () {
   "use strict";
@@ -2345,8 +2346,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-54" defer></script>
-<script src="./nav-drawer.js?v=44-54" defer></script>
+<script src="./pwa-banner.js?v=44-55" defer></script>
+<script src="./nav-drawer.js?v=44-55" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -927,12 +927,13 @@
   .pf39-hero { padding: 18px 0 0; }
   .pf39-k { margin: 0; display: flex; align-items: baseline; gap: 6px; font-size: 14px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; }
   .pf39-cnt { font-size: 11.5px; font-weight: 700; color: var(--v-faint); }
+  /* v44-55: 토스 스타일 총액 타이포 축소 — 27px · 700 · -0.02em · 1원 단위 */
   .pf39-big {
-    margin: 1px 0 0; font-size: 38px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em;
+    margin: 1px 0 0; font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
     color: var(--v-ink); white-space: nowrap; font-variant-numeric: tabular-nums;
   }
-  .pf39-big .u { font-size: 26px; font-weight: 700; margin-left: 2px; letter-spacing: -0.02em; }
-  @media (max-width: 359px) { .pf39-big { font-size: 32px; } .pf39-big .u { font-size: 22px; } }
+  .pf39-big .u { font-size: 17px; font-weight: 700; margin-left: 2px; letter-spacing: -0.02em; }
+  @media (max-width: 359px) { .pf39-big { font-size: 24px; } .pf39-big .u { font-size: 15px; } }
   .pf39-sub { margin: 6px 0 0; font-size: 13px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
   .pf39-sub b { font-weight: 700; color: var(--v-ink); }
   .pf39-sub b.up { color: var(--v-good); }
@@ -1389,7 +1390,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
 </head>
 <body>
 <div class="wrap">
@@ -1625,29 +1626,7 @@
       </div>
     </details>
 
-    <!-- 접힌 상세 ② 다른 탭으로 이어서 보기 · 전체 연동 -->
-    <details class="pf39-fold" id="pfLinksFold">
-      <summary>다른 탭으로 이어서 보기 · 전체 연동</summary>
-      <div class="aux-body">
-        <section class="card" aria-label="다른 탭으로 이어서 보기">
-        <h2 class="card-title">
-        <span>다른 탭으로 이어서 보기</span>
-        <span class="type-pill">자동 연동</span>
-        </h2>
-        <p class="sync-lead">각 탭을 누르면 지금 입력한 종목·금액이 자동 연동되어 바로 열려요. 전체 연동 버튼은 <b>[관리]</b> 시트에 있어요.</p>
-        <div class="link-grid">
-        <a class="link-tile" id="linkCalendar" href="./calendar.html?from=portfolio"><span class="lt-badge lt-all">전체 종목·배당<em>절세계좌 포함</em></span><span class="lt-title">월별 배당에서 보기 →</span><span class="lt-desc">종목·수량·환율 그대로 1~12월 월별 배당</span></a>
-        <a class="link-tile" id="linkCalc" href="./?from=portfolio"><span class="lt-badge lt-gen">일반계좌 배당만<em>절세계좌 제외</em></span><span class="lt-title">세금·건보료 계산기 →</span><span class="lt-desc">일반계좌 예상 연 배당(세전)을 해외 15%·국내 15.4%로 자동 입력</span></a>
-        <a class="link-tile" id="linkBacktest" href="./backtest.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">포트폴리오 백테스트 →</span><span class="lt-desc">평가액·비중·초기 투자금 그대로 과거 성과로</span></a>
-        <a class="link-tile" id="linkCompare" href="./compare.html?from=portfolio"><span class="lt-badge lt-all">전체 종목</span><span class="lt-title">종목 수익률 비교 →</span><span class="lt-desc">비중 큰 상위 4종목 + 투자금(평가액)까지 그대로</span></a>
-        <a class="link-tile" id="linkAllocate" href="./allocate.html?from=portfolio"><span class="lt-badge lt-gen">일반계좌 보유분만<em>절세계좌 제외</em></span><span class="lt-title">계좌 배분 최적화 →</span><span class="lt-desc">일반계좌 평가액·배당수익률·자산군 비중 그대로 절세 배분으로</span></a>
-        <a class="link-tile" id="linkGoal" href="./goal.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">목표 월배당 설계기 →</span><span class="lt-desc">투자 자산(평가액)·배당수익률 그대로</span></a>
-        <a class="link-tile" id="linkFire" href="./fire.html?from=portfolio"><span class="lt-badge lt-all">전체 자산·배당</span><span class="lt-title">파이어(은퇴) 계산기 →</span><span class="lt-desc">투자 자산(평가액)·연 배당금 그대로</span></a>
-        </div>
-        <p class="hint" id="linkHint">버튼을 누르면 이 포트폴리오가 대상 탭에 자동으로 채워져요.</p>
-        </section>
-      </div>
-    </details>
+    <!-- v44-55: `다른 탭으로 이어서 보기 · 전체 연동` 7카드 삭제 (예상 배당·한도 자세히 + 환율·백업·복원만 유지) -->
 
     <!-- 보조 기능: 환율 · 백업 · 복원 (접이식) -->
     <details class="aux" id="auxHoldings">
@@ -2065,8 +2044,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-54"></script>
-<script src="./demo-session.js?v=44-54"></script>
+<script src="./rl-portfolio.js?v=44-55"></script>
+<script src="./demo-session.js?v=44-55"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -3705,6 +3684,8 @@
   }
 
   function updateLinks(model) {
+    /* v44-55: 다른 탭 7카드 삭제로 연동 타일이 없으면 건너뜀 */
+    if (!els.linkCalendar || !els.linkCalc || !els.linkBacktest || !els.linkCompare) return;
     var totalValue = model && model.totalValue > 0 ? model.totalValue : 0;
     var initMan = totalValue > 0 ? Math.round(totalValue / 10000) : 0;
     var initQuery = initMan > 0 ? "&init=" + initMan : "";
@@ -5342,7 +5323,8 @@
         els.pfTotal.textContent = fmtUsdMoney(pfUsd(totalValue));
         if (els.pfTotalUnit) els.pfTotalUnit.textContent = "";
       } else {
-        els.pfTotal.textContent = fmtBigKrw(totalValue);
+        /* v44-55: 총 평가액 1원 단위(토스 스타일) — 예: 229,682,123 원 */
+        els.pfTotal.textContent = Math.round(Number(totalValue) || 0).toLocaleString("ko-KR");
         if (els.pfTotalUnit) els.pfTotalUnit.textContent = " 원";
       }
     }
@@ -5367,7 +5349,13 @@
       else infoFxHtml = "<b>[관리]</b>에서 매수 환율·원화 평단을 넣으면 환차손익까지 반영돼요.";
       els.pfInfoFx.innerHTML = infoFxHtml;
     }
-    if (els.pfAnnualAfter) els.pfAnnualAfter.textContent = fmtMoneyMode(taxBefore ? totalBefore : totalAfter);
+    if (els.pfAnnualAfter) {
+      /* v44-55: 연 배당도 1원 단위로 정확하게 (토스 스타일) */
+      var annAmt = taxBefore ? totalBefore : totalAfter;
+      els.pfAnnualAfter.textContent = pfView.curMode === "usd"
+        ? fmtUsdMoney(pfUsd(annAmt))
+        : (Math.round(Number(annAmt) || 0).toLocaleString("ko-KR") + " 원");
+    }
     if (els.pfAnnualLabel) els.pfAnnualLabel.textContent = taxBefore ? "연 세전 배당" : "연 세후 배당";
     if (els.pfCount) {
       var fLbl0 = filterLabelOf();
@@ -5412,11 +5400,12 @@
         var wPct = (wRow && isFinite(wRow.weightAdj)) ? wRow.weightAdj : 0;
         sec += '<span class="pf39-vol-pct">' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
       }
-      /* v41: 종목명 표기 통일 — 한글 공식명 + 깔끔한 코드(.KS 제거) */
+      /* v44-55: 행 제목은 티커 단독(미국) · 국내는 짧은 종목명 — 긴 풀네임은 눌러서 여는 수정 시트에서 */
       var codeTxt = L.codeOf(tk.sym);
-      var title = L.nameOf(tk.sym, tk.name || tk.sym);
+      var isKrRow = /\.(KS|KQ)$/i.test(String(tk.sym || ""));
+      var title = isKrRow ? L.nameOf(tk.sym, tk.name || tk.sym) : (codeTxt || tk.sym);
       /* v44-12: 별칭(메모)이 있을 때만 메타 줄에 표시 — JEPQ · 100주 · 일반 · 배당계좌 */
-      var sub = codeTxt + " · " + tk.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(tk.acct) + (tk.memo ? " · " + tk.memo : "");
+      var sub = (isKrRow && codeTxt ? codeTxt + " · " : "") + tk.shares.toLocaleString("ko-KR") + "주 · " + acctLabelOf(tk.acct) + (tk.memo ? " · " + tk.memo : "");
       var monoCol = (wRow && wRow.monoColor) ? wRow.monoColor : tk.monoColor;
       var yld = "";
       if (pfView.valMode === "div") {
@@ -5440,12 +5429,13 @@
         var itm = state.items[rw.idx] || {};
         if (!acctFilterMatch(itm.acct, pfView.acct) || !memoFilterMatch(itm.memo, pfView.memo)) continue;
         var cc = /\.(KS|KQ)$/i.test(rw.sym) ? "KRW" : "USD";
-        var ldName = rw.sym ? L.nameOf(rw.sym, itm.name || rw.sym) : "종목";
+        var ldIsKr = /\.(KS|KQ)$/i.test(String(rw.sym || ""));
         var ldCode = rw.sym ? L.codeOf(rw.sym) : "";
+        var ldName = rw.sym ? (ldIsKr ? L.nameOf(rw.sym, itm.name || rw.sym) : (ldCode || rw.sym)) : "종목";
         html +=
           '<li class="pf39-row is-loading" data-sym="' + esc(rw.sym) + '" data-idx="' + rw.idx + '">' +
             '<span class="pf39-mono" style="background:' + esc(monoColorOf(rw.sym)) + '" aria-hidden="true">' + esc(monogramOf(rw.sym, itm.name, cc)) + '</span>' +
-            '<span class="pf39-name"><b>' + esc(ldName) + '</b><small>' + esc(ldCode + (ldCode ? " · " : "") + (Math.floor(Number(itm.shares) || 0)).toLocaleString("ko-KR") + "주 · " + acctLabelOf(itm.acct) + (memoOf(itm.memo) ? " · " + memoOf(itm.memo) : "")) + '</small></span>' +
+            '<span class="pf39-name"><b>' + esc(ldName) + '</b><small>' + esc((ldIsKr && ldCode ? ldCode + " · " : "") + (Math.floor(Number(itm.shares) || 0)).toLocaleString("ko-KR") + "주 · " + acctLabelOf(itm.acct) + (memoOf(itm.memo) ? " · " + memoOf(itm.memo) : "")) + '</small></span>' +
             '<span class="pf39-val"><b class="num">' + (rw.status === "loading" ? "…" : "—") + '</b><span>' + (rw.status === "error" ? "불러오지 못함" : "불러오는 중") + '</span></span>' +
           '</li>';
       }
@@ -8093,8 +8083,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-54" defer></script>
-<script src="./nav-drawer.js?v=44-54" defer></script>
+<script src="./pwa-banner.js?v=44-55" defer></script>
+<script src="./nav-drawer.js?v=44-55" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

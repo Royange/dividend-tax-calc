@@ -139,6 +139,7 @@ def main():
             "c": it.get("freqCount", 0), "p": it.get("price", 0), "asOf": it.get("asOf", ""),
             "cur": it.get("cur", "USD" if it["market"] == "US" else "KRW"),
             "g": g, "m": it.get("monthlyAfterTaxPer100m", 0),
+            "mc": int(it.get("marketCap") or 0),
         }
     fb_js = "var FALLBACK = " + json_compact({"asOf": ds.get("asOf", ""), "items": fb_items}) + ";"
 

@@ -318,6 +318,8 @@
   .legend-btn.off { opacity: 0.4; }
   .legend-btn:active { transform: scale(0.98); }
   .lg-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  /* v44-55: 실선 곡선 범례 — 점(●) 대신 짧은 실선 바로 표시 */
+  .lg-swatch.solid { width: 14px; height: 3px; border-radius: 2px; }
   .lg-swatch.dashed {
     width: 13px; height: 8px; border-radius: 2px;
     background: transparent !important; border: 2px dashed;
@@ -330,7 +332,7 @@
   }
   @media (max-width: 480px) { #chartCanvas { height: 236px; } }
   .tooltip {
-    position: absolute; z-index: 5; pointer-events: none;
+    position: absolute; z-index: 5; pointer-events: auto; cursor: pointer;
     background: var(--card); border: 1px solid var(--line);
     border-radius: 10px; padding: 8px 10px;
     box-shadow: 0 6px 18px rgba(45, 36, 30, 0.14);
@@ -672,7 +674,15 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
+  <style>
+    /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
+    :root { --bt-base: #163A2B; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bt-base: #35A472; --bt-bench: #60A5FA; --bt-off: #5EEAD4; --bt-invest: #9CA3AF; }
+    }
+    :root[data-theme="dark"] { --bt-base: #35A472; --bt-bench: #60A5FA; --bt-off: #5EEAD4; --bt-invest: #9CA3AF; }
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -775,7 +785,7 @@
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
       <p class="hint" id="scenarioNote"></p>
-      <p class="hint" id="cashChartNote">곡선 설명 · "현금 수령 시 (비교)"는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
+      <p class="hint" id="cashChartNote">곡선 설명 · <strong>현금 수령 (OFF)</strong>는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
     </section>
 
     </div><!-- /panelPast -->
@@ -786,7 +796,7 @@
         <span>미래 복리 시뮬레이션</span>
         <span class="sub" id="simScenarioBadge">시나리오 ±3.0%p</span>
       </h2>
-      <p class="hint sim-lead">과거 백테스트와 별개로, 앞으로의 <strong>연평균 주가 상승률</strong>과 <strong>연 배당수익률</strong>을 가정해 <strong>배당 재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 계산합니다. 입력한 <strong>기본</strong> 연평균 주가 상승률을 중심으로 <strong>보수적(−시나리오 폭)</strong>과 <strong>낙관적(+시나리오 폭)</strong> 3가지 가정을 함께 보여 줍니다. 시나리오 폭은 과거 백테스트의 표준오차(2~5%p)를 그대로 쓰며, 과거 결과가 없으면 3.0%p를 적용합니다. 아래 값은 직접 설정 값과 과거 결과를 바탕으로 자동으로 채워지며 직접 고쳐도 됩니다.</p>
+      <p class="hint sim-lead"><strong>주가 상승률</strong>·<strong>배당수익률</strong>을 가정해 <strong>재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 보여 줘요.</p>
 
       <div class="grid-2">
         <div class="field">
@@ -1032,7 +1042,7 @@
 <script>
 const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 </script>
-<script src="./demo-session.js?v=44-54"></script>
+<script src="./demo-session.js?v=44-55"></script>
 <script>
 (function () {
   "use strict";
@@ -2796,10 +2806,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       years: yrs,
       series: [
         { key: "optOn", label: "낙관적 (ON)", colorVar: "--opt", values: simOpt.on, dashed: true, dashArray: [5, 4] },
-        { key: "baseOn", label: "기본 (ON)", colorVar: "--accent", values: sim.on },
+        { key: "baseOn", label: "기본 (ON)", colorVar: "--bt-base", values: sim.on, lineWidth: 2.6 },
         { key: "consOn", label: "보수적 (ON)", colorVar: "--warn", values: simCons.on, dashed: true, dashArray: [5, 4], lineWidth: 2.0 },
-        { key: "offTotal", label: "현금 수령 (OFF)", colorVar: "--muted", values: sim.offTotal, dashed: true, dashArray: [6, 4] },
-        { key: "invested", label: "투자 원금", colorVar: "--invest", values: sim.invested, dashed: true, dashArray: [3, 3], lineWidth: 1.4 }
+        { key: "offTotal", label: "현금 수령 (OFF)", colorVar: "--bt-off", values: sim.offTotal, dashed: true, dashArray: [5, 4], lineWidth: 1.8 },
+        { key: "invested", label: "투자 원금", colorVar: "--bt-invest", values: sim.invested, dashed: true, dashArray: [3, 3], lineWidth: 1.4 }
       ]
     };
     simChartHover = -1;
@@ -2817,7 +2827,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       btn.setAttribute("aria-pressed", simChartHidden[s.key] ? "false" : "true");
       var sw = s.dashed
         ? '<span class="lg-swatch dashed" style="border-color:var(' + s.colorVar + ')"></span>'
-        : '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span>';
+        : '<span class="lg-swatch solid" style="background:var(' + s.colorVar + ')"></span>';
       btn.innerHTML = sw + "<span>" + esc(s.label) + "</span>";
       btn.addEventListener("click", function () {
         simChartHidden[s.key] = !simChartHidden[s.key];
@@ -2853,7 +2863,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (simChartHidden[s.key]) return;
       var sw = s.dashed
         ? '<span class="lg-swatch dashed" style="border-color:var(' + s.colorVar + ')"></span>'
-        : '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span>';
+        : '<span class="lg-swatch solid" style="background:var(' + s.colorVar + ')"></span>';
       html += '<div class="tt-row">' + sw +
         '<span class="tt-k">' + esc(s.label) + "</span><b>" + fmtWonFull(s.values[index]) + "</b></div>";
     });
@@ -2895,10 +2905,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var fontFamily = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif';
     var series = simChartData.series.filter(function (s) { return !simChartHidden[s.key]; });
     var n = simChartData.maxIdx + 1;
-    var pad = { l: cssW < 380 ? 56 : 64, r: 10, t: 12, b: 24 };
+    var pad = { l: 64, r: 10, t: 12, b: 24 };
     var plotW = Math.max(10, cssW - pad.l - pad.r);
     var plotH = Math.max(10, cssH - pad.t - pad.b);
-    simChartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n };
 
     if (!series.length || n < 2) {
       ctx.fillStyle = colors.muted;
@@ -2931,8 +2940,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var yMax = Math.ceil(maxV / step) * step;
     if (yMin < 0) yMin = 0;
     if (yMax <= yMin) yMax = yMin + step;
-    simChartGeom.yMin = yMin;
-    simChartGeom.yMax = yMax;
+    // v44-55: 가장 긴 Y 라벨이 왼쪽에서 잘리지 않도록 왼쪽 여백을 실측해 확보
+    ctx.font = "11px " + fontFamily;
+    var maxYLW2 = 0;
+    for (var lyv2 = yMin; lyv2 <= yMax + step * 0.001; lyv2 += step) {
+      maxYLW2 = Math.max(maxYLW2, ctx.measureText(fmtAxis(lyv2)).width);
+    }
+    pad.l = Math.max(cssW < 380 ? 56 : 64, Math.ceil(maxYLW2) + 16);
+    plotW = Math.max(10, cssW - pad.l - pad.r);
+    plotH = Math.max(10, cssH - pad.t - pad.b);
+    simChartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n, yMin: yMin, yMax: yMax };
 
     function xAt(i) { return pad.l + (i / (n - 1)) * plotW; }
     function yAt(v) { return pad.t + (yMax - v) / (yMax - yMin) * plotH; }
@@ -3078,6 +3095,20 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       simChartHover = -1;
       drawSimChart();
     });
+    /* v44-55: 툴팁 닫기 — 툴팁 자체 탭 · 차트 바깥 터치 시 즉시 닫힘 */
+    function closeSimTipNow() {
+      if (simChartHover !== -1) { simChartHover = -1; if (simChartData) drawSimChart(); }
+      hideSimTip();
+    }
+    function onDocDownForSimTip(e) {
+      if (!simChartEls.canvas) return;
+      if (e.target === simChartEls.canvas) return;
+      closeSimTipNow();
+    }
+    document.addEventListener("pointerdown", onDocDownForSimTip, true);
+    document.addEventListener("touchstart", onDocDownForSimTip, true);
+    document.addEventListener("click", onDocDownForSimTip, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSimTipNow(); });
     window.addEventListener("resize", function () { if (simChartData) drawSimChart(); });
     if (typeof ResizeObserver !== "undefined") {
       try {
@@ -3831,9 +3862,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     // 차트: 내 포트폴리오(실선) · 현금 수령 시 비교(점선) · 투자 원금(점선) — 실제 과거 데이터만
     var chartSeries = [
-      { key: "base", label: isOn ? "내 포트폴리오 (재투자 ON)" : "내 포트폴리오 (현금 수령 OFF · 주식+수령배당)", colorVar: "--accent", values: a.curves.base },
-      { key: "other", label: isOn ? "현금 수령 시 (OFF · 주식+수령배당)" : "배당 재투자 시 (ON · 비교)", colorVar: "--muted", values: a.curves.other, dashed: true },
-      { key: "invested", label: "투자 원금", colorVar: "--invest", values: a.invested, dashed: true, dashArray: [3, 3], lineWidth: 1.4 }
+      { key: "base", label: isOn ? "내 포트폴리오 (재투자 ON)" : "내 포트폴리오 (현금 수령 OFF)", colorVar: "--bt-base", values: a.curves.base, lineWidth: 2.6 },
+      { key: "other", label: isOn ? "현금 수령 (OFF)" : "재투자 (ON)", colorVar: "--bt-off", values: a.curves.other, dashed: true, dashArray: [5, 4], lineWidth: 1.8 },
+      { key: "invested", label: "투자 원금", colorVar: "--bt-invest", values: a.invested, dashed: true, dashArray: [3, 3], lineWidth: 1.4 }
     ];
     renderLegend(chartSeries);
     chartSetData({ calendar: a.calendar, series: chartSeries, invested: a.invested });
@@ -3858,11 +3889,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     series.push({
       key: "benchmark",
       label: "벤치마크 " + bench.symbol,
-      colorVar: "--bench",
+      colorVar: "--bt-bench",
       values: bench.values,
-      dashed: true,
-      dashArray: [8, 4],
-      lineWidth: 2.0
+      dashed: false,
+      lineWidth: 2.2
     });
     renderLegend(series);
     chartSetData({ calendar: chartData.calendar, series: series, invested: chartData.invested });
@@ -3930,7 +3960,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       btn.setAttribute("aria-pressed", chartHidden[s.key] ? "false" : "true");
       var sw = s.dashed
         ? '<span class="lg-swatch dashed" style="border-color:var(' + s.colorVar + ')"></span>'
-        : '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span>';
+        : '<span class="lg-swatch solid" style="background:var(' + s.colorVar + ')"></span>';
       btn.innerHTML = sw + "<span>" + esc(s.label) + "</span>";
       btn.addEventListener("click", function () {
         chartHidden[s.key] = !chartHidden[s.key];
@@ -3972,7 +4002,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (chartHidden[s.key]) return;
       var sw = s.dashed
         ? '<span class="lg-swatch dashed" style="border-color:var(' + s.colorVar + ')"></span>'
-        : '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span>';
+        : '<span class="lg-swatch solid" style="background:var(' + s.colorVar + ')"></span>';
       html += '<div class="tt-row">' + sw +
         '<span class="tt-k">' + esc(s.label) + "</span><b>" + fmtWonFull(s.values[index]) + "</b></div>";
     });
@@ -4023,11 +4053,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     var series = chartData.series.filter(function (s) { return !chartHidden[s.key]; });
     var n = chartData.calendar.length;
-    var pad = { l: cssW < 380 ? 56 : 64, r: 10, t: 12, b: 24 };
+    var pad = { l: 64, r: 10, t: 12, b: 24 };
     var plotW = Math.max(10, cssW - pad.l - pad.r);
     var plotH = Math.max(10, cssH - pad.t - pad.b);
-
-    chartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n };
 
     if (!series.length || n < 2) {
       ctx.fillStyle = colors.muted;
@@ -4060,8 +4088,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     var yMax = Math.ceil(maxV / step) * step;
     if (yMin < 0) yMin = 0;
     if (yMax <= yMin) yMax = yMin + step;
-    chartGeom.yMin = yMin;
-    chartGeom.yMax = yMax;
+    // v44-55: 가장 긴 Y 라벨(예: "10억")이 왼쪽에서 잘리지 않도록 왼쪽 여백을 실측해 확보
+    ctx.font = "11px " + fontFamily;
+    var maxYLW = 0;
+    for (var lyv = yMin; lyv <= yMax + step * 0.001; lyv += step) {
+      maxYLW = Math.max(maxYLW, ctx.measureText(fmtAxis(lyv)).width);
+    }
+    pad.l = Math.max(cssW < 380 ? 56 : 64, Math.ceil(maxYLW) + 16);
+    plotW = Math.max(10, cssW - pad.l - pad.r);
+    plotH = Math.max(10, cssH - pad.t - pad.b);
+    chartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n, yMin: yMin, yMax: yMax };
 
     function xAt(i) { return pad.l + (i / (n - 1)) * plotW; }
     function yAt(v) { return pad.t + (yMax - v) / (yMax - yMin) * plotH; }
@@ -4206,6 +4242,21 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       chartHover = -1;
       chartDraw();
     });
+
+    /* v44-55: 툴팁 닫기 — 툴팁 자체 탭 · 차트 바깥 터치 · 빈 곳 클릭 시 즉시 닫힘 */
+    function closeChartTipNow() {
+      if (chartHover !== -1) { chartHover = -1; if (chartData) chartDraw(); }
+      hideTip();
+    }
+    function onDocDownForTip(e) {
+      if (!chartEls.canvas) return;
+      if (e.target === chartEls.canvas) return;   // 차트 안 터치는 캔버스 핸들러가 표시
+      closeChartTipNow();
+    }
+    document.addEventListener("pointerdown", onDocDownForTip, true);
+    document.addEventListener("touchstart", onDocDownForTip, true);
+    document.addEventListener("click", onDocDownForTip, true);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeChartTipNow(); });
 
     window.addEventListener("resize", function () { if (chartData) chartDraw(); });
     if (typeof ResizeObserver !== "undefined") {
@@ -4598,7 +4649,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     isCfgOpen: function () { return sheetOpen; },
     getCondSummary: function () { return condSummaryEl ? condSummaryEl.textContent : ""; },
     getActiveTab: function () { return activeResultTab; },
-    setResultTab: function (t) { setResultTab(t); }
+    setResultTab: function (t) { setResultTab(t); },
+    /* v44-55 검증용 — 차트 기하(왼쪽 여백·Y 범위) */
+    getChartGeom: function () { return chartGeom; },
+    getSimChartGeom: function () { return simChartGeom; }
   };
 
   if (document.readyState === "loading") {
@@ -4608,8 +4662,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-54" defer></script>
-<script src="./nav-drawer.js?v=44-54" defer></script>
+<script src="./pwa-banner.js?v=44-55" defer></script>
+<script src="./nav-drawer.js?v=44-55" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -484,6 +484,7 @@
   .g-arrow { color: var(--accent-ink); font-weight: 700; }
   .g-sub { display: block; margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
   .g-zero { font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .g-tip { margin-top: 7px; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font-size: 12px; font-weight: 600; line-height: 1.55; word-break: keep-all; }
   .g-map { margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: var(--bg); }
   .g-map-title { font-size: 11.5px; font-weight: 800; color: var(--accent-ink); margin-bottom: 4px; }
   .g-map ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 3px; font-size: 12px; line-height: 1.55; word-break: keep-all; }
@@ -968,7 +969,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
 </head>
 <body>
 <div class="wrap">
@@ -994,6 +995,36 @@
     <p class="sub-lead">연금저축·IRP·ISA·일반계좌, 세금을 아끼는 최적의 배분 방향을 제시해요.</p>
     <p class="sub">투자금과 배당 ETF 구성을 넣으면 일반계좌·중개형 ISA·연금저축·IRP에 어떻게 나눠 담는 게 세금·건보료 면에서 가장 유리한지 비교하고 최적 배분안을 제안합니다.</p>
   </header>
+
+  <!-- v44-55: 📁 내 플랜 접힘 바를 화면 맨 위로 이동 -->
+  <details class="scn-plans-fold" id="scnPlansFold">
+    <summary class="scn-plans-sum"><span class="spf-t">📁 내 플랜 <small id="scnPlansCount">0</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
+    <div class="scn-plans-body">
+  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
+  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
+    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
+      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
+    </span>
+    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
+    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
+  </section>
+
+  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
+  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
+    <div class="scn-row">
+      <span class="scn-title">📁 내 시나리오 <small id="scnCount">0</small></span>
+      <span class="scn-acts">
+        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
+        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
+      </span>
+    </div>
+    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
+  </div>
+
+
+    </div>
+  </details>
 
   <!-- v44-51: 상단 포트폴리오 칩 [전체 / 내 계좌 ▾] + [직접 계산하기] -->
   <div class="rlp-topbar" id="rlpTopbar">
@@ -1053,37 +1084,10 @@
     <div class="rlp-acctbar" id="acctBar" role="img" aria-label="계좌별 추천 배분 비중"></div>
     <ul class="rlp-acctlist" id="acctBarList"></ul>
     <p class="rlp-acctsum" id="acctBarSum">연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.</p>
+    <!-- v44-55: IRP 체크했는데 0원일 때 — 실전 절세 활용 팁 -->
+    <p class="rlp-accttip" id="acctIrpTip" hidden></p>
   </section>
 
-  <!-- v44-53: 저장한 플랜 관리 — 첫 화면에서는 접힘 1줄 (첫 화면 = 절세계좌 칩 → 절세액 → 추천 배분 4칸) -->
-  <details class="scn-plans-fold" id="scnPlansFold">
-    <summary class="scn-plans-sum"><span class="spf-t">📁 내 플랜 <small id="scnPlansCount">0</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
-    <div class="scn-plans-body">
-  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
-  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
-      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
-    </span>
-    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
-    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
-  </section>
-
-  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
-  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
-    <div class="scn-row">
-      <span class="scn-title">📁 내 시나리오 <small id="scnCount">0</small></span>
-      <span class="scn-acts">
-        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
-        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
-      </span>
-    </div>
-    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
-  </div>
-
-
-    </div>
-  </details>
 
   <!-- v27: 절세계좌 보유분은 리밸런싱에서 제외 — 연동 + 절세계좌 보유분이 있을 때만 표시 -->
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
@@ -1488,8 +1492,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-54"></script>
-<script src="./demo-session.js?v=44-54"></script>
+<script src="./rl-portfolio.js?v=44-55"></script>
+<script src="./demo-session.js?v=44-55"></script>
 <script>
 (function () {
   "use strict";
@@ -3250,10 +3254,10 @@
         }
         if (groups.length === 1) {
           var gp = groups[0];
-          bHtml += "<div class=\"rb-line\"><span class=\"rb-yrb\">" + gp.start + "~" + gp.end + "년 차</span> 매년 월 적립 " + fmtManNum(y1Total) + "만 원 <span class=\"g-arrow\">→</span> " + monthBits(acctSums(gp.ym), gp.ym).join(" · ") + "</div>";
+          bHtml += "<div class=\"rb-line\"><span class=\"rb-yrb\">" + gp.start + "~" + gp.end + "년 차</span> 매년 <strong>" + fmtManNum(y1Total) + "만 원</strong> <span class=\"g-arrow\">→</span> " + monthBits(acctSums(gp.ym), gp.ym).join(" · ") + "</div>";
         } else {
           var g2 = r.yearly[1].monthlyAlloc;
-          bHtml += "<div class=\"rb-line\"><span class=\"rb-yrb\">2년 차</span> 월 적립 " + fmtManNum(y1Total) + "만 원 <span class=\"g-arrow\">→</span> " + monthBits(acctSums(g2), g2).join(" · ") + "</div>";
+          bHtml += "<div class=\"rb-line\"><span class=\"rb-yrb\">2년 차</span> 매년 <strong>" + fmtManNum(y1Total) + "만 원</strong> <span class=\"g-arrow\">→</span> " + monthBits(acctSums(g2), g2).join(" · ") + "</div>";
         }
       }
 
@@ -3454,7 +3458,12 @@
         bodyHtml += "<span class=\"g-sub\">" + sub + "</span>";
       } else if (room > 0) {
         if (def.key === "irp") {
-          bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 안전자산 30% 이상 의무 때문에 지금 구성으로는 담을 수 없어요. 채권·CD금리 ETF를 30% 이상 넣을 때만 이 한도를 쓸 수 있어요.</div>";
+          var irpTipMan = Math.max(100, Math.round((Number(room) || 3000000) / 10000));
+          var irpTipRisk = Math.round(irpTipMan * 0.7);
+          var irpTipSafe = irpTipMan - irpTipRisk;
+          var irpTipLo = Math.round(irpTipMan * 0.132), irpTipHi = Math.round(irpTipMan * 0.165);
+          bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 안전자산 30% 이상 의무 때문에 지금 구성으로는 담을 수 없어요. 채권·CD금리 ETF를 30% 이상 넣을 때만 이 한도를 쓸 수 있어요.</div>" +
+            "<div class=\"g-tip\">💡 <strong>IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁</strong>: 위험자산 " + irpTipRisk.toLocaleString("ko-KR") + "만(70%) + 채권/CD금리 등 안전자산 " + irpTipSafe.toLocaleString("ko-KR") + "만(30%)으로 채우면 세액공제 약 " + irpTipLo.toLocaleString("ko-KR") + "~" + irpTipHi.toLocaleString("ko-KR") + "만 원을 더 아낼 수 있어요.</div>";
         } else {
           bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 담을 수 있는 국내 상장 상품이 없어요.</div>";
         }
@@ -3787,6 +3796,24 @@
       if (state.usePension && !(sums.pension > 0)) zeroNotes.push("연금저축은 남은 한도나 담을 금액이 없어요");
       hintEl.hidden = zeroNotes.length === 0;
       hintEl.textContent = zeroNotes.length ? ("0원 계좌 · " + zeroNotes.join(" · ")) : "";
+    }
+    /* v44-55: IRP 체크 시 0원이어도 실전 절세 활용 팁 — 위험자산 70% + 안전자산 30%로 채우면 세액공제 40~50만 원 추가 */
+    var irpTipEl = $("acctIrpTip");
+    if (irpTipEl) {
+      var showIrpTip = !!state.useIrp && !(sums.irp > 0);
+      irpTipEl.hidden = !showIrpTip;
+      if (showIrpTip) {
+        var irpTipMan = 300;
+        var penUsedMan = state.pensionMode === "max" ? 0 : Math.min(Number(state.pensionRoom) || 0, 600);
+        var irpRoomMan = Number(state.irpRoom) || 300;
+        if (state.pensionMode !== "max") irpTipMan = Math.max(50, Math.min(irpRoomMan, 900 - penUsedMan));
+        else irpTipMan = Math.max(50, Math.min(irpRoomMan, 900));
+        var irpRiskMan = Math.round(irpTipMan * 0.7), irpSafeMan = irpTipMan - irpRiskMan;
+        var irpCreditLo = Math.round(irpTipMan * 0.132), irpCreditHi = Math.round(irpTipMan * 0.165);
+        irpTipEl.textContent = "💡 IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁: 위험자산 " + irpRiskMan.toLocaleString("ko-KR") +
+          "만(70%) + 채권/CD금리 등 안전자산 " + irpSafeMan.toLocaleString("ko-KR") + "만(30%)으로 채우면 세액공제 약 " +
+          irpCreditLo.toLocaleString("ko-KR") + "~" + irpCreditHi.toLocaleString("ko-KR") + "만 원을 더 아낼 수 있어요.";
+      }
     }
   }
 
@@ -4520,8 +4547,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-54" defer></script>
-<script src="./nav-drawer.js?v=44-54" defer></script>
+<script src="./pwa-banner.js?v=44-55" defer></script>
+<script src="./nav-drawer.js?v=44-55" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

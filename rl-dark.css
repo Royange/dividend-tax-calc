@@ -429,6 +429,8 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 .rlp-acctlist .v { font-size: 15px; font-weight: 800; color: var(--ink, #121916); letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rlp-acctlist .p { font-size: 11px; font-weight: 600; color: var(--muted, #5C6963); }
 .rlp-acctsum { margin: 10px 0 0; font-size: 11.5px; font-weight: 600; color: var(--muted, #5C6963); line-height: 1.5; word-break: keep-all; }
+.rlp-accttip { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font-size: 11.5px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+.rlp-accttip[hidden] { display: none; }
 .rlp-sheet-scrim { position: fixed; inset: 0; background: rgba(10, 16, 14, .46); z-index: 2147480050; }
 .rlp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480051; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; background: var(--bg, #F4F6F5); color: var(--ink, #121916); border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .22); }
 .rlp-sheet[hidden], .rlp-sheet-scrim[hidden] { display: none !important; }

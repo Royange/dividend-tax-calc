@@ -188,6 +188,11 @@
   }
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
   .hint strong { color: var(--ink); }
+  /* v44-55: 파이어 계산 원리 3줄 */
+  .fire-principle { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg, #F4F6F5); }
+  .fire-principle .fp-title { font-size: 12px; font-weight: 800; color: var(--accent-ink, #163A2B); letter-spacing: -0.01em; margin-bottom: 5px; }
+  .fire-principle .fp-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+  .fire-principle .fp-list b { color: var(--ink); font-weight: 700; }
 
   /* ⓘ 접이식 보조 설명 (기본 접힘 · 터치 36px · 대비 4.5:1 이상) */
   details.info-tip { margin: 6px 0 0; }
@@ -824,7 +829,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-54" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
 </head>
 <body>
 <div class="wrap">
@@ -1097,6 +1102,15 @@
     </div>
     <p class="hint chart-rate-warn" id="chartRateWarn" hidden style="color:var(--warn,#9c5a0c);font-weight:700;"></p>
     <p class="hint" id="chartNote"></p>
+    <!-- v44-55: 파이어 계산 원리 3줄 — 누구나 3초 만에 이해 -->
+    <div class="fire-principle" id="firePrinciple" aria-label="파이어 계산 원리 3줄">
+      <div class="fp-title">파이어 계산 원리 3줄</div>
+      <ol class="fp-list">
+        <li><b>배당률 ≤ 기대수익률</b> (예: SCHD 4% ≤ 6%) → 배당만 쓰고 남은 수익이 복리로 불어나 평생 유지·성장해요.</li>
+        <li><b>배당률 &gt; 기대수익률</b> (예: 커버드콜 13% &gt; 6%) → 단순 계산 시 중도 소진되므로 기대수익률(6%) 기준으로 90세까지 유지되는 진짜 필요 자산을 계산해요.</li>
+        <li><b>시나리오 차이</b> → 낙관(8%)은 자산이 빨리 모여 일찍 은퇴하지만 목표 원금이 작고, 보수(4%)는 늦게 은퇴해 목표 원금이 커요.</li>
+      </ol>
+    </div>
   </section>
 
   <details class="rlp-more" id="fireScnFold">
@@ -1459,8 +1473,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-54"></script>
-<script src="./demo-session.js?v=44-54"></script>
+<script src="./rl-portfolio.js?v=44-55"></script>
+<script src="./demo-session.js?v=44-55"></script>
 <script>
 (function () {
   "use strict";
@@ -2466,7 +2480,8 @@
         var depAgeRounded = depletionAge !== null ? Math.round(depletionAge) : null;
         depletionWarn.hidden = false;
         depletionBadge.hidden = depAgeRounded === null;
-        depletionBadge.textContent = depAgeRounded !== null ? ("⚠️ 약 " + depAgeRounded + "세 자산 소진 주의") : "";
+        var swrTxt = String(Math.round(Number(st.swrPct) * 100) / 100);
+        depletionBadge.textContent = depAgeRounded !== null ? ("⚠️ 단순 계산(배당률 " + swrTxt + "%) 시 약 " + depAgeRounded + "세 소진") : "";
         depletionSub.textContent = "(배당률 " + fmtPct(Number(st.swrPct), 2) + " 단순 계산은 " + fmtEokCompact(res.simpleFireNumber) +
           (depAgeRounded !== null ? (" · 약 " + depAgeRounded + "세 소진") : "") +
           "이라 기대수익률 " + fmtPct(Number(st.retPct), 1) + " 기준으로 계산했어요)";
@@ -2811,13 +2826,16 @@
       var depAgeWarn = res.depletionAge !== null ? Math.round(res.depletionAge) : null;
       chartRateWarnEl.hidden = !lowRetWarn;
       chartRateWarnEl.textContent = lowRetWarn
-        ? ("※ 기대수익률(" + fmtPct(Number(st.retPct), 0) + ")이 배당률(" + fmtPct(Number(st.swrPct), 0) + ")보다 낮아 " +
-           (depAgeWarn !== null ? ("약 " + depAgeWarn + "세에 자산이 소진돼요.") : "은퇴 후 평가액이 줄어들어요."))
+        ? ("※ 배당률(" + fmtPct(Number(st.swrPct), 0) + ")이 기대수익률(" + fmtPct(Number(st.retPct), 0) + ")보다 높아 단순 계산 시 " +
+           (depAgeWarn !== null ? ("약 " + depAgeWarn + "세에 소진돼요.") : "은퇴 후 평가액이 줄어요.") +
+           " 위 목표 자산·은퇴 나이는 90세 유지 기준으로 계산했어요.")
         : "";
     }
     chartNote.textContent = (taxOn
       ? "은퇴 후에는 매달 (세전 필요 배당 − 65세 이후 국민연금)만큼 인출해 배당소득세·건보료를 내고 생활비로 쓴다고 가정했어요. "
-      : "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. ") + "세로축은 실제 금액 비율(선형 눈금)로 표시했어요.";
+      : "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. ") +
+      "보수(" + SCENARIO_RATES[0] + "%)는 필요 자산이 커서 늦게 은퇴하고, 낙관(" + SCENARIO_RATES[2] + "%)은 필요 자산이 작아 일찍 은퇴해요. " +
+      "세로축은 실제 금액 비율(선형 눈금)로 표시했어요.";
 
     window.__fire = {
       state: (function () { var o = {}; for (var k in state) o[k] = state[k]; return o; })(),
@@ -3092,6 +3110,7 @@
         y: top + 1, h: 17
       };
     }
+    var targetBox = null;
     if (hasTargetLine) {
       var tLabel = "목표 " + fmtAxis(fireTarget / 10000);
       ctx.font = "700 10px " + font;
@@ -3104,6 +3123,7 @@
         var yOverlap = !(tBy + tH <= retireBox.y || tBy >= retireBox.y + retireBox.h);
         if (xOverlap && yOverlap) tBy = Math.min(bottom - tH, yTarget + 6); /* 겹치면 점선 아래로 */
       }
+      targetBox = { x: tBx, y: tBy, w: tTw + tPad * 2, h: tH };
       ctx.fillStyle = cardBg;
       roundRect(ctx, tBx, tBy, tTw + tPad * 2, tH, 5);
       ctx.fill();
@@ -3124,6 +3144,45 @@
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       ctx.fillText(retireBox.label, retireBox.x + retireBox.w / 2, retireBox.y + retireBox.h / 2 + 0.5);
+    }
+
+    /* v44-55: 보수·낙관 시나리오의 은퇴 나이를 각 은퇴 마커 점 옆에 같은 색 소형 라벨로 —
+       기본(가운데)은 상단 '은퇴 XX세' pill 유지. 겹치면 위/아래 오프셋으로 회피 */
+    var placedBoxes = [];
+    if (retireBox) placedBoxes.push(retireBox);
+    if (targetBox) placedBoxes.push(targetBox);
+    for (var sr = 0; sr < res.scenarios.length; sr++) {
+      if (sr === 1) continue;
+      var scR = res.scenarios[sr];
+      if (!scR || !(scR.retireMonth >= 0 && scR.retireMonth <= res.horizonMonths) || scR.retireAge == null) continue;
+      var rAgeLabel = fmtAge(scR.retireAge);
+      var rDotX = xOfAge(startAge + scR.retireMonth / 12);
+      var rDotY = clamp(yOfWon(scR.series[scR.retireMonth]), top, bottom);
+      ctx.font = "700 9.5px " + font;
+      var rlW = Math.ceil(ctx.measureText(rAgeLabel).width) + 8;
+      var rlH = 14;
+      var rlX = clamp(rDotX - rlW / 2, left + 1, right - rlW - 1);
+      var rCands = [rDotY - 7 - rlH, rDotY + 7];   /* 기본: 점 위 → 겹치면 아래 */
+      var rlY = null;
+      for (var rci = 0; rci < rCands.length; rci++) {
+        var candY = rCands[rci];
+        if (candY < top + 1 || candY + rlH > bottom - 1) continue;
+        var rHit = false;
+        for (var rpi = 0; rpi < placedBoxes.length; rpi++) {
+          var pbx = placedBoxes[rpi];
+          if (!(rlX + rlW + 2 <= pbx.x || rlX >= pbx.x + pbx.w + 2 || candY + rlH + 2 <= pbx.y || candY >= pbx.y + pbx.h + 2)) { rHit = true; break; }
+        }
+        if (!rHit) { rlY = candY; break; }
+      }
+      if (rlY === null) rlY = (rCands[0] >= top + 1 ? rCands[0] : Math.min(bottom - rlH - 1, rCands[1]));
+      placedBoxes.push({ x: rlX, y: rlY, w: rlW, h: rlH });
+      ctx.fillStyle = lineColors[sr];
+      roundRect(ctx, rlX, rlY, rlW, rlH, 4);
+      ctx.fill();
+      ctx.fillStyle = (sr === 0) ? "#141210" : (isDark ? "#10201C" : "#FFFFFF");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(rAgeLabel, rlX + rlW / 2, rlY + rlH / 2 + 0.5);
     }
 
     chartModel = {
@@ -3724,8 +3783,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-54" defer></script>
-<script src="./nav-drawer.js?v=44-54" defer></script>
+<script src="./pwa-banner.js?v=44-55" defer></script>
+<script src="./nav-drawer.js?v=44-55" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
