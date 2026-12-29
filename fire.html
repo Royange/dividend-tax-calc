@@ -278,6 +278,24 @@
     font-variant-numeric: tabular-nums; word-break: keep-all; white-space: nowrap;
   }
   .hero-main .hero-timing-sub[hidden] { display: none; }
+  /* v44-55: 배당률 > 기대수익률일 때 — 소진 경고 배지 + 실제 기준 안내 */
+  .hero-main .hero-depletion {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    margin-top: 3px;
+  }
+  .hero-main .hero-depletion[hidden] { display: none; }
+  .hero-main .hero-depletion .hd-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 999px;
+    background: var(--warn-soft); color: var(--warn);
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3;
+    white-space: nowrap; font-variant-numeric: tabular-nums;
+  }
+  .hero-main .hero-depletion .hd-badge[hidden] { display: none; }
+  .hero-main .hero-depletion .hd-sub {
+    font-size: 11.5px; font-weight: 700; color: var(--warn);
+    line-height: 1.45; word-break: keep-all; font-variant-numeric: tabular-nums;
+  }
   .hero-main .hero-fire {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px;
     margin-top: 2px; font-variant-numeric: tabular-nums;
@@ -595,14 +613,10 @@
   /* v44: 빈 상태 카드 → 한 줄 슬림 바 ([자동 연동 배지] + [+ 첫 플랜 만들기] + [예시]) */
   .scn-empty.scn-slim { display: flex; align-items: center; gap: 7px; text-align: left; padding: 9px 10px; margin-bottom: 10px; }
   .scn-empty.scn-slim[hidden] { display: none; }
-  .scn-empty.scn-slim .scn-empty-pf {
-    flex: 1 1 auto; min-width: 0; justify-content: flex-start; margin: 0; padding: 5px 9px;
-    gap: 5px; border-radius: 999px; font-size: 11px; line-height: 1.3; text-align: left;
-  }
-  .scn-empty.scn-slim .scn-empty-pf .sepf-ic { width: 16px; height: 16px; font-size: 9.5px; }
-  .scn-empty.scn-slim .scn-empty-pf .sepf-tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  /* v44-55: 빈 상태 슬림 바 — 포트폴리오 연동 배지는 바로 아래 '적용 조건' 카드와 중복이라 숨기고 버튼 2개만 */
+  .scn-empty.scn-slim .scn-empty-pf { display: none; }
   .scn-empty.scn-slim .scn-empty-first {
-    flex: 0 0 auto; width: auto; min-height: 36px; padding: 0 13px; border-radius: 999px;
+    flex: 1 1 auto; width: auto; min-height: 38px; padding: 0 13px; border-radius: 999px;
     font-size: 12.5px; letter-spacing: -0.01em; white-space: nowrap; box-shadow: none;
   }
   .scn-empty.scn-slim .scn-empty-demo {
@@ -619,6 +633,7 @@
   .fire-brk[hidden] { display: none; }
   .fire-brk .fb-line { padding: 2px 0; color: var(--muted); font-weight: 700; word-break: keep-all; }
   .fire-brk .fb-line .fb-num { color: var(--ink); font-weight: 800; }
+  .fire-brk .fb-line .fb-basis { color: var(--muted); font-weight: 700; }
   .fire-brk .fb-line.fb-minus { color: var(--bad); }
   .fire-brk .fb-line.fb-minus .fb-num { color: var(--bad); }
   .fire-brk .fb-line.fb-final {
@@ -845,7 +860,7 @@
 
   <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) · 결과 카드가 첫 화면에 바로 보이도록 -->
   <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite" hidden>
       <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
       <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
     </span>
@@ -900,6 +915,11 @@
       <div class="hero-label" id="heroLabel">은퇴 가능 시점 (연 기대수익률 6.0% 기준)</div>
       <div class="hero-timing" id="retireTiming">—</div>
       <div class="hero-timing-sub" id="retireTimingSub" hidden></div>
+      <!-- v44-55: 배당률 > 기대수익률이면 배당률 단순 계산은 소진 → 경고 배지 + 실제 기준 안내 -->
+      <div class="hero-depletion" id="depletionWarn" hidden>
+        <span class="hd-badge" id="depletionBadge"></span>
+        <span class="hd-sub" id="depletionSub"></span>
+      </div>
       <div class="hero-fire"><span class="hf-k">필요 자산</span><strong id="fireNumber">—</strong><span class="tax-badge" id="taxBadge">배당세 반영</span></div>
       <div class="hero-sub" id="heroSub">—</div>
     </div>
@@ -1697,6 +1717,15 @@
     return sign + rounded.toLocaleString("ko-KR") + "만 원";
   }
   function fmtWon(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
+  /* v44-55: 안내 1줄용 짧은 금액 
+     예: 749,660,000 → "7.5억", 150,000,000 → "1.5억", 1억 미만은 만 원 표기 */
+  function fmtEokCompact(won) {
+    if (!isFinite(won) || won <= 0) return "0원";
+    var eok10 = Math.round(won / 10000000); // 0.1억 단위
+    if (eok10 < 10) return fmtMan(won / 10000);
+    var e1 = Math.floor(eok10 / 10), d = eok10 % 10;
+    return d === 0 ? (e1 + "억") : (e1 + "." + d + "억");
+  }
   function fmtPct(v, digits) { return v.toFixed(digits == null ? 1 : digits) + "%"; }
   function fmtMonthsPeriod(months) {
     if (months === 0) return "이미 달성";
@@ -1922,35 +1951,58 @@
     var swr = st.swrPct / 100;
     var annualPension = st.pension * 10000 * 12;
 
-    function requiredAt(age) {
+    /* v44-55: 90세까지 자산이 유지되는 실제 기준 — 인출률(배당률)이 기대수익률보다 높으면
+       원금이 줄어들므로 인출률을 min(배당률, 기대수익률)로 캡한다.
+       캡한 경우(useMonthly)는 실제 시뮬레이션과 같은 월 단위 인출·월복리로 계산해
+       은퇴 후 잔고가 65세 이후 평평하게 유지되도록 맞춘다.
+       배당률 ≤ 기대수익률이면 기존과 100% 동일한 연 단위 공식을 그대로 쓴다. */
+    function requiredAtRate(age, rate, useMonthly) {
       if (annualNeed <= 0) return 0;
-      if (annualPension <= 0) return annualNeed / swr;
+      if (!(rate > 0)) return 0;
+      var mPen = Math.min(annualPension, annualNeed);
+      if (useMonthly) {
+        var rm = Math.pow(1 + rate, 1 / 12) - 1;
+        if (!(rm > 0)) return 0;
+        if (age < 65) {
+          var months = (65 - age) * 12;
+          return Math.max(0, (annualNeed / 12) / rm - ((mPen / 12) / rm) / Math.pow(1 + rm, months));
+        }
+        return Math.max(0, annualNeed - annualPension) / 12 / rm;
+      }
+      if (annualPension <= 0) return annualNeed / rate;
       if (age < 65) {
         var years = 65 - age;
-        var pvPension = (Math.min(annualPension, annualNeed) / swr) / Math.pow(1 + swr, years);
-        return Math.max(0, annualNeed / swr - pvPension);
+        var pvPension = (mPen / rate) / Math.pow(1 + rate, years);
+        return Math.max(0, annualNeed / rate - pvPension);
       }
-      return Math.max(0, annualNeed - annualPension) / swr;
+      return Math.max(0, annualNeed - annualPension) / rate;
     }
+    var isYieldMode = st.rateMode !== "swr";
+    var mainCapped = isYieldMode && Number(st.swrPct) > Number(st.retPct);
+    var mainEffRate = mainCapped ? st.retPct / 100 : swr;
+    function requiredAt(age) { return requiredAtRate(age, mainEffRate, mainCapped); }
 
     var horizonMonths = Math.max(12, Math.round((MAX_AGE - st.age) * 12));
 
-    function project(annualPct) {
+    function project(annualPct, rawSwr) {
       var r = Math.pow(1 + annualPct / 100, 1 / 12) - 1;
+      /* v44-55: 표시용(기본)은 min(배당률, 기대수익률) / rawSwr=true는 배당률 그대로(소진 안내용) */
+      var capped = !rawSwr && isYieldMode && (Number(st.swrPct) > Number(annualPct));
+      var effRate = rawSwr ? swr : (capped ? annualPct / 100 : swr);
       var M = st.monthly * 10000;
       var bal = st.assets * 10000;
       var series = [bal];
       var retireMonth = -1;
       var fireAtRetire = null;
-      if (bal >= requiredAt(st.age)) {
+      if (bal >= requiredAtRate(st.age, effRate, capped)) {
         retireMonth = 0;
-        fireAtRetire = requiredAt(st.age);
+        fireAtRetire = requiredAtRate(st.age, effRate, capped);
       }
       for (var m = 1; m <= horizonMonths; m++) {
         var age = st.age + m / 12;
         if (retireMonth < 0) {
           bal = bal * (1 + r) + M;
-          var req = requiredAt(age);
+          var req = requiredAtRate(age, effRate, capped);
           if (bal >= req) { retireMonth = m; fireAtRetire = req; }
         } else {
           var pensionMonthly = age >= 65 ? st.pension * 10000 : 0;
@@ -1962,12 +2014,15 @@
       }
       return {
         rate: annualPct,
+        effectiveRatePct: effRate * 100,
+        capped: capped,
         monthlyRate: r,
         series: series,
         horizonMonths: horizonMonths,
         retireMonth: retireMonth,
         retireAge: retireMonth >= 0 ? st.age + retireMonth / 12 : null,
-        fireAtRetire: fireAtRetire
+        fireAtRetire: fireAtRetire,
+        requiredAt: function (age) { return requiredAtRate(age, effRate, capped); }
       };
     }
 
@@ -1976,6 +2031,15 @@
     for (var s = 0; s < SCENARIO_RATES.length; s++) {
       var sc = project(SCENARIO_RATES[s]);
       scenarios.push(sc);
+    }
+    /* v44-55: 배당률 그대로 계산한 단순 FIRE — 소진 나이·안내 문구용 */
+    var simpleMain = project(st.retPct, true);
+    var simpleFireNumber = simpleMain.retireMonth >= 0 ? simpleMain.fireAtRetire : requiredAtRate(MAX_AGE, swr, false);
+    var depletionAge = null;
+    if (simpleMain.retireMonth >= 0) {
+      for (var dm = simpleMain.retireMonth; dm < simpleMain.series.length; dm++) {
+        if (simpleMain.series[dm] <= 0) { depletionAge = st.age + dm / 12; break; }
+      }
     }
 
     // 메인 필요 자산: 도달했으면 그 시점의 필요 자산, 90세까지 미달이면 90세 기준
@@ -2015,6 +2079,11 @@
       property: prop,
       nhis: nhis,
       swr: swr,
+      effectiveSwrPct: mainEffRate * 100,
+      lowRet: mainCapped,
+      simpleMain: simpleMain,
+      simpleFireNumber: simpleFireNumber,
+      depletionAge: depletionAge,
       annualPension: annualPension,
       requiredAt: requiredAt,
       mainProj: mainProj,
@@ -2056,6 +2125,7 @@
   var incomeModeLabel = $("incomeModeLabel"), householdLabel = $("householdLabel"), propModeLabel = $("propModeLabel"), modePill = $("modePill"), resultPill = $("resultPill");
 
   var fireHero = $("fireHero"), heroLabel = $("heroLabel"), retireTiming = $("retireTiming"), retireTimingSub = $("retireTimingSub"), fireNumberEl = $("fireNumber"), heroSub = $("heroSub");
+  var depletionWarn = $("depletionWarn"), depletionBadge = $("depletionBadge"), depletionSub = $("depletionSub");
   var fireBreakdown = $("fireBreakdown"), fbFull = $("fbFull"), fbPension = $("fbPension"), fbFinal = $("fbFinal");
   var currentBox = $("currentBox"), currentAssetsVal = $("currentAssetsVal"), currentAssetsSub = $("currentAssetsSub");
   var gapBox = $("gapBox"), gapVal = $("gapVal"), gapSub = $("gapSub");
@@ -2349,6 +2419,10 @@
     var fire = res.fireNumber;
     var mainProj = res.mainProj;
     var swrPct = st.swrPct;
+    /* v44-55: 배당률 > 기대수익률이면 90세까지 유지되는 실제 인출률 = 기대수익률 */
+    var lowRet = !!res.lowRet;
+    var effSwrPct = lowRet ? Number(st.retPct) : Number(st.swrPct);
+    var depletionAge = res.depletionAge;
     var tax = res.tax;
     var taxTotal = tax.taxTotal;
     var netAfterTax = res.annualNeed - taxTotal;               // 세금만 뺀 세후 실수령(연)
@@ -2386,23 +2460,73 @@
     }
     fireNumberEl.textContent = fmtMan(fire / 10000);
 
-    var fireSub = (taxOn ? "세전 필요 배당 " : "연 필요 인출액 ") + fmtMan(res.annualNeed / 10000) + " ÷ " + (isYield ? "배당수익률 " : "인출률 ") + fmtPct(swrPct, 2);
+    /* v44-55: 배당률 > 기대수익률 — 배당률 단순 계산의 소진 경고 배지 + 실제 기준 안내 1줄 */
+    if (depletionWarn) {
+      if (lowRet) {
+        var depAgeRounded = depletionAge !== null ? Math.round(depletionAge) : null;
+        depletionWarn.hidden = false;
+        depletionBadge.hidden = depAgeRounded === null;
+        depletionBadge.textContent = depAgeRounded !== null ? ("⚠️ 약 " + depAgeRounded + "세 자산 소진 주의") : "";
+        depletionSub.textContent = "(배당률 " + fmtPct(Number(st.swrPct), 2) + " 단순 계산은 " + fmtEokCompact(res.simpleFireNumber) +
+          (depAgeRounded !== null ? (" · 약 " + depAgeRounded + "세 소진") : "") +
+          "이라 기대수익률 " + fmtPct(Number(st.retPct), 1) + " 기준으로 계산했어요)";
+      } else {
+        depletionWarn.hidden = true;
+        depletionBadge.hidden = true;
+        depletionBadge.textContent = "";
+        depletionSub.textContent = "";
+      }
+    }
+
+    var fireSub = (taxOn ? "세전 필요 배당 " : "연 필요 인출액 ") + fmtMan(res.annualNeed / 10000) + " ÷ " +
+      (lowRet ? "기대수익률 " : (isYield ? "배당수익률 " : "인출률 ")) + fmtPct(effSwrPct, 2) + (lowRet ? "(월복리)" : "");
     if (res.annualPension > 0) fireSub += " → 국민연금 반영 후 " + fmtMan(fire / 10000);
     if (taxOn) fireSub += " · 세후·건보 후 월 " + fmtWon(netAfterAllMonthly);
 
     // v44: 필요 자산 계산 내역 (연 배당 ÷ 수익률 = A → 국민연금 반영 −B → 최종 C)
     if (fireBreakdown && fbFull && fbPension && fbFinal) {
-      var fbFullWon = swrPct > 0 ? (res.annualNeed / (swrPct / 100)) : 0;
+      /* v44-55: 배당률 > 기대수익률(lowRet)이면 월 단위 인출·월복리 기준으로 계산해 시뮬레이션과 일치시킨다 */
+      var fbMonthMode = lowRet;
+      var fbRate = effSwrPct / 100;
+      var fbRm = fbMonthMode ? (Math.pow(1 + fbRate, 1 / 12) - 1) : 0;
+      var fbFullWon = fbMonthMode
+        ? (fbRm > 0 ? (res.annualNeed / 12) / fbRm : 0)
+        : (fbRate > 0 ? res.annualNeed / fbRate : 0);
       var fbDeduct = Math.max(0, fbFullWon - fire);
       var fbShow = res.annualPension > 0 && fbFullWon > 0 && fbDeduct > 0.5;
       fireBreakdown.hidden = !fbShow;
       if (fbShow) {
         var fbAgeBasis = reached ? mainProj.retireAge : MAX_AGE;
         var fbKindWord = taxOn ? "세전 필요 배당 " : "연 필요 인출액 ";
-        fbFull.innerHTML = "1) " + fbKindWord + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 2) +
-          " = 약 <span class=\"fb-num\">" + fmtMan(fbFullWon / 10000) + "</span>";
-        fbPension.innerHTML = "2) 국민연금 반영 <span class=\"fb-num\">− " + fmtMan(fbDeduct / 10000) + "</span> (월 " +
-          fmtMan(st.pension) + " · " + (fbAgeBasis < 65 ? Math.round(fbAgeBasis) + "세 기준 65세부터" : "65세부터") + " 현재가치)";
+        if (fbMonthMode) {
+          fbFull.innerHTML = "1) " + fbKindWord + fmtMan(res.annualNeed / 10000) + " → 월 " + fmtMan(res.annualNeed / 120000) + " ÷ 월 수익률 " +
+            (fbRm * 100).toFixed(4) + "% (연 " + fmtPct(effSwrPct, 2) + ") = 약 <span class=\"fb-num\">" + fmtMan(fbFullWon / 10000) + "</span>" +
+            " <span class=\"fb-basis\">(배당률 " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) + " → 기대수익률 기준)</span>";
+        } else {
+          fbFull.innerHTML = "1) " + fbKindWord + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(effSwrPct, 2) +
+            " = 약 <span class=\"fb-num\">" + fmtMan(fbFullWon / 10000) + "</span>";
+        }
+        /* v44-55: 국민연금 현재가치 계산 근거를 괄호 안에 명시 — 연금 ÷ 인출률 = 65세 시점 자산가치, 65세까지 할인 */
+        var fbPensionAnnual = Math.min(res.annualPension, res.annualNeed);
+        var fbPensionBasis;
+        if (fbMonthMode) {
+          var fbPensionEquivM = fbRm > 0 ? (fbPensionAnnual / 12) / fbRm : 0;
+          var fbYearsM = Math.max(0, 65 - fbAgeBasis);
+          var fbYearsMTxt = (Math.round(fbYearsM * 10) / 10).toFixed(Math.abs(fbYearsM - Math.round(fbYearsM)) < 1e-9 ? 0 : 1);
+          fbPensionBasis = (reached && fbAgeBasis < 65 ? Math.round(fbAgeBasis) + "세 기준 · " : "") +
+            "월 " + fmtMan(st.pension) + " → 65세 시점 " + fmtMan(fbPensionEquivM / 10000);
+          if (fbAgeBasis < 65) fbPensionBasis += ", " + fbYearsMTxt + "년 후라 현재가치 " + fmtMan(fbDeduct / 10000);
+          else fbPensionBasis += " · 65세 이후라 할인 없음";
+        } else {
+          var fbPensionEquiv = fbRate > 0 ? fbPensionAnnual / fbRate : 0;
+          var fbYears = Math.max(0, 65 - fbAgeBasis);
+          var fbYearsTxt = (Math.round(fbYears * 10) / 10).toFixed(Math.abs(fbYears - Math.round(fbYears)) < 1e-9 ? 0 : 1);
+          fbPensionBasis = (reached && fbAgeBasis < 65 ? Math.round(fbAgeBasis) + "세 기준 · " : "") +
+            "월 " + fmtMan(st.pension) + " → 연 " + fmtMan(fbPensionAnnual / 10000) + " ÷ " + fmtPct(effSwrPct, 2) + " = " + fmtMan(fbPensionEquiv / 10000);
+          if (fbAgeBasis < 65) fbPensionBasis += ", " + fbYearsTxt + "년 후라 현재가치 " + fmtMan(fbDeduct / 10000);
+          else fbPensionBasis += " · 65세 이후라 할인 없음";
+        }
+        fbPension.innerHTML = "2) 국민연금 반영 <span class=\"fb-num\">− " + fmtMan(fbDeduct / 10000) + "</span> (" + fbPensionBasis + ")";
         fbFinal.textContent = fmtMan(fire / 10000);
       }
     }
@@ -2535,6 +2659,11 @@
     if (st.household === "couple" && res.spouseWon > 0) sourceText += " + 배우자 금융소득 " + fmtMan(res.spouseWon / 10000);
     var steps = "";
     var stepNo = 1;
+    /* v44-55: 계산 과정용 필요 자산 1차 금액 — lowRet은 월 단위 인출·월복리 기준 */
+    var fireRmPct = lowRet ? (Math.pow(1 + effSwrPct / 100, 1 / 12) - 1) * 100 : 0;
+    var fireFullWon = lowRet
+      ? (fireRmPct > 0 ? (res.annualNeed / 12) / (fireRmPct / 100) : 0)
+      : (effSwrPct > 0 ? res.annualNeed / (effSwrPct / 100) : 0);
     steps += "<p><strong>" + (stepNo++) + ". 목표 연생활비 (세후)</strong><br>월 " + fmtMan(st.living) + " × 12개월 = <strong>" + fmtMan(res.annualLiving / 10000) + "</strong></p>";
     if (taxOn) {
       steps += "<p><strong>" + (stepNo++) + ". 배당소득세 (원천징수 15.4% + 종합과세)</strong><br>세전 배당 " + fmtMan(tax.div / 10000) + " × 15.4% 원천징수 = <strong>" + fmtWon(tax.wht) + "</strong><br>" +
@@ -2545,19 +2674,31 @@
         (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
         " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
       steps += "<p><strong>" + (stepNo++) + ". 세후·건보 후 실수령 확인</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " − 배당소득세 " + fmtWon(taxTotal) + " − 건보료 " + fmtWon(nhis.annual) + " = <strong>" + fmtMan(netAfterAll / 10000) + "</strong> (월 " + fmtWon(netAfterAllMonthly) + ", 목표 월 " + fmtMan(st.living) + ")</p>";
-      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 2) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
-      if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, res.annualNeed / (swrPct / 100) - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>";
+      if (lowRet) {
+        steps += "세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " → 월 " + fmtMan(res.annualNeed / 120000) + " ÷ 월 수익률 " + fireRmPct.toFixed(4) + "% (연 " + fmtPct(effSwrPct, 2) + ", 월복리) = 약 " + fmtMan(fireFullWon / 10000);
+        steps += "<br>배당률 " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) + " → 90세까지 자산이 유지되는 기대수익률 기준 적용";
+      } else {
+        steps += "세전 필요 배당 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(effSwrPct, 2) + " = 약 " + fmtMan(fireFullWon / 10000);
+      }
+      if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, fireFullWon - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
       else steps += " = <strong>" + fmtMan(fire / 10000) + "</strong>";
     } else {
       steps += "<p><strong>" + (stepNo++) + ". 연 금융소득</strong><br>" + fmtMan(res.finIncome / 10000) + " (" + sourceText + ")</p>";
       steps += "<p><strong>" + (stepNo++) + ". 퇴직 후 지역 건보료 (2026년)</strong><br>" +
         (nhis.overLocalThreshold ? "금융소득이 1,000만 원 초과 → 전체 금액에 소득분 부과" : "금융소득 1,000만 원 이하 → 소득분 0원") +
         " · 월 건강보험료 " + fmtWon(nhis.healthMonthly) + " + 장기요양 " + fmtWon(nhis.ltcMonthly) + " = 월 " + fmtWon(nhis.totalMonthly) + " (연 " + fmtWon(nhis.annual) + ")</p>";
-      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(swrPct, 2) + " = 약 " + fmtMan(res.annualNeed / (swrPct / 100) / 10000);
-      if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, res.annualNeed / (swrPct / 100) - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
+      steps += "<p><strong>" + (stepNo++) + ". 필요 자산 (FIRE Number)</strong><br>";
+      if (lowRet) {
+        steps += "연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " → 월 " + fmtMan(res.annualNeed / 120000) + " ÷ 월 수익률 " + fireRmPct.toFixed(4) + "% (연 " + fmtPct(effSwrPct, 2) + ", 월복리) = 약 " + fmtMan(fireFullWon / 10000);
+        steps += "<br>배당률 " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) + " → 90세까지 자산이 유지되는 기대수익률 기준 적용";
+      } else {
+        steps += "연 필요 인출액 " + fmtMan(res.annualNeed / 10000) + " ÷ " + fmtPct(effSwrPct, 2) + " = 약 " + fmtMan(fireFullWon / 10000);
+      }
+      if (res.annualPension > 0) steps += " → 국민연금 반영 −" + fmtMan(Math.max(0, fireFullWon - fire) / 10000) + " = 최종 <strong>" + fmtMan(fire / 10000) + "</strong>";
       else steps += " = <strong>" + fmtMan(fire / 10000) + "</strong>";
     }
-    if (res.annualPension > 0) steps += "<br>국민연금 월 " + fmtMan(st.pension) + "(65세 이후) 현재가치 반영" + (reached && mainProj.retireAge < 65 ? " (" + Math.round(mainProj.retireAge) + "세 은퇴 시점 기준 " + Math.round(65 - mainProj.retireAge) + "년 할인)" : "");
+    if (res.annualPension > 0) steps += "<br>국민연금 월 " + fmtMan(st.pension) + "(65세 이후) 현재가치 반영" + (reached && mainProj.retireAge < 65 ? " (" + Math.round(mainProj.retireAge) + "세 은퇴 시점 기준 " + Math.round(65 - mainProj.retireAge) + "년 할인 · 연 " + fmtPct(effSwrPct, 2) + (lowRet ? " 월복리" : "") + " 기준)" : "");
     steps += "</p>";
     steps += "<p><strong>" + (stepNo++) + ". 은퇴 가능 시점</strong><br>" +
       (reached
@@ -2640,7 +2781,7 @@
       var sc = res.scenarios[si];
       var active = Math.abs(sc.rate - st.retPct) < 0.05 ? " row-active" : "";
       var scReached = sc.retireMonth >= 0;
-      var scFire = scReached ? sc.fireAtRetire : res.requiredAt(MAX_AGE);
+      var scFire = scReached ? sc.fireAtRetire : sc.requiredAt(MAX_AGE);
       var label = sc.rate === 4 ? "보수" : (sc.rate === 6 ? "기본" : (sc.rate === 8 ? "낙관" : "사용자"));
       rows += '<tr class="row-tap' + active + '" data-rate="' + sc.rate + '">';
       rows += '<td>' + label + ' ' + sc.rate + '%</td>';
@@ -2664,17 +2805,19 @@
 
     // ---- 차트 ----
     chartBadge.textContent = SCENARIO_RATES.map(function (v) { return v + "%"; }).join(" · ");
-    /* v44-53: 기대수익률 < 배당률이면 은퇴 후 평가액이 줄어든다는 1줄 안내 (아니면 숨김) */
+    /* v44-53: 기대수익률 < 배당률이면 은퇴 후 평가액이 줄어든다는 1줄 안내 (아니면 숨김) · v44-55: 소진 나이 명시 */
     if (chartRateWarnEl) {
-      var lowRet = Number(st.retPct) < Number(st.swrPct);
-      chartRateWarnEl.hidden = !lowRet;
-      chartRateWarnEl.textContent = lowRet
-        ? ("※ 기대수익률(" + fmtPct(Number(st.retPct), 0) + ")이 배당률(" + fmtPct(Number(st.swrPct), 0) + ")보다 낮아 은퇴 후 평가액이 줄어들어요.")
+      var lowRetWarn = Number(st.retPct) < Number(st.swrPct);
+      var depAgeWarn = res.depletionAge !== null ? Math.round(res.depletionAge) : null;
+      chartRateWarnEl.hidden = !lowRetWarn;
+      chartRateWarnEl.textContent = lowRetWarn
+        ? ("※ 기대수익률(" + fmtPct(Number(st.retPct), 0) + ")이 배당률(" + fmtPct(Number(st.swrPct), 0) + ")보다 낮아 " +
+           (depAgeWarn !== null ? ("약 " + depAgeWarn + "세에 자산이 소진돼요.") : "은퇴 후 평가액이 줄어들어요."))
         : "";
     }
     chartNote.textContent = (taxOn
       ? "은퇴 후에는 매달 (세전 필요 배당 − 65세 이후 국민연금)만큼 인출해 배당소득세·건보료를 내고 생활비로 쓴다고 가정했어요. "
-      : "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. ") + "세로축은 자산 차이를 한눈에 보려고 로그 눈금으로 표시했어요.";
+      : "은퇴 후에는 매달 (생활비 + 건보료 − 65세 이후 국민연금)만큼 인출한다고 가정했어요. ") + "세로축은 실제 금액 비율(선형 눈금)로 표시했어요.";
 
     window.__fire = {
       state: (function () { var o = {}; for (var k in state) o[k] = state[k]; return o; })(),
@@ -2714,6 +2857,11 @@
           targetFireWon: res.targetFire,
           targetMonthlyNeedWon: res.targetMonthlyNeed,
           swrPct: swrPct,
+          effectiveSwrPct: effSwrPct,
+          lowRet: lowRet,
+          simpleFireWon: res.simpleFireNumber,
+          depletionAge: res.depletionAge,
+          depletionAgeRounded: res.depletionAge !== null ? Math.round(res.depletionAge) : null,
           over20m: over20,
           calcLink: linkQ,
           chartPoints: res.scenarios.map(function (sc) {
@@ -2787,12 +2935,36 @@
       for (var j = 0; j < ser.length; j++) if (ser[j] > maxVal) maxVal = ser[j];
     }
     if (fireTarget > maxVal) maxVal = fireTarget;
-    var rawMaxMan = (maxVal / 10000) * 1.08;
-    if (!(rawMaxMan > 0)) rawMaxMan = 1;
-    // 자산 격차가 커도 3개 시나리오가 모두 보이도록 로그 눈금 사용
-    var floorMan = Math.max(10, rawMaxMan / 1000);
-    var logMax = Math.log10(1 + rawMaxMan / floorMan);
-    if (!(logMax > 0)) logMax = 1;
+    /* v44-55: 로그 눈금 → 선형 눈금 — 0 ~ max(fireNumber, 최대 시리즈) × 1.12 구간에
+       보기 좋은 간격(1·2·2.5·5 × 10^n)으로 4~5등분 눈금을 배치 */
+    var axisMaxMan = (maxVal / 10000) * 1.12;
+    if (!(axisMaxMan > 0)) axisMaxMan = 1;
+    var tickStep = 0;
+    var exp0 = Math.floor(Math.log10(axisMaxMan));
+    var tickMults = [1, 2, 2.5, 5];
+    var bestScore = Infinity;
+    for (var pe = exp0 - 2; pe <= exp0 + 1; pe++) {
+      var pbase = Math.pow(10, pe);
+      for (var mi = 0; mi < tickMults.length; mi++) {
+        var stp = tickMults[mi] * pbase;
+        var nDiv = Math.floor(axisMaxMan / stp + 1e-9);
+        if (nDiv < 3 || nDiv > 6) continue;
+        var score = Math.abs(nDiv - 4.5) + (tickMults[mi] === 2.5 ? 0.6 : 0) + (nDiv > 5 ? 0.4 : 0);
+        if (score < bestScore) { bestScore = score; tickStep = stp; }
+      }
+    }
+    if (!(tickStep > 0)) {
+      var rawSt = axisMaxMan / 4;
+      var re = Math.floor(Math.log10(rawSt));
+      var rb = Math.pow(10, re);
+      var rf = rawSt / rb;
+      tickStep = (rf <= 1 ? 1 : (rf <= 2 ? 2 : (rf <= 2.5 ? 2.5 : (rf <= 5 ? 5 : 10)))) * rb;
+    }
+    var tickVals = [];
+    for (var tv = 0; tv * tickStep <= axisMaxMan + 1e-6; tv++) {
+      tickVals.push(round(tv * tickStep, 4));
+    }
+    if (tickVals.length < 2) tickVals = [0, round(axisMaxMan, 4)];
 
     function xOfAge(age) {
       if (endAge <= startAge) return left;
@@ -2800,29 +2972,8 @@
     }
     function yOfWon(won) {
       var man = Math.max(0, won / 10000);
-      var lv = Math.log10(1 + man / floorMan);
-      return bottom - (lv / logMax) * plotH;
+      return bottom - clamp(man / axisMaxMan, 0, 1) * plotH;
     }
-
-    // 로그 눈금 후보에서 보기 좋은 4개를 골라 그리드 · y축 표시
-    var cand = [];
-    var startP = Math.floor(Math.log10(floorMan));
-    for (var p = startP; p <= startP + 8; p++) {
-      var pow = Math.pow(10, p);
-      var c1 = pow, c3 = 3 * pow;
-      if (c1 >= floorMan && c1 <= rawMaxMan) cand.push(c1);
-      if (c3 >= floorMan && c3 <= rawMaxMan) cand.push(c3);
-    }
-    var picked = [];
-    if (cand.length <= 4) {
-      picked = cand.slice();
-    } else {
-      for (var pi = 0; pi < 4; pi++) {
-        var idx = Math.round((pi * (cand.length - 1)) / 3);
-        if (picked.indexOf(cand[idx]) < 0) picked.push(cand[idx]);
-      }
-    }
-    var tickVals = [0].concat(picked);
 
     // 그리드 · y축
     ctx.font = "600 10px " + font;
@@ -2930,6 +3081,17 @@
     /* v44-53: 라벨은 곡선·점선을 다 그린 뒤 최상단 레이어에 불투명 pill 로 —
        은퇴 배지가 곡선과 겹쳐 글자가 깨지고, 목표 라벨이 점선·곡선에 가려지던 문제 수정 */
     var cardBg = (css.getPropertyValue("--card") || "").trim() || (isDark ? "#1E1B18" : "#FFFFFF");
+    /* 은퇴 배지 위치를 먼저 잡고, 목표 라벨과 겹치면 목표 라벨을 점선 아래로 내린다 */
+    var retireBox = null;
+    if (retireMark) {
+      ctx.font = "700 10px " + font;
+      var rTw0 = ctx.measureText(retireMark.label).width + 12;
+      retireBox = {
+        label: retireMark.label, w: rTw0,
+        x: clamp(retireMark.mx - rTw0 / 2, left + 1, right - rTw0 - 1),
+        y: top + 1, h: 17
+      };
+    }
     if (hasTargetLine) {
       var tLabel = "목표 " + fmtAxis(fireTarget / 10000);
       ctx.font = "700 10px " + font;
@@ -2937,6 +3099,11 @@
       var tPad = 5, tH = 16;
       var tBx = right - tTw - tPad * 2 - 2;
       var tBy = Math.max(top, yTarget - 6 - tH);   /* 점선 바로 위(y − 6) */
+      if (retireBox) {
+        var xOverlap = !(tBx + tTw + tPad * 2 <= retireBox.x || tBx >= retireBox.x + retireBox.w);
+        var yOverlap = !(tBy + tH <= retireBox.y || tBy >= retireBox.y + retireBox.h);
+        if (xOverlap && yOverlap) tBy = Math.min(bottom - tH, yTarget + 6); /* 겹치면 점선 아래로 */
+      }
       ctx.fillStyle = cardBg;
       roundRect(ctx, tBx, tBy, tTw + tPad * 2, tH, 5);
       ctx.fill();
@@ -2945,22 +3112,18 @@
       ctx.textBaseline = "middle";
       ctx.fillText(tLabel, tBx + tPad, tBy + tH / 2 + 0.5);
     }
-    if (retireMark) {
-      var rLabel = retireMark.label;
+    if (retireBox) {
       ctx.font = "700 10px " + font;
-      var rTw = ctx.measureText(rLabel).width + 12;
-      var rBx = clamp(retireMark.mx - rTw / 2, left + 1, right - rTw - 1);
-      var rBy = top + 1;
       ctx.fillStyle = isDark ? "#312924" : "#FFFFFF";
       ctx.strokeStyle = isDark ? "#9c8b7d" : "#C3D0CA";
       ctx.lineWidth = 1;
-      roundRect(ctx, rBx, rBy, rTw, 17, 5);
+      roundRect(ctx, retireBox.x, retireBox.y, retireBox.w, retireBox.h, 5);
       ctx.fill();
       ctx.stroke();
       ctx.fillStyle = ink;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(rLabel, rBx + rTw / 2, rBy + 8.5);
+      ctx.fillText(retireBox.label, retireBox.x + retireBox.w / 2, retireBox.y + retireBox.h / 2 + 0.5);
     }
 
     chartModel = {
