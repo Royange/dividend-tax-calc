@@ -222,7 +222,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-43" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-44" />
 </head>
 <body>
 <div class="wrap">
@@ -338,6 +338,7 @@
     <h2 id="changelog-title"><span class="num">7</span>최근 업데이트</h2>
     <div class="card">
       <ul class="update-list">
+        <li><span class="update-date">2026-12-29</span><span class="update-text">v44-44 — <b>계좌 배분 중복 조건 통합</b>: <code>계좌 배분 최적화</code> 화면 위에 따로 떠 있던 <b>초록 테두리 연동 요약 배너를 없애고</b> <code>적용 조건</code> 카드 하나로 합쳤어요 — 카드 안에 <b>[포트폴리오 연동]</b> 배지 + 한 줄 상태 칩 <code>✓ 2종목 자동 연동 · 자산군 비중 반영</code> + 조건 요약(투자 자산 · 월 적립 · 배당수익률 · 연봉 · 기간) + <code>수정하기</code> 버튼. 직접 수정한 값 사용 중이면 <code>✎ 직접 수정한 값 사용 중</code> + <code>↺ 포트폴리오 값으로 되돌리기</code>, 미연동이면 <code>내 포트폴리오 미연동</code> 안내 한 줄로 바뀝니다. 덕분에 첫 화면에서 <code>이렇게 배분해 보세요</code> · <code>올해 기준</code> · <code>STEP 1</code>이 더 시원하게 올라와요 · 서비스워커 캐시 <code>ronyanglab-shell-v44-44</code> · <code>rl-dark.css?v=44-44</code>·<code>nav-drawer.js?v=44-44</code>·<code>rl-calview.js?v=44-44</code>·<code>pwa-banner.js?v=44-44</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-43 — <b>도미노급 미니멀 다이어트</b>: 내 포트폴리오 히어로 아래 설명 2줄을 <b>`기준 2026-12-24 종가 ⓘ`</b> 한 줄로 줄이고, <code>ⓘ</code>를 누르면 작은 시트로 <b>실시간 아님 · 최근 1년 주봉 종가 기준 · 환차손익 미반영 N종목 포함 — [관리]에서 매수 환율·원화 평단을 넣으면 환차손익까지 반영돼요</b>를 안내해요 · 종목 행마다 붙던 회색 알약 배지 <code>[환차손익 미반영]</code> 삭제(달러 보기의 원화 평단 종목만 <code>원화 평단</code> 작은 텍스트 1단어 · 관리 시트 안 해외주식 행 안내는 유지) · 하단 접힘 <code>예상 배당 · 한도 자세히</code> / <code>다른 탭으로 이어서 보기 · 전체 연동</code> / <code>⚙ 환율 · 백업 · 복원</code> / <code>계산 기준 · 한계</code>를 묵직한 카드 3층에서 <b>얇은 텍스트 링크형 아코디언 1단</b>으로 슬림하게 정돈(기능 그대로) · 홈 다가오는 배당 아래 긴 설명 2줄은 <b>공시 기준 안내 ⓘ</b> 버튼 1줄로 접고 누르면 팝업으로 전체 안내 · 백테스트 핵심 지표 라벨 <code>CAGR (연평균)</code> → <code>연평균 수익률 (CAGR)</code>(390px 1줄 확인) · 서비스워커 캐시 <code>ronyanglab-shell-v44-43</code> · <code>rl-dark.css?v=44-43</code>·<code>nav-drawer.js?v=44-43</code>·<code>rl-calview.js?v=44-43</code>·<code>pwa-banner.js?v=44-43</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-42-1 — <b>더보기 시트 업데이트 내역 간소화</b>: 더보기 시트에는 <b>최근 업데이트 3개</b>만 깔끔하게 보여 주고, 바로 아래 <b>`전체 업데이트 내역 보기 →`</b> 링크 한 줄로 이 페이지의 전체 내역에 이어지게 정리했어요. (<code>UPDATES</code> 배열과 지난 내역은 그대로 보존)</span></li>
         <li><span class="update-date">2026-12-29</span><span class="update-text">v44-42 — <b>파이어 결과 카드 디테일 폴리싱 + 줄바꿈 3곳 정리</b>: 은퇴 가능 시점을 <b>위 `17년 2개월 뒤` 큰 딥그린 한 줄 + 아래 `55세 2개월 · 2044년 2월경` 서브 한 줄</b>의 2행 위계로 정리하고, <code>파이어 D-데이</code> 카드는 <b>28px 정돈된 숫자</b> · <code>파이어까지</code> 베이스라인 · <code>2044년 2월경</code> 알약 배지와 <b>월 +10만 원 / 월 +30만 원 좌우 2칸 단축 카드</b>로 다듬었어요 · 은퇴 가능 시점 · 파이어 D-데이 · 단축 박스에 <b>은은한 1px 테두리</b>(라이트 <code>#D5E2DA</code> / 다크 <code>#284035</code>)와 라운드 16 · 미세 그림자 · 계좌 배분 <code>10년 누적 절세액</code> 라벨은 <code>(세금 + 건보료 − 연금소득세 + 세액공제)</code>를 둘째 줄로 고정해 외톨이 <code>제)</code> 줄바꿈을 없앴고 · 백테스트 하단 각주는 <code>word-break: keep-all</code>로 <code>세금·수수료 미반영</code>이 쪼개지지 않아요 · 서비스워커 캐시 <code>ronyanglab-shell-v44-42</code> · <code>rl-dark.css?v=44-42</code>·<code>nav-drawer.js?v=44-42</code>·<code>rl-calview.js?v=44-42</code>·<code>pwa-banner.js?v=44-42</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
@@ -425,8 +426,8 @@
     <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 2026-12-24 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-43" defer></script>
-<script src="./nav-drawer.js?v=44-43" defer></script>
+<script src="./pwa-banner.js?v=44-44" defer></script>
+<script src="./nav-drawer.js?v=44-44" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
