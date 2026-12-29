@@ -710,6 +710,17 @@
   .h39 { padding: 16px 20px 0; }
   .h39-k { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; }
   .h39-k em { font-style: normal; color: var(--v-faint); font-weight: 600; }
+  /* v44-35: 히어로 제목 줄 오른쪽 [+ 실수령 입력] 알약 버튼 (이번 달 기록이 있으면 '실수령 수정') */
+  .h39-krow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .h39-krow .h39-k { flex: 1 1 auto; min-width: 0; }
+  .h39-ledger {
+    flex: 0 0 auto; display: inline-flex; align-items: center;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--v-line);
+    background: var(--v-soft); color: var(--v-accent-ink);
+    font-size: 11.5px; font-weight: 800; line-height: 1.35; letter-spacing: -0.02em;
+    text-decoration: none; white-space: nowrap;
+  }
+  .h39-ledger:active { transform: scale(.96); }
   .h39-big {
     margin: 2px 0 0; font-size: 42px; font-weight: 800; line-height: 1.16; letter-spacing: -0.045em;
     color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -891,7 +902,10 @@
   <!-- ① 히어로: 저장된 포트폴리오가 있으면 큰 숫자 / 첫 방문이면 온보딩 카드 -->
   <section class="h39" aria-label="이번 달 실수령 배당">
     <div id="heroSaved" hidden>
-      <p class="h39-k" id="heroLabel">이번 달 실수령 배당 <em>(세후)</em></p>
+      <div class="h39-krow">
+        <p class="h39-k" id="heroLabel">이번 달 실수령 배당 <em>(세후)</em></p>
+        <a class="h39-ledger" id="heroLedgerBtn" href="./portfolio.html#ledger" aria-label="이번 달 실수령 배당 기록하기">+ 실수령 입력</a>
+      </div>
       <p class="h39-big num"><span id="heroAmount">0</span><span class="u">원</span></p>
       <button type="button" class="h39-goal" id="heroGoalBtn" aria-controls="heroGoalEdit" aria-expanded="false" aria-label="올해 배당 목표 설정">
         <span class="h39-meta" id="heroMeta">연 목표 0만원 / 1,200만원 (0%)</span>
@@ -951,10 +965,6 @@
       <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.3 4.5 5.2v6.8c0 5.7 7.5 9.5 7.5 9.5z"/><path d="m9 11.8 2.1 2.1 4-4.2"/></svg></span>
       세금
     </a>
-    <a href="./portfolio.html#ledger">
-      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7.2" width="18" height="13" rx="3"/><path d="M3 9.8V6.6A2.2 2.2 0 0 1 5.2 4.4h10.6"/><path d="M20.4 12h-3.2a2 2 0 0 0 0 4h3.2"/></svg></span>
-      배당 기록
-    </a>
     <a href="./calendar.html">
       <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.8" width="17" height="15.8" rx="2.8"/><path d="M8 2.8v4"/><path d="M16 2.8v4"/><path d="M3.5 9.6h17"/><path d="M8 13.4h2.2"/><path d="M13.8 13.4H16"/></svg></span>
       월별 배당
@@ -962,6 +972,10 @@
     <a href="./portfolio.html#weight">
       <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.2 3.3a8.8 8.8 0 1 0 9.5 9.5h-9.5z"/><path d="M14.6 3.8a8.8 8.8 0 0 1 5.6 5.6h-5.6z"/></svg></span>
       비중
+    </a>
+    <a href="./allocate.html">
+      <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 3.6 7.4 12 11.6l8.4-4.2L12 3.2z"/><path d="M3.6 12 12 16.2 20.4 12"/><path d="M3.6 16.4 12 20.6l8.4-4.2"/></svg></span>
+      계좌 배분
     </a>
     <a href="./fire.html">
       <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.2c3.6 0 6.4-2.7 6.4-6.2 0-3.3-2.6-5-4-8.2-.5-1.1-.8-2.3-.9-3.5-2.4 1.5-4.5 4-4.5 6.6 0 1 .3 1.8.8 2.5-1.4-.3-2.4-1.4-2.9-2.8-1 1.5-1.3 3-1.3 4.8 0 4 2.9 6.8 6.4 6.8z"/></svg></span>
@@ -1084,6 +1098,7 @@
     heroSaved: document.getElementById("heroSaved"),
     heroOnboard: document.getElementById("heroOnboard"),
     heroLabel: document.getElementById("heroLabel"),
+    heroLedgerBtn: document.getElementById("heroLedgerBtn"),
     heroAmount: document.getElementById("heroAmount"),
     heroMeta: document.getElementById("heroMeta"),
     heroGoalBtn: document.getElementById("heroGoalBtn"),
@@ -1626,6 +1641,11 @@
       else if (r.pending > 0) loading = true;
     }
     els.heroLabel.innerHTML = actual ? "이번 달 실수령 배당 <em>(세후)</em>" : "이번 달 예상 배당 <em>(세후)</em>";
+    /* v44-35: 이번 달(YYYY-MM) 배당 기록이 이미 있으면 '실수령 수정'으로 자동 변경 */
+    if (els.heroLedgerBtn) {
+      els.heroLedgerBtn.textContent = actual ? "실수령 수정" : "+ 실수령 입력";
+      els.heroLedgerBtn.setAttribute("aria-label", actual ? "이번 달 실수령 배당 수정하기" : "이번 달 실수령 배당 기록하기");
+    }
     els.heroAmount.textContent = loading ? "…" : fmtDigits(monthAmt);
 
     var goalMan = readGoalMan();
