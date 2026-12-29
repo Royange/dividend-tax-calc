@@ -735,6 +735,9 @@
   .h39-meta b { color: var(--v-ink); font-weight: 700; }
   .h39-meta b.ac { color: var(--v-accent-ink); font-weight: 800; }
   .h39-caret { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--v-accent-ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+  /* v44-45: 목표 설정 OFF — 큰 숫자와 겹치는 "이번 달 예상 N만원" 문구를 숨기고 [목표 설정] 링크만 오른쪽 정렬 1줄 */
+  .h39-goal.is-off { justify-content: flex-end; }
+  .h39-goal.is-off .h39-meta { display: none; }
   .h39-bar { height: 4px; border-radius: 99px; background: var(--v-bar); overflow: hidden; margin-top: 10px; }
   .h39-bar[hidden] { display: none; }
   .h39-bar i { display: block; height: 100%; border-radius: 99px; background: var(--v-accent); transition: width .25s ease; }
@@ -889,7 +892,7 @@
   .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-44" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-45" />
 </head>
 <body>
 <div class="wrap v39">
@@ -1020,7 +1023,7 @@
       <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
     </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 2026-12-24 종가 · 환율 <span id="fnFxDate">2026-12-24</span> ECB</span></div>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="fnAsOf">최신</span> 종가 · 환율 <span id="fnFxDate">최신</span> ECB</span></div>
   </footer>
 </div>
 
@@ -1036,7 +1039,7 @@
 
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-44"></script>
+<script src="./rl-calview.js?v=44-45"></script>
 <script>
 (function () {
   "use strict";
@@ -1146,6 +1149,7 @@
     heroActualLabel: document.getElementById("heroActualLabel"),
     heroActualInput: document.getElementById("heroActualInput"),
     fnFxDate: document.getElementById("fnFxDate"),
+    fnAsOf: document.getElementById("fnAsOf"),
     demoStartBtn: document.getElementById("demoStartBtn"),
     demoEndBtn: document.getElementById("demoEndBtn"),
     weekSec: document.getElementById("weekSec"),
@@ -1311,6 +1315,19 @@
         renderAll();
       })
       .catch(function () { /* 기본값 유지 */ });
+  }
+  /* v44-45: 푸터 '시세·배당 데이터 기준' 날짜 — 하드코딩 대신 data/dividend-etfs.json asOf 자동 표시 */
+  var dataAsOfRequested = false;
+  function fetchDataAsOf() {
+    if (dataAsOfRequested || !window.fetch) return;
+    dataAsOfRequested = true;
+    fetch("./data/dividend-etfs.json", { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (j) {
+        var d = j && j.asOf ? String(j.asOf).slice(0, 10) : "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d) && els.fnAsOf) els.fnAsOf.textContent = d;
+      })
+      .catch(function () {});
   }
 
   /* ---------- 내 포트폴리오 월별 예상 배당 (최근 1년 지급 내역 TTM 기준, 세후) ---------- */
@@ -1703,6 +1720,8 @@
     var goalOn = readGoalEnabled();
     var pct = gGoalMan > 0 ? (gCurMan / gGoalMan) * 100 : 0;
     if (goalOn) {
+      /* v44-45: 목표 ON — OFF 때 붙였던 is-off 클래스 해제 */
+      if (els.heroGoalBtn) els.heroGoalBtn.classList.remove("is-off");
       /* v44-27: 앞에 목표 종류 라벨 — 월 목표 20만원 / 300만원 (6.6%) · 연 목표 2,429만원 / 1,800만원 (134.9%) */
       var goalLabel = gType === "monthly" ? "월 목표" : (gType === "dca" ? "월 적립 목표" : (gType === "taxfree" ? "절세계좌 목표" : "연 목표"));
       if (goalBarWrap) goalBarWrap.hidden = false;
@@ -1712,9 +1731,11 @@
       els.heroGoalBar.style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + "%";
       if (els.heroGoalBar.parentNode && els.heroGoalBar.parentNode.classList) els.heroGoalBar.parentNode.classList.toggle("is-done", gGoalMan > 0 && pct >= 100);
     } else {
-      /* 목표 끄기(숨기기) — 진행 막대·퍼센트 없이 현재 예상 금액 한 줄만 */
+      /* v44-45: 목표 끄기(숨기기) — 큰 숫자와 같은 말을 반복하던 '이번 달 예상 N만원' 문구는 숨기고
+       *   [목표 설정] 링크만 오른쪽 정렬 1줄로 남긴다 (진행 막대도 숨김) */
       if (goalBarWrap) goalBarWrap.hidden = true;
-      els.heroMeta.textContent = gNowLabel + " " + fmtGoalAmtShort(gCurMan);
+      if (els.heroGoalBtn) els.heroGoalBtn.classList.add("is-off");
+      els.heroMeta.textContent = "";
     }
 
     var lim = L.computeLimit(log, L.loadPrefs(), { fxRate: fx });
@@ -2165,6 +2186,7 @@
   renderAll();
   loadSchedule();
   fetchFx();
+  fetchDataAsOf();
   fetchHomeDividendCalendar();
 
   // 검증용 훅
@@ -2218,8 +2240,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-44" defer></script>
-<script src="./nav-drawer.js?v=44-44" defer></script>
+<script src="./pwa-banner.js?v=44-45" defer></script>
+<script src="./nav-drawer.js?v=44-45" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

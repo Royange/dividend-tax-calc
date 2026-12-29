@@ -748,7 +748,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-44" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-45" />
 </head>
 <body>
 <div class="wrap cal39">
@@ -1014,7 +1014,7 @@
       <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">네이버 카페</a>
       <a href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">기능 요청 / 오류 제보</a>
     </nav>
-    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 2026-12-24 종가 (실시간 아님) · 환율 <span id="calFnFxDate">2026-12-24</span> ECB</span></div>
+    <div class="footer-note">로냥랩 배당 연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="calFnAsOf">최신</span> 종가 (실시간 아님) · 환율 <span id="calFnFxDate">최신</span> ECB</span></div>
   </footer>
 
   <!-- v44-18: 조회 기간 바텀시트 (도미노 스타일) -->
@@ -1627,6 +1627,19 @@
    *     지급일을 지어내지 않고 ‘배당락 M/D (확정) · 기준일 M/D · 지급 공시 전’으로 표시
    * ================================================================ */
   var divCal = { state: "idle", data: null, asOf: "" }; // idle | loading | done | error
+  /* v44-45: 푸터 '시세·배당 데이터 기준' 날짜 — 하드코딩 대신 data/dividend-etfs.json asOf 자동 표시 */
+  var dataAsOfRequested = false;
+  function fetchDataAsOf() {
+    if (dataAsOfRequested || !window.fetch) return;
+    dataAsOfRequested = true;
+    fetch("./data/dividend-etfs.json", { method: "GET", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (j) {
+        var d = j && j.asOf ? String(j.asOf).slice(0, 10) : "";
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d) && els.calFnAsOf) els.calFnAsOf.textContent = d;
+      })
+      .catch(function () {});
+  }
   function fetchDividendCalendar() {
     if (divCal.state === "loading" || divCal.state === "done") return;
     divCal.state = "loading";
@@ -1759,6 +1772,7 @@
     fxInput: document.getElementById("fxInput"),
     fxSourceLabel: document.getElementById("fxSourceLabel"),
     calFnFxDate: document.getElementById("calFnFxDate"),
+    calFnAsOf: document.getElementById("calFnAsOf"),
     fxHint: document.getElementById("fxHint"),
     fxAutoBtn: document.getElementById("fxAutoBtn"),
     summaryModePill: document.getElementById("summaryModePill"),
@@ -4162,6 +4176,7 @@
     refreshNow();
     /* v44-19: 확정 배당 일정 파일(공식 공시 배당락일·지급일) 불러오기 — 실패·오프라인이면 조용히 추정치 폴백 */
     fetchDividendCalendar();
+    fetchDataAsOf();
     if (!state.fxManual) fetchFx();
 
     // 검증용 훅
@@ -4249,8 +4264,8 @@
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-44" defer></script>
-<script src="./nav-drawer.js?v=44-44" defer></script>
+<script src="./pwa-banner.js?v=44-45" defer></script>
+<script src="./nav-drawer.js?v=44-45" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

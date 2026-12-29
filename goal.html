@@ -113,35 +113,6 @@
     background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent);
   }
 
-  /* 내 포트폴리오 연동 바 (rl_portfolio_v1) */
-  .pf-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 6px 10px; margin: 0 0 12px; padding: 9px 12px;
-    border: 1px solid var(--line); border-radius: 12px;
-    background: var(--card);
-  }
-  .pf-bar.is-linked { border-color: var(--accent); background: var(--accent-soft); }
-  .pf-bar-msg { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; word-break: keep-all; }
-  .pf-bar.is-linked .pf-bar-msg { color: var(--accent-ink); }
-  .pf-bar-btn {
-    flex: 0 0 auto; min-height: 36px; padding: 6px 12px;
-    border: 1px solid var(--accent-ink); border-radius: 999px;
-    background: var(--card); color: var(--accent-ink);
-    font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .pf-bar-btn:active { transform: scale(0.97); background: var(--accent-soft); }
-  .pf-bar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* v38: 내 포트폴리오 자동 연동 — 얇은 배지 1줄 + 수정 링크 */
-  .pf-bar.is-auto { padding: 6px 12px; gap: 4px 8px; border-radius: 999px; }
-  .pf-bar.is-auto .pf-bar-msg { font-size: 11.5px; }
-  .pf-bar.is-auto .pf-bar-btn { display: none; }
-  .pf-bar.is-manual { border-style: dashed; }
-  .pf-bar-link { flex: 0 0 auto; margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
-  .pf-bar-link:hover { text-decoration: underline; }
-  .pf-bar-link[hidden] { display: none; }
-
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -467,8 +438,6 @@
     .head { margin-bottom: 8px; gap: 5px; }
     .head .sub { display: none; }
   }
-  .pf-bar { margin-bottom: 10px; }
-  .pf-bar-btn { min-height: 34px; padding: 5px 11px; }
   .scn-bar {
     margin: 0 0 10px; padding: 10px 12px;
     border: 1px solid var(--line); border-radius: 14px; background: var(--card);
@@ -587,15 +556,17 @@
   .scn-demo-edit:active { transform: scale(0.98); }
 
 
-  /* v43-3: 일반 상태 — 현재 계산에 적용된 조건 1줄 요약 + [수정] */
+  /* v43-3 → v44-45: 적용 조건 카드 하나 — 포트폴리오 연동 상태(칩 1줄)까지 이 카드 안에 통합 (v44-44 allocate 와 같은 패턴) */
   .scn-cond-bar {
     display: flex; align-items: center; gap: 8px;
-    margin: 0 0 10px; padding: 6px 8px 6px 12px;
+    margin: 0 0 10px; padding: 7px 8px 7px 12px;
     border: 1px solid var(--line); border-radius: 12px; background: var(--card);
   }
   .scn-cond-bar[hidden] { display: none; }
+  .scn-cond-bar.is-linked { border-color: var(--accent); }
+  .scn-cond-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
   .scn-cond-main {
-    flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+    width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
     padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   }
   .scn-cond-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
@@ -607,10 +578,25 @@
     background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 800; line-height: 1.5;
   }
   .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #163A2B); }
+  /* v44-45: 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
+  .scn-cond-chip {
+    display: block; max-width: 100%; font-size: 11px; font-weight: 800; line-height: 1.45;
+    color: var(--accent-ink, #163A2B); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .scn-cond-chip[hidden] { display: none; }
+  .scn-cond-chip.is-manual { color: var(--gold-ink, #8A6218); font-weight: 700; }
+  .scn-cond-chip.is-note { color: var(--muted); font-weight: 600; }
   .scn-cond-text {
     font-size: 12px; font-weight: 700; line-height: 1.5; color: #5C6963; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: anywhere;
   }
+  .scn-cond-restore {
+    margin: 1px 0 0; padding: 2px 0; min-height: 26px; border: 0; background: none;
+    font: inherit; font-size: 11.5px; font-weight: 800; color: var(--accent-ink, #163A2B);
+    text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left;
+  }
+  .scn-cond-restore[hidden] { display: none; }
+  .scn-cond-restore:active { opacity: 0.7; }
   .scn-cond-edit {
     flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #1C4836); border-radius: 999px;
     background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 800;
@@ -728,7 +714,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-44" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-45" />
 </head>
 <body>
 <div class="wrap">
@@ -787,19 +773,16 @@
   </div>
 
 
-  <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
-  <div class="pf-bar" id="pfBar" role="status">
-    <span class="pf-bar-msg" id="pfBarMsg">기기에 저장된 내 포트폴리오를 불러올 수 있어요</span>
-    <a class="pf-bar-link" id="pfEditLink" href="./portfolio.html" hidden>수정 →</a>
-    <button type="button" class="pf-bar-btn" id="pfLoadBtn">내 포트폴리오 불러오기</button>
-  </div>
-
-  <!-- v43-3: 일반 상태 — 현재 계산에 적용된 조건 요약 + [수정] (카드 탭 또는 버튼 → 현재 값이 채워진 시트) -->
+  <!-- v44-45: 적용 조건 카드 하나 — 포트폴리오 연동 상태(칩 1줄)까지 카드 안에 통합 (상단 초록 연동 배너 삭제 · v44-44 allocate 와 같은 패턴) -->
   <div class="scn-cond-bar" id="scnCondBar" aria-label="적용 조건 요약">
-    <button type="button" class="scn-cond-main" id="scnCondOpen" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">
-      <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
-      <span class="scn-cond-text" id="scnCondText"></span>
-    </button>
+    <div class="scn-cond-body">
+      <button type="button" class="scn-cond-main" id="scnCondOpen" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">
+        <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
+        <span class="scn-cond-chip" id="scnCondChip" hidden></span>
+        <span class="scn-cond-text" id="scnCondText"></span>
+      </button>
+      <button type="button" class="scn-cond-restore" id="scnCondRestore" hidden></button>
+    </div>
     <button type="button" class="scn-cond-edit" id="scnCondEditBtn">수정하기</button>
   </div>
 
@@ -1163,6 +1146,8 @@
   var PORTFOLIO_SYNC_KEY = "rl_portfolio_sync_v1";
   var PORTFOLIO_SYNC_APPLIED_KEY = "rl_portfolio_sync_applied_goal_v1";
   var pfLoaded = { count: 0, seed: 0, yieldPct: 0 };
+  /* v44-45: 상단 연동 배너(pfBar) 제거 — 연동 상태는 `적용 조건` 카드 하나 안(배지·칩·되돌리기)에 통합 */
+  var pfUi = { linked: false, count: 0, missing: false, manual: false };
 
   function getPendingPortfolioSync() {
     try {
@@ -1235,33 +1220,12 @@
   }
 
   function setPfBar(linked, count, missing, manual) {
-    var bar = document.getElementById("pfBar");
-    var msg = document.getElementById("pfBarMsg");
-    var link = document.getElementById("pfEditLink");
-    var btn = document.getElementById("pfLoadBtn");
-    if (!bar || !msg) return;
-    bar.classList.toggle("is-linked", !!linked);
-    bar.classList.toggle("is-auto", !!linked);
-    bar.classList.toggle("is-manual", !linked && !!manual);
-    if (link) link.hidden = !linked;
-    if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
-    syncEmptyPfChip(!!linked, count, !!missing, !!manual);
-    if (linked) {
-      msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨" +
-        (pfLoaded.seed > 0 ? " · 투자 자산 " + fmtMan(pfLoaded.seed) : "") +
-        (pfLoaded.yieldPct > 0 ? " · 배당수익률 " + fmtPct(pfLoaded.yieldPct, 2) : "");
-    } else if (manual) {
-      msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
-    } else if (missing) {
-      msg.textContent = "저장된 내 포트폴리오가 없어 기본값으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
-    } else if (count > 0) {
-      msg.textContent = "저장된 내 포트폴리오 " + count + "종목을 불러올 수 있어요";
-    } else {
-      msg.textContent = "기기에 저장된 내 포트폴리오가 없어요 — 내 포트폴리오에서 종목을 추가해 보세요";
-    }
+    pfUi = { linked: !!linked, count: Number(count) || 0, missing: !!missing, manual: !linked && !!manual };
+    syncEmptyPfChip(pfUi.linked, pfUi.count, pfUi.missing, pfUi.manual);
+    renderCondBar();
   }
 
-  /* v43-3: 포트폴리오 → state 반영만 (저장·pfBar 갱신은 호출부에서 — 시트 연동 중에는 localStorage 미저장) */
+  /* v43-3: 포트폴리오 → state 반영만 (저장·연동 상태 갱신은 호출부에서 — 시트 연동 중에는 localStorage 미저장) */
   function applyPortfolioValues(p) {
     var changed = false;
     var seedMan = p.totalValue > 0 ? Math.round(p.totalValue / 10000) : 0;
@@ -2009,7 +1973,8 @@
     }
   }
 
-  var pfBtn = document.getElementById("pfLoadBtn");
+  /* v44-45: 연동 배너의 [내 포트폴리오 불러오기/되돌리기] 버튼 → 적용 조건 카드 안으로 이동 */
+  var pfBtn = document.getElementById("scnCondRestore");
   if (pfBtn) pfBtn.addEventListener("click", function () { applySavedPortfolio(); });
 
   /* ---------- v38: 🎯 올해 배당 목표 카드 (home.html · goal.html 공통 저장값 rl_goal_annual_v1) ---------- */
@@ -2179,13 +2144,20 @@
     return "목표 월배당 " + fmtMan(d.goal) + (d.taxMode === "net" ? "(세후)" : "(세전)") + " · 투자 자산 " + fmtMan(d.seed) + " · 월 적립금 " + (d.monthly > 0 ? fmtMan(d.monthly) : "0원") + " · 배당수익률 " + fmtPct(d.yieldPct, 2) + " · 주가 상승률 " + fmtPct(d.growthPct, 1) + " · 재투자 " + (d.reinvest ? "ON" : "OFF");
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
-  /* v43-3: 일반 상태 — 적용 조건 요약 바 (포트폴리오 연동 / 플랜명 / 기본값 배지) */
+  /* v43-3 → v44-45: 일반 상태 — 적용 조건 카드 하나 (포트폴리오 연동 / 플랜명 / 기본값 배지 + 연동 상태 칩) */
   function condBadgeText() {
-    var pfBar = $("pfBar");
-    if (pfBar && pfBar.classList.contains("is-linked")) return "포트폴리오 연동";
+    if (pfUi.linked) return "포트폴리오 연동";
     var a = scnActive();
     if (a) return a.name;
     return "기본값";
+  }
+  /* v44-45: 카드 안 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
+  function condChipInfo() {
+    if (pfUi.linked) return { text: "✓ " + pfUi.count + "종목 자동 연동 · 투자 자산·배당수익률 반영", cls: "" };
+    if (pfUi.manual && pfUi.count > 0) return { text: "✎ 직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
+    if (pfUi.missing) return { text: "저장된 내 포트폴리오가 없어 기본값으로 열었어요", cls: "is-note" };
+    if (pfUi.count > 0) return { text: "내 포트폴리오 " + pfUi.count + "종목을 불러올 수 있어요", cls: "is-note" };
+    return { text: "내 포트폴리오 미연동 · 자산 탭에서 종목 추가", cls: "is-note" };
   }
   function renderCondBar() {
     var bar = $("scnCondBar");
@@ -2194,8 +2166,21 @@
     if (demoPreview) return;
     var tx = $("scnCondText"); if (tx) tx.textContent = condSummaryText(state);
     var bd = $("scnCondBadge"); if (bd) bd.textContent = condBadgeText();
-    var pfBar = $("pfBar");
-    bar.classList.toggle("is-linked", !!(pfBar && pfBar.classList.contains("is-linked")));
+    bar.classList.toggle("is-linked", pfUi.linked);
+    bar.classList.toggle("is-manual", pfUi.manual);
+    var ci = condChipInfo();
+    var ch = $("scnCondChip");
+    if (ch) {
+      ch.hidden = !ci;
+      ch.textContent = ci ? ci.text : "";
+      ch.className = "scn-cond-chip" + (ci && ci.cls ? " " + ci.cls : "");
+    }
+    var rs = $("scnCondRestore");
+    if (rs) {
+      var canRestore = !pfUi.linked && pfUi.count > 0;
+      rs.hidden = !canRestore;
+      rs.textContent = pfUi.manual ? "↺ 포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
+    }
   }
   /* v43-3: [수정] 버튼 또는 요약 카드 자체를 탭 → 현재 값이 채워진 편집 시트 (저장 플랜 있으면 수정, 없으면 새 플랜) */
   function openCondEdit() {
@@ -2560,8 +2545,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-44" defer></script>
-<script src="./nav-drawer.js?v=44-44" defer></script>
+<script src="./pwa-banner.js?v=44-45" defer></script>
+<script src="./nav-drawer.js?v=44-45" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
