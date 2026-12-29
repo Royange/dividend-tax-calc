@@ -871,9 +871,25 @@
   .wk39-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; word-break: keep-all; }
   .wk39-empty { padding: 14px 0; font-size: 13px; color: var(--v-muted); }
   .wk39-empty a { color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
+  /* v44-43: 공시 기준 안내 — 긴 설명 2줄 → 작은 캡션 버튼 1줄 + ⓘ 팝업 */
+  .wk39-note-btn { display: inline-flex; align-items: center; gap: 4px; margin: 8px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 11px; font-weight: 600; color: var(--v-faint); letter-spacing: -0.01em; line-height: 1.4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .wk39-note-btn[hidden] { display: none; }
+  .wk39-note-btn .wk39-i { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid var(--v-line); color: var(--v-muted); font-size: 9.5px; font-weight: 700; line-height: 1; }
+  .wk39-note-btn:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
+  /* v44-43: 공시 기준 안내 팝업 (작은 바텀 시트) */
+  .wk39-info-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,18,15,.32); }
+  .wk39-info-scrim[hidden] { display: none; }
+  .wk39-info-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; background: var(--card); color: var(--ink); border-radius: 24px 24px 0 0; padding: 16px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -14px 44px rgba(12,20,17,.24); }
+  @media (min-width: 768px) { .wk39-info-sheet { left: 50%; right: auto; width: min(440px, calc(100% - 32px)); transform: translateX(-50%); } }
+  .wk39-info-sheet[hidden] { display: none; }
+  html.wk39-open, html.wk39-open body { overflow: hidden; }
+  .wk39-info-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .wk39-info-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.03em; }
+  .wk39-info-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; font-size: 13px; cursor: pointer; }
+  .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-42" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-43" />
 </head>
 <body>
 <div class="wrap v39">
@@ -992,7 +1008,7 @@
     <div class="rlcal-ctrls" id="weekCtrls"></div>
     <ul id="weekList"></ul>
     <div class="rlcal-cal" id="weekCal" hidden></div>
-    <p class="wk39-note" id="weekNote">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
+    <button type="button" class="wk39-note-btn" id="weekNote" aria-haspopup="dialog" aria-expanded="false" aria-controls="weekInfoSheet"><span>공시 기준 안내</span><span class="wk39-i" aria-hidden="true">ⓘ</span></button>
   </section>
 
   <footer class="site-footer">
@@ -1008,9 +1024,19 @@
   </footer>
 </div>
 
+<!-- v44-43: 공시 기준 안내 팝업 -->
+<div class="wk39-info-scrim" id="weekInfoScrim" hidden></div>
+<section class="wk39-info-sheet" id="weekInfoSheet" role="dialog" aria-modal="true" aria-labelledby="weekInfoTitle" hidden>
+  <div class="wk39-info-head">
+    <h2 id="weekInfoTitle">공시 기준 안내</h2>
+    <button type="button" class="wk39-info-x" id="weekInfoClose" aria-label="닫기">✕</button>
+  </div>
+  <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
+</section>
+
 <script src="./demo-session.js?v=44"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-42"></script>
+<script src="./rl-calview.js?v=44-43"></script>
 <script>
 (function () {
   "use strict";
@@ -1126,6 +1152,9 @@
     weekTitle: document.getElementById("weekTitle"),
     weekList: document.getElementById("weekList"),
     weekNote: document.getElementById("weekNote"),
+    weekInfoScrim: document.getElementById("weekInfoScrim"),
+    weekInfoSheet: document.getElementById("weekInfoSheet"),
+    weekInfoClose: document.getElementById("weekInfoClose"),
   };
 
   /* ---------- 저장된 내 포트폴리오 판별 (v33 autoSeed 가드 유지) ---------- */
@@ -1782,10 +1811,8 @@
       } else {
         els.weekList.innerHTML = '<li class="wk39-empty">120일 내 예정된 배당 일정이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
       }
-      if (els.weekNote) {
-        els.weekNote.hidden = mine.length === 0;
-        els.weekNote.textContent = "공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인";
-      }
+      /* v44-43: 긴 설명은 ⓘ 팝업으로 — 여기서는 버튼 표시만 제어 */
+      if (els.weekNote) els.weekNote.hidden = mine.length === 0;
       schedState = { items: mine, source: source, note: note || "", settled: !!settled, mode: mine.length ? "upcoming" : "" };
       schedLastArgs = [list, source, !!settled, note || ""];
       if (homeCalview) homeCalview.refresh();
@@ -1807,10 +1834,8 @@
     } else {
       els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
     }
-    if (els.weekNote) {
-      els.weekNote.hidden = show.length === 0;
-      els.weekNote.textContent = "공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인";
-    }
+    /* v44-43: 긴 설명은 ⓘ 팝업으로 — 여기서는 버튼 표시만 제어 */
+    if (els.weekNote) els.weekNote.hidden = show.length === 0;
     schedState = { items: show, source: source, note: note || "", settled: !!settled, mode: mode };
     schedLastArgs = [all, source, !!settled, note || ""];
     if (homeCalview) homeCalview.refresh();
@@ -2069,9 +2094,24 @@
     if (els.demoEndBtn) els.demoEndBtn.addEventListener("click", function () { endDemo(); });
   }
 
+  /* v44-43: 공시 기준 안내 ⓘ 팝업 시트 */
+  function bindWeekInfo() {
+    function setOpen(open) {
+      if (els.weekInfoSheet) els.weekInfoSheet.hidden = !open;
+      if (els.weekInfoScrim) els.weekInfoScrim.hidden = !open;
+      if (els.weekNote) els.weekNote.setAttribute("aria-expanded", open ? "true" : "false");
+      document.documentElement.classList.toggle("wk39-open", open);
+    }
+    if (els.weekNote) els.weekNote.addEventListener("click", function () { setOpen(true); });
+    if (els.weekInfoClose) els.weekInfoClose.addEventListener("click", function () { setOpen(false); });
+    if (els.weekInfoScrim) els.weekInfoScrim.addEventListener("click", function () { setOpen(false); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && els.weekInfoSheet && !els.weekInfoSheet.hidden) setOpen(false); });
+  }
+
   applyVisitMode();
   bindGoal();
   bindDemo();
+  bindWeekInfo();
   /* v44-16: 뒤로가기 캐시(bfcache)로 돌아오면 체험 상태를 다시 읽어 배너·히어로를 맞춘다 (자산 탭에서 체험을 끝낸 경우 등) */
   window.addEventListener("pageshow", function (ev) {
     if (!ev || !ev.persisted) return;
@@ -2178,8 +2218,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-42" defer></script>
-<script src="./nav-drawer.js?v=44-42" defer></script>
+<script src="./pwa-banner.js?v=44-43" defer></script>
+<script src="./nav-drawer.js?v=44-43" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -968,8 +968,10 @@
   .pf39-sub .sep { color: var(--v-faint); margin: 0 4px; }
   .pf39-sub .pf39-hint { font-size: 11px; color: var(--v-faint); margin-left: 3px; }
   .pf39-sub [hidden] { display: none !important; }
-  /* v41: 현재가 기준일 1줄 (실시간 아님 명시) */
-  .pf39-asof { margin: 4px 0 0; font-size: 11.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; }
+  /* v44-43: 현재가 기준일 1줄 + ⓘ 안내 버튼 (자세한 설명은 ⓘ 시트로) */
+  .pf39-asof { display: inline-flex; align-items: center; gap: 4px; margin: 4px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; line-height: 1.4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pf39-asof .pf39-info { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid var(--v-line); color: var(--v-muted); font-size: 10px; font-weight: 700; line-height: 1; }
+  .pf39-asof:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
 
   /* 정렬 · 토글 */
   .pf39-tools { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 18px 0 0; }
@@ -1273,8 +1275,8 @@
   .pf39-avgseg button.on { background: var(--v-ink, var(--ink, #121916)); color: var(--v-bg, #F4F6F5); font-weight: 800; }
   .pf39-avgseg[hidden] { display: none; }
   /* v44-40: 리스트 — 환차손익 미반영 · 원화 평단 배지 + 히어로 안내 */
-  .pf39-fxflag { align-self: flex-start; display: inline-block; margin-top: 3px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--v-line); background: var(--v-soft); color: var(--v-muted); font-size: 10px; font-weight: 700; line-height: 1.55; letter-spacing: -0.01em; white-space: nowrap; }
-  .pf39-profitnote { margin: 2px 0 0; font-size: 11px; font-weight: 600; color: var(--v-faint); letter-spacing: -0.02em; line-height: 1.45; word-break: keep-all; }
+  /* v44-43: 종목 행 알약 배지 삭제 — 달러 보기의 원화 평단 종목만 아주 짧게 `원화 평단` 1단어 */
+  .pf39-fxmini { align-self: flex-start; margin-top: 1px; font-size: 10.5px; font-weight: 600; color: var(--v-faint); letter-spacing: -0.01em; line-height: 1.35; white-space: nowrap; }
   /* v44-12: 종목 행 별칭/메모(선택) 입력 */
   .hr-memo { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
   .hr-memo label { font-size: 11.5px; font-weight: 700; color: var(--muted, #5C6963); white-space: nowrap; }
@@ -1290,6 +1292,24 @@
   .pf39-toast[hidden] { display: none; }
   /* 관리 시트 안 종목 자동완성이 시트 위로 보이도록 */
   .ac-box { z-index: 2147480013 !important; }
+
+  /* ===== v44-43: 도미노급 미니멀 다이어트 ===== */
+  /* ⓘ 현재가 기준 안내 시트 */
+  .pf39-info-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  .pf39-info-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .pf39-info-list li { padding: 11px 13px; border-radius: 14px; background: var(--bg, #F4F6F5); font-size: 12.5px; font-weight: 500; color: var(--v-muted, #5C6963); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
+  .pf39-info-list li b { color: var(--v-ink, #121916); font-weight: 800; }
+  .pf39-info-go { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 14px; background: var(--v-accent-soft, #EBF2EE); color: var(--v-accent-ink, #163A2B); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; }
+  /* 하단 접힘 4종 — 묵직한 카드 → 얇은 텍스트 링크형 아코디언 1단 */
+  .pf39-more { margin: 18px 0 0; border-top: 1px solid var(--v-line, #E1E7E4); border-bottom: 1px solid var(--v-line, #E1E7E4); }
+  .pf39-more > details.pf39-fold, .pf39-more > details.aux { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .pf39-more > details + details { border-top: 1px solid var(--v-line, #E1E7E4); }
+  .pf39-more > details.pf39-fold > summary, .pf39-more > details.aux > summary { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 12px 2px; font-size: 12.5px; font-weight: 600; letter-spacing: -0.02em; color: var(--v-muted, #5C6963); list-style: none; cursor: pointer; }
+  .pf39-more > details.pf39-fold > summary::-webkit-details-marker, .pf39-more > details.aux > summary::-webkit-details-marker { display: none; }
+  .pf39-more > details.pf39-fold > summary::after, .pf39-more > details.aux > summary::after { content: "＋"; font-size: 11px; font-weight: 600; color: var(--v-faint, #9AA7A1); }
+  .pf39-more > details.pf39-fold[open] > summary::after, .pf39-more > details.aux[open] > summary::after { content: "－"; transform: none; }
+  .pf39-more > details.pf39-fold > .aux-body, .pf39-more > details.aux > .aux-body { margin-top: 0; padding: 2px 2px 14px; border-top: 1px dashed var(--v-line, #E1E7E4); }
+  .pf39-more > details.pf39-fold .card { padding-top: 12px; }
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
@@ -1341,7 +1361,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-42" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-43" />
 </head>
 <body>
 <div class="wrap">
@@ -1406,8 +1426,7 @@
         <span id="pfProfitSep" class="sep" hidden>·</span>
         <span><span id="pfAnnualLabel">연 세후 배당</span> <b id="pfAnnualAfter" class="num">—</b></span>
       </p>
-      <p class="pf39-profitnote" id="pfProfitNote" hidden></p>
-      <p class="pf39-asof" id="pfAsOf">현재가 기준: 2026-12-24 종가 기준 (실시간 아님)</p>
+      <button type="button" class="pf39-asof" id="pfAsOf" aria-haspopup="dialog" aria-expanded="false" aria-controls="pfInfoSheet"><span>기준 2026-12-24 종가</span><span class="pf39-info" aria-hidden="true">ⓘ</span></button>
     </section>
 
     <!-- v39: 정렬 · 현재가/평가액 · $/원 토글 (v44-32: 값 기준 용어를 평가액으로 통일) -->
@@ -1484,6 +1503,8 @@
       <button type="button" class="pf39-act pri" id="addAssetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>자산 추가</button>
     </div>
 
+    <!-- v44-43: 하단 접힘 4종 — 얇은 텍스트 링크형 아코디언 1단으로 다이어트 -->
+    <div class="pf39-more" id="pfMore">
     <!-- 접힌 상세 ① 예상 배당 · 한도 자세히 (기존 요약 카드 그대로 이동) -->
     <details class="pf39-fold" id="pfKpiFold">
       <summary><span class="pf14-sum-title">예상 배당 · 한도 자세히</span><span class="pf14-badge" id="kpiFilterBadge" hidden></span></summary>
@@ -1646,10 +1667,25 @@
     </div>
     </div>
     </details>
+    </div>
   </div>
 
   <!-- ============ v39 바텀 시트: 자산 추가 · 검색 · CSV · 잔고 캡처 · 관리 ============ -->
   <div class="pf39-scrim" id="sheetScrim" hidden></div>
+
+  <!-- v44-43: 현재가 기준 ⓘ 안내 시트 (실시간 아님 · 환차손익 미반영 안내) -->
+  <section class="pf39-sheet pf39-info-sheet" id="pfInfoSheet" role="dialog" aria-modal="true" aria-labelledby="pfInfoSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="pfInfoSheetTitle">현재가 기준 안내</h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+    </div>
+    <ul class="pf39-info-list">
+      <li><b>실시간 아님</b> · 최근 1년 주봉 데이터의 마지막 종가 기준이에요.</li>
+      <li id="pfInfoFx"><b>[관리]</b>에서 매수 환율·원화 평단을 넣으면 환차손익까지 반영돼요.</li>
+    </ul>
+    <button type="button" class="pf39-info-go" id="pfInfoManageBtn">관리에서 넣으러 가기 →</button>
+  </section>
 
   <section class="pf39-sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addSheetTitle" hidden>
     <div class="pf39-handle" aria-hidden="true"></div>
@@ -2665,7 +2701,10 @@
     pfProfitWrap: document.getElementById("pfProfitWrap"),
     pfProfit: document.getElementById("pfProfit"),
     pfProfitSep: document.getElementById("pfProfitSep"),
-    pfProfitNote: document.getElementById("pfProfitNote"),
+    pfAsOf: document.getElementById("pfAsOf"),
+    pfInfoSheet: document.getElementById("pfInfoSheet"),
+    pfInfoFx: document.getElementById("pfInfoFx"),
+    pfInfoManageBtn: document.getElementById("pfInfoManageBtn"),
     pfAnnualAfter: document.getElementById("pfAnnualAfter"),
     pfAnnualLabel: document.getElementById("pfAnnualLabel"),
     taxRow: document.getElementById("taxRow"),
@@ -4824,7 +4863,7 @@
   var MONOGRAM_COLORS = ["#3B6FA0", "#1C4836", "#2E7D6F", "#7E5A9B", "#8A6218", "#A04452", "#5E7A32", "#6E6860"];
   var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
   var currentSheet = null;
-  var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet"];
+  var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet", "pfInfoSheet"];
 
   function monogramOf(sym, name, currency) {
     var nm = String(name || "").trim();
@@ -5118,13 +5157,13 @@
         if (els.pfProfitSep) els.pfProfitSep.hidden = true;
       }
     }
-    /* v44-40: 히어로 수익금 아래 작은 안내 — 환차손익 미반영 / 달러 수익률 제외 종목 */
-    if (els.pfProfitNote) {
-      var noteTxt = "";
-      if (useUsd && unknownUsdCount > 0) noteTxt = "원화 평단 종목 " + unknownUsdCount + "개는 달러 수익률에서 제외했어요 · 원 보기에서 환차손익 포함 수익률을 보여 줘요";
-      else if (!useUsd && unrefCount > 0) noteTxt = "환차손익 미반영 " + unrefCount + "종목 포함 · 관리에서 매수 환율을 넣으면 환차손익까지 반영돼요";
-      els.pfProfitNote.textContent = noteTxt;
-      els.pfProfitNote.hidden = !noteTxt;
+    /* v44-43: 히어로 아래 2줄 설명은 ⓘ 안내 시트로 이동 — 여기서는 시트 본문만 갱신 */
+    if (els.pfInfoFx) {
+      var infoFxHtml;
+      if (useUsd && unknownUsdCount > 0) infoFxHtml = "<b>원화 평단 " + unknownUsdCount + "종목</b>은 달러 수익률에서 제외했어요 · 원 보기에서 환차손익 포함 수익률을 보여 줘요.";
+      else if (!useUsd && unrefCount > 0) infoFxHtml = "<b>환차손익 미반영 " + unrefCount + "종목</b> 포함 — <b>[관리]</b>에서 매수 환율·원화 평단을 넣으면 환차손익까지 반영돼요.";
+      else infoFxHtml = "<b>[관리]</b>에서 매수 환율·원화 평단을 넣으면 환차손익까지 반영돼요.";
+      els.pfInfoFx.innerHTML = infoFxHtml;
     }
     if (els.pfAnnualAfter) els.pfAnnualAfter.textContent = fmtMoneyMode(taxBefore ? totalBefore : totalAfter);
     if (els.pfAnnualLabel) els.pfAnnualLabel.textContent = taxBefore ? "연 세전 배당" : "연 세후 배당";
@@ -5171,12 +5210,9 @@
         yld = '<small class="pf39-yld"><span>시가 <b>' + esc(fmtPct2(tk.yieldPct)) + '</b></span>' +
           (tk.yocPct != null ? '<i>·</i><span>투자(YoC) <b>' + esc(fmtPct2(tk.yocPct)) + '</b></span>' : '') + '</small>';
       }
-      /* v44-40: 환차손익 미반영(달러 평단만 입력) · 달러 수익률 제외(원화 평단만 입력) 배지 */
+      /* v44-43: 행 알약 배지 삭제 — 달러 보기에서 원화 평단 종목만 아주 짧게 `원화 평단` 1단어 */
       var fxPill = "";
-      if (pfView.valMode !== "div") {
-        if (useUsd && tk.usdReturnUnknown) fxPill = '<small class="pf39-fxflag">원화 평단 · 달러 수익률 제외</small>';
-        else if (!useUsd && tk.fxUnreflected) fxPill = '<small class="pf39-fxflag">환차손익 미반영</small>';
-      }
+      if (pfView.valMode !== "div" && useUsd && tk.usdReturnUnknown) fxPill = '<small class="pf39-fxmini">원화 평단</small>';
       html +=
         '<li class="pf39-row" data-sym="' + esc(tk.sym) + '" data-idx="' + tk.idx + '" data-memo="' + esc(tk.memo || "") + '">' +
           '<span class="pf39-mono" style="background:' + esc(monoCol) + '" aria-hidden="true">' + esc(tk.mono) + '</span>' +
@@ -5288,6 +5324,7 @@
     if (els.sheetScrim) els.sheetScrim.hidden = !name;
     currentSheet = name || null;
     document.documentElement.classList.toggle("pf39-open", !!name);
+    if (els.pfAsOf) els.pfAsOf.setAttribute("aria-expanded", name === "pfInfoSheet" ? "true" : "false");
     /* v44-29: '직접 검색해서 추가' 시트를 열 때 입력칸 자동 포커스(키보드 팝업) 제거 — 사용자가 종목명 칸을 직접 터치할 때만 키보드를 띄운다 */
     if (name === "searchSheet") { resetSearchForm(); }
   }
@@ -6287,6 +6324,8 @@
       refreshNow();
     });
     if (els.manageBtn) els.manageBtn.addEventListener("click", function () { openSheet("manageSheet"); });
+    if (els.pfAsOf) els.pfAsOf.addEventListener("click", function () { openSheet("pfInfoSheet"); });
+    if (els.pfInfoManageBtn) els.pfInfoManageBtn.addEventListener("click", function () { openSheet("manageSheet"); });
     if (els.addAssetBtn) els.addAssetBtn.addEventListener("click", function () { openSheet("addSheet"); });
     document.addEventListener("click", function (ev) {
       var t = ev.target;
@@ -7542,8 +7581,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-42" defer></script>
-<script src="./nav-drawer.js?v=44-42" defer></script>
+<script src="./pwa-banner.js?v=44-43" defer></script>
+<script src="./nav-drawer.js?v=44-43" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
