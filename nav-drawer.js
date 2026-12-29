@@ -1,5 +1,6 @@
 /*
  * 로냥랩 배당 연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ *   v44-42-1: 더보기 시트 업데이트 내역은 최근 3개만 + `전체 업데이트 내역 보기 →` 링크 1줄(about.html)
  *   v44-42: 파이어 결과 카드 디테일 폴리싱(은퇴 시점 2행 위계 · D-데이 28px · 월 +10/+30만 2칸 카드 · 1px 테두리) · 계좌 배분 절세액 라벨 2줄 · 백테스트 각주 keep-all
  *   v44-41: 계좌 별칭 · 증권사 라벨 + 기존 별칭 자동완성 원탭 칩(내 별칭 맨 앞 · 기본 증권사 추천 · 같은 종목 별칭별 분리)
  *   v44-40: 해외주식 원화·달러 수익률 분리(평단 [달러|원화]) · 라이트 쿨 화이트+딥그린 테마 · 한글 고딕 폰트 스택 · 히어로 숫자 타이포
@@ -122,6 +123,7 @@
 
   var APP_VERSION = "v44-42";
   var UPDATES = [
+    { ver: "v44-42-1", text: "더보기 업데이트 내역은 최근 3개만 — 전체 내역은 전체 업데이트 내역 보기 링크로", date: "2026-12-29" },
     { ver: "v44-42", text: "파이어 결과 카드 디테일 폴리싱 — 은퇴 시점 2행 위계 · D-데이 28px 정돈 · 월 +10/+30만 2칸 카드 · 1px 테두리 · 계좌 배분 절세액 라벨 2줄 · 백테스트 각주 줄바꿈", date: "2026-12-29" },
     { ver: "v44-41", text: "계좌 별칭 · 증권사 라벨 + 기존 별칭 원탭 칩 — 내 별칭 자동 완성 · 기본 증권사 추천 · 같은 종목 별칭별 분리 저장", date: "2026-12-29" },
     { ver: "v44-40", text: "해외주식 원화·달러 수익률 분리(원화 평단·매수 환율 입력) · 라이트 쿨 화이트+딥그린 테마 · 한글 고딕 폰트 통일 · 히어로 숫자 타이포 정리 · 별칭 안내", date: "2026-12-29" },
@@ -301,6 +303,8 @@
     ".rl-blk-link{font-size:11.5px;font-weight:800;color:var(--accent-ink,#163A2B);letter-spacing:-.02em;text-decoration:none;white-space:nowrap}",
     ".rl-blk-t.plain{font-size:12px;font-weight:700;color:var(--muted,#5C6963)}",
     ".rl-notice{background:var(--card,#FFFFFF);border:1px solid var(--line,#E1E7E4);border-radius:16px;padding:3px 12px}",
+    ".rl-nmore{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;margin-top:6px;border-radius:12px;border:1px solid var(--line,#E1E7E4);background:var(--card,#FFFFFF);color:var(--accent-ink,#163A2B);font-size:12px;font-weight:800;letter-spacing:-.02em;text-decoration:none;-webkit-tap-highlight-color:transparent}",
+    ".rl-nmore:active{opacity:.7}",
     ".rl-nrow{display:flex;align-items:center;gap:8px;height:37px;border-top:1px dashed #E1E7E4;",
     "color:inherit;text-decoration:none;min-width:0}",
     ".rl-nrow:first-child{border-top:0}",
@@ -366,7 +370,7 @@
     "  :root:not([data-theme=\"light\"]) .rl-sheet-handle{background:#4A4138}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-close{background:#26221E;color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rl-sheet-close:active{background:#152E24}",
-    "  :root:not([data-theme=\"light\"]) .rl-notice, :root:not([data-theme=\"light\"]) .rl-cafe, :root:not([data-theme=\"light\"]) .rl-tile{background:#1E1B18;border-color:#322C26}",
+    "  :root:not([data-theme=\"light\"]) .rl-notice, :root:not([data-theme=\"light\"]) .rl-nmore, :root:not([data-theme=\"light\"]) .rl-cafe, :root:not([data-theme=\"light\"]) .rl-tile{background:#1E1B18;border-color:#322C26}",
     "  :root:not([data-theme=\"light\"]) .rl-nrow{border-top-color:#322C26}",
     "  :root:not([data-theme=\"light\"]) .rl-nrow .rl-ver{background:#152E24;color:#5EBD97}",
     "  :root:not([data-theme=\"light\"]) .rl-ndate{color:#B6ABA0}",
@@ -397,7 +401,7 @@
     ":root[data-theme=\"dark\"] .rl-sheet-handle{background:#4A4138}",
     ":root[data-theme=\"dark\"] .rl-sheet-close{background:#26221E;color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rl-sheet-close:active{background:#152E24}",
-    ":root[data-theme=\"dark\"] .rl-notice, :root[data-theme=\"dark\"] .rl-cafe, :root[data-theme=\"dark\"] .rl-tile{background:#1E1B18;border-color:#322C26}",
+    ":root[data-theme=\"dark\"] .rl-notice, :root[data-theme=\"dark\"] .rl-nmore, :root[data-theme=\"dark\"] .rl-cafe, :root[data-theme=\"dark\"] .rl-tile{background:#1E1B18;border-color:#322C26}",
     ":root[data-theme=\"dark\"] .rl-nrow{border-top-color:#322C26}",
     ":root[data-theme=\"dark\"] .rl-nrow .rl-ver{background:#152E24;color:#5EBD97}",
     ":root[data-theme=\"dark\"] .rl-ndate{color:#B6ABA0}",
@@ -623,8 +627,10 @@
     sheet.setAttribute("aria-hidden", "true");
     sheet.setAttribute("tabindex", "-1");
 
+    /* v44-42-1: 더보기 시트에는 최근 3개만 노출 — 전체 내역은 바로 아래 `전체 업데이트 내역 보기 →`(about.html) */
+    var RECENT_UPDATES = 3;
     var rows = "";
-    for (var i = 0; i < UPDATES.length; i++) {
+    for (var i = 0; i < Math.min(UPDATES.length, RECENT_UPDATES); i++) {
       var u = UPDATES[i];
       rows +=
         '<a class="rl-nrow" href="' + resolve("./about.html#changelog") + '">' +
@@ -654,9 +660,9 @@
         '<div class="rl-blk">' +
           '<div class="rl-blk-head">' +
             '<span class="rl-blk-t">' + svgIcon("i-mega") + "공지·업데이트</span>" +
-            '<a class="rl-blk-link" href="' + resolve("./about.html#changelog") + '">전체 업데이트 보기 →</a>' +
           "</div>" +
           '<div class="rl-notice">' + rows + "</div>" +
+          '<a class="rl-nmore" href="' + resolve("./about.html#changelog") + '">전체 업데이트 내역 보기 →</a>' +
         "</div>" +
         '<div class="rl-theme-blk">' +
           '<div class="rl-blk-head"><span class="rl-blk-t plain">화면 테마</span></div>' +
