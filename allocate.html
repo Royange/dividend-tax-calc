@@ -91,6 +91,8 @@
   .badge.alt { background: var(--good-soft); color: var(--good); }
   h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
   .sub { margin: 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
+  /* v44-47: H1 바로 아래 1줄 부제목(모바일에서도 표시) */
+  .sub-lead { margin: 0; font-size: 13.5px; font-weight: 500; color: var(--muted); line-height: 1.45; word-break: keep-all; }
 
   /* 상단 탭 */
   .top-tabs {
@@ -951,7 +953,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-46" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-47" />
 </head>
 <body>
 <div class="wrap">
@@ -974,6 +976,7 @@
       <span class="badge alt">일반 · 중개형 ISA · 연금저축 · IRP</span>
     </div>
     <h1>계좌 배분 최적화</h1>
+    <p class="sub-lead">연금저축·IRP·ISA에 얼마씩 나눠 담으면 세금을 제일 아끼는지 계산해요.</p>
     <p class="sub">투자금과 배당 ETF 구성을 넣으면 일반계좌·중개형 ISA·연금저축·IRP에 어떻게 나눠 담는 게 세금·건보료 면에서 가장 유리한지 비교하고 최적 배분안을 제안합니다.</p>
   </header>
 
@@ -3093,11 +3096,11 @@
       if (tot <= 0.5) return "";
       var us = g[1], dom = g[0] + g[2] + g[3];
       if (us > 0.5 && dom <= 0.5) {
-        return "<div class=\"rb-line\">나머지 <strong>" + fmtManNum(tot) + "만 원</strong>은 일반계좌(미국 직투) 그대로 유지</div>";
+        return "<div class=\"rb-line\">나머지 <strong>" + fmtMan(tot) + "</strong>은 일반계좌(미국 직투) 그대로 유지</div>";
       }
       var parts = [];
       for (var c = 0; c < 4; c++) if (g[c] > 0.5) parts.push(CLASS_NAME[c] + " " + fmtManNum(g[c]) + "만");
-      return "<div class=\"rb-line\">나머지 <strong>" + fmtManNum(tot) + "만 원</strong>은 일반계좌 유지 <span class=\"rb-note\">(" + parts.join(" · ") + ")</span></div>";
+      return "<div class=\"rb-line\">나머지 <strong>" + fmtMan(tot) + "</strong>은 일반계좌 유지 <span class=\"rb-note\">(" + parts.join(" · ") + ")</span></div>";
     }
     function acctBitsFrom(byAcct) {
       var bits = [];
@@ -3123,7 +3126,7 @@
     function taxFreeKeepLead() {
       var bits = taxFreeBits(pfTaxFreeInfo);
       return "<div class=\"rb-line rb-keep\">이미 절세계좌에 있는 " + (bits.length ? "<strong>" + bits.join(" · ") + "</strong>" : "절세계좌 보유분") +
-        "은 그대로 두고, <strong>" + generalAcctLabel(initR.alloc.general) + " " + fmtManNum(r.input.T) + "만 원</strong>만 리밸런싱해요.</div>";
+        "은 그대로 두고, <strong>" + generalAcctLabel(initR.alloc.general) + " " + fmtMan(r.input.T) + "</strong>만 리밸런싱해요.</div>";
     }
     function taxFreeExcludedLine() {
       var bits = taxFreeBits(pfTaxFreeInfo);
@@ -3185,23 +3188,23 @@
             }
           }
           if (bits.length) {
-            aHtml += "<div class=\"rb-line\"><code>" + itemLabel(pc) + "</code>에서 <strong>" + fmtManNum(pc.amt) + "만 원</strong> 매도(리밸런싱) <span class=\"g-arrow\">→</span> " + bits.join(" · ") + " <span class=\"rb-note\">(" + escHtml(pc.map) + ")</span></div>";
+            aHtml += "<div class=\"rb-line\"><code>" + itemLabel(pc) + "</code>에서 <strong>" + fmtMan(pc.amt) + "</strong> 매도(리밸런싱) <span class=\"g-arrow\">→</span> " + bits.join(" · ") + " <span class=\"rb-note\">(" + escHtml(pc.map) + ")</span></div>";
             placed += pc.amt;
           }
         }
         if (convShort - placed > 0.5) {
           var restBy = { isa: remAcc.isa, pension: remAcc.pension, irp: remAcc.irp };
-          aHtml += "<div class=\"rb-line\">미국 직투에서 <strong>" + fmtManNum(convShort - placed) + "만 원</strong> 매도(리밸런싱) <span class=\"g-arrow\">→</span> " + acctBitsFrom(restBy) + " <span class=\"rb-note\">(국내 상장 동일 지수 ETF 예시)</span></div>";
+          aHtml += "<div class=\"rb-line\">미국 직투에서 <strong>" + fmtMan(convShort - placed) + "</strong> 매도(리밸런싱) <span class=\"g-arrow\">→</span> " + acctBitsFrom(restBy) + " <span class=\"rb-note\">(국내 상장 동일 지수 ETF 예시)</span></div>";
         }
         var domShort = shortAmt - convShort;
         if (domShort > 0.5) {
           var domBy = { isa: remAcc.isa, pension: remAcc.pension, irp: remAcc.irp };
-          aHtml += "<div class=\"rb-line\">국내 상장 보유분에서 <strong>" + fmtManNum(domShort) + "만 원</strong> 이동 <span class=\"g-arrow\">→</span> " + acctBitsFrom(domBy) + "</div>";
+          aHtml += "<div class=\"rb-line\">국내 상장 보유분에서 <strong>" + fmtMan(domShort) + "</strong> 이동 <span class=\"g-arrow\">→</span> " + acctBitsFrom(domBy) + "</div>";
         }
         aHtml += stayLine(genAfterShort);
       } else if (shortAmt > 0.5) {
         // 포트폴리오 없는 일반 입력 또는 국내 상장 자산 포함 — 자산군·계좌 기준 안내 (부족분만 이동)
-        aHtml += "<div class=\"rb-line\">절세계좌로 <strong>" + fmtManNum(shortAmt) + "만 원</strong> 이동 <span class=\"g-arrow\">→</span> " + acctBitsFrom(shortByObj) + "</div>";
+        aHtml += "<div class=\"rb-line\">절세계좌로 <strong>" + fmtMan(shortAmt) + "</strong> 이동 <span class=\"g-arrow\">→</span> " + acctBitsFrom(shortByObj) + "</div>";
         for (var aj = 0; aj < ACCTS.length; aj++) {
           var ak2 = ACCTS[aj].key;
           if (shortByObj[ak2] <= 0.5) continue;
@@ -4330,8 +4333,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-46" defer></script>
-<script src="./nav-drawer.js?v=44-46" defer></script>
+<script src="./pwa-banner.js?v=44-47" defer></script>
+<script src="./nav-drawer.js?v=44-47" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
