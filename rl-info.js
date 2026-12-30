@@ -13,7 +13,7 @@
  *         </div>
  *      2) 카드 제목 옆 버튼
  *         <button type="button" class="rl-info-btn" data-rlinfo="<key>" aria-label="… 안내">ⓘ</button>
- *      3) <script src="./rl-info.js?v=44-61" defer></script>
+ *      3) <script src="./rl-info.js?v=44-62" defer></script>
  *      · 기존에 화면에 펼쳐져 있던 <p class="hint" id="…"> 를 소스 div 안으로 그대로 옮겨도 된다
  *        (같은 id 를 페이지 스크립트가 계속 갱신하므로 동적 문구도 그대로 따라온다)
  *  · 열면 RLBackStack.push("rlInfo") → 뒤로가기로 닫힘 · ✕ · 배경 탭 · Esc 로도 닫힘
