@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""로냥랩 배당 연구소 v44-55 — 배당 ETF·개별주 277종 일일 데이터 갱신 스크립트.
+"""로냥랩 배당 연구소 v44-65 — 배당 ETF·개별주 318종 일일 데이터 갱신 스크립트.
 
-- 입력: data/etf-universe.json (종목·분류·별칭·assetType("etf"|"stock") 등 고정 메타데이터, 277종)
+- 입력: data/etf-universe.json (종목·분류·별칭·assetType("etf"|"stock") 등 고정 메타데이터, 318종)
 - 출력: data/dividend-etfs.json (배당수익률·1년 수익률·TTM 배당·배당 5년 성장률·시가총액·1억 월 세후 등 · 모든 항목에 assetType 포함)
 - 데이터: Yahoo Finance chart API (v8/finance/chart, range=10y, interval=1wk, events=div,split)
   · 추가 패키지 없이 파이썬 표준 라이브러리(urllib)만으로 동작합니다. (100% 무료)
@@ -24,6 +24,13 @@ v44-55 계산 규칙 (2026-12-30 수정)
     비교 기간(년)이 2.5년 미만이면 null.
 - 1년 수익률(return1yPct) = 배당 재투자(수정종가) 기준 최근 1년
 - monthlyAfterTaxPer100m = 1억 원 투자 시 월 세후 배당(미국 15% · 국내 15.4% 원천징수 차감) 원
+
+v44-65 추가 (무배당 종목 포함)
+- QQQ · QQQM · SPLG · VTI · 레버리지(QLD·TQQQ·SOXL 등) · 금·은·원자재(GLD·SLV·DBC 등) ·
+  헤지(KMLM·BTAL·NTSX 등) · 절세대체(BOXX·BRK-B)처럼 최근 1년 배당이 없는 종목도
+  시세·1년 수익률·시총은 그대로 수집해 items 에 포함합니다.
+  · 배당이 없으면 yieldPct=0, ttmDiv=0, freqCount=0, freq="—", divGrowth5y=null, monthlyAfterTaxPer100m=0.
+  · 조회 실패(네트워크·응답 없음)일 때만 직전 값 유지(stale) 또는 제외합니다.
 """
 import http.cookiejar
 import json
@@ -195,8 +202,12 @@ def compute_metrics(res):
         window.pop(0)
     ttm = sum(a for _, a in window)
     cnt = len(window)
-    if not (price > 0) or ttm <= 0:
+    # v44-65: 최근 1년 배당이 없어도(무배당 종목) 시세·수익률은 수집한다 (yieldPct 0 · 성장률 null)
+    if not (price > 0):
         return None
+    if ttm <= 0:
+        ttm = 0.0
+        cnt = 0
 
     # 1년 수익률(수정종가 = 배당 재투자 가정)
     target = last_t - 365 * DAY
@@ -210,7 +221,7 @@ def compute_metrics(res):
     a1 = float(adj[i]) if adj and i < len(adj) and adj[i] else price
     r1y = (a1 / a0 - 1.0) * 100.0 if a0 > 0 else 0.0
 
-    growth = compute_growth_5y(divs)
+    growth = compute_growth_5y(divs) if ttm > 0 else None   # v44-65: 무배당(TTM 0)이면 성장률 null
 
     cur = str(meta.get("currency") or "USD").upper()
     return {
@@ -267,14 +278,16 @@ def fetch_market_caps(syms):
 
 def fetch_item(meta):
     sym = meta["sym"]
+    ysym = meta.get("yahoo") or sym   # v44-65: Yahoo 티커가 바뀐 종목(SPLG→SPYM)은 대체 티커로 조회
     time.sleep(random.uniform(0.05, 0.35))
-    m = compute_metrics(fetch_chart(sym))
+    m = compute_metrics(fetch_chart(ysym))
     return sym, m
 
 
 def build_item(meta, m, prev, mcap):
     market = meta["market"]
     out = dict(meta)
+    out.pop("yahoo", None)
     # v44-23: 랭킹 [전체 | ETF | 개별주] 필터용 — 모든 항목에 assetType("etf" | "stock")을 정확히 부여
     out["assetType"] = "stock" if str(meta.get("assetType") or "").lower() == "stock" else "etf"
     if m is None:
@@ -336,7 +349,13 @@ def main():
                 failed.append(sym)
 
     # v44-55: 시가총액(주식 marketCap · ETF netAssets) — 실패 종목은 직전 값 유지/null
-    caps = fetch_market_caps([m["sym"] for m in metas])
+    # v44-65: yahoo 대체 티커가 있는 종목(SPLG→SPYM)은 대체 티커로 조회해 원래 sym 키로 매핑
+    cap_raw = fetch_market_caps([m.get("yahoo") or m["sym"] for m in metas])
+    caps = {}
+    for m in metas:
+        ysym = m.get("yahoo") or m["sym"]
+        if cap_raw.get(ysym) is not None:
+            caps[m["sym"]] = cap_raw[ysym]
 
     items, stale, skipped = [], [], []
     for meta in metas:
@@ -361,14 +380,15 @@ def main():
     n_stock = sum(1 for it in items if it.get("assetType") == "stock")
     n_cap = sum(1 for it in items if it.get("marketCap"))
     payload = {
-        "version": "v44-55",
+        "version": "v44-65",
         "asOf": as_of,
         "updatedAt": now.isoformat(timespec="seconds"),
         "source": "Yahoo Finance chart API (10y weekly, TTM dividends) · v7 quote (marketCap / netAssets)",
         "note": ("배당수익률=최근 1년 지급 배당(TTM)÷현재가 · 1년 수익률=배당 재투자 기준 · "
                  "5년 배당성장=약 5년 전 TTM 대비 연평균 성장률(지급 횟수 기준·액면분할 보정) · "
                  "1억 월 세후=미국 15%·국내 15.4% 원천징수 후 · ETF·개별주(리츠·BDC 포함) 혼합 · "
-                 "marketCap=주식 시가총액·ETF 순자산(종목 통화, 일부 국내 ETF 는 null) · 투자 권유 아님"),
+                 "marketCap=주식 시가총액·ETF 순자산(종목 통화, 일부 국내 ETF 는 null) · "
+                 "무배당 종목은 yieldPct 0·divGrowth5y null · 투자 권유 아님"),
         "count": len(items),
         "etfCount": n_etf,
         "stockCount": n_stock,

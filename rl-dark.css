@@ -439,21 +439,26 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 .rlp-accttip { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font-size: 11.5px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
 .rlp-accttip[hidden] { display: none; }
 .rlp-sheet-scrim { position: fixed; inset: 0; background: rgba(10, 16, 14, .46); z-index: 2147480050; }
-.rlp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480051; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); display: flex; flex-direction: column; background: var(--bg, #F4F6F5); color: var(--ink, #121916); border-radius: 24px 24px 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .22); }
+/* v44-65: v44-59/60 표준 바텀시트 — 상단 드래그 핸들 + 20px 제목 + 원형 ✕ + 둥근 카드 */
+.rlp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480051; max-height: 86vh; max-height: 86dvh; display: flex; flex-direction: column; background: var(--card, #fff); color: var(--ink, #121916); border-radius: 28px 28px 0 0; box-shadow: 0 -14px 44px rgba(12, 20, 17, .24); padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); box-sizing: border-box; animation: rlpSheetUp .2s ease-out; }
+@keyframes rlpSheetUp { from { transform: translateY(18px); opacity: .35; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rlp-sheet { animation: none; } }
 .rlp-sheet[hidden], .rlp-sheet-scrim[hidden] { display: none !important; }
 @media (min-width: 768px) { .rlp-sheet { left: 50%; right: auto; bottom: 24px; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); border-radius: 22px; } }
-.rlp-sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px 10px; border-bottom: 1px solid var(--line, #E1E7E4); }
-.rlp-sheet-head h2 { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
-.rlp-sheet-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); font-size: 15px; cursor: pointer; }
-.rlp-sheet-body { overflow-y: auto; padding: 12px 14px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.rlp-sheet-handle { flex: 0 0 auto; width: 40px; height: 4px; border-radius: 99px; background: #D9E2DD; margin: 0 auto 12px; }
+.rlp-sheet-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 0 10px; border-bottom: 0; }
+.rlp-sheet-head h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.035em; }
+.rlp-sheet-x { width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); font: inherit; font-size: 14px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.rlp-sheet-x:active { transform: scale(.95); }
+.rlp-sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 6px 0 0; }
 .rlp-sheet-body #guideCard { box-shadow: none; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .rlp-act { background: #35A472; border-color: #35A472; color: #08170F; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
-  :root:not([data-theme="light"]) .rlp-sheet-head { border-bottom-color: #322C26; }
+  :root:not([data-theme="light"]) .rlp-sheet-handle { background: #322C26; }
   :root:not([data-theme="light"]) .rlp-sheet-x { background: #26221E; color: #B6ABA0; }
 }
 :root[data-theme="dark"] .rlp-act { background: #35A472; border-color: #35A472; color: #08170F; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
-:root[data-theme="dark"] .rlp-sheet-head { border-bottom-color: #322C26; }
+:root[data-theme="dark"] .rlp-sheet-handle { background: #322C26; }
 :root[data-theme="dark"] .rlp-sheet-x { background: #26221E; color: #B6ABA0; }
 
 /* ── v44-51: 파이어 · 목표 월배당 — 세부 표 접힘 ── */

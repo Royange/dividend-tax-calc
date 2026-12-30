@@ -680,7 +680,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #163A2B; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -888,7 +888,7 @@
 
     <section class="card bt-datacard">
       <details>
-        <summary>⑤ 사용한 데이터 · 종목별 요약</summary>
+        <summary>사용한 데이터 · 종목별 요약</summary>
         <div class="tbl-wrap">
           <table id="dataTable"></table>
         </div>
@@ -1056,7 +1056,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
 </div>
 
-<script src="./demo-session.js?v=44-64"></script>
+<script src="./demo-session.js?v=44-65"></script>
 <script>
 (function () {
   "use strict";
@@ -3200,6 +3200,52 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     { symbol: "329200.KS", name: "TIGER 리츠부동산인프라", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["리츠", "부동산인프라", "타이거"] }
   ];
 
+
+  /* v44-65: data/dividend-etfs.json(317종)을 자동완성 카탈로그에 합친다 —
+     QLD·SOXL·GLDM·KMLM·NTSX·BOXX·BRK.B 같은 서학개미 인기 ETF/종목도 바로 검색된다. */
+  function mergeEtfCatalog(items) {
+    if (!Array.isArray(items) || !items.length) return 0;
+    var bySym = {};
+    for (var i = 0; i < TICKER_CATALOG.length; i++) bySym[String(TICKER_CATALOG[i].symbol).toUpperCase()] = TICKER_CATALOG[i];
+    var added = 0;
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j] || {};
+      var sym = String(it.sym || it.symbol || "").trim().toUpperCase();
+      if (!sym || !/^[A-Z0-9.\-^]{1,15}$/.test(sym)) continue;
+      var isKr = /\.(KS|KQ)$/i.test(sym);
+      var ticker = String(it.ticker || "").trim().toUpperCase();
+      var name = String(it.name || "").trim();
+      var nameEn = String(it.nameEn || "").trim();
+      var extra = [];
+      if (ticker) extra.push(ticker);
+      if (nameEn) extra.push(nameEn);
+      if (Array.isArray(it.aliases)) extra = extra.concat(it.aliases);
+      if (it.category) extra.push(String(it.category));
+      var cur = bySym[sym];
+      if (cur) {
+        var al = cur.aliases ? cur.aliases.slice() : [];
+        var seen = {};
+        for (var a = 0; a < al.length; a++) seen[String(al[a]).toLowerCase()] = true;
+        for (var b = 0; b < extra.length; b++) {
+          var ex = String(extra[b] || "").trim();
+          if (!ex || seen[ex.toLowerCase()]) continue;
+          seen[ex.toLowerCase()] = true;
+          al.push(ex);
+        }
+        cur.aliases = al;
+        continue;
+      }
+      TICKER_CATALOG.push({
+        symbol: sym, name: name || nameEn || sym, ko: "", exchange: isKr ? "KOSPI" : "US",
+        type: (String(it.assetType || "").toLowerCase() === "stock" ? "EQUITY" : "ETF"),
+        aliases: extra
+      });
+      bySym[sym] = TICKER_CATALOG[TICKER_CATALOG.length - 1];
+      added++;
+    }
+    return added;
+  }
+
   var acBox = null;
   var acAnchor = null;
   var acItems = [];
@@ -4630,6 +4676,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       .then(function (j) {
         var d = j && j.asOf ? String(j.asOf).slice(0, 10) : "";
         if (/^\d{4}-\d{2}-\d{2}$/.test(d) && document.getElementById("btFnAsOf")) document.getElementById("btFnAsOf").textContent = d;
+        if (j && Array.isArray(j.items)) mergeEtfCatalog(j.items); /* v44-65: 전체 종목 카탈로그 자동완성 반영 */
       })
       .catch(function () {});
   }
@@ -4679,9 +4726,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-64" defer></script>
-<script src="./rl-info.js?v=44-64" defer></script>
-<script src="./nav-drawer.js?v=44-64" defer></script>
+<script src="./pwa-banner.js?v=44-65" defer></script>
+<script src="./rl-info.js?v=44-65" defer></script>
+<script src="./nav-drawer.js?v=44-65" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

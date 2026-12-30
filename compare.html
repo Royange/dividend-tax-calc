@@ -466,7 +466,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
 </head>
 <body>
 <div class="wrap">
@@ -502,7 +502,7 @@
   <!-- ① 비교 종목 선택 -->
   <section class="card" aria-label="비교할 종목 선택">
     <h2 class="card-title">
-      <span class="ct-l"><span>① 비교 종목 선택</span><button type="button" class="rl-info-btn" data-rlinfo="cmpTickers" aria-label="비교 종목 선택 안내">ⓘ</button></span>
+      <span class="ct-l"><span>비교 종목 선택</span><button type="button" class="rl-info-btn" data-rlinfo="cmpTickers" aria-label="비교 종목 선택 안내">ⓘ</button></span>
       <span class="type-pill" id="tickerCountPill">3종목</span>
     </h2>
 
@@ -519,7 +519,7 @@
   <!-- ② 기간 · 투자금 · 환율 -->
   <section class="card" aria-label="기간과 투자금 설정">
     <h2 class="card-title">
-      <span class="ct-l"><span>② 기간 · 투자금 · 환율</span><button type="button" class="rl-info-btn" data-rlinfo="cmpPeriod" aria-label="비교 기간 안내">ⓘ</button></span>
+      <span class="ct-l"><span>기간 · 투자금 · 환율</span><button type="button" class="rl-info-btn" data-rlinfo="cmpPeriod" aria-label="비교 기간 안내">ⓘ</button></span>
       <span class="type-pill" id="rangePill">최근 5년</span>
     </h2>
 
@@ -577,7 +577,7 @@
     <!-- ③ 한눈에 비교 -->
     <section class="card" aria-label="핵심 지표 비교 표">
       <h2 class="card-title">
-        <span class="ct-l"><span>③ 한눈에 비교</span><button type="button" class="rl-info-btn" data-rlinfo="cmpTable" aria-label="한눈에 비교 표 기준 안내">ⓘ</button></span>
+        <span class="ct-l"><span>한눈에 비교</span><button type="button" class="rl-info-btn" data-rlinfo="cmpTable" aria-label="한눈에 비교 표 기준 안내">ⓘ</button></span>
         <span class="tsub" id="periodStamp">—</span>
       </h2>
       <div class="tbl-wrap" id="tableWrap">
@@ -591,7 +591,7 @@
     <!-- ④ 누적 성과 비교 차트 -->
     <section class="card" aria-label="기간 누적 성과 비교 차트">
       <h2 class="card-title">
-        <span class="ct-l"><span>④ 누적 성과 비교 (배당 재투자)</span><button type="button" class="rl-info-btn" data-rlinfo="cmpChart" aria-label="누적 성과 차트 기준 안내">ⓘ</button></span>
+        <span class="ct-l"><span>누적 성과 비교 (배당 재투자)</span><button type="button" class="rl-info-btn" data-rlinfo="cmpChart" aria-label="누적 성과 차트 기준 안내">ⓘ</button></span>
         <span class="tsub" id="chartBadge">—</span>
       </h2>
       <div class="legend" id="chartLegend"></div>
@@ -604,7 +604,7 @@
     <!-- ⑤ 배당수익률 vs CAGR vs MDD -->
     <section class="card" aria-label="배당수익률과 성장률·낙폭 막대 비교">
       <h2 class="card-title">
-        <span class="ct-l"><span>⑤ 배당수익률 vs CAGR vs MDD</span><button type="button" class="rl-info-btn" data-rlinfo="cmpBar" aria-label="배당수익률·CAGR·MDD 기준 안내">ⓘ</button></span>
+        <span class="ct-l"><span>배당수익률 vs CAGR vs MDD</span><button type="button" class="rl-info-btn" data-rlinfo="cmpBar" aria-label="배당수익률·CAGR·MDD 기준 안내">ⓘ</button></span>
         <span class="tsub">단위 %</span>
       </h2>
       <div class="legend" aria-hidden="true">
@@ -637,7 +637,7 @@
   <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
 </div>
 
-<script src="./demo-session.js?v=44-64"></script>
+<script src="./demo-session.js?v=44-65"></script>
 <script>
 (function () {
   "use strict";
@@ -1518,6 +1518,7 @@
       .then(function (j) {
         var d = j && j.asOf ? String(j.asOf).slice(0, 10) : "";
         if (/^\d{4}-\d{2}-\d{2}$/.test(d) && document.getElementById("cmpFnAsOf")) document.getElementById("cmpFnAsOf").textContent = d;
+        if (j && Array.isArray(j.items)) mergeEtfCatalog(j.items); /* v44-65: 전체 종목 카탈로그 자동완성 반영 */
       })
       .catch(function () {});
   }
@@ -1614,6 +1615,52 @@
     { symbol: "161510.KS", name: "PLUS 고배당주", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["고배당주", "플러스", "고배당"] },
     { symbol: "329200.KS", name: "TIGER 리츠부동산인프라", ko: "", exchange: "KOSPI", type: "ETF", aliases: ["리츠", "부동산인프라", "타이거"] }
   ];
+
+
+  /* v44-65: data/dividend-etfs.json(317종)을 자동완성 카탈로그에 합친다 —
+     QLD·SOXL·GLDM·KMLM·NTSX·BOXX·BRK.B 같은 서학개미 인기 ETF/종목도 바로 검색된다. */
+  function mergeEtfCatalog(items) {
+    if (!Array.isArray(items) || !items.length) return 0;
+    var bySym = {};
+    for (var i = 0; i < TICKER_CATALOG.length; i++) bySym[String(TICKER_CATALOG[i].symbol).toUpperCase()] = TICKER_CATALOG[i];
+    var added = 0;
+    for (var j = 0; j < items.length; j++) {
+      var it = items[j] || {};
+      var sym = String(it.sym || it.symbol || "").trim().toUpperCase();
+      if (!sym || !/^[A-Z0-9.\-^]{1,15}$/.test(sym)) continue;
+      var isKr = /\.(KS|KQ)$/i.test(sym);
+      var ticker = String(it.ticker || "").trim().toUpperCase();
+      var name = String(it.name || "").trim();
+      var nameEn = String(it.nameEn || "").trim();
+      var extra = [];
+      if (ticker) extra.push(ticker);
+      if (nameEn) extra.push(nameEn);
+      if (Array.isArray(it.aliases)) extra = extra.concat(it.aliases);
+      if (it.category) extra.push(String(it.category));
+      var cur = bySym[sym];
+      if (cur) {
+        var al = cur.aliases ? cur.aliases.slice() : [];
+        var seen = {};
+        for (var a = 0; a < al.length; a++) seen[String(al[a]).toLowerCase()] = true;
+        for (var b = 0; b < extra.length; b++) {
+          var ex = String(extra[b] || "").trim();
+          if (!ex || seen[ex.toLowerCase()]) continue;
+          seen[ex.toLowerCase()] = true;
+          al.push(ex);
+        }
+        cur.aliases = al;
+        continue;
+      }
+      TICKER_CATALOG.push({
+        symbol: sym, name: name || nameEn || sym, ko: "", exchange: isKr ? "KOSPI" : "US",
+        type: (String(it.assetType || "").toLowerCase() === "stock" ? "EQUITY" : "ETF"),
+        aliases: extra
+      });
+      bySym[sym] = TICKER_CATALOG[TICKER_CATALOG.length - 1];
+      added++;
+    }
+    return added;
+  }
 
   function hasCatalogSymbol(sym) {
     var s = String(sym || "").toUpperCase();
@@ -2903,9 +2950,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-64" defer></script>
-<script src="./rl-info.js?v=44-64" defer></script>
-<script src="./nav-drawer.js?v=44-64" defer></script>
+<script src="./pwa-banner.js?v=44-65" defer></script>
+<script src="./rl-info.js?v=44-65" defer></script>
+<script src="./nav-drawer.js?v=44-65" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

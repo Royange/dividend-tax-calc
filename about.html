@@ -251,7 +251,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
 </head>
 <body>
 <div class="wrap">
@@ -407,6 +407,7 @@
       <summary><span class="num">7</span><span class="acc-t">최근 업데이트<span class="acc-sub">최신 5개 · 이전 기록은 펼쳐서 보기</span></span><span class="chev" aria-hidden="true">▾</span></summary>
       <div class="acc-body">
         <ul class="update-list" id="updateList">
+        <li><span class="update-date">2026-12-30</span><span class="update-text">v44-65 — <b>피날레 4건</b>: ① <b>번호 정리</b> — 월별 배당 <code>③ 1월 ~ 12월 예상 배당금</code> → <code>1월 ~ 12월 예상 배당금</code>(③ 제거 · 배당 기록 제목도) + 세금·계좌 배분·목표 월배당·백테스트·비교·파이어의 카드 제목에 뜬금없이 남은 ①·②·③·④·⑤ 번호 정리 · ② <b>월별 배당 막대 절반 축소</b> — 도미노 비율(최대 90px · 캔버스 132px)로 줄이고 금액·월 라벨 여백 조절 → 390×844 한 화면에 연간 예상 배당 + 1~12월 막대 + 선택 달 상세 종목까지 · ③ <b>계좌 배분 <code>[이렇게 배분해 보세요 →]</code> 버튼</b> — 배분안 탭에 넓게 펼쳐져 있던 STEP 1·2 리밸런싱 스텝을 버튼 1개로 접고, 누르면 v44-59/60 표준 바텀시트(핸들 + 제목 + 원형 ✕ + 뒤로가기 닫힘)로 상세 실행 가이드 오픈 · ④ <b>서학개미 인기 ETF 41종 추가</b> — 지수(<code>QQQ·QQQM·SPLG·VTI</code>) · 레버리지(<code>QLD·TQQQ·SSO·UPRO·SOXL·USD·TSLL·NVDL·SQQQ·TMF</code>) · 성장·섹터(<code>VUG·VGT·SMH·XLK·SCHG·SPMO·IBIT</code>) · 금·은·원자재(<code>GLD·GLDM·IAU·SLV·DBC·PDBC·DBA·USO·UNG·CPER</code>) · 헤지(<code>KMLM·BTAL·DBMF·NTSX·NTSI·NTSE·RSSB·RSST</code>) · 절세대체(<code>BOXX·BRK-B</code>) — 총 317종(무배당 종목은 배당률 0%·5년 성장률 null) · 랭킹·내 포트폴리오·백테스트·비교 검색 모두 반영 · 서비스워커 캐시 <code>ronyanglab-shell-v44-65</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-30</span><span class="update-text">v44-64 — <b>UI 7건 일괄 개편</b>: ① <b>홈 <code>home.html</code> 빠른 메뉴</b> 이중 테두리 제거 — 흰 카드 박스·테두리 없이 연한 민트 둥근 아이콘(44px·15px 라운드) + 라벨만(토스/뱅크샐러드 스타일) · ② <b>세금 <code>index.html</code> 4색 게이지</b> 두툼하게(12px·999px 라운드) + 뚜렷한 4색(실수령 딥그린 · 원천징수 슬레이트 블루 · 추가 세금 앰버 골드 · 추가 건보료 코랄 레드, 다크 대응) + 범례 각 항목 옆 <b>% 비율</b> 표시 · ③ <b>부부 50:50 분산 카드</b> — 절약액 26px·700 · 선명한 에메랄드 그린(#0F6B4E / 다크 #34D399) · 카드 배경 민트 틴트(#EDF5F1 / 다크 #14261E) + 은은한 민트 테두리(#CFE3DA / 다크 #234235) · ④ <b>월별 배당 <code>calendar.html</code> 도미노 막대 차트</b> — 떠다니는 툴팁 완전 제거 · 1~12월 막대 위 금액 라벨 상시 표시(좁은 폭 자동 축소) · 이번 달(서울 기준) 기본 선택 딥그린(#163A2B / 다크 #34D399) vs 나머지 연한 세이지(#CBE0D6 / 다크 #2C4037) · 막대 탭 즉시 이동 · ⑤ <b>월별 배당 하단 상세</b> — 선택한 달 상세 1장(월·합계 + 종목별 티커·날짜·금액)만 표시하고 부드럽게 전환, 기존 1~12월 전체 목록은 <code>[1~12월 전체 보기 ▾]</code> 접힘 아코디언 1줄로 · ⑥ <b>계좌 배분 <code>allocate.html</code> 절세 문구</b> — 괄호 공식 대신 <code>(일반계좌 몰빵 7,309만 − 추천 배분 4,973만)</code> 실제 숫자 비교, 보조 문구 <code>세금·공제 절약 1,797만 원(공제 792만 포함) + 건보료 절약 539만 원</code>으로 공제 이중 가산 아님을 명확히(계산 로직 무수정) · ⑦ <b>계좌 배분 2탭</b> — 상단 절세계좌 선택 칩 + 10년 누적 절세액 히어로 1장, 파이어 스타일 세그먼트 <code>[배분안 | 절세 상세]</code>(배분안: 추천 계좌 배분·IRP 팁·STEP 1·2 리밸런싱·계좌별 배치표 / 절세 상세: 일반계좌 몰빵·추천 배분·세액공제 상세 카드 + 절세액 계산 내역 + 계산기 링크 + 계산 과정) · 서비스워커 캐시 <code>ronyanglab-shell-v44-64</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-30</span><span class="update-text">v44-63 — <b>전 화면 ⓘ 아이콘 16px 아담하게 통일</b>: ① <b>공용 rl-info.js</b> — <code>.rl-info-btn</code> 아이콘 22px→<b>16px 선 SVG</b> · 버튼 24px→18px · 손가락 터치 영역은 <code>::after inset -10px</code>로 유지(세금·월별 배당·계좌 배분·목표 월배당·백테스트·비교) · ② <b>파이어 <code>fire.html</code></b> — <code>.f59-info</code> 6개 전부 16px(버튼 18px · 터치 <code>::after inset -10px</code> · 투명 배경·테두리 0·<code>var(--muted)</code> 그대로) + <code>직접 계산하기</code> 안 <code>ⓘ 설명 보기</code> 아이콘도 16px 선 SVG · ③ <b>자산 <code>portfolio.html</code></b> — <code>기준 YYYY-MM-DD 종가 ⓘ</code> 의 15px 글자 원형 테두리를 같은 16px 선 SVG(18px 투명 버튼 · 터치 -10px)로 교체 · ④ <b>홈 <code>home.html</code></b> — <code>공시 기준 안내 ⓘ</code> 의 14px 글자 원형 테두리도 같은 16px 선 SVG로 교체 · 서비스워커 캐시 <code>ronyanglab-shell-v44-63</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-30</span><span class="update-text">v44-62 — <b>파이어 '은퇴 가능 시점' ⓘ 계산식 시트 + fire ⓘ 아이콘 투명 통일</b>: ① <b>은퇴 가능 시점 ⓘ</b> — 히어로 카드 제목 옆에 D-데이와 같은 22px <code>ⓘ</code> 버튼을 달고, 누르면 현재 입력·계산 값으로 채워지는 <b>파이어 계산 원리</b> 바텀시트가 열립니다 — <b>필요 자산 계산</b>(세후 월 생활비 · 세전 필요 연 배당 · 적용 수익률 min(배당률, 기대수익률) → 필요 자산 산출식) · <b>도달 시점</b>(현재 자산 · 월 저축 · 연 기대수익률 월복리 → N년 M개월 뒤 · 만 X세) · <b>배당률 vs 기대수익률</b>(적용 수익률 원리 1줄) · 국민연금이 있으면 현재가치 반영 1줄 · ② <b>파이어 ⓘ 아이콘 통일</b> — <code>은퇴 가능 시점</code>·<code>파이어 D-데이</code>·<code>자산 추이</code> 등 화면의 모든 <code>ⓘ</code> 버튼을 흰 원형 배경·테두리 대신 <b>배경 투명 · 테두리 0 · 22px 선 SVG 아이콘</b>(다른 탭 <code>ⓘ</code> 와 동일 · 터치 영역 <code>::after inset -8px</code>)으로 바꿔 배경과 녹아들게 정리 · 서비스워커 캐시 <code>ronyanglab-shell-v44-62</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
@@ -516,8 +517,8 @@
     <div class="footer-note">배당연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="aboutFnAsOf">최신</span> 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-64" defer></script>
-<script src="./nav-drawer.js?v=44-64" defer></script>
+<script src="./pwa-banner.js?v=44-65" defer></script>
+<script src="./nav-drawer.js?v=44-65" defer></script>
 <script>
   /* v44-60: 아코디언(#해시) 딥링크 — 주소에 #id 가 있으면 그 아코디언을 펼치고 그 자리로 스크롤 */
   (function () {

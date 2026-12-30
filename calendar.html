@@ -328,7 +328,7 @@
 
   /* v44-64: 선택한 달 상세 1장 */
   .month-detail {
-    margin-top: 8px; padding: 14px 14px 10px; border-radius: 14px;
+    margin-top: 6px; padding: 12px 12px 8px; border-radius: 14px;
     border: 1px solid var(--line); background: var(--bg);
   }
   .month-detail.md-anim { animation: mdIn .22s ease; }
@@ -339,7 +339,7 @@
   .md-total { font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-sub { margin: 0 0 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
   .md-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-  .md-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .md-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
   .md-item:first-child { border-top: 0; }
   .md-date { flex: 0 0 40px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
@@ -347,13 +347,13 @@
   .md-when { font-size: 11px; font-weight: 500; color: var(--muted); }
   .md-amt { flex: 0 0 auto; font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-empty { padding: 12px 0 6px; font-size: 12.5px; color: var(--muted); }
-  .md-foot { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  .md-foot { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10.5px; font-weight: 600; color: var(--muted); }
 
   /* v44-64: 1~12월 전체 보기 접힘 아코디언 1줄 */
-  .month-all-fold { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 2px; }
+  .month-all-fold { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 0; }
   .month-all-fold > summary {
     list-style: none; display: flex; align-items: center; justify-content: center; gap: 5px;
-    padding: 10px 4px 6px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted);
+    padding: 8px 4px 4px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted);
     -webkit-tap-highlight-color: transparent;
   }
   .month-all-fold > summary::-webkit-details-marker { display: none; }
@@ -731,7 +731,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
 </head>
 <body>
 <div class="wrap cal39">
@@ -802,7 +802,7 @@
   <!-- v39: 1월 ~ 12월 월별 배당 막대 (바로 아래) -->
 <section class="card" id="monthChartCard" aria-label="1월부터 12월까지 월별 예상 배당금">
     <h2 class="card-title">
-      <span id="monthChartTitle">③ 1월 ~ 12월 예상 배당금</span>
+      <span id="monthChartTitle">1월 ~ 12월 예상 배당금</span>
       <span class="cs-sub" id="monthChartMode">세후 · 원화</span>
     </h2>
 
@@ -827,7 +827,7 @@
     <div class="cal39-set-body">
 <section class="card" aria-label="보유 종목과 수량 입력">
     <h2 class="card-title">
-      <span class="ct-l"><span>① 보유 종목 · 수량</span><button type="button" class="rl-info-btn" data-rlinfo="calHoldings" aria-label="보유 종목 입력 안내">ⓘ</button></span>
+      <span class="ct-l"><span>보유 종목 · 수량</span><button type="button" class="rl-info-btn" data-rlinfo="calHoldings" aria-label="보유 종목 입력 안내">ⓘ</button></span>
       <span class="type-pill" id="holdingCountPill">0종목</span>
     </h2>
 
@@ -871,7 +871,7 @@
 
 <section class="card" aria-label="연간 예상 배당 요약">
     <h2 class="card-title">
-      <span class="ct-l"><span>② 연간 예상 배당 요약</span><button type="button" class="rl-info-btn" data-rlinfo="calSummary" aria-label="연간 예상 배당 계산 기준 안내">ⓘ</button></span>
+      <span class="ct-l"><span>연간 예상 배당 요약</span><button type="button" class="rl-info-btn" data-rlinfo="calSummary" aria-label="연간 예상 배당 계산 기준 안내">ⓘ</button></span>
       <span class="type-pill" id="summaryModePill">세후 기준</span>
     </h2>
 
@@ -939,8 +939,8 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-64"></script>
-<script src="./demo-session.js?v=44-64"></script>
+<script src="./rl-portfolio.js?v=44-65"></script>
+<script src="./demo-session.js?v=44-65"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -996,7 +996,7 @@
   }
   var CHART_PAD_L = 4;
   var CHART_PAD_R = 4;
-  var CHART_PAD_T = 22;
+  var CHART_PAD_T = 20;
   var CHART_PAD_B = 22;
 
   var IS_DEMO = !/^https?:\/\//i.test(String(WORKER_BASE_URL || ""));
@@ -2527,7 +2527,7 @@
     /* v44-18: 조회 기간(연도) 표시 — 버튼 라벨 · 차트 제목 · 안내 문구 */
     syncYearBtn();
     var chartTitle = document.getElementById("monthChartTitle");
-    if (chartTitle) chartTitle.textContent = past ? "③ 1월 ~ 12월 배당 기록" : "③ 1월 ~ 12월 예상 배당금";
+    if (chartTitle) chartTitle.textContent = past ? "1월 ~ 12월 배당 기록" : "1월 ~ 12월 예상 배당금";
     var planHint = document.getElementById("planBadgeHint");
     if (planHint) {
       planHint.hidden = past;
@@ -2698,7 +2698,7 @@
     if (!els.chartCanvas || !els.chartWrap) return;
     var cssW = Math.floor(els.chartWrap.clientWidth || 0);
     if (cssW <= 0) return;
-    var cssH = cssW < 420 ? 200 : 224;
+    var cssH = 132; /* v44-65: 도미노 컴팩트 — 막대 최대 높이 90px (한 화면에 선택 달 상세까지) */
     var dpr = window.devicePixelRatio || 1;
     els.chartCanvas.width = Math.round(cssW * dpr);
     els.chartCanvas.height = Math.round(cssH * dpr);
@@ -4196,9 +4196,9 @@
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-64" defer></script>
-<script src="./rl-info.js?v=44-64" defer></script>
-<script src="./nav-drawer.js?v=44-64" defer></script>
+<script src="./pwa-banner.js?v=44-65" defer></script>
+<script src="./rl-info.js?v=44-65" defer></script>
+<script src="./nav-drawer.js?v=44-65" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

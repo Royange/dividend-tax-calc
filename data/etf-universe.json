@@ -1,7 +1,7 @@
 {
- "version": "v44-23",
- "note": "로냥랩 배당 연구소 v44-23 — 배당·커버드콜·월배당·리츠·BDC·채권 ETF와 대표 배당주를 합친 종목 발굴기 유니버스(277종 · ETF 98 · 개별주 179 · 미국 176 · 국내 101). popularity 1=가장 인기. assetType: etf | stock",
- "count": 277,
+ "version": "v44-65",
+ "note": "배당연구소 v44-65 — 배당·커버드콜·월배당·리츠·BDC·채권 ETF, 대표 배당주, 인기 지수·레버리지·성장·금·은·원자재·헤지·절세대체 ETF를 합친 종목 발굴기 유니버스(318종 · ETF 138 · 개별주 180 · 미국 217 · 국내 101). popularity 1=가장 인기. assetType: etf | stock",
+ "count": 318,
  "items": [
   {
    "sym": "JEPQ",
@@ -4249,6 +4249,716 @@
     "맵스리얼티"
    ],
    "popularity": 277,
+   "assetType": "stock"
+  },
+  {
+   "sym": "QQQ",
+   "ticker": "QQQ",
+   "name": "Invesco QQQ 나스닥100",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐큐큐",
+    "나스닥100",
+    "나스닥",
+    "미국나스닥"
+   ],
+   "popularity": 278,
+   "assetType": "etf"
+  },
+  {
+   "sym": "QQQM",
+   "ticker": "QQQM",
+   "name": "Invesco 나스닥100 (QQQM)",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐큐큐엠",
+    "나스닥100",
+    "나스닥"
+   ],
+   "popularity": 279,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SPLG",
+   "ticker": "SPLG",
+   "name": "SPDR S&P 500 포트폴리오",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스피엘지",
+    "SPYM",
+    "에스피와이엠",
+    "S&P500",
+    "에스앤피500"
+   ],
+   "popularity": 280,
+   "assetType": "etf",
+   "yahoo": "SPYM"
+  },
+  {
+   "sym": "VTI",
+   "ticker": "VTI",
+   "name": "Vanguard 미국 전체시장",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브이티아이",
+    "미국전체",
+    "토탈마켓"
+   ],
+   "popularity": 281,
+   "assetType": "etf"
+  },
+  {
+   "sym": "QLD",
+   "ticker": "QLD",
+   "name": "ProShares 나스닥100 2배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "큐엘디",
+    "나스닥2배",
+    "나스닥레버리지"
+   ],
+   "popularity": 282,
+   "assetType": "etf"
+  },
+  {
+   "sym": "TQQQ",
+   "ticker": "TQQQ",
+   "name": "ProShares 나스닥100 3배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티큐큐큐",
+    "나스닥3배",
+    "나스닥레버리지"
+   ],
+   "popularity": 283,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SSO",
+   "ticker": "SSO",
+   "name": "ProShares S&P500 2배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스에스오",
+    "S&P500 2배",
+    "스파이2배"
+   ],
+   "popularity": 284,
+   "assetType": "etf"
+  },
+  {
+   "sym": "UPRO",
+   "ticker": "UPRO",
+   "name": "ProShares S&P500 3배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유프로",
+    "S&P500 3배",
+    "스파이3배"
+   ],
+   "popularity": 285,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SOXL",
+   "ticker": "SOXL",
+   "name": "Direxion 반도체 3배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "소엑슬",
+    "소실",
+    "반도체3배"
+   ],
+   "popularity": 286,
+   "assetType": "etf"
+  },
+  {
+   "sym": "USD",
+   "ticker": "USD",
+   "name": "ProShares Ultra 반도체 2배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유에스디",
+    "반도체2배",
+    "울트라반도체"
+   ],
+   "popularity": 287,
+   "assetType": "etf"
+  },
+  {
+   "sym": "TSLL",
+   "ticker": "TSLL",
+   "name": "Direxion 테슬라 2배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티에스엘엘",
+    "테슬라2배",
+    "테슬라레버리지"
+   ],
+   "popularity": 288,
+   "assetType": "etf"
+  },
+  {
+   "sym": "NVDL",
+   "ticker": "NVDL",
+   "name": "GraniteShares 엔비디아 2배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔브이디엘",
+    "엔비디아2배",
+    "엔비디아레버리지"
+   ],
+   "popularity": 289,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SQQQ",
+   "ticker": "SQQQ",
+   "name": "ProShares 나스닥100 인버스 3배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스큐큐큐",
+    "나스닥인버스",
+    "인버스3배"
+   ],
+   "popularity": 290,
+   "assetType": "etf"
+  },
+  {
+   "sym": "TMF",
+   "ticker": "TMF",
+   "name": "Direxion 20년+ 국채 3배",
+   "market": "US",
+   "category": "레버리지·인버스",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "티엠에프",
+    "국채3배",
+    "장기국채3배"
+   ],
+   "popularity": 291,
+   "assetType": "etf"
+  },
+  {
+   "sym": "VUG",
+   "ticker": "VUG",
+   "name": "Vanguard 미국 대형 성장",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브이유지",
+    "성장주",
+    "미국성장"
+   ],
+   "popularity": 292,
+   "assetType": "etf"
+  },
+  {
+   "sym": "VGT",
+   "ticker": "VGT",
+   "name": "Vanguard 미국 정보기술",
+   "market": "US",
+   "category": "섹터·테마",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "브이지티",
+    "미국IT",
+    "기술주"
+   ],
+   "popularity": 293,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SMH",
+   "ticker": "SMH",
+   "name": "VanEck 반도체",
+   "market": "US",
+   "category": "섹터·테마",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스엠에이치",
+    "반도체",
+    "반도체ETF"
+   ],
+   "popularity": 294,
+   "assetType": "etf"
+  },
+  {
+   "sym": "XLK",
+   "ticker": "XLK",
+   "name": "SPDR 기술주 셀렉트 섹터",
+   "market": "US",
+   "category": "섹터·테마",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엑스엘케이",
+    "기술주",
+    "미국IT"
+   ],
+   "popularity": 295,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SCHG",
+   "ticker": "SCHG",
+   "name": "Schwab 미국 대형 성장",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "슈그",
+    "쉬그",
+    "대형성장"
+   ],
+   "popularity": 296,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SPMO",
+   "ticker": "SPMO",
+   "name": "Invesco S&P500 모멘텀",
+   "market": "US",
+   "category": "지수·성장",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스피엠오",
+    "모멘텀",
+    "미국모멘텀"
+   ],
+   "popularity": 297,
+   "assetType": "etf"
+  },
+  {
+   "sym": "IBIT",
+   "ticker": "IBIT",
+   "name": "iShares 비트코인 현물",
+   "market": "US",
+   "category": "섹터·테마",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아이비트",
+    "비트코인",
+    "비트코인현물",
+    "BTC"
+   ],
+   "popularity": 298,
+   "assetType": "etf"
+  },
+  {
+   "sym": "GLD",
+   "ticker": "GLD",
+   "name": "SPDR 금 현물",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "지엘디",
+    "금",
+    "금ETF",
+    "골드"
+   ],
+   "popularity": 299,
+   "assetType": "etf"
+  },
+  {
+   "sym": "GLDM",
+   "ticker": "GLDM",
+   "name": "SPDR 금 미니",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "지엘디엠",
+    "금미니",
+    "금"
+   ],
+   "popularity": 300,
+   "assetType": "etf"
+  },
+  {
+   "sym": "IAU",
+   "ticker": "IAU",
+   "name": "iShares 금 트러스트",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "아이에이유",
+    "금",
+    "금트러스트"
+   ],
+   "popularity": 301,
+   "assetType": "etf"
+  },
+  {
+   "sym": "SLV",
+   "ticker": "SLV",
+   "name": "iShares 은 트러스트",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "에스엘브이",
+    "은",
+    "실버"
+   ],
+   "popularity": 302,
+   "assetType": "etf"
+  },
+  {
+   "sym": "DBC",
+   "ticker": "DBC",
+   "name": "Invesco 종합 원자재",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디비씨",
+    "원자재",
+    "종합원자재"
+   ],
+   "popularity": 303,
+   "assetType": "etf"
+  },
+  {
+   "sym": "PDBC",
+   "ticker": "PDBC",
+   "name": "Invesco 최적수익 원자재",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "피디비씨",
+    "원자재"
+   ],
+   "popularity": 304,
+   "assetType": "etf"
+  },
+  {
+   "sym": "DBA",
+   "ticker": "DBA",
+   "name": "Invesco 농산물",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디비에이",
+    "농산물",
+    "곡물"
+   ],
+   "popularity": 305,
+   "assetType": "etf"
+  },
+  {
+   "sym": "USO",
+   "ticker": "USO",
+   "name": "미국 석유 기금",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유에스오",
+    "원유",
+    "석유",
+    "오일"
+   ],
+   "popularity": 306,
+   "assetType": "etf"
+  },
+  {
+   "sym": "UNG",
+   "ticker": "UNG",
+   "name": "미국 천연가스 기금",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "유엔지",
+    "천연가스",
+    "가스"
+   ],
+   "popularity": 307,
+   "assetType": "etf"
+  },
+  {
+   "sym": "CPER",
+   "ticker": "CPER",
+   "name": "미국 구리 지수",
+   "market": "US",
+   "category": "원자재",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "씨퍼",
+    "구리",
+    "구리ETF"
+   ],
+   "popularity": 308,
+   "assetType": "etf"
+  },
+  {
+   "sym": "KMLM",
+   "ticker": "KMLM",
+   "name": "KFA Mount Lucas 관리선물",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "케이엠엘엠",
+    "클맘",
+    "헤지",
+    "추세추종"
+   ],
+   "popularity": 309,
+   "assetType": "etf"
+  },
+  {
+   "sym": "BTAL",
+   "ticker": "BTAL",
+   "name": "AGF 미국 마켓뉴트럴",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "비탈",
+    "비티에이엘",
+    "롱숏",
+    "헤지"
+   ],
+   "popularity": 310,
+   "assetType": "etf"
+  },
+  {
+   "sym": "DBMF",
+   "ticker": "DBMF",
+   "name": "iMGP DBi 매니지드선물",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "디비엠에프",
+    "헤지",
+    "CTA"
+   ],
+   "popularity": 311,
+   "assetType": "etf"
+  },
+  {
+   "sym": "NTSX",
+   "ticker": "NTSX",
+   "name": "WisdomTree 90/60 균형",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔티에스엑스",
+    "90/60",
+    "균형",
+    "레버리지"
+   ],
+   "popularity": 312,
+   "assetType": "etf"
+  },
+  {
+   "sym": "NTSI",
+   "ticker": "NTSI",
+   "name": "WisdomTree 국제 90/60",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔티에스아이",
+    "국제균형",
+    "90/60"
+   ],
+   "popularity": 313,
+   "assetType": "etf"
+  },
+  {
+   "sym": "NTSE",
+   "ticker": "NTSE",
+   "name": "WisdomTree 신흥국 90/60",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "엔티에스이",
+    "신흥국균형",
+    "90/60"
+   ],
+   "popularity": 314,
+   "assetType": "etf"
+  },
+  {
+   "sym": "RSSB",
+   "ticker": "RSSB",
+   "name": "Return Stacked 주식·채권",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알에스에스비",
+    "리턴스태킹",
+    "스태킹"
+   ],
+   "popularity": 315,
+   "assetType": "etf"
+  },
+  {
+   "sym": "RSST",
+   "ticker": "RSST",
+   "name": "Return Stacked 주식·추세",
+   "market": "US",
+   "category": "헤지·대체",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "알에스에스티",
+    "리턴스태킹",
+    "추세"
+   ],
+   "popularity": 316,
+   "assetType": "etf"
+  },
+  {
+   "sym": "BOXX",
+   "ticker": "BOXX",
+   "name": "Alpha Architect 1-3개월 박스",
+   "market": "US",
+   "category": "절세·현금성",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": true,
+   "aliases": [
+    "박스",
+    "복스",
+    "절세현금",
+    "단기국채대체"
+   ],
+   "popularity": 317,
+   "assetType": "etf"
+  },
+  {
+   "sym": "BRK-B",
+   "ticker": "BRK.B",
+   "name": "Berkshire Hathaway 버크셔",
+   "market": "US",
+   "category": "배당귀족·개별주",
+   "isaEligible": false,
+   "stableGrowth": false,
+   "ultrashort": false,
+   "aliases": [
+    "BRK.B",
+    "BRK-B",
+    "버크셔",
+    "버크셔해서웨이",
+    "버크셔 해서웨이",
+    "워런버핏"
+   ],
+   "popularity": 318,
    "assetType": "stock"
   }
  ]
