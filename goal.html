@@ -213,8 +213,9 @@
     margin-bottom: 10px;
   }
   .hero-main .hero-label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); }
+  /* v44-61: 히어로 숫자 토스 비율 — portfolio/home 과 동일한 26px · 700 */
   .hero-main .hero-num {
-    font-size: clamp(26px, 7.2vw, 28px); font-weight: 700; letter-spacing: -0.02em;
+    font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
     line-height: 1.2; font-variant-numeric: tabular-nums; word-break: keep-all;
   }
   .hero-main .hero-sub { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
@@ -687,7 +688,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-60" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-61" />
 </head>
 <body>
 <div class="wrap">
@@ -1053,8 +1054,8 @@
   <p class="hint" id="chartNote"></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-60"></script>
-<script src="./demo-session.js?v=44-60"></script>
+<script src="./rl-portfolio.js?v=44-61"></script>
+<script src="./demo-session.js?v=44-61"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -2571,9 +2572,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-60" defer></script>
-<script src="./rl-info.js?v=44-60" defer></script>
-<script src="./nav-drawer.js?v=44-60" defer></script>
+<script src="./pwa-banner.js?v=44-61" defer></script>
+<script src="./rl-info.js?v=44-61" defer></script>
+<script src="./nav-drawer.js?v=44-61" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -274,8 +274,9 @@
   .hero-main .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .hero-main .hero-label { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); }
   .hero-main .hero-top .type-pill { font-size: 11px; padding: 3px 9px; background: var(--card); }
+  /* v44-61: 히어로 숫자 토스 비율 — home/portfolio 황금 비율(26px · 700)에 맞춰 1단계 축소 */
   .hero-main .hero-timing {
-    font-size: clamp(26px, 7.2vw, 28px); font-weight: 700; letter-spacing: -0.02em;
+    font-size: 26px; font-weight: 700; letter-spacing: -0.02em;
     line-height: 1.14; color: var(--accent-ink);
     font-variant-numeric: tabular-nums; word-break: keep-all; white-space: nowrap;
   }
@@ -308,7 +309,7 @@
     margin-top: 2px; font-variant-numeric: tabular-nums;
   }
   .hero-main .hero-fire .hf-k { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .hero-main .hero-fire strong { font-size: 20px; font-weight: 700; color: var(--accent-ink); letter-spacing: -0.02em; word-break: keep-all; }
+  .hero-main .hero-fire strong { font-size: 17px; font-weight: 600; color: var(--accent-ink); letter-spacing: -0.02em; word-break: keep-all; }
   .tax-badge {
     display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
     font-size: 10.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap;
@@ -361,7 +362,7 @@
   .dd-big { display: flex; align-items: baseline; gap: 7px; }
   .dd-prefix { font-size: 13px; font-weight: 700; color: var(--ink); white-space: nowrap; }
   .dd-num {
-    font-size: 28px; font-weight: 700; letter-spacing: -0.02em;
+    font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
     line-height: 1.15; color: var(--accent-ink); font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -825,7 +826,7 @@
   .f59-subhead .type-pill { font-size: 10.5px; padding: 3px 8px; }
   .f59-subhead > .tsub { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--muted); }
 
-  .f59-info { flex: 0 0 auto; display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); font: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .f59-info { flex: 0 0 auto; display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--muted); font: inherit; font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .f59-info.sm { width: 22px; height: 22px; font-size: 11px; margin-left: 2px; vertical-align: middle; }
   .f59-info:active { transform: scale(0.95); }
   .f59-info:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -955,7 +956,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-60" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-61" />
 </head>
 <body>
 <div class="wrap">
@@ -1677,8 +1678,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-60"></script>
-<script src="./demo-session.js?v=44-60"></script>
+<script src="./rl-portfolio.js?v=44-61"></script>
+<script src="./demo-session.js?v=44-61"></script>
 <script>
 (function () {
   "use strict";
@@ -4135,8 +4136,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-60" defer></script>
-<script src="./nav-drawer.js?v=44-60" defer></script>
+<script src="./pwa-banner.js?v=44-61" defer></script>
+<script src="./nav-drawer.js?v=44-61" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

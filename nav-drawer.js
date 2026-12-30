@@ -254,8 +254,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-60";
+  var APP_VERSION = "v44-61";
   var UPDATES = [
+    { ver: "v44-61", text: "ⓘ 버튼 네모 박스 제거(전 페이지 투명 원형 아이콘) · 맨 위로 ↑ 버튼 우측 하단 고정(탭바 위 20px) · 파이어·목표 히어로 숫자 토스 비율(26px/22px/17px) 축소 · 자산 추이 ⓘ 크기 통일 · 배당 실수령 기록 빈 화면 문구 톤 개선", date: "2026-12-30" },
     { ver: "v44-60", text: "앱 전체 네이티브화 마무리 — 브랜드 `배당연구소` 통일 · 남은 탭 설명은 `ⓘ` 바텀시트로(세금·월별 배당·계좌 배분·목표 월배당·백테스트·비교) · 가이드·사례집·소개·개인정보 아코디언 + 내용 최신화(업데이트 내역 최신 5개 + 이전 기록 더 보기) · 하단 `더보기` 탭이 풀 화면 more.html 로 이동 · 파이어 은퇴 분석 ↑ 버튼 겹침 수정", date: "2026-12-30" },
     { ver: "v44-59", text: "파이어 앱 개편 — 그래프·은퇴 분석 2탭 · 시나리오(보수·기본·낙관) 선택 1곡선 · 긴 설명은 ⓘ 바텀시트(파이어 계산 원리·D-데이 기준·은퇴 후 현금흐름·지역 건보료·계산 과정) · 슬림 D-데이 카드 · 홈 파이어 D-데이 0일 일치", date: "2026-12-30" },
     { ver: "v44-58", text: "파이어 데이 홈 1줄 카드 연동 — 파이어 D-데이 카드 [홈에 표시] 토글 + 홈 🔥 목표 나이·D-day·진행률 + 월 10만 원 더 모으면 N일 단축 + ×로 숨기기", date: "2026-12-30" },
@@ -367,7 +368,8 @@
     ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#EBF2EE);color:var(--accent-ink,#163A2B)}",
     "@media (max-width:339px){.rl-hide-btn{padding:0 9px 0 7px;gap:4px;font-size:12px}.rl-hide-btn svg{width:16px;height:16px}}",
     "/* v41: 맨 위로 버튼 — 플로팅 5탭 바 위(절대 탭을 가리지 않음) */",
-    ".rl-topbtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);",
+    "/* v44-61: 맨 위로 버튼 — 우측 하단 고정(right 16px) · 하단 탭바 위 20px 여유(탭을 절대 가리지 않음) */",
+    ".rl-topbtn{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);",
     "z-index:2147480000;width:42px;height:42px;padding:0;border:1px solid var(--line,#E1E7E4);",
     "border-radius:50%;background:var(--rl-bar-bg);color:var(--rl-tab);",
     "-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);",
