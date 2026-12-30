@@ -214,10 +214,11 @@
     padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
     background: var(--bg);
   }
-  .gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .gauge-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
-  .gauge-title small { margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
-  .gauge-pct { font-size: 13px; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  /* v44-67: 제목은 flex로 줄어들 수 있게 두고 부제(small)는 아래 줄로 내려 '보' 글자 잘림 방지 */
+  .gauge-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .gauge-title { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+  .gauge-title small { display: block; margin-left: 0; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .gauge-pct { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.4; }
   .gauge-track { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
   .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
   .gauge.warn .gauge-fill { background: var(--warn); }
@@ -712,6 +713,8 @@
   .tax-cond-text { display: block; max-width: 100%; font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .tax-cond-res { display: block; max-width: 100%; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
   body.rl-calc-auto .tax-cond-res { display: none; }
+  /* v44-67: 자동 연동 중에는 위 요약 카드가 조건을 보여주므로 중복되는 상단 조건 바는 숨기고 [직접 입력] 버튼만 남긴다 */
+  body.rl-calc-auto .tax-cond-bar { display: none; }
   .tax-cond-edit {
     flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1.5px solid var(--accent, #1C4836); border-radius: 999px;
     background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 600;
@@ -827,7 +830,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-66" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-67" />
 </head>
 <body>
 <div class="wrap">
@@ -1250,8 +1253,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-66"></script>
-<script src="./demo-session.js?v=44-66"></script>
+<script src="./rl-portfolio.js?v=44-67"></script>
+<script src="./demo-session.js?v=44-67"></script>
 <script>
 (function () {
   "use strict";
@@ -2813,7 +2816,7 @@
   /* v44-51: 요약 카드 [직접 입력] 1탭 토글 버튼 상태 */
   /* v44-52: 안내 문구도 모드에 맞게 — 직접 입력 중에는 자동 반영 문구를 띄우지 않는다 */
   var CALC_NOTE_AUTO = "내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 반영 · 연봉·유형·공제를 바꾸면 즉시 다시 계산돼요";
-  var CALC_NOTE_DIRECT = "직접 입력한 배당액으로 계산 중 · 닫으면 내 포트폴리오 자동 반영";
+  var CALC_NOTE_DIRECT = "직접 입력한 배당액으로 계산 중 · [자동 연동으로]를 누르면 내 포트폴리오 기준으로 돌아가요";
   function syncDirectBtn() {
     var btn = document.getElementById("calcDirectBtn");
     var on = document.body.classList.contains("rl-calc-auto") && document.body.classList.contains("rl-direct") && isCalcManual();
@@ -2822,8 +2825,18 @@
     if (!btn) return;
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
-    btn.textContent = on ? "직접 입력 닫기" : "직접 입력";
+    btn.textContent = on ? "자동 연동으로" : "직접 입력";
   }
+  /* v44-67: 조건 시트 [이 조건으로 계산하기] — 자동 연동 중 직접 입력 모드로 반영·계산 */
+  window.__idxApplyDirectMode = function () {
+    if (!document.body.classList.contains("rl-calc-auto")) return;
+    if (!isCalcManual()) setCalcManual();
+    document.body.classList.add("rl-direct");
+    var fold = document.getElementById("v39InputFold");
+    if (fold) fold.open = true;
+    syncDirectBtn();
+    render();
+  };
   function setCalcAutoUI(on) {
     on = !!on;
     document.body.classList.toggle("rl-calc-auto", on);
@@ -3474,22 +3487,29 @@
   if (calcDirectBtnEl) calcDirectBtnEl.addEventListener("click", function () {
     var directOn = document.body.classList.contains("rl-direct") && isCalcManual();
     if (directOn) {
+      /* v44-67: 직접 입력 모드 → 버튼 [자동 연동으로] → 포트폴리오 자동 연동 복귀 */
       clearCalcManual();
       document.body.classList.remove("rl-direct");
       applyPortfolioAutoLink();
       render();
-    } else {
-      setCalcManual();
-      document.body.classList.add("rl-direct");
-      if (readPortfolioForCalc()) document.body.classList.add("rl-calc-auto");
-      var fold = document.getElementById("v39InputFold");
-      if (fold) fold.open = true;
-      var box = document.getElementById("v39CalcSummary");
-      if (box && document.body.classList.contains("rl-calc-auto")) box.hidden = false;
-      syncDirectBtn();
-      try { divInput.focus(); } catch (e) {}
-      render();
+      return;
     }
+    /* v44-67: 자동 연동 중 [직접 입력] → 조건 수정 바텀시트를 즉시 연다.
+       시트에서 값을 고치고 [이 조건으로 계산하기]를 누르면 직접 입력 모드로 반영·계산된다. */
+    if (document.body.classList.contains("rl-calc-auto") && window.__taxUI && typeof window.__taxUI.openSheet === "function") {
+      window.__taxUI.openSheet();
+      return;
+    }
+    setCalcManual();
+    document.body.classList.add("rl-direct");
+    if (readPortfolioForCalc()) document.body.classList.add("rl-calc-auto");
+    var fold = document.getElementById("v39InputFold");
+    if (fold) fold.open = true;
+    var box = document.getElementById("v39CalcSummary");
+    if (box && document.body.classList.contains("rl-calc-auto")) box.hidden = false;
+    syncDirectBtn();
+    try { divInput.focus(); } catch (e) {}
+    render();
   });
   var c39sDedChipsEl = document.getElementById("c39sDedChips");
   if (c39sDedChipsEl) c39sDedChipsEl.addEventListener("click", function (ev) {
@@ -3646,9 +3666,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-66" defer></script>
-<script src="./rl-info.js?v=44-66" defer></script>
-<script src="./nav-drawer.js?v=44-66" defer></script>
+<script src="./pwa-banner.js?v=44-67" defer></script>
+<script src="./rl-info.js?v=44-67" defer></script>
+<script src="./nav-drawer.js?v=44-67" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -3701,6 +3721,7 @@
     if (sc) sc.hidden = false;
     if (sh) sh.hidden = false;
     document.documentElement.classList.add("tc-open");
+    var foldOpen = $("v39InputFold"); if (foldOpen) foldOpen.open = true; /* v44-67: 시트에선 입력폼을 항상 펼쳐 보여준다 */
     var body = $("taxCondBody"); if (body) body.scrollTop = 0;
     sheetOpen = true;
     if (window.RLBackStack) window.RLBackStack.push("taxCondSheet", onBack);
@@ -3720,7 +3741,14 @@
   var editBtn = $("taxCondEditBtn");
   if (editBtn) editBtn.addEventListener("click", openSheet);
   var xBtn = $("taxCondClose"); if (xBtn) xBtn.addEventListener("click", closeSheet);
-  var doneBtn = $("taxCondDone"); if (doneBtn) doneBtn.addEventListener("click", closeSheet);
+  var doneBtn = $("taxCondDone"); if (doneBtn) doneBtn.addEventListener("click", function () {
+    var wasOpen = sheetOpen;
+    closeSheet();
+    /* v44-67: 자동 연동 중 [직접 입력] → 시트에서 [이 조건으로 계산하기]를 누르면 직접 입력 모드로 반영·계산 */
+    if (wasOpen && document.body.classList.contains("rl-calc-auto") && typeof window.__idxApplyDirectMode === "function") {
+      window.__idxApplyDirectMode();
+    }
+  });
   var scrim = $("taxCondScrim"); if (scrim) scrim.addEventListener("click", closeSheet);
   document.addEventListener("keydown", function (e) {
     if (sheetOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeSheet(); }

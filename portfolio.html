@@ -1421,7 +1421,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-66" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-67" />
 </head>
 <body>
 <div class="wrap">
@@ -1715,11 +1715,11 @@
   <div class="snap-scrim" id="snapScrim" hidden></div>
   <section class="snap-sheet" id="snapSheet" role="dialog" aria-modal="true" aria-labelledby="snapTitle" hidden>
     <div class="snap-handle" aria-hidden="true"></div>
-    <h2 class="snap-title" id="snapTitle">지난달까지 현재 기준 배당을 확정으로 남길까요?</h2>
+    <h2 class="snap-title" id="snapTitle">이미 받은 1~11월 배당을 저장할까요?</h2>
     <p class="snap-desc" id="snapDesc"></p>
     <div class="snap-btns">
-      <button type="button" class="snap-btn ghost" id="snapLater">그대로 두기</button>
-      <button type="button" class="snap-btn main" id="snapSave">지난달까지 확정 저장</button>
+      <button type="button" class="snap-btn ghost" id="snapLater">저장 안 함</button>
+      <button type="button" class="snap-btn main" id="snapSave">1~11월 배당 저장</button>
     </div>
   </section>
 
@@ -2087,9 +2087,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-66"></script>
-<script src="./demo-session.js?v=44-66"></script>
-<script src="./rl-ledger.js?v=44-66"></script>
+<script src="./rl-portfolio.js?v=44-67"></script>
+<script src="./demo-session.js?v=44-67"></script>
+<script src="./rl-ledger.js?v=44-67"></script>
 <script>
 (function () {
   "use strict";
@@ -5833,14 +5833,23 @@
     if (!months.length) return "";
     var first = months[0], last = months[months.length - 1];
     if (first === last) return (first + 1) + "월";
-    return (first + 1) + "월~" + (last + 1) + "월";
+    return (first + 1) + "~" + (last + 1) + "월";
   }
+  /* v44-67: 스냅샷 확인 시트 — 딱딱하던 문구를 쉬운 말로 교체 */
   function renderSnapSheet() {
+    if (!snapPending) return;
+    var range = snapMonthRangeText(snapPending.months);
+    var thisMonth = snapPending.lastMonth + 2; /* 이달 (서울 기준 · 1월이면 maybeAskSnapshot에서 미노출) */
+    var t = document.getElementById("snapTitle");
+    if (t) t.textContent = "이미 받은 " + range + " 배당을 저장할까요?";
     var d = document.getElementById("snapDesc");
-    if (!d || !snapPending) return;
-    d.innerHTML = "<b>" + snapMonthRangeText(snapPending.months) + "</b> 배당 기록이 아직 없어요. 지금 바꾸기 전의 포트폴리오 기준으로 " +
-      "<b>" + snapPending.count + "건</b>을 확정으로 남겨 두면, " + snapMonthRangeText(snapPending.months) + " 배당은 나중에 종목을 고쳐도 바뀌지 않아요. " +
-      "이미 직접 적은 달은 그대로 둬요.";
+    if (d) d.innerHTML = "종목을 바꾸기 전 기준으로 <b>" + range + "</b> 배당을 기록해요" +
+      (snapPending.count ? " <b>(" + snapPending.count + "건)</b>" : "") +
+      ". <b>" + thisMonth + "월부터만</b> 새 종목으로 계산돼요.";
+    var later = document.getElementById("snapLater");
+    if (later) later.textContent = "저장 안 함";
+    var save = document.getElementById("snapSave");
+    if (save) save.textContent = range + " 배당 저장";
   }
   function openSnapSheet() {
     var sc = document.getElementById("snapScrim"), sh = document.getElementById("snapSheet");
@@ -5876,7 +5885,10 @@
     }
     L.saveLog(cur.concat(add));
     hideSnapSheet();
-    toast("지난달까지 배당 " + add.length + "건을 확정으로 저장했어요 · 월별 배당에서 ✓ 확정으로 보여요");
+    var addMon = {};
+    for (var ai = 0; ai < add.length; ai++) addMon[Number(String(add[ai].date || "").slice(5, 7)) - 1] = true;
+    var addMonArr = Object.keys(addMon).map(Number).sort(function (a, b) { return a - b; });
+    toast(snapMonthRangeText(addMonArr) + " 배당 " + add.length + "건을 저장했어요 · 월별 배당에서 ✓ 확정으로 보여요");
   }
   function bindSnapSheet() {
     var sc = document.getElementById("snapScrim");
@@ -8394,8 +8406,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-66" defer></script>
-<script src="./nav-drawer.js?v=44-66" defer></script>
+<script src="./pwa-banner.js?v=44-67" defer></script>
+<script src="./nav-drawer.js?v=44-67" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
