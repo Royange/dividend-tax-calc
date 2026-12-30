@@ -382,6 +382,31 @@
   .dd-opt.alt .dd-opt-v strong { color: var(--accent-ink); }
   .dd-note { margin: 10px 0 0; font-size: 11px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
   .dd-note:empty { display: none; }
+  /* v44-58: [홈에 표시] 토글 — 홈 파이어 데이 1줄 카드 연동 */
+  .dd-home-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin-top: 11px; padding-top: 10px; border-top: 1px solid var(--edge);
+  }
+  .dd-home-txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .dd-home-label { font-size: 12.5px; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+  .dd-home-hint { font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+  .dd-home-toggle {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+    padding: 0; border: 0; background: transparent; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .dd-home-track {
+    position: relative; display: block; width: 42px; height: 24px; border-radius: 999px;
+    background: var(--line); transition: background .15s ease;
+  }
+  .dd-home-knob {
+    position: absolute; top: 2.5px; left: 2.5px; width: 19px; height: 19px; border-radius: 50%;
+    background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.18); transition: left .15s ease;
+  }
+  .dd-home-toggle.on .dd-home-track { background: var(--accent-ink); }
+  .dd-home-toggle.on .dd-home-knob { left: 20.5px; }
+  .dd-home-state { min-width: 24px; text-align: right; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+  .dd-home-toggle.on .dd-home-state { color: var(--accent-ink); }
+  .dd-home-toggle:focus-visible .dd-home-track { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   .hero-grid {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
@@ -829,7 +854,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-57" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-58" />
 </head>
 <body>
 <div class="wrap">
@@ -959,6 +984,16 @@
         </div>
       </div>
       <p class="dd-note" id="ddayNote"></p>
+      <div class="dd-home-row">
+        <div class="dd-home-txt">
+          <span class="dd-home-label">홈에 표시</span>
+          <span class="dd-home-hint">홈 화면에 파이어 D-데이를 1줄로 보여줘요</span>
+        </div>
+        <button type="button" class="dd-home-toggle" id="ddayHomeToggle" role="switch" aria-checked="false" aria-label="파이어 D-데이 홈에 표시">
+          <span class="dd-home-track" aria-hidden="true"><span class="dd-home-knob"></span></span>
+          <span class="dd-home-state" id="ddayHomeState">OFF</span>
+        </button>
+      </div>
     </div>
 
     <div class="tax-strip" id="taxStrip">
@@ -1473,8 +1508,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-57"></script>
-<script src="./demo-session.js?v=44-57"></script>
+<script src="./rl-portfolio.js?v=44-58"></script>
+<script src="./demo-session.js?v=44-58"></script>
 <script>
 (function () {
   "use strict";
@@ -2159,6 +2194,11 @@
   var ddayWhen = $("ddayWhen"), ddayPrefix = $("ddayPrefix"), ddayNum = $("ddayNum"), ddaySub = $("ddaySub");
   var ddayOpts = $("ddayOpts"), ddayVal10 = $("ddayVal10"), ddayVal30 = $("ddayVal30"), ddayNote = $("ddayNote");
   var lastDday = null;
+  /* v44-58: 홈 1줄 카드 스냅샷(localStorage rl_fire_home_v1) */
+  var ddayHomeToggle = $("ddayHomeToggle"), ddayHomeState = $("ddayHomeState");
+  var FIRE_HOME_KEY = "rl_fire_home_v1";
+  var fireHomeEnabled = false;
+  var lastFireHomeSnap = null;
   var chartBadge = $("chartBadge"), chartNote = $("chartNote"), chartWrap = $("chartWrap"), canvas = $("fireChart"), chartTooltip = $("chartTooltip");
   var chartRateWarnEl = $("chartRateWarn");
 
@@ -2303,6 +2343,61 @@
     if (m1 === 0) { el.innerHTML = "지금 바로 파이어 가능! <strong>🎉</strong>"; return; }
     el.innerHTML = "<strong>D-" + fmtDaysNum(d1) + "일</strong> · 90세 이전 가능!";
   }
+  /* ---------- v44-58: 홈 1줄 카드 스냅샷 ----------
+   * [홈에 표시] ON일 때 계산 결과가 갱신될 때마다 스냅샷을 저장한다.
+   * targetDateIso = 지금 달 + retireMonth 의 1일 → 홈에서는 매일 오늘 날짜로 D-N일을 재계산. */
+  function fireHomePad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fireHomeIsoAfterMonths(months) {
+    var now = new Date();
+    var dt = new Date(now.getFullYear(), now.getMonth() + months, 1);
+    return dt.getFullYear() + "-" + fireHomePad2(dt.getMonth() + 1) + "-" + fireHomePad2(dt.getDate());
+  }
+  function readFireHomeSnap() {
+    try {
+      var raw = localStorage.getItem(FIRE_HOME_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      return (o && typeof o === "object") ? o : null;
+    } catch (e) { return null; }
+  }
+  function writeFireHomeSnap(snap) {
+    try { localStorage.setItem(FIRE_HOME_KEY, JSON.stringify(snap)); } catch (e) {}
+  }
+  function syncFireHomeToggleUI() {
+    if (!ddayHomeToggle) return;
+    ddayHomeToggle.classList.toggle("on", fireHomeEnabled);
+    ddayHomeToggle.setAttribute("aria-checked", fireHomeEnabled ? "true" : "false");
+    if (ddayHomeState) ddayHomeState.textContent = fireHomeEnabled ? "ON" : "OFF";
+  }
+  /* 저장값을 진실로 삼는다 — 홈에서 ×로 숨기면(rl_fire_home_v1.enabled = false) 즉시 반영 */
+  function refreshFireHomeEnabled() {
+    var s = readFireHomeSnap();
+    var on = !!(s && s.enabled === true);
+    if (on !== fireHomeEnabled) {
+      fireHomeEnabled = on;
+      syncFireHomeToggleUI();
+    }
+    return on;
+  }
+  function onDdayHomeToggleClick() {
+    if (fireHomeEnabled) {
+      var cur = readFireHomeSnap() || {};
+      cur.enabled = false;
+      cur.updatedAt = new Date().toISOString();
+      writeFireHomeSnap(cur);
+      fireHomeEnabled = false;
+      syncFireHomeToggleUI();
+      return;
+    }
+    var snap = lastFireHomeSnap
+      ? JSON.parse(JSON.stringify(lastFireHomeSnap))
+      : { reached: false, achieved: false, targetAge: null, targetDateIso: null, progressPct: 0, save10Days: 0 };
+    snap.enabled = true;
+    snap.updatedAt = new Date().toISOString();
+    writeFireHomeSnap(snap);
+    fireHomeEnabled = true;
+    syncFireHomeToggleUI();
+  }
   function updateDdayCard(st, res, mainProj) {
     var m0 = mainProj.retireMonth;
     var m10 = retireMonthsWithMonthlyExtra(10);
@@ -2316,6 +2411,22 @@
       plus30Months: m30, plus30Days: d30, plus30SavedDays: (m0 >= 0 && m30 >= 0) ? (d0 - d30) : null,
       monthlySaveMan: st.monthly, daysPerMonth: DAYS_PER_MONTH
     };
+
+    /* v44-58: 홈 카드 스냅샷 — 실제 계산 결과(필요 자산·D-데이·+10만 원 단축 일수) 그대로 */
+    var homePct = res.fireNumber > 0 ? clamp((st.assets * 10000 / res.fireNumber) * 100, 0, 100) : 100;
+    lastFireHomeSnap = {
+      enabled: true,
+      achieved: m0 === 0 || homePct >= 100,
+      reached: m0 >= 0,
+      targetAge: m0 >= 0 ? fmtAge(mainProj.retireAge) : null,
+      targetDateIso: m0 >= 0 ? fireHomeIsoAfterMonths(m0) : null,
+      progressPct: Math.round(homePct * 100) / 100,
+      save10Days: (m0 > 0 && m10 >= 0 && d10 != null) ? Math.max(0, d0 - d10) : 0,
+      updatedAt: new Date().toISOString()
+    };
+    if (!(typeof demoPreview !== "undefined" && demoPreview) && !(typeof draftMode !== "undefined" && draftMode)) {
+      if (refreshFireHomeEnabled() && lastFireHomeSnap) writeFireHomeSnap(lastFireHomeSnap);
+    }
 
     ddayNum.classList.remove("done", "warn");
     ddayPrefix.hidden = false;
@@ -3758,7 +3869,8 @@
     endDemo: endScnDemo,
     demoEdit: onScnDemoEdit,
     condEdit: openCondEdit,
-    linkPortfolio: linkPortfolioInSheet
+    linkPortfolio: linkPortfolioInSheet,
+    fireHome: function () { return { enabled: fireHomeEnabled, snap: readFireHomeSnap(), last: lastFireHomeSnap ? JSON.parse(JSON.stringify(lastFireHomeSnap)) : null }; }
   };
 
   /* ---------- 초기화 ---------- */
@@ -3784,13 +3896,19 @@
   } else {
     setPfBar(false, 0);
   }
+  /* v44-58: [홈에 표시] 토글 초기화 · 다른 탭(홈 ×)·뒤로가기 캐시에서 숨긴 상태도 동기화 */
+  fireHomeEnabled = !!(readFireHomeSnap() && readFireHomeSnap().enabled === true);
+  syncFireHomeToggleUI();
+  if (ddayHomeToggle) ddayHomeToggle.addEventListener("click", onDdayHomeToggleClick);
+  window.addEventListener("storage", function (ev) { if (!ev || ev.key === FIRE_HOME_KEY) refreshFireHomeEnabled(); });
+  window.addEventListener("pageshow", function (ev) { if (ev && ev.persisted) refreshFireHomeEnabled(); });
   render();
   renderScenarioBar();
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-57" defer></script>
-<script src="./nav-drawer.js?v=44-57" defer></script>
+<script src="./pwa-banner.js?v=44-58" defer></script>
+<script src="./nav-drawer.js?v=44-58" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
