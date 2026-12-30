@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-67** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-68** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -13,7 +13,7 @@
 | 루트 미러 | `Royange/royange.github.io` (public, `CNAME`=ronyanglab.com) — `index.html`(= `home.html` 미러, 상대경로 `./`→`/dividend-tax-calc/...` 치환) · `404.html` · `sitemap.xml` · `robots.txt` · `.nojekyll` · `.well-known/assetlinks.json` |
 | Android 앱 | TWA **`com.ronyanglab.twa`** (`배당연구소 - 배당 관리의 모든 것`, 1.0.0, Google Play) — ronyanglab.com을 로드하므로 **웹만 고치면 앱 자동 반영**(.aab 재업로드 불필요) |
 
-- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-67">`로 공유.
+- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-68">`로 공유.
 - 외부 의존: Pretendard(jsDelivr) · GA4(`G-J96D86H5EG`) · AdSense(`ca-pub-8460879372485255`) · 환율 `api.frankfurter.dev` · 시세는 Cloudflare Worker **`ronyang-chart`**(`https://ronyang-chart.kimjy882.workers.dev` → Yahoo chart/search 중계; 소스 `worker/worker.js`, 실제 배포는 Cloudflare 대시보드 붙여넣기) · OCR은 `portfolio.html`만 Tesseract.js(jsDelivr).
 - 배포 확인: push 뒤 Pages 캐시로 최대 ~10분 옛 파일이 보일 수 있음. `gh api repos/Royange/dividend-tax-calc/pages --jq .status` → `built` + 라이브 URL 200 확인.
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-67'`** + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-68'`** + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -65,7 +65,7 @@
 
 ## 3. Safe Guards — 절대 깨지 말 것
 
-1. **`index.html` 세금·건보료 공식 무단 수정 금지** — `RATES`·`compute()`·`computeWithSplit()`. 바꿀 땐 변경 전후로 `function compute`를 포함한 계산 `<script>` 블록의 **sha256**(현재 `1e50ac551ec230a9…76c7`) 또는 회귀 케이스로 검증. 2026년 요율: 건보 7.19% + 장기요양 0.9448%(=8.1348%) · 건보 월 상한 4,591,740원 · 종소세 6~45% + 지방세 10% · 금융소득 2,000만 원(직장)·지역 건보 1,000만 원 문턱 · 국내 일반배당 Gross-up 10%(2027년 11%) · 미국 원천징수 15%.
+1. **`index.html` 세금·건보료 공식 무단 수정 금지** — `RATES`·`compute()`·`computeWithSplit()`. 바꿀 땐 변경 전후로 `function compute`를 포함한 계산 `<script>` 블록의 **sha256**(현재 `1e50ac551ec230a9…76c7`) 또는 회귀 케이스로 검증. 2027년 요율(기본): 건보 7.19% + 장기요양 0.9994%(=8.1894%) · 건보 월 상한 4,715,790원 · 국내 일반배당 Gross-up 11% (v44-68부터 `YEAR_RATES`·`taxYear`·`applyTaxYear()`로 2026년 귀속 선택 시 가산 10% · 0.9448% · 8.1348% · 4,591,740원 그대로 재현) · 종소세 6~45% + 지방세 10% · 금융소득 2,000만 원(직장)·지역 건보 1,000만 원 문턱 · 미국 원천징수 15%.
 2. **`.well-known/assetlinks.json` 수정·삭제 금지** — 루트 미러 레포에만 존재. TWA `com.ronyanglab.twa`의 업로드 키·Play 앱 서명 SHA-256 2개. 건드리면 앱 링크 검증이 깨진다.
 3. **한국 증권 손익 색상** — 수익·상승(`+`) = **빨강 `--up`**(#E03131, 다크 #FF6B6B) / 손실·하락(`-`) = **파랑 `--down`**(#1C7ED6, 다크 #60A5FA). `.up`/`.dn` 클래스 사용.
 4. **타이포그래피** — 새로 쓰거나 고치는 코드에서 **`font-weight: 800/900` 금지**(v44-57에서 8개 화면 일괄 제거): 히어로 숫자 `26~28px · 700 · -0.02em`, 제목·금액 `600`(h1 `700`), 종목명·티커 `500`. (레거시로 `home`·`portfolio`·`about`·`guide`·`cases`·`404`·`nav-drawer.js`에 800이 남음 — 만지는 화면부터 정리.)
@@ -76,7 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
-- **v44-67** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- **v44-68** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 해결됨(v44-68): **2027년 공식 요율 전면 반영** — ① `index.html` 귀속연도 세그먼트 `[2027년 귀속 | 2026년 귀속]`(기본 2027: 가산 11% · 장기요양 0.9994% · 8.1894% · 월 상한 4,715,790원 / 2026: 가산 10% · 0.9448% · 8.1348% · 4,591,740원 · `rl_tax_year_v1` 저장 · 상단 + `#taxCondSheet` 안) · ② 문구·메타·공유 카드·계산 과정 동적화 · ③ `allocate.html`·`fire.html` 2027년 요율(장기요양 0.9994% · 상한 4,715,790원 · 8.1894%) — `fire.html` 211.5원 동결 유지 · ④ `cases.html` 2027년 요율로 전면 재계산(안전 한도표·사례 ①~⑥·1만 원 초과 세금 · 공제 600만 3,000만 원 칸 4,573만 원으로 실제 `compute()`와 일치시킴) · ⑤ `guide.html`·`about.html`·`README.md` 출처(소득세법 제17조 제3항 법률 제22151호 · 노인장기요양보험법 시행령 제4조 대통령령 제37003호 · 보건복지부고시 제2026-280호) · ⑥ `allocate.html` `📁 내 플랜` 아래 중복 `📁 내 시나리오` 헤더 제거 + `📁 내 플랜 (N개)` 표기 · `compute()` 본문 불변 · 2026년 귀속 결과 기존과 1원까지 일치.
 - 해결됨(v44-67): 3건 버그 수정 — ① `index.html` 세금 `[직접 입력]` 버그 수정 — 포트폴리오 자동 연동(`body.rl-calc-auto`) 중에는 중복되는 상단 `적용 조건 · [⚙ 조건 수정]` 바(`.tax-cond-bar`)를 숨기고 `[직접 입력]` 버튼 하나만 남김 · 누르면 `#taxCondSheet` 바텀시트 즉시 오픈(`openSheet()` · 입력폼 `#v39InputFold` 항상 펼침) · 시트에서 배당·연봉·유형을 고친 뒤 `[이 조건으로 계산하기]` → 직접 입력 모드(`rl-direct` + `rl_calc_manual_v1`)로 반영·계산 · 직접 입력 중 버튼 텍스트 `[자동 연동으로]` → 누르면 포트폴리오 자동 연동 복귀 · 포트폴리오 없는 직접 진입(`!rl-calc-auto`)은 기존처럼 상단 조건 바 유지 · ② `index.html` 문턱 게이지 제목 `보` 글자 잘림 수정 — `.gauge-top` flex-start · `.gauge-title` flex 축소 허용 + `word-break: keep-all` · `small` 부제(`보수 외 소득 · 종합과세 공통 기준`)를 아래 줄로 분리 · ③ `portfolio.html` 스냅샷 확인 시트(`#snapSheet`) 쉬운 문구 — `이미 받은 1~11월 배당을 저장할까요?` / `종목을 바꾸기 전 기준으로 1~11월 배당을 기록해요 (N건). 12월부터만 새 종목으로 계산돼요.` / `[저장 안 함]` · `[1~11월 배당 저장]`(월 범위 `1~${lastMonth}월`·이달 `${thisMonth}월` 동적) · `compute()` 불변.
 - 해결됨(v44-66): 4건 일괄 개편 — ① 계좌 배분 `[이렇게 배분해 보세요 →]` 풀폭 강조 버튼(연한 딥그린 틴트 `rgba(22,58,43,.08)`·딥그린 테두리·왼쪽 아이콘 배지·오른쪽 → · `RLBackStack` 시트 그대로) · ② 월별 배당 **확정 vs 예상** — `rl_dividend_log_v1`에 기록이 있는 달 = `✓ 확정`(금액·종목·합계를 기록값으로 고정, 포트폴리오 수정·삭제해도 불변 · 막대 상세·월 헤더 배지) / 기록 없는 달 = 현재 포트폴리오 예상 · `portfolio.html`에서 종목 삭제·수량 변경·종목 수정 시 한 번 묻는 원클릭 스냅샷(`[그대로 두기]` / `[지난달까지 확정 저장]` · 수정 전 포트폴리오 기준 1월~지난달 · 이미 적은 달은 덮어쓰지 않음 · 선택 필드 `snapshot: true`) · ③ `more.html` `앱처럼 홈 화면에 추가` — standalone/TWA(display-mode standalone·fullscreen · navigator.standalone · referrer android-app://)에서 자동 숨김 · ④ `index.html` 세금 계산기 — 상단 적용 조건 바 + `[⚙ 조건 수정]` 바텀시트(입력폼 이동 · 모든 input id·이벤트 유지 · `RLBackStack taxCondSheet`) + `[세금 요약 | 상세 · 구간표]` 2탭(탭1 히어로·KPI 3열·4색 게이지·문턱 게이지·부부 50:50 / 탭2 계산 과정·절벽 구간·금액별 표) · `compute()` 불변.
 - 해결됨(v44-65): 피날레 4건 — ① 월별 배당 `③ 1월 ~ 12월 예상 배당금` → 번호 제거(+배당 기록 제목) 및 세금·계좌 배분·목표 월배당·백테스트·비교·파이어 카드 제목의 남은 ①·②·③ 번호 정리 · ② 월별 배당 막대 최대 90px(캔버스 132px) 컴팩트 도미노 비율 → 390×844 한 화면에 연간 예상 배당·1~12월 막대·선택 달 상세 종목까지 · ③ 계좌 배분 `[이렇게 배분해 보세요 →]` 버튼 → v44-59/60 표준 바텀시트(핸들·제목·원형 ✕·RLBackStack `rebalSheet`)로 STEP 1·2 실행 가이드 분리 · ④ 서학개미 인기 ETF 41종 추가(QQQ·QQQM·SPLG·VTI · QLD·TQQQ·SSO·UPRO·SOXL·USD·TSLL·NVDL·SQQQ·TMF · VUG·VGT·SMH·XLK·SCHG·SPMO·IBIT · GLD·GLDM·IAU·SLV·DBC·PDBC·DBA·USO·UNG·CPER · KMLM·BTAL·DBMF·NTSX·NTSI·NTSE·RSSB·RSST · BOXX·BRK-B) → 총 317종 · 랭킹·자산·백테스트·비교 자동완성 카탈로그에 데이터셋 병합.

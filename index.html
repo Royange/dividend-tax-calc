@@ -28,13 +28,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
-<meta name="description" content="배당 계산기·배당금 계산기. 2026년 공식 요율 기준 배당소득세·건보료 계산기. 연봉과 연 배당금(미국 직투·이자·국내ETF·국내 일반배당)만 넣으면 금융소득 2,000만 원 초과 종합소득세, 배당세액공제(가산율 10%), 추가 건강보험료·장기요양보험료, 월 실수령액을 계산합니다." />
-<meta name="keywords" content="배당 계산기, 배당금 계산기, 배당소득세, 배당소득세 계산기, 배당소득세율, 금융소득종합과세 계산기, 배당금 세금, 배당세, 금융소득 종합과세, 금융소득 2000만원, 배당세액공제, 그로스업, 건보료, 건강보험료, 장기요양보험료, 피부양자, 배당 실수령액 계산기, 2026 세율, 절세" />
+<meta name="description" content="배당 계산기·배당금 계산기. 2027년 공식 요율 기준 배당소득세·건보료 계산기. 연봉과 연 배당금(미국 직투·이자·국내ETF·국내 일반배당)만 넣으면 금융소득 2,000만 원 초과 종합소득세, 배당세액공제(가산율 11% · 2026년 귀속 10% 선택), 추가 건강보험료·장기요양보험료, 월 실수령액을 계산합니다." />
+<meta name="keywords" content="배당 계산기, 배당금 계산기, 배당소득세, 배당소득세 계산기, 배당소득세율, 금융소득종합과세 계산기, 배당금 세금, 배당세, 금융소득 종합과세, 금융소득 2000만원, 배당세액공제, 그로스업, 건보료, 건강보험료, 장기요양보험료, 피부양자, 배당 실수령액 계산기, 2027 세율, 절세" />
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="배당 계산기 · 배당소득세·건보료 계산기 (2026) | 배당연구소" />
-<meta property="og:description" content="연봉과 연 배당금만 넣으면 추가 종합소득세·건보료·실수령액을 바로 계산합니다. 2026년 공식 요율 기준." />
+<meta property="og:title" content="배당 계산기 · 배당소득세·건보료 계산기 (2027) | 배당연구소" />
+<meta property="og:description" content="연봉과 연 배당금만 넣으면 추가 종합소득세·건보료·실수령액을 바로 계산합니다. 2027년 공식 요율 기준 · 2026년 귀속 선택." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/" />
 <meta property="og:site_name" content="배당연구소" />
 <meta property="og:locale" content="ko_KR" />
@@ -44,8 +44,8 @@
 <meta property="og:image:alt" content="배당연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
-<meta name="twitter:title" content="배당 계산기 · 배당소득세·건보료 계산기 (2026) | 배당연구소" />
-<title>배당 계산기 · 배당소득세·건보료 계산기 (2026) | 배당연구소</title>
+<meta name="twitter:title" content="배당 계산기 · 배당소득세·건보료 계산기 (2027) | 배당연구소" />
+<title>배당 계산기 · 배당소득세·건보료 계산기 (2027) | 배당연구소</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -722,6 +722,15 @@
   }
   .tax-cond-edit:active { transform: scale(.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
 
+  /* v44-68: 귀속연도 세그먼트 (상단 + 조건 수정 시트) */
+  .year-seg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 0 0 12px; }
+  .year-seg { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
+  .year-seg-lbl { padding: 0 4px 0 7px; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+  .year-seg button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap; }
+  .year-seg button.on { background: var(--accent-ink); color: var(--on-accent); }
+  .year-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .year-seg-note { flex: 1 1 100%; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; line-height: 1.4; }
+  .tc-year-row { margin: 0 0 10px; }
   .tax-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
   .tax-tab { flex: 1 1 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .tax-tab.on { background: var(--accent-ink); color: var(--on-accent); }
@@ -790,9 +799,9 @@
     {
       "@type": "WebApplication",
       "@id": "https://ronyanglab.com/dividend-tax-calc/#webapp",
-      "name": "배당 계산기 · 배당소득세·건보료 계산기 (2026)",
+      "name": "배당 계산기 · 배당소득세·건보료 계산기 (2027)",
       "url": "https://ronyanglab.com/dividend-tax-calc/",
-      "description": "배당 계산기·배당금 계산기. 2026년 공식 요율 기준 배당소득세·건보료 계산기. 연봉과 연 배당금(미국 직투·이자·국내ETF·국내 일반배당)만 넣으면 금융소득 2,000만 원 초과 종합소득세, 배당세액공제(가산율 10%), 추가 건강보험료·장기요양보험료, 월 실수령액을 계산합니다.",
+      "description": "배당 계산기·배당금 계산기. 2027년 공식 요율 기준 배당소득세·건보료 계산기. 연봉과 연 배당금(미국 직투·이자·국내ETF·국내 일반배당)만 넣으면 금융소득 2,000만 원 초과 종합소득세, 배당세액공제(가산율 11% · 2026년 귀속 10% 선택), 추가 건강보험료·장기요양보험료, 월 실수령액을 계산합니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "browserRequirements": "JavaScript 지원 브라우저",
@@ -830,7 +839,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-67" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-68" />
 </head>
 <body>
 <div class="wrap">
@@ -854,12 +863,22 @@
   </nav>
   <header class="head">
     <div class="badge-row">
-      <span class="badge">2026년 공식 요율</span>
-      <span class="badge alt">매년 1월 업데이트</span>
+      <span class="badge" id="rateYearBadge">2027년 공식 요율</span>
+      <span class="badge alt">2027.1.1 시행 · 2026년 귀속 선택</span>
     </div>
     <h1>배당소득세·건보료 계산기</h1>
     <p class="sub">연봉과 연 배당금만 넣으면 배당소득세(추가 종합소득세)와 금융소득종합과세·건보료·실수령액을 바로 계산합니다.</p>
   </header>
+
+  <!-- v44-68: 귀속연도 선택 — 2027년 지급분(가산 11% · 건보+장기요양 8.1894%) / 2026년 지급분(2027년 5월 신고 · 가산 10% · 8.1348%) -->
+  <div class="year-seg-row">
+    <div class="year-seg" id="taxYearSeg" role="group" aria-label="귀속연도 선택">
+      <span class="year-seg-lbl">귀속연도</span>
+      <button type="button" class="on" data-taxyear="2027" aria-pressed="true">2027년 귀속</button>
+      <button type="button" data-taxyear="2026" aria-pressed="false">2026년 귀속</button>
+    </div>
+    <span class="year-seg-note" id="taxYearNote">2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%</span>
+  </div>
 
   <div class="link-banner" id="linkBanner" hidden role="status">
     <div class="lb-top">
@@ -1105,6 +1124,14 @@
     <button type="button" class="tc-x" id="taxCondClose" aria-label="닫기">✕</button>
   </div>
   <div class="tc-body" id="taxCondBody">
+    <div class="year-seg-row tc-year-row">
+      <div class="year-seg" role="group" aria-label="귀속연도 선택">
+        <span class="year-seg-lbl">귀속연도</span>
+        <button type="button" class="on" data-taxyear="2027" aria-pressed="true">2027년 귀속</button>
+        <button type="button" data-taxyear="2026" aria-pressed="false">2026년 귀속</button>
+      </div>
+      <span class="year-seg-note" data-taxynote>2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%</span>
+    </div>
     <div class="c39s-fold" id="v39InputFold">
       <section class="card" aria-label="입력">
       <h2 class="card-title">
@@ -1247,21 +1274,21 @@
   <p class="hint" id="typeHint">연봉 &gt; 0 → 직장가입자 보수외소득 기준 (금융소득 2,000만 원 초과분에 건보료)</p>
 </div>
 <div class="rli-src" id="rli-idxCliff" data-title="건보료 절벽 기준" hidden>
-  <p class="cliff-note">※ 재산·다른 소득 요건은 별도예요. 연봉 0원(지역가입자·피부양자) 가정, 현재 입력한 공제·배당 유형과 2026년 요율 기준 추정치예요. (2026년 배당은 2027년 11월경 건보료에 반영)</p>
+  <p class="cliff-note" id="cliffNoteRate">※ 재산·다른 소득 요건은 별도예요. 연봉 0원(지역가입자·피부양자) 가정, 현재 입력한 공제·배당 유형과 2027년 요율 기준 추정치예요. (2027년 배당은 2028년 11월경 건보료에 반영)</p>
 </div>
 <div class="rli-src" id="rli-idxAb" data-title="부부 50:50 분산 가정" hidden>
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-67"></script>
-<script src="./demo-session.js?v=44-67"></script>
+<script src="./rl-portfolio.js?v=44-68"></script>
+<script src="./demo-session.js?v=44-68"></script>
 <script>
 (function () {
   "use strict";
 
-  // 2026년 공식 요율·기준표 (매년 1월 이 블록만 업데이트)
+  // 2027년 공식 요율·기준표 (매년 1월 이 블록만 업데이트)
   var RATES = {
-    year: 2026,
+    year: 2027,
     taxBrackets: [
       { min: 0, rate: 0.06, ded: 0 },
       { min: 14000000, rate: 0.15, ded: 1260000 },
@@ -1281,9 +1308,9 @@
     ],
     earnedCap: 20000000,
     nhisBase: 0.0719,
-    ltcIncomeRate: 0.009448, // 소득 대비 0.9448% (정확한 식)
-    nhisMonthlyCap: 4591740, // 소득월액·지역 건보료 월 상한(건보료 본분 기준)
-    grossUpRate: 0.10, // 2026년 지급분 가산율 10% (11% 개정은 2027-01-01 시행)
+    ltcIncomeRate: 0.009994, // 2027년 소득 대비 0.9994% (건강보험료 대비 13.90%)
+    nhisMonthlyCap: 4715790, // 2027년 소득월액·지역 건보료 월 상한 (보건복지부고시 제2026-280호)
+    grossUpRate: 0.11, // 2027년 지급분 가산율 11% (소득세법 제17조 제3항, 2027-01-01 시행)
     finThreshold: 20000000,
     empNhisThreshold: 20000000,
     localNhisThreshold: 10000000,
@@ -1291,8 +1318,30 @@
     localTaxRate: 0.10,
     usWht: 0.15 // v41: 해외(미국) 배당 원천징수 15.0% (국내 15.4%와 구분)
   };
-  RATES.nhisTotal = RATES.nhisBase + RATES.ltcIncomeRate; // 0.081348 (0.0719 + 0.009448)
+  RATES.nhisTotal = RATES.nhisBase + RATES.ltcIncomeRate; // 0.081894 (0.0719 + 0.009994)
   RATES.whtTotal = RATES.whtBase * (1 + RATES.localTaxRate); // 0.154
+
+  /* v44-68: 귀속연도 선택 — 2027년 지급분(기본) / 2026년 지급분(2027년 5월 신고 · 종전 규정)
+   *   2027년: 가산율 11% · 장기요양 0.9994%(소득 대비) · 월 상한 4,715,790원
+   *   2026년: 가산율 10% · 장기요양 0.9448%(소득 대비) · 월 상한 4,591,740원 */
+  var YEAR_RATES = {
+    2027: { ltcIncomeRate: 0.009994, grossUpRate: 0.11, nhisMonthlyCap: 4715790 },
+    2026: { ltcIncomeRate: 0.009448, grossUpRate: 0.10, nhisMonthlyCap: 4591740 }
+  };
+  var TAX_YEAR_KEY = "rl_tax_year_v1";
+  var taxYear = 2027;
+  function applyTaxYear(y) {
+    taxYear = (Number(y) === 2026) ? 2026 : 2027;
+    var rs = YEAR_RATES[taxYear];
+    RATES.year = taxYear;
+    RATES.ltcIncomeRate = rs.ltcIncomeRate;
+    RATES.grossUpRate = rs.grossUpRate;
+    RATES.nhisMonthlyCap = rs.nhisMonthlyCap;
+    RATES.nhisTotal = RATES.nhisBase + RATES.ltcIncomeRate;
+  }
+  function nhisTotalPct() { return (RATES.nhisTotal * 100).toFixed(4) + "%"; }
+  function grossUpPct() { return Math.round(RATES.grossUpRate * 100) + "%"; }
+  function nhisCapMan() { return Math.floor(RATES.nhisMonthlyCap / 10000) + "만 원"; }
 
   var divType = "other";
   var mixUsInput = null;
@@ -1547,7 +1596,7 @@
       var finFoot;
       if (isEmp) {
         if (finOver) {
-          finFoot = "한도 초과 <strong>" + fmtGaugeWon(-diffF) + "</strong> · 초과분은 종합과세 + 소득월액보험료 8.1348% (월 상한 459만 원)";
+          finFoot = "한도 초과 <strong>" + fmtGaugeWon(-diffF) + "</strong> · 초과분은 종합과세 + 소득월액보험료 " + nhisTotalPct() + " (월 상한 " + nhisCapMan() + ")";
         } else if (diffF === 0) {
           finFoot = "<strong>2,000만 원 정확히 도달</strong> · 아직 초과는 아니에요";
         } else {
@@ -1964,8 +2013,8 @@
     var share = document.getElementById("cliffShareText");
     if (share) {
       share.textContent = isEmp
-        ? "직장가입자는 2,000만 원 초과분에만 건보료·세금이 붙어 절벽이 없어요. 절벽은 지역가입자 1,000만 원(약 " + cliffEokMan(reg.breakEven) + "까지 손해)·피부양자 2,000만 원(약 " + cliffEokMan(dep.breakEven) + "까지 손해)에게만 생겨요. (2026년 요율 기준)"
-        : "연 배당 1,000만 원을 1원만 넘기면 건보료가 전액 붙어 약 " + cliffEokMan(reg.breakEven) + "이 될 때까지 오히려 손해! 피부양자는 2,000만 원을 넘기면 약 " + cliffEokMan(dep.breakEven) + "까지 손해예요. (2026년 요율 기준)";
+        ? "직장가입자는 2,000만 원 초과분에만 건보료·세금이 붙어 절벽이 없어요. 절벽은 지역가입자 1,000만 원(약 " + cliffEokMan(reg.breakEven) + "까지 손해)·피부양자 2,000만 원(약 " + cliffEokMan(dep.breakEven) + "까지 손해)에게만 생겨요. (" + taxYear + "년 요율 기준)"
+        : "연 배당 1,000만 원을 1원만 넘기면 건보료가 전액 붙어 약 " + cliffEokMan(reg.breakEven) + "이 될 때까지 오히려 손해! 피부양자는 2,000만 원을 넘기면 약 " + cliffEokMan(dep.breakEven) + "까지 손해예요. (" + taxYear + "년 요율 기준)";
     }
   }
 
@@ -2044,7 +2093,7 @@
     ctx.fillText("배당·세금·건보료 계산기", L, 204);
     ctx.fillStyle = muted;
     ctx.font = "600 24px " + shareFont;
-    ctx.fillText("2026년 기준 간편 추정", L, 246);
+    ctx.fillText(taxYear + "년 기준 간편 추정", L, 246);
     ctx.strokeStyle = line; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(L, 280); ctx.lineTo(R, 280); ctx.stroke();
 
@@ -2135,7 +2184,7 @@
     ctx.textAlign = "center";
     ctx.fillStyle = muted;
     ctx.font = "800 27px " + shareFont;
-    ctx.fillText("ronyanglab.com · 2026년 기준 간편 추정", W / 2, 1198);
+    ctx.fillText("ronyanglab.com · " + taxYear + "년 기준 간편 추정", W / 2, 1198);
     ctx.fillStyle = "#5C6963";
     ctx.font = "500 21px " + shareFont;
     ctx.fillText("실제 세금·건보료는 개인 조건에 따라 달라질 수 있습니다", W / 2, 1238);
@@ -2377,7 +2426,7 @@
     ctx.fillText("ronyanglab.com", W / 2, 1232);
     ctx.fillStyle = muted;
     ctx.font = "600 22px " + shareFont;
-    ctx.fillText("직접 계산한 모의 명세서 · 세법 기준 2026년", W / 2, 1272);
+    ctx.fillText("직접 계산한 모의 명세서 · 세법 기준 " + taxYear + "년", W / 2, 1272);
     ctx.textAlign = "left";
     return c;
   }
@@ -2391,14 +2440,14 @@
     modalTitle: "결과 이미지 미리보기",
     imgAlt: "배당연구소 · 배당·세금·건보료 계산기 결과 이미지",
     shareTitle: "배당연구소 · 배당·세금 계산기 결과",
-    shareText: "2026년 기준 간편 추정 결과예요."
+    shareText: taxYear + "년 기준 간편 추정 결과예요."
   };
   var SHARE_CTX_PAYSLIP = {
     fileName: PAYSLIP_FILE_NAME,
     modalTitle: "배당 월급명세서 미리보기",
     imgAlt: "배당연구소 · 배당 월급명세서 이미지",
     shareTitle: "배당연구소 · 배당 월급명세서",
-    shareText: "2026년 세법 기준 모의 배당 월급명세서예요."
+    shareText: taxYear + "년 세법 기준 모의 배당 월급명세서예요."
   };
   var shareCtx = SHARE_CTX_CARD;
   var lastShareDataUrl = null;
@@ -3038,6 +3087,8 @@
 
   function loadSaved() {
     try {
+      var ty = localStorage.getItem(TAX_YEAR_KEY);
+      if (ty === "2026" || ty === "2027") applyTaxYear(ty);
       var s = localStorage.getItem("salary_man");
       var d = localStorage.getItem("div_man");
       var e = localStorage.getItem("ded_man");
@@ -3064,6 +3115,25 @@
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", Number(btns[i].getAttribute("data-val")) === val);
     }
+  }
+
+  /* v44-68: 귀속연도 세그먼트·배지·안내 문구 동기화 */
+  function syncYearUI() {
+    var ys = document.querySelectorAll("[data-taxyear]");
+    for (var i = 0; i < ys.length; i++) {
+      var on = Number(ys[i].getAttribute("data-taxyear")) === taxYear;
+      ys[i].classList.toggle("on", on);
+      ys[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var note = taxYear === 2027
+      ? "2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%"
+      : "2026년 지급분(2027년 5월 신고) · 가산 10% · 건보+장기요양 8.1348%";
+    var notes = document.querySelectorAll("#taxYearNote, [data-taxynote]");
+    for (var n = 0; n < notes.length; n++) notes[n].textContent = note;
+    var badge = document.getElementById("rateYearBadge");
+    if (badge) badge.textContent = taxYear + "년 공식 요율";
+    var cn = document.getElementById("cliffNoteRate");
+    if (cn) cn.textContent = "※ 재산·다른 소득 요건은 별도예요. 연봉 0원(지역가입자·피부양자) 가정, 현재 입력한 공제·배당 유형과 " + taxYear + "년 요율 기준 추정치예요. (" + taxYear + "년 배당은 " + (taxYear + 1) + "년 11월경 건보료에 반영)";
   }
 
   function render() {
@@ -3100,14 +3170,14 @@
         document.getElementById("mixSumHint").textContent = "합계: 연 " + fmtMan(dMan) + " (2,000만 원 공제는 미국 직투·이자·국내ETF부터 우선 배정)";
       }
     }
-    document.getElementById("divTypeLabel").textContent = divType === "us" ? "미국 15%" : (divType === "domestic" ? "Gross-up 10%" : (divType === "mixed" ? "혼합 계산" : "가산 없음"));
+    document.getElementById("divTypeLabel").textContent = divType === "us" ? "미국 15%" : (divType === "domestic" ? "Gross-up " + grossUpPct() : (divType === "mixed" ? "혼합 계산" : "가산 없음"));
     var divTypeHintEl = document.getElementById("divTypeHint");
     if (divType === "us") {
       divTypeHintEl.innerHTML = "<strong>해외 증권사·해외 은행에서 직접 받는 미국 배당(직투)</strong> 기준. 한미 조세조약상 미국에서 <strong>15%</strong>를 먼저 원천징수하고 국내 원천징수·지방소득세는 0원이에요. 2,000만 원 초과 종합과세에서는 외국납부세액공제(제57조)를 반영하고, 해외 직투는 2,000만 원 이하라도 5월 종합소득세 신고 대상이에요.";
     } else if (divType === "domestic") {
-      divTypeHintEl.innerHTML = "<strong>법인세가 과세된 이익에서 받은 국내 법인 배당</strong> 기준(리츠·펀드·ETF 분배금·감액배당 제외). 2026년 지급분 가산율 10% 적용 (2027년은 11%라 그대로 사용 불가).";
+      divTypeHintEl.innerHTML = "<strong>법인세가 과세된 이익에서 받은 국내 법인 배당</strong> 기준(리츠·펀드·ETF 분배금·감액배당 제외). " + taxYear + "년 지급분 가산율 " + grossUpPct() + " 적용.";
     } else if (divType === "mixed") {
-      divTypeHintEl.innerHTML = "미국 직투(15%)·국내 일반배당(가산 10%)·이자·국내ETF(15.4%)를 한 번에 섞어 입력합니다. 2,000만 원 공제를 미국 직투·이자·ETF로 먼저 채운 뒤 국내 일반배당에 Gross-up 10% 적용.";
+      divTypeHintEl.innerHTML = "미국 직투(15%)·국내 일반배당(가산 " + grossUpPct() + ")·이자·국내ETF(15.4%)를 한 번에 섞어 입력합니다. 2,000만 원 공제를 미국 직투·이자·ETF로 먼저 채운 뒤 국내 일반배당에 Gross-up " + grossUpPct() + " 적용.";
     } else {
       divTypeHintEl.innerHTML = "이자·국내 상장 ETF 분배금과 <strong>토스·키움 등 국내 증권사 미국 배당(SCHD·JEPQ 등)</strong>을 함께 넣어 근사치로 볼 수 있어요(가산 없음). 해외 증권사·은행 직거래 계좌만 2,000만 원 이하도 5월 신고 필수.";
     }
@@ -3129,7 +3199,7 @@
     if (r.isEmp) {
       pill.textContent = "직장가입자";
       pill.classList.remove("local");
-      hint.textContent = "연봉 > 0 → 보수 외 소득 전체(금융+사업+기타 등) 2,000만 원 초과분에 8.1348% (월 상한 459만 원)";
+      hint.textContent = "연봉 > 0 → 보수 외 소득 전체(금융+사업+기타 등) 2,000만 원 초과분에 " + nhisTotalPct() + " (월 상한 " + nhisCapMan() + ")";
     } else {
       pill.textContent = "지역가입자";
       pill.classList.add("local");
@@ -3183,7 +3253,7 @@
 
     var alertMsg = document.getElementById("alertMsg");
     if (r.isCapped) {
-      alertMsg.textContent = "안내: 건보료 월 상한(4,591,740원, 본분 기준)이 적용되었습니다.";
+      alertMsg.textContent = "안내: 건보료 월 상한(" + fmt(RATES.nhisMonthlyCap) + ", 본분 기준)이 적용되었습니다.";
     } else if (!r.isEmp && div > RATES.localNhisThreshold && div <= 15000000) {
       alertMsg.textContent = "주의: 지역가입자는 1,000만 원을 1원만 넘어도 금융소득 전액에 건보료가 부과되는 문턱 구조입니다.";
     } else if (r.isEmp && div > RATES.finThreshold) {
@@ -3239,7 +3309,7 @@
         : "";
       bdSteps.push("금융소득 2,000만 원 배분</strong><br>기본구간(14% 분리과세 계산): <strong>" + fmt(r.finUnder) + "</strong> / 초과분(종합합산): <strong>" + fmt(r.finOver) + "</strong>" + mixNote);
       bdSteps.push(r.grossUpBase > 0
-        ? ("배당가산(Gross-up 10%) &amp; 세액공제</strong><br>대상 국내 일반배당 " + fmt(r.grossUpBase) + " × 10% = 가산액 <strong>" + fmt(r.grossUp) + "</strong><br>배당세액공제 min(가산액, A안−B안) = <strong>" + fmt(r.divCredit) + "</strong>")
+        ? ("배당가산(Gross-up " + grossUpPct() + ") &amp; 세액공제</strong><br>대상 국내 일반배당 " + fmt(r.grossUpBase) + " × " + grossUpPct() + " = 가산액 <strong>" + fmt(r.grossUp) + "</strong><br>배당세액공제 min(가산액, A안−B안) = <strong>" + fmt(r.divCredit) + "</strong>")
         : ("배당가산(Gross-up) &amp; 세액공제</strong><br>초과 국내 일반배당 없음 → <strong>0원</strong>"));
       bdSteps.push("비교과세 (국세 기준 · 소득세법 제62조)</strong><br>근로 과표 " + fmt(r.salaryTaxBase) + " · 근로 산출세액 " + fmt(r.earnedTax) + "<br>A안(종합합산): " + fmt(r.planA) + " (과표 " + fmt(r.planABase) + ")<br>B안(14% 분리+근로): " + fmt(r.planB) + "<br>→ 더 큰 <strong>" + r.appliedPlan + "안</strong> 적용 − 배당세액공제 " + fmt(r.divCredit) + " = 산출세액 <strong>" + fmt(grossTaxNat - r.divCredit) + "</strong>");
       if (isSplitCr) {
@@ -3260,7 +3330,7 @@
       var nhisRule = r.isEmp
         ? ("직장가입자(2,000만 원 초과분) 부과 대상: <strong>" + fmt(r.nhisBaseAmt) + "</strong>")
         : (r.div > RATES.localNhisThreshold ? ("지역가입자(1,000만 원 초과 전액 합산) 부과 대상: <strong>" + fmt(r.nhisBaseAmt) + "</strong>") : "지역가입자(1,000만 원 이하) 부과 대상: <strong>0원</strong>");
-      var capNote = r.isCapped ? " (월 상한 4,591,740원 적용)" : "";
+      var capNote = r.isCapped ? (" (월 상한 " + fmt(RATES.nhisMonthlyCap) + " 적용)") : "";
       bdSteps.push("추가 건강보험료 + 장기요양</strong><br>" + nhisRule + "<br>월 건보료 " + fmt(r.cappedMonthlyNhis) + capNote + " + 월 장기요양 " + fmt(r.monthlyLtc) + " × 12 = <strong>" + fmt(r.nhis) + "</strong>");
       var bdHtml = "";
       for (var bi = 0; bi < bdSteps.length; bi++) bdHtml += "<p><strong>" + (bi + 1) + ". " + bdSteps[bi] + "</p>";
@@ -3372,6 +3442,18 @@
       markCalcManualByUser();
       divType = this.getAttribute("data-type");
       saveKey("div_type", divType);
+      render();
+    });
+  }
+
+  var yearBtns = document.querySelectorAll("[data-taxyear]");
+  for (var ybi = 0; ybi < yearBtns.length; ybi++) {
+    yearBtns[ybi].addEventListener("click", function () {
+      var y = Number(this.getAttribute("data-taxyear"));
+      if (y !== 2026 && y !== 2027) return;
+      applyTaxYear(y);
+      saveKey(TAX_YEAR_KEY, String(y));
+      syncYearUI();
       render();
     });
   }
@@ -3526,6 +3608,7 @@
   applyQueryParams();
   applyPortfolioSync();
   applyPortfolioAutoLink(); // v38: 내 포트폴리오가 있으면 버튼 없이 자동 입력 + 재계산
+  syncYearUI();
   render();
   initStickyBar();
   var shareBtnEl = document.getElementById("shareCardBtn");
@@ -3666,9 +3749,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-67" defer></script>
-<script src="./rl-info.js?v=44-67" defer></script>
-<script src="./nav-drawer.js?v=44-67" defer></script>
+<script src="./pwa-banner.js?v=44-68" defer></script>
+<script src="./rl-info.js?v=44-68" defer></script>
+<script src="./nav-drawer.js?v=44-68" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
