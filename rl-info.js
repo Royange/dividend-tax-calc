@@ -1,5 +1,5 @@
 /*
- * 배당연구소 — v44-60 ⓘ 정보 바텀시트 (공용 · rl-info.js) · v44-61 ⓘ 버튼 네모 박스 제거
+ * 배당연구소 — v44-60 ⓘ 정보 바텀시트 (공용 · rl-info.js) · v44-61 ⓘ 버튼 네모 박스 제거 · v44-63 ⓘ 아이콘 16px 통일
  * ----------------------------------------------------------------------------
  *  · 카드 제목 옆 작은 ⓘ 버튼을 누르면, 그 카드의 설명·원리·가정 문구를
  *    아래에서 올라오는 바텀시트로 깔끔하게 보여 준다.
@@ -13,11 +13,11 @@
  *         </div>
  *      2) 카드 제목 옆 버튼
  *         <button type="button" class="rl-info-btn" data-rlinfo="<key>" aria-label="… 안내">ⓘ</button>
- *      3) <script src="./rl-info.js?v=44-62" defer></script>
+ *      3) <script src="./rl-info.js?v=44-63" defer></script>
  *      · 기존에 화면에 펼쳐져 있던 <p class="hint" id="…"> 를 소스 div 안으로 그대로 옮겨도 된다
  *        (같은 id 를 페이지 스크립트가 계속 갱신하므로 동적 문구도 그대로 따라온다)
  *  · 열면 RLBackStack.push("rlInfo") → 뒤로가기로 닫힘 · ✕ · 배경 탭 · Esc 로도 닫힘
- *  · 잠깐: `.ct-l` (제목 + ⓘ 가로 정렬) · `.rl-info-btn` (24px 투명 원형 버튼) 스타일도 여기서 주입
+ *  · 잠깐: `.ct-l` (제목 + ⓘ 가로 정렬) · `.rl-info-btn` (18px 투명 원형 버튼 · 16px 선 SVG 아이콘) 스타일도 여기서 주입
  *  · v44-61: 스타일 주입이 시트를 처음 열 때(build)만 돌아서, 열기 전에는 `ⓘ` 버튼이 브라우저 기본
  *    `<button>` 네모 박스로 보이던 버그 수정 — 스크립트 로드 즉시 injectStyle() + 버튼마다 SVG ⓘ 아이콘 장식.
  */
@@ -36,12 +36,12 @@
   var CSS = [
     ".rli-src{display:none !important}",
     ".ct-l{display:inline-flex;align-items:center;gap:6px;min-width:0}",
-    ".rl-info-btn{flex:0 0 auto;position:relative;display:inline-grid;place-items:center;width:24px;height:24px;",
+    ".rl-info-btn{flex:0 0 auto;position:relative;display:inline-grid;place-items:center;width:18px;height:18px;",
     "margin:0;padding:0;border:0 !important;border-radius:50%;background:transparent !important;",
     "box-shadow:none !important;color:var(--muted,#5C6963);font:inherit;line-height:1;cursor:pointer;",
     "-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent}",
-    ".rl-info-btn svg{width:22px;height:22px;display:block;pointer-events:none}",
-    ".rl-info-btn::after{content:\"\";position:absolute;inset:-8px;border-radius:50%}",
+    ".rl-info-btn svg{width:16px;height:16px;display:block;pointer-events:none}",
+    ".rl-info-btn::after{content:\"\";position:absolute;inset:-10px;border-radius:50%}",
     ".rl-info-btn:active{transform:scale(.92);opacity:.6}",
     ".rl-info-btn:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:2px}",
     ".rli-scrim{position:fixed;inset:0;z-index:2147480020;background:rgba(10,18,15,.32)}",
@@ -76,7 +76,7 @@
   var sheet = null, scrim = null, body = null, titleEl = null, closeEl = null;
   var isOpen = false, currentKey = null;
 
-  /* v44-61: 모든 페이지의 `ⓘ` 버튼을 같은 모양(테두리·배경 없는 24px 원형 + 선 아이콘)으로 통일 */
+  /* v44-61: 모든 페이지의 `ⓘ` 버튼을 같은 모양(테두리·배경 없는 투명 원형 + 선 아이콘)으로 통일 · v44-63: 아이콘 16px(버튼 18px · 터치 ::after inset -10px) */
   var ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
     'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
     '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';

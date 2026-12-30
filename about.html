@@ -251,7 +251,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-62" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-63" />
 </head>
 <body>
 <div class="wrap">
@@ -407,6 +407,7 @@
       <summary><span class="num">7</span><span class="acc-t">최근 업데이트<span class="acc-sub">최신 5개 · 이전 기록은 펼쳐서 보기</span></span><span class="chev" aria-hidden="true">▾</span></summary>
       <div class="acc-body">
         <ul class="update-list" id="updateList">
+        <li><span class="update-date">2026-12-30</span><span class="update-text">v44-63 — <b>전 화면 ⓘ 아이콘 16px 아담하게 통일</b>: ① <b>공용 rl-info.js</b> — <code>.rl-info-btn</code> 아이콘 22px→<b>16px 선 SVG</b> · 버튼 24px→18px · 손가락 터치 영역은 <code>::after inset -10px</code>로 유지(세금·월별 배당·계좌 배분·목표 월배당·백테스트·비교) · ② <b>파이어 <code>fire.html</code></b> — <code>.f59-info</code> 6개 전부 16px(버튼 18px · 터치 <code>::after inset -10px</code> · 투명 배경·테두리 0·<code>var(--muted)</code> 그대로) + <code>직접 계산하기</code> 안 <code>ⓘ 설명 보기</code> 아이콘도 16px 선 SVG · ③ <b>자산 <code>portfolio.html</code></b> — <code>기준 YYYY-MM-DD 종가 ⓘ</code> 의 15px 글자 원형 테두리를 같은 16px 선 SVG(18px 투명 버튼 · 터치 -10px)로 교체 · ④ <b>홈 <code>home.html</code></b> — <code>공시 기준 안내 ⓘ</code> 의 14px 글자 원형 테두리도 같은 16px 선 SVG로 교체 · 서비스워커 캐시 <code>ronyanglab-shell-v44-63</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-30</span><span class="update-text">v44-62 — <b>파이어 '은퇴 가능 시점' ⓘ 계산식 시트 + fire ⓘ 아이콘 투명 통일</b>: ① <b>은퇴 가능 시점 ⓘ</b> — 히어로 카드 제목 옆에 D-데이와 같은 22px <code>ⓘ</code> 버튼을 달고, 누르면 현재 입력·계산 값으로 채워지는 <b>파이어 계산 원리</b> 바텀시트가 열립니다 — <b>필요 자산 계산</b>(세후 월 생활비 · 세전 필요 연 배당 · 적용 수익률 min(배당률, 기대수익률) → 필요 자산 산출식) · <b>도달 시점</b>(현재 자산 · 월 저축 · 연 기대수익률 월복리 → N년 M개월 뒤 · 만 X세) · <b>배당률 vs 기대수익률</b>(적용 수익률 원리 1줄) · 국민연금이 있으면 현재가치 반영 1줄 · ② <b>파이어 ⓘ 아이콘 통일</b> — <code>은퇴 가능 시점</code>·<code>파이어 D-데이</code>·<code>자산 추이</code> 등 화면의 모든 <code>ⓘ</code> 버튼을 흰 원형 배경·테두리 대신 <b>배경 투명 · 테두리 0 · 22px 선 SVG 아이콘</b>(다른 탭 <code>ⓘ</code> 와 동일 · 터치 영역 <code>::after inset -8px</code>)으로 바꿔 배경과 녹아들게 정리 · 서비스워커 캐시 <code>ronyanglab-shell-v44-62</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-30</span><span class="update-text">v44-61 — <b>ⓘ 버튼 네모 박스 제거 · ↑ 버튼 정리 · 히어로 숫자 다이어트</b>: ① <b>ⓘ 버튼</b> — 모든 페이지 카드 제목 옆 <code>ⓘ</code> 가 회색 네모 박스로 보이던 문제 수정(공용 스타일이 바텀시트를 처음 열 때만 주입되던 버그) — 이제 첫 화면부터 투명 배경·테두리 없는 24px 원형 선 아이콘 · ② <b>맨 위로 ↑ 버튼</b> — 우측 하단 고정(<code>right: 16px</code> · 하단 탭바 위 20px 이격)으로 정리하고 위로 스크롤할 때만 잠깐 표시 · ③ <b>파이어·목표 히어로 숫자 토스 비율</b> — <code>6년 9개월 뒤</code> 26px·700 · <code>D-N일</code> 22px·700 · <code>필요 자산</code> 17px·600 · 목표 월배당 히어로 숫자 26px·700 · ④ <b>파이어 자산 추이 ⓘ</b> 크기 22px 통일 · ⑤ <b>배당 실수령 기록 빈 화면 문구</b> 톤 개선 · 서비스워커 캐시 <code>ronyanglab-shell-v44-61</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-30</span><span class="update-text">v44-60 — <b>앱 전체 네이티브화 마무리</b>: ① <b>브랜드 통일</b> — 화면·제목·메타의 옛 브랜드 표기를 전부 <code>배당연구소</code>로 정리(도메인 <code>ronyanglab.com</code>·저장 키·URL 은 그대로) · ② <b>남은 탭 설명은 <code>ⓘ</code> 바텀시트로</b> — 세금(입력값·건보료 절벽·부부 50:50 가정) · 계좌 배분(추천 순서·절세액 가정) · 목표 월배당(계산 기준·올해 목표·배당률별 비교·도달 경로) · 백테스트(핵심 지표·과거 차트·미래 복리 가정) · 월별 배당(종목 입력·연간 요약 기준) · 비교(종목·기간·표·차트·CAGR/MDD)의 펼쳐진 설명 문단을 카드 제목 옆 <code>ⓘ</code> → v44-59와 같은 톤의 바텀시트(뒤로가기로 닫힘 · 공용 <code>rl-info.js</code>)로 이동 · ③ <b>가이드·사례집·소개·개인정보 아코디언</b> — 백과사전식 나열을 1줄 카드 아코디언(기본 접힘)으로 개편, 옛 탭 이름(<code>종목</code>→<code>발굴</code>·<code>계산</code>→<code>분석</code>)과 새 기능(멀티 포트폴리오·배당 실수령 기록·파이어 2탭·홈 D-데이 카드·계좌 배분)을 반영하고 <code>about</code> 업데이트 내역은 최신 5개 + <code>[이전 기록 더 보기]</code>로 접음 · 개인정보처리방침 조항은 문구를 한 글자도 빼지 않고 아코디언으로만 정리 · ④ <b>더보기 풀 화면 <code>more.html</code></b> — 하단 <code>더보기</code> 탭이 드로어 시트 대신 토스 <code>전체</code> 탭 스타일의 풀 화면으로 이동(도구·안내·설정 3그룹 · 다크 모드 · 백업/복원 · 문의하기 시트 호출 · 업데이트 내역) · ⑤ <b>파이어 은퇴 분석 ↑ 버튼 겹침 수정</b> — 맨 위로 버튼이 위로 스크롤할 때만 잠깐 보이고 <code>세후·건보 후 월 실수령 …원</code>을 가리지 않음 · 서비스워커 캐시 <code>ronyanglab-shell-v44-60</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
@@ -514,8 +515,8 @@
     <div class="footer-note">배당연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2026년 공식 요율 · 시세·배당 데이터 기준 <span id="aboutFnAsOf">최신</span> 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-62" defer></script>
-<script src="./nav-drawer.js?v=44-62" defer></script>
+<script src="./pwa-banner.js?v=44-63" defer></script>
+<script src="./nav-drawer.js?v=44-63" defer></script>
 <script>
   /* v44-60: 아코디언(#해시) 딥링크 — 주소에 #id 가 있으면 그 아코디언을 펼치고 그 자리로 스크롤 */
   (function () {
