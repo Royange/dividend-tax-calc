@@ -1,0 +1,79 @@
+# PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
+
+> 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
+> 마지막 갱신: 2026-12-30 · **v44-58** (`9a6744b`) · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+
+## 1. 개요 · 배포 구조
+
+| 항목 | 내용 |
+|---|---|
+| 서비스 | **배당연구소** — 무료 배당·세금·건보료 계산기 + 배당 관리 웹앱 (한국어, 모바일 우선, 정적 사이트) |
+| 사이트 | https://ronyanglab.com/dividend-tax-calc/ (14개 페이지) · 루트 https://ronyanglab.com/ (같은 홈 대시보드) |
+| 본체 레포 | `Royange/dividend-tax-calc` (public) — `main`에 push → GitHub Pages 자동 배포 (`main /` → `/dividend-tax-calc/`) |
+| 루트 미러 | `Royange/royange.github.io` (public, `CNAME`=ronyanglab.com) — `index.html`(= `home.html` 미러, 상대경로 `./`→`/dividend-tax-calc/...` 치환) · `404.html` · `sitemap.xml` · `robots.txt` · `.nojekyll` · `.well-known/assetlinks.json` |
+| Android 앱 | TWA **`com.ronyanglab.twa`** (`배당연구소 - 배당 관리의 모든 것`, 1.0.0, Google Play) — ronyanglab.com을 로드하므로 **웹만 고치면 앱 자동 반영**(.aab 재업로드 불필요) |
+
+- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-58">`로 공유.
+- 외부 의존: Pretendard(jsDelivr) · GA4(`G-J96D86H5EG`) · AdSense(`ca-pub-8460879372485255`) · 환율 `api.frankfurter.dev` · 시세는 Cloudflare Worker **`ronyang-chart`**(`https://ronyang-chart.kimjy882.workers.dev` → Yahoo chart/search 중계; 소스 `worker/worker.js`, 실제 배포는 Cloudflare 대시보드 붙여넣기) · OCR은 `portfolio.html`만 Tesseract.js(jsDelivr).
+- 배포 확인: push 뒤 Pages 캐시로 최대 ~10분 옛 파일이 보일 수 있음. `gh api repos/Royange/dividend-tax-calc/pages --jq .status` → `built` + 라이브 URL 200 확인.
+
+## 2. 핵심 파일 지도
+
+### 페이지 (레포 루트)
+| 파일 | 역할 |
+|---|---|
+| `home.html` | 홈 대시보드 — 이번 달 예상 배당([세전\|세후]), 다가오는 배당, 파이어 1줄 카드. 루트 `index.html`의 원본 |
+| `index.html` | 세금·건보료 계산기 본체 — `RATES`·`compute()`·`computeWithSplit()`(≈1247·1330행) |
+| `calendar.html` | 월별 배당 — 1~12월 예상 배당·월간 달력 |
+| `portfolio.html` | 내 포트폴리오(보유·평단·수익률·도넛 비중)·배당 실수령 기록·OCR 베타 |
+| `ranking.html` | 배당 ETF·배당주 271종 랭킹·종목 발굴기(검색·⚙ 필터·정렬) |
+| `compare.html` | 2~4종목 비교(배당수익률·CAGR·MDD) |
+| `backtest.html` | 포트폴리오 백테스트(과거 성과/미래 복리 2탭) |
+| `allocate.html` | 계좌 배분 최적화(일반·ISA·연금저축·IRP) |
+| `goal.html` | 목표 월배당 설계기 |
+| `fire.html` | 파이어(은퇴) 계산기 — 필요 자산·D-데이·연 기대수익률 |
+| `guide.html`·`cases.html`·`about.html`·`privacy.html` | 계산 원리·FAQ / 사례·한도표 / 소개·**최근 업데이트 changelog** / 개인정보처리방침 |
+| `404.html` | 404 페이지 (루트 미러와 같은 파일) |
+
+### 공용 (전 페이지)
+| 파일 | 역할 |
+|---|---|
+| `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-58'`** + `PRECACHE_URLS` |
+| `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
+| `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
+| `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
+| `rl-portfolio.js` | 멀티 포트폴리오 (`rl_portfolios_v1` → 선택/합산을 `rl_portfolio_v1`에 미러) |
+| `demo-session.js` · `pwa-banner.js` · `range-guard.js` | 샘플 체험 세션 · PWA 설치 도우미 · 모바일 슬라이더 가드 |
+| `manifest.webmanifest` | PWA 매니페스트(이름 배당연구소, `#163A2B`, 아이콘 `icons/`) |
+
+### 데이터·스크립트·자동화
+| 파일 | 역할 |
+|---|---|
+| `data/etf-universe.json` | 277종 고정 메타(티커·이름·시장·카테고리·별칭·assetType) |
+| `data/dividend-etfs.json` | 일일 스냅샷 271종(배당수익률·1년 수익률·TTM·5년 성장률·시총 등) |
+| `data/dividend-calendar.json` | 277종 확정 배당락·기준일·지급일·주당 배당금 |
+| `scripts/update_dividend_etfs.py` | Yahoo chart로 `dividend-etfs.json` 갱신(표준 라이브러리만) |
+| `scripts/update_dividend_calendar.py` | StockAnalysis(+Nasdaq)로 `dividend-calendar.json` 갱신 — 공시 고정(`pinned`) 항목은 덮어쓰지 않음 |
+| `scripts/embed_ranking_fallback.py` | 스냅샷을 `ranking.html` 안(`RANKING_DATA_START`…`RANKING_LIST_*`)에 임베드 |
+| `.github/workflows/update-dividend-etfs.yml` | 매일 **07:40 KST**(22:40 UTC) — 데이터 갱신 → 랭킹 임베드 → 변경 시 자동 커밋 |
+| `.github/workflows/update-dividend-calendar.yml` | 매일 **07:50 KST**(22:50 UTC) — 달력 갱신 → 변경 시 자동 커밋 |
+| `worker/worker.js` · `worker/wrangler.jsonc` | Cloudflare Worker `ronyang-chart` 소스 |
+| `ads.txt` · `robots.txt` · `sitemap.xml` · `icons/` · `googlece….html` | AdSense · 크롤링 · 14 URL 사이트맵 · 아이콘 · Search Console 확인 |
+
+## 3. Safe Guards — 절대 깨지 말 것
+
+1. **`index.html` 세금·건보료 공식 무단 수정 금지** — `RATES`·`compute()`·`computeWithSplit()`. 바꿀 땐 변경 전후로 `function compute`를 포함한 계산 `<script>` 블록의 **sha256**(현재 `1e50ac551ec230a9…76c7`) 또는 회귀 케이스로 검증. 2026년 요율: 건보 7.19% + 장기요양 0.9448%(=8.1348%) · 건보 월 상한 4,591,740원 · 종소세 6~45% + 지방세 10% · 금융소득 2,000만 원(직장)·지역 건보 1,000만 원 문턱 · 국내 일반배당 Gross-up 10%(2027년 11%) · 미국 원천징수 15%.
+2. **`.well-known/assetlinks.json` 수정·삭제 금지** — 루트 미러 레포에만 존재. TWA `com.ronyanglab.twa`의 업로드 키·Play 앱 서명 SHA-256 2개. 건드리면 앱 링크 검증이 깨진다.
+3. **한국 증권 손익 색상** — 수익·상승(`+`) = **빨강 `--up`**(#E03131, 다크 #FF6B6B) / 손실·하락(`-`) = **파랑 `--down`**(#1C7ED6, 다크 #60A5FA). `.up`/`.dn` 클래스 사용.
+4. **타이포그래피** — 새로 쓰거나 고치는 코드에서 **`font-weight: 800/900` 금지**(v44-57에서 8개 화면 일괄 제거): 히어로 숫자 `26~28px · 700 · -0.02em`, 제목·금액 `600`(h1 `700`), 종목명·티커 `500`. (레거시로 `home`·`portfolio`·`about`·`guide`·`cases`·`404`·`nav-drawer.js`에 800이 남음 — 만지는 화면부터 정리.)
+5. **숫자 1원 일치** — 홈·월별 배당·자산·세금은 같은 `rl_portfolio_v1` 미러와 `dividend-calendar.json`을 읽는다. 고친 뒤 전 페이지 금액이 서로 맞는지 확인.
+6. **루트 미러 동기화** — `home.html`·`404.html`·`sitemap.xml`을 바꾸면 `Royange/royange.github.io`의 `index.html`(경로 치환 미러)·`404.html`·`sitemap.xml`도 같은 버전으로 커밋. 안 하면 https://ronyanglab.com/ 이 옛 버전으로 남는다.
+7. **버전 범프(배포마다)** — ① `sw.js` `CACHE_NAME`(새 파일은 `PRECACHE_URLS`에도) ② 바뀐 공용 자산의 전 HTML `?v=` ③ `nav-drawer.js` `APP_VERSION`·`UPDATES` 맨 위 ④ `about.html` 최근 업데이트 1줄 ⑤ 루트 미러 `?v=`·404.
+8. 파일명·URL 경로·localStorage 키 이름을 바꾸지 않는다(바꿀 땐 마이그레이션 추가).
+
+## 4. 현재 버전 · 남은 일
+
+- **v44-58** (`9a6744b`, 2026-12-30) · 루트 미러 `3e90bc4` · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 사소한 남은 일: **파이어 D-day 불일치** — `fire.html`은 `retireMonth × 30.4375`(365.25/12) 환산 `D-N일`, `home.html` 파이어 1줄 카드는 `targetDateIso`(지금 달+retireMonth의 1일)까지 달력 날짜 차이 → 최대 약 30일 차이. 만질 때 한 방식으로 통일.
+- 데이터는 매일 07:40·07:50 KST Actions가 자동 커밋(`chore(data): daily … snapshot`) — 손으로 건드리지 말 것.
