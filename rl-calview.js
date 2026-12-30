@@ -164,7 +164,7 @@
     ".rlcal-wbdg.est{background:#EFF6FF;color:#1D4ED8;border:1px dashed #3B82F6}",
     ".rlcal-wbdg.pay{background:#e2f1ed;color:#1f6357;border:1px solid #1f6357}",
     ".rlcal-wsubtx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;font-weight:600;color:#5C6963}",
-    ".rlcal-amtlab{font-weight:700}",
+    ".rlcal-amtlab{font-weight:600}",
     ".rlcal-amtlab.sure{color:#2e7d6f}",
     ".rlcal-amtlab.est{color:#1D4ED8}",
     /* v44-26: 3단 테마 다크 규칙 — (1) 시스템 다크[라이트 강제 제외]  (2) data-theme=dark */
@@ -392,6 +392,21 @@
     function codeOf(sym) {
       if (opts.codeOf) return opts.codeOf(sym);
       return defaultCodeOf(sym);
+    }
+    /* v44-56: 종목명 표기 규칙을 portfolio.html 종목 행과 통일 — 미국·해외는 티커 단독(JEPQ·SPYI), 국내(.KS/.KQ)는 짧은 종목명 */
+    function listNameOf(sym, fallback) {
+      var s = normSym(sym);
+      if (/\.(KS|KQ)$/i.test(s)) return nameOf(s, fallback);
+      return codeOf(s) || nameOf(s, fallback);
+    }
+    /* v44-56: 보조줄이 제목(티커)과 같은 코드로 시작하면 "JEPQ · " 접두 제거 */
+    function listSubOf(subTxt, code, title) {
+      var t = String(subTxt == null ? "" : subTxt);
+      if (code && title === code) {
+        if (t.indexOf(code + " · ") === 0) t = t.slice(code.length + 3);
+        else if (t === code) t = "";
+      }
+      return t;
     }
     function currencyOf(sym, calIt) {
       if (opts.currencyOf) {
@@ -771,8 +786,9 @@
         sub = it.exDate ? ("배당락 " + mmdd(it.exDate) + " (확정)") : "지급 예정";
       }
       var amt = fmtPerShare(it.perShare, it.cur);
-      var nm = it.name || it.sym;
-      var subCode = it.code + " · " + sub;
+      /* v44-56: 전체 리스트도 같은 종목명 규칙 — 미국·해외는 티커 단독, 국내는 짧은 종목명 · 보조줄 중복 티커 제거 */
+      var nm = listNameOf(it.sym, it.name || it.sym);
+      var subCode = listSubOf(it.code + " · " + sub, it.code, nm);
       if (kind === "wk") {
         return '<li data-sym="' + esc(it.sym) + '" data-kind="' + esc(it.kind) + '" data-determ="' + esc(it.determ) + '">' +
           '<span class="wd39"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
@@ -882,9 +898,12 @@
     }
     function detailRowHtml(ev, todayStr) {
       var p = detailParts(ev, todayStr, false);
+      /* v44-56: 달력 상세 행도 같은 종목명 규칙 — 미국·해외는 티커 단독, 국내는 짧은 종목명 · 보조줄 중복 티커 제거 */
+      var dnm = listNameOf(ev.sym, ev.name);
+      var dsub = listSubOf(p.sub, ev.code, dnm);
       return '<li class="rlcal-row" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
         '<span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span>' +
-        '<span class="rlcal-info"><b>' + esc(ev.name || ev.sym) + '</b><small>' + esc(p.sub) + '</small></span>' +
+        '<span class="rlcal-info"><b>' + esc(dnm || ev.sym) + '</b><small>' + esc(dsub) + '</small></span>' +
         '<span class="rlcal-amt"><b>' + esc(p.amt) + '</b><small>' + esc(p.label) + '</small></span>' +
         '</li>';
     }
@@ -897,9 +916,10 @@
       var du = diffDays(todayStr, ymd);
       var dday = du === 0 ? "오늘" : (du > 0 ? "D-" + du : "D+" + (-du));
       var mm = yp ? yp.mo : 0, dd = yp ? yp.d : 0;
-      var nm = ev.name || ev.sym;
+      /* v44-56: 리스트 제목을 portfolio.html과 통일 — 미국·해외는 티커 단독(JEPQ·SPYI), 국내는 짧은 종목명 · 보조줄 중복 티커 제거 */
+      var nm = listNameOf(ev.sym, ev.name);
       var amtCls = "rlcal-amtlab " + (p.sure ? "sure" : "est");
-      var subCode = esc(p.sub);
+      var subCode = esc(listSubOf(p.sub, ev.code, nm));
       if (kind === "wk") {
         return '<li class="rlcal-mine-li" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
           '<span class="wd39"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +

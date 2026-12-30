@@ -876,13 +876,15 @@
   .wd39 b { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .wd39 em { font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 15px; color: var(--v-accent); margin-top: 2px; }
   .wn39 { flex: 1 1 auto; min-width: 0; padding-right: 8px; display: flex; flex-direction: column; }
-  .wn39 b { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.025em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* v44-56: 다가오는 배당 리스트 타이포를 portfolio.html 종목 행과 통일 — 제목 500 · 금액 600 */
+  .wn39 b { font-size: 15px; font-weight: 500; line-height: 19px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wn39 small { font-size: 12px; font-weight: 600; color: var(--v-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wa39 {
     flex: none; display: flex; flex-direction: column; align-items: flex-end;
-    font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.02em;
+    font-size: 15px; font-weight: 600; line-height: 19px; letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
+  .wa39 b { font-weight: 600; }
   .wa39 small { font-size: 11px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.01em; }
   .wk39-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; word-break: keep-all; }
   .wk39-empty { padding: 14px 0; font-size: 13px; color: var(--v-muted); }
@@ -905,7 +907,7 @@
   .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-56" />
 </head>
 <body>
 <div class="wrap v39">
@@ -1040,10 +1042,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-55"></script>
-<script src="./demo-session.js?v=44-55"></script>
+<script src="./rl-portfolio.js?v=44-56"></script>
+<script src="./demo-session.js?v=44-56"></script>
 <script src="./rl-ledger.js?v=44"></script>
-<script src="./rl-calview.js?v=44-55"></script>
+<script src="./rl-calview.js?v=44-56"></script>
 <script>
 (function () {
   "use strict";
@@ -1880,7 +1882,9 @@
     var p = L.parseYMD(it.date);
     if (p) { mm = p.m + 1; dd = p.d; }
     var dday = it.daysUntil === 0 ? "오늘" : "D-" + it.daysUntil;
-    var nm = L.nameOf(it.symbol, it.name);
+    /* v44-56: 리스트와 같은 종목명 규칙 — 미국·해외는 티커 단독, 국내(.KS/.KQ)는 짧은 종목명 */
+    var isKrSched = /\.(KS|KQ)$/i.test(String(it.symbol || ""));
+    var nm = isKrSched ? L.nameOf(it.symbol, it.name) : (L.codeOf(it.symbol) || L.nameOf(it.symbol, it.name));
     var cd = L.codeOf(it.symbol);
     var amtHtml = "";
     var sh = shares[it.symbol] || 0;
@@ -2346,8 +2350,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-55" defer></script>
-<script src="./nav-drawer.js?v=44-55" defer></script>
+<script src="./pwa-banner.js?v=44-56" defer></script>
+<script src="./nav-drawer.js?v=44-56" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

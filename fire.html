@@ -829,7 +829,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-55" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-56" />
 </head>
 <body>
 <div class="wrap">
@@ -1473,8 +1473,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-55"></script>
-<script src="./demo-session.js?v=44-55"></script>
+<script src="./rl-portfolio.js?v=44-56"></script>
+<script src="./demo-session.js?v=44-56"></script>
 <script>
 (function () {
   "use strict";
@@ -2941,7 +2941,7 @@
     var startAge = st.age;
     var endAge = MAX_AGE;
     var horizon = res.horizonMonths;
-    var pad = { l: w < 420 ? 42 : 50, r: 10, t: 14, b: 26 };
+    var pad = { l: w < 420 ? 42 : 50, r: 10, t: 30, b: 26 }; /* v44-56: 상단 여유 14 → 30 — 꼭짓점 라벨이 차트 위쪽에서 잘리지 않게 */
     var plotW = w - pad.l - pad.r;
     var plotH = h - pad.t - pad.b;
     var left = pad.l, right = pad.l + plotW, top = pad.t, bottom = pad.t + plotH;
@@ -3164,9 +3164,11 @@
       var rlX = clamp(rDotX - rlW / 2, left + 1, right - rlW - 1);
       var rCands = [rDotY - 7 - rlH, rDotY + 7];   /* 기본: 점 위 → 겹치면 아래 */
       var rlY = null;
+      /* v44-56: 차트 상단 경계(pad.t - 10)보다 위로 가는 라벨은 점 아래에 둔다 — 글자가 1px도 잘리지 않게 */
+      var rTopGuard = pad.t - 10;
       for (var rci = 0; rci < rCands.length; rci++) {
         var candY = rCands[rci];
-        if (candY < top + 1 || candY + rlH > bottom - 1) continue;
+        if (candY < rTopGuard || candY + rlH > bottom - 1) continue;
         var rHit = false;
         for (var rpi = 0; rpi < placedBoxes.length; rpi++) {
           var pbx = placedBoxes[rpi];
@@ -3174,7 +3176,11 @@
         }
         if (!rHit) { rlY = candY; break; }
       }
-      if (rlY === null) rlY = (rCands[0] >= top + 1 ? rCands[0] : Math.min(bottom - rlH - 1, rCands[1]));
+      if (rlY === null) {
+        /* 둘 다 겹치면 점 아래 → 없으면 점 위 — 어느 경우에도 경계(pad.t - 10) 밖으로 내보내지 않는다 */
+        var rFallback = (rCands[1] + rlH <= bottom - 1) ? rCands[1] : rCands[0];
+        rlY = Math.max(rTopGuard, Math.min(bottom - rlH - 1, rFallback));
+      }
       placedBoxes.push({ x: rlX, y: rlY, w: rlW, h: rlH });
       ctx.fillStyle = lineColors[sr];
       roundRect(ctx, rlX, rlY, rlW, rlH, 4);
@@ -3783,8 +3789,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-55" defer></script>
-<script src="./nav-drawer.js?v=44-55" defer></script>
+<script src="./pwa-banner.js?v=44-56" defer></script>
+<script src="./nav-drawer.js?v=44-56" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
