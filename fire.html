@@ -2637,7 +2637,7 @@
       ddaySub.textContent = "현재 조건(월 " + fmtMan(st.monthly) + " 저축 · 기대수익률 " + fmtPct(st.retPct, 1) + ")으로는 90세까지 필요 자산에 닿지 않아요.";
       fillDdayOptUnreach(ddayVal10, m10, d10);
       fillDdayOptUnreach(ddayVal30, m30, d30);
-      ddayNote.textContent = "월 +10·+30만 원은 지금 조건에서 월 저축만 늘려 같은 시뮬레이션으로 다시 계산한 값이에요.";
+      ddayNote.textContent = "1개월 = 30.4375일 (365.25 ÷ 12 · 4년 윤년 주기 평균)";
       return;
     }
 
@@ -2648,7 +2648,7 @@
     ddaySub.textContent = "";
     fillDdayOptSaved(ddayVal10, d0, m10, d10);
     fillDdayOptSaved(ddayVal30, d0, m30, d30);
-    ddayNote.textContent = "1개월 = 30.4375일 환산 · 월 +10·+30만 원은 월 저축만 늘려 같은 시뮬레이션으로 다시 계산했어요.";
+    ddayNote.textContent = "1개월 = 30.4375일 (365.25 ÷ 12 · 4년 윤년 주기 평균)";
   }
 
   function render() {
