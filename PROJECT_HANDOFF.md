@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-30 · **v44-65** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-66** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -13,7 +13,7 @@
 | 루트 미러 | `Royange/royange.github.io` (public, `CNAME`=ronyanglab.com) — `index.html`(= `home.html` 미러, 상대경로 `./`→`/dividend-tax-calc/...` 치환) · `404.html` · `sitemap.xml` · `robots.txt` · `.nojekyll` · `.well-known/assetlinks.json` |
 | Android 앱 | TWA **`com.ronyanglab.twa`** (`배당연구소 - 배당 관리의 모든 것`, 1.0.0, Google Play) — ronyanglab.com을 로드하므로 **웹만 고치면 앱 자동 반영**(.aab 재업로드 불필요) |
 
-- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-65">`로 공유.
+- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-66">`로 공유.
 - 외부 의존: Pretendard(jsDelivr) · GA4(`G-J96D86H5EG`) · AdSense(`ca-pub-8460879372485255`) · 환율 `api.frankfurter.dev` · 시세는 Cloudflare Worker **`ronyang-chart`**(`https://ronyang-chart.kimjy882.workers.dev` → Yahoo chart/search 중계; 소스 `worker/worker.js`, 실제 배포는 Cloudflare 대시보드 붙여넣기) · OCR은 `portfolio.html`만 Tesseract.js(jsDelivr).
 - 배포 확인: push 뒤 Pages 캐시로 최대 ~10분 옛 파일이 보일 수 있음. `gh api repos/Royange/dividend-tax-calc/pages --jq .status` → `built` + 라이브 URL 200 확인.
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-65'`** + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-66'`** + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -76,7 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
-- **v44-65** (2026-12-30) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- **v44-66** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 해결됨(v44-66): 4건 일괄 개편 — ① 계좌 배분 `[이렇게 배분해 보세요 →]` 풀폭 강조 버튼(연한 딥그린 틴트 `rgba(22,58,43,.08)`·딥그린 테두리·왼쪽 아이콘 배지·오른쪽 → · `RLBackStack` 시트 그대로) · ② 월별 배당 **확정 vs 예상** — `rl_dividend_log_v1`에 기록이 있는 달 = `✓ 확정`(금액·종목·합계를 기록값으로 고정, 포트폴리오 수정·삭제해도 불변 · 막대 상세·월 헤더 배지) / 기록 없는 달 = 현재 포트폴리오 예상 · `portfolio.html`에서 종목 삭제·수량 변경·종목 수정 시 한 번 묻는 원클릭 스냅샷(`[그대로 두기]` / `[지난달까지 확정 저장]` · 수정 전 포트폴리오 기준 1월~지난달 · 이미 적은 달은 덮어쓰지 않음 · 선택 필드 `snapshot: true`) · ③ `more.html` `앱처럼 홈 화면에 추가` — standalone/TWA(display-mode standalone·fullscreen · navigator.standalone · referrer android-app://)에서 자동 숨김 · ④ `index.html` 세금 계산기 — 상단 적용 조건 바 + `[⚙ 조건 수정]` 바텀시트(입력폼 이동 · 모든 input id·이벤트 유지 · `RLBackStack taxCondSheet`) + `[세금 요약 | 상세 · 구간표]` 2탭(탭1 히어로·KPI 3열·4색 게이지·문턱 게이지·부부 50:50 / 탭2 계산 과정·절벽 구간·금액별 표) · `compute()` 불변.
 - 해결됨(v44-65): 피날레 4건 — ① 월별 배당 `③ 1월 ~ 12월 예상 배당금` → 번호 제거(+배당 기록 제목) 및 세금·계좌 배분·목표 월배당·백테스트·비교·파이어 카드 제목의 남은 ①·②·③ 번호 정리 · ② 월별 배당 막대 최대 90px(캔버스 132px) 컴팩트 도미노 비율 → 390×844 한 화면에 연간 예상 배당·1~12월 막대·선택 달 상세 종목까지 · ③ 계좌 배분 `[이렇게 배분해 보세요 →]` 버튼 → v44-59/60 표준 바텀시트(핸들·제목·원형 ✕·RLBackStack `rebalSheet`)로 STEP 1·2 실행 가이드 분리 · ④ 서학개미 인기 ETF 41종 추가(QQQ·QQQM·SPLG·VTI · QLD·TQQQ·SSO·UPRO·SOXL·USD·TSLL·NVDL·SQQQ·TMF · VUG·VGT·SMH·XLK·SCHG·SPMO·IBIT · GLD·GLDM·IAU·SLV·DBC·PDBC·DBA·USO·UNG·CPER · KMLM·BTAL·DBMF·NTSX·NTSI·NTSE·RSSB·RSST · BOXX·BRK-B) → 총 317종 · 랭킹·자산·백테스트·비교 자동완성 카탈로그에 데이터셋 병합.
 - 해결됨(v44-64): UI 7건 일괄 개편 — ① `home.html`(+루트 미러) 빠른 메뉴 5개 이중 테두리 제거(민트 둥근 아이콘 44px·15px 라운드 + 라벨만) · ② `index.html` 4색 게이지 12px·999px 라운드 + 뚜렷한 4색(실수령 `#163A2B`/`#2E8B67` · 원천징수 `#64748B`/`#94A3B8` · 추가 세금 `#D97706`/`#F59E0B` · 추가 건보료 `#E03131`/`#F87171`) + 범례 `%` 비율 · ③ 부부 50:50 절약 카드 — 26px·700 · 에메랄드(`#0F6B4E`/`#34D399`) · 민트 틴트(`#EDF5F1`/`#14261E`) + 민트 테두리(`#CFE3DA`/`#234235`) · ④ `calendar.html` 도미노 막대 차트 — 툴팁 제거 · 막대 위 금액 라벨 상시(자동 축소) · 이번 달(서울) 딥그린(`#163A2B`/`#34D399`) vs 세이지(`#CBE0D6`/`#2C4037`) · 막대 탭 즉시 이동 · ⑤ 선택 달 상세 1장(티커·날짜·금액) + `[1~12월 전체 보기 ▾]` 접힘 아코디언 · ⑥ `allocate.html` 절세 문구 `(일반계좌 몰빵 7,309만 − 추천 배분 4,973만)` + `세금·공제 절약 1,797만 원(공제 792만 포함) + 건보료 절약 539만 원` · ⑦ `allocate.html` 파이어 스타일 2탭 `[배분안 | 절세 상세]`(상단 절세계좌 칩 + 10년 누적 절세액 히어로 1장 · 배분안: 추천 계좌 배분·IRP 팁·STEP 1·2 리밸런싱·계좌별 배치표 · 절세 상세: 3박스 상세 카드·절세액 계산 내역·링크·계산 과정).
 - 해결됨(v44-63):- 해결됨(v44-63): 전 화면 `ⓘ` 아이콘 **16px** 통일 — `rl-info.js` `.rl-info-btn`(18px 버튼 · 16px 선 SVG · 터치 `::after inset -10px`, 세금·월별 배당·계좌 배분·목표 월배당·백테스트·비교) · `fire.html` `.f59-info` 6개 + `직접 계산하기` 안 `ⓘ 설명 보기` 아이콘 · `portfolio.html` `기준 YYYY-MM-DD 종가 ⓘ` · `home.html` `공시 기준 안내 ⓘ` 모두 같은 16px 선 SVG.

@@ -342,7 +342,8 @@ body.pfp-all-mode #addAssetBtn, body.pfp-all-mode #addRowBtn, body.pfp-all-mode 
 .c39s-footrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
 .c39s-direct { flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--accent-ink, #163A2B); background: transparent; color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -.02em; cursor: pointer; white-space: nowrap; }
 .c39s-direct.is-on { background: var(--accent-ink, #163A2B); color: #fff; }
-body.rl-calc-auto:not(.rl-direct) #v39InputFold { display: none !important; }
+/* v44-66: 입력폼은 [⚙ 조건 수정] 바텀시트 안으로 이동 — 자동 연동 모드에서도 시트에서 항상 보이게 */
+body.rl-calc-auto:not(.rl-direct) #taxCondSheet #v39InputFold { display: block !important; }
 body.rl-calc-auto.rl-direct details.c39s-fold > summary { display: none !important; }
 body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4836); }
 
@@ -468,3 +469,15 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 .rlp-more > summary::after { content: "▾"; font-size: 11px; }
 .rlp-more[open] > summary::after { content: "▴"; }
 .rlp-more > .card { margin-top: 10px; }
+
+/* ── v44-66: 계좌 배분 [이렇게 배분해 보세요 →] 강조 버튼 다크 틴트 ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .guide-open-btn { border-color: rgba(94, 189, 151, 0.34); background: rgba(94, 189, 151, 0.13); box-shadow: none; }
+  :root:not([data-theme="light"]) .guide-open-btn:active { background: rgba(94, 189, 151, 0.2); }
+  :root:not([data-theme="light"]) .gob-badge, :root:not([data-theme="light"]) .gob-arrow { background: #5EBD97; color: #10201C; }
+  :root:not([data-theme="light"]) .gob-title, :root:not([data-theme="light"]) .gob-sub { color: #8FE0C6; }
+}
+:root[data-theme="dark"] .guide-open-btn { border-color: rgba(94, 189, 151, 0.34); background: rgba(94, 189, 151, 0.13); box-shadow: none; }
+:root[data-theme="dark"] .guide-open-btn:active { background: rgba(94, 189, 151, 0.2); }
+:root[data-theme="dark"] .gob-badge, :root[data-theme="dark"] .gob-arrow { background: #5EBD97; color: #10201C; }
+:root[data-theme="dark"] .gob-title, :root[data-theme="dark"] .gob-sub { color: #8FE0C6; }

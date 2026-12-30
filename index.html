@@ -698,6 +698,85 @@
   body.rl-calc-auto details.c39s-fold > .card { box-shadow: none; border: 0; border-radius: 0; padding-top: 4px; margin: 0; }
   body.rl-calc-auto details.c39s-fold[open] > summary { border-bottom: 1px solid var(--line); }
 
+
+  /* ================= v44-66: 네이티브 앱 개편 — 상단 조건 바 + 2탭 + 조건 수정 바텀시트 ================= */
+  .tax-cond-bar {
+    display: flex; align-items: center; gap: 8px;
+    margin: 0 0 12px; padding: 9px 10px 9px 13px;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+  }
+  .tax-cond-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .tax-cond-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
+  .tax-cond-label { font-size: 11px; font-weight: 600; color: var(--accent-ink); letter-spacing: -.01em; }
+  .tax-cond-badge { padding: 1px 7px; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 10.5px; font-weight: 600; line-height: 1.5; white-space: nowrap; }
+  .tax-cond-text { display: block; max-width: 100%; font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tax-cond-res { display: block; max-width: 100%; font-size: 11.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+  body.rl-calc-auto .tax-cond-res { display: none; }
+  .tax-cond-edit {
+    flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1.5px solid var(--accent, #1C4836); border-radius: 999px;
+    background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 600;
+    white-space: nowrap; cursor: pointer;
+  }
+  .tax-cond-edit:active { transform: scale(.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
+
+  .tax-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .tax-tab { flex: 1 1 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .tax-tab.on { background: var(--accent-ink); color: var(--on-accent); }
+  .tax-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .tax-panel[hidden] { display: none !important; }
+
+  /* 탭1 — 히어로 카드: 390px에서도 한 화면에 쏙 (KPI 3열 한 줄) */
+  .tax-sum-card { padding: 14px 14px 14px; }
+  .tax-sum-card .card-title { margin-bottom: 8px; }
+  .tax-sum-card .hero { padding: 12px 13px; gap: 2px; margin-bottom: 10px; }
+  .tax-sum-card .hero-num { font-size: 26px; }
+  .tax-sum-card .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+  .tax-sum-card .kpi { padding: 9px 8px; border-radius: 11px; min-width: 0; }
+  .tax-sum-card .kpi-k { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tax-sum-card .kpi-v { font-size: 14px; white-space: nowrap; letter-spacing: -.02em; }
+  .tax-sum-card .kpi-m { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tax-sum-card .gauge-list { margin-top: 10px; gap: 8px; }
+  .tax-sum-card .share-row { flex-direction: row; gap: 6px; }
+  .tax-sum-card .share-btn { font-size: 12.5px; padding: 8px 8px; min-height: 42px; }
+
+  /* v44-66: 모바일 첫 화면 압축 (파이어 v44-59 와 같은 결) — 상단 제목 부제·배지 숨김 */
+  @media (max-width: 480px) {
+    .wrap { padding-top: 12px; }
+    .head { margin-bottom: 8px; gap: 5px; }
+    .head .sub { display: none; }
+    .head .badge-row { display: none; }
+    .tax-cond-bar { margin-bottom: 10px; }
+    .tax-tabs { margin-bottom: 10px; }
+  }
+
+  /* 탭2 — 상세 · 구간표 */
+  .tax-detail-card { padding: 2px 16px 6px; }
+  .tax-detail-card #breakdownDetails { margin: 0 !important; padding: 0 !important; border-top: 0 !important; }
+  .tax-detail-card #breakdownDetails > summary { padding: 12px 0 6px; font-size: 13.5px; font-weight: 600; letter-spacing: -.02em; }
+
+  /* ⚙ 조건 수정 바텀시트 (파이어 .scn-sheet 와 같은 결) */
+  .tc-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,17,14,0.52); }
+  .tc-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; margin: 0 auto;
+    width: 100%; max-width: 720px; max-height: 92vh; max-height: 92dvh;
+    display: flex; flex-direction: column;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-bottom: 0; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -14px 40px rgba(0,0,0,0.24);
+  }
+  @media (min-width: 768px) { .tc-sheet { max-width: 640px; } }
+  .tc-scrim[hidden], .tc-sheet[hidden] { display: none; }
+  html.tc-open, html.tc-open body { overflow: hidden; }
+  .tc-grip { display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 8px auto 2px; }
+  .tc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 16px 8px; }
+  .tc-head h2 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+  .tc-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .tc-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; padding: 4px 16px 10px; }
+  .tc-body .card { border: 0; border-radius: 0; background: transparent; padding: 0; margin: 0 0 4px; }
+  .tc-body .card-title { margin-bottom: 14px; }
+  .tc-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--card); }
+  .tc-done { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .tc-done:active { transform: scale(.98); }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -748,7 +827,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-66" />
 </head>
 <body>
 <div class="wrap">
@@ -836,9 +915,194 @@
     </div>
   </section>
 
-  <div class="grid-2">
-    <details class="c39s-fold" id="v39InputFold" open>
-      <summary id="v39InputFoldSum"><span>연봉 · 배당 · 공제 입력값</span><span class="c39s-foldhint" id="c39sFoldHint">펼치기</span></summary>
+  <!-- v44-66: 상단 조건 바 — 적용 조건 요약 + [⚙ 조건 수정] (입력폼은 바텀시트로) -->
+  <section class="tax-cond-bar" id="taxCondBar" aria-label="적용 조건 요약">
+    <div class="tax-cond-body">
+      <span class="tax-cond-head"><span class="tax-cond-label">적용 조건</span><span class="tax-cond-badge" id="taxCondBadge">직장가입자</span></span>
+      <span class="tax-cond-text" id="taxCondText">연봉 5,000만 · 배당 3,000만 · 공제 150만</span>
+      <span class="tax-cond-res" id="taxCondRes">월 실수령 — · 추가 세금 — · 추가 건보료 —</span>
+    </div>
+    <button type="button" class="tax-cond-edit" id="taxCondEditBtn" aria-haspopup="dialog" aria-controls="taxCondSheet">⚙ 조건 수정</button>
+  </section>
+
+  <!-- v44-66: 2탭 [세금 요약 | 상세 · 구간표] -->
+  <div class="tax-tabs" id="taxTabs" role="tablist" aria-label="세금 결과 보기 전환">
+    <button type="button" class="tax-tab on" id="tabTaxSummary" role="tab" aria-selected="true" aria-controls="panelTaxSummary">세금 요약</button>
+    <button type="button" class="tax-tab" id="tabTaxDetail" role="tab" aria-selected="false" aria-controls="panelTaxDetail">상세 · 구간표</button>
+  </div>
+
+  <div class="tax-panel" id="panelTaxSummary" role="tabpanel" aria-labelledby="tabTaxSummary">
+    <section class="card tax-sum-card" id="taxSummaryCard" aria-label="계산 결과">
+      <h2 class="card-title">
+        <span>한눈에 보는 결과</span>
+        <span class="sub" id="effRateLabel">실효 부담률 18.1%</span>
+      </h2>
+
+      <div class="hero" id="resultHero">
+        <div class="hero-label">배당 월 실수령액 (세후·건보 후)</div>
+        <div class="hero-num" id="netMonthly">2,047,210원</div>
+        <div class="hero-sub" id="netYearly">연 실수령 24,566,523원</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-k" id="whtKpiLabel">원천징수 (15.4%)</div>
+          <div class="kpi-v" id="whtYearly">4,620,000원</div>
+          <div class="kpi-m" id="whtMonthly">월 385,000원</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-k">추가 종합소득세</div>
+          <div class="kpi-v good" id="addTaxYearly">없음</div>
+          <div class="kpi-m" id="addTaxMonthly">비교과세 추가 납부 0원</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-k">추가 건보료 (연)</div>
+          <div class="kpi-v bad" id="nhisYearly">813,477원</div>
+          <div class="kpi-m" id="nhisMonthly">월 67,790원</div>
+        </div>
+      </div>
+
+      <div class="bar-wrap">
+        <div class="bar-track" aria-hidden="true">
+          <div class="seg-net" id="segNet" style="width:81.9%"></div>
+          <div class="seg-wht" id="segWht" style="width:15.4%"></div>
+          <div class="seg-add" id="segAdd" style="width:0%"></div>
+          <div class="seg-nhis" id="segNhis" style="width:2.7%"></div>
+        </div>
+        <div class="legend" id="resultLegend">
+          <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
+          <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
+          <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
+          <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
+        </div>
+      </div>
+
+      <div class="gauge-list" aria-label="종합과세·건보료 문턱 게이지">
+        <div class="gauge" id="gaugeFin">
+          <div class="gauge-top">
+            <span class="gauge-title"><span id="gaugeFinTitle">금융소득 2,000만 원 문턱</span> <small id="gaugeFinSub">종합과세 기준</small></span>
+            <span class="gauge-pct" id="gaugeFinPct">0.0%</span>
+          </div>
+          <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeFinFill"></div></div>
+          <div class="gauge-foot" id="gaugeFinFoot">—</div>
+        </div>
+        <div class="gauge" id="gaugeLocal" hidden>
+          <div class="gauge-top">
+            <span class="gauge-title">지역가입자 1,000만 원 문턱 <small>건보료 부과 기준</small></span>
+            <span class="gauge-pct" id="gaugeLocalPct">0.0%</span>
+          </div>
+          <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeLocalFill"></div></div>
+          <div class="gauge-foot" id="gaugeLocalFoot">—</div>
+        </div>
+      </div>
+
+      <div class="ab-teaser" id="abTeaser">
+        <div class="ab-head">
+          <span class="ct-l"><span class="ab-title">부부 50:50 분산 vs 한 사람 몰빵</span><button type="button" class="rl-info-btn" data-rlinfo="idxAb" aria-label="부부 50:50 분산 가정 안내">ⓘ</button></span>
+        </div>
+        <p class="ab-result" id="abResult">—</p>
+        <p class="ab-sub" id="abSub"></p>
+        <p class="ab-tip" id="abTip" hidden></p>
+      </div>
+
+      <div class="share-row">
+        <button type="button" class="share-btn" id="shareCardBtn">📸 결과 이미지 저장·공유</button>
+        <button type="button" class="share-btn payslip-btn" id="payslipBtn">🧾 배당 월급명세서 저장</button>
+      </div>
+
+  </div>
+
+  <div class="tax-panel" id="panelTaxDetail" role="tabpanel" aria-labelledby="tabTaxDetail" hidden>
+    <section class="card tax-detail-card" id="taxDetailCard" aria-label="상세 · 구간표">
+    <details id="breakdownDetails" open>
+      <summary>계산 과정 자세히 보기</summary>
+        <!-- v44-53: 막대그래프 아래 4단락 세법 설명은 계산 과정 안으로 접어 첫 화면을 초깔끔하게 -->
+        <p class="hint" id="alertMsg" style="margin-top:8px;"></p>
+        <p class="hint" id="taxBasisLine" style="margin-top:6px; line-height:1.6;"></p>
+        <div class="detail-body" id="breakdownBody" style="margin-top:8px; font-size:12.5px; line-height:1.6;"></div>
+    </details>
+    </section>
+  <section class="card cliff-card" id="cliffCard" aria-label="건보료 절벽 손익분기점">
+    <h2 class="card-title">
+      <span class="ct-l"><span>🚨 건보료 절벽 손익분기점</span><button type="button" class="rl-info-btn" data-rlinfo="idxCliff" aria-label="건보료 절벽 기준 안내">ⓘ</button></span>
+      <span class="cliff-badge" id="cliffTypeBadge">직장가입자</span>
+    </h2>
+    <p class="cliff-headline" id="cliffHeadline">—</p>
+    <p class="cliff-sub" id="cliffSub">—</p>
+
+    <!-- v41: 건보료 절벽이 직접 적용되는 유형(지역가입자·피부양자)만 기본 펼침 · 직장가입자는 기본 접힘 -->
+    <details class="cliff-details" id="cliffDetails">
+    <summary class="cliff-details-sum" id="cliffDetailsSum">절벽 그래프 · 비교표 보기 <span class="cliff-details-hint" id="cliffDetailsHint">펼치면 지역·피부양자 절벽을 직접 확인할 수 있어요</span></summary>
+    <div class="cliff-tabs" id="cliffTabs" role="tablist" aria-label="건보료 절벽 구간 선택">
+      <button type="button" class="cliff-tab" role="tab" id="cliffTabRegional" data-cliff="regional" aria-selected="true" aria-controls="cliffGraphBox">지역 1,000만 절벽</button>
+      <button type="button" class="cliff-tab" role="tab" id="cliffTabDependent" data-cliff="dependent" aria-selected="false" aria-controls="cliffGraphBox">피부양자 2,000만 절벽</button>
+    </div>
+
+    <div class="cliff-graph" id="cliffGraphBox" role="tabpanel">
+      <div id="cliffGraphSvg"></div>
+      <div class="cliff-legend">
+        <span><i style="background:var(--bad);opacity:.35"></i>손해 구간 (절벽 ~ 손익분기)</span>
+        <span><i style="background:var(--good);border-radius:50%"></i>손익분기점</span>
+      </div>
+    </div>
+    <p class="cliff-graph-cap" id="cliffGraphCap"></p>
+
+    <div class="cliff-table-wrap">
+      <table class="cliff-table" aria-label="지역가입자 1,000만 원·피부양자 2,000만 원 절벽 비교">
+        <thead>
+          <tr>
+            <th>세후·건보 후</th>
+            <th id="cliffThRegional">지역 1,000만<small>연봉 0 · 지역가입자</small></th>
+            <th id="cliffThDependent">피부양자 2,000만<small>연봉 0 · 피부양자</small></th>
+          </tr>
+        </thead>
+        <tbody id="cliffTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="cliff-share">
+      <div class="cliff-share-top">
+        <span class="cliff-share-k">📋 공유용 한 줄</span>
+        <button type="button" class="cliff-copy" id="cliffCopyBtn">복사</button>
+      </div>
+      <p id="cliffShareText">—</p>
+    </div>
+    </details>
+  </section>
+
+  <!-- v44-52: ③ 배당 금액별 한눈에 보기 — 기본 접힘 1줄(details) · 펼치면 기존 1,000만~1억 표 -->
+  <details class="card tier-fold" id="tierCard">
+    <summary class="tier-fold-sum">배당 금액별 한눈에 보기</summary>
+    <div class="tbl-wrap tier-wrap">
+      <table class="tier-table" aria-label="배당 금액별 추가 세금·건보료·월 실수령">
+        <thead>
+          <tr>
+            <th>연 배당</th>
+            <th>추가 세금</th>
+            <th>추가 건보료</th>
+            <th>월 실수령</th>
+          </tr>
+        </thead>
+        <tbody id="tierBody"></tbody>
+      </table>
+    </div>
+    <p class="tier-note" id="tierNote">※ 이자·국내ETF 등(15.4% 원천징수) 기준 · 총 부담률은 위 결과 카드의 ‘실효 부담률’을 참고하세요.</p>
+  </details>
+  </div>
+
+
+</div>
+
+<!-- v44-66: ⚙ 조건 수정 바텀시트 — 기존 입력폼을 통째로 이동 (모든 input id·이벤트·저장값 그대로) -->
+<div class="tc-scrim" id="taxCondScrim" hidden></div>
+<section class="tc-sheet" id="taxCondSheet" role="dialog" aria-modal="true" aria-labelledby="taxCondSheetTitle" hidden>
+  <span class="tc-grip" aria-hidden="true"></span>
+  <div class="tc-head">
+    <h2 id="taxCondSheetTitle">조건 수정</h2>
+    <button type="button" class="tc-x" id="taxCondClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="tc-body" id="taxCondBody">
+    <div class="c39s-fold" id="v39InputFold">
       <section class="card" aria-label="입력">
       <h2 class="card-title">
         <span class="ct-l"><span>내 조건 입력</span><button type="button" class="rl-info-btn" data-rlinfo="idxInput" aria-label="입력값 안내">ⓘ</button></span>
@@ -944,164 +1208,12 @@
         </div>
       </div>
     </section>
-    </details>
-
-    <section class="card" aria-label="계산 결과">
-      <h2 class="card-title">
-        <span>한눈에 보는 결과</span>
-        <span class="sub" id="effRateLabel">실효 부담률 18.1%</span>
-      </h2>
-
-      <div class="hero" id="resultHero">
-        <div class="hero-label">배당 월 실수령액 (세후·건보 후)</div>
-        <div class="hero-num" id="netMonthly">2,047,210원</div>
-        <div class="hero-sub" id="netYearly">연 실수령 24,566,523원</div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-k" id="whtKpiLabel">원천징수 (15.4%)</div>
-          <div class="kpi-v" id="whtYearly">4,620,000원</div>
-          <div class="kpi-m" id="whtMonthly">월 385,000원</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">추가 종합소득세</div>
-          <div class="kpi-v good" id="addTaxYearly">없음</div>
-          <div class="kpi-m" id="addTaxMonthly">비교과세 추가 납부 0원</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">추가 건보료 (연)</div>
-          <div class="kpi-v bad" id="nhisYearly">813,477원</div>
-          <div class="kpi-m" id="nhisMonthly">월 67,790원</div>
-        </div>
-      </div>
-
-      <div class="bar-wrap">
-        <div class="bar-track" aria-hidden="true">
-          <div class="seg-net" id="segNet" style="width:81.9%"></div>
-          <div class="seg-wht" id="segWht" style="width:15.4%"></div>
-          <div class="seg-add" id="segAdd" style="width:0%"></div>
-          <div class="seg-nhis" id="segNhis" style="width:2.7%"></div>
-        </div>
-        <div class="legend" id="resultLegend">
-          <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
-          <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
-          <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
-          <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
-        </div>
-      </div>
-
-      <div class="gauge-list" aria-label="종합과세·건보료 문턱 게이지">
-        <div class="gauge" id="gaugeFin">
-          <div class="gauge-top">
-            <span class="gauge-title"><span id="gaugeFinTitle">금융소득 2,000만 원 문턱</span> <small id="gaugeFinSub">종합과세 기준</small></span>
-            <span class="gauge-pct" id="gaugeFinPct">0.0%</span>
-          </div>
-          <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeFinFill"></div></div>
-          <div class="gauge-foot" id="gaugeFinFoot">—</div>
-        </div>
-        <div class="gauge" id="gaugeLocal" hidden>
-          <div class="gauge-top">
-            <span class="gauge-title">지역가입자 1,000만 원 문턱 <small>건보료 부과 기준</small></span>
-            <span class="gauge-pct" id="gaugeLocalPct">0.0%</span>
-          </div>
-          <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeLocalFill"></div></div>
-          <div class="gauge-foot" id="gaugeLocalFoot">—</div>
-        </div>
-      </div>
-
-      <div class="ab-teaser" id="abTeaser">
-        <div class="ab-head">
-          <span class="ct-l"><span class="ab-title">부부 50:50 분산 vs 한 사람 몰빵</span><button type="button" class="rl-info-btn" data-rlinfo="idxAb" aria-label="부부 50:50 분산 가정 안내">ⓘ</button></span>
-        </div>
-        <p class="ab-result" id="abResult">—</p>
-        <p class="ab-sub" id="abSub"></p>
-        <p class="ab-tip" id="abTip" hidden></p>
-      </div>
-
-      <div class="share-row">
-        <button type="button" class="share-btn" id="shareCardBtn">📸 결과 이미지 저장·공유</button>
-        <button type="button" class="share-btn payslip-btn" id="payslipBtn">🧾 배당 월급명세서 저장</button>
-      </div>
-
-      <details id="breakdownDetails" style="margin-top:12px; border-top:1px solid var(--line, #E1E7E4); padding-top:10px;">
-        <summary style="cursor:pointer; font-size:13px; font-weight:700;">계산 과정 자세히 보기 ▾</summary>
-        <!-- v44-53: 막대그래프 아래 4단락 세법 설명은 계산 과정 안으로 접어 첫 화면을 초깔끔하게 -->
-        <p class="hint" id="alertMsg" style="margin-top:8px;"></p>
-        <p class="hint" id="taxBasisLine" style="margin-top:6px; line-height:1.6;"></p>
-        <div class="detail-body" id="breakdownBody" style="margin-top:8px; font-size:12.5px; line-height:1.6;"></div>
-      </details>
-    </section>
+    </div>
   </div>
-
-  <section class="card cliff-card" id="cliffCard" aria-label="건보료 절벽 손익분기점">
-    <h2 class="card-title">
-      <span class="ct-l"><span>🚨 건보료 절벽 손익분기점</span><button type="button" class="rl-info-btn" data-rlinfo="idxCliff" aria-label="건보료 절벽 기준 안내">ⓘ</button></span>
-      <span class="cliff-badge" id="cliffTypeBadge">직장가입자</span>
-    </h2>
-    <p class="cliff-headline" id="cliffHeadline">—</p>
-    <p class="cliff-sub" id="cliffSub">—</p>
-
-    <!-- v41: 건보료 절벽이 직접 적용되는 유형(지역가입자·피부양자)만 기본 펼침 · 직장가입자는 기본 접힘 -->
-    <details class="cliff-details" id="cliffDetails">
-    <summary class="cliff-details-sum" id="cliffDetailsSum">절벽 그래프 · 비교표 보기 <span class="cliff-details-hint" id="cliffDetailsHint">펼치면 지역·피부양자 절벽을 직접 확인할 수 있어요</span></summary>
-    <div class="cliff-tabs" id="cliffTabs" role="tablist" aria-label="건보료 절벽 구간 선택">
-      <button type="button" class="cliff-tab" role="tab" id="cliffTabRegional" data-cliff="regional" aria-selected="true" aria-controls="cliffGraphBox">지역 1,000만 절벽</button>
-      <button type="button" class="cliff-tab" role="tab" id="cliffTabDependent" data-cliff="dependent" aria-selected="false" aria-controls="cliffGraphBox">피부양자 2,000만 절벽</button>
-    </div>
-
-    <div class="cliff-graph" id="cliffGraphBox" role="tabpanel">
-      <div id="cliffGraphSvg"></div>
-      <div class="cliff-legend">
-        <span><i style="background:var(--bad);opacity:.35"></i>손해 구간 (절벽 ~ 손익분기)</span>
-        <span><i style="background:var(--good);border-radius:50%"></i>손익분기점</span>
-      </div>
-    </div>
-    <p class="cliff-graph-cap" id="cliffGraphCap"></p>
-
-    <div class="cliff-table-wrap">
-      <table class="cliff-table" aria-label="지역가입자 1,000만 원·피부양자 2,000만 원 절벽 비교">
-        <thead>
-          <tr>
-            <th>세후·건보 후</th>
-            <th id="cliffThRegional">지역 1,000만<small>연봉 0 · 지역가입자</small></th>
-            <th id="cliffThDependent">피부양자 2,000만<small>연봉 0 · 피부양자</small></th>
-          </tr>
-        </thead>
-        <tbody id="cliffTableBody"></tbody>
-      </table>
-    </div>
-
-    <div class="cliff-share">
-      <div class="cliff-share-top">
-        <span class="cliff-share-k">📋 공유용 한 줄</span>
-        <button type="button" class="cliff-copy" id="cliffCopyBtn">복사</button>
-      </div>
-      <p id="cliffShareText">—</p>
-    </div>
-    </details>
-  </section>
-
-  <!-- v44-52: ③ 배당 금액별 한눈에 보기 — 기본 접힘 1줄(details) · 펼치면 기존 1,000만~1억 표 -->
-  <details class="card tier-fold" id="tierCard">
-    <summary class="tier-fold-sum">배당 금액별 한눈에 보기</summary>
-    <div class="tbl-wrap tier-wrap">
-      <table class="tier-table" aria-label="배당 금액별 추가 세금·건보료·월 실수령">
-        <thead>
-          <tr>
-            <th>연 배당</th>
-            <th>추가 세금</th>
-            <th>추가 건보료</th>
-            <th>월 실수령</th>
-          </tr>
-        </thead>
-        <tbody id="tierBody"></tbody>
-      </table>
-    </div>
-    <p class="tier-note" id="tierNote">※ 이자·국내ETF 등(15.4% 원천징수) 기준 · 총 부담률은 위 결과 카드의 ‘실효 부담률’을 참고하세요.</p>
-  </details>
-
-</div>
+  <div class="tc-foot">
+    <button type="button" class="tc-done" id="taxCondDone">이 조건으로 계산하기</button>
+  </div>
+</section>
 
 <div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
   <div class="share-modal-backdrop" id="shareModalBackdrop"></div>
@@ -1138,8 +1250,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-65"></script>
-<script src="./demo-session.js?v=44-65"></script>
+<script src="./rl-portfolio.js?v=44-66"></script>
+<script src="./demo-session.js?v=44-66"></script>
 <script>
 (function () {
   "use strict";
@@ -3183,6 +3295,8 @@
     updateGauges(r);
     updateAbTeaser(r, salary, div, ded);
     updateCliffCard(r, salary, div, ded);
+    /* v44-66: 상단 조건 바(적용 조건 요약 + 월 실수령) 동기화 */
+    if (typeof window.__taxTopSync === "function") { try { window.__taxTopSync(r); } catch (_) {} }
   }
 
   salaryInput.addEventListener("input", function () {
@@ -3532,15 +3646,103 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-65" defer></script>
-<script src="./rl-info.js?v=44-65" defer></script>
-<script src="./nav-drawer.js?v=44-65" defer></script>
+<script src="./pwa-banner.js?v=44-66" defer></script>
+<script src="./rl-info.js?v=44-66" defer></script>
+<script src="./nav-drawer.js?v=44-66" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
       navigator.serviceWorker.register('./sw.js').catch(function () {});
     });
   }
+</script>
+
+<script>
+/* v44-66: 세금 계산기 네이티브 개편 — 상단 조건 바 동기화 · 2탭[세금 요약 | 상세 · 구간표] · [⚙ 조건 수정] 바텀시트(RLBackStack) */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function txt(el) { return el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+
+  /* ---------- 상단 조건 바 ---------- */
+  function shortLabel(s) { return String(s || "").replace(/\s*원$/, ""); }
+  function syncTopBar() {
+    var badge = $("taxCondBadge");
+    if (badge) badge.textContent = txt($("typePill")) || "직장가입자";
+    var ct = $("taxCondText");
+    if (ct) {
+      ct.textContent = "연봉 " + (shortLabel(txt($("salaryLabel"))) || "—") + " · 배당 " + (shortLabel(txt($("divLabel"))) || "—") + " · 공제 " + (shortLabel(txt($("dedLabel"))) || "—");
+    }
+    var res = $("taxCondRes");
+    if (res) {
+      res.textContent = "추가 세금 " + (txt($("addTaxYearly")) || "—") + " · 추가 건보료 " + (txt($("nhisYearly")) || "—");
+    }
+  }
+  window.__taxTopSync = function () { syncTopBar(); };
+
+  /* ---------- 2탭 [세금 요약 | 상세 · 구간표] ---------- */
+  var TAB_S = $("tabTaxSummary"), TAB_D = $("tabTaxDetail"), PANEL_S = $("panelTaxSummary"), PANEL_D = $("panelTaxDetail");
+  function setTab(which) {
+    var detail = (which === "detail");
+    if (PANEL_S) PANEL_S.hidden = detail;
+    if (PANEL_D) PANEL_D.hidden = !detail;
+    if (TAB_S) { TAB_S.classList.toggle("on", !detail); TAB_S.setAttribute("aria-selected", detail ? "false" : "true"); }
+    if (TAB_D) { TAB_D.classList.toggle("on", detail); TAB_D.setAttribute("aria-selected", detail ? "true" : "false"); }
+    try { window.dispatchEvent(new Event("resize")); } catch (e) {}
+  }
+  if (TAB_S) TAB_S.addEventListener("click", function () { setTab("summary"); });
+  if (TAB_D) TAB_D.addEventListener("click", function () { setTab("detail"); });
+
+  /* ---------- [⚙ 조건 수정] 바텀시트 ---------- */
+  var sheetOpen = false;
+  function openSheet() {
+    if (sheetOpen) return;
+    var sc = $("taxCondScrim"), sh = $("taxCondSheet");
+    if (sc) sc.hidden = false;
+    if (sh) sh.hidden = false;
+    document.documentElement.classList.add("tc-open");
+    var body = $("taxCondBody"); if (body) body.scrollTop = 0;
+    sheetOpen = true;
+    if (window.RLBackStack) window.RLBackStack.push("taxCondSheet", onBack);
+  }
+  function hideSheetUI() {
+    try { var ae = document.activeElement; if (ae && ae !== document.body && ae.blur) ae.blur(); } catch (e) {}
+    var sc = $("taxCondScrim"), sh = $("taxCondSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    document.documentElement.classList.remove("tc-open");
+    sheetOpen = false;
+    if (window.RLBackStack) window.RLBackStack.close("taxCondSheet");
+  }
+  function onBack() { hideSheetUI(); }
+  function closeSheet() { if (sheetOpen) hideSheetUI(); }
+
+  var editBtn = $("taxCondEditBtn");
+  if (editBtn) editBtn.addEventListener("click", openSheet);
+  var xBtn = $("taxCondClose"); if (xBtn) xBtn.addEventListener("click", closeSheet);
+  var doneBtn = $("taxCondDone"); if (doneBtn) doneBtn.addEventListener("click", closeSheet);
+  var scrim = $("taxCondScrim"); if (scrim) scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) {
+    if (sheetOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeSheet(); }
+  });
+
+  /* #detail 해시로 들어오면 상세 탭으로 */
+  try {
+    if (location.hash === "#detail" || location.hash === "#breakdownDetails" || location.hash === "#cliffCard" || location.hash === "#tierCard") setTab("detail");
+  } catch (e) {}
+
+  syncTopBar();
+  setTimeout(syncTopBar, 300);
+  setTimeout(syncTopBar, 1200);
+
+  window.__taxUI = {
+    setTab: setTab,
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    isSheetOpen: function () { return sheetOpen; },
+    syncTopBar: syncTopBar
+  };
+})();
 </script>
 </body>
 </html>

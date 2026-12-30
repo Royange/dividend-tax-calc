@@ -462,20 +462,28 @@
   .subst-map .sm-name { color: var(--muted); font-size: 11px; }
   .subst-fine { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
 
-  /* v44-65: 이렇게 배분해 보세요 → 버튼 (누르면 STEP 1·2 바텀시트) */
-  .alloc-guide-entry { padding: 0; overflow: hidden; }
+  /* v44-65: 이렇게 배분해 보세요 → 버튼 (누르면 STEP 1·2 바텀시트)
+     v44-66: 눈에 잘 안 띈다는 피드백 — 풀폭 강조 버튼(연한 딥그린 틴트 + 딥그린 테두리 + 왼쪽 아이콘 배지 + 우측 →) */
+  .alloc-guide-entry { padding: 0; border: 0; background: transparent; box-shadow: none; overflow: visible; }
   .guide-open-btn {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    width: 100%; padding: 15px 16px; border: 0; background: transparent; color: var(--ink);
+    width: 100%; padding: 15px 14px 15px 14px; border-radius: 16px;
+    border: 1px solid rgba(22, 58, 43, 0.24); background: rgba(22, 58, 43, 0.08); color: var(--accent-ink);
     font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+    box-shadow: 0 2px 10px rgba(22, 58, 43, .06);
   }
-  .guide-open-btn:active { transform: scale(.99); opacity: .85; }
-  .gob-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .gob-title { font-size: 15px; font-weight: 600; letter-spacing: -.02em; color: var(--accent-ink); }
-  .gob-sub { font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
+  .guide-open-btn:active { transform: scale(.99); background: rgba(22, 58, 43, 0.13); }
+  .gob-badge {
+    flex: 0 0 auto; display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 12px; background: var(--accent-ink); color: var(--on-accent);
+  }
+  .gob-badge svg { display: block; width: 20px; height: 20px; }
+  .gob-text { flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .gob-title { font-size: 15.5px; font-weight: 600; letter-spacing: -.02em; color: var(--accent-ink); }
+  .gob-sub { font-size: 11.5px; font-weight: 500; color: var(--accent-ink); opacity: .72; letter-spacing: -.01em; }
   .gob-arrow {
     flex: 0 0 auto; display: grid; place-items: center; width: 32px; height: 32px;
-    border-radius: 50%; background: var(--accent-soft); color: var(--accent-ink);
+    border-radius: 50%; background: var(--accent-ink); color: var(--on-accent);
   }
   .gob-arrow svg { display: block; width: 17px; height: 17px; }
   /* 시트 안에서는 시트 제목(이렇게 배분해 보세요)과 겹치지 않게 카드 제목 숨김 */
@@ -1001,7 +1009,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-66" />
 </head>
 <body>
 <div class="wrap">
@@ -1134,6 +1142,7 @@
   <!-- v44-65: 계좌별 실행 가이드(STEP 1·2) → 버튼 1개로 접고 바텀시트(#rebalSheet)로 분리 -->
   <section class="card alloc-guide-entry" id="guideEntry" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
     <button type="button" class="guide-open-btn" id="guideOpenBtn" aria-haspopup="dialog" aria-controls="rebalSheet">
+      <span class="gob-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M4 12h6"/><path d="M4 18h9"/><path d="m16 7.5 4.5 4.5L16 16.5"/></svg></span>
       <span class="gob-text">
         <span class="gob-title">이렇게 배분해 보세요 <span aria-hidden="true">→</span></span>
         <span class="gob-sub">STEP 1 · STEP 2 리밸런싱 순서</span>
@@ -1543,8 +1552,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-65"></script>
-<script src="./demo-session.js?v=44-65"></script>
+<script src="./rl-portfolio.js?v=44-66"></script>
+<script src="./demo-session.js?v=44-66"></script>
 <script>
 (function () {
   "use strict";
@@ -4621,9 +4630,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-65" defer></script>
-<script src="./rl-info.js?v=44-65" defer></script>
-<script src="./nav-drawer.js?v=44-65" defer></script>
+<script src="./pwa-banner.js?v=44-66" defer></script>
+<script src="./rl-info.js?v=44-66" defer></script>
+<script src="./nav-drawer.js?v=44-66" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

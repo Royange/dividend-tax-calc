@@ -494,11 +494,14 @@
     var id = String(raw.id || "").trim().slice(0, 60) || makeId();
     var createdAt = toNum(raw.createdAt);
     if (!isFinite(createdAt) || createdAt <= 0) createdAt = Date.now();
-    return {
+    var out = {
       id: id, date: date, symbol: symbol, name: name, acct: acctOf(raw.acct),
       currency: currency, amount: amount, amountType: amountType, memo: memo,
       demo: raw.demo === true, createdAt: Math.round(createdAt)
     };
+    /* v44-66: 원클릭 확정 스냅샷("지난달까지 확정 저장")으로 만든 기록 — 선택 필드(기존 스키마 그대로) */
+    if (raw.snapshot === true) out.snapshot = true;
+    return out;
   }
   function normalizeLog(raw) {
     var list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.entries) ? raw.entries : []);
@@ -517,6 +520,22 @@
     var clean = normalizeLog(entries);
     writeJSON(storage, KEYS.LOG, { v: 1, entries: clean });
     return clean;
+  }
+
+  /* v44-66: 배당 실수령 기록(rl_dividend_log_v1 · demo 제외)이 있는 달 = 확정 달. boolean[12] 반환 */
+  function recordedMonths(year, storage) {
+    var out = [false, false, false, false, false, false, false, false, false, false, false, false];
+    try {
+      var list = loadLog(storage);
+      var prefix = String(year) + "-";
+      for (var i = 0; i < list.length; i++) {
+        var e = list[i];
+        if (!e || e.demo === true || !e.date || e.date.indexOf(prefix) !== 0) continue;
+        var mm = Number(e.date.slice(5, 7)) - 1;
+        if (mm >= 0 && mm < 12) out[mm] = true;
+      }
+    } catch (err) {}
+    return out;
   }
 
   /* 세율 · 세후 · 세전 */
@@ -994,7 +1013,7 @@
     parseYMD: parseYMD, ymdOfSec: ymdOfSec, monthKey: monthKey,
     acctOf: acctOf, acctLabel: acctLabel, makeId: makeId,
     normalizeEntry: normalizeEntry, normalizeLog: normalizeLog,
-    loadLog: loadLog, saveLog: saveLog,
+    loadLog: loadLog, saveLog: saveLog, recordedMonths: recordedMonths,
     taxRateOf: taxRateOf, afterOf: afterOf, grossOf: grossOf, toKrw: toKrw,
     summarize: summarize,
     normalizePrefs: normalizePrefs, loadPrefs: loadPrefs, savePrefs: savePrefs,

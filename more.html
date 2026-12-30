@@ -110,7 +110,7 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-65" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-66" />
 </head>
 <body>
 <div class="wrap">
@@ -234,7 +234,7 @@
       <a class="row" href="./about.html#changelog">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
         <span class="tx"><b>업데이트 내역</b><small>앱을 조금 더 쓸 만하게 만든 기록</small></span>
-        <span class="right">v44-65</span>
+        <span class="right">v44-66</span>
         <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -263,10 +263,10 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-65"></script>
-<script src="./rl-ledger.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-65" defer></script>
-<script src="./nav-drawer.js?v=44-65" defer></script>
+<script src="./rl-portfolio.js?v=44-66"></script>
+<script src="./rl-ledger.js?v=44-66"></script>
+<script src="./pwa-banner.js?v=44-66" defer></script>
+<script src="./nav-drawer.js?v=44-66" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -311,7 +311,37 @@
   }
 
   /* ---------- 앱처럼 홈 화면에 추가 — pwa-banner.js 의 RLPwa.install() ---------- */
+  /* v44-66: 이미 앱(standalone/TWA)으로 열었을 때는 '앱처럼 홈 화면에 추가' 행을 완전히 숨긴다.
+     일반 웹 브라우저(iOS Safari · 모바일/PC Chrome)에서는 그대로 표시된다. */
+  function isAppStandaloneEnv() {
+    try {
+      if (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches)) return true;
+      if (window.navigator && window.navigator.standalone === true) return true;
+      if (document.referrer && document.referrer.indexOf("android-app://") === 0) return true;
+    } catch (e) {}
+    return false;
+  }
+  function syncInstallRowVisibility() {
+    var b = $("moreInstallBtn");
+    if (!b) return;
+    var standalone = isAppStandaloneEnv();
+    b.hidden = standalone;
+    b.style.display = standalone ? "none" : "";
+    if (standalone) b.setAttribute("aria-hidden", "true");
+    else b.removeAttribute("aria-hidden");
+  }
   function bindInstall() {
+    syncInstallRowVisibility();
+    /* 앱 ↔ 브라우저 전환(설치 직후 등)에도 같은 규칙을 다시 적용 */
+    try {
+      var mqs = ["(display-mode: standalone)", "(display-mode: fullscreen)"];
+      for (var i = 0; i < mqs.length; i++) {
+        var mq = window.matchMedia ? window.matchMedia(mqs[i]) : null;
+        if (!mq) continue;
+        if (mq.addEventListener) mq.addEventListener("change", syncInstallRowVisibility);
+        else if (mq.addListener) mq.addListener(syncInstallRowVisibility);
+      }
+    } catch (e) {}
     var b = $("moreInstallBtn");
     if (!b) return;
     b.addEventListener("click", function () {
@@ -492,7 +522,8 @@
   /* 자동 검증용 훅 (화면 동작에는 영향 없음) */
   window.__more = {
     isBackupOpen: function () { return bkOpen; },
-    collect: bkCollect
+    collect: bkCollect,
+    isAppStandaloneEnv: isAppStandaloneEnv
   };
 })();
 </script>
