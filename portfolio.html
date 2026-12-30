@@ -648,8 +648,9 @@
     padding: 4px 8px; border-radius: 999px; background: var(--soft); line-height: 1.35;
     font-variant-numeric: tabular-nums;
   }
-  .lg-cmp-item.up { color: var(--good); background: var(--good-soft); }
-  .lg-cmp-item.down { color: var(--bad); background: var(--bad-soft); }
+  /* v44-57: 한국 증권 표준 — 증가·수익(+) 빨강 / 감소·손실(-) 파랑 */
+  .lg-cmp-item.up { color: var(--up); background: var(--up-soft); }
+  .lg-cmp-item.down { color: var(--down); background: var(--down-soft); }
 
   .lg-acct { margin-top: 11px; }
   .lg-acct-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--line); }
@@ -936,8 +937,9 @@
   @media (max-width: 359px) { .pf39-big { font-size: 24px; } .pf39-big .u { font-size: 15px; } }
   .pf39-sub { margin: 6px 0 0; font-size: 13px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
   .pf39-sub b { font-weight: 700; color: var(--v-ink); }
-  .pf39-sub b.up { color: var(--v-good); }
-  .pf39-sub b.dn { color: var(--v-bad); }
+  /* v44-57: 손익·수익률 색 — 한국 증권 표준(수익 빨강 · 손실 파랑) */
+  .pf39-sub b.up { color: var(--up); }
+  .pf39-sub b.dn { color: var(--down); }
   .pf39-sub .sep { color: var(--v-faint); margin: 0 4px; }
   .pf39-sub .pf39-hint { font-size: 11px; color: var(--v-faint); margin-left: 3px; }
   .pf39-sub [hidden] { display: none !important; }
@@ -1017,8 +1019,8 @@
   .pf39-val span em { font-style: normal; white-space: nowrap; }
   .pf39-val .pf39-vol-pct { white-space: nowrap; }
   .pf39-val em { font-style: normal; font-weight: 700; }
-  .pf39-val em.up { color: var(--v-good); }
-  .pf39-val em.dn { color: var(--v-bad); }
+  .pf39-val em.up { color: var(--up); }
+  .pf39-val em.dn { color: var(--down); }
   .pf39-row.is-loading .pf39-val b { color: var(--v-faint); font-weight: 600; }
   .pf39-empty { margin: 16px 0 0; padding: 20px 16px; border-radius: 18px; background: var(--v-card); text-align: center; font-size: 13px; color: var(--v-muted); line-height: 1.6; }
   .pf39-empty b { color: var(--v-ink); }
@@ -1390,7 +1392,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-56" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-57" />
 </head>
 <body>
 <div class="wrap">
@@ -2044,8 +2046,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-56"></script>
-<script src="./demo-session.js?v=44-56"></script>
+<script src="./rl-portfolio.js?v=44-57"></script>
+<script src="./demo-session.js?v=44-57"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -8083,8 +8085,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-56" defer></script>
-<script src="./nav-drawer.js?v=44-56" defer></script>
+<script src="./pwa-banner.js?v=44-57" defer></script>
+<script src="./nav-drawer.js?v=44-57" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

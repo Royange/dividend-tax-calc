@@ -94,7 +94,7 @@
   }
   .badge.alt { background: var(--good-soft); color: var(--good); }
   h1 {
-    margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em;
+    margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em;
   }
   .sub { margin: 0; font-size: 13px; color: var(--muted); }
 
@@ -106,7 +106,7 @@
     margin-bottom: 12px;
   }
   .card-title {
-    margin: 0 0 12px; font-size: 15px; font-weight: 700;
+    margin: 0 0 12px; font-size: 15px; font-weight: 600;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
   .type-pill {
@@ -158,7 +158,7 @@
     border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px;
   }
   .lb-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-  .lb-title { font-size: 13px; font-weight: 800; color: var(--accent-ink); }
+  .lb-title { font-size: 13px; font-weight: 600; color: var(--accent-ink); }
   .lb-close {
     flex: none; width: 28px; height: 28px; border-radius: 8px; border: 0;
     background: transparent; color: var(--muted); font-size: 16px; font-weight: 700;
@@ -166,7 +166,7 @@
   }
   .lb-close:active { background: var(--card); }
   .lb-main { margin: 0 0 8px; font-size: 12.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
-  .lb-main strong { font-weight: 800; }
+  .lb-main strong { font-weight: 600; }
   .lb-summary { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
   .lb-chip {
     display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 8px;
@@ -194,7 +194,7 @@
   }
   .sb-left { display: flex; align-items: baseline; gap: 6px; min-width: 0; white-space: nowrap; flex: 0 1 auto; }
   .sb-k { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .sb-num { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sb-num { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .sb-right {
     flex: 0 1 auto; max-width: 100%; margin-left: auto;
     font-size: 11px; line-height: 1.35; color: var(--muted); font-variant-numeric: tabular-nums;
@@ -211,7 +211,7 @@
   .gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
   .gauge-title { font-size: 12.5px; font-weight: 700; color: var(--ink); }
   .gauge-title small { margin-left: 4px; font-size: 10.5px; font-weight: 600; color: var(--muted); }
-  .gauge-pct { font-size: 13px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .gauge-pct { font-size: 13px; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .gauge-track { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
   .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
   .gauge.warn .gauge-fill { background: var(--warn); }
@@ -229,10 +229,10 @@
     border: 1.5px solid #1C4836; background: #FFFFFF;
   }
   .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
-  .ab-title { font-size: 13px; font-weight: 800; color: var(--accent-ink, #163A2B); }
+  .ab-title { font-size: 13px; font-weight: 600; color: var(--accent-ink, #163A2B); }
   .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
   .ab-result.good { color: #1C4836; }
-  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 27px; font-weight: 800; line-height: 1.2; letter-spacing: -.025em; color: #1C4836; }
+  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #1C4836; }
   .ab-result.muted { color: var(--muted); font-weight: 600; }
   .ab-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
   .ab-sub b { color: var(--ink); font-weight: 700; }
@@ -248,7 +248,7 @@
     width: 100%; min-height: 44px; padding: 10px 14px;
     border: 1px solid var(--accent); border-radius: 12px;
     background: var(--accent-soft); color: var(--accent-ink);
-    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    font-family: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer;
   }
   .share-btn:active { transform: scale(0.98); }
   .share-btn:disabled { opacity: 0.6; }
@@ -325,7 +325,7 @@
   }
   .kpi-k { font-size: 12px; color: var(--muted); font-weight: 600; }
   .kpi-v {
-    margin-top: 2px; font-size: 16px; font-weight: 800;
+    margin-top: 2px; font-size: 16px; font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
   .kpi-v.good { color: var(--good); }
@@ -357,7 +357,7 @@
   }
   /* v44: 배당 금액별 한눈에 보기 — 390px·320px에서 가로 스크롤 없이 4열 모두 보이게 */
   .tier-wrap { overflow-x: visible; }
-  .tier-table td.td-net { font-weight: 800; color: var(--ink); }
+  .tier-table td.td-net { font-weight: 600; color: var(--ink); }
   @media (max-width: 420px) {
     .tier-table th, .tier-table td { padding: 9px 4px; font-size: 12px; }
     .tier-table th { font-size: 10.5px; }
@@ -369,7 +369,7 @@
   .tier-note { margin: 8px 0 0; font-size: 11px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
   /* v44-52: ③ 배당 금액별 한눈에 보기 — 기본 접힘 1줄 details (▸ 배당 금액별 한눈에 보기) */
   details.tier-fold { padding: 0; }
-  details.tier-fold > summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 15px 16px; cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; -webkit-tap-highlight-color: transparent; }
+  details.tier-fold > summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 15px 16px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; -webkit-tap-highlight-color: transparent; }
   details.tier-fold > summary::-webkit-details-marker { display: none; }
   details.tier-fold > summary::before { content: "▸"; color: var(--muted); font-size: 12px; line-height: 1; }
   details.tier-fold[open] > summary::before { content: "▾"; color: var(--accent-ink, #163A2B); }
@@ -442,7 +442,7 @@
     padding: 12px 14px 12px; box-shadow: 0 18px 48px rgba(45, 36, 30, 0.34);
   }
   .share-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-  .share-modal-title { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: var(--ink); }
+  .share-modal-title { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); }
   .share-modal-close {
     flex: none; width: 40px; height: 40px; min-width: 40px; padding: 0;
     border: 0; border-radius: 10px; background: transparent; color: var(--muted);
@@ -463,7 +463,7 @@
     flex: 1 1 auto; min-height: 44px; padding: 9px 14px;
     border: 1px solid var(--line); border-radius: 12px;
     background: var(--soft); color: var(--ink);
-    font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .share-modal-mask:active { background: var(--accent-soft); }
@@ -478,7 +478,7 @@
     flex: 1 1 auto; min-height: 46px; padding: 10px 14px;
     border: 1px solid var(--accent-ink); border-radius: 12px;
     background: var(--accent-ink); color: var(--on-accent);
-    font: inherit; font-size: 14.5px; font-weight: 800; cursor: pointer;
+    font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .share-modal-save:active { transform: scale(0.98); }
@@ -501,7 +501,7 @@
   details.cliff-details { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 8px; }
   details.cliff-details > summary.cliff-details-sum {
     display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; cursor: pointer; list-style: none;
-    font-size: 13px; font-weight: 800; color: var(--accent-ink); padding: 4px 0 6px;
+    font-size: 13px; font-weight: 600; color: var(--accent-ink); padding: 4px 0 6px;
   }
   details.cliff-details > summary.cliff-details-sum::-webkit-details-marker { display: none; }
   details.cliff-details > summary.cliff-details-sum::before { content: "▸"; font-weight: 700; }
@@ -510,12 +510,12 @@
   details.cliff-details[open] .cliff-details-hint { display: none; }
   details.cliff-details > .cliff-tabs { margin-top: 8px; }
   .cliff-badge {
-    flex: none; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    flex: none; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
     background: var(--bad-soft); color: var(--bad); white-space: nowrap;
   }
   .cliff-badge.safe { background: var(--good-soft); color: var(--good); }
   .cliff-headline {
-    margin: 0 0 6px; font-size: 16px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em;
+    margin: 0 0 6px; font-size: 16px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em;
     color: var(--ink); word-break: keep-all;
   }
   .cliff-headline strong { color: var(--bad); }
@@ -528,7 +528,7 @@
   }
   .cliff-tab {
     min-height: 42px; padding: 6px; border: 0; border-radius: 9px; background: transparent;
-    color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 800; line-height: 1.25;
+    color: var(--muted); font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.25;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   .cliff-tab[aria-selected="true"] { background: var(--card); color: var(--bad); box-shadow: 0 1px 4px rgba(45, 36, 30, 0.14); }
@@ -537,8 +537,8 @@
   .cliff-svg { display: block; width: 100%; height: auto; max-width: 480px; margin: 0 auto; }
   .cliff-svg .grid { stroke: var(--line); stroke-width: 1; }
   .cliff-svg .axis { fill: var(--muted); font-size: 9.5px; font-variant-numeric: tabular-nums; }
-  .cliff-svg .axis-thr { fill: var(--bad); font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .cliff-svg .axis-be { fill: var(--good); font-size: 10px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cliff-svg .axis-thr { fill: var(--bad); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .cliff-svg .axis-be { fill: var(--good); font-size: 10px; font-weight: 600; font-variant-numeric: tabular-nums; }
   .cliff-svg .cap { fill: var(--muted); font-size: 9px; }
   .cliff-svg .curve { fill: none; stroke: var(--accent-ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
   .cliff-svg .loss { fill: var(--bad); opacity: 0.2; }
@@ -547,7 +547,7 @@
   .cliff-svg .drop-dot { fill: var(--bad); }
   .cliff-svg .base-dot { fill: var(--accent-ink); }
   .cliff-svg .be-dot { fill: var(--good); stroke: var(--card); stroke-width: 1.5; }
-  .cliff-svg .be-label { fill: var(--good); font-size: 10px; font-weight: 800; }
+  .cliff-svg .be-label { fill: var(--good); font-size: 10px; font-weight: 600; }
   .cliff-svg .thr-label { fill: var(--bad); font-size: 9.5px; font-weight: 700; }
   .cliff-graph-cap { margin: 8px 2px 0; font-size: 12px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
   .cliff-graph-cap strong { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -575,11 +575,11 @@
     border: 1px dashed var(--accent); background: var(--accent-soft);
   }
   .cliff-share-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-  .cliff-share-k { font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+  .cliff-share-k { font-size: 11px; font-weight: 600; color: var(--accent-ink); }
   .cliff-copy {
     flex: none; min-height: 32px; padding: 0 11px; border-radius: 999px;
     border: 1px solid var(--accent); background: var(--card); color: var(--accent-ink);
-    font-family: inherit; font-size: 11px; font-weight: 800; cursor: pointer;
+    font-family: inherit; font-size: 11px; font-weight: 600; cursor: pointer;
   }
   .cliff-copy:active { transform: scale(0.97); }
   .cliff-share p { margin: 0; font-size: 12.5px; line-height: 1.55; font-weight: 700; color: var(--ink); word-break: keep-all; }
@@ -597,15 +597,15 @@
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     width: 20px; height: 20px; border-radius: 50%;
     background: var(--good); color: var(--card);
-    font-size: 12px; font-weight: 900; line-height: 1;
+    font-size: 12px; font-weight: 600; line-height: 1;
   }
-  .pab-main { font-size: 13px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
+  .pab-main { font-size: 13px; font-weight: 600; line-height: 1.35; word-break: keep-all; }
   .pab-amt { font-size: 12px; font-weight: 700; line-height: 1.35; word-break: keep-all; }
   .pab-toggle {
     flex: 0 0 auto; margin-left: auto; min-height: 30px; padding: 3px 10px;
     border: 1px solid var(--good); border-radius: 999px;
     background: var(--card); color: var(--good);
-    font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap;
+    font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
   }
   .pab-toggle:active { transform: scale(0.97); }
@@ -619,26 +619,26 @@
   }
   .c39s[hidden] { display: none; }
   .c39s-k { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
-  .c39s-k b { color: inherit; font-weight: 800; }
+  .c39s-k b { color: inherit; font-weight: 600; }
   .c39s-k em { font-style: normal; color: var(--muted); opacity: .75; }
   .c39s-big {
-    margin: 2px 0 0; font-size: 40px; font-weight: 700; line-height: 1.16; letter-spacing: -0.025em;
+    margin: 2px 0 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .c39s-big .u { font-size: 27px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
-  @media (max-width: 359px) { .c39s-big { font-size: 34px; } .c39s-big .u { font-size: 23px; } }
+  .c39s-big .u { font-size: 18px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
+  @media (max-width: 359px) { .c39s-big { font-size: 25px; } .c39s-big .u { font-size: 16px; } }
   .c39s-sub { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
   .c39s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
   .c39s-cell { padding: 12px 13px; border-radius: 16px; background: var(--soft, #EEF2F0); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .c39s-ck { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
-  .c39s-cell b { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c39s-cell b { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c39s-cell b.good { color: var(--good, #3c7a55); }
   .c39s-cell b.bad { color: var(--bad, #b84a3c); }
   .c39s-cell small { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* v43: 기준 연봉 직접 입력 + 직장/지역가입자 토글 — 결과 카드 안에서 바로 고치고 즉시 재계산 */
   .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #E1E7E4); }
   .c39s-salary-row { display: flex; align-items: center; gap: 8px; }
-  .c39s-salary-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 800; color: var(--ink, #121916); letter-spacing: -0.02em; white-space: nowrap; }
+  .c39s-salary-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--ink, #121916); letter-spacing: -0.02em; white-space: nowrap; }
   .c39s-salary-field {
     flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px;
     height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #E1E7E4);
@@ -647,7 +647,7 @@
   .c39s-salary-field:focus-within { border-color: var(--accent, #1C4836); box-shadow: 0 0 0 3px var(--accent-soft, #EBF2EE); }
   .c39s-salary-field input {
     flex: 1 1 auto; width: 100%; min-width: 0; border: 0; outline: none; padding: 0; background: transparent;
-    color: inherit; font: inherit; font-size: 18px; font-weight: 800; text-align: right;
+    color: inherit; font: inherit; font-size: 18px; font-weight: 600; text-align: right;
     font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
     -moz-appearance: textfield; appearance: textfield;
   }
@@ -658,7 +658,7 @@
   .c39s-typebtn {
     flex: 1 1 0; min-height: 38px; padding: 0 10px; border-radius: 999px;
     border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #FFFFFF); color: var(--muted);
-    font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer;
+    font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: var(--on-accent, #FFFFFF); }
@@ -677,7 +677,7 @@
   }
   body.rl-calc-auto details.c39s-fold > summary {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding: 14px 16px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 800;
+    padding: 14px 16px; cursor: pointer; list-style: none; font-size: 14px; font-weight: 600;
     letter-spacing: -0.02em; color: var(--ink); -webkit-tap-highlight-color: transparent;
   }
   body.rl-calc-auto details.c39s-fold > summary::-webkit-details-marker { display: none; }
@@ -737,7 +737,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-56" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-57" />
 </head>
 <body>
 <div class="wrap">
@@ -1125,8 +1125,8 @@
   </div>
 </div>
 
-<script src="./rl-portfolio.js?v=44-56"></script>
-<script src="./demo-session.js?v=44-56"></script>
+<script src="./rl-portfolio.js?v=44-57"></script>
+<script src="./demo-session.js?v=44-57"></script>
 <script>
 (function () {
   "use strict";
@@ -3509,8 +3509,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-56" defer></script>
-<script src="./nav-drawer.js?v=44-56" defer></script>
+<script src="./pwa-banner.js?v=44-57" defer></script>
+<script src="./nav-drawer.js?v=44-57" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

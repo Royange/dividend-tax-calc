@@ -115,7 +115,7 @@
     background: var(--accent-soft); color: var(--accent-ink);
   }
   .badge.alt { background: var(--good-soft); color: var(--good); }
-  h1 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+  h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
   .sub { margin: 0; font-size: 13px; color: var(--muted); }
 
   .card {
@@ -126,7 +126,7 @@
     margin-bottom: 12px;
   }
   .card-title {
-    margin: 0 0 12px; font-size: 15px; font-weight: 700;
+    margin: 0 0 12px; font-size: 15px; font-weight: 600;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
     flex-wrap: wrap;
   }
@@ -237,7 +237,7 @@
     width: 100%; min-height: 48px; margin-top: 4px; padding: 10px 14px;
     border: 0; border-radius: 12px;
     background: var(--accent-ink); color: var(--on-accent);
-    font-family: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
   }
   .run-btn:active { transform: scale(0.99); }
   .run-btn:disabled { opacity: 0.65; cursor: default; }
@@ -250,7 +250,7 @@
   }
   .notice p { margin: 0 0 4px; }
   .notice p:last-child { margin-bottom: 0; }
-  .notice-title { display: block; font-weight: 800; margin-bottom: 4px; }
+  .notice-title { display: block; font-weight: 600; margin-bottom: 4px; }
   .notice.warn { border-color: var(--warn); background: var(--warn-soft); }
   .notice.err { border-color: var(--bad); background: var(--bad-soft); color: var(--ink); font-weight: 600; }
 
@@ -272,7 +272,7 @@
   @media (max-width: 320px) { .kpi-grid { grid-template-columns: 1fr; } }
   .kpi { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); }
   .kpi-k { font-size: 11.5px; color: var(--muted); font-weight: 600; }
-  .kpi-v { margin-top: 2px; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .kpi-v { margin-top: 2px; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
   .kpi-v.good { color: var(--good); }
   .kpi-v.bad { color: var(--bad); }
   .kpi-m { margin-top: 2px; font-size: 11px; color: var(--muted); }
@@ -339,7 +339,7 @@
     font-size: 11.5px; min-width: 180px; max-width: 270px;
     font-variant-numeric: tabular-nums;
   }
-  .tt-date { font-weight: 800; font-size: 12px; margin-bottom: 4px; }
+  .tt-date { font-weight: 600; font-size: 12px; margin-bottom: 4px; }
   .tt-row { display: flex; align-items: center; gap: 6px; line-height: 1.75; }
   .tt-row .tt-k { color: var(--muted); flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 130px; }
   .tt-row b { font-weight: 700; white-space: nowrap; margin-left: auto; }
@@ -400,7 +400,7 @@
   }
   .ac-item:hover, .ac-item.active { background: var(--accent-soft); }
   .ac-top { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
-  .ac-sym { font-size: 14px; font-weight: 800; letter-spacing: 0.01em; white-space: nowrap; }
+  .ac-sym { font-size: 14px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; }
   .ac-meta {
     margin-left: auto; font-size: 10.5px; font-weight: 600; color: var(--muted);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -426,7 +426,7 @@
     color: var(--ink);
     margin-bottom: 12px;
   }
-  .range-adjust-banner strong { color: var(--warn); font-weight: 800; }
+  .range-adjust-banner strong { color: var(--warn); font-weight: 600; }
 
   /* 미래 복리 시뮬레이션 */
   .sim-lead { margin: 0 0 12px; }
@@ -436,7 +436,7 @@
     background: var(--accent-soft); margin: 12px 0 10px;
   }
   .sim-hero-k { font-size: 12px; font-weight: 700; color: var(--accent-ink); }
-  .sim-hero-main { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; }
+  .sim-hero-main { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; }
   .sim-hero-main strong { font-size: 21px; font-variant-numeric: tabular-nums; }
   .sim-hero-sub { font-size: 12px; color: var(--muted); line-height: 1.55; font-variant-numeric: tabular-nums; }
   .sim-hero-diff { font-size: 13px; font-weight: 700; }
@@ -451,12 +451,12 @@
   .sim-scen-card.base { border-color: var(--accent); background: var(--accent-soft); }
   .sim-scen-head {
     display: flex; align-items: center; gap: 5px;
-    font-size: 11.5px; font-weight: 800; color: var(--muted);
+    font-size: 11.5px; font-weight: 600; color: var(--muted);
   }
   .sim-scen-card.base .sim-scen-head { color: var(--accent-ink); }
   .sim-scen-head .dot { flex: none; margin-right: 0; }
   .sim-scen-val {
-    margin-top: 4px; font-size: 15px; font-weight: 800; letter-spacing: -0.02em;
+    margin-top: 4px; font-size: 15px; font-weight: 600; letter-spacing: -0.02em;
     line-height: 1.25; white-space: nowrap; font-variant-numeric: tabular-nums;
   }
   .sim-scen-sub { margin-top: 3px; font-size: 10.5px; color: var(--muted); line-height: 1.35; word-break: keep-all; }
@@ -478,7 +478,7 @@
   table.sim-table th { white-space: nowrap; }
   table.sim-table td { text-align: right; }
   table.sim-table td:first-child { text-align: left; color: var(--muted); font-weight: 600; }
-  table.sim-table td strong { display: block; font-size: 12px; font-weight: 800; line-height: 1.35; }
+  table.sim-table td strong { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; }
   table.sim-table td small { display: block; font-size: 10px; line-height: 1.4; margin-top: 1px; }
   table.sim-table th.sim-col-active { color: var(--accent-ink); }
   table.sim-table td.sim-col-active { background: var(--accent-soft); }
@@ -506,7 +506,7 @@
     flex: 0 0 auto; min-height: 36px; padding: 6px 12px;
     border: 1px solid var(--accent-ink); border-radius: 999px;
     background: var(--card); color: var(--accent-ink);
-    font: inherit; font-size: 12px; font-weight: 800; cursor: pointer;
+    font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .pf-bar-btn:active { transform: scale(0.97); background: var(--accent-soft); }
@@ -517,7 +517,7 @@
   .pf-bar.is-auto .pf-bar-msg { font-size: 11.5px; }
   .pf-bar.is-auto .pf-bar-btn { display: none; }
   .pf-bar.is-manual { border-style: dashed; }
-  .pf-bar-link { flex: 0 0 auto; margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
+  .pf-bar-link { flex: 0 0 auto; margin-left: auto; font-size: 11.5px; font-weight: 600; color: var(--accent-ink); text-decoration: none; white-space: nowrap; }
   .pf-bar-link:hover { text-decoration: underline; }
   .pf-bar-link[hidden] { display: none; }
 
@@ -538,7 +538,7 @@
     flex: 0 0 auto; min-height: 34px; padding: 0 10px;
     border: 0; border-radius: 999px;
     background: var(--accent-ink); color: var(--on-accent);
-    font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer;
+    font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
     -webkit-tap-highlight-color: transparent; white-space: nowrap;
   }
   .bt-cond-btn:active { transform: scale(0.97); }
@@ -554,7 +554,7 @@
   .bt-restab {
     flex: 1 1 0; min-height: 42px; padding: 0 10px;
     border: 0; border-radius: 11px; background: transparent; color: var(--muted);
-    font: inherit; font-size: 14px; font-weight: 800; letter-spacing: -0.01em;
+    font: inherit; font-size: 14px; font-weight: 600; letter-spacing: -0.01em;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
     transition: background-color .15s ease, color .15s ease;
   }
@@ -567,10 +567,10 @@
   .bt-kpi4 .kpi { min-width: 0; padding: 11px 10px; }
   .bt-kpi4 .kpi-hero { grid-column: 1 / -1; padding: 13px 14px; background: var(--accent-soft); border-color: transparent; }
   .bt-kpi4 .kpi-hero .kpi-k { color: var(--accent-ink); font-size: 12.5px; font-weight: 700; }
-  .bt-kpi4 .kpi-hero .kpi-v { font-size: 25px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.22; word-break: break-all; }
+  .bt-kpi4 .kpi-hero .kpi-v { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.22; word-break: break-all; }
   .bt-kpi4 .kpi-tag {
     display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 999px;
-    background: var(--card); color: var(--accent-ink); font-size: 10.5px; font-weight: 800;
+    background: var(--card); color: var(--accent-ink); font-size: 10.5px; font-weight: 600;
     vertical-align: 1px; white-space: nowrap;
   }
   .bt-kpi4 .kpi-k { word-break: keep-all; line-height: 1.35; }
@@ -593,7 +593,7 @@
   @media (min-width: 768px) { .bt-sheet { left: 50%; right: auto; width: min(600px, calc(100% - 32px)); transform: translateX(-50%); } }
   .bt-sheet-handle { flex: none; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 10px auto 0; }
   .bt-sheet-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 18px 8px; }
-  .bt-sheet-head h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+  .bt-sheet-head h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.03em; }
   .bt-sheet-x {
     width: 34px; height: 34px; border: 0; border-radius: 50%;
     background: var(--soft); color: var(--muted); font-size: 14px; cursor: pointer; flex: none;
@@ -607,7 +607,7 @@
   }
   .bt-sheet-foot button {
     flex: 1 1 0; min-height: 50px; border-radius: 14px;
-    font: inherit; font-size: 15px; font-weight: 800; cursor: pointer;
+    font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .bt-sheet-cancel { flex: 0.7 1 0 !important; border: 1px solid var(--line); background: var(--soft); color: var(--ink); }
@@ -624,6 +624,12 @@
 
   /* 시트(z-index 2147480011) 위로 자동완성 드롭다운이 보이도록 */
   .ac-list { z-index: 2147480020; }
+
+  /* v44-57: 한국 증권 표준 손익 색 — 수익·상승(+) 빨강 / 손실·하락(-) 파랑 */
+  .kpi-v.up { color: var(--up); }
+  .kpi-v.dn { color: var(--down); }
+  .kpi-m .up, .compare-row b.up, .sim-hero-diff strong.up, table.sim-table strong.up { color: var(--up); }
+  .kpi-m .dn, .compare-row b.dn, .sim-hero-diff strong.dn, table.sim-table strong.dn { color: var(--down); }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -674,7 +680,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-56" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-57" />
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #163A2B; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -1042,7 +1048,7 @@
 <script>
 const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 </script>
-<script src="./demo-session.js?v=44-56"></script>
+<script src="./demo-session.js?v=44-57"></script>
 <script>
 (function () {
   "use strict";
@@ -2748,7 +2754,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       '<div class="sim-hero-k">' + yrs + '년 후 예상 · 기본 시나리오(연 ' + fmtSimRate(sc.base.priceGrowth * 100) + ') 기준</div>' +
       '<div class="sim-hero-main">배당 재투자 ON <strong>' + fmtWonCompact(sm.onFinal) + '</strong></div>' +
       '<div class="sim-hero-sub">현금 수령 OFF ' + fmtWonCompact(sm.offTotal) + ' (남은 주식 ' + fmtWonCompact(sm.offStock) + ' + 수령 배당 ' + fmtWonCompact(sm.offCash) + ')</div>' +
-      '<div class="sim-hero-diff">재투자 복리 차이 <strong>' + fmtSignedCompact(sm.diff) + '</strong> (' + fmtPct(sm.diffPct) + ')</div>' +
+      '<div class="sim-hero-diff">재투자 복리 차이 <strong class="' + (sm.diff >= 0 ? "up" : "dn") + '">' + fmtSignedCompact(sm.diff) + '</strong> (' + fmtPct(sm.diffPct) + ')</div>' +
       '<div class="sim-hero-sub">세전 월 예상 배당금 · 재투자 ON ' + fmtWonCompact(sm.monthlyDivOn) + ' / 현금 수령 OFF ' + fmtWonCompact(sm.monthlyDivOff) + '</div>';
 
     // 선택 기간 기준 보수적·기본·낙관적 3열 요약 카드 (재투자 ON 최종 자산 + 연 주가 상승률 가정)
@@ -2772,12 +2778,13 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     }
 
     var html = "";
-    function row(label, mainFn, subFn) {
+    function row(label, mainFn, subFn, strongClsFn) {
       html += "<tr><td>" + label + "</td>";
       SIM_YEARS_LIST.forEach(function (y) {
         var s = sim.summaries[y];
         var cls = y === yrs ? ' class="sim-col-active"' : '';
-        html += '<td' + cls + '><strong>' + mainFn(s) + '</strong>' + (subFn ? '<small>' + subFn(s) + '</small>' : '') + '</td>';
+        var scls = strongClsFn ? strongClsFn(s) : "";
+        html += '<td' + cls + '><strong' + (scls ? ' class="' + scls + '"' : '') + '>' + mainFn(s) + '</strong>' + (subFn ? '<small>' + subFn(s) + '</small>' : '') + '</td>';
       });
       html += "</tr>";
     }
@@ -2786,7 +2793,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     row("현금 수령 OFF 합계", function (s) { return fmtWonCompact(s.offTotal); }, function (s) {
       return "주식 " + fmtWonCompact(s.offStock) + "<br>배당 " + fmtWonCompact(s.offCash);
     });
-    row("재투자 복리 차이", function (s) { return fmtSignedCompact(s.diff); }, function (s) { return fmtPct(s.diffPct); });
+    row("재투자 복리 차이", function (s) { return fmtSignedCompact(s.diff); }, function (s) { return fmtPct(s.diffPct); }, function (s) { return s.diff >= 0 ? "up" : "dn"; });
     row("세전 월 예상 배당금", function (s) { return "ON " + fmtWonCompact(s.monthlyDivOn); }, function (s) { return "OFF " + fmtWonCompact(s.monthlyDivOff); });
     elSimTableBody.innerHTML = html;
 
@@ -3788,15 +3795,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       a.activeMode === "on" ? "배당 재투자 ON" : "현금 수령 OFF · 주식+수령 배당";
     document.getElementById("heroValue").textContent = fmtWonFull(a.base.finalValue);
     var profit = a.base.finalValue - a.base.totalInvested;
-    document.getElementById("heroSub").textContent =
+    var profitCls = profit >= 0 ? "up" : "dn";
+    document.getElementById("heroSub").innerHTML =
       "총 투자원금 " + fmtWonCompact(a.base.totalInvested) +
-      " · 평가손익 " + (profit >= 0 ? "+" : "-") + fmtWonCompact(Math.abs(profit)).replace(/^-/, "") +
-      " (" + fmtPct(a.base.totalInvested > 0 ? profit / a.base.totalInvested : 0) + ")";
+      " · 평가손익 <span class=\"" + profitCls + "\">" + (profit >= 0 ? "+" : "-") + fmtWonCompact(Math.abs(profit)).replace(/^-/, "") +
+      " (" + fmtPct(a.base.totalInvested > 0 ? profit / a.base.totalInvested : 0) + ")</span>";
 
     // KPI (v44-54: 4칸 — 최종 자산 · CAGR · MDD · 배당 총액, 총수익률은 최종 자산 아래 평가손익 %로 표시)
     var cagrEl = document.getElementById("kpiCagr");
     cagrEl.textContent = fmtPct(a.base.cagr);
-    cagrEl.className = "kpi-v " + (a.base.cagr >= 0 ? "good" : "bad");
+    cagrEl.className = "kpi-v " + (a.base.cagr >= 0 ? "up" : "dn");
 
     var mddEl = document.getElementById("kpiMdd");
     mddEl.textContent = "-" + (a.base.mdd * 100).toFixed(1) + "%";
@@ -3816,7 +3824,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       '<div class="compare-row"><span>배당 <strong>현금 수령(OFF)</strong> 최종 자산 <small>(주식 평가액 + 수령 배당)</small></span><b>' + fmtWonCompact(a.off.finalValue) + '</b></div>' +
       '<div class="compare-row sub"><span>└ 남은 주식 평가액</span><b>' + fmtWonCompact(offStock) + '</b></div>' +
       '<div class="compare-row sub"><span>└ 수령한 배당금 (생활비 등 꺼내 쓴 누적 배당)</span><b>' + fmtWonCompact(offCash) + '</b></div>' +
-      '<div class="compare-row highlight"><span>배당 재투자 효과 <small>(합계 차이 · 복리)</small></span><b>' +
+      '<div class="compare-row highlight"><span>배당 재투자 효과 <small>(합계 차이 · 복리)</small></span><b class="' + (diff >= 0 ? "up" : "dn") + '">' +
       fmtSignedCompact(diff) +
       ' <small>(' + fmtPct(diffPct) + ')</small></b></div>';
 
@@ -3930,7 +3938,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     box.innerHTML =
       '<div class="compare-row"><span><strong>내 포트폴리오</strong> <small>(최종 자산 · CAGR)</small></span><b>' + fmtWonCompact(pFinal) + ' <small>· ' + fmtPct(pCagr) + '</small></b></div>' +
       '<div class="compare-row"><span><strong>벤치마크 ' + esc(bench.symbol) + '</strong> <small>(최종 자산 · CAGR)</small></span><b>' + fmtWonCompact(bench.finalValue) + ' <small>· ' + fmtPct(bench.cagr) + '</small></b></div>' +
-      '<div class="compare-row highlight"><span>차이 <small>(내 포트폴리오 − ' + esc(bench.symbol) + ')</small></span><b>' +
+      '<div class="compare-row highlight"><span>차이 <small>(내 포트폴리오 − ' + esc(bench.symbol) + ')</small></span><b class="' + (valueDiff >= 0 ? "up" : "dn") + '">' +
       fmtSignedCompact(valueDiff) +
       ' <small>(CAGR ' + fmtSignedPp(cagrDiff) + ')</small></b></div>';
 
@@ -4662,8 +4670,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-56" defer></script>
-<script src="./nav-drawer.js?v=44-56" defer></script>
+<script src="./pwa-banner.js?v=44-57" defer></script>
+<script src="./nav-drawer.js?v=44-57" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
