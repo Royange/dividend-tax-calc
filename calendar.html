@@ -322,26 +322,45 @@
   }
   .load-error .err-line { display: block; }
 
-  /* ③ 월별 캘린더 */
+  /* ③ 월별 캘린더 — v44-64 도미노 스타일: 툴팁 없이 막대 탭 → 선택 달 상세 1장 */
   .chart-wrap { position: relative; width: 100%; }
-  #monthChart { display: block; width: 100%; touch-action: pan-y; }
-  .chart-tip {
-    position: absolute; z-index: 5; pointer-events: none;
-    min-width: 140px; max-width: 250px;
-    padding: 8px 10px 7px;
-    background: var(--card); color: var(--ink);
-    border: 1px solid var(--line); border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(45, 36, 30, 0.18);
-    font-size: 12px; line-height: 1.45;
+  #monthChart { display: block; width: 100%; touch-action: pan-y; cursor: pointer; }
+
+  /* v44-64: 선택한 달 상세 1장 */
+  .month-detail {
+    margin-top: 8px; padding: 14px 14px 10px; border-radius: 14px;
+    border: 1px solid var(--line); background: var(--bg);
   }
-  .tip-title { font-weight: 600; font-size: 12.5px; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
-  .tip-row {
-    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
-    font-variant-numeric: tabular-nums; padding: 1px 0;
+  .month-detail.md-anim { animation: mdIn .22s ease; }
+  @keyframes mdIn { from { opacity: 0.35; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  .md-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+  .md-month-wrap { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+  .md-month { font-size: 18px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .md-total { font-size: 16px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .md-sub { margin: 0 0 4px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .md-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .md-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .md-item:first-child { border-top: 0; }
+  .md-date { flex: 0 0 40px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .md-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .md-tick { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .md-when { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .md-amt { flex: 0 0 auto; font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .md-empty { padding: 12px 0 6px; font-size: 12.5px; color: var(--muted); }
+  .md-foot { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 10.5px; font-weight: 600; color: var(--muted); }
+
+  /* v44-64: 1~12월 전체 보기 접힘 아코디언 1줄 */
+  .month-all-fold { margin-top: 10px; border-top: 1px solid var(--line); padding-top: 2px; }
+  .month-all-fold > summary {
+    list-style: none; display: flex; align-items: center; justify-content: center; gap: 5px;
+    padding: 10px 4px 6px; cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--muted);
+    -webkit-tap-highlight-color: transparent;
   }
-  .tip-row .tk { font-weight: 600; }
-  .tip-empty { color: var(--muted); }
-  .tip-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); font-size: 10.5px; color: var(--muted); }
+  .month-all-fold > summary::-webkit-details-marker { display: none; }
+  .month-all-fold > summary::after { content: "▾"; font-size: 11px; }
+  .month-all-fold[open] > summary::after { content: "▴"; }
+  .month-all-fold > .month-grid { margin-top: 6px; }
+  .month-card[data-month] { cursor: pointer; }
 
   .month-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -712,7 +731,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-63" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
 </head>
 <body>
 <div class="wrap cal39">
@@ -788,11 +807,17 @@
     </h2>
 
     <div class="chart-wrap" id="chartWrap">
-      <canvas id="monthChart" role="img" aria-label="1월부터 12월까지 월별 예상 배당금 막대 차트"></canvas>
-      <div class="chart-tip" id="chartTip" hidden></div>
+      <canvas id="monthChart" role="img" aria-label="1월부터 12월까지 월별 예상 배당금 막대 차트 — 달을 탭하면 아래 상세가 바뀝니다"></canvas>
     </div>
 
-    <div class="month-grid" id="monthGrid"></div>
+    <!-- v44-64: 선택한 달 상세 1장 (다른 달 막대를 탭하면 바로 전환) -->
+    <div class="month-detail" id="monthDetail" aria-live="polite"></div>
+
+    <!-- v44-64: 기존 1~12월 전체 리스트는 접힘 아코디언 1줄로 -->
+    <details class="month-all-fold" id="monthAllFold">
+      <summary>1~12월 전체 보기</summary>
+      <div class="month-grid" id="monthGrid"></div>
+    </details>
 
   </section>
 
@@ -914,8 +939,8 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-63"></script>
-<script src="./demo-session.js?v=44-63"></script>
+<script src="./rl-portfolio.js?v=44-64"></script>
+<script src="./demo-session.js?v=44-64"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -1679,7 +1704,8 @@
     monthChartMode: document.getElementById("monthChartMode"),
     chartWrap: document.getElementById("chartWrap"),
     chartCanvas: document.getElementById("monthChart"),
-    chartTip: document.getElementById("chartTip"),
+    monthDetail: document.getElementById("monthDetail"),
+    monthAllFold: document.getElementById("monthAllFold"),
     monthGrid: document.getElementById("monthGrid"),
     detailModeLabel: document.getElementById("detailModeLabel"),
     detailAnnualHead: document.getElementById("detailAnnualHead"),
@@ -1978,6 +2004,8 @@
     /* v44-3: 월배당도 12개월 균등 분배하지 않고, 최근 1년 실제 배당 이벤트(d.events)를 지급월(UTC)별로 그대로 합산
      * v44-5-2: 월배당(10~13회)은 divEventMonths()로 빈 달 1회 보정 — 월 경계 이벤트 1개를 인접 빈 달로만 옮긴다(금액 그대로) */
     var evMonths = divEventMonths(evs);
+    /* v44-64: 선택한 달 상세 카드용 — 배치 월별 이벤트 날짜(초) 모음 */
+    var eventDatesByMonth = [[], [], [], [], [], [], [], [], [], [], [], []];
     var grossOrigPerMonth = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     var grossBeforeFix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     var firstDest = -1;
@@ -1986,6 +2014,7 @@
       var grossJ = evs[j].amount * qty;
       grossBeforeFix[origM] += grossJ;
       grossOrigPerMonth[evMonths[j]] += grossJ;
+      eventDatesByMonth[evMonths[j]].push(evs[j].t);
       if (evMonths[j] !== origM && firstDest < 0) firstDest = evMonths[j];
     }
 
@@ -2035,6 +2064,7 @@
       rate: rate,
       taxRate: taxRate,
       grossOrigPerMonth: grossOrigPerMonth,
+      eventDatesByMonth: eventDatesByMonth,
       monthsBefore: monthsBefore,
       monthsAfter: monthsAfter,
       annualBefore: annualBefore,
@@ -2097,7 +2127,8 @@
             symbol: t.sym,
             amount: amt,
             orig: t.grossOrigPerMonth[m],
-            currency: t.currency
+            currency: t.currency,
+            dates: (t.eventDatesByMonth && t.eventDatesByMonth[m]) ? t.eventDatesByMonth[m] : []
           });
         }
       }
@@ -2173,6 +2204,7 @@
           sym: sym, name: String(e.name || ""), currency: ccy,
           monthsAfter: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
           monthsBefore: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+          dates: [[], [], [], [], [], [], [], [], [], [], [], []],
           count: 0
         };
         groups[sym] = g;
@@ -2180,6 +2212,7 @@
       }
       g.monthsAfter[p.m] += afterK;
       g.monthsBefore[p.m] += grossK;
+      g.dates[p.m].push(String(e.date)); /* v44-64: 선택 달 상세용 입금 날짜 */
       g.count += 1;
       if (acctOf(e.acct) === "general") genRaw += grossK; else tfRaw += grossK;
     }
@@ -2203,6 +2236,7 @@
         acct: "", memo: "", qty: 0, dps: 0, eventCount: n, payments: payments, freq: freq, isMonthly: isMonthly,
         rate: gr.currency === "USD" ? fx : 1, taxRate: gr.currency === "USD" ? TAX_RATE_USD : TAX_RATE_KRW,
         grossOrigPerMonth: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+        eventDatesByMonth: gr.dates,
         monthsBefore: mBefore, monthsAfter: mAfter, annualBefore: aBefore, annualAfter: aAfter,
         confirmedMonths: [true, true, true, true, true, true, true, true, true, true, true, true],
         entryCount: n, isLedger: true,
@@ -2230,7 +2264,8 @@
             symbol: t.sym,
             amount: amt,
             orig: 0,
-            currency: t.currency
+            currency: t.currency,
+            dates: (t.eventDatesByMonth && t.eventDatesByMonth[m]) ? t.eventDatesByMonth[m] : []
           });
         }
       }
@@ -2252,8 +2287,8 @@
   var yearSheetOpen = false;
   var chartTotals = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
   var chartGeom = null;
-  var chartHover = -1;
-  var selectedMonth = -1;
+  /* v44-64: 기본 선택 달 = 오늘(서울) 기준 이번 달 — 해가 바뀌면 자동으로 1월 */
+  var selectedMonth = seoulTodayYMD().m;
 
   /* ================================================================
    * 행 상태 배지 갱신
@@ -2569,16 +2604,31 @@
     return g.padT + g.plotH - (v / g.maxV) * g.plotH;
   }
 
+  /* v44-64: 막대 위 금액 라벨 — '185만'·'210만' 같은 정수 만 단위 짧은 표기 */
+  function fmtBarLabel(krw) {
+    if (isUsdMode()) return fmtCompactUsd(toUsdFromKrw(krw));
+    var v = Math.round(Number(krw) || 0);
+    if (v <= 0) return "0";
+    if (v >= 1e8) return trimZero((v / 1e8).toFixed(1)) + "억";
+    if (v >= 1e4) return Math.round(v / 1e4).toLocaleString("ko-KR") + "만";
+    if (v >= 1e3) return trimZero((v / 1e3).toFixed(1)) + "천";
+    return String(v);
+  }
+
+  /* v44-64: 도미노 스타일 막대 차트 — 격자선·최대값·툴팁 없음, 막대 위 금액 라벨 상시 표시,
+   * 선택한 달 = 딥그린(#163A2B / 다크 #34D399), 나머지 달 = 연한 세이지(#CBE0D6 / 다크 #2C4037) */
   function drawChart() {
     if (!ctx || !chartGeom) return;
     var g = chartGeom;
     var w = g.w, h = g.h;
     ctx.clearRect(0, 0, w, h);
 
-    var accent = cssVar("--accent") || "#1C4836";
-    var muted = cssVar("--muted") || "#5C6963";
-    var line = cssVar("--line") || "#E1E7E4";
+    var dark = false;
+    try { dark = !!(window.rlIsDark && window.rlIsDark()); } catch (e) { dark = false; }
+    var selColor = dark ? "#34D399" : "#163A2B";
+    var restColor = dark ? "#2C4037" : "#CBE0D6";
     var ink = cssVar("--ink") || "#121916";
+    var muted = cssVar("--muted") || "#5C6963";
     var fontFamily = "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif";
 
     if (g.maxV <= 0) {
@@ -2588,7 +2638,6 @@
       ctx.textBaseline = "middle";
       var hasLoading = currentModel && currentModel.loading && currentModel.loading.length > 0;
       ctx.fillText(hasLoading ? "배당 데이터를 불러오는 중…" : "표시할 월별 배당이 없어요", w / 2, h / 2);
-      // month labels
       ctx.font = "600 11px " + fontFamily;
       ctx.textBaseline = "top";
       for (var z = 0; z < 12; z++) {
@@ -2598,56 +2647,50 @@
       return;
     }
 
-    // 가로 격자선
-    ctx.strokeStyle = line;
-    ctx.lineWidth = 1;
-    for (var gl = 0; gl <= 2; gl++) {
-      var gy = Math.round(g.padT + g.plotH * gl / 2) + 0.5;
-      ctx.beginPath();
-      ctx.moveTo(g.padL, gy);
-      ctx.lineTo(w - g.padR, gy);
-      ctx.stroke();
-    }
-
-    ctx.fillStyle = muted;
-    ctx.font = "600 10px " + fontFamily;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "bottom";
     var hideNow = !!(window.RLHideAmountOn && window.RLHideAmountOn());
-    var usdNow = isUsdMode();
-    ctx.fillText(hideNow ? (usdNow ? "최대 $••••••" : "최대 ••••••원") : ("최대 " + fmtChartCompact(g.maxV) + (usdNow ? "" : "원")), g.padL + 1, g.padT - 4);
-
-    var barW = Math.max(8, Math.min(26, g.colW - 6));
+    var barW = Math.max(8, Math.min(22, g.colW - 7));
+    var baseY = g.padT + g.plotH;
     for (var i = 0; i < 12; i++) {
       var v = chartTotals[i] || 0;
       var cx = g.padL + g.colW * i + g.colW / 2;
       var x = Math.round(cx - barW / 2);
       var yTop = barTopFor(i);
-      var bh = g.padT + g.plotH - yTop;
+      var bh = baseY - yTop;
+      var isSel = (selectedMonth === i);
 
       if (v > 0 && bh > 0) {
-        var isSel = (selectedMonth === i);
-        var isHover = (chartHover === i);
-        ctx.globalAlpha = isSel ? 1 : (isHover ? 0.95 : 0.78);
-        ctx.fillStyle = accent;
-        roundRectPath(ctx, x, yTop, barW, Math.max(2, bh), Math.min(4, barW / 2));
+        ctx.fillStyle = isSel ? selColor : restColor;
+        roundRectPath(ctx, x, yTop, barW, Math.max(2, bh), Math.min(5, barW / 2));
         ctx.fill();
-        ctx.globalAlpha = 1;
-
-        if (w >= 500) {
-          ctx.fillStyle = isSel ? ink : muted;
-          ctx.font = "600 9.5px " + fontFamily;
-          ctx.textAlign = "center";
-          ctx.textBaseline = "bottom";
-          if (!hideNow) ctx.fillText(fmtChartCompact(v), cx, yTop - 3);
-        }
+      } else {
+        /* 빈 달 — 바닥에 얇은 스텁 */
+        ctx.fillStyle = restColor;
+        roundRectPath(ctx, x, baseY - 3, barW, 3, 1.5);
+        ctx.fill();
       }
 
-      ctx.fillStyle = (selectedMonth === i) ? accent : muted;
-      ctx.font = ((selectedMonth === i) ? "800" : "600") + " 11px " + fontFamily;
+      /* 막대 위 금액 라벨 상시 표시 — 좁은 폭에서도 겹치지 않게 자동 축소 */
+      var label = hideNow ? "•••" : fmtBarLabel(v);
+      var fs = g.colW < 30 ? 10 : 10.5;
+      ctx.font = "600 " + fs + "px " + fontFamily;
+      var lw = ctx.measureText(label).width;
+      var maxLw = Math.max(10, g.colW - 1.5);
+      while (lw > maxLw && fs > 7.5) {
+        fs -= 0.5;
+        ctx.font = "600 " + fs + "px " + fontFamily;
+        lw = ctx.measureText(label).width;
+      }
+      ctx.fillStyle = isSel ? ink : muted;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "bottom";
+      ctx.fillText(label, cx, Math.max(fs + 1, yTop - 4));
+
+      /* 월 라벨 */
+      ctx.fillStyle = isSel ? selColor : muted;
+      ctx.font = (isSel ? "700" : "600") + " 11px " + fontFamily;
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
-      ctx.fillText((i + 1) + "월", cx, g.padT + g.plotH + 6);
+      ctx.fillText((i + 1) + "월", cx, baseY + 6);
     }
   }
 
@@ -2666,44 +2709,64 @@
     drawChart();
   }
 
-  function buildTipHtml(idx) {
-    var m = currentModel && currentModel.months ? currentModel.months[idx] : null;
-    if (!m) return "";
-    var after = state.taxMode !== "before";
-    var pastTip = !!(currentModel && currentModel.yearMode === "past");
-    var html = "<div class=\"tip-title\">" + (idx + 1) + "월 · 합계 " + fmtMoney(m.total) + "</div>";
-    if (!m.items.length) {
-      html += "<div class=\"tip-empty\">" + (pastTip ? "배당 기록이 없는 달이에요." : "지급 예상 배당이 없는 달이에요.") + "</div>";
-    } else {
-      for (var i = 0; i < m.items.length; i++) {
-        var it = m.items[i];
-        html += "<div class=\"tip-row\"><span class=\"tk\">" + esc((typeof L.codeOf === "function" ? L.codeOf(it.symbol) : it.symbol)) + "</span><span>" + fmtMoney(it.amount) + "</span></div>";
-      }
+  /* v44-64: 날짜 표기 — 타임스탬프(초) 또는 'YYYY-MM-DD' → 'M/D' */
+  function fmtEventDate(d) {
+    if (typeof d === "number" && isFinite(d) && d > 0) {
+      var dt = new Date(d * 1000);
+      return (dt.getUTCMonth() + 1) + "/" + dt.getUTCDate();
     }
-    html += "<div class=\"tip-foot\">" + (pastTip ? ("배당 실수령 기록 · " + (after ? "세후" : "세전 환산")) : ((after ? "세후" : "세전") + " · " + (isUsdMode() ? "달러 환산($)" : "원화 환산"))) + "</div>";
-    return html;
+    var s = String(d || "");
+    var mm = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (mm) return Number(mm[2]) + "/" + Number(mm[3]);
+    return "";
+  }
+  function fmtItemDates(dates) {
+    if (!dates || !dates.length) return "";
+    var arr = [];
+    for (var i = 0; i < dates.length; i++) {
+      var t = fmtEventDate(dates[i]);
+      if (t && arr.indexOf(t) === -1) arr.push(t);
+    }
+    return arr.join(" · ");
   }
 
-  function positionTip(idx) {
-    if (!chartGeom) return;
-    var g = chartGeom;
-    var tip = els.chartTip;
-    tip.hidden = false;
-    tip.innerHTML = buildTipHtml(idx);
-    var tw = tip.offsetWidth;
-    var th = tip.offsetHeight;
-    var cx = g.padL + g.colW * idx + g.colW / 2;
-    var left = clampNum(cx - tw / 2, 2, Math.max(2, g.w - tw - 2));
-    var yTop = barTopFor(idx);
-    var top = yTop - th - 8;
-    if (top < 2) top = Math.min(g.h - th - 2, yTop + 6);
-    if (top < 2) top = 2;
-    tip.style.left = Math.round(left) + "px";
-    tip.style.top = Math.round(top) + "px";
-  }
-
-  function hideTip() {
-    if (els.chartTip) els.chartTip.hidden = true;
+  /* v44-64: 선택한 달 상세 카드 1장 — '12월 · 2,015,457원' + 종목별 티커·날짜·금액 */
+  function renderMonthDetail(model) {
+    var el = els.monthDetail;
+    if (!el) return;
+    if (!model || !model.months || !model.months[selectedMonth]) { el.innerHTML = ""; return; }
+    var m = selectedMonth;
+    var mo = model.months[m];
+    var past = model.yearMode === "past";
+    var next = model.yearMode === "next";
+    var zero = !(mo.total > 0);
+    var planned = !zero && model.confirmedMonths && !model.confirmedMonths[m];
+    var after = state.taxMode !== "before";
+    var modeText = past ? ("배당 실수령 기록 · " + (after ? "세후" : "세전 환산")) : ((after ? "세후" : "세전") + " · " + (isUsdMode() ? "달러 환산" : "원화 환산"));
+    el.setAttribute("data-month", String(m));
+    var html = '<div class="md-head"><span class="md-month-wrap"><span class="md-month">' + (m + 1) + '월</span>' +
+      (planned ? '<span class="mc-plan-pill" title="' + (next ? "최근 1년 배당 패턴 기준 예상 · 지급 전" : "최근 1년 기준 추정 · 지급·기록 전") + '">예정</span>' : '') +
+      '</span><span class="md-total">' + fmtMoney(mo.total) + '</span></div>' +
+      '<p class="md-sub">' + modeText + '</p>';
+    if (!mo.items.length) {
+      html += '<div class="md-empty">' + (past ? "배당 기록이 없는 달이에요." : "지급 예상 배당이 없는 달이에요.") + '</div>';
+    } else {
+      html += '<ul class="md-list">';
+      for (var i = 0; i < mo.items.length; i++) {
+        var it = mo.items[i];
+        var code = (typeof L.codeOf === "function") ? L.codeOf(it.symbol) : it.symbol;
+        var dTxt = fmtItemDates(it.dates);
+        var whenTxt = past ? "실제 입금 기록" : (planned ? "예상" : "확정");
+        html += '<li class="md-item">' +
+          '<span class="md-date">' + (dTxt || "—") + '</span>' +
+          '<span class="md-main"><span class="md-tick">' + esc(code) + '</span><span class="md-when">' + whenTxt + '</span></span>' +
+          '<span class="md-amt">' + fmtMoney(it.amount) + '</span>' +
+          '</li>';
+      }
+      html += '</ul>';
+    }
+    html += '<p class="md-foot">' + (past ? "배당 실수령 기록에 남긴 실제 입금" : "배당락·지급 기준 최근 1년 이력으로 추정") + '</p>';
+    el.innerHTML = html;
   }
 
   function chartIndexAt(clientX, clientY) {
@@ -2717,10 +2780,18 @@
   }
 
   function setSelectedMonth(idx) {
+    idx = clampNum(Number(idx) || 0, 0, 11);
+    var changed = selectedMonth !== idx;
     selectedMonth = idx;
-    var cards = els.monthGrid.querySelectorAll(".month-card");
+    var cards = els.monthGrid ? els.monthGrid.querySelectorAll(".month-card") : [];
     for (var i = 0; i < cards.length; i++) {
       cards[i].classList.toggle("active", Number(cards[i].getAttribute("data-month")) === idx);
+    }
+    renderMonthDetail(currentModel);
+    if (changed && els.monthDetail) {
+      els.monthDetail.classList.remove("md-anim");
+      void els.monthDetail.offsetWidth; /* 애니메이션 재시작 */
+      els.monthDetail.classList.add("md-anim");
     }
     drawChart();
   }
@@ -2728,54 +2799,24 @@
   function bindChartEvents() {
     var cv = els.chartCanvas;
     if (!cv) return;
-
-    cv.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var idx = chartIndexAt(e.clientX, e.clientY);
-      if (idx < 0) {
-        if (chartHover !== -1) { chartHover = -1; hideTip(); drawChart(); }
-        return;
-      }
-      chartHover = idx;
-      positionTip(idx);
-      drawChart();
-    });
-    cv.addEventListener("pointerleave", function (e) {
-      if (e.pointerType === "touch") return;
-      chartHover = -1;
-      if (selectedMonth < 0) hideTip();
-      else positionTip(selectedMonth);
-      drawChart();
-    });
-    cv.addEventListener("pointerdown", function (e) {
-      var idx = chartIndexAt(e.clientX, e.clientY);
-      if (idx < 0) return;
-      chartHover = idx;
-      setSelectedMonth(idx);
-      positionTip(idx);
-    });
+    /* v44-64: 툴팁 제거 — 막대를 탭하면 그 달이 선택되고 아래 상세 1장이 바로 바뀐다 */
     cv.addEventListener("click", function (e) {
       var idx = chartIndexAt(e.clientX, e.clientY);
       if (idx < 0) return;
-      chartHover = idx;
       setSelectedMonth(idx);
-      positionTip(idx);
     });
-    document.addEventListener("pointerdown", function (e) {
-      var t = e.target;
-      if (els.chartWrap && els.chartWrap.contains(t)) return;
-      if (t && t.closest && t.closest(".month-card")) return;
-      if (selectedMonth >= 0 || chartHover >= 0) {
-        chartHover = -1;
-        hideTip();
-        if (selectedMonth >= 0) setSelectedMonth(-1);
-        else drawChart();
-      }
-    });
+    if (els.monthGrid) {
+      els.monthGrid.addEventListener("click", function (e) {
+        var c = e.target && e.target.closest ? e.target.closest(".month-card") : null;
+        if (!c) return;
+        var mm = Number(c.getAttribute("data-month"));
+        if (isFinite(mm)) setSelectedMonth(mm);
+      });
+    }
   }
 
   /* ================================================================
-   * ③ 월별 카드 그리드
+   * ③ 월별 카드 그리드 (v44-64: 1~12월 전체 보기 접힘 안)
    * ================================================================ */
   function renderMonthGrid(model) {
     var html = "";
@@ -3006,17 +3047,19 @@
     renderFilterBar();
     renderSummary(model, fullModel);
     renderMonthGrid(model);
+    renderMonthDetail(model);
     renderDetail(viewRows, model);
     resizeChart();
     updateIcsButton(model);
     if (yearSheetOpen) renderYearSheet();
-    if (selectedMonth >= 0 && currentModel.months[selectedMonth]) positionTip(selectedMonth);
     if (calDeepLinkPending) applyDeepLink();
   }
 
   /* v43-8: ?month=N 딥링크 — 차트 카드가 아니라 그 달(N월) 카드가
    * 상단 sticky 헤더+서브탭(~102px)과 하단 플로팅 5탭 바(~72px) 사이 안전 영역 한가운데 오도록 스크롤 */
   function findMonthCard(idx) {
+    /* v44-64: 선택 달 상세 카드가 1차 대상 (전체 보기는 접힘 안) */
+    if (els.monthDetail) return els.monthDetail;
     if (!els.monthGrid) return null;
     var cards = els.monthGrid.querySelectorAll(".month-card");
     for (var i = 0; i < cards.length; i++) {
@@ -3093,7 +3136,6 @@
       if (!target) target = document.getElementById("monthChartCard");
       if (currentModel && currentModel.months && currentModel.months[calWantMonth]) {
         setSelectedMonth(calWantMonth);
-        try { positionTip(calWantMonth); } catch (e) {}
       }
     }
     if (calWantMonth >= 0 && !calWantHash) {
@@ -3788,7 +3830,6 @@
     resizeTimer = setTimeout(function () {
       resizeTimer = null;
       resizeChart();
-      if (selectedMonth >= 0) positionTip(selectedMonth);
     }, 100);
   }
 
@@ -4049,7 +4090,7 @@
     });
     if (window.ResizeObserver && els.chartWrap) {
       try {
-        var ro = new ResizeObserver(function () { resizeChart(); if (selectedMonth >= 0) positionTip(selectedMonth); });
+        var ro = new ResizeObserver(function () { resizeChart(); });
         ro.observe(els.chartWrap);
       } catch (e) {}
     }
@@ -4155,9 +4196,9 @@
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-63" defer></script>
-<script src="./rl-info.js?v=44-63" defer></script>
-<script src="./nav-drawer.js?v=44-63" defer></script>
+<script src="./pwa-banner.js?v=44-64" defer></script>
+<script src="./rl-info.js?v=44-64" defer></script>
+<script src="./nav-drawer.js?v=44-64" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

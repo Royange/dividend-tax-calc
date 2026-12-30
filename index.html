@@ -63,7 +63,13 @@
     --bad: #b83c32;
     --bad-soft: #fdecec;
     --radius: 16px;
+    /* v44-64: 실수령 · 원천징수 · 추가 세금 · 추가 건보료 4색 게이지 */
+    --gg-net: #163A2B; --gg-wht: #64748B; --gg-add: #D97706; --gg-nhis: #E03131;
   }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; }
+  }
+  :root[data-theme="dark"] { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
   input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
@@ -223,16 +229,16 @@
   .gauge.over .gauge-foot strong { color: var(--bad); }
   .gauge[hidden] { display: none; }
 
-  /* 부부 반반 분산 비교 — v44-51: 화이트 카드 + 딥그린 1px 테두리 · 큰 딥그린 절약액 */
+  /* 부부 반반 분산 비교 — v44-64: 연한 민트 틴트 + 은은한 민트 테두리 · 선명한 에메랄드 그린 절약액 26px */
   .ab-teaser {
     margin-top: 14px; padding: 16px 16px 14px; border-radius: 20px;
-    border: 1.5px solid #1C4836; background: #FFFFFF;
+    border: 1.5px solid #CFE3DA; background: #EDF5F1;
   }
   .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
   .ab-title { font-size: 13px; font-weight: 600; color: var(--accent-ink, #163A2B); }
   .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
-  .ab-result.good { color: #1C4836; }
-  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #1C4836; }
+  .ab-result.good { color: #0F6B4E; }
+  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #0F6B4E; }
   .ab-result.muted { color: var(--muted); font-weight: 600; }
   .ab-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
   .ab-sub b { color: var(--ink); font-weight: 700; }
@@ -338,18 +344,22 @@
     height: 12px; border-radius: 999px; overflow: hidden;
     display: flex; background: var(--line);
   }
-  .seg-net { background: var(--good); }
-  .seg-wht { background: #7A8A84; }
-  .seg-add { background: var(--warn); }
-  .seg-nhis { background: var(--bad); }
+  .seg-net { background: var(--gg-net); }
+  .seg-wht { background: var(--gg-wht); }
+  .seg-add { background: var(--gg-add); }
+  .seg-nhis { background: var(--gg-nhis); }
   .legend {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px;
-    font-size: 12px; color: var(--muted);
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 9px;
+    font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums;
   }
+  @media (min-width: 460px) { .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; } }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .legend b { color: var(--ink); font-weight: 700; }
   .dot {
     display: inline-block; width: 8px; height: 8px; border-radius: 50%;
-    margin-right: 4px; vertical-align: middle;
+    margin-right: 4px; vertical-align: middle; flex: none;
   }
+  .legend .dot { margin-right: 0; }
 
   .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   table {
@@ -738,7 +748,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-63" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
 </head>
 <body>
 <div class="wrap">
@@ -973,11 +983,11 @@
           <div class="seg-add" id="segAdd" style="width:0%"></div>
           <div class="seg-nhis" id="segNhis" style="width:2.7%"></div>
         </div>
-        <div class="legend">
-          <span><i class="dot" style="background:var(--good)"></i>실수령</span>
-          <span><i class="dot" style="background:#7A8A84"></i>원천징수</span>
-          <span><i class="dot" style="background:var(--warn)"></i>추가 세금</span>
-          <span><i class="dot" style="background:var(--bad)"></i>추가 건보료</span>
+        <div class="legend" id="resultLegend">
+          <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
+          <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
+          <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
+          <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
         </div>
       </div>
 
@@ -1128,8 +1138,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-63"></script>
-<script src="./demo-session.js?v=44-63"></script>
+<script src="./rl-portfolio.js?v=44-64"></script>
+<script src="./demo-session.js?v=44-64"></script>
 <script>
 (function () {
   "use strict";
@@ -3032,10 +3042,19 @@
     syncTopSalaryUI(r);
 
     var denom = div > 0 ? div : 1;
-    document.getElementById("segNet").style.width = (div > 0 ? (r.netYear / denom * 100) : 100).toFixed(1) + "%";
-    document.getElementById("segWht").style.width = (div > 0 ? (r.wht / denom * 100) : 0).toFixed(1) + "%";
-    document.getElementById("segAdd").style.width = (div > 0 ? (r.addTax / denom * 100) : 0).toFixed(1) + "%";
-    document.getElementById("segNhis").style.width = (div > 0 ? (r.nhis / denom * 100) : 0).toFixed(1) + "%";
+    var pctNetTxt = (div > 0 ? (r.netYear / denom * 100) : 100).toFixed(1) + "%";
+    var pctWhtTxt = (div > 0 ? (r.wht / denom * 100) : 0).toFixed(1) + "%";
+    var pctAddTxt = (div > 0 ? (r.addTax / denom * 100) : 0).toFixed(1) + "%";
+    var pctNhisTxt = (div > 0 ? (r.nhis / denom * 100) : 0).toFixed(1) + "%";
+    document.getElementById("segNet").style.width = pctNetTxt;
+    document.getElementById("segWht").style.width = pctWhtTxt;
+    document.getElementById("segAdd").style.width = pctAddTxt;
+    document.getElementById("segNhis").style.width = pctNhisTxt;
+    var _lpn = document.getElementById("legPctNet"), _lpw = document.getElementById("legPctWht"), _lpa = document.getElementById("legPctAdd"), _lph = document.getElementById("legPctNhis");
+    if (_lpn) _lpn.textContent = pctNetTxt;
+    if (_lpw) _lpw.textContent = pctWhtTxt;
+    if (_lpa) _lpa.textContent = pctAddTxt;
+    if (_lph) _lph.textContent = pctNhisTxt;
 
     var alertMsg = document.getElementById("alertMsg");
     if (r.isCapped) {
@@ -3513,9 +3532,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-63" defer></script>
-<script src="./rl-info.js?v=44-63" defer></script>
-<script src="./nav-drawer.js?v=44-63" defer></script>
+<script src="./pwa-banner.js?v=44-64" defer></script>
+<script src="./rl-info.js?v=44-64" defer></script>
+<script src="./nav-drawer.js?v=44-64" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

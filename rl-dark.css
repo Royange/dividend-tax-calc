@@ -346,13 +346,13 @@ body.rl-calc-auto:not(.rl-direct) #v39InputFold { display: none !important; }
 body.rl-calc-auto.rl-direct details.c39s-fold > summary { display: none !important; }
 body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4836); }
 
-/* 부부 50:50 분산 카드 (v44-51 리뉴얼) */
-.ab-teaser { margin-top: 14px; padding: 16px 16px 14px; border-radius: 20px; background: #FFFFFF; border: 1.5px solid #1C4836; box-shadow: 0 2px 10px rgba(28, 72, 54, .08); }
+/* 부부 50:50 분산 카드 (v44-51 리뉴얼 → v44-64 민트 틴트 + 에메랄드 그린 26px) */
+.ab-teaser { margin-top: 14px; padding: 16px 16px 14px; border-radius: 20px; background: #EDF5F1; border: 1.5px solid #CFE3DA; box-shadow: 0 2px 10px rgba(28, 72, 54, .06); }
 .ab-teaser .ab-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
 .ab-teaser .ab-title { font-size: 13px; font-weight: 600; color: var(--accent-ink, #163A2B); letter-spacing: -.02em; }
 .ab-teaser .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink, #121916); word-break: keep-all; }
-.ab-teaser .ab-result.good { color: #1C4836; }
-.ab-teaser .ab-result .ab-big { display: block; margin-top: 2px; font-size: 27px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #1C4836; font-variant-numeric: tabular-nums; word-break: keep-all; }
+.ab-teaser .ab-result.good { color: #0F6B4E; }
+.ab-teaser .ab-result .ab-big { display: block; margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #0F6B4E; font-variant-numeric: tabular-nums; word-break: keep-all; }
 .ab-teaser .ab-result.muted { color: var(--muted, #5C6963); font-weight: 600; }
 .ab-teaser .ab-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted, #5C6963); font-variant-numeric: tabular-nums; word-break: keep-all; }
 .ab-teaser .ab-sub b { color: var(--ink, #121916); font-weight: 700; }
@@ -382,11 +382,11 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
   :root:not([data-theme="light"]) .c39s-dedchips button.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
   :root:not([data-theme="light"]) .c39s-direct { color: #5EBD97; border-color: #5EBD97; }
   :root:not([data-theme="light"]) .c39s-direct.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
-  :root:not([data-theme="light"]) .ab-teaser { background: #1E1B18; border-color: #35A472; }
+  :root:not([data-theme="light"]) .ab-teaser { background: #14261E; border-color: #234235; }
   :root:not([data-theme="light"]) .ab-teaser .ab-title { color: #5EBD97; }
   :root:not([data-theme="light"]) .ab-teaser .ab-result { color: #F3EDE6; }
-  :root:not([data-theme="light"]) .ab-teaser .ab-result.good { color: #5EBD97; }
-  :root:not([data-theme="light"]) .ab-teaser .ab-result .ab-big { color: #35A472; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-result.good { color: #34D399; }
+  :root:not([data-theme="light"]) .ab-teaser .ab-result .ab-big { color: #34D399; }
   :root:not([data-theme="light"]) .ab-teaser .ab-result.muted { color: #B6ABA0; }
   :root:not([data-theme="light"]) .ab-teaser .ab-tip { background: #3B2F15; color: #F0C75E; }
 }
@@ -411,11 +411,11 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 :root[data-theme="dark"] .c39s-dedchips button.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
 :root[data-theme="dark"] .c39s-direct { color: #5EBD97; border-color: #5EBD97; }
 :root[data-theme="dark"] .c39s-direct.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
-:root[data-theme="dark"] .ab-teaser { background: #1E1B18; border-color: #35A472; }
+:root[data-theme="dark"] .ab-teaser { background: #14261E; border-color: #234235; }
 :root[data-theme="dark"] .ab-teaser .ab-title { color: #5EBD97; }
 :root[data-theme="dark"] .ab-teaser .ab-result { color: #F3EDE6; }
-:root[data-theme="dark"] .ab-teaser .ab-result.good { color: #5EBD97; }
-:root[data-theme="dark"] .ab-teaser .ab-result .ab-big { color: #35A472; }
+:root[data-theme="dark"] .ab-teaser .ab-result.good { color: #34D399; }
+:root[data-theme="dark"] .ab-teaser .ab-result .ab-big { color: #34D399; }
 :root[data-theme="dark"] .ab-teaser .ab-result.muted { color: #B6ABA0; }
 :root[data-theme="dark"] .ab-teaser .ab-tip { background: #3B2F15; color: #F0C75E; }
 

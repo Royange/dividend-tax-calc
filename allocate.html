@@ -919,6 +919,18 @@
     background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
   }
   .scn-btn-cancel:active, .scn-btn-save:active { transform: scale(0.98); }
+
+  /* ===== v44-64: 파이어 스타일 네이티브 2탭 [배분안 | 절세 상세] · 10년 누적 절세액 히어로 ===== */
+  .alloc-hero { margin: 0 0 12px; padding: 16px; border-radius: 16px; }
+  .alloc-hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .alloc-hero .hero-label { flex: 1 1 auto; min-width: 0; }
+  .alloc-hero .type-pill { flex: 0 0 auto; font-size: 11px; padding: 3px 9px; background: var(--card); }
+  .alloc-hero .hero-sub .hs-line { display: block; }
+  .f59-tabs { display: flex; gap: 4px; padding: 4px; margin: 2px 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); }
+  .f59-tab { flex: 1 1 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .f59-tab.on { background: var(--accent-ink); color: var(--on-accent); }
+  .f59-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .f59-panel[hidden] { display: none !important; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -969,7 +981,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-63" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-64" />
 </head>
 <body>
 <div class="wrap">
@@ -1067,14 +1079,24 @@
     </div>
   </div>
 
-  <!-- v44-51: 큰 한 줄 액션 결론 카드 — 탭하면 리밸런싱 단계별 가이드가 열림 -->
-  <button type="button" class="rlp-act" id="actCard" aria-haspopup="dialog" aria-controls="rebalSheet">
-    <span class="rlp-act-k" id="actKicker">리밸런싱 결론</span>
-    <span class="rlp-act-main" id="actMain">—</span>
-    <span class="rlp-act-sub" id="actSub">—</span>
-    <span class="rlp-act-go" id="actGo">어떻게 바꾸는지 보기 →</span>
-  </button>
+  <!-- v44-64: 10년 누적 절세액 히어로 카드 1장 (절세계좌 선택 칩은 위 적용 조건 카드) -->
+  <section class="hero-main alloc-hero" id="heroSavingBox" aria-label="10년 누적 절세액">
+    <div class="alloc-hero-top">
+      <div class="hero-label" id="heroSavingLabel"><span class="hl-main">10년 누적 절세액</span><span class="hl-sub">(일반계좌 몰빵 7,309만 − 추천 배분 4,973만)</span></div>
+      <span class="type-pill" id="resultPill">10년 누적 기준</span>
+    </div>
+    <div class="hero-num" id="heroSaving">—</div>
+    <div class="hero-sub" id="heroSavingSub">—</div>
+  </section>
 
+  <!-- v44-64: 파이어 스타일 네이티브 2탭 [배분안 | 절세 상세] -->
+  <div class="f59-tabs" id="allocTabs" role="tablist" aria-label="계좌 배분 보기 전환">
+    <button type="button" class="f59-tab on" id="allocTabPlan" role="tab" aria-selected="true" aria-controls="allocPanelPlan">배분안</button>
+    <button type="button" class="f59-tab" id="allocTabDetail" role="tab" aria-selected="false" aria-controls="allocPanelDetail">절세 상세</button>
+  </div>
+
+  <!-- 배분안 탭 (기본): IRP 팁 + 계좌별 배치표 + STEP 리밸런싱 등 실제 행동 계획 -->
+  <div class="f59-panel" id="allocPanelPlan" role="tabpanel" aria-labelledby="allocTabPlan">
   <!-- v44-51: 계좌 4칸 컬러 배분 바 (연금저축 · IRP · ISA · 일반) + 추천 배치 요약 -->
   <section class="card rlp-acctcard" id="acctBarCard" aria-label="추천 계좌 배분 요약">
     <h2 class="card-title">
@@ -1087,12 +1109,9 @@
     <p class="rlp-accttip" id="acctIrpTip" hidden></p>
   </section>
 
-
-  <!-- v27: 절세계좌 보유분은 리밸런싱에서 제외 — 연동 + 절세계좌 보유분이 있을 때만 표시 -->
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
 
-  <!-- ④ 계좌별 실행 가이드 (v44-51: [#actCard] 탭 → 리밸런싱 가이드 시트로 열림) -->
-  <div id="guideSlot" hidden>
+    <!-- ④ 계좌별 실행 가이드 — STEP 1·2 리밸런싱 스텝 (v44-64: 시트 대신 배분안 탭에 인라인) -->
   <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
     <h2 class="card-title">
       <span class="guide-title">✅ 이렇게 배분해 보세요</span>
@@ -1107,62 +1126,6 @@
       <div class="g-scope-item" id="gScopeCum"><span class="k" id="gScopeCumK">10년 누적 합계</span><span class="v" id="gScopeCumVal">—</span><span class="s" id="gScopeCumSub">—</span></div>
     </div>
     <div id="guideBody"></div>
-  </section>
-  </div>
-
-  <!-- ⑤ 결과 — v43-6: '이렇게 배분해 보세요' 가이드 카드 아래로 이동 -->
-  <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
-    <h2 class="card-title">
-      <span class="ct-l"><span>추천 최적 배분 결과</span><button type="button" class="rl-info-btn" data-rlinfo="allocResult" aria-label="추천 최적 배분 결과 가정 안내">ⓘ</button></span>
-      <span class="type-pill" id="resultPill">N년 누적 기준</span>
-    </h2>
-
-    <div class="hero-main" id="heroSavingBox">
-      <div class="hero-label" id="heroSavingLabel"><span class="hl-main">10년 누적 절세액</span><span class="hl-sub">(세금 + 건보료 − 연금소득세 + 세액공제)</span></div>
-      <div class="hero-num" id="heroSaving">—</div>
-      <div class="hero-sub" id="heroSavingSub">—</div>
-    </div>
-
-    <div class="hero-grid">
-      <div class="hero-box" id="baseBox">
-        <div class="k">일반계좌 몰빵 · N년 총 부담</div>
-        <div class="v" id="baseTotalN">—</div>
-        <div class="m" id="baseTotalNSub">—</div>
-      </div>
-      <div class="hero-box accent" id="recBox">
-        <div class="k">추천 배분 · N년 총 부담</div>
-        <div class="v" id="recTotalN">—</div>
-        <div class="m" id="recTotalNSub">—</div>
-      </div>
-      <div class="hero-box good" id="creditBox">
-        <div class="k" id="creditTitle">세액공제 (첫 해 1회)</div>
-        <div class="v" id="creditVal">—</div>
-        <div class="m" id="creditSub">—</div>
-      </div>
-    </div>
-
-    <!-- v44: 상세(월 적립 안내·문턱 배지·연동 안내)는 접힘 — 첫 화면엔 절세액만 -->
-    <details class="alloc-fold" id="resultMoreFold">
-      <summary>절세액 계산 내역 · 월 적립 · 문턱 확인 보기 ▾</summary>
-      <div class="monthly-summary" id="monthlySummary">—</div>
-      <div class="monthly-guide" id="monthlyGuide" hidden></div>
-
-      <div class="th-list">
-        <div class="th-badge good" id="badgeFin">—</div>
-        <div class="th-badge good" id="badgeLocal">—</div>
-      </div>
-      <p class="hint" id="calcLinkHint">세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전)</strong>이 자동 입력돼요.</p>
-    </details>
-
-    <div class="link-row">
-      <a class="calc-link" id="calcLink" href="./">세금·건보료 계산기 →</a>
-      <a class="calc-link ghost" id="goalLink" href="./goal.html">목표 월배당 설계기 →</a>
-    </div>
-
-    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
-      <summary>계산 과정 자세히 보기 ▾</summary>
-      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
-    </details>
   </section>
 
   <!-- ⑥ 계좌별 배치표 — v44: 접힘 -->
@@ -1224,6 +1187,57 @@
     <ul class="reason-list" id="reasonList"></ul>
     </details>
   </section>
+  </div>
+
+  <!-- 절세 상세 탭: 일반계좌 몰빵 · 추천 배분 · 세액공제 상세 카드 + 계산 내역 + 링크 + 계산 과정 -->
+  <div class="f59-panel" id="allocPanelDetail" role="tabpanel" aria-labelledby="allocTabDetail" hidden>
+  <!-- ⑤ 결과 (절세 상세 탭) — 일반계좌 몰빵 · 추천 배분 · 세액공제 상세 카드 -->
+  <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
+    <h2 class="card-title">
+      <span class="ct-l"><span>추천 최적 배분 결과</span><button type="button" class="rl-info-btn" data-rlinfo="allocResult" aria-label="추천 최적 배분 결과 가정 안내">ⓘ</button></span>
+    </h2>
+
+    <div class="hero-grid">
+      <div class="hero-box" id="baseBox">
+        <div class="k">일반계좌 몰빵 · N년 총 부담</div>
+        <div class="v" id="baseTotalN">—</div>
+        <div class="m" id="baseTotalNSub">—</div>
+      </div>
+      <div class="hero-box accent" id="recBox">
+        <div class="k">추천 배분 · N년 총 부담</div>
+        <div class="v" id="recTotalN">—</div>
+        <div class="m" id="recTotalNSub">—</div>
+      </div>
+      <div class="hero-box good" id="creditBox">
+        <div class="k" id="creditTitle">세액공제 (첫 해 1회)</div>
+        <div class="v" id="creditVal">—</div>
+        <div class="m" id="creditSub">—</div>
+      </div>
+    </div>
+
+    <!-- v44: 상세(월 적립 안내·문턱 배지·연동 안내)는 접힘 — 첫 화면엔 절세액만 -->
+    <details class="alloc-fold" id="resultMoreFold">
+      <summary>절세액 계산 내역 · 월 적립 · 문턱 확인 보기 ▾</summary>
+      <div class="monthly-summary" id="monthlySummary">—</div>
+      <div class="monthly-guide" id="monthlyGuide" hidden></div>
+
+      <div class="th-list">
+        <div class="th-badge good" id="badgeFin">—</div>
+        <div class="th-badge good" id="badgeLocal">—</div>
+      </div>
+      <p class="hint" id="calcLinkHint">세금·건보료 계산기에는 추천 배분 후 <strong>일반계좌에 남은 예상 연 배당(세전)</strong>이 자동 입력돼요.</p>
+    </details>
+
+    <div class="link-row">
+      <a class="calc-link" id="calcLink" href="./">세금·건보료 계산기 →</a>
+      <a class="calc-link ghost" id="goalLink" href="./goal.html">목표 월배당 설계기 →</a>
+    </div>
+
+    <details id="calcDetails" style="margin-top:12px; border-top:1px solid var(--line); padding-top:10px;">
+      <summary>계산 과정 자세히 보기 ▾</summary>
+      <div class="detail-body" id="calcBody" style="margin-top:8px;"></div>
+    </details>
+  </section>
 
   <!-- ⑦ 비교 차트 — v44: 접힘 -->
   <section class="card">
@@ -1255,7 +1269,7 @@
     <p class="hint" id="baseNote"></p>
     </details>
   </section>
-
+  </div>
 </div>
 
 <!-- v44-51: 리밸런싱 단계별 가이드 시트 (액션 카드 탭 → 열림) -->
@@ -1497,8 +1511,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-63"></script>
-<script src="./demo-session.js?v=44-63"></script>
+<script src="./rl-portfolio.js?v=44-64"></script>
+<script src="./demo-session.js?v=44-64"></script>
 <script>
 (function () {
   "use strict";
@@ -2618,16 +2632,18 @@
     var N = r.input.N;
     var mm = r.input.monthlyMan;
     resultPill.textContent = N + "년 누적 기준";
+    /* v44-64: 괄호 공식 → 실제 숫자 비교 (일반계좌 몰빵 X − 추천 배분 Y) */
     heroSavingLabel.innerHTML = '<span class="hl-main">' + N + "년 누적 절세액</span>" +
-      '<span class="hl-sub">(세금 + 건보료 − 연금소득세 + 세액공제)</span>';
+      '<span class="hl-sub">(일반계좌 몰빵 ' + fmtManNum(r.baseBurdenN) + '만 − 추천 배분 ' + fmtManNum(r.recBurdenN) + '만)</span>';
     heroSaving.textContent = fmtMan(r.savingN);
     var pctText = (r.baseBurdenN >= 100000 && r.baseBurdenN > 0)
       ? (r.savingN >= 0
         ? " · 일반계좌 몰빵 대비 " + (Math.round((r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 절감"
         : " · 일반계좌 몰빵보다 " + (Math.round((-r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 더 부담")
       : "";
-    heroSavingSub.textContent = "연 평균 절세액 " + fmtMan(r.savingAvg) + pctText +
-      " · 세금 " + fmtMan(r.taxSavingN) + " + 건보료 " + fmtMan(r.nhisSavingN);
+    /* v44-64: 세액공제(공제)가 이중 가산이 아니라 세금·공제 절약액에 이미 포함됨을 명확히 */
+    heroSavingSub.innerHTML = '<span class="hs-line">연 평균 절세액 ' + fmtMan(r.savingAvg) + pctText + '</span>' +
+      '<span class="hs-line">세금·공제 절약 ' + fmtMan(r.taxSavingN) + '(공제 ' + fmtMan(r.credit) + ' 포함) + 건보료 절약 ' + fmtMan(r.nhisSavingN) + '</span>';
     heroSavingBox.classList.toggle("done", r.savingN > 0);
 
     baseBox.querySelector(".k").textContent = "일반계좌 몰빵 · " + N + "년 총 부담";
@@ -3872,6 +3888,27 @@
     if (!fromPop && window.RLBackStack) window.RLBackStack.close("rebalSheet");
   }
 
+  /* v44-64: 결과 2탭 (배분안 | 절세 상세) — fire.html 2탭과 같은 방식 */
+  var allocTabPlanEl = $("allocTabPlan"), allocTabDetailEl = $("allocTabDetail");
+  var allocPanelPlanEl = $("allocPanelPlan"), allocPanelDetailEl = $("allocPanelDetail");
+  var activeAllocTab = "plan";
+  function setAllocTab(tab) {
+    var isDetail = tab === "detail";
+    activeAllocTab = isDetail ? "detail" : "plan";
+    if (allocTabPlanEl) { allocTabPlanEl.classList.toggle("on", !isDetail); allocTabPlanEl.setAttribute("aria-selected", !isDetail ? "true" : "false"); }
+    if (allocTabDetailEl) { allocTabDetailEl.classList.toggle("on", isDetail); allocTabDetailEl.setAttribute("aria-selected", isDetail ? "true" : "false"); }
+    if (allocPanelPlanEl) allocPanelPlanEl.hidden = isDetail;
+    if (allocPanelDetailEl) allocPanelDetailEl.hidden = !isDetail;
+    /* 숨김 → 표시 전환 직후 캔버스 폭이 0이었을 수 있어 열려 있으면 다시 그린다 */
+    if (isDetail && typeof allocChartFoldEl !== "undefined" && allocChartFoldEl && allocChartFoldEl.open && lastResult) {
+      setTimeout(function () { try { drawChart(lastResult); } catch (e) {} }, 0);
+    }
+  }
+  function bindAllocTabs() {
+    if (allocTabPlanEl) allocTabPlanEl.addEventListener("click", function () { setAllocTab("plan"); });
+    if (allocTabDetailEl) allocTabDetailEl.addEventListener("click", function () { setAllocTab("detail"); });
+  }
+
   function bindRlpUI() {
     rlpRenderChip();
     if (rlpChipEl) rlpChipEl.addEventListener("click", function () {
@@ -4518,6 +4555,7 @@
   initScenarios(); // v43: 사용자가 저장한 플랜만 로드 (자동 '내 기본 플랜' 없음)
   bindScenarioUI();
   bindRlpUI(); /* v44-51: 포트폴리오 칩 · 직접 계산하기 · 액션 카드 → 리밸런싱 가이드 */
+  bindAllocTabs(); /* v44-64: 2탭 [배분안 | 절세 상세] */
   pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -4553,9 +4591,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-63" defer></script>
-<script src="./rl-info.js?v=44-63" defer></script>
-<script src="./nav-drawer.js?v=44-63" defer></script>
+<script src="./pwa-banner.js?v=44-64" defer></script>
+<script src="./rl-info.js?v=44-64" defer></script>
+<script src="./nav-drawer.js?v=44-64" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
