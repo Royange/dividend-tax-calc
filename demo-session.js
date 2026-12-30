@@ -1,5 +1,5 @@
 /*
- * 로냥랩 배당 연구소 — v44-16 샘플 체험 세션 헬퍼 (window.RLDemoSession)
+ * 배당연구소 — v44-16 샘플 체험 세션 헬퍼 (window.RLDemoSession)
  * ----------------------------------------------------------------------------
  * home.html의 [샘플로 체험하기]는 샘플 3종목(SCHD 100 · JEPI 50 · O 30)을
  * localStorage `rl_portfolio_v1`(demoPreview: true)에 넣어 다른 탭과 같은 체험을 보여 줍니다.

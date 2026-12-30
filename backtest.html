@@ -33,18 +33,18 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/backtest.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="실제 종목 포트폴리오 백테스트 | 로냥랩 배당 연구소" />
+<meta property="og:title" content="실제 종목 포트폴리오 백테스트 | 배당연구소" />
 <meta property="og:description" content="원하는 티커를 넣으면 실제 과거 주가·배당으로 수익률, 최대 낙폭, 배당 재투자 비교, 보수적·기본·낙관적 시나리오를 한눈에 계산합니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/backtest.html" />
-<meta property="og:site_name" content="로냥랩 배당 연구소" />
+<meta property="og:site_name" content="배당연구소" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta property="og:image:alt" content="배당연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
-<title>실제 종목 포트폴리오 백테스트 (배당 재투자·시나리오) | 로냥랩 배당 연구소</title>
+<title>실제 종목 포트폴리오 백테스트 (배당 재투자·시나리오) | 배당연구소</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -655,7 +655,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "로냥랩 배당 연구소",
+        "name": "배당연구소",
         "url": "https://ronyanglab.com/"
       }
     },
@@ -680,7 +680,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-59" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-60" />
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #163A2B; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -692,7 +692,7 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
+  <nav class="top-tabs" aria-label="배당연구소 도구 메뉴">
     <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금</a>
@@ -745,7 +745,7 @@
     <div class="bt-panel" id="panelPast" role="tabpanel" aria-labelledby="tabPast">
     <section class="card" aria-label="핵심 지표">
       <h2 class="card-title">
-        <span>핵심 지표</span>
+        <span class="ct-l"><span>핵심 지표</span><button type="button" class="rl-info-btn" data-rlinfo="btKpi" aria-label="핵심 지표 계산 기준 안내">ⓘ</button></span>
         <span class="sub" id="rangeSummary">—</span>
       </h2>
 
@@ -775,13 +775,11 @@
       </div>
 
       <div class="compare-box" id="compareBox" aria-label="배당 재투자 ON/OFF 비교"></div>
-      <p class="hint" id="cashCompareNote">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령한(생활비 등으로 꺼내 쓰는) 경우예요. <strong>남은 주식 평가액 + 누적 수령 배당금</strong>을 합산한 값과 배당 재투자 ON의 차이가 순수 <strong>복리 효과</strong>입니다.</p>
-      <p class="hint" id="dataStamp"></p>
     </section>
 
     <section class="card" aria-label="과거 수익률 비교 차트">
       <h2 class="card-title">
-        <span>과거 수익률 비교 차트</span>
+        <span class="ct-l"><span>과거 수익률 비교 차트</span><button type="button" class="rl-info-btn" data-rlinfo="btPastChart" aria-label="과거 성과 차트 기준 안내">ⓘ</button></span>
         <span class="sub" id="scenarioBadge">실제 과거 데이터</span>
       </h2>
       <div class="compare-box" id="benchSummary" aria-label="벤치마크 비교 요약" hidden></div>
@@ -790,8 +788,6 @@
         <canvas id="chartCanvas" role="img" aria-label="실제 과거 데이터 기준 포트폴리오 자산 변화: 내 포트폴리오, 현금 수령 시, 투자 원금, 벤치마크 비교 곡선"></canvas>
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
-      <p class="hint" id="scenarioNote"></p>
-      <p class="hint" id="cashChartNote">곡선 설명 · <strong>현금 수령 (OFF)</strong>는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
     </section>
 
     </div><!-- /panelPast -->
@@ -799,7 +795,7 @@
     <div class="bt-panel" id="panelFuture" role="tabpanel" aria-labelledby="tabFuture" hidden>
     <section class="card" id="futureCard" aria-label="미래 복리 시뮬레이션">
       <h2 class="card-title">
-        <span>미래 복리 시뮬레이션</span>
+        <span class="ct-l"><span>미래 복리 시뮬레이션</span><button type="button" class="rl-info-btn" data-rlinfo="btFuture" aria-label="미래 복리 시뮬레이션 가정 안내">ⓘ</button></span>
         <span class="sub" id="simScenarioBadge">시나리오 ±3.0%p</span>
       </h2>
       <p class="hint sim-lead"><strong>주가 상승률</strong>·<strong>배당수익률</strong>을 가정해 <strong>재투자 ON</strong>과 <strong>현금 수령 OFF</strong>의 장기 차이를 보여 줘요.</p>
@@ -851,7 +847,6 @@
         <button type="button" class="chip" id="simPullPastBtn">↩︎ 과거 백테스트 결과값 가져오기</button>
         <button type="button" class="chip" id="simSyncCoreBtn">초기·월 적립금과 동기화</button>
       </div>
-      <p class="hint" id="simAutoHint"></p>
 
       <div class="field" style="margin-top:14px;">
         <div class="field-top">
@@ -882,16 +877,12 @@
           <tbody id="simTableBody"></tbody>
         </table>
       </div>
-      <p class="hint">재투자 복리 차이는 <strong>재투자 ON 최종 자산 − 현금 수령 OFF 합계(남은 주식 평가액 + 수령한 배당금)</strong>입니다. 월 예상 배당금은 마지막 달에 받는 배당금(세전) 기준이에요.</p>
 
       <div class="legend" id="simLegend"></div>
       <div class="chart-wrap" id="simChartWrap">
         <canvas id="simChartCanvas" role="img" aria-label="미래 복리 시뮬레이션: 낙관적·기본·보수적 시나리오(재투자 ON), 현금 수령 OFF, 투자 원금 곡선"></canvas>
         <div class="tooltip" id="simChartTooltip" hidden></div>
       </div>
-      <p class="hint" id="simCalcNote"></p>
-      <p class="hint">단순 연평균 수익률·배당률을 가정한 참고용 미래 시뮬레이션이며, 세금·수수료·환율·실제 변동성은 반영하지 않았습니다.</p>
-      <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
     </section>
     </div><!-- /panelFuture -->
 
@@ -1048,7 +1039,24 @@
 <script>
 const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 </script>
-<script src="./demo-session.js?v=44-59"></script>
+<!-- ============ v44-60: ⓘ 정보 바텀시트 소스 (rl-info.js) ============ -->
+<div class="rli-src" id="rli-btKpi" data-title="핵심 지표 계산 기준" hidden>
+  <p class="hint" id="cashCompareNote">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령한(생활비 등으로 꺼내 쓰는) 경우예요. <strong>남은 주식 평가액 + 누적 수령 배당금</strong>을 합산한 값과 배당 재투자 ON의 차이가 순수 <strong>복리 효과</strong>입니다.</p>
+      <p class="hint" id="dataStamp"></p>
+</div>
+<div class="rli-src" id="rli-btPastChart" data-title="과거 성과 차트 기준" hidden>
+  <p class="hint" id="scenarioNote"></p>
+      <p class="hint" id="cashChartNote">곡선 설명 · <strong>현금 수령 (OFF)</strong>는 배당금을 다시 투자하지 않고 현금으로 수령한 경우로 <strong>남은 주식 평가액 + 수령한 배당금</strong> 합계 기준이며, 배당 재투자 ON과의 차이가 재투자 복리 효과예요.</p>
+</div>
+<div class="rli-src" id="rli-btFuture" data-title="미래 복리 시뮬레이션 가정" hidden>
+  <p class="hint" id="simAutoHint"></p>
+  <p class="hint">재투자 복리 차이는 <strong>재투자 ON 최종 자산 − 현금 수령 OFF 합계(남은 주식 평가액 + 수령한 배당금)</strong>입니다. 월 예상 배당금은 마지막 달에 받는 배당금(세전) 기준이에요.</p>
+  <p class="hint" id="simCalcNote"></p>
+      <p class="hint">단순 연평균 수익률·배당률을 가정한 참고용 미래 시뮬레이션이며, 세금·수수료·환율·실제 변동성은 반영하지 않았습니다.</p>
+      <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
+</div>
+
+<script src="./demo-session.js?v=44-60"></script>
 <script>
 (function () {
   "use strict";
@@ -4670,8 +4678,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-59" defer></script>
-<script src="./nav-drawer.js?v=44-59" defer></script>
+
+<script src="./pwa-banner.js?v=44-60" defer></script>
+<script src="./rl-info.js?v=44-60" defer></script>
+<script src="./nav-drawer.js?v=44-60" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

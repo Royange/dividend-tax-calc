@@ -1,5 +1,5 @@
 /*
- * 로냥랩 배당 연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
+ * 배당연구소 v43 — 업비트식 하단 5탭 내비게이션 (nav-drawer.js)
  *   v44-50: 더보기 시트 `네이버 카페 (질문·요청)` · `💡 기능 요청 / 오류 제보` 링크를 `💬 문의하기` 카드 1개로 통합 — 앱 안 문의하기 바텀시트(분류·제목·내용·답변받을 이메일 + [보내기] → 기존 Google Form formResponse 백그라운드 전송 · 완료 화면 내장 · 실패 시에만 구글 폼 새 창 링크)
  *   v44-49: 홈 빈 상태(첫인상) 리뉴얼 — 다크모드 CTA 밝은 에메랄드 · `샘플로 체험하기` 아웃라인 버튼 · 바로가기 5개 카드 그리드 · 전 탭 하단 웹 푸터·중복 설명·기능 요청 버튼·홈 화면 추가 안내 제거(더보기로 통합)
  *   v44-48: 자산 탭 하단 다이어트 — 내 포트폴리오 맨 아래의 계산 기준·한계·계산 방법/FAQ 카드·기능 요청 버튼·홈 화면 추가 안내·중복 푸터 제거(더보기로 통합) · 더보기 시트에 `기능 요청 / 오류 제보` 1줄 추가
@@ -24,7 +24,7 @@
  *        Pretendard Variable 폰트·활성 홈 아이콘(채움) 적용
  * ------------------------------------------------------------
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
- *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '로냥랩 배당 연구소', 누르면 홈 '/')
+ *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '배당연구소', 누르면 홈 '/')
  *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #1C4836)
  *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록(portfolio.html?tab=ledger) (2탭)
  *      · 계산(v44-46 · 홈 바로가기 5개와 1:1): 세금 · 월별 배당 · 비중(portfolio.html#weight) · 계좌 배분 · 파이어
@@ -229,8 +229,9 @@
       files: ["index.html", "calendar.html", "allocate.html", "goal.html", "fire.html"] },
     { id: "stocks", label: "발굴", href: "./ranking.html", icon: "i-stocks",
       files: ["ranking.html", "compare.html", "backtest.html"] },
-    { id: "more", label: "더보기", action: "more", icon: "i-more",
-      files: ["guide.html", "cases.html", "about.html", "privacy.html"] }
+    /* v44-60: `더보기` 탭 = 드로어 시트 대신 풀 화면 more.html (토스 `전체` 탭 스타일 · 하단 탭 활성 유지) */
+    { id: "more", label: "더보기", href: "./more.html", icon: "i-more",
+      files: ["more.html", "guide.html", "cases.html", "about.html", "privacy.html"] }
   ];
 
   var SUBTABS = {
@@ -253,8 +254,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-59";
+  var APP_VERSION = "v44-60";
   var UPDATES = [
+    { ver: "v44-60", text: "앱 전체 네이티브화 마무리 — 브랜드 `배당연구소` 통일 · 남은 탭 설명은 `ⓘ` 바텀시트로(세금·월별 배당·계좌 배분·목표 월배당·백테스트·비교) · 가이드·사례집·소개·개인정보 아코디언 + 내용 최신화(업데이트 내역 최신 5개 + 이전 기록 더 보기) · 하단 `더보기` 탭이 풀 화면 more.html 로 이동 · 파이어 은퇴 분석 ↑ 버튼 겹침 수정", date: "2026-12-30" },
     { ver: "v44-59", text: "파이어 앱 개편 — 그래프·은퇴 분석 2탭 · 시나리오(보수·기본·낙관) 선택 1곡선 · 긴 설명은 ⓘ 바텀시트(파이어 계산 원리·D-데이 기준·은퇴 후 현금흐름·지역 건보료·계산 과정) · 슬림 D-데이 카드 · 홈 파이어 D-데이 0일 일치", date: "2026-12-30" },
     { ver: "v44-58", text: "파이어 데이 홈 1줄 카드 연동 — 파이어 D-데이 카드 [홈에 표시] 토글 + 홈 🔥 목표 나이·D-day·진행률 + 월 10만 원 더 모으면 N일 단축 + ×로 숨기기", date: "2026-12-30" },
     { ver: "v44-57", text: "전 화면 타이포그래피 통일 — 800·900 볼드 제거, 히어로 숫자 26~28px·700, 제목 600, 목록명 500 · 홈·자산 기준", date: "2026-12-30" },
@@ -968,7 +970,7 @@
         "</div>" +
         '<button type="button" class="rl-add-btn" id="' + PWA_BTN_ID + '">' + svgIcon("i-phone") + "앱처럼 홈 화면에 추가</button>" +
         '<div class="rl-sheet-note">로그인·회원가입 없이 무료 · 입력값은 기기에만 저장</div>' +
-        '<div class="rl-sheet-ver" id="rlSheetVer">로냥랩 배당 연구소 · <b>' + APP_VERSION + '</b></div>' +
+        '<div class="rl-sheet-ver" id="rlSheetVer">배당연구소 · <b>' + APP_VERSION + '</b></div>' +
       "</div>";
 
     document.body.appendChild(sheet);
@@ -1531,10 +1533,32 @@
 
   /* ---------- v41: 맨 위로 버튼 (플로팅 5탭 바 위 · 탭을 가리지 않음) ---------- */
   var topBtnEl = null;
+  var topBtnLastY = 0;
+  var topBtnHideT = 0;
+  /* v44-60: 맨 위로 ↑ 버튼이 읽는 중인 내용(예: 파이어 은퇴 분석 `세후·건보 후 월 실수령 …원`)을 가리던 문제 수정 —
+     스크롤을 내릴 때는 숨기고, 위로 스크롤할 때만 잠깐 보여 준 뒤 스크롤이 멈추고 1.6초 뒤 자동으로 숨긴다. */
+  function setTopBtnShow(on) {
+    if (!topBtnEl) return;
+    topBtnEl.classList.toggle("is-show", !!on);
+  }
   function updateTopBtn() {
     if (!topBtnEl) return;
     var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    topBtnEl.classList.toggle("is-show", y > 360);
+    var dy = y - topBtnLastY;
+    topBtnLastY = y;
+    if (y <= 360) {
+      if (topBtnHideT) { clearTimeout(topBtnHideT); topBtnHideT = 0; }
+      setTopBtnShow(false);
+      return;
+    }
+    if (dy < -1) {
+      setTopBtnShow(true);
+      if (topBtnHideT) clearTimeout(topBtnHideT);
+      topBtnHideT = setTimeout(function () { topBtnHideT = 0; setTopBtnShow(false); }, 1600);
+    } else if (dy > 1) {
+      if (topBtnHideT) { clearTimeout(topBtnHideT); topBtnHideT = 0; }
+      setTopBtnShow(false);
+    }
   }
   function initTopButton() {
     if (document.getElementById("rlTopBtn")) return;
@@ -1573,14 +1597,8 @@
     var subsw = buildSubSwitch();
     if (subsw) document.body.insertBefore(subsw, subs ? subs.nextSibling : top.nextSibling);
     document.body.appendChild(bar);
-    moreBtnEl = bar.querySelector("#" + MORE_BTN_ID);
-    if (moreBtnEl) {
-      moreBtnEl.addEventListener("click", function () {
-        if (moreOpen) closeMore(true);
-        else openMore();
-      });
-    }
-    buildMoreSheet();
+    /* v44-60: 하단 `더보기` 탭은 <a href="./more.html"> 로 이동 — 옛 더보기 드로어 시트(buildMoreSheet)는 더 이상 만들지 않는다.
+       문의하기 바텀시트(RLInquiry)는 more.html 에서도 그대로 호출하므로 계속 준비해 둔다. */
     buildInquirySheet();
     initHideAmount();
     initTopButton();

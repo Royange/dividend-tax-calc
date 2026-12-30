@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-30 · **v44-59** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-30 · **v44-60** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -13,7 +13,7 @@
 | 루트 미러 | `Royange/royange.github.io` (public, `CNAME`=ronyanglab.com) — `index.html`(= `home.html` 미러, 상대경로 `./`→`/dividend-tax-calc/...` 치환) · `404.html` · `sitemap.xml` · `robots.txt` · `.nojekyll` · `.well-known/assetlinks.json` |
 | Android 앱 | TWA **`com.ronyanglab.twa`** (`배당연구소 - 배당 관리의 모든 것`, 1.0.0, Google Play) — ronyanglab.com을 로드하므로 **웹만 고치면 앱 자동 반영**(.aab 재업로드 불필요) |
 
-- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-59">`로 공유.
+- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-60">`로 공유.
 - 외부 의존: Pretendard(jsDelivr) · GA4(`G-J96D86H5EG`) · AdSense(`ca-pub-8460879372485255`) · 환율 `api.frankfurter.dev` · 시세는 Cloudflare Worker **`ronyang-chart`**(`https://ronyang-chart.kimjy882.workers.dev` → Yahoo chart/search 중계; 소스 `worker/worker.js`, 실제 배포는 Cloudflare 대시보드 붙여넣기) · OCR은 `portfolio.html`만 Tesseract.js(jsDelivr).
 - 배포 확인: push 뒤 Pages 캐시로 최대 ~10분 옛 파일이 보일 수 있음. `gh api repos/Royange/dividend-tax-calc/pages --jq .status` → `built` + 라이브 URL 200 확인.
 
@@ -32,18 +32,20 @@
 | `allocate.html` | 계좌 배분 최적화(일반·ISA·연금저축·IRP) |
 | `goal.html` | 목표 월배당 설계기 |
 | `fire.html` | 파이어(은퇴) 계산기 — 필요 자산·D-데이·연 기대수익률 |
-| `guide.html`·`cases.html`·`about.html`·`privacy.html` | 계산 원리·FAQ / 사례·한도표 / 소개·**최근 업데이트 changelog** / 개인정보처리방침 |
+| `guide.html`·`cases.html`·`about.html`·`privacy.html` | 계산 원리·FAQ / 사례·한도표 / 소개·**최근 업데이트 changelog** / 개인정보처리방침 (v44-60 아코디언 카드) |
+| `more.html` | **더보기 풀 화면**(v44-60) — 하단 `더보기` 탭. 도구·안내·설정 3그룹 · 다크 모드 · 백업/복원(시트) · 문의하기 · 업데이트 내역 |
 | `404.html` | 404 페이지 (루트 미러와 같은 파일) |
 
 ### 공용 (전 페이지)
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-59'`** + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-60'`** + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
 | `rl-portfolio.js` | 멀티 포트폴리오 (`rl_portfolios_v1` → 선택/합산을 `rl_portfolio_v1`에 미러) |
+| `rl-info.js` | v44-60 공용 `ⓘ` 정보 바텀시트 — `[data-rlinfo="key"]` 버튼 → 숨겨 둔 `.rli-src#rli-key` 문단을 시트로 표시(RLBackStack `rlInfo`) |
 | `demo-session.js` · `pwa-banner.js` · `range-guard.js` | 샘플 체험 세션 · PWA 설치 도우미 · 모바일 슬라이더 가드 |
 | `manifest.webmanifest` | PWA 매니페스트(이름 배당연구소, `#163A2B`, 아이콘 `icons/`) |
 
@@ -74,6 +76,6 @@
 
 ## 4. 현재 버전 · 남은 일
 
-- **v44-59** (2026-12-30) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
-- 해결됨(v44-59): 파이어 D-day 불일치 — `fire.html`이 `rl_fire_home_v1.targetDateIso`를 오늘(서울)+`Math.round(d0)`일로 저장해 홈 카드 `D-N일`과 같은 날 0일 오차로 일치.
+- **v44-60** (2026-12-30) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 해결됨(v44-60): 브랜드 `배당연구소` 통일 · 남은 탭 설명 `ⓘ` 시트(`rl-info.js`) · 가이드·사례집·소개·개인정보 아코디언 + 내용 최신화 · `더보기` 풀 화면 `more.html` · 파이어 ↑ 버튼 겹침 수정(위로 스크롤할 때만 표시).
 - 데이터는 매일 07:40·07:50 KST Actions가 자동 커밋(`chore(data): daily … snapshot`) — 손으로 건드리지 말 것.

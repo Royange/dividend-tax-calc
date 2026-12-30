@@ -25,15 +25,15 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/allocate.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="계좌 배분 최적화 — 일반·ISA·연금저축·IRP 세금 최적 배분 | 로냥랩 배당 연구소" />
+<meta property="og:title" content="계좌 배분 최적화 — 일반·ISA·연금저축·IRP 세금 최적 배분 | 배당연구소" />
 <meta property="og:description" content="투자금과 자산군 비중을 넣으면 일반계좌 몰빵 대비 세금·건보료가 얼마나 줄어드는지 비교하고 계좌별 배치표를 제안합니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/allocate.html" />
-<meta property="og:site_name" content="로냥랩 배당 연구소" />
+<meta property="og:site_name" content="배당연구소" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta property="og:image:alt" content="배당연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>계좌 배분 최적화 — 일반·ISA·연금저축·IRP 세금 최적 배분 | 로냥랩 배당 연구소</title>
+<title>계좌 배분 최적화 — 일반·ISA·연금저축·IRP 세금 최적 배분 | 배당연구소</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -944,7 +944,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "로냥랩 배당 연구소",
+        "name": "배당연구소",
         "url": "https://ronyanglab.com/"
       }
     },
@@ -969,11 +969,11 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-59" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-60" />
 </head>
 <body>
 <div class="wrap">
-  <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
+  <nav class="top-tabs" aria-label="배당연구소 도구 메뉴">
     <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금</a>
@@ -1078,12 +1078,11 @@
   <!-- v44-51: 계좌 4칸 컬러 배분 바 (연금저축 · IRP · ISA · 일반) + 추천 배치 요약 -->
   <section class="card rlp-acctcard" id="acctBarCard" aria-label="추천 계좌 배분 요약">
     <h2 class="card-title">
-      <span>추천 계좌 배분</span>
+      <span class="ct-l"><span>추천 계좌 배분</span><button type="button" class="rl-info-btn" data-rlinfo="allocAcct" aria-label="추천 계좌 배분 순서 안내">ⓘ</button></span>
       <span class="tsub" id="acctBarBasis">올해 기준</span>
     </h2>
     <div class="rlp-acctbar" id="acctBar" role="img" aria-label="계좌별 추천 배분 비중"></div>
     <ul class="rlp-acctlist" id="acctBarList"></ul>
-    <p class="rlp-acctsum" id="acctBarSum">연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.</p>
     <!-- v44-55: IRP 체크했는데 0원일 때 — 실전 절세 활용 팁 -->
     <p class="rlp-accttip" id="acctIrpTip" hidden></p>
   </section>
@@ -1114,7 +1113,7 @@
   <!-- ⑤ 결과 — v43-6: '이렇게 배분해 보세요' 가이드 카드 아래로 이동 -->
   <section class="card" id="resultCard" aria-label="추천 최적 배분 결과">
     <h2 class="card-title">
-      <span>추천 최적 배분 결과</span>
+      <span class="ct-l"><span>추천 최적 배분 결과</span><button type="button" class="rl-info-btn" data-rlinfo="allocResult" aria-label="추천 최적 배분 결과 가정 안내">ⓘ</button></span>
       <span class="type-pill" id="resultPill">N년 누적 기준</span>
     </h2>
 
@@ -1141,8 +1140,6 @@
         <div class="m" id="creditSub">—</div>
       </div>
     </div>
-
-    <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 
     <!-- v44: 상세(월 적립 안내·문턱 배지·연동 안내)는 접힘 — 첫 화면엔 절세액만 -->
     <details class="alloc-fold" id="resultMoreFold">
@@ -1492,8 +1489,16 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-59"></script>
-<script src="./demo-session.js?v=44-59"></script>
+<!-- ============ v44-60: ⓘ 정보 바텀시트 소스 (rl-info.js) ============ -->
+<div class="rli-src" id="rli-allocAcct" data-title="추천 계좌 배분 순서" hidden>
+  <p class="rlp-acctsum" id="acctBarSum">연금저축 → IRP → ISA → 일반계좌 순으로, 배당수익률(세금 부담) 높은 자산부터 담아요.</p>
+</div>
+<div class="rli-src" id="rli-allocResult" data-title="절세액 비교 가정" hidden>
+  <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
+</div>
+
+<script src="./rl-portfolio.js?v=44-60"></script>
+<script src="./demo-session.js?v=44-60"></script>
 <script>
 (function () {
   "use strict";
@@ -4547,8 +4552,10 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-59" defer></script>
-<script src="./nav-drawer.js?v=44-59" defer></script>
+
+<script src="./pwa-banner.js?v=44-60" defer></script>
+<script src="./rl-info.js?v=44-60" defer></script>
+<script src="./nav-drawer.js?v=44-60" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

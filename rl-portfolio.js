@@ -1,5 +1,5 @@
 /*
- * 로냥랩 배당 연구소 — v44-51 멀티 포트폴리오 저장·전환 헬퍼 (window.RLPortfolio)
+ * 배당연구소 — v44-51 멀티 포트폴리오 저장·전환 헬퍼 (window.RLPortfolio)
  * ----------------------------------------------------------------------------
  *  - 저장 키: `rl_portfolios_v1` = { v: 1, active, list: [{ id, name, data }] }
  *      · data = 기존 `rl_portfolio_v1` 페이로드 그대로 (items · fxRate · totalValue · byAcct · generalBeforeUS/KR ...)

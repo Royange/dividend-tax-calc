@@ -25,15 +25,15 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/compare.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="배당 ETF 비교 — SCHD·JEPI·JEPQ 배당수익률 | 로냥랩 배당 연구소" />
+<meta property="og:title" content="배당 ETF 비교 — SCHD·JEPI·JEPQ 배당수익률 | 배당연구소" />
 <meta property="og:description" content="배당 ETF 최대 4종목의 TTM 배당수익률, 누적 총수익률·CAGR·MDD, 세후 연 예상 배당금을 표와 차트로 나란히 비교합니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/compare.html" />
-<meta property="og:site_name" content="로냥랩 배당 연구소" />
+<meta property="og:site_name" content="배당연구소" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta property="og:image:alt" content="배당연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <link rel="manifest" href="./manifest.webmanifest" />
@@ -44,7 +44,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-title" content="배당연구소" />
 <meta name="mobile-web-app-capable" content="yes" />
-<title>배당 ETF 비교 — SCHD·JEPI·JEPQ 배당수익률 | 로냥랩 배당 연구소</title>
+<title>배당 ETF 비교 — SCHD·JEPI·JEPQ 배당수익률 | 배당연구소</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -441,7 +441,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "로냥랩 배당 연구소",
+        "name": "배당연구소",
         "url": "https://ronyanglab.com/"
       }
     },
@@ -466,11 +466,11 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-59" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-60" />
 </head>
 <body>
 <div class="wrap">
-  <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
+  <nav class="top-tabs" aria-label="배당연구소 도구 메뉴">
     <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금</a>
@@ -502,7 +502,7 @@
   <!-- ① 비교 종목 선택 -->
   <section class="card" aria-label="비교할 종목 선택">
     <h2 class="card-title">
-      <span>① 비교 종목 선택</span>
+      <span class="ct-l"><span>① 비교 종목 선택</span><button type="button" class="rl-info-btn" data-rlinfo="cmpTickers" aria-label="비교 종목 선택 안내">ⓘ</button></span>
       <span class="type-pill" id="tickerCountPill">3종목</span>
     </h2>
 
@@ -514,13 +514,12 @@
 
     <div id="tickerRows" style="margin-top:12px"></div>
     <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가 (최대 4종목)</button>
-    <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. <strong>2~4종목</strong> · 같은 통화 종목끼리만 비교합니다(미국 티커는 그대로, 국내 종목은 6자리.KS).</p>
   </section>
 
   <!-- ② 기간 · 투자금 · 환율 -->
   <section class="card" aria-label="기간과 투자금 설정">
     <h2 class="card-title">
-      <span>② 기간 · 투자금 · 환율</span>
+      <span class="ct-l"><span>② 기간 · 투자금 · 환율</span><button type="button" class="rl-info-btn" data-rlinfo="cmpPeriod" aria-label="비교 기간 안내">ⓘ</button></span>
       <span class="type-pill" id="rangePill">최근 5년</span>
     </h2>
 
@@ -535,7 +534,6 @@
         <button type="button" data-range="5y" class="active">5년</button>
         <button type="button" data-range="10y">10년</button>
       </div>
-      <p class="hint">모든 종목이 함께 존재하는 <strong>공통 기간</strong>으로 비교합니다. 한 종목의 상장일이 짧아 기간이 줄어들면 위쪽에 경고 배너로 알려 드려요.</p>
     </div>
 
     <div class="field">
@@ -579,7 +577,7 @@
     <!-- ③ 한눈에 비교 -->
     <section class="card" aria-label="핵심 지표 비교 표">
       <h2 class="card-title">
-        <span>③ 한눈에 비교</span>
+        <span class="ct-l"><span>③ 한눈에 비교</span><button type="button" class="rl-info-btn" data-rlinfo="cmpTable" aria-label="한눈에 비교 표 기준 안내">ⓘ</button></span>
         <span class="tsub" id="periodStamp">—</span>
       </h2>
       <div class="tbl-wrap" id="tableWrap">
@@ -588,13 +586,12 @@
           <tbody id="cmpBody"></tbody>
         </table>
       </div>
-      <p class="hint" id="tableHint"></p>
     </section>
 
     <!-- ④ 누적 성과 비교 차트 -->
     <section class="card" aria-label="기간 누적 성과 비교 차트">
       <h2 class="card-title">
-        <span>④ 누적 성과 비교 (배당 재투자)</span>
+        <span class="ct-l"><span>④ 누적 성과 비교 (배당 재투자)</span><button type="button" class="rl-info-btn" data-rlinfo="cmpChart" aria-label="누적 성과 차트 기준 안내">ⓘ</button></span>
         <span class="tsub" id="chartBadge">—</span>
       </h2>
       <div class="legend" id="chartLegend"></div>
@@ -602,13 +599,12 @@
         <canvas id="perfChart" role="img" aria-label="선택 기간 동안 배당을 재투자했을 때 종목별 투자금 평가액이 어떻게 변했는지 보여 주는 선 그래프"></canvas>
         <div class="tooltip" id="chartTooltip" hidden></div>
       </div>
-      <p class="hint" id="chartNote"></p>
     </section>
 
     <!-- ⑤ 배당수익률 vs CAGR vs MDD -->
     <section class="card" aria-label="배당수익률과 성장률·낙폭 막대 비교">
       <h2 class="card-title">
-        <span>⑤ 배당수익률 vs CAGR vs MDD</span>
+        <span class="ct-l"><span>⑤ 배당수익률 vs CAGR vs MDD</span><button type="button" class="rl-info-btn" data-rlinfo="cmpBar" aria-label="배당수익률·CAGR·MDD 기준 안내">ⓘ</button></span>
         <span class="tsub">단위 %</span>
       </h2>
       <div class="legend" aria-hidden="true">
@@ -619,13 +615,29 @@
       <div class="chart-wrap" id="barWrap">
         <canvas id="barChart" role="img" aria-label="종목별 최근 1년 배당수익률, 연평균 성장률(CAGR), 최대 낙폭(MDD)을 가로 막대로 비교한 차트"></canvas>
       </div>
-      <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
     </section>
   </div>
 
 </div>
 
-<script src="./demo-session.js?v=44-59"></script>
+<!-- ============ v44-60: ⓘ 정보 바텀시트 소스 (rl-info.js) ============ -->
+<div class="rli-src" id="rli-cmpTickers" data-title="비교 종목 선택 안내" hidden>
+  <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. <strong>2~4종목</strong> · 같은 통화 종목끼리만 비교합니다(미국 티커는 그대로, 국내 종목은 6자리.KS).</p>
+</div>
+<div class="rli-src" id="rli-cmpPeriod" data-title="비교 기간 안내" hidden>
+  <p class="hint">모든 종목이 함께 존재하는 <strong>공통 기간</strong>으로 비교합니다. 한 종목의 상장일이 짧아 기간이 줄어들면 위쪽에 경고 배너로 알려 드려요.</p>
+</div>
+<div class="rli-src" id="rli-cmpTable" data-title="한눈에 비교 표 기준" hidden>
+  <p class="hint" id="tableHint"></p>
+</div>
+<div class="rli-src" id="rli-cmpChart" data-title="누적 성과 차트 기준" hidden>
+  <p class="hint" id="chartNote"></p>
+</div>
+<div class="rli-src" id="rli-cmpBar" data-title="배당수익률 · CAGR · MDD 기준" hidden>
+  <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
+</div>
+
+<script src="./demo-session.js?v=44-60"></script>
 <script>
 (function () {
   "use strict";
@@ -2890,8 +2902,10 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-59" defer></script>
-<script src="./nav-drawer.js?v=44-59" defer></script>
+
+<script src="./pwa-banner.js?v=44-60" defer></script>
+<script src="./rl-info.js?v=44-60" defer></script>
+<script src="./nav-drawer.js?v=44-60" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

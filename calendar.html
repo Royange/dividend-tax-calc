@@ -33,18 +33,18 @@
 <meta name="robots" content="index, follow" />
 <link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/calendar.html" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="월별 배당 — 1~12월 예상 배당금 한눈에 | 로냥랩 배당 연구소" />
+<meta property="og:title" content="월별 배당 — 1~12월 예상 배당금 한눈에 | 배당연구소" />
 <meta property="og:description" content="보유 종목과 수량만 넣으면 최근 1년 실제 배당 내역으로 월별 예상 배당금을 세후·세전·원화로 계산해 보여 줍니다." />
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/calendar.html" />
-<meta property="og:site_name" content="로냥랩 배당 연구소" />
+<meta property="og:site_name" content="배당연구소" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="로냥랩 배당 연구소 — 배당소득세·건보료 계산기" />
+<meta property="og:image:alt" content="배당연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
-<title>월별 배당 — 1~12월 예상 배당금 계산 | 로냥랩 배당 연구소</title>
+<title>월별 배당 — 1~12월 예상 배당금 계산 | 배당연구소</title>
 <style>
   :root {
     color-scheme: light dark;
@@ -687,7 +687,7 @@
       },
       "publisher": {
         "@type": "Organization",
-        "name": "로냥랩 배당 연구소",
+        "name": "배당연구소",
         "url": "https://ronyanglab.com/"
       }
     },
@@ -712,11 +712,11 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-59" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-60" />
 </head>
 <body>
 <div class="wrap cal39">
-  <nav class="top-tabs" aria-label="로냥랩 배당 연구소 도구 메뉴">
+  <nav class="top-tabs" aria-label="배당연구소 도구 메뉴">
     <a href="/">홈</a>
     <a href="./portfolio.html">내 포트폴리오</a>
     <a href="./">세금</a>
@@ -802,7 +802,7 @@
     <div class="cal39-set-body">
 <section class="card" aria-label="보유 종목과 수량 입력">
     <h2 class="card-title">
-      <span>① 보유 종목 · 수량</span>
+      <span class="ct-l"><span>① 보유 종목 · 수량</span><button type="button" class="rl-info-btn" data-rlinfo="calHoldings" aria-label="보유 종목 입력 안내">ⓘ</button></span>
       <span class="type-pill" id="holdingCountPill">0종목</span>
     </h2>
 
@@ -815,7 +815,6 @@
     <div id="holdingRows"></div>
     <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
     <div class="holdings-foot">
-      <p class="hint" id="holdingHint">티커를 입력하면 자동완성에서 고를 수 있어요. 계좌(일반·ISA·연금저축·IRP)가 다르면 같은 종목도 따로 넣을 수 있어요. 최대 50종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
       <button id="resetSampleBtn" class="link-btn" type="button">기본 샘플로 되돌리기</button>
     </div>
 
@@ -830,7 +829,6 @@
         <button type="button" class="chip active" data-mode="after">세후 (미국 15% / 국내 15.4% 자동 차감)</button>
         <button type="button" class="chip" data-mode="before">세전</button>
       </div>
-      <p class="hint">미국(USD) 배당은 15% 원천징수, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 자동으로 차감합니다. 계좌를 골라 두면 ISA·연금저축·IRP는 아래 2,000만 원 한도 게이지에서 자동으로 빠집니다(배당 합계에는 모두 포함).</p>
     </div>
 
     <div class="field">
@@ -848,7 +846,7 @@
 
 <section class="card" aria-label="연간 예상 배당 요약">
     <h2 class="card-title">
-      <span>② 연간 예상 배당 요약</span>
+      <span class="ct-l"><span>② 연간 예상 배당 요약</span><button type="button" class="rl-info-btn" data-rlinfo="calSummary" aria-label="연간 예상 배당 계산 기준 안내">ⓘ</button></span>
       <span class="type-pill" id="summaryModePill">세후 기준</span>
     </h2>
 
@@ -887,8 +885,6 @@
     </div>
 
     <div class="load-error" id="loadErrorBox" hidden></div>
-
-    <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
     <a class="calc-link" id="calcLink" href="./">배당·세금 계산기에서 세금·건보료 확인 →</a>
     <a class="payslip-link" id="calPayslipLinkAlt" data-cal-payslip-alt href="./?open=payslip">🧾 배당 월급명세서 보기</a>
   </section>
@@ -909,8 +905,17 @@
   </section>
 </div>
 
-<script src="./rl-portfolio.js?v=44-59"></script>
-<script src="./demo-session.js?v=44-59"></script>
+<!-- ============ v44-60: ⓘ 정보 바텀시트 소스 (rl-info.js) ============ -->
+<div class="rli-src" id="rli-calHoldings" data-title="보유 종목 입력 안내" hidden>
+  <p class="hint" id="holdingHint">티커를 입력하면 자동완성에서 고를 수 있어요. 계좌(일반·ISA·연금저축·IRP)가 다르면 같은 종목도 따로 넣을 수 있어요. 최대 50종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
+  <p class="hint">미국(USD) 배당은 15% 원천징수, 국내(원화) 배당은 15.4%(소득세 14% + 지방소득세 1.4%)를 자동으로 차감합니다. 계좌를 골라 두면 ISA·연금저축·IRP는 아래 2,000만 원 한도 게이지에서 자동으로 빠집니다(배당 합계에는 모두 포함).</p>
+</div>
+<div class="rli-src" id="rli-calSummary" data-title="연간 예상 배당 계산 기준" hidden>
+  <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
+</div>
+
+<script src="./rl-portfolio.js?v=44-60"></script>
+<script src="./demo-session.js?v=44-60"></script>
 <script src="./rl-ledger.js?v=44"></script>
 <script>
 (function () {
@@ -3612,7 +3617,7 @@
     lines.push("PRODID:-//RonyangLab//Dividend Calendar//KO");
     lines.push("CALSCALE:GREGORIAN");
     lines.push("METHOD:PUBLISH");
-    lines.push("X-WR-CALNAME:" + icsEsc("로냥랩 예상 월별 배당"));
+    lines.push("X-WR-CALNAME:" + icsEsc("배당연구소 예상 월별 배당"));
     lines.push("X-WR-CALDESC:" + icsEsc("최근 1년 실제 지급 내역 기반 향후 12개월 예상 배당 일정 (" + modeText + " 기준)"));
 
     var count = 0;
@@ -3624,7 +3629,7 @@
       var endD = new Date(y, m + 1, 1);
       var startTxt = icsDateOnly(y, m, 1);
       var endTxt = icsDateOnly(endD.getFullYear(), endD.getMonth(), endD.getDate());
-      var summary = "예상 배당금 약 " + Math.round(mo.total).toLocaleString("ko-KR") + "원 (로냥랩)";
+      var summary = "예상 배당금 약 " + Math.round(mo.total).toLocaleString("ko-KR") + "원 (배당연구소)";
       var itemsTxt = [];
       for (var i = 0; i < mo.items.length; i++) {
         itemsTxt.push((typeof L.codeOf === "function" ? L.codeOf(mo.items[i].symbol) : mo.items[i].symbol) + " " + fmtWon(mo.items[i].amount));
@@ -4149,8 +4154,10 @@
   }
 })();
 </script>
-<script src="./pwa-banner.js?v=44-59" defer></script>
-<script src="./nav-drawer.js?v=44-59" defer></script>
+
+<script src="./pwa-banner.js?v=44-60" defer></script>
+<script src="./rl-info.js?v=44-60" defer></script>
+<script src="./nav-drawer.js?v=44-60" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
