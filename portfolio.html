@@ -1444,8 +1444,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
-  <script src="./rl-icons.js?v=44-78"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-79" />
+  <script src="./rl-icons.js?v=44-79"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2132,9 +2132,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-78"></script>
-<script src="./demo-session.js?v=44-78"></script>
-<script src="./rl-ledger.js?v=44-78"></script>
+<script src="./rl-portfolio.js?v=44-79"></script>
+<script src="./demo-session.js?v=44-79"></script>
+<script src="./rl-ledger.js?v=44-79"></script>
 <script>
 (function () {
   "use strict";
@@ -5178,6 +5178,21 @@
   }
   var MONOGRAM_COLORS = ["#3B6FA0", "#123C2D", "#2E7D6F", "#7E5A9B", "#8A6218", "#A04452", "#5E7A32", "#6E6860"];
   var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
+  /* v44-79: 새로고침해도 보던 정렬 유지 (sessionStorage rl_tab_portfolio_sort) */
+  var SORT_VIEW_KEY = "rl_tab_portfolio_sort";
+  function resolveSortMode() {
+    try { var v = sessionStorage.getItem(SORT_VIEW_KEY); return (v && SORT_LABELS[v]) ? v : "value_desc"; } catch (e) { return "value_desc"; }
+  }
+  function saveSortMode(v) {
+    try { sessionStorage.setItem(SORT_VIEW_KEY, SORT_LABELS[v] ? v : "value_desc"); } catch (e) {}
+  }
+  function syncSortUI() {
+    if (els.sortLabel) els.sortLabel.textContent = SORT_LABELS[pfView.sort] || SORT_LABELS.value_desc;
+    if (els.sortMenu) {
+      var opts = els.sortMenu.querySelectorAll("button[data-sort]");
+      for (var i = 0; i < opts.length; i++) opts[i].setAttribute("aria-selected", opts[i].getAttribute("data-sort") === pfView.sort ? "true" : "false");
+    }
+  }
   var currentSheet = null;
   var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet", "pfInfoSheet"];
   /* v44-53: 열려 있는 시트 레이어 스택 — 뒤로가기로 맨 위 시트만 닫히도록 RLBackStack 에 쌓는다 */
@@ -7008,6 +7023,7 @@
         var v = b.getAttribute("data-sort");
         if (!SORT_LABELS[v]) return;
         pfView.sort = v;
+        saveSortMode(v);
         if (els.sortLabel) els.sortLabel.textContent = SORT_LABELS[v];
         var opts = els.sortMenu.querySelectorAll("button[data-sort]");
         for (var i = 0; i < opts.length; i++) opts[i].setAttribute("aria-selected", opts[i].getAttribute("data-sort") === v ? "true" : "false");
@@ -7497,6 +7513,9 @@
     pfView.valMode = resolveValMode();
     try { syncValModeButtons(); } catch (e) {}
     if (pfView.valMode === "value" || pfView.valMode === "div") wcState.mode = pfView.valMode;
+    /* v44-79: 정렬 기준 복원 + 라벨/메뉴 상태 초기화 */
+    pfView.sort = resolveSortMode();
+    try { syncSortUI(); } catch (e) {}
     /* v44-15: 월별 배당에서 공유한 계좌·별칭 필터([전체 보기]로 초기화된 값 포함)를 복원 */
     applySharedFilterFromStorage();
     // v33: 저장값이 없거나 기본 예시(autoSeed)·샘플 체험이면 사용자가 실제로 수정하기 전까지 저장하지 않음
@@ -7582,7 +7601,16 @@
     fillSymbolDatalist();
     loadEtfCatalog();
     fetchDividendCalendar(); /* v44-31: 공시 정밀 단가 병합용 확정 배당 일정 */
+    var savedLedgerKind = readLedgerKindPref(); /* v44-79: setTabFromUrl 의 resetLedgerUIState 가 덮어쓰기 전에 읽어 둔다 */
     setTabFromUrl();
+    if (savedLedgerKind === "other" && els.panelLedger && !els.panelLedger.hidden) {
+      /* v44-79: 배당 실수령 기록의 [이자·기타] 탭을 보던 중이었다면 그 상태 그대로 복원 */
+      if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = true;
+      if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
+      if (els.lgFormWrap) els.lgFormWrap.open = false;
+      setLedgerKind("other", { silent: true });
+      try { renderLedger(); } catch (e) {}
+    }
     /* v44-46: [비중 보기] → 비중 전용 화면(#weight)으로 이동 (자산 화면 안에서 도넛만 펼치던 방식 제거) */
     if (weightPillBtn) weightPillBtn.addEventListener("click", function () {
       if (location.hash === "#weight") { setWeightOpen(true); return; }
@@ -7686,6 +7714,14 @@
   var ledgerPendingDelTimer = null;
   var ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
   var ledgerKind = "div"; // v44-77: "div" = 배당 기록 · "other" = 이자·기타 (기타 금융소득)
+  /* v44-79: 새로고침해도 보던 [배당 | 이자·기타] 탭 유지 (sessionStorage rl_tab_portfolio_ledger_kind) */
+  var LEDGER_KIND_KEY = "rl_tab_portfolio_ledger_kind";
+  function readLedgerKindPref() {
+    try { var v = sessionStorage.getItem(LEDGER_KIND_KEY); return (v === "other" || v === "div") ? v : ""; } catch (e) { return ""; }
+  }
+  function saveLedgerKindPref(k) {
+    try { sessionStorage.setItem(LEDGER_KIND_KEY, k === "other" ? "other" : "div"); } catch (e) {}
+  }
   var limitPrefs = L.loadPrefs();
   var ledgerChartInfo = { byMonth: null, drawn: false, max: 0 };
   var ledgerTabParam = null;
@@ -7889,6 +7925,7 @@
   /* v44-77: [+ 기록 추가] 카드 상단 [배당 | 이자·기타] 탭 전환 */
   function setLedgerKind(kind, opts) {
     ledgerKind = kind === "other" ? "other" : "div";
+    saveLedgerKindPref(ledgerKind);
     var isOther = ledgerKind === "other";
     if (els.lgKindDivBtn) { els.lgKindDivBtn.classList.toggle("on", !isOther); els.lgKindDivBtn.setAttribute("aria-selected", !isOther ? "true" : "false"); }
     if (els.lgKindOtherBtn) { els.lgKindOtherBtn.classList.toggle("on", isOther); els.lgKindOtherBtn.setAttribute("aria-selected", isOther ? "true" : "false"); }
@@ -8630,8 +8667,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-78" defer></script>
-<script src="./nav-drawer.js?v=44-78" defer></script>
+<script src="./pwa-banner.js?v=44-79" defer></script>
+<script src="./nav-drawer.js?v=44-79" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

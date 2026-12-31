@@ -474,8 +474,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
-  <script src="./rl-icons.js?v=44-78"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-79" />
+  <script src="./rl-icons.js?v=44-79"></script>
 </head>
 <body>
 <div class="wrap">
@@ -634,7 +634,7 @@
   </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./demo-session.js?v=44-78"></script>
+<script src="./demo-session.js?v=44-79"></script>
 <script>
 (function () {
   "use strict";
@@ -972,6 +972,33 @@
 
   /* v44-54: 필터 바텀시트용 배당수익률 구간(yPreset·yMin·yMax)·배당성장률(growth) 추가 */
   var state = { q: "", filters: [], sort: "popular", asset: "all", market: "all", yPreset: "all", yMin: null, yMax: null, growth: "all" };
+  /* v44-79: 새로고침해도 정렬·필터 보기 상태 유지 (sessionStorage rl_tab_ranking_view) — 검색어 q 는 저장하지 않아 고착 혼란 방지 */
+  var RANK_VIEW_KEY = "rl_tab_ranking_view";
+  var RANK_SORTS = ["yield", "growth", "return1y", "monthly", "popular", "cap", "name"];
+  var RANK_FILTER_FLAGS = ["monthly", "isa", "high8", "stable", "month50", "ultrashort", "covered", "reit"];
+  function saveRankView() {
+    try {
+      sessionStorage.setItem(RANK_VIEW_KEY, JSON.stringify({
+        sort: state.sort, filters: state.filters, asset: state.asset, market: state.market,
+        yPreset: state.yPreset, yMin: state.yMin, yMax: state.yMax, growth: state.growth
+      }));
+    } catch (e) {}
+  }
+  function restoreRankView() {
+    var o = null;
+    try { o = JSON.parse(sessionStorage.getItem(RANK_VIEW_KEY) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object") return;
+    if (RANK_SORTS.indexOf(o.sort) !== -1) state.sort = o.sort;
+    if (Array.isArray(o.filters)) {
+      state.filters = o.filters.filter(function (f) { return RANK_FILTER_FLAGS.indexOf(f) !== -1; });
+    }
+    if (o.asset === "etf" || o.asset === "stock") state.asset = o.asset;
+    if (o.market === "us" || o.market === "kr") state.market = o.market;
+    if (["lt3", "y3_6", "y6_10", "y10p", "direct"].indexOf(o.yPreset) !== -1) state.yPreset = o.yPreset;
+    if (typeof o.yMin === "number" && isFinite(o.yMin)) state.yMin = o.yMin;
+    if (typeof o.yMax === "number" && isFinite(o.yMax)) state.yMax = o.yMax;
+    if (o.growth === "plus" || o.growth === "g5" || o.growth === "g10") state.growth = o.growth;
+  }
   /* v44-73: 30개씩 끊어 렌더 — 검색·정렬·필터가 바뀌면 항상 30개로 리셋 */
   var RANK_PAGE_SIZE = 30;
   var rankVisibleCount = RANK_PAGE_SIZE;
@@ -1685,6 +1712,7 @@
     state.yMax = filterDraft.yMax;
     state.growth = filterDraft.growth;
     state.filters = filterDraft.filters.slice();
+    saveRankView();
     hideFilterSheetUI();
     filterDraft = null;
     rankVisibleCount = RANK_PAGE_SIZE;
@@ -1926,6 +1954,7 @@
     if (sortEl) {
       sortEl.addEventListener("change", function () {
         state.sort = sortEl.value || "yield";
+        saveRankView();
         rankVisibleCount = RANK_PAGE_SIZE;
         render();
       });
@@ -2011,6 +2040,9 @@
   }
 
   /* ---------- 시작 ---------- */
+  var _rankDeepQ = "";
+  try { _rankDeepQ = new URLSearchParams(location.search).get("q") || ""; } catch (e) {}
+  if (!_rankDeepQ) restoreRankView(); /* v44-79: ?q= 딥링크가 있으면 저장된 필터를 무시하고 URL 우선 */
   rebuildCaches();
   syncChips();
   /* v44-73: 홈 인기 ETF 미리보기 → ranking.html?q=JEPQ 연결 */
@@ -2042,6 +2074,7 @@
       if (patch.yMin !== undefined) state.yMin = (patch.yMin === null || patch.yMin === "") ? null : Number(patch.yMin);
       if (patch.yMax !== undefined) state.yMax = (patch.yMax === null || patch.yMax === "") ? null : Number(patch.yMax);
       if (patch.growth !== undefined) state.growth = ["plus", "g5", "g10"].indexOf(patch.growth) !== -1 ? patch.growth : "all";
+      saveRankView();
       rankVisibleCount = RANK_PAGE_SIZE;
       syncChips();
       render();
@@ -2064,8 +2097,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-78" defer></script>
-<script src="./nav-drawer.js?v=44-78" defer></script>
+<script src="./pwa-banner.js?v=44-79" defer></script>
+<script src="./nav-drawer.js?v=44-79" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

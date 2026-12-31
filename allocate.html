@@ -990,8 +990,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
-  <script src="./rl-icons.js?v=44-78"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-79" />
+  <script src="./rl-icons.js?v=44-79"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1526,8 +1526,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-78"></script>
-<script src="./demo-session.js?v=44-78"></script>
+<script src="./rl-portfolio.js?v=44-79"></script>
+<script src="./demo-session.js?v=44-79"></script>
 <script>
 (function () {
   "use strict";
@@ -3904,9 +3904,19 @@
   var allocTabPlanEl = $("allocTabPlan"), allocTabDetailEl = $("allocTabDetail");
   var allocPanelPlanEl = $("allocPanelPlan"), allocPanelDetailEl = $("allocPanelDetail");
   var activeAllocTab = "plan";
+  /* v44-79: 새로고침해도 보던 탭 유지 (URL ?tab=plan|detail 우선 · sessionStorage rl_tab_allocate) */
+  var ALLOC_TAB_KEY = "rl_tab_allocate";
+  function readAllocTab() {
+    try { var q = new URLSearchParams(location.search).get("tab"); if (q === "detail" || q === "plan") return q; } catch (e) {}
+    try { var v = sessionStorage.getItem(ALLOC_TAB_KEY); return (v === "detail" || v === "plan") ? v : ""; } catch (e) { return ""; }
+  }
+  function writeAllocTab(t) {
+    try { sessionStorage.setItem(ALLOC_TAB_KEY, t === "detail" ? "detail" : "plan"); } catch (e) {}
+  }
   function setAllocTab(tab) {
     var isDetail = tab === "detail";
     activeAllocTab = isDetail ? "detail" : "plan";
+    writeAllocTab(activeAllocTab);
     if (allocTabPlanEl) { allocTabPlanEl.classList.toggle("on", !isDetail); allocTabPlanEl.setAttribute("aria-selected", !isDetail ? "true" : "false"); }
     if (allocTabDetailEl) { allocTabDetailEl.classList.toggle("on", isDetail); allocTabDetailEl.setAttribute("aria-selected", isDetail ? "true" : "false"); }
     if (allocPanelPlanEl) allocPanelPlanEl.hidden = isDetail;
@@ -4562,6 +4572,7 @@
   bindScenarioUI();
   bindRlpUI(); /* v44-51: 포트폴리오 칩 · 직접 계산하기 · 액션 카드 → 리밸런싱 가이드 */
   bindAllocTabs(); /* v44-64: 2탭 [배분안 | 절세 상세] */
+  setAllocTab(readAllocTab() || "plan"); /* v44-79: 새로고침 시 보던 탭 복원 */
   pfManual = isPfManual();
   var fromPortfolio = false;
   try { fromPortfolio = new URLSearchParams(window.location.search).get("from") === "portfolio"; } catch (e) {}
@@ -4597,9 +4608,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-78" defer></script>
-<script src="./rl-info.js?v=44-78" defer></script>
-<script src="./nav-drawer.js?v=44-78" defer></script>
+<script src="./pwa-banner.js?v=44-79" defer></script>
+<script src="./rl-info.js?v=44-79" defer></script>
+<script src="./nav-drawer.js?v=44-79" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

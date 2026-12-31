@@ -652,6 +652,10 @@
   .bt-cond-edit .rl-ic-chev { width: 15px; height: 15px; margin-left: 1px; stroke-width: 2; }
   .bt-cond-edit:active { opacity: 0.6; }
   .bt-cond-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+  /* v44-79: 미래 복리 시트 하단 [종목 · 비중 바꾸기 →] 작은 링크 버튼 */
+  .sim-cfg-link { display: inline-flex; align-items: center; gap: 2px; margin-top: 14px; padding: 4px 0; border: 0; background: transparent; color: var(--accent-ink); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .sim-cfg-link:active { opacity: 0.6; }
+  .sim-cfg-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
   .pf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 1px 6px; min-width: 0; font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; }
   .pf-line .pf-bar-msg { font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.5; }
@@ -726,8 +730,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
-  <script src="./rl-icons.js?v=44-78"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-79" />
+  <script src="./rl-icons.js?v=44-79"></script>
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #123C2D; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -1076,6 +1080,18 @@
         </div>
       </div>
 
+      <!-- v44-79: 배당 재투자 세그먼트 (cfgSheet 의 #reinvestOn/Off 와 같은 .seg/.seg-btn 스타일) -->
+      <div class="field" style="margin-top:14px;">
+        <div class="field-top">
+          <label>배당 재투자</label>
+          <span class="field-val" id="simReinvestLabel">ON · 배당금으로 자동 재투자</span>
+        </div>
+        <div class="seg" id="simReinvestSeg" role="group" aria-label="미래 복리 배당 재투자 설정">
+          <button type="button" class="seg-btn active" data-simreinvest="on" aria-pressed="true">재투자 ON</button>
+          <button type="button" class="seg-btn" data-simreinvest="off" aria-pressed="false">현금 수령 OFF</button>
+        </div>
+      </div>
+
       <div class="row-actions" style="margin-top:10px;">
         <button type="button" class="chip" id="simPullPastBtn">↩︎ 과거 백테스트 결과값 가져오기</button>
         <button type="button" class="chip" id="simSyncCoreBtn">초기·월 적립금과 동기화</button>
@@ -1092,6 +1108,8 @@
           <button type="button" class="chip" data-years="30">30년</button>
         </div>
       </div>
+      <!-- v44-79: 미래 복리 시트 → 과거 설정 시트(종목·비중·과거 기간) 원탭 이동 -->
+      <button type="button" class="sim-cfg-link" id="simOpenCfgBtn">종목 · 비중 바꾸기 →</button>
     </div>
     <div class="bt-sheet-foot">
       <button type="button" class="bt-sheet-cancel" id="simSheetCancel">취소</button>
@@ -1120,7 +1138,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
 </div>
 
-<script src="./demo-session.js?v=44-78"></script>
+<script src="./demo-session.js?v=44-79"></script>
 <script>
 (function () {
   "use strict";
@@ -1856,6 +1874,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     simPriceGrowth: 6.0,
     simDivYield: 3.5,
     simYears: 20,
+    simReinvest: true, /* v44-79: 미래 복리 시트 [재투자 ON | 현금 수령 OFF] — 히어로 메인 강조만 전환(계산·표·차트 불변) */
     simInitialTouched: false,
     simMonthlyTouched: false,
     simGrowthTouched: false,
@@ -1904,6 +1923,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       if (isFinite(Number(saved.simPriceGrowth))) state.simPriceGrowth = clampNum(Number(saved.simPriceGrowth), -20, 40);
       if (isFinite(Number(saved.simDivYield))) state.simDivYield = clampNum(Number(saved.simDivYield), 0, 30);
       if (saved.simYears === 10 || saved.simYears === 20 || saved.simYears === 30) state.simYears = saved.simYears;
+      if (typeof saved.simReinvest === "boolean") state.simReinvest = saved.simReinvest;
       if (typeof saved.simInitialTouched === "boolean") state.simInitialTouched = saved.simInitialTouched;
       else if (saved.simInitialMan != null) state.simInitialTouched = true;
       if (typeof saved.simMonthlyTouched === "boolean") state.simMonthlyTouched = saved.simMonthlyTouched;
@@ -2152,6 +2172,21 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var sheetSnap = null;
   var activeResultTab = "past";
   var CFG_LAYER_ID = "btCfgSheet:1";
+  /* v44-79: 새로고침해도 보던 결과 탭 유지 (URL ?tab=past|future 우선 · sessionStorage rl_tab_backtest) */
+  var RESULT_TAB_KEY = "rl_tab_backtest";
+  function readStoredResultTab() {
+    try { var v = sessionStorage.getItem(RESULT_TAB_KEY); return (v === "future" || v === "past") ? v : ""; } catch (e) { return ""; }
+  }
+  function writeStoredResultTab(t) {
+    try { sessionStorage.setItem(RESULT_TAB_KEY, t === "future" ? "future" : "past"); } catch (e) {}
+  }
+  function resolveResultTab() {
+    var fromUrl = "";
+    try { fromUrl = new URLSearchParams(window.location.search).get("tab") || ""; } catch (e) {}
+    if (fromUrl === "future" || fromUrl === "past") return fromUrl;
+    return readStoredResultTab() || "past";
+  }
+  var condBarEl = document.getElementById("condBar");
 
   /* 공용 뒤로가기 스택(v44-53 RLBackStack)이 있으면 그대로 사용하고, 없을 때만 로컬 popstate 처리 */
   var btBack = (function () {
@@ -2216,10 +2251,13 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function setResultTab(tab) {
     var isFuture = tab === "future";
     activeResultTab = isFuture ? "future" : "past";
+    writeStoredResultTab(activeResultTab);
     if (resTabPast) { resTabPast.classList.toggle("on", !isFuture); resTabPast.setAttribute("aria-selected", !isFuture ? "true" : "false"); }
     if (resTabFuture) { resTabFuture.classList.toggle("on", isFuture); resTabFuture.setAttribute("aria-selected", isFuture ? "true" : "false"); }
     if (panelPast) panelPast.hidden = isFuture;
     if (panelFuture) panelFuture.hidden = !isFuture;
+    /* v44-79: 미래 복리 탭에서는 과거 성과용 상단 조건 줄(수정 ›)을 숨겨 — 보이는 [수정 ›] 버튼은 시뮬레이션 카드 안 1개만 */
+    if (condBarEl) condBarEl.hidden = isFuture;
     /* 숨김 → 표시 전환 직후 캔버스 폭이 0이었을 수 있어 한 번 다시 그립니다 */
     if (isFuture) { if (lastFutureSim) { try { drawSimChart(); } catch (e) {} } }
     else { if (chartData) { try { chartDraw(); } catch (e) {} } }
@@ -2316,6 +2354,10 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   var simSheetOpen = false;
   var simSheetSnap = null;
   var SIM_LAYER_ID = "btSimSheet:1";
+  /* v44-79: 미래 복리 시트 배당 재투자 세그먼트 · 종목·비중 바꾸기 링크 */
+  var simReinvestSeg = document.getElementById("simReinvestSeg");
+  var simReinvestLabel = document.getElementById("simReinvestLabel");
+  var simOpenCfgBtn = document.getElementById("simOpenCfgBtn");
 
   function hideSimSheetUI() {
     simSheetOpen = false;
@@ -2370,6 +2412,16 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     updateSimCondBar();
     renderFutureSim();
     btBack.close(SIM_LAYER_ID, null);
+  }
+  /* v44-79: 미래 복리 시트의 [종목 · 비중 바꾸기 →] — 현재 시트 선택값은 반영한 채 닫고 과거 설정 시트(#cfgSheet)를 바로 연다 */
+  function goSimToCfgSheet() {
+    if (!simSheetOpen) { openCfgSheet(); return; }
+    hideSimSheetUI();
+    simSheetSnap = null;
+    saveState();
+    updateSimCondBar();
+    renderFutureSim();
+    btBack.close(SIM_LAYER_ID, function () { openCfgSheet(); });
   }
 
   /* [계산하기] → 시트 닫고 결과 갱신 */
@@ -2820,6 +2872,21 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       " · " + state.simYears + "년";
   }
 
+  /* v44-79: [재투자 ON | 현금 수령 OFF] 세그먼트 버튼 상태 · 라벨 동기화 */
+  function syncSimReinvestUI() {
+    var on = state.simReinvest !== false;
+    if (simReinvestLabel) simReinvestLabel.textContent = on ? "ON · 배당금으로 자동 재투자" : "OFF · 배당금을 현금으로 수령";
+    if (simReinvestSeg) {
+      var sb = simReinvestSeg.querySelectorAll("button[data-simreinvest]");
+      for (var i = 0; i < sb.length; i++) {
+        var wantOn = sb[i].getAttribute("data-simreinvest") === "on";
+        var pressed = on ? wantOn : !wantOn;
+        sb[i].classList.toggle("active", pressed);
+        sb[i].setAttribute("aria-pressed", pressed ? "true" : "false");
+      }
+    }
+  }
+
   function syncSimInputsUI() {
     if (!elSimInitialInput) return;
     if (document.activeElement !== elSimInitialInput) elSimInitialInput.value = String(state.simInitialMan);
@@ -2835,6 +2902,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     for (var i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", Number(btns[i].getAttribute("data-years")) === state.simYears);
     }
+    syncSimReinvestUI();
     updateSimCondBar();
   }
 
@@ -2915,10 +2983,18 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       elSimScenarioBadge.textContent = "10 · 20 · 30년 가정 · 시나리오 ±" + bandPp + "%p";
     }
 
+    /* v44-79: 시트 [재투자 ON | 현금 수령 OFF] 선택에 따라 히어로 메인 강조만 전환 (값·표·차트·시나리오 카드는 기존 데이터 그대로) */
+    var heroReinvestOn = state.simReinvest !== false;
+    var heroMainHtml = heroReinvestOn
+      ? '<div class="sim-hero-main">배당 재투자 ON <strong>' + fmtWonCompact(sm.onFinal) + '</strong></div>'
+      : '<div class="sim-hero-main">현금 수령 OFF <strong>' + fmtWonCompact(sm.offTotal) + '</strong></div>';
+    var heroSubHtml = heroReinvestOn
+      ? '<div class="sim-hero-sub">현금 수령 OFF ' + fmtWonCompact(sm.offTotal) + ' (남은 주식 ' + fmtWonCompact(sm.offStock) + ' + 수령 배당 ' + fmtWonCompact(sm.offCash) + ')</div>'
+      : '<div class="sim-hero-sub">남은 주식 ' + fmtWonCompact(sm.offStock) + ' + 수령 배당 ' + fmtWonCompact(sm.offCash) + ' · 배당 재투자 ON ' + fmtWonCompact(sm.onFinal) + '</div>';
     elSimHero.innerHTML =
       '<div class="sim-hero-k">' + yrs + '년 후 예상 · 기본 시나리오(연 ' + fmtSimRate(sc.base.priceGrowth * 100) + ') 기준</div>' +
-      '<div class="sim-hero-main">배당 재투자 ON <strong>' + fmtWonCompact(sm.onFinal) + '</strong></div>' +
-      '<div class="sim-hero-sub">현금 수령 OFF ' + fmtWonCompact(sm.offTotal) + ' (남은 주식 ' + fmtWonCompact(sm.offStock) + ' + 수령 배당 ' + fmtWonCompact(sm.offCash) + ')</div>' +
+      heroMainHtml +
+      heroSubHtml +
       '<div class="sim-hero-diff">재투자 복리 차이 <strong class="' + (sm.diff >= 0 ? "up" : "dn") + '">' + fmtSignedCompact(sm.diff) + '</strong> (' + fmtPct(sm.diffPct) + ')</div>' +
       '<div class="sim-hero-sub">세전 월 예상 배당금 · 재투자 ON ' + fmtWonCompact(sm.monthlyDivOn) + ' / 현금 수령 OFF ' + fmtWonCompact(sm.monthlyDivOff) + '</div>';
 
@@ -4729,6 +4805,17 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
     /* v44-54: 설정 바텀시트 열기/취소/계산하기 · 결과 2탭 */
     if (simEditBtn) simEditBtn.addEventListener("click", openSimSheet);
+    if (simReinvestSeg) simReinvestSeg.addEventListener("click", function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest("button[data-simreinvest]") : null;
+      if (!b) return;
+      var want = b.getAttribute("data-simreinvest") !== "off";
+      if ((state.simReinvest !== false) === want) return;
+      state.simReinvest = want;
+      saveState();
+      syncSimReinvestUI();
+      renderFutureSim();
+    });
+    if (simOpenCfgBtn) simOpenCfgBtn.addEventListener("click", goSimToCfgSheet);
     if (simCloseX) simCloseX.addEventListener("click", cancelSimSheet);
     if (simSheetCancel) simSheetCancel.addEventListener("click", cancelSimSheet);
     if (simScrimEl) simScrimEl.addEventListener("click", cancelSimSheet);
@@ -4824,7 +4911,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     updateCondBar();
     updateSimCondBar();
     bindEvents();
-    setResultTab("past");
+    setResultTab(resolveResultTab());
     runBacktest();
     fetchDataAsOf();
   }
@@ -4893,9 +4980,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-78" defer></script>
-<script src="./rl-info.js?v=44-78" defer></script>
-<script src="./nav-drawer.js?v=44-78" defer></script>
+<script src="./pwa-banner.js?v=44-79" defer></script>
+<script src="./rl-info.js?v=44-79" defer></script>
+<script src="./nav-drawer.js?v=44-79" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
