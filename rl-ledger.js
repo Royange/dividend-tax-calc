@@ -825,7 +825,9 @@
   /* ----------------------------------------------------------------
    * 다가오는 예상 배당락 일정 (지급 주기 기반 추정)
    *   Yahoo 최근 1년 배당 이력의 배당락일 간격(중앙값)으로 다음 배당락일을 계산합니다.
-   *   확정 공시가 아니므로 화면에 "지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공식 공시 확인" 배지를 붙입니다.
+   *   v44-84: 월배당은 간격을 더하는 대신 ‘최근 이벤트의 UTC 일자 중앙값(예: 매월 1일)’으로 다음 달 날짜를 만듭니다.
+   *     (고정 +30일 방식은 1월 1일 배당락 JEPQ를 12/31 → 1/30으로 밀어냈다. 토·일·미국 휴장일은 다음 영업일로 보정.)
+   *   확정 공시가 아니므로 화면에 "지급 주기 기반 추정 일정 · 실제 배당락·지급일은 운용사 공시 확인" 배지를 붙입니다.
    * ---------------------------------------------------------------- */
   function freqOfDays(ivDays) {
     if (ivDays <= 40) return { key: "monthly", label: "월배당" };
@@ -833,8 +835,62 @@
     if (ivDays <= 200) return { key: "semiannual", label: "반기배당" };
     return { key: "annual", label: "연배당" };
   }
-  function localDaySec(d) {
-    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 1000;
+  /* v44-84: Asia/Seoul 달력 날짜의 UTC 자정 초 — 브라우저 시간대와 무관하게 오늘(KST)을 구한다 */
+  function seoulDaySec(d) {
+    var k = new Date(d.getTime() + 9 * 3600 * 1000);
+    return Date.UTC(k.getUTCFullYear(), k.getUTCMonth(), k.getUTCDate()) / 1000;
+  }
+  /* v44-84: 미국 정규장(NYSE) 정규 휴장일 — 월배당 추정일이 휴장일이면 다음 영업일로 넘긴다 (2027-01-01 → 01-04) */
+  function nthWeekdayUTC(y, m, wd, nth) {
+    var first = new Date(Date.UTC(y, m, 1)).getUTCDay();
+    return 1 + ((wd - first + 7) % 7) + (nth - 1) * 7;
+  }
+  function lastWeekdayUTC(y, m, wd) {
+    var dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return dim - ((new Date(Date.UTC(y, m, dim)).getUTCDay() - wd + 7) % 7);
+  }
+  function easterUTC(y) {
+    var a = y % 19, b = Math.floor(y / 100), c = y % 100;
+    var d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30;
+    var i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7;
+    var mm = Math.floor((a + 11 * h + 22 * l) / 451);
+    var mon = Math.floor((h + l - 7 * mm + 114) / 31);
+    var day = ((h + l - 7 * mm + 114) % 31) + 1;
+    return new Date(Date.UTC(y, mon - 1, day));
+  }
+  function usMarketClosed(y, m, d) {
+    var wd = new Date(Date.UTC(y, m, d)).getUTCDay();
+    if (wd === 0 || wd === 6) return true;
+    /* 신정: 일요일이면 1/2(월) 대체, 토요일은 NYSE가 12/31을 휴장으로 보지 않는다 */
+    var nyDay = new Date(Date.UTC(y, 0, 1)).getUTCDay() === 0 ? 2 : 1;
+    if (m === 0 && d === nyDay) return true;
+    if (m === 0 && d === nthWeekdayUTC(y, 0, 1, 3)) return true;       /* 마틴 루터 킹 데이 */
+    if (m === 1 && d === nthWeekdayUTC(y, 1, 1, 3)) return true;       /* 대통령의 날 */
+    var gf = new Date(easterUTC(y).getTime() - 2 * 86400000);          /* 성금요일 */
+    if (m === gf.getUTCMonth() && d === gf.getUTCDate()) return true;
+    if (m === 4 && d === lastWeekdayUTC(y, 4, 1)) return true;         /* 메모리얼 데이 */
+    /* 준틴스 · 독립기념일 · 크리스마스 — 토요일이면 전날(금), 일요일이면 다음날(월) */
+    var fixed = [[5, 19], [6, 4], [11, 25]];
+    for (var q = 0; q < fixed.length; q++) {
+      var fm = fixed[q][0], fd = fixed[q][1];
+      var fw = new Date(Date.UTC(y, fm, fd)).getUTCDay();
+      var obs = fw === 6 ? fd - 1 : (fw === 0 ? fd + 1 : fd);
+      if (m === fm && d === obs) return true;
+    }
+    if (m === 8 && d === nthWeekdayUTC(y, 8, 1, 1)) return true;       /* 노동절 */
+    if (m === 10 && d === nthWeekdayUTC(y, 10, 4, 4)) return true;     /* 추수감사절 */
+    return false;
+  }
+  function nextTradingDaySec(sec) {
+    var s = sec, g = 0;
+    while (g < 12) {
+      var dt = new Date(s * 1000);
+      if (!usMarketClosed(dt.getUTCFullYear(), dt.getUTCMonth(), dt.getUTCDate())) break;
+      s += 86400; g += 1;
+    }
+    return s;
   }
   function estimateNext(events, today) {
     if (!Array.isArray(events) || !events.length) return null;
@@ -861,16 +917,40 @@
     else if (ivDays > 400) ivDays = 365;
 
     var now = today ? new Date(today) : new Date();
-    var todaySec = localDaySec(now);
+    var todaySec = seoulDaySec(now);
     var lastDaySec = Math.floor(evs[n - 1].t / 86400) * 86400;
-    var next = lastDaySec + ivDays * 86400;
-    var guard = 0;
-    while (next < todaySec && guard < 600) { next += ivDays * 86400; guard += 1; }
+    /* v44-84: 월배당 판정 — 간격 중앙값 25~35일이거나 최근 1년 이벤트가 10~13건 */
+    var monthly = (ivDays >= 25 && ivDays <= 35) || (n >= 10 && n <= 13);
+    var next = 0, guard = 0;
+    if (monthly) {
+      /* 최근 최대 12개 이벤트의 UTC 일자 중앙값 (연말 12/31 같은 예외 1건은 중앙값이 흡수) */
+      var rdays = [];
+      for (var q = Math.max(0, n - 12); q < n; q++) rdays.push(new Date(evs[q].t * 1000).getUTCDate());
+      rdays.sort(function (a, b) { return a - b; });
+      var mid = rdays.length >> 1;
+      var domDay = (rdays.length % 2) ? rdays[mid] : Math.round((rdays[mid - 1] + rdays[mid]) / 2);
+      domDay = Math.max(1, Math.min(31, domDay));
+      var base = new Date(todaySec * 1000);
+      var cy = base.getUTCFullYear(), cm = base.getUTCMonth();
+      for (var mo = 0; mo < 24; mo++) {
+        var dim = new Date(Date.UTC(cy, cm + 1, 0)).getUTCDate();
+        var raw = Date.UTC(cy, cm, Math.min(domDay, dim)) / 1000;
+        var adj = nextTradingDaySec(raw);
+        if (adj >= todaySec) { next = adj; break; }
+        cm += 1;
+        if (cm > 11) { cm = 0; cy += 1; }
+      }
+      if (!next) next = nextTradingDaySec(todaySec);
+    } else {
+      next = lastDaySec + ivDays * 86400;
+      while (next < todaySec && guard < 600) { next += ivDays * 86400; guard += 1; }
+    }
     var daysUntil = Math.round((next - todaySec) / 86400);
 
     var recent = evs.slice(-Math.min(4, n)), sum = 0;
     for (var r = 0; r < recent.length; r++) sum += recent[r].amount;
     var f = freqOfDays(ivDays);
+    if (monthly && f.key !== "monthly") f = { key: "monthly", label: "월배당" };
     return {
       t: next, date: ymdOfSec(next), daysUntil: daysUntil,
       freqKey: f.key, freqLabel: f.label,
