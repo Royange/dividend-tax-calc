@@ -935,6 +935,10 @@
   .tc-foot { flex: 0 0 auto; padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--card); }
   .tc-done { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
   .tc-done:active { transform: scale(.98); }
+  /* v44-80: ?embed=1 — 홈·월별 배당의 '배당 월급명세서 보기' 오버레이 iframe 안에서만 시트를 그림 (배경 투명 + 페이지 내용 숨김) */
+  html.rl-embed, html.rl-embed body { background: transparent !important; }
+  html.rl-embed body > *:not(#shareModal):not(script) { display: none !important; }
+  html.rl-embed .share-modal { background: transparent; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -985,8 +989,9 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-79" />
-  <script src="./rl-icons.js?v=44-79"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-80" />
+  <script src="./rl-icons.js?v=44-80"></script>
+  <script>/* v44-80: ?embed=1 이면 첫 페인트 전에 rl-embed 클래스 (임베드 오버레이 안에서만 명세서 시트 표시) */try{if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("rl-embed");}catch(e){}</script>
 </head>
 <body>
 <div class="wrap">
@@ -1450,11 +1455,18 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-79"></script>
-<script src="./demo-session.js?v=44-79"></script>
+<script src="./rl-portfolio.js?v=44-80"></script>
+<script src="./demo-session.js?v=44-80"></script>
 <script>
 (function () {
   "use strict";
+
+  /* v44-80: 홈·월별 배당의 '배당 월급명세서 보기' 오버레이(iframe) 안에서 열린 경우(?embed=1&open=payslip) —
+     페이지 내용은 비우고 명세서 미리보기 모달만 띄운다. 닫으면 부모(home/calendar)에 알려 오버레이만 닫힘. */
+  var RL_EMBED_PAYSLIP = false;
+  try { RL_EMBED_PAYSLIP = new URLSearchParams(window.location.search).get("embed") === "1"; } catch (e) {}
+  if (RL_EMBED_PAYSLIP) { try { document.documentElement.classList.add("rl-embed"); } catch (e) {} }
+  function rlEmbedNotify(type) { try { if (window.parent && window.parent !== window) window.parent.postMessage({ type: type, src: "rl-payslip" }, "*"); } catch (e) {} }
 
   // 2027년 공식 요율·기준표 (매년 1월 이 블록만 업데이트)
   var RATES = {
@@ -2647,6 +2659,8 @@
     try { document.documentElement.classList.remove("rl-share-open"); } catch (e) {}
     /* v44-53: 뒤로가기로 닫았으면 RLBackStack 이 이미 레이어를 뺐으므로 no-op */
     if (window.RLBackStack) window.RLBackStack.close("shareModal");
+    /* v44-80: 오버레이 임베드에서는 닫힘을 부모(홈·월별 배당)에 알려 오버레이만 닫는다 */
+    if (RL_EMBED_PAYSLIP) rlEmbedNotify("rl-payslip-closed");
   }
   function openShareModal(dataUrl, ctx) {
     if (!shareModalEl || !shareModalImgEl) return;
@@ -2663,7 +2677,9 @@
     shareModalEl.hidden = false;
     try { document.documentElement.classList.add("rl-share-open"); } catch (e) {}
     /* v44-53: 뒤로가기 = 모달만 닫기 (페이지 이탈 X) */
-    if (window.RLBackStack) window.RLBackStack.push("shareModal", function () { closeShareModal(); });
+    /* v44-80: 오버레이 임베드에서는 부모가 뒤로가기를 처리하므로 히스토리를 쌓지 않고 열림만 알린다 */
+    if (RL_EMBED_PAYSLIP) { rlEmbedNotify("rl-payslip-opened"); }
+    else if (window.RLBackStack) window.RLBackStack.push("shareModal", function () { closeShareModal(); });
     var closeBtn = document.getElementById("shareModalClose");
     if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) {} }
   }
@@ -3849,6 +3865,8 @@
   if (shareModalCancelBtn) shareModalCancelBtn.addEventListener("click", closeShareModal);
   var shareModalBackdropEl = document.getElementById("shareModalBackdrop");
   if (shareModalBackdropEl) shareModalBackdropEl.addEventListener("click", closeShareModal);
+  /* v44-80: 임베드 오버레이에서 모달 바깥(투명 여백)을 눌러도 닫히게 */
+  if (RL_EMBED_PAYSLIP && shareModalEl) shareModalEl.addEventListener("click", function (e) { if (e.target === shareModalEl) closeShareModal(); });
   var shareModalSaveBtn = document.getElementById("shareModalSave");
   if (shareModalSaveBtn) shareModalSaveBtn.addEventListener("click", onShareSaveClick);
   document.addEventListener("keydown", function (e) {
@@ -3868,7 +3886,8 @@
       var restQuery = qsOpen.toString();
       window.history.replaceState(null, "", window.location.pathname + (restQuery ? "?" + restQuery : "") + window.location.hash);
     } catch (e) {}
-    if (!lastResult) return;
+    /* v44-80: 임베드인데 계산 결과가 없으면 부모에 알려 기존처럼 세금 탭(?open=payslip)으로 넘기게 한다 */
+    if (!lastResult) { if (RL_EMBED_PAYSLIP) rlEmbedNotify("rl-payslip-fallback"); return; }
     var opened = false;
     var openOnce = function () { if (opened) return; opened = true; try { onPayslipClick(); } catch (e) {} };
     try {
@@ -3971,9 +3990,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-79" defer></script>
-<script src="./rl-info.js?v=44-79" defer></script>
-<script src="./nav-drawer.js?v=44-79" defer></script>
+<script src="./pwa-banner.js?v=44-80" defer></script>
+<script src="./rl-info.js?v=44-80" defer></script>
+<script src="./nav-drawer.js?v=44-80" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
