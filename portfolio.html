@@ -49,7 +49,7 @@
 
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
@@ -145,7 +145,7 @@
     flex: 1; min-width: 0;
     height: 44px; padding: 0 12px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 16px; font-weight: 600; font-family: inherit;
     text-align: right;
   }
@@ -418,7 +418,7 @@
   .add-row-btn {
     width: 100%; min-height: 44px; margin-top: 2px;
     border: 1px dashed var(--line); border-radius: 12px;
-    background: var(--bg); color: var(--accent-ink);
+    background: var(--field); color: var(--accent-ink);
     font-size: 13.5px; font-weight: 800; font-family: inherit; cursor: pointer;
   }
   .add-row-btn:active { transform: scale(0.99); background: var(--accent-soft); }
@@ -917,12 +917,12 @@
     background: var(--v-soft); color: var(--v-muted); font: inherit; font-size: 13.5px; font-weight: 600;
     letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .pf39-chip.on { background: var(--v-ink); color: var(--v-bg, #F6F7F9); font-weight: 800; }
+  .pf39-chip.on { background: var(--v-ink); color: var(--v-bg, #FFFFFF); font-weight: 800; }
   .pf39-chips[hidden] { display: none; }
   /* v44-12: 별칭(메모) 필터 칩 — 보유 종목에 별칭이 하나라도 있을 때만 2줄로 자동 표시 */
   .pf39-memo-chips { padding-top: 6px; }
   .pf39-memo-chips .pf39-chip { height: 30px; padding: 0 11px; font-size: 12.5px; background: var(--v-card); border: 1px solid var(--v-line); }
-  .pf39-memo-chips .pf39-chip.on { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-bg, #F6F7F9); font-weight: 800; }
+  .pf39-memo-chips .pf39-chip.on { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-bg, #FFFFFF); font-weight: 800; }
 
   /* 히어로 */
   .pf39-hero { padding: 18px 0 0; }
@@ -1146,7 +1146,7 @@
   .pf39-shead .pf39-beta { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: var(--v-accent-soft, #E7F2EC); color: var(--v-accent-ink, #123C2D); font-size: 11px; font-weight: 800; vertical-align: middle; }
   .pf39-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--v-soft, #F5F6F8); color: var(--v-muted, #5C6963); display: grid; place-items: center; font-size: 14px; cursor: pointer; }
   .pf39-opts { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
-  .pf39-opt { display: flex; align-items: center; gap: 14px; padding: 14px; border: 0; border-radius: 20px; background: var(--bg, #F6F7F9); text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  .pf39-opt { display: flex; align-items: center; gap: 14px; padding: 14px; border: 0; border-radius: 20px; background: var(--field, #F5F6F8); text-align: left; cursor: pointer; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
   .pf39-opt:active { transform: scale(.99); }
   .pf39-opt-ic { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--v-card, #fff); display: grid; place-items: center; color: var(--v-accent, #123C2D); }
   .pf39-opt-ic svg { width: 22px; height: 22px; }
@@ -1185,7 +1185,7 @@
   .pf39-lbl { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted, #5C6963); margin: 14px 0 6px; }
   .pf39-input, .pf39-sheet input[type="number"], .pf39-sheet input[type="text"] {
     width: 100%; height: 46px; padding: 0 13px; border-radius: 14px; border: 1px solid var(--v-line, #ECEEF1);
-    background: var(--bg, #F6F7F9); color: var(--v-ink, #121916); font: inherit; font-size: 15px; font-weight: 700;
+    background: var(--field, #F5F6F8); color: var(--v-ink, #121916); font: inherit; font-size: 15px; font-weight: 700;
   }
   .pf39-sheet input:focus { outline: 2px solid var(--v-accent, #123C2D); outline-offset: -1px; }
   .pf39-search { position: relative; }
@@ -1197,7 +1197,7 @@
   .pf39-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .pf39-accchips { display: flex; gap: 6px; flex-wrap: wrap; }
   .pf39-accchips button { height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--v-line, #ECEEF1); background: var(--v-card, #fff); color: var(--v-muted, #5C6963); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-  .pf39-accchips button.on { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #F6F7F9); font-weight: 800; }
+  .pf39-accchips button.on { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #FFFFFF); font-weight: 800; }
   /* v44-41: 계좌 별칭 · 증권사 원탭 칩 — 내 기존 별칭(맨 앞) + 기본 증권사 추천 */
   .pf39-qc { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
   .pf39-qc[hidden] { display: none; }
@@ -1207,7 +1207,7 @@
   .pf39-qchip { display: inline-flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--v-line, #ECEEF1); background: var(--v-card, #fff); color: var(--v-ink, #121916); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .pf39-qchip:active { transform: scale(.97); }
   .pf39-qchip.is-mine { border-color: var(--v-accent, #123C2D); background: var(--v-accent-soft, #E7F2EC); color: var(--v-accent-ink, #123C2D); font-weight: 800; }
-  .pf39-qchip.on, .pf39-qchip.is-mine.on { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #F6F7F9); font-weight: 800; }
+  .pf39-qchip.on, .pf39-qchip.is-mine.on { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #FFFFFF); font-weight: 800; }
   .pf39-hint { margin: 8px 0 0; font-size: 12px; font-weight: 500; color: var(--v-muted, #5C6963); line-height: 1.55; word-break: keep-all; }
   .pf39-hint b { color: var(--v-ink, #121916); }
   .pf39-msg { margin: 10px 0 0; font-size: 12.5px; font-weight: 700; color: var(--v-bad, #b84a3c); min-height: 0; }
@@ -1226,7 +1226,7 @@
     border-radius: 14px; border: 1px dashed var(--v-accent, #123C2D); background: var(--v-accent-soft, #E7F2EC);
     color: var(--v-accent-ink, #123C2D); font-size: 13.5px; font-weight: 800; cursor: pointer; text-align: center;
   }
-  .pf39-preview { margin-top: 10px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--v-line, #ECEEF1); background: var(--bg, #F6F7F9); }
+  .pf39-preview { margin-top: 10px; padding: 4px 10px; border-radius: 14px; border: 1px solid var(--v-line, #ECEEF1); background: var(--bg, #FFFFFF); }
   .pf39-preview[hidden] { display: none; }
   .pf39-preview ul { list-style: none; margin: 0; padding: 0; }
   .pf39-preview li { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-top: 1px dashed var(--v-line, #ECEEF1); font-size: 12.5px; }
@@ -1246,11 +1246,11 @@
     background: var(--v-card, #fff); color: var(--v-muted, #5C6963); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .pf39-ocr-ccy button[aria-pressed="true"] { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #F6F7F9); }
+  .pf39-ocr-ccy button[aria-pressed="true"] { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #FFFFFF); }
   .pf39-ocr-ccy button:active { transform: scale(.98); }
   .pf39-ocr-status {
     margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v-line, #ECEEF1);
-    background: var(--bg, #F6F7F9); font-size: 12px; font-weight: 700; color: var(--v-muted, #5C6963);
+    background: var(--bg, #FFFFFF); font-size: 12px; font-weight: 700; color: var(--v-muted, #5C6963);
     line-height: 1.5; word-break: keep-all;
   }
   .pf39-ocr-status[hidden] { display: none; }
@@ -1278,7 +1278,7 @@
   .pf39-ocr-exists { flex: none; font-size: 10.5px; font-weight: 800; color: var(--v-accent-ink, #123C2D); white-space: nowrap; }
   .pf39-ocr-acct { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .pf39-ocr-acct button { min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--v-line, #ECEEF1); background: var(--v-card, #fff); color: var(--v-muted, #5C6963); font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; cursor: pointer; }
-  .pf39-ocr-acct button[aria-pressed="true"] { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #F6F7F9); }
+  .pf39-ocr-acct button[aria-pressed="true"] { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #FFFFFF); }
   .pf39-ocr-acct button:active { transform: scale(.98); }
   .pf39-ocr-fields { display: grid; grid-template-columns: 0.68fr 1.42fr 0.85fr; gap: 6px; margin-top: 6px; }
   .pf39-ocr-fields label { display: flex; flex-direction: column; gap: 3px; font-size: 10.5px; font-weight: 800; color: var(--v-muted, #5C6963); }
@@ -1314,7 +1314,7 @@
   .pf39-single-all:active { opacity: .65; }
   /* 관리 시트 안 기존 행 카드 보정 */
   .pf39-sheet #holdingList { margin-top: 10px; }
-  .pf39-sheet .hold-row { border-radius: 16px; background: var(--bg, #F6F7F9); }
+  .pf39-sheet .hold-row { border-radius: 16px; background: var(--bg, #FFFFFF); }
   .pf39-sheet .add-row-btn { margin-top: 10px; }
   /* 관리 행에 추가한 평단 입력 (v44-40: 해외 종목 [달러|원화] 방식 토글 · 매수 환율 · 원화 평단가) */
   .hr-avg { margin-top: 6px; }
@@ -1332,7 +1332,7 @@
   .pf39-lblrow .pf39-lbl { margin: 0; }
   .pf39-avgseg { display: inline-flex; align-items: center; gap: 2px; height: 26px; padding: 2px; border-radius: 999px; background: var(--v-soft, var(--soft, #F5F6F8)); flex: none; }
   .pf39-avgseg button { height: 22px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 11px; font-weight: 700; color: var(--v-muted, var(--muted, #5C6963)); white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .pf39-avgseg button.on { background: var(--v-ink, var(--ink, #121916)); color: var(--v-bg, #F6F7F9); font-weight: 800; }
+  .pf39-avgseg button.on { background: var(--v-ink, var(--ink, #121916)); color: var(--v-bg, #FFFFFF); font-weight: 800; }
   .pf39-avgseg[hidden] { display: none; }
   /* v44-40: 리스트 — 환차손익 미반영 · 원화 평단 배지 + 히어로 안내 */
   /* v44-43: 종목 행 알약 배지 삭제 — 달러 보기의 원화 평단 종목만 아주 짧게 `원화 평단` 1단어 */
@@ -1357,7 +1357,7 @@
   /* ⓘ 현재가 기준 안내 시트 */
   .pf39-info-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
   .pf39-info-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .pf39-info-list li { padding: 11px 13px; border-radius: 14px; background: var(--bg, #F6F7F9); font-size: 12.5px; font-weight: 500; color: var(--v-muted, #5C6963); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
+  .pf39-info-list li { padding: 11px 13px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--hairline); background: var(--bg, #FFFFFF); font-size: 12.5px; font-weight: 500; color: var(--v-muted, #5C6963); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
   .pf39-info-list li b { color: var(--v-ink, #121916); font-weight: 800; }
   .pf39-info-go { display: block; width: 100%; margin-top: 12px; padding: 12px; border: 0; border-radius: 14px; background: var(--v-accent-soft, #E7F2EC); color: var(--v-accent-ink, #123C2D); font: inherit; font-size: 13px; font-weight: 800; letter-spacing: -0.02em; cursor: pointer; }
   /* 하단 접힘 3종 — 묵직한 카드 → 얇은 텍스트 링크형 아코디언 1단 (v44-48) */
@@ -1421,8 +1421,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2088,9 +2088,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-74"></script>
-<script src="./demo-session.js?v=44-74"></script>
-<script src="./rl-ledger.js?v=44-74"></script>
+<script src="./rl-portfolio.js?v=44-75"></script>
+<script src="./demo-session.js?v=44-75"></script>
+<script src="./rl-ledger.js?v=44-75"></script>
 <script>
 (function () {
   "use strict";
@@ -8439,8 +8439,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

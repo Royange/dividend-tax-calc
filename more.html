@@ -37,7 +37,7 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9; --card: #FFFFFF; --ink: #121916; --muted: #5C6963;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5; --card: #FFFFFF; --ink: #121916; --muted: #5C6963;
     --line: #ECEEF1; --accent: #123C2D; --accent-soft: #E7F2EC; --accent-ink: #123C2D; --on-accent: #FFFFFF; --soft: #F5F6F8;
     --good: #43714f; --good-soft: #E6F3EC; --warn: #9c5a0c; --warn-soft: #fef3c7;
     --bad: #b83c32; --bad-soft: #fdecec; --radius: 16px;
@@ -67,10 +67,10 @@
   .row:first-child { border-top: 0; }
   .row:active { background: var(--soft); }
   .row .ic {
-    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center;
-    background: var(--accent-soft); color: var(--accent-ink);
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 0; display: grid; place-items: center;
+    background: transparent; border: 0; box-shadow: none; color: var(--accent-ink);
   }
-  .row .ic svg { width: 18px; height: 18px; display: block; }
+  .row .ic svg { width: 21px; height: 21px; display: block; }
   .row .tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .row .tx b { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
   .row .tx small { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; }
@@ -98,11 +98,11 @@
   .bk-shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .bk-shead h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.035em; }
   .bk-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; font: inherit; font-size: 14px; cursor: pointer; }
-  .bk-lead { margin: 12px 0 12px; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
+  .bk-lead { margin: 12px 0 12px; padding: 11px 13px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--hairline); background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
   .bk-btn { display: block; width: 100%; min-height: 48px; margin: 8px 0 0; border: 0; border-radius: 14px; background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; }
-  .bk-btn.ghost { background: var(--bg); color: var(--accent-ink); border: 1px solid var(--line); }
+  .bk-btn.ghost { background: var(--field); color: var(--accent-ink); border: 1px solid var(--line); }
   .bk-btn:active { transform: scale(0.99); }
-  .bk-ta { box-sizing: border-box; width: 100%; min-height: 96px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); font: inherit; font-size: 12px; line-height: 1.5; resize: vertical; }
+  .bk-ta { box-sizing: border-box; width: 100%; min-height: 96px; margin-top: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--ink); font: inherit; font-size: 12px; line-height: 1.5; resize: vertical; }
   .bk-ta:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
   .bk-msg { min-height: 18px; margin: 8px 2px 0; font-size: 12.5px; font-weight: 600; color: var(--good); line-height: 1.5; word-break: keep-all; }
   .bk-msg.err { color: var(--bad); }
@@ -110,8 +110,8 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap">
@@ -235,7 +235,7 @@
       <a class="row" href="./about.html#changelog">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
         <span class="tx"><b>업데이트 내역</b><small>앱을 조금 더 쓸 만하게 만든 기록</small></span>
-        <span class="right">v44-74</span>
+        <span class="right">v44-75</span>
         <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -264,10 +264,10 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-74"></script>
-<script src="./rl-ledger.js?v=44-74"></script>
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./rl-portfolio.js?v=44-75"></script>
+<script src="./rl-ledger.js?v=44-75"></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

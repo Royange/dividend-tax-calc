@@ -48,7 +48,7 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
@@ -145,7 +145,7 @@
     flex: 1; min-width: 0;
     height: 44px; padding: 0 12px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 16px; font-weight: 600; font-family: inherit;
     text-align: right;
   }
@@ -155,7 +155,7 @@
   .chip {
     min-height: 36px; padding: 7px 10px; line-height: 1.25;
     border-radius: 9px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 12px; font-weight: 600; font-family: inherit;
     cursor: pointer;
   }
@@ -181,7 +181,7 @@
   input.ticker-input {
     flex: 1; min-width: 0; height: 44px; padding: 0 10px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 15px; font-weight: 700; font-family: inherit;
     text-transform: uppercase; letter-spacing: 0.01em;
   }
@@ -196,12 +196,12 @@
   }
   .ccy-badge.usd { background: var(--accent-soft); color: var(--accent-ink); }
   .ccy-badge.krw { background: var(--warn-soft); color: var(--warn); }
-  .ccy-badge.unknown { background: var(--bg); color: var(--muted); }
+  .ccy-badge.unknown { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
   .hr-qty { display: flex; align-items: center; gap: 4px; min-width: 0; }
   input.qty-input {
     flex: 1; min-width: 0; width: 100%; height: 44px; padding: 0 8px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 15px; font-weight: 700; font-family: inherit;
     text-align: right;
   }
@@ -209,7 +209,7 @@
   .row-del {
     width: 38px; height: 44px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--muted);
+    background: var(--field); color: var(--muted);
     font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer;
   }
   .row-del:active { transform: scale(0.96); background: var(--bad-soft); color: var(--bad); }
@@ -244,7 +244,7 @@
   .add-row-btn {
     width: 100%; min-height: 44px; margin-top: 2px;
     border: 1px dashed var(--line); border-radius: 12px;
-    background: var(--bg); color: var(--accent-ink);
+    background: var(--field); color: var(--accent-ink);
     font-size: 13.5px; font-weight: 600; font-family: inherit; cursor: pointer;
   }
   .add-row-btn:active { transform: scale(0.99); background: var(--accent-soft); }
@@ -641,7 +641,7 @@
   .y18-opts { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
   .y18-opt {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
-    padding: 13px 14px; border: 1px solid transparent; border-radius: 18px; background: var(--bg);
+    padding: 13px 14px; border: 1px solid transparent; border-radius: 18px; background: var(--field);
     color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
   .y18-opt:active { transform: scale(.99); }
@@ -739,8 +739,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -948,9 +948,9 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-74"></script>
-<script src="./demo-session.js?v=44-74"></script>
-<script src="./rl-ledger.js?v=44-74"></script>
+<script src="./rl-portfolio.js?v=44-75"></script>
+<script src="./demo-session.js?v=44-75"></script>
+<script src="./rl-ledger.js?v=44-75"></script>
 <script>
 (function () {
   "use strict";
@@ -4363,9 +4363,9 @@
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./rl-info.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./rl-info.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

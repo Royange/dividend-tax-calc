@@ -48,7 +48,7 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
@@ -129,7 +129,7 @@
   .f-search {
     display: flex; align-items: center; gap: 8px;
     height: 46px; padding: 0 10px 0 12px; border-radius: 14px;
-    background: var(--bg); border: 1px solid var(--line);
+    background: var(--field); border: 1px solid var(--line);
   }
   .f-search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
   .f-ic { flex: 0 0 auto; width: 18px; height: 18px; color: var(--muted); display: inline-flex; }
@@ -152,7 +152,7 @@
   .f-segk { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .f-segbtns {
     flex: 1 1 auto; min-width: 0; display: inline-flex; gap: 2px; padding: 2px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 12px; background: var(--field);
   }
   .fseg {
     flex: 1 1 0; min-width: 0; min-height: 30px; padding: 0 4px; border: 0; border-radius: 9px;
@@ -165,7 +165,7 @@
   .fchip {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 34px; padding: 0 11px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line); background: var(--field); color: var(--ink);
     font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.01em;
     cursor: pointer; white-space: nowrap;
     transition: transform .1s ease, background-color .15s ease;
@@ -182,7 +182,7 @@
   }
   .f-sort {
     width: 100%; height: 38px; padding: 0 30px 0 12px; border-radius: 12px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line); background: var(--field); color: var(--ink);
     font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
     appearance: none; -webkit-appearance: none; cursor: pointer;
   }
@@ -226,26 +226,33 @@
   .list-head strong { color: var(--ink); font-weight: 600; font-size: 13px; }
   .lh-muted { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-  /* ================= v40: 깔끔한 종목 리스트 행 (펼침 상세) ================= */
-  .rlist { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  /* ================= v44-75: 도미노·토스식 단일 리스트 (개별 카드 제거 · 얇은 가로 구분선) ================= */
+  .rlist {
+    list-style: none; margin: 0 0 12px; padding: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden;
+  }
   .rc {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    box-shadow: var(--shadow); overflow: hidden;
+    background: transparent; border: 0; border-top: 1px solid var(--divider, #F0F2F5);
+    border-radius: 0; box-shadow: none; overflow: hidden;
   }
-  .rc.is-open { border-color: var(--accent); }
+  .rc:first-child { border-top: 0; }
+  .rc.is-open .rc-tkr { color: var(--accent-ink); }
   .rc-head {
-    display: flex; align-items: center; gap: 10px; width: 100%;
-    padding: 11px 12px; border: 0; background: transparent; color: inherit;
+    display: flex; align-items: center; gap: 11px; width: 100%; min-height: 62px;
+    padding: 11px 14px; border: 0; background: transparent; color: inherit;
     font: inherit; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
   }
+  .rc-head:active { background: var(--soft); }
   .rc-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .rc-mono {
-    flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%;
+    flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
-    background: var(--accent-soft); color: var(--accent-ink);
-    font-size: 13px; font-weight: 600; letter-spacing: -0.02em;
+    background: var(--soft); color: var(--muted);
+    font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em;
   }
-  .rc-mono.kr { background: var(--good-soft); color: var(--good); }
+  .rc-mono.kr { background: var(--soft); color: var(--muted); }
   .rc-id { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .rc-line1 { display: flex; align-items: center; gap: 5px; min-width: 0; white-space: nowrap; overflow: hidden; }
   .rc-tkr { flex: 0 0 auto; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.25; }
@@ -263,10 +270,10 @@
   .rc-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; text-align: right; }
   .rc-y { font-size: 17px; font-weight: 600; color: var(--accent-ink); letter-spacing: -0.02em; line-height: 1.15; }
   .rc-m { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
-  .rc-chev { flex: 0 0 auto; width: 14px; height: 14px; color: var(--muted); transition: transform .15s ease; }
+  .rc-chev { flex: 0 0 auto; width: 15px; height: 15px; color: var(--muted); transition: transform .15s ease; }
   .rc.is-open .rc-chev { transform: rotate(180deg); }
 
-  .rc-body { padding: 0 12px 12px; }
+  .rc-body { padding: 0 14px 14px; }
   .rc-body[hidden] { display: none; }
   /* v44-55: 펼침 상세 상단 — 영문 풀네임 + 1줄 한글 요약 */
   .rc-fullname { font-size: 11px; color: var(--muted); font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
@@ -291,7 +298,7 @@
   .rcb {
     display: inline-flex; align-items: center; justify-content: center;
     min-height: 38px; padding: 0 8px; border-radius: 11px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--accent-ink);
+    border: 1px solid var(--line); background: var(--field); color: var(--accent-ink);
     font: inherit; font-size: 12px; font-weight: 600; letter-spacing: -0.01em;
     text-decoration: none; cursor: pointer; white-space: nowrap;
   }
@@ -345,7 +352,7 @@
   .f-filterbtn {
     flex: 0 0 auto; display: inline-flex; align-items: center; gap: 3px;
     height: 46px; padding: 0 10px; border-radius: 14px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line); background: var(--field); color: var(--ink);
     font: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
@@ -399,7 +406,7 @@
   .rf-ydir { font-size: 12px; font-weight: 700; color: var(--muted); }
   .rf-ycustom input {
     width: 70px; height: 38px; padding: 0 8px; border-radius: 10px;
-    border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border: 1px solid var(--line); background: var(--field); color: var(--ink);
     font: inherit; font-size: 14px; font-weight: 700; text-align: right;
     -moz-appearance: textfield; appearance: textfield;
   }
@@ -467,8 +474,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap">
@@ -627,7 +634,7 @@
   </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./demo-session.js?v=44-74"></script>
+<script src="./demo-session.js?v=44-75"></script>
 <script>
 (function () {
   "use strict";
@@ -2057,8 +2064,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

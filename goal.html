@@ -48,7 +48,7 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
@@ -144,7 +144,7 @@
     flex: 1; min-width: 0;
     height: 44px; padding: 0 12px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 16px; font-weight: 600; font-family: inherit;
     text-align: right;
   }
@@ -173,7 +173,7 @@
   .chip {
     min-height: 36px; padding: 0 10px;
     border-radius: 9px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 12px; font-weight: 600; font-family: inherit;
     cursor: pointer;
   }
@@ -195,7 +195,7 @@
   /* 세금 기준 / 재투자 토글 */
   .seg {
     display: flex; gap: 4px; padding: 4px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 12px; background: var(--field);
   }
   .seg button {
     flex: 1 1 0; min-height: 38px; padding: 0 8px;
@@ -422,7 +422,7 @@
   .scn-acts { display: flex; gap: 6px; }
   .scn-mini {
     min-height: 30px; padding: 0 10px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--bg); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    background: var(--field); color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer;
   }
   .scn-mini.edit { color: var(--accent-ink); border-color: var(--accent); }
   .scn-mini.del { color: var(--bad); }
@@ -436,7 +436,7 @@
   .scn-chip {
     flex: 0 0 auto; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     min-height: 36px; padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--bg); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    background: var(--field); color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
   }
   .scn-chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); font-weight: 600; }
   .scn-chip.add { border-style: dashed; border-color: var(--accent); color: var(--accent-ink); background: var(--card); font-weight: 600; }
@@ -631,7 +631,7 @@
   .scn-foot-btns { display: flex; gap: 8px; }
   .scn-btn-cancel {
     flex: 0 0 auto; min-height: 48px; padding: 0 18px; border: 1px solid var(--line); border-radius: 12px;
-    background: var(--bg); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+    background: var(--field); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
   }
   .scn-btn-save {
     flex: 1 1 auto; min-height: 48px; border: 0; border-radius: 12px;
@@ -688,8 +688,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1055,9 +1055,9 @@
   <p class="hint" id="chartNote"></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-74"></script>
-<script src="./demo-session.js?v=44-74"></script>
-<script src="./rl-ledger.js?v=44-74"></script>
+<script src="./rl-portfolio.js?v=44-75"></script>
+<script src="./demo-session.js?v=44-75"></script>
+<script src="./rl-ledger.js?v=44-75"></script>
 <script>
 (function () {
   "use strict";
@@ -2579,9 +2579,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./rl-info.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./rl-info.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

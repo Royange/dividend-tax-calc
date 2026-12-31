@@ -256,8 +256,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-74";
+  var APP_VERSION = "v44-75";
   var UPDATES = [
+    { ver: "v44-75", text: "100% 순백·도미노 감성 마감 — 라이트 전 화면 배경 #FFFFFF(연회색 #F6F7F9 제거·구분은 1px 헤어라인 #ECEEF1/#F0F2F5·여백, 조작 요소만 #F5F6F8 --field, 다크 무변경) · 더보기/홈 빠른 메뉴 아이콘 배경 박스 제거(선형 SVG만) · ETF 랭킹 개별 카드 제거 → 단일 리스트+얇은 가로 구분선(#F0F2F5)·미니멀 원형 이니셜 배지 · sw ronyanglab-shell-v44-75", date: "2026-12-31" },
     { ver: "v44-74", text: "토스·도미노 순백 리디자인 — 라이트 배경 #F6F7F9 · 순백 카드 #FFFFFF · 구분선 #ECEEF1 · 보조 박스 #F5F6F8 · 딥그린 #123C2D · 상단 헤더·탭 바 순백 불투명 · 세금 초슬림 1줄 인라인 입력 바([직장 ▾] | [2500]만 | [공제 600만 ▾] | [상세]) · 추가 종합소득세 '월 약 9,167원' 잘림 수정 · 서비스워커 network-first(cache:'no-store')·skipWaiting·clients.claim · ⚙→선형 SVG", date: "2026-12-31" },
     { ver: "v44-73", text: "네이티브 폴리시 — 전 화면 UI 이모지→16px 단색 선형 SVG(rl-icons.js) · 금액 숫자 tabular-nums·자간 · 터치 눌림 피드백 · 하단 탭바 바닥 밀착 불투명 풀폭(분석 탭 아이콘 교체) · ranking ETF 30개씩 더보기 · 홈 빈 상태 인기 ETF TOP5 미리보기", date: "2026-12-31" },
     { ver: "v44-72", text: "세금 슬림 조건 바·결과 단일 통합·3칸 분리 — 상단 큰 입력칸 제거 → 자동 연동 | 직장 · 연봉 5,000만 · 공제 150만 | [수정](시트) · 결과를 탭 아래 #taxSummaryCard 안 #taxUnified로 통합(월 실수령→세전/실효 바→원천징수·추가 종소세·건보 3칸 개별 카드→4색 게이지→문턱→부부 50:50) · 시트에 배당 입력 [포트폴리오 자동|직접 입력] 세그먼트 · sw ronyanglab-shell-v44-72", date: "2026-12-31" },
@@ -455,7 +456,7 @@
     ".rl-more-sheet{position:fixed;left:0;right:0;bottom:calc(var(--rl-nav-h) + env(safe-area-inset-bottom,0px) + 10px);",
     "z-index:2147480002;max-height:calc(100vh - var(--rl-nav-h) - 46px);",
     "display:flex;flex-direction:column;box-sizing:border-box;",
-    "background:var(--bg,#F6F7F9);color:var(--ink,#121916);",
+    "background:var(--bg,#FFFFFF);color:var(--ink,#121916);",
     "border-radius:24px 24px 0 0;box-shadow:0 -14px 40px rgba(18,25,22,.28);",
     "padding:8px 16px calc(12px + env(safe-area-inset-bottom,0px));",
     "transform:translateY(105%);visibility:hidden;outline:none;",
@@ -498,9 +499,9 @@
     "background:var(--card,#FFFFFF);border:1px solid var(--line,#ECEEF1);border-radius:16px;",
     "color:inherit;text-decoration:none}",
     ".rl-cafe:active{opacity:.75}",
-    ".rl-ico-bub{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--accent-soft,#E7F2EC);",
+    ".rl-ico-bub{flex:0 0 auto;width:28px;height:28px;border-radius:12px;background:transparent;border:0;",
     "color:var(--accent-ink,#123C2D);display:grid;place-items:center}",
-    ".rl-ico-bub svg{width:20px;height:20px}",
+    ".rl-ico-bub svg{width:21px;height:21px}",
     ".rl-cafe-t{flex:1 1 auto;min-width:0;line-height:1.35}",
     ".rl-cafe-t b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.03em}",
     ".rl-cafe-t small{display:block;font-size:11px;color:var(--muted,#5C6963);letter-spacing:-.02em;margin-top:1px}",

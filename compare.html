@@ -48,7 +48,7 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
@@ -147,7 +147,7 @@
     flex: 1; min-width: 0;
     height: 44px; padding: 0 12px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 16px; font-weight: 600; font-family: inherit;
     text-align: right;
   }
@@ -173,7 +173,7 @@
   .chip {
     min-height: 36px; padding: 7px 10px; line-height: 1.25;
     border-radius: 9px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 12px; font-weight: 600; font-family: inherit;
     cursor: pointer;
   }
@@ -204,7 +204,7 @@
   input.ticker-input {
     width: 100%; min-width: 0; height: 44px; padding: 0 10px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-size: 15px; font-weight: 700; font-family: inherit;
     text-transform: uppercase; letter-spacing: 0.01em;
   }
@@ -213,7 +213,7 @@
   .row-del {
     width: 38px; height: 44px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--muted);
+    background: var(--field); color: var(--muted);
     font-size: 16px; font-weight: 700; font-family: inherit; cursor: pointer;
   }
   .row-del:active { transform: scale(0.96); background: var(--bad-soft); color: var(--bad); }
@@ -221,7 +221,7 @@
   .add-row-btn {
     width: 100%; min-height: 44px; margin-top: 2px;
     border: 1px dashed var(--line); border-radius: 12px;
-    background: var(--bg); color: var(--accent-ink);
+    background: var(--field); color: var(--accent-ink);
     font-size: 13.5px; font-weight: 600; font-family: inherit; cursor: pointer;
   }
   .add-row-btn:active { transform: scale(0.99); background: var(--accent-soft); }
@@ -230,7 +230,7 @@
   /* 세그먼트 토글 (기간) */
   .seg {
     display: flex; gap: 4px; padding: 4px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 12px; background: var(--field);
   }
   .seg button {
     flex: 1 1 0; min-height: 38px; padding: 0 8px;
@@ -323,7 +323,7 @@
     display: inline-flex; align-items: center; gap: 6px;
     min-height: 32px; padding: 4px 10px;
     border-radius: 999px; border: 1px solid var(--line);
-    background: var(--bg); color: var(--ink);
+    background: var(--field); color: var(--ink);
     font-family: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
   .legend-btn.off { opacity: 0.4; }
@@ -466,8 +466,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap">
@@ -638,7 +638,7 @@
   <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
 </div>
 
-<script src="./demo-session.js?v=44-74"></script>
+<script src="./demo-session.js?v=44-75"></script>
 <script>
 (function () {
   "use strict";
@@ -2977,9 +2977,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./rl-info.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./rl-info.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

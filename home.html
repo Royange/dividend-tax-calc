@@ -48,7 +48,7 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F6F7F9;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
@@ -771,13 +771,13 @@
     text-decoration: none; text-align: center; word-break: keep-all;
   }
   .h39-payslip:active { transform: scale(0.98); }
-  .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: 0 1px 2px rgba(18,25,22,.05); }
+  .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: inset 0 0 0 1px var(--hairline), 0 1px 2px rgba(18,25,22,.05); }
   .h39-edit[hidden] { display: none; }
   .h39-edit label { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted); }
   .h39-edit-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
   .h39-edit-row input {
     flex: 1 1 auto; min-width: 0; height: 42px; padding: 0 12px; border-radius: 12px;
-    border: 1px solid var(--v-line); background: var(--bg); font: inherit; font-size: 15px;
+    border: 1px solid var(--v-line); background: var(--field); font: inherit; font-size: 15px;
     font-weight: 700; color: var(--v-ink);
   }
   .h39-edit-row .unit { font-size: 13px; font-weight: 600; color: var(--v-muted); }
@@ -799,11 +799,11 @@
   .h39-tabs { display: flex; gap: 6px; }
   .h39-tab {
     flex: 1 1 0; min-width: 0; height: 34px; padding: 0 4px; border-radius: 999px;
-    border: 1px solid var(--v-line); background: var(--bg); color: var(--v-muted);
+    border: 1px solid var(--v-line); background: var(--field); color: var(--v-muted);
     font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer;
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #F6F7F9; font-weight: 800; }
+  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #FFFFFF; font-weight: 800; }
   .h39-tabs + label { margin-top: 10px; }
   .h39-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .h39-presets[hidden] { display: none; }
@@ -821,7 +821,7 @@
   /* 첫 방문 온보딩 카드 */
   .ob39 {
     margin-top: 2px; padding: 22px 20px 16px; border-radius: 24px;
-    background: var(--v-card); box-shadow: 0 1px 3px rgba(18,25,22,.05);
+    background: var(--v-card); box-shadow: inset 0 0 0 1px var(--hairline), 0 1px 3px rgba(18,25,22,.05);
   }
   .ob39-badge {
     display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
@@ -849,7 +849,7 @@
   .ob39-demo:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
   /* v44-73: 빈 상태(종목 0개) — 빠른 메뉴 숨김 + 인기 배당 ETF 미리보기 카드 */
   .q39[hidden] { display: none !important; }
-  .pop39 { margin-top: 18px; padding: 15px 16px 6px; border-radius: 22px; background: var(--v-card); box-shadow: 0 1px 3px rgba(18,25,22,.05); }
+  .pop39 { margin-top: 18px; padding: 15px 16px 6px; border-radius: 22px; background: var(--v-card); box-shadow: inset 0 0 0 1px var(--hairline), 0 1px 3px rgba(18,25,22,.05); }
   .pop39[hidden] { display: none !important; }
   .pop39-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
   .pop39-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: var(--v-ink); }
@@ -876,12 +876,12 @@
     -webkit-tap-highlight-color: transparent;
   }
   .q39 a:active { transform: scale(.96); }
-  .q39 a:active .q39-ic { background: var(--v-accent); color: var(--v-card); }
+  .q39 a:active .q39-ic { opacity: .55; }
   .q39-ic {
-    width: 44px; height: 44px; border-radius: 15px; background: var(--v-accent-soft);
-    display: grid; place-items: center; color: var(--v-accent); transition: background .12s ease, color .12s ease;
+    width: 30px; height: 30px; border-radius: 0; background: transparent; border: 0; box-shadow: none;
+    display: grid; place-items: center; color: var(--v-accent); transition: color .12s ease, opacity .12s ease;
   }
-  .q39-ic svg { width: 21px; height: 21px; display: block; }
+  .q39-ic svg { width: 24px; height: 24px; display: block; }
 
   /* 섹션 헤더 */
   .s39-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
@@ -931,7 +931,7 @@
   .wk39-info-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .wk39-info-head h2 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: -0.03em; }
   .wk39-info-x { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; font-size: 13px; cursor: pointer; }
-  .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
+  .wk39-info-body { margin: 10px 0 0; padding: 11px 13px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--hairline); background: var(--bg); font-size: 12.5px; font-weight: 500; color: var(--muted); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
 
   /* ================= v44-58: 파이어 데이 홈 1줄 카드 (fire.html [홈에 표시] ON일 때만) ================= */
   .fh39 {
@@ -977,8 +977,8 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
-  <script src="./rl-icons.js?v=44-74"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
+  <script src="./rl-icons.js?v=44-75"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1132,10 +1132,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-74"></script>
-<script src="./demo-session.js?v=44-74"></script>
-<script src="./rl-ledger.js?v=44-74"></script>
-<script src="./rl-calview.js?v=44-74"></script>
+<script src="./rl-portfolio.js?v=44-75"></script>
+<script src="./demo-session.js?v=44-75"></script>
+<script src="./rl-ledger.js?v=44-75"></script>
+<script src="./rl-calview.js?v=44-75"></script>
 <script>
 (function () {
   "use strict";
@@ -2752,8 +2752,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-74" defer></script>
-<script src="./nav-drawer.js?v=44-74" defer></script>
+<script src="./pwa-banner.js?v=44-75" defer></script>
+<script src="./nav-drawer.js?v=44-75" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

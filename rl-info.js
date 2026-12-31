@@ -62,7 +62,7 @@
     ".rli-x:active{transform:scale(.95)}",
     ".rli-x svg{width:15px;height:15px;display:block}",
     ".rli-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}",
-    ".rli-item{padding:11px 13px;border-radius:14px;background:var(--bg,#F6F7F9);font-size:12.5px;font-weight:500;",
+    ".rli-item{padding:11px 13px;border-radius:14px;background:var(--bg,#FFFFFF);box-shadow:inset 0 0 0 1px var(--hairline,#ECEEF1);font-size:12.5px;font-weight:500;",
     "color:var(--muted,#5C6963);line-height:1.55;letter-spacing:-0.02em;word-break:keep-all}",
     ".rli-item p{margin:0 0 6px;font-size:12.5px;line-height:1.55}",
     ".rli-item p:last-child{margin-bottom:0}",
