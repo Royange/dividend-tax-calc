@@ -937,6 +937,15 @@
 
   /* 히어로 */
   .pf39-hero { padding: 18px 0 0; }
+  /* v44-81: 공유 카드 버튼 — 히어로 상단 오른쪽에 작은 슬림 버튼 */
+  .pf39-krow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .pf-sharebtn { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 11px; border: 1px solid var(--v-line); border-radius: 999px; background: var(--v-card); color: var(--v-ink); font: inherit; font-size: 12px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pf-sharebtn svg { width: 14px; height: 14px; }
+  .pf-sharebtn:active { transform: scale(.97); }
+  /* v44-81: 자산 추가 버튼 아래 작은 회색 적용 환율 — 월별 배당과 통일 (박스·테두리 0) */
+  .pf-fxnote { margin: 8px 4px 0 0; text-align: right; font-size: 11.5px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; line-height: 1.4; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pf-fxnote:empty { display: none; }
+  body.pf-weight-mode .pf-fxnote { display: none !important; }
   .pf39-k { margin: 0; display: flex; align-items: baseline; gap: 6px; font-size: 14px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.02em; }
   .pf39-cnt { font-size: 11.5px; font-weight: 700; color: var(--v-faint); }
   /* v44-55: 토스 스타일 총액 타이포 축소 — 27px · 700 · -0.02em · 1원 단위 */
@@ -1444,8 +1453,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-80" />
-  <script src="./rl-icons.js?v=44-80"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-81" />
+  <script src="./rl-icons.js?v=44-81"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1505,7 +1514,10 @@
 
     <!-- v39: 내 투자 히어로 -->
     <section class="pf39-hero" aria-label="내 투자">
-      <p class="pf39-k"><span>내 투자</span><span class="pf39-cnt" id="pfCount">0종목</span></p>
+      <div class="pf39-krow">
+        <p class="pf39-k"><span>내 투자</span><span class="pf39-cnt" id="pfCount">0종목</span></p>
+        <button type="button" class="pf-sharebtn" id="pfShareBtn" aria-haspopup="dialog" aria-label="포트폴리오 공유 카드 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>공유</button>
+      </div>
       <p class="pf39-big num"><span id="pfTotal">—</span><span class="u" id="pfTotalUnit">원</span></p>
       <p class="pf39-sub">
         <span id="pfProfitWrap" hidden><b id="pfProfit" class="num">—</b></span>
@@ -1602,6 +1614,7 @@
       <button type="button" class="pf39-act" id="manageBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>관리</button>
       <button type="button" class="pf39-act pri" id="addAssetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>자산 추가</button>
     </div>
+    <p class="pf-fxnote" id="pfFxNote" aria-label="적용 환율"></p>
 
     <!-- v44-43: 하단 접힘 — 얇은 텍스트 링크형 아코디언 1단 (v44-48: 계산 기준·한계 제거 → 3종) -->
     <div class="pf39-more" id="pfMore">
@@ -2132,9 +2145,10 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-80"></script>
-<script src="./demo-session.js?v=44-80"></script>
-<script src="./rl-ledger.js?v=44-80"></script>
+<script src="./rl-portfolio.js?v=44-81"></script>
+<script src="./demo-session.js?v=44-81"></script>
+<script src="./rl-ledger.js?v=44-81"></script>
+<script src="./rl-sharecard.js?v=44-81"></script>
 <script>
 (function () {
   "use strict";
@@ -2597,6 +2611,89 @@
     for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
     for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
     out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+
+  /* v44-81: 공유 카드 1~12월 막대용 — 공시 확정 이벤트가 없어도 Yahoo 1년 이벤트를 그대로 돌려준다
+   *   (home.html homeMergedDivEvents 와 같은 규칙: 최근 365일 · ±3일 내 1건 정밀 단가 교체) */
+  function pfAllDivEvents(sym, yahooEvents) {
+    var todaySec = pfYmdToSec(pfSeoulTodayYmd());
+    var minSec = todaySec - 365 * 86400;
+    var yahoo = [];
+    var src = Array.isArray(yahooEvents) ? yahooEvents : [];
+    for (var i = 0; i < src.length; i++) {
+      var ev = src[i] || {};
+      var t = Number(ev.t), amt = Number(ev.amount);
+      if (!(t > 0) || !(amt > 0)) continue;
+      if (t < minSec || t > todaySec + 86400) continue;
+      yahoo.push({ t: t, amount: amt });
+    }
+    var calItems = (divCal.data && divCal.data.items) ? divCal.data.items : null;
+    var it = calItems ? calItems[sym] : null;
+    var cevs = (it && Array.isArray(it.events)) ? it.events : [];
+    var calEvs = [];
+    for (var j = 0; j < cevs.length; j++) {
+      var ce = cevs[j] || {};
+      if (ce.status === "estimated") continue;
+      var ca = Number(ce.amount);
+      if (!(ca > 0)) continue;
+      var exS = String(ce.exDate || "");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
+      var ct = pfYmdToSec(exS);
+      if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
+      calEvs.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+    }
+    if (!calEvs.length) { yahoo.sort(function (a, b) { return a.t - b.t; }); return yahoo; }
+    var replaced = [];
+    for (var k = 0; k < yahoo.length; k++) replaced.push(false);
+    for (var c = 0; c < calEvs.length; c++) {
+      var cDay = Math.floor(calEvs[c].t / 86400), bestK = -1, bestDiff = 4;
+      for (var y = 0; y < yahoo.length; y++) {
+        if (replaced[y]) continue;
+        var diff = Math.abs(Math.floor(yahoo[y].t / 86400) - cDay);
+        if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+      }
+      if (bestK >= 0) replaced[bestK] = true;
+    }
+    var out = [];
+    for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
+    for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+  /* v44-81: 월배당(최근 1년 이벤트 10~13개) 빈 달 1회 보정 — home.html divEventMonths 와 같은 식 */
+  function pfDivEventMonths(events) {
+    var n = events ? events.length : 0;
+    var out = [];
+    var i;
+    for (i = 0; i < n; i++) {
+      var mm = new Date(Number(events[i].t) * 1000).getUTCMonth();
+      out.push((mm >= 0 && mm <= 11) ? mm : 0);
+    }
+    if (n < 10 || n > 13) return out;
+    var dayKey = [];
+    for (i = 0; i < n; i++) {
+      var dt = new Date(Number(events[i].t) * 1000);
+      dayKey.push(dt.getUTCDate() * 1000000 + dt.getUTCHours() * 10000 + dt.getUTCMinutes() * 100 + dt.getUTCSeconds());
+    }
+    for (var pass = 0; pass < 24; pass++) {
+      var cnt = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      for (i = 0; i < n; i++) cnt[out[i]]++;
+      var changed = false;
+      for (var m = 0; m < 12; m++) {
+        if (cnt[m] < 2) continue;
+        var next = (m + 1) % 12, prev = (m + 11) % 12;
+        var latest = -1, earliest = -1;
+        for (i = 0; i < n; i++) {
+          if (out[i] !== m) continue;
+          if (latest < 0 || dayKey[i] > dayKey[latest]) latest = i;
+          if (earliest < 0 || dayKey[i] < dayKey[earliest]) earliest = i;
+        }
+        if (latest >= 0 && cnt[next] === 0) { out[latest] = next; cnt[m]--; cnt[next]++; changed = true; }
+        else if (earliest >= 0 && cnt[prev] === 0) { out[earliest] = prev; cnt[m]--; cnt[prev]++; changed = true; }
+      }
+      if (!changed) break;
+    }
     return out;
   }
 
@@ -3493,6 +3590,39 @@
         annualBefore = d.dps * r.shares * rate;
         annualAfter = annualBefore * (1 - taxRate);
       }
+      /* v44-81: 공유 카드 1~12월 막대 — home.html computeDivNow 와 같은 식(공시 병합 + 월배당 빈 달 1회 보정 + 세후 반올림) */
+      var monAfter = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      var monBefore = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+      if (Array.isArray(d.events)) {
+        var evAll = pfAllDivEvents(r.sym, d.events);
+        var evN = evAll.length;
+        if (evN) {
+          var evM = pfDivEventMonths(evAll);
+          var gByM = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+          var gBeforeFix = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+          var firstDest = -1;
+          for (var ek = 0; ek < evN; ek++) {
+            var eOrig = new Date(Number(evAll[ek].t) * 1000).getUTCMonth();
+            var eGross = Number(evAll[ek].amount) * r.shares * rate;
+            gBeforeFix[eOrig] += eGross;
+            gByM[evM[ek]] += eGross;
+            if (evM[ek] !== eOrig && firstDest < 0) firstDest = evM[ek];
+          }
+          var annAfterFix = 0, annBeforeFix = 0;
+          for (var gm = 0; gm < 12; gm++) {
+            monAfter[gm] = Math.round(gByM[gm] * (1 - taxRate));
+            monBefore[gm] = Math.round(gByM[gm]);
+            annAfterFix += Math.round(gBeforeFix[gm] * (1 - taxRate));
+            annBeforeFix += Math.round(gBeforeFix[gm]);
+          }
+          if (firstDest >= 0) {
+            var aSum = 0, bSum = 0;
+            for (var sm = 0; sm < 12; sm++) { aSum += monAfter[sm]; bSum += monBefore[sm]; }
+            monAfter[firstDest] += annAfterFix - aSum;
+            monBefore[firstDest] += annBeforeFix - bSum;
+          }
+        }
+      }
       var yieldPct = valueKrw > 0 ? (annualBefore / valueKrw) * 100 : 0;
       var itemRef = state.items[r.idx] || {};
       var avgPrice = Number(itemRef.avgPrice);
@@ -3565,6 +3695,7 @@
         close: d.close, dps: dps, divCount: mergedEv ? mergedEv.length : d.divCount,
         priceKrw: priceKrw, valueKrw: valueKrw,
         annualBefore: annualBefore, annualAfter: annualAfter,
+        monAfter: monAfter, monBefore: monBefore,
         yieldPct: yieldPct, yocPct: yocPct, weight: 0,
         avgPrice: avgPrice, avgMode: avgMode, avgFx: avgFx, avgPriceKrw: avgPriceKrw,
         costKrw: costKrw, profitKrw: profitKrw, returnPct: returnPctKrw, returnPctKrw: returnPctKrw,
@@ -4410,6 +4541,17 @@
     else if (state.fxSource === "auto") label = "자동" + (state.fxDate ? " · " + state.fxDate + " 기준" : " 환율");
     else label = "기본값 · 직접 수정 가능";
     if (els.fxSourceLabel.textContent !== label) els.fxSourceLabel.textContent = label;
+    /* v44-81: 히어로 기준 종가 옆 작은 회색 적용 환율 (월별 배당과 통일) */
+    var fxNoteEl = document.getElementById("pfFxNote");
+    if (fxNoteEl) {
+      var fxNow = Number(state.fxRate);
+      if (isFinite(fxNow) && fxNow > 0) {
+        var fxParts = (Math.round(fxNow * 10) / 10).toFixed(1).split(".");
+        fxNoteEl.textContent = "환율 " + fxParts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + fxParts[1] + "원";
+      } else {
+        fxNoteEl.textContent = "";
+      }
+    }
     /* v44-45: 푸터 환율 날짜 — 실제 환율 date · 직접 입력이면 '직접 입력'(ECB 표기 제거) */
     if (els.pfFnFxDate) {
       if (state.fxManual) els.pfFnFxDate.textContent = "직접 입력";
@@ -8585,8 +8727,48 @@
     });
   }
 
+  /* v44-81: 포트폴리오 공유 카드 페이로드 (RLShareCard.open 에 넘김) — 화면 숫자와 같은 model 값 그대로 */
+  function buildShareCardPayload() {
+    var m = currentModel;
+    if (!m || !m.tickers || !m.tickers.length || !(m.totalValue > 0)) return null;
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate();
+    var dateStr = y + "." + (mo < 10 ? "0" : "") + mo + "." + (da < 10 ? "0" : "") + da;
+    var hs = [];
+    var monthsAfter = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var monthsBefore = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+    var costSum = 0, annCostSum = 0;
+    for (var i = 0; i < m.tickers.length; i++) {
+      var t = m.tickers[i];
+      if (t.valueKrw > 0) hs.push({ name: wcRowName(t.sym, t.name) || t.sym, sym: t.sym, weight: t.weight });
+      if (t.monAfter) for (var k = 0; k < 12; k++) { monthsAfter[k] += t.monAfter[k] || 0; monthsBefore[k] += t.monBefore[k] || 0; }
+      if (t.costKrw > 0) { costSum += t.costKrw; annCostSum += t.annualBefore; }
+    }
+    var yoc = costSum > 0 ? (annCostSum / costSum * 100) : 0;
+    return {
+      date: dateStr,
+      tag: "내 배당 포트폴리오",
+      totalValue: Math.round(m.totalValue),
+      annualAfter: Math.round(m.totalAfter),
+      annualBefore: Math.round(m.totalBefore),
+      yieldPct: m.yieldPct,
+      yocPct: (yoc > 0 && yoc < 1000) ? yoc : 0,
+      limitAmount: Math.round(m.generalBefore || 0),
+      limitMax: 20000000,
+      holdings: hs,
+      monthsAfter: monthsAfter,
+      monthsBefore: monthsBefore,
+      count: m.count
+    };
+  }
+  var pfShareBtnEl = document.getElementById("pfShareBtn");
+  if (pfShareBtnEl) pfShareBtnEl.addEventListener("click", function () {
+    if (window.RLShareCard) window.RLShareCard.open(buildShareCardPayload);
+  });
+
   // 자동 검증·디버깅용 훅 (화면 동작에는 영향 없음)
   window.__pf = {
+    getSharePayload: buildShareCardPayload,
     snapPreview: function () { return snapPending ? JSON.parse(JSON.stringify(snapPending)) : null; },
     isSnapOpen: function () { return !!snapSheetOpen; },
     getState: function () { return JSON.parse(JSON.stringify(state)); },
@@ -8667,8 +8849,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-80" defer></script>
-<script src="./nav-drawer.js?v=44-80" defer></script>
+<script src="./pwa-banner.js?v=44-81" defer></script>
+<script src="./nav-drawer.js?v=44-81" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

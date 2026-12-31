@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-77** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-81** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,10 +40,11 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-77'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-81'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
+| `rl-sharecard.js` | v44-81 포트폴리오 공유 카드(`window.RLShareCard`) — 1080×1350 Canvas PNG · 딥그린·골드/클린 화이트 2테마 · 금융소득 2,000만 원 한도 게이지 · 종목 도넛(상위 8+기타) · 1~12월 배당 막대 · 금액 숨기기 · PNG 저장/공유 · 모달(테마 칩·토글·X·배경·뒤로가기·Esc) · home·portfolio에서 사용 |
 | `rl-portfolio.js` | 멀티 포트폴리오 (`rl_portfolios_v1` → 선택/합산을 `rl_portfolio_v1`에 미러) |
 | `rl-info.js` | v44-60 공용 `ⓘ` 정보 바텀시트 — `[data-rlinfo="key"]` 버튼 → 숨겨 둔 `.rli-src#rli-key` 문단을 시트로 표시(RLBackStack `rlInfo`). v44-61: 스크립트 로드 즉시 스타일 주입 + 버튼에 SVG ⓘ 아이콘 장식(네모 박스 0) · v44-63: ⓘ 아이콘 **16px 선 SVG**(버튼 18px 투명 원형 · 터치 `::after inset -10px`) 전 화면 통일 |
 | `demo-session.js` · `pwa-banner.js` · `range-guard.js` | 샘플 체험 세션 · PWA 설치 도우미 · 모바일 슬라이더 가드 |
@@ -76,6 +77,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-81** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-81 요약: **배당연구소 시그니처 포트폴리오 공유 카드**(`rl-sharecard.js` · 1080×1350 · 4:5) — 헤더(골드 비커 미니 로고 + `배당연구소` + `YYYY.MM.DD 기준` + `내 배당 포트폴리오`) · 연 예상 배당금(세후·세전 · 배당수익률 · 투자배당률) & 월 평균 · 총 평가액 · **금융소득 2,000만 원 한도 게이지**(딥그린|빨강 2색 분할 + 세로 기준선 + `안전 구간`/`초과` 배지 · 일반계좌 세전 연 배당 기준) · **종목 도넛**(상위 8개 + 기타 100.0% 보정 · 프리미엄 팔레트) · **1~12월 배당 막대**(세후 · 금액 공개 시 만원 라벨) · 워터마크 `배당연구소 · ronyanglab.com` · 모달: `딥그린 · 골드`(기본)/`클린 화이트` 테마 칩 즉시 재렌더 · `금액 숨기기 (비중%·배당률만)` 토글(원화·총자산 `****원`) · `이미지 저장 (PNG)` · `공유하기`(navigator.share 파일, 미지원 시 저장 폴백) · 닫기(X·배경·뒤로가기·Esc · RLBackStack `rlShareCard`) · 진입: `portfolio.html` `내 투자` 오른쪽 작은 `공유` 버튼(→ `.pf-sharebtn`) · `home.html` `배당 월급명세서 보기` 옆 `포트폴리오 공유` 버튼 · `portfolio.html` `buildModel`이 종목별 월별 배당(`monAfter`/`monBefore` — home과 같은 TTM·공시 병합·빈 달 보정) 계산 → 공유 카드 1~12월 막대 · `calendar.html` 상단 다이어트: 녹색 배지 2개(`최근 1년 실제 배당 기준`·`세후 · 세전 비교`)·초록 자동연동 바(`pfBar.is-linked` display:none) 제거 → `연간 예상 배당 (세후)` 라벨 오른쪽 작은 회색 `환율 1,XXX.X원`(`#v39HeroFx`) · `종목 · 환율 설정` 아코디언 유지 · `portfolio.html` `자산 추가` 버튼 아래 작은 회색 `환율 1,XXX.X원`(`#pfFxNote`) · `sw.js` `ronyanglab-shell-v44-81` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-80** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-80 요약: **홈 빠른 메뉴 5개** = `세금 · 비중 · 월별 배당 · 계좌 배분 · 파이어`(`월별 배당` → `calendar.html`, `more.html` 월별 배당과 같은 단색 선형 달력 SVG · `배당 목표` 빠른 메뉴에서 제외, 더보기에는 유지) · **`backtest.html` 조건 줄을 탭 위 상단으로 통일** — `#condStack`(grid 1/1 겹침) 안에서 `#condBar`(과거 성과) ↔ `#simCondBar`(미래 복리)를 `is-off`(visibility:hidden)로 토글해 탭 바 y 흔들림 0 · 미래 복리 `수정 ›`(`#simEditBtn`) → `#simSheet` 그대로 · 보이는 `수정 ›` 항상 1개 · `배당 월급명세서 보기` 오버레이 — `home.html`·`calendar.html` 링크 클릭 시 탭 이동 없이 `iframe ?embed=1&open=payslip` 오버레이(`#rlpOverlay`)로 명세서 시트만 표시(세금 페이지는 `?embed=1`에서 `rl-embed`로 본문 숨김·투명 배경 · `compute()` 무수정 · 열림/닫힘 `postMessage` · `RLBackStack` `rlpPayslipOverlay` · iframe은 `location.replace`로 이동해 히스토리 오염 없음) · 닫기(X·배경·뒤로가기·닫기) 후 보던 화면 유지 · `sw.js` `ronyanglab-shell-v44-80` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-79** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/

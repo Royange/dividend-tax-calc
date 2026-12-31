@@ -780,6 +780,12 @@
     text-decoration: none; text-align: center; word-break: keep-all;
   }
   .h39-payslip:active { transform: scale(0.98); }
+  /* v44-81: 배당 월급명세서 보기 옆에 슬림하게 — 포트폴리오 공유 카드 열기 */
+  .h39-heroacts { display: flex; gap: 8px; margin-top: 12px; }
+  .h39-heroacts .h39-payslip { flex: 1.55 1 0; min-width: 0; margin-top: 0; white-space: nowrap; }
+  .h39-share { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 42px; padding: 9px 8px; border: 1px solid var(--v-line); border-radius: 12px; background: var(--v-card); color: var(--v-ink); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .h39-share svg { width: 15px; height: 15px; flex: 0 0 auto; }
+  .h39-share:active { transform: scale(0.98); }
   .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: inset 0 0 0 1px var(--hairline), 0 1px 2px rgba(18,25,22,.05); }
   .h39-edit[hidden] { display: none; }
   .h39-edit label { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted); }
@@ -991,8 +997,8 @@
   .rlp-ov[hidden] { display: none !important; }
   .rlp-ov-frame { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-80" />
-  <script src="./rl-icons.js?v=44-80"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-81" />
+  <script src="./rl-icons.js?v=44-81"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1037,7 +1043,10 @@
         <span class="h39-limratio" id="heroLimRatio">— / 2,000만</span>
       </div>
       <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i class="h39-lim-base" id="heroLimFill" style="width:0%"></i><i class="h39-lim-over" id="heroLimOver" style="width:0%"></i><span class="h39-lim-mark" id="heroLimMark" hidden></span></div>
+      <div class="h39-heroacts">
       <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
+      <button type="button" class="h39-share" id="heroShareBtn" aria-haspopup="dialog" aria-label="포트폴리오 공유 카드 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>포트폴리오 공유</button>
+      </div>
       <div class="h39-edit" id="heroGoalEdit" hidden>
         <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류 (내가 고른 1개만 홈에 표시)">
           <button type="button" class="h39-tab" role="tab" data-goal-type="monthly" aria-selected="false" aria-label="월 배당 목표">월 배당</button>
@@ -1149,10 +1158,11 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-80"></script>
-<script src="./demo-session.js?v=44-80"></script>
-<script src="./rl-ledger.js?v=44-80"></script>
-<script src="./rl-calview.js?v=44-80"></script>
+<script src="./rl-portfolio.js?v=44-81"></script>
+<script src="./demo-session.js?v=44-81"></script>
+<script src="./rl-ledger.js?v=44-81"></script>
+<script src="./rl-calview.js?v=44-81"></script>
+<script src="./rl-sharecard.js?v=44-81"></script>
 <script>
 (function () {
   "use strict";
@@ -2734,8 +2744,70 @@
   fetchDataAsOf();
   fetchHomeDividendCalendar();
 
+  /* v44-81: 포트폴리오 공유 카드 페이로드 — 홈 숫자(연 예상 배당 · 월별 · 한도)와 같은 값 */
+  function buildShareCardPayload() {
+    var raw = rawPortfolio();
+    var pf = readDivNowPortfolio();
+    if (!raw || !pf || !pf.items.length) return null;
+    var r = homeDivCompute();
+    var dc = readDivCache();
+    var curHash = divCompHash(pf);
+    var months = null, monthsBefore = null, annualAfter = 0, annualBefore = 0;
+    var settled = r && r.pending === 0 && divCalSettled() && isFxReadyForDiv();
+    if (settled && r.done > 0) {
+      months = r.months.slice(); monthsBefore = r.monthsBefore.slice();
+      annualAfter = r.annualAfter; annualBefore = r.annualBefore;
+    } else if (dc && dc.hash === curHash) {
+      months = dc.months.slice(); monthsBefore = dc.monthsBefore.slice();
+      annualAfter = Number(dc.annualAfter) || 0; annualBefore = Number(dc.annualBefore) || 0;
+    }
+    if (!months) {
+      annualBefore = Number(raw.totalBefore) || 0;
+      annualAfter = goalPortfolioAfterTax(raw);
+      if (!(annualAfter > 0) && annualBefore > 0) annualAfter = Math.round(annualBefore * (1 - TAX_RATE_USD));
+      months = []; monthsBefore = [];
+      for (var mm = 0; mm < 12; mm++) { months.push(annualAfter / 12); monthsBefore.push(annualBefore / 12); }
+    }
+    var totalValue = Number(raw.totalValue) || 0;
+    var yieldPct = totalValue > 0 ? (annualBefore / totalValue * 100) : (Number(raw.yieldPct) || 0);
+    var hs = [];
+    for (var i = 0; i < raw.items.length; i++) {
+      var it = raw.items[i] || {};
+      var sym = String(it.symbol || "").trim().toUpperCase();
+      if (!sym) continue;
+      var w = Number(it.weight);
+      if (!(w > 0)) continue;
+      var nm = (typeof L !== "undefined" && L.nameOf) ? L.nameOf(sym, it.name || sym) : (it.name || sym);
+      hs.push({ name: nm, sym: sym, weight: w });
+    }
+    var pe = (typeof L !== "undefined" && L.portfolioExpected) ? L.portfolioExpected(raw) : null;
+    var d = new Date(Date.now() + 9 * 3600 * 1000);
+    var y = d.getUTCFullYear(), mo = d.getUTCMonth() + 1, da = d.getUTCDate();
+    var dateStr = y + "." + (mo < 10 ? "0" : "") + mo + "." + (da < 10 ? "0" : "") + da;
+    return {
+      date: dateStr,
+      tag: "내 배당 포트폴리오",
+      totalValue: totalValue,
+      annualAfter: Math.round(annualAfter),
+      annualBefore: Math.round(annualBefore),
+      yieldPct: yieldPct,
+      yocPct: 0,
+      limitAmount: pe ? pe.generalAnnual : 0,
+      limitMax: 20000000,
+      holdings: hs,
+      monthsAfter: months,
+      monthsBefore: monthsBefore,
+      count: pf.items.length
+    };
+  }
+  var heroShareBtnEl = document.getElementById("heroShareBtn");
+  if (heroShareBtnEl) heroShareBtnEl.addEventListener("click", function () {
+    if (window.RLShareCard) window.RLShareCard.open(buildShareCardPayload);
+  });
+
   // 검증용 훅
   window.__home = {
+    getSharePayload: buildShareCardPayload,
     getFx: function () { return JSON.parse(JSON.stringify(fxState)); },
     getEffectiveFx: effectiveFx,
     renderDivNow: renderAll,
@@ -2803,8 +2875,8 @@
 <div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
   <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
 </div>
-<script src="./pwa-banner.js?v=44-80" defer></script>
-<script src="./nav-drawer.js?v=44-80" defer></script>
+<script src="./pwa-banner.js?v=44-81" defer></script>
+<script src="./nav-drawer.js?v=44-81" defer></script>
 <script>
 /* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
    닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */

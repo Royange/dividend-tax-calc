@@ -567,7 +567,8 @@
     border: 1px solid var(--line); border-radius: 12px;
     background: var(--card);
   }
-  .pf-bar.is-linked { border-color: var(--accent); background: var(--accent-soft); }
+  /* v44-81: 자동 연동 시 초록 알약 바(✓ 내 포트폴리오 N종목 자동 연동됨 · 환율 · 수정 →) 숨김 — 수정은 하단 종목 · 환율 설정 아코디언에서 */
+  .pf-bar.is-linked { display: none; }
   .pf-bar-msg { font-size: 12.5px; font-weight: 700; color: var(--muted); line-height: 1.4; word-break: keep-all; }
   .pf-bar.is-linked .pf-bar-msg { color: var(--accent-ink); }
   .pf-bar-btn {
@@ -608,6 +609,10 @@
   .c39-hero[hidden] { display: none; }
   .c39-k { margin: 0; font-size: 14px; font-weight: 600; color: var(--c-muted); letter-spacing: -0.02em; }
   .c39-k em { font-style: normal; color: var(--c-faint); }
+  /* v44-81: 연간 예상 배당 라벨 오른쪽에 작은 회색 적용 환율만 (박스·테두리 0 · 공간 차지 0) */
+  .c39-krow { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .c39-fx { flex: 0 0 auto; font-size: 11.5px; font-weight: 600; color: var(--c-muted); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c39-fx:empty { display: none; }
   .c39-big {
     margin: 2px 0 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
     color: var(--c-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
@@ -785,8 +790,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-80" />
-  <script src="./rl-icons.js?v=44-80"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-81" />
+  <script src="./rl-icons.js?v=44-81"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -804,10 +809,6 @@
   </nav>
 
   <header class="head">
-    <div class="badge-row">
-      <span class="badge">최근 1년 실제 배당 기준</span>
-      <span class="badge alt">세후 · 세전 비교</span>
-    </div>
     <h1>월별 배당</h1>
     <p class="sub">보유 종목과 수량만 넣으면 1월~12월 예상 배당금을 월별로 보여 드립니다.</p>
   </header>
@@ -845,7 +846,10 @@
 
   <!-- v39: 자동 연동 시 첫 화면 결과 직행 — 연간 예상 배당 큰 숫자 + 월평균 + 세후/세전 -->
   <section class="c39-hero" id="v39Hero" aria-label="연간 예상 배당" hidden>
-    <p class="c39-k" id="v39HeroLabel">연간 예상 배당 <em>(세후)</em></p>
+    <div class="c39-krow">
+      <p class="c39-k" id="v39HeroLabel">연간 예상 배당 <em>(세후)</em></p>
+      <span class="c39-fx" id="v39HeroFx" aria-label="적용 환율"></span>
+    </div>
     <p class="c39-big num"><span id="v39AnnualNum">—</span><span class="u">원</span></p>
     <div class="c39-row">
       <span class="c39-monthly">월평균 <b class="num" id="v39Monthly">—</b></span>
@@ -1056,9 +1060,9 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-80"></script>
-<script src="./demo-session.js?v=44-80"></script>
-<script src="./rl-ledger.js?v=44-80"></script>
+<script src="./rl-portfolio.js?v=44-81"></script>
+<script src="./demo-session.js?v=44-81"></script>
+<script src="./rl-ledger.js?v=44-81"></script>
 <script>
 (function () {
   "use strict";
@@ -2785,6 +2789,16 @@
       if (numEl) numEl.textContent = usd ? fmtUsdMoney(toUsdFromKrw(model.total)) : totalNow.toLocaleString("ko-KR");
       if (unitEl) unitEl.textContent = usd ? "" : "원";
       if (lblEl) lblEl.innerHTML = (past ? "연간 배당 기록" : "연간 예상 배당") + " <em>(" + modeText + (usd ? " · $" : "") + (filterOn ? " · " + esc(fLabel) + " 기준" : "") + ((past || next) ? " · " + esc(yrShort) : "") + ")</em>";
+      var fxLblEl = document.getElementById("v39HeroFx");
+      if (fxLblEl) {
+        var fxNow = Number(state.fxRate);
+        if (isFinite(fxNow) && fxNow > 0) {
+          var fxParts = (Math.round(fxNow * 10) / 10).toFixed(1).split(".");
+          fxLblEl.textContent = "환율 " + fxParts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + fxParts[1] + "원";
+        } else {
+          fxLblEl.textContent = "";
+        }
+      }
       if (monEl) monEl.textContent = fmtMoney(Math.round(model.total / 12));
       if (subEl) {
         if (past) subEl.textContent = "배당 실수령 기록 실제 입금 " + model.entryCount + "건 · " + (after ? "세전 환산 " + fmtMoney(model.totalBefore) : "세후(실수령) " + fmtMoney(model.totalAfter));
@@ -4737,9 +4751,9 @@
 <div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
   <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
 </div>
-<script src="./pwa-banner.js?v=44-80" defer></script>
-<script src="./rl-info.js?v=44-80" defer></script>
-<script src="./nav-drawer.js?v=44-80" defer></script>
+<script src="./pwa-banner.js?v=44-81" defer></script>
+<script src="./rl-info.js?v=44-81" defer></script>
+<script src="./nav-drawer.js?v=44-81" defer></script>
 <script>
 /* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
    닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */
