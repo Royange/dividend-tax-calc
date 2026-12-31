@@ -330,7 +330,7 @@
   input.ticker-input {
     flex: 1 1 auto; min-width: 0; height: 44px; padding: 0 10px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--card); color: var(--ink);
+    background: var(--field, #F5F6F8); color: var(--ink);
     font-size: 15px; font-weight: 700; font-family: inherit;
     text-transform: uppercase; letter-spacing: 0.01em;
   }
@@ -362,7 +362,7 @@
   .acct-chips { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
   .acct-chip {
     flex: 0 0 auto; min-height: 34px; padding: 5px 10px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    border: 1px solid var(--line); background: var(--field, #F5F6F8); color: var(--muted);
     font: inherit; font-size: 11.5px; font-weight: 700; line-height: 1.2; white-space: nowrap;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
@@ -382,7 +382,7 @@
   input.qty-input {
     flex: 1 1 auto; min-width: 0; width: 100%; height: 44px; padding: 0 8px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--card); color: var(--ink);
+    background: var(--field, #F5F6F8); color: var(--ink);
     font-size: 16px; font-weight: 700; font-family: inherit;
     text-align: center;
   }
@@ -604,13 +604,12 @@
   details.aux .aux-body { margin-top: 10px; }
 
   /* 가입 유형 토글 (한도 트래커 · 홈과 같은 저장값 rl_limit_prefs_v1) */
-  .seg-mini { flex: 0 0 auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg-mini { flex: 0 0 auto; display: inline-flex; gap: 2px; padding: 3px; border: 0; border-radius: 999px; overflow: hidden; background: var(--field, #F5F6F8); }
   .seg-mini button {
-    border: 0; background: var(--card); color: var(--muted);
+    border: 0; border-radius: 999px; background: transparent; color: var(--muted);
     font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2;
-    padding: 5px 9px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+    padding: 4px 9px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .seg-mini button + button { border-left: 1px solid var(--line); }
   .seg-mini button[aria-pressed="true"] { background: var(--accent-ink); color: var(--on-accent); }
   .seg-mini button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 
@@ -683,21 +682,21 @@
   .lg-form input[type="date"], .lg-form input[type="text"] {
     width: 100%; min-width: 0; height: 42px; padding: 0 10px;
     border-radius: 10px; border: 1px solid var(--line);
-    background: var(--card); color: var(--ink);
+    background: var(--field, #F5F6F8); color: var(--ink);
     font-size: 15px; font-weight: 600; font-family: inherit;
   }
   .lg-form input[type="date"]:focus, .lg-form input[type="text"]:focus,
   .lg-form input[type="number"]:focus, #otherIncomeInput:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
   .lg-form input[type="number"] {
     width: 100%; min-width: 0; height: 42px; padding: 0 10px;
-    border-radius: 10px; border: 1px solid var(--line); background: var(--card);
+    border-radius: 10px; border: 1px solid var(--line); background: var(--field, #F5F6F8);
     font-size: 16px;
   }
   .lg-row2 .field { min-width: 0; }
   .chip-row { display: flex; flex-wrap: wrap; gap: 5px; }
   .chip {
     flex: 0 0 auto; min-height: 34px; padding: 5px 11px; border-radius: 999px;
-    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    border: 1px solid var(--line); background: var(--field, #F5F6F8); color: var(--muted);
     font: inherit; font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap;
     cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
@@ -706,6 +705,14 @@
   .chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
   .lg-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .lg-form-actions .backup-msg { margin-top: 0; }
+  /* v44-77: [+ 기록 추가] 카드 상단 [배당 | 이자·기타] 2탭 세그먼트 · 이자·기타(기타 금융소득) 입력 */
+  .lg-kind-tabs { display: flex; gap: 4px; padding: 3px; margin: 0 0 10px; border: 0; border-radius: 14px; background: var(--field, #F5F6F8); }
+  .lg-kind-tab { flex: 1 1 0; min-height: 38px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .lg-kind-tab.on { background: var(--accent-ink); color: var(--on-accent); }
+  .lg-kind-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .lg-other-pane[hidden] { display: none; }
+  .lg-other-pane .lg-form { margin-top: 0; }
+  .lg-zero-other { display: block; margin: 12px auto 0; font-size: 12px; color: var(--muted); }
 
   .lg-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 2px 6px; }
   .lg-list-head h3 { margin: 0; font-size: 13px; font-weight: 800; color: var(--ink); }
@@ -1243,7 +1250,7 @@
   .pf39-ocr-ccy { display: flex; gap: 6px; margin-top: 10px; }
   .pf39-ocr-ccy button {
     flex: 1 1 0; min-height: 40px; border-radius: 999px; border: 1.5px solid var(--v-line, #ECEEF1);
-    background: var(--v-card, #fff); color: var(--v-muted, #5C6963); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
+    background: var(--field, #F5F6F8); color: var(--v-muted, #5C6963); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
   .pf39-ocr-ccy button[aria-pressed="true"] { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #FFFFFF); }
@@ -1277,7 +1284,7 @@
   .pf39-ocr-badge.ok { background: var(--v-soft, #F5F6F8); color: var(--v-muted, #5C6963); }
   .pf39-ocr-exists { flex: none; font-size: 10.5px; font-weight: 800; color: var(--v-accent-ink, #123C2D); white-space: nowrap; }
   .pf39-ocr-acct { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .pf39-ocr-acct button { min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--v-line, #ECEEF1); background: var(--v-card, #fff); color: var(--v-muted, #5C6963); font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; cursor: pointer; }
+  .pf39-ocr-acct button { min-height: 30px; padding: 4px 9px; border-radius: 999px; border: 1px solid var(--v-line, #ECEEF1); background: var(--field, #F5F6F8); color: var(--v-muted, #5C6963); font: inherit; font-size: 11px; font-weight: 700; line-height: 1.2; cursor: pointer; }
   .pf39-ocr-acct button[aria-pressed="true"] { background: var(--v-ink, #121916); border-color: var(--v-ink, #121916); color: var(--v-bg, #FFFFFF); }
   .pf39-ocr-acct button:active { transform: scale(.98); }
   .pf39-ocr-fields { display: grid; grid-template-columns: 0.68fr 1.42fr 0.85fr; gap: 6px; margin-top: 6px; }
@@ -1321,11 +1328,11 @@
   .hr-avg label { font-size: 11.5px; font-weight: 700; color: var(--muted, #5C6963); white-space: nowrap; }
   .hr-avg-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .hr-avg-row { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
-  .hr-avg-row input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ECEEF1); background: var(--card, #FFFFFF); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 700; text-align: right; }
+  .hr-avg-row input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ECEEF1); background: var(--field, #F5F6F8); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 700; text-align: right; }
   .hr-avg-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
   .hr-avg-fields.single { grid-template-columns: 1fr; }
   .hr-avg-fields label { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 10.5px; font-weight: 700; color: var(--muted, #5C6963); }
-  .hr-avg-fields input { flex: 1 1 auto; min-width: 0; width: 100%; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ECEEF1); background: var(--card, #FFFFFF); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 700; text-align: right; }
+  .hr-avg-fields input { flex: 1 1 auto; min-width: 0; width: 100%; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ECEEF1); background: var(--field, #F5F6F8); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 700; text-align: right; }
   .hr-avg-hint { margin: 4px 0 0; font-size: 10.5px; font-weight: 600; color: var(--muted, #5C6963); line-height: 1.45; word-break: keep-all; }
   /* v44-40: 평단가 입력 방식 [달러 | 원화] 세그먼트 (시트·관리 행 공통) */
   .pf39-lblrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 14px 0 6px; }
@@ -1340,7 +1347,7 @@
   /* v44-12: 종목 행 별칭/메모(선택) 입력 */
   .hr-memo { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
   .hr-memo label { font-size: 11.5px; font-weight: 700; color: var(--muted, #5C6963); white-space: nowrap; }
-  .hr-memo input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ECEEF1); background: var(--card, #FFFFFF); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 700; }
+  .hr-memo input { flex: 1 1 auto; min-width: 0; height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line, #ECEEF1); background: var(--field, #F5F6F8); color: var(--ink, #121916); font: inherit; font-size: 13px; font-weight: 700; }
 
   /* 토스트 */
   .pf39-toast {
@@ -1421,8 +1428,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
-  <script src="./rl-icons.js?v=44-76"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
+  <script src="./rl-icons.js?v=44-77"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1898,6 +1905,7 @@
       <p class="lg-zero-sub">매달 실제 들어온 배당을 기록해 보세요. 월별 그래프와 2,000만 세금 한도가 1원 단위까지 정확해져요.</p>
       <button type="button" class="btn-primary lg-first-btn" id="lgFirstBtn">첫 배당 기록하기</button>
       <button type="button" class="lg-zero-demo" id="lgDemoBtnZero">예시 데이터로 미리 체험해 보기</button>
+      <button type="button" class="link-btn lg-zero-other" id="lgOtherZeroBtn">이자·기타 금융소득만 입력하기 →</button>
     </section>
 
     <!-- ② 배당 기록 현황 · 월별 그래프 · 기록 목록 (기록 1건 이상일 때 맨 위) -->
@@ -1964,7 +1972,12 @@
 
 
     <!-- ③ 기록 추가/수정 폼 (기록 1건 이상일 때 [+ 기록 추가]로 펼침 · v41) -->
-    <section class="card ledger-add" id="ledgerAddCard" aria-label="배당 기록 추가" hidden>
+    <section class="card ledger-add" id="ledgerAddCard" aria-label="배당·이자 기록 추가" hidden>
+      <!-- v44-77: [배당 | 이자·기타] 2탭 세그먼트 — 같은 자리에서 기타 금융소득까지 입력 -->
+      <div class="lg-kind-tabs" id="lgKindTabs" role="tablist" aria-label="입력 종류 선택">
+        <button type="button" class="lg-kind-tab on" id="lgKindDivBtn" role="tab" aria-selected="true" aria-controls="lgFormWrap">배당</button>
+        <button type="button" class="lg-kind-tab" id="lgKindOtherBtn" role="tab" aria-selected="false" aria-controls="lgOtherPane">이자·기타</button>
+      </div>
       <details class="lg-form-wrap lg-form-first" id="lgFormWrap">
         <summary class="lg-form-head">
           <span class="lg-form-title" id="lgFormSummary">＋ 기록 추가</span>
@@ -2023,11 +2036,25 @@
           </div>
         </form>
       </details>
+      <!-- v44-77: 이자·기타 (기타 금융소득) 입력 — 기존 rl_limit_prefs_v1.otherIncome 저장 구조 그대로 재사용 -->
+      <div class="lg-other-pane" id="lgOtherPane" hidden>
+        <form id="lgOtherForm" class="lg-form" novalidate>
+          <div class="field">
+            <label for="otherIncomeInput">올해 기타 금융소득 (연간 합계) <span class="lg-req">KRW</span></label>
+            <input id="otherIncomeInput" type="number" min="0" step="10000" inputmode="numeric" placeholder="0" />
+          </div>
+          <p class="hint">파킹통장·예금·RP·채권·CMA 이자 등 금융소득 합계를 적어요. 입력하면 2,000만 원 한도 게이지에 배당과 합산돼요.</p>
+          <div class="lg-form-actions">
+            <button type="submit" class="btn-primary" id="lgOtherSaveBtn">이자·기타 저장</button>
+            <span class="backup-msg" id="lgOtherMsg" role="status"></span>
+          </div>
+        </form>
+      </div>
     </section>
 
     <!-- ③ 연간 실수령 한도 트래커 (일반계좌 배당만 반영 · 기록 없으면 포트폴리오 예상치 기준) — v44-51: 1줄 접힘 -->
     <details class="card lt-fold" id="ltFold">
-      <summary id="ltFoldSum"><span aria-hidden="true" style="display:inline-flex"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>올해 기타 금융소득 추가 · 한도 보기<span class="lt-fold-caret" aria-hidden="true">▾</span></summary>
+      <summary id="ltFoldSum"><span aria-hidden="true" style="display:inline-flex"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>한도 현황 보기<span class="lt-fold-caret" aria-hidden="true">▾</span></summary>
       <div class="lt-fold-body" aria-label="연간 실수령 한도 트래커">
       <h2 class="card-title">
         <span>연간 실수령 한도 트래커</span>
@@ -2051,14 +2078,6 @@
         <div class="lt-detail" id="ledgerLimitDetail"></div>
         <p class="lt-note"><strong>일반계좌 배당만 합산</strong> · ISA·연금저축·IRP는 분리과세·과세이연이라 제외</p>
 
-        <div class="lt-other">
-          <label for="otherIncomeInput">올해 기타 금융소득 직접 추가</label>
-          <div class="input-row">
-            <input id="otherIncomeInput" type="number" min="0" step="10000" inputmode="numeric" placeholder="0" />
-            <span class="unit">원</span>
-          </div>
-          <p class="hint">예: 예금 이자, 기록하기 전에 이미 받은 배당. 입력하면 바로 한도에 더해져요.</p>
-        </div>
 
         <div class="dc-warn" id="ledgerLimitWarn" role="status" hidden></div>
         <div class="dc-forecast" id="ledgerLimitForecast" role="status" hidden></div>
@@ -2088,9 +2107,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-76"></script>
-<script src="./demo-session.js?v=44-76"></script>
-<script src="./rl-ledger.js?v=44-76"></script>
+<script src="./rl-portfolio.js?v=44-77"></script>
+<script src="./demo-session.js?v=44-77"></script>
+<script src="./rl-ledger.js?v=44-77"></script>
 <script>
 (function () {
   "use strict";
@@ -2747,6 +2766,14 @@
     ledgerLimitBasis: document.getElementById("ledgerLimitBasis"),
     ledgerLimitBasisNote: document.getElementById("ledgerLimitBasisNote"),
     otherIncomeInput: document.getElementById("otherIncomeInput"),
+    lgKindTabs: document.getElementById("lgKindTabs"),
+    lgKindDivBtn: document.getElementById("lgKindDivBtn"),
+    lgKindOtherBtn: document.getElementById("lgKindOtherBtn"),
+    lgOtherPane: document.getElementById("lgOtherPane"),
+    lgOtherForm: document.getElementById("lgOtherForm"),
+    lgOtherSaveBtn: document.getElementById("lgOtherSaveBtn"),
+    lgOtherMsg: document.getElementById("lgOtherMsg"),
+    lgOtherZeroBtn: document.getElementById("lgOtherZeroBtn"),
     ledgerCountPill: document.getElementById("ledgerCountPill"),
     lgYearAfter: document.getElementById("lgYearAfter"),
     lgYearSub: document.getElementById("lgYearSub"),
@@ -7576,6 +7603,7 @@
   var ledgerPendingDel = "";
   var ledgerPendingDelTimer = null;
   var ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
+  var ledgerKind = "div"; // v44-77: "div" = 배당 기록 · "other" = 이자·기타 (기타 금융소득)
   var limitPrefs = L.loadPrefs();
   var ledgerChartInfo = { byMonth: null, drawn: false, max: 0 };
   var ledgerTabParam = null;
@@ -7775,9 +7803,23 @@
   /* v41: 배당 기록 화면 모드
    *  - 기록 0건: 한 줄 안내 + [첫 배당 기록하기]만 (입력 폼·현황 숨김)
    *  - 기록 1건 이상: 누적 금액·월별 그래프(현황)를 맨 위에, [+ 기록 추가]로 입력 폼 펼침 */
+  /* v44-77: [+ 기록 추가] 카드 상단 [배당 | 이자·기타] 탭 전환 */
+  function setLedgerKind(kind, opts) {
+    ledgerKind = kind === "other" ? "other" : "div";
+    var isOther = ledgerKind === "other";
+    if (els.lgKindDivBtn) { els.lgKindDivBtn.classList.toggle("on", !isOther); els.lgKindDivBtn.setAttribute("aria-selected", !isOther ? "true" : "false"); }
+    if (els.lgKindOtherBtn) { els.lgKindOtherBtn.classList.toggle("on", isOther); els.lgKindOtherBtn.setAttribute("aria-selected", isOther ? "true" : "false"); }
+    if (els.lgOtherPane) els.lgOtherPane.hidden = !isOther;
+    if (els.lgFormWrap) els.lgFormWrap.hidden = isOther;
+    if (els.lgOtherMsg) els.lgOtherMsg.textContent = "";
+    syncLedgerLayout();
+    if (isOther && !(opts && opts.silent)) {
+      try { els.otherIncomeInput.focus(); } catch (e) {}
+    }
+  }
   function syncLedgerLayout() {
     var has = ledgerViewEntries().length > 0;
-    var adding = !!(els.lgFormWrap && els.lgFormWrap.open);
+    var adding = ledgerKind === "other" || !!(els.lgFormWrap && !els.lgFormWrap.hidden && els.lgFormWrap.open);
     if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = has || adding;
     if (els.ledgerStatsCard) els.ledgerStatsCard.hidden = !has;
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = !has && !adding;
@@ -7792,6 +7834,7 @@
     resetLedgerForm();
     if (els.lgFormWrap) els.lgFormWrap.open = false;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    if (ledgerKind !== "div") setLedgerKind("div", { silent: true });
     syncLedgerLayout();
     /* v44-53: 기록 입력 폼 레이어가 열려 있었다면 함께 되돌린다 */
     syncLedgerFormLayer();
@@ -7813,10 +7856,32 @@
   function openLedgerAdd() {
     if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = true;
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
+    if (ledgerKind !== "div") setLedgerKind("div", { silent: true });
     if (els.lgFormWrap) els.lgFormWrap.open = true;
     syncLedgerFormLayer();
     try { els.lgDate.focus(); } catch (e) {}
     try { (els.ledgerAddCard || els.lgFormWrap).scrollIntoView({ block: "nearest" }); } catch (e) {}
+  }
+  /* v44-77: 기록 0건 화면에서 [이자·기타 금융소득만 입력하기] — 같은 자리에서 기타 금융소득 입력 탭을 연다 */
+  function openLedgerOther() {
+    if (els.ledgerZeroCard) els.ledgerZeroCard.hidden = true;
+    if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
+    if (els.lgFormWrap) els.lgFormWrap.open = false;
+    setLedgerKind("other");
+    try { (els.ledgerAddCard || els.lgOtherPane).scrollIntoView({ block: "nearest" }); } catch (e) {}
+  }
+  /* v44-77: 이자·기타 저장 — 기존 rl_limit_prefs_v1.otherIncome 구조 그대로 저장 (배당 + 기타 합산은 RLLedger.computeLimit) */
+  function submitLedgerOther(ev) {
+    if (ev) ev.preventDefault();
+    var raw = els.otherIncomeInput ? els.otherIncomeInput.value : "";
+    var v = Number(raw);
+    if (raw === "" || !isFinite(v)) v = 0;
+    v = Math.max(0, Math.min(1e12, Math.round(v)));
+    limitPrefs = L.savePrefs({ insured: limitPrefs.insured, otherIncome: v });
+    if (els.otherIncomeInput) els.otherIncomeInput.value = v > 0 ? String(v) : "";
+    if (els.lgOtherMsg) els.lgOtherMsg.textContent = v > 0 ? "저장했어요 · 2,000만 한도에 합산됐어요." : "0원으로 비웠어요.";
+    renderLedger();
+    toast("이자·기타 저장했어요.");
   }
 
   function renderLedgerList() {
@@ -8044,6 +8109,7 @@
     ledgerEditingId = id;
     ledgerPendingDel = "";
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
+    if (ledgerKind !== "div") setLedgerKind("div", { silent: true });
     if (els.lgFormWrap) els.lgFormWrap.open = true;
     syncLedgerFormLayer();
     els.lgDate.value = e.date;
@@ -8324,6 +8390,10 @@
     if (els.lgDemoBtn) els.lgDemoBtn.addEventListener("click", onLedgerDemo);
     if (els.lgDemoBtnZero) els.lgDemoBtnZero.addEventListener("click", onLedgerDemo);
     if (els.lgFirstBtn) els.lgFirstBtn.addEventListener("click", openLedgerAdd);
+    if (els.lgKindDivBtn) els.lgKindDivBtn.addEventListener("click", function () { setLedgerKind("div"); });
+    if (els.lgKindOtherBtn) els.lgKindOtherBtn.addEventListener("click", function () { setLedgerKind("other"); });
+    if (els.lgOtherZeroBtn) els.lgOtherZeroBtn.addEventListener("click", openLedgerOther);
+    if (els.lgOtherForm) els.lgOtherForm.addEventListener("submit", submitLedgerOther);
     if (els.lgFormWrap) els.lgFormWrap.addEventListener("toggle", function () { syncLedgerLayout(); syncLedgerFormLayer(); });
     if (els.lgDemoEndBtn) els.lgDemoEndBtn.addEventListener("click", onLedgerDemoClear);
     if (els.lgCsvBtn) els.lgCsvBtn.addEventListener("click", exportLedgerCsv);
@@ -8439,8 +8509,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-76" defer></script>
-<script src="./nav-drawer.js?v=44-76" defer></script>
+<script src="./pwa-banner.js?v=44-77" defer></script>
+<script src="./nav-drawer.js?v=44-77" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

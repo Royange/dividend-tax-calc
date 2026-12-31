@@ -221,15 +221,14 @@
 
   /* 세그먼트 토글 */
   .seg {
-    display: flex; border: 1px solid var(--line); border-radius: 11px;
-    overflow: hidden; background: var(--field);
+    display: flex; gap: 4px; padding: 3px; border: 0; border-radius: 12px;
+    background: var(--field, #F5F6F8);
   }
   .seg-btn {
-    flex: 1; min-height: 44px; padding: 0 10px;
-    border: 0; background: transparent; color: var(--muted);
+    flex: 1; min-height: 40px; padding: 0 10px;
+    border: 0; border-radius: 9px; background: transparent; color: var(--muted);
     font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
   }
-  .seg-btn + .seg-btn { border-left: 1px solid var(--line); }
   .seg-btn.active { background: var(--accent-ink); color: var(--on-accent); }
 
   .run-btn {
@@ -680,8 +679,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
-  <script src="./rl-icons.js?v=44-76"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
+  <script src="./rl-icons.js?v=44-77"></script>
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #123C2D; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -1057,7 +1056,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
 </div>
 
-<script src="./demo-session.js?v=44-76"></script>
+<script src="./demo-session.js?v=44-77"></script>
 <script>
 (function () {
   "use strict";
@@ -4727,9 +4726,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-76" defer></script>
-<script src="./rl-info.js?v=44-76" defer></script>
-<script src="./nav-drawer.js?v=44-76" defer></script>
+<script src="./pwa-banner.js?v=44-77" defer></script>
+<script src="./rl-info.js?v=44-77" defer></script>
+<script src="./nav-drawer.js?v=44-77" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -194,8 +194,8 @@
 
   /* 세금 기준 / 재투자 토글 */
   .seg {
-    display: flex; gap: 4px; padding: 4px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--field);
+    display: flex; gap: 4px; padding: 3px;
+    border: 0; border-radius: 12px; background: var(--field, #F5F6F8);
   }
   .seg button {
     flex: 1 1 0; min-height: 38px; padding: 0 8px;
@@ -479,14 +479,10 @@
   /* v44: 빈 상태 카드 → 한 줄 슬림 바 ([자동 연동 배지] + [+ 첫 플랜 만들기] + [예시]) */
   .scn-empty.scn-slim { display: flex; align-items: center; gap: 7px; text-align: left; padding: 9px 10px; margin-bottom: 10px; }
   .scn-empty.scn-slim[hidden] { display: none; }
-  .scn-empty.scn-slim .scn-empty-pf {
-    flex: 1 1 auto; min-width: 0; justify-content: flex-start; margin: 0; padding: 5px 9px;
-    gap: 5px; border-radius: 999px; font-size: 11px; line-height: 1.3; text-align: left;
-  }
-  .scn-empty.scn-slim .scn-empty-pf .sepf-ic { width: 16px; height: 16px; font-size: 9.5px; }
-  .scn-empty.scn-slim .scn-empty-pf .sepf-tx { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+  /* v44-77: 바로 아래 적용 조건 줄과 "자동 연동"이 중복 → 알약 제거, [+ 첫 플랜 만들기]·[예시]만 slim 1줄 (fire 와 동일) */
+  .scn-empty.scn-slim .scn-empty-pf { display: none; }
   .scn-empty.scn-slim .scn-empty-first {
-    flex: 0 0 auto; width: auto; min-height: 36px; padding: 0 13px; border-radius: 999px;
+    flex: 1 1 auto; width: auto; min-height: 38px; padding: 0 13px; border-radius: 999px;
     font-size: 12.5px; letter-spacing: -0.01em; white-space: nowrap; box-shadow: none;
   }
   .scn-empty.scn-slim .scn-empty-demo {
@@ -672,8 +668,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
-  <script src="./rl-icons.js?v=44-76"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
+  <script src="./rl-icons.js?v=44-77"></script>
 </head>
 <body>
 <div class="wrap">
@@ -695,17 +691,17 @@
     <p class="sub">세후 월 200만 원·300만 원을 받으려면 필요한 총 시드와 모아야 하는 기간을 계산합니다.</p>
   </header>
 
-  <!-- v44-51: 포트폴리오 칩 [전체 / 내 계좌 ▾] + [직접 계산하기] — 평소엔 결론 카드만, 세부 입력 폼은 누를 때만 -->
+  <!-- v44-51: 포트폴리오 칩 [전체 / 내 계좌 ▾] + [직접 입력] — 평소엔 결론 카드만, 세부 입력 폼은 누를 때만 -->
   <div class="rlp-topbar" id="rlpTopbar">
     <button type="button" class="rlp-chip" id="rlpPfChip" aria-haspopup="listbox" aria-expanded="false" aria-controls="rlpPfMenu"><span id="rlpPfName">내 계좌</span><span class="rlp-caret" aria-hidden="true">▾</span></button>
-    <button type="button" class="rlp-btn ghost" id="rlpDirectBtn">직접 계산하기</button>
+    <button type="button" class="rlp-btn ghost" id="rlpDirectBtn">직접 입력</button>
   </div>
   <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
   <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
 
   <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) · 결과 카드가 첫 화면에 바로 보이도록 -->
   <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite" hidden>
       <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
       <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
     </span>
@@ -1031,9 +1027,9 @@
   <p class="hint" id="chartNote"></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-76"></script>
-<script src="./demo-session.js?v=44-76"></script>
-<script src="./rl-ledger.js?v=44-76"></script>
+<script src="./rl-portfolio.js?v=44-77"></script>
+<script src="./demo-session.js?v=44-77"></script>
+<script src="./rl-ledger.js?v=44-77"></script>
 <script>
 (function () {
   "use strict";
@@ -2540,9 +2536,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-76" defer></script>
-<script src="./rl-info.js?v=44-76" defer></script>
-<script src="./nav-drawer.js?v=44-76" defer></script>
+<script src="./pwa-banner.js?v=44-77" defer></script>
+<script src="./rl-info.js?v=44-77" defer></script>
+<script src="./nav-drawer.js?v=44-77" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

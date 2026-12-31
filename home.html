@@ -231,14 +231,13 @@
   .dc-limit.over { border-color: var(--bad); }
   .dc-limit.over .limit-fill { background: var(--bad); }
   .dc-limit.over .dc-num { color: var(--bad); }
-  .seg-mini { flex: 0 0 auto; display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .seg-mini { flex: 0 0 auto; display: inline-flex; gap: 2px; padding: 3px; border: 0; border-radius: 999px; overflow: hidden; background: var(--field, #F5F6F8); }
   .seg-mini button {
-    border: 0; background: var(--card); color: var(--muted);
+    border: 0; border-radius: 999px; background: transparent; color: var(--muted);
     font: inherit; font-size: 10px; font-weight: 700; line-height: 1.2;
-    padding: 3px 7px; cursor: pointer; white-space: nowrap;
+    padding: 3px 8px; cursor: pointer; white-space: nowrap;
     -webkit-tap-highlight-color: transparent;
   }
-  .seg-mini button + button { border-left: 1px solid var(--line); }
   .seg-mini button[aria-pressed="true"] { background: var(--accent-ink); color: var(--on-accent); }
   .seg-mini button:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; }
 
@@ -755,12 +754,22 @@
   .h39-foot.is-warn b { color: var(--v-warn); }
   .h39-foot.is-over { color: var(--v-over); }
   .h39-foot.is-over b { color: var(--v-over); }
-  /* v41: 2,000만 문턱 진행 막대 (80%+ 주의 앰버 · 95%+ 또는 초과 위험 코랄/레드) */
-  .h39-lim { height: 6px; margin-top: 7px; border-radius: 99px; background: var(--v-track); overflow: hidden; }
+  /* v44-77: 2,000만 문턱 게이지 — 두께 10px · 초과 시 전체 폭=연 금융소득 기준 [딥그린 0~2,000만 | 빨강 초과분] 2색 + 경계 세로 기준선 */
+  .h39-limhead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 10px 0 0; }
+  .h39-limhead .h39-foot { margin: 0; min-width: 0; }
+  .h39-limratio { flex: 0 0 auto; font-size: 12.5px; font-weight: 700; color: var(--v-muted); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .h39-limratio.is-warn { color: var(--v-warn); }
+  .h39-limratio.is-over { color: var(--v-over); }
+  .h39-lim { position: relative; display: flex; height: 10px; margin-top: 6px; border-radius: 99px; background: var(--v-track); overflow: hidden; }
   .h39-lim[hidden] { display: none; }
-  .h39-lim i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--v-accent); transition: width .25s ease, background-color .2s ease; }
-  .h39-lim.is-warn i { background: #d98a00; }
-  .h39-lim.is-over i { background: #d9534a; }
+  .h39-lim i { display: block; height: 100%; width: 0%; flex: 0 0 auto; border-radius: 99px; transition: width .25s ease, background-color .2s ease; }
+  .h39-lim .h39-lim-base { background: var(--accent, #123C2D); }
+  .h39-lim .h39-lim-over { background: var(--bad, #B83C32); }
+  .h39-lim.is-warn .h39-lim-base { background: #d98a00; }
+  .h39-lim.is-over .h39-lim-base { border-radius: 99px 0 0 99px; }
+  .h39-lim.is-over .h39-lim-over { border-radius: 0 99px 99px 0; }
+  .h39-lim-mark { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(18,25,22,.24); pointer-events: none; }
+  .h39-lim-mark[hidden] { display: none; }
   /* v43-7: 배당 월급명세서 보기 링크 — 누르면 세금 탭(?open=payslip)에서 미리보기가 바로 열려요 */
   .h39-payslip {
     display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -977,8 +986,8 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
-  <script src="./rl-icons.js?v=44-76"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
+  <script src="./rl-icons.js?v=44-77"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1018,8 +1027,11 @@
         <span class="h39-caret">목표 설정</span>
       </button>
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
-      <p class="h39-foot" id="heroFoot">금융소득종합과세(2,000만)까지 — 남음</p>
-      <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i id="heroLimFill" style="width:0%"></i></div>
+      <div class="h39-limhead">
+        <p class="h39-foot" id="heroFoot">금융소득종합과세(2,000만)까지 — 남음</p>
+        <span class="h39-limratio" id="heroLimRatio">— / 2,000만</span>
+      </div>
+      <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i class="h39-lim-base" id="heroLimFill" style="width:0%"></i><i class="h39-lim-over" id="heroLimOver" style="width:0%"></i><span class="h39-lim-mark" id="heroLimMark" hidden></span></div>
       <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
       <div class="h39-edit" id="heroGoalEdit" hidden>
         <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류 (내가 고른 1개만 홈에 표시)">
@@ -1132,10 +1144,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-76"></script>
-<script src="./demo-session.js?v=44-76"></script>
-<script src="./rl-ledger.js?v=44-76"></script>
-<script src="./rl-calview.js?v=44-76"></script>
+<script src="./rl-portfolio.js?v=44-77"></script>
+<script src="./demo-session.js?v=44-77"></script>
+<script src="./rl-ledger.js?v=44-77"></script>
+<script src="./rl-calview.js?v=44-77"></script>
 <script>
 (function () {
   "use strict";
@@ -1183,6 +1195,17 @@
       return eok.toLocaleString("ko-KR") + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만 원" : " 원");
     }
     return man.toLocaleString("ko-KR") + "만 원";
+  }
+  /* v44-77: 한도 게이지 비율 라벨 — 2,816만 · 1,416만 (만 미만은 원) */
+  function fmtManShort(won) {
+    var x = Math.max(0, Math.round(Number(won) || 0));
+    if (x < 10000) return x.toLocaleString("ko-KR") + "원";
+    var man = Math.round(x / 10000);
+    if (man >= 10000) {
+      var eok = Math.floor(man / 10000), rest = man % 10000;
+      return eok.toLocaleString("ko-KR") + "억" + (rest ? " " + rest.toLocaleString("ko-KR") + "만" : "");
+    }
+    return man.toLocaleString("ko-KR") + "만";
   }
   function fmtGoalAmt(man) {
     var x = Number(man) || 0;
@@ -1242,6 +1265,9 @@
     heroGoalOffRow: document.getElementById("heroGoalOffRow"),
     heroLimBar: document.getElementById("heroLimBar"),
     heroLimFill: document.getElementById("heroLimFill"),
+    heroLimOver: document.getElementById("heroLimOver"),
+    heroLimMark: document.getElementById("heroLimMark"),
+    heroLimRatio: document.getElementById("heroLimRatio"),
     heroActualWrap: document.getElementById("heroActualWrap"),
     heroActualLabel: document.getElementById("heroActualLabel"),
     heroActualInput: document.getElementById("heroActualInput"),
@@ -2038,19 +2064,35 @@
     var lim = L.computeLimit(log, L.loadPrefs(), { fxRate: fx });
     var preTax = lim.total; // 일반계좌 배당(세전) + 기타 금융소득
     var limPct = FIN_LIMIT > 0 ? (preTax / FIN_LIMIT) * 100 : 0;
-    if (preTax > FIN_LIMIT) {
+    var isOver = preTax > FIN_LIMIT;
+    if (isOver) {
       els.heroFoot.innerHTML = "금융소득종합과세(2,000만) <b>초과 " + esc(fmtMan(preTax - FIN_LIMIT)) + "</b>";
     } else {
       els.heroFoot.innerHTML = "금융소득종합과세(2,000만)까지 <b>" + esc(fmtMan(FIN_LIMIT - preTax)) + "</b> 남음";
     }
-    /* v41: 문턱 진행 막대 — 80%↑ 또는 잔여 400만 원 이하 주의(앰버) · 95%↑ 또는 초과 위험(코랄/레드) */
+    /* v44-77: 한도 게이지 — 두께 10px · 초과 시 전체 폭 = 연 금융소득 기준 [딥그린 0~2,000만 | 빨강 초과분] + 경계 기준선
+       · 미초과: 연한 트랙 + 딥그린 채움 · 라벨 오른쪽에 "2,816만 / 2,000만" 비율 */
     if (els.heroLimBar && els.heroLimFill) {
       var stateCls = "";
-      if (preTax > FIN_LIMIT || limPct >= 95) stateCls = "is-over";
+      if (isOver || limPct >= 95) stateCls = "is-over";
       else if (limPct >= 80 || (FIN_LIMIT - preTax) <= 4000000) stateCls = "is-warn";
       els.heroLimBar.classList.remove("is-warn", "is-over");
       if (stateCls) els.heroLimBar.classList.add(stateCls);
-      els.heroLimFill.style.width = Math.min(100, Math.max(0, limPct)).toFixed(1) + "%";
+      if (isOver) {
+        var basePct = preTax > 0 ? Math.max(0, Math.min(100, FIN_LIMIT / preTax * 100)) : 100;
+        els.heroLimFill.style.width = basePct.toFixed(2) + "%";
+        if (els.heroLimOver) els.heroLimOver.style.width = Math.max(0, 100 - basePct).toFixed(2) + "%";
+        if (els.heroLimMark) { els.heroLimMark.hidden = false; els.heroLimMark.style.left = basePct.toFixed(2) + "%"; }
+      } else {
+        els.heroLimFill.style.width = Math.min(100, Math.max(0, limPct)).toFixed(1) + "%";
+        if (els.heroLimOver) els.heroLimOver.style.width = "0%";
+        if (els.heroLimMark) els.heroLimMark.hidden = true;
+      }
+      if (els.heroLimRatio) {
+        els.heroLimRatio.textContent = fmtManShort(preTax) + " / " + fmtManShort(FIN_LIMIT);
+        els.heroLimRatio.classList.remove("is-warn", "is-over");
+        if (stateCls) els.heroLimRatio.classList.add(stateCls);
+      }
       if (els.heroFoot) {
         els.heroFoot.classList.remove("is-warn", "is-over");
         if (stateCls) els.heroFoot.classList.add(stateCls);
@@ -2752,8 +2794,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-76" defer></script>
-<script src="./nav-drawer.js?v=44-76" defer></script>
+<script src="./pwa-banner.js?v=44-77" defer></script>
+<script src="./nav-drawer.js?v=44-77" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

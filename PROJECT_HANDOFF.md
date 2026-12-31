@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-76** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-77** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-76'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-77'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -76,6 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-77** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-77 요약: 2탭 세그먼트 트랙·입력칸·비활성 칩 `#F5F6F8` 음영 통일(테두리 0·padding 3px) · `portfolio.html` `+ 기록 추가` 카드 상단 `[배당 | 이자·기타]` 2탭 통합(기타 금융소득 바로 입력·2,000만 한도 합산, 하단은 `한도 현황 보기`) · `직접 계산하기` → `직접 입력` · 계좌 배분·파이어·배당 목표 3형제 상단 통일(배지 제거·플랜 컨트롤 위치·자동 연동 중복 제거) · 홈 금융소득 한도 게이지 10px·초과 시 딥그린|빨강 2색 + 기준선 마커 + `2,816만 / 2,000만` 비율 · `sw.js` `ronyanglab-shell-v44-77` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-76** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-76 요약: 계좌 배분·배당 목표·파이어의 두꺼운 `적용 조건` 박스 → **테두리 0 · 투명 · 회색 1줄 + `수정 ›`** 도미노 통일 · 배당 목표 상단 알약 배지 2개 제거·건보료 안내 1줄 다이어트 · 절세계좌 체크 토글은 플랜 시트 안으로 이동 · 홈↔더보기 아이콘 1:1 통일(세금 계산기 · 비중 파이차트 · 계좌 배분 레이어 · 파이어 불꽃 · 배당 목표 과녁) · 하단 탭 분석=리포트 · 발굴=돋보기 · `sw.js` `ronyanglab-shell-v44-76` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-75** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/

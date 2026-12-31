@@ -95,11 +95,11 @@
     /* v44-25: 정식 웜 다크 테마 — 달력·배지·리스트를 어두운 배경에서도 선명하게 */
     ".rlcal-ctrls{margin-top:10px}",
     ".rlcal-top{display:flex;justify-content:flex-end;align-items:center;gap:8px}",
-    ".rlcal-scope{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:#F5F6F8}",
+    ".rlcal-scope{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--field,#F5F6F8)}",
     ".rlcal-scope button{appearance:none;border:0;background:transparent;padding:6px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;line-height:17px;color:#5C6963;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}",
     ".rlcal-scope button.on{background:#FFFFFF;color:#123C2D;font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
     ".rlcal-scope button:focus-visible,.rlcal-viewseg button:focus-visible,.rlcal-navbtn:focus-visible,.rlcal-cell:focus-visible,.rlcal-more:focus-visible{outline:2px solid #123C2D;outline-offset:2px}",
-    ".rlcal-viewseg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:8px;padding:3px;border-radius:14px;background:#F5F6F8}",
+    ".rlcal-viewseg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:8px;padding:3px;border-radius:14px;background:var(--field,#F5F6F8)}",
     ".rlcal-viewseg button{appearance:none;border:0;background:transparent;height:34px;border-radius:11px;font:inherit;font-size:13px;font-weight:700;color:#5C6963;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rlcal-viewseg button.on{background:#FFFFFF;color:#123C2D;font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
     ".rlcal-cal{margin-top:2px}",
