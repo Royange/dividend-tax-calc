@@ -1453,8 +1453,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-82" />
-  <script src="./rl-icons.js?v=44-82"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-83" />
+  <script src="./rl-icons.js?v=44-83"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2145,10 +2145,10 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-82"></script>
-<script src="./demo-session.js?v=44-82"></script>
-<script src="./rl-ledger.js?v=44-82"></script>
-<script src="./rl-sharecard.js?v=44-82"></script>
+<script src="./rl-portfolio.js?v=44-83"></script>
+<script src="./demo-session.js?v=44-83"></script>
+<script src="./rl-ledger.js?v=44-83"></script>
+<script src="./rl-sharecard.js?v=44-83"></script>
 <script>
 (function () {
   "use strict";
@@ -2572,18 +2572,23 @@
   function pfMergedDivEvents(sym, yahooEvents) {
     var todaySec = pfYmdToSec(pfSeoulTodayYmd());
     var minSec = todaySec - 365 * 86400;
-    var yahoo = [];
+    /* v44-83: 365일 경계 보정 — 월배당의 ‘1월 몫’이 전년 12월 말 배당락(예: JEPQ 2025-12-31 → 2026-01-05 지급)이면
+     * 해가 바뀌는 순간 365일 창 밖으로 밀려나 11개월치만 남고 1월이 0원이 된다(2027-01-01 재현).
+     *  → 창 바로 밖 75일 안의 이전 이벤트를 최근 순으로 채워 12개(월배당 1년치)로 맞춘 뒤 divEventMonths()의 순환 보정으로 넘긴다. (home.html·calendar.html과 같은 식) */
+    var oldFloorSec = minSec - 75 * 86400;
+    var yahoo = [], yahooOld = [];
     var src = Array.isArray(yahooEvents) ? yahooEvents : [];
     for (var i = 0; i < src.length; i++) {
       var ev = src[i] || {};
       var t = Number(ev.t), amt = Number(ev.amount);
       if (!(t > 0) || !(amt > 0)) continue;
-      if (t < minSec || t > todaySec + 86400) continue;
-      yahoo.push({ t: t, amount: amt });
+      if (t > todaySec + 86400 || t < oldFloorSec) continue;
+      if (t >= minSec) yahoo.push({ t: t, amount: amt });
+      else yahooOld.push({ t: t, amount: amt });
     }
     var it = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
     var cevs = (it && Array.isArray(it.events)) ? it.events : [];
-    var calEvs = [];
+    var calEvs = [], calOld = [];
     for (var j = 0; j < cevs.length; j++) {
       var ce = cevs[j] || {};
       if (ce.status === "estimated") continue;
@@ -2592,25 +2597,39 @@
       var exS = String(ce.exDate || "");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
       var ct = pfYmdToSec(exS);
-      if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
-      calEvs.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+      if (!(ct > 0) || ct > todaySec || ct < oldFloorSec) continue;
+      var cev = { t: ct + 14 * 3600 + 1800, amount: ca };
+      if (ct >= minSec) calEvs.push(cev);
+      else calOld.push(cev);
     }
     if (!calEvs.length) return null;
-    var replaced = [];
-    for (var k = 0; k < yahoo.length; k++) replaced.push(false);
-    for (var c = 0; c < calEvs.length; c++) {
-      var cDay = Math.floor(calEvs[c].t / 86400), bestK = -1, bestDiff = 4;
-      for (var y = 0; y < yahoo.length; y++) {
-        if (replaced[y]) continue;
-        var diff = Math.abs(Math.floor(yahoo[y].t / 86400) - cDay);
-        if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+    /* v44-30: 공시 확정 이벤트가 있으면 ±3일 내 가장 가까운 Yahoo 이벤트를 정밀 단가·정확한 날짜로 교체 (창 안·밖 각각) */
+    function calOverride(yArr, cArr) {
+      var repl = [];
+      for (var k = 0; k < yArr.length; k++) repl.push(false);
+      for (var c = 0; c < cArr.length; c++) {
+        var cDay = Math.floor(cArr[c].t / 86400), bestK = -1, bestDiff = 4;
+        for (var y = 0; y < yArr.length; y++) {
+          if (repl[y]) continue;
+          var diff = Math.abs(Math.floor(yArr[y].t / 86400) - cDay);
+          if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+        }
+        if (bestK >= 0) repl[bestK] = true;
       }
-      if (bestK >= 0) replaced[bestK] = true;
+      var res = [];
+      for (var k2 = 0; k2 < yArr.length; k2++) if (!repl[k2]) res.push(yArr[k2]);
+      for (var c2 = 0; c2 < cArr.length; c2++) res.push(cArr[c2]);
+      return res;
     }
-    var out = [];
-    for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
-    for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
+    var out = calOverride(yahoo, calEvs);
     out.sort(function (a, b) { return a.t - b.t; });
+    /* v44-83: 창 안 이벤트가 10~11개(월배당 1~2개 부족)면 창 밖 이전 이벤트를 최근 순으로 채워 12개로 */
+    if (out.length >= 10 && out.length <= 11) {
+      var older = calOverride(yahooOld, calOld);
+      older.sort(function (a, b) { return a.t - b.t; });
+      for (var o = older.length - 1; o >= 0 && out.length < 12; o--) out.push(older[o]);
+      out.sort(function (a, b) { return a.t - b.t; });
+    }
     return out;
   }
 
@@ -2619,19 +2638,23 @@
   function pfAllDivEvents(sym, yahooEvents) {
     var todaySec = pfYmdToSec(pfSeoulTodayYmd());
     var minSec = todaySec - 365 * 86400;
-    var yahoo = [];
+    /* v44-83: 365일 경계 보정 — 월배당의 ‘1월 몫’이 전년 12월 말 배당락(예: JEPQ 2025-12-31 → 2026-01-05 지급)이면
+     * 해가 바뀌는 순간 365일 창 밖으로 밀려나 11개월치만 남고 1월이 0원이 된다(2027-01-01 재현).
+     *  → 창 바로 밖 75일 안의 이전 이벤트를 최근 순으로 채워 12개(월배당 1년치)로 맞춘 뒤 divEventMonths()의 순환 보정으로 넘긴다. (home.html·calendar.html과 같은 식) */
+    var oldFloorSec = minSec - 75 * 86400;
+    var yahoo = [], yahooOld = [];
     var src = Array.isArray(yahooEvents) ? yahooEvents : [];
     for (var i = 0; i < src.length; i++) {
       var ev = src[i] || {};
       var t = Number(ev.t), amt = Number(ev.amount);
       if (!(t > 0) || !(amt > 0)) continue;
-      if (t < minSec || t > todaySec + 86400) continue;
-      yahoo.push({ t: t, amount: amt });
+      if (t > todaySec + 86400 || t < oldFloorSec) continue;
+      if (t >= minSec) yahoo.push({ t: t, amount: amt });
+      else yahooOld.push({ t: t, amount: amt });
     }
-    var calItems = (divCal.data && divCal.data.items) ? divCal.data.items : null;
-    var it = calItems ? calItems[sym] : null;
+    var it = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
     var cevs = (it && Array.isArray(it.events)) ? it.events : [];
-    var calEvs = [];
+    var calEvs = [], calOld = [];
     for (var j = 0; j < cevs.length; j++) {
       var ce = cevs[j] || {};
       if (ce.status === "estimated") continue;
@@ -2640,25 +2663,38 @@
       var exS = String(ce.exDate || "");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
       var ct = pfYmdToSec(exS);
-      if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
-      calEvs.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+      if (!(ct > 0) || ct > todaySec || ct < oldFloorSec) continue;
+      var cev = { t: ct + 14 * 3600 + 1800, amount: ca };
+      if (ct >= minSec) calEvs.push(cev);
+      else calOld.push(cev);
     }
-    if (!calEvs.length) { yahoo.sort(function (a, b) { return a.t - b.t; }); return yahoo; }
-    var replaced = [];
-    for (var k = 0; k < yahoo.length; k++) replaced.push(false);
-    for (var c = 0; c < calEvs.length; c++) {
-      var cDay = Math.floor(calEvs[c].t / 86400), bestK = -1, bestDiff = 4;
-      for (var y = 0; y < yahoo.length; y++) {
-        if (replaced[y]) continue;
-        var diff = Math.abs(Math.floor(yahoo[y].t / 86400) - cDay);
-        if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+    /* v44-30: 공시 확정 이벤트가 있으면 ±3일 내 가장 가까운 Yahoo 이벤트를 정밀 단가·정확한 날짜로 교체 (창 안·밖 각각) */
+    function calOverride(yArr, cArr) {
+      var repl = [];
+      for (var k = 0; k < yArr.length; k++) repl.push(false);
+      for (var c = 0; c < cArr.length; c++) {
+        var cDay = Math.floor(cArr[c].t / 86400), bestK = -1, bestDiff = 4;
+        for (var y = 0; y < yArr.length; y++) {
+          if (repl[y]) continue;
+          var diff = Math.abs(Math.floor(yArr[y].t / 86400) - cDay);
+          if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+        }
+        if (bestK >= 0) repl[bestK] = true;
       }
-      if (bestK >= 0) replaced[bestK] = true;
+      var res = [];
+      for (var k2 = 0; k2 < yArr.length; k2++) if (!repl[k2]) res.push(yArr[k2]);
+      for (var c2 = 0; c2 < cArr.length; c2++) res.push(cArr[c2]);
+      return res;
     }
-    var out = [];
-    for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
-    for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
+    var out = calOverride(yahoo, calEvs);
     out.sort(function (a, b) { return a.t - b.t; });
+    /* v44-83: 창 안 이벤트가 10~11개(월배당 1~2개 부족)면 창 밖 이전 이벤트를 최근 순으로 채워 12개로 */
+    if (out.length >= 10 && out.length <= 11) {
+      var older = calOverride(yahooOld, calOld);
+      older.sort(function (a, b) { return a.t - b.t; });
+      for (var o = older.length - 1; o >= 0 && out.length < 12; o--) out.push(older[o]);
+      out.sort(function (a, b) { return a.t - b.t; });
+    }
     return out;
   }
   /* v44-81: 월배당(최근 1년 이벤트 10~13개) 빈 달 1회 보정 — home.html divEventMonths 와 같은 식 */
@@ -5918,18 +5954,23 @@
   function snapMergedEvents(sym, yahooEvents) {
     var todaySec = pfYmdToSec(pfSeoulTodayYmd());
     var minSec = todaySec - 365 * 86400;
-    var yahoo = [];
+    /* v44-83: 365일 경계 보정 — 월배당의 ‘1월 몫’이 전년 12월 말 배당락(예: JEPQ 2025-12-31 → 2026-01-05 지급)이면
+     * 해가 바뀌는 순간 365일 창 밖으로 밀려나 11개월치만 남고 1월이 0원이 된다(2027-01-01 재현).
+     *  → 창 바로 밖 75일 안의 이전 이벤트를 최근 순으로 채워 12개(월배당 1년치)로 맞춘 뒤 divEventMonths()의 순환 보정으로 넘긴다. (home.html·calendar.html과 같은 식) */
+    var oldFloorSec = minSec - 75 * 86400;
+    var yahoo = [], yahooOld = [];
     var src = Array.isArray(yahooEvents) ? yahooEvents : [];
     for (var i = 0; i < src.length; i++) {
       var ev = src[i] || {};
       var t = Number(ev.t), amt = Number(ev.amount);
       if (!(t > 0) || !(amt > 0)) continue;
-      if (t < minSec || t > todaySec + 86400) continue;
-      yahoo.push({ t: t, amount: amt });
+      if (t > todaySec + 86400 || t < oldFloorSec) continue;
+      if (t >= minSec) yahoo.push({ t: t, amount: amt });
+      else yahooOld.push({ t: t, amount: amt });
     }
     var it = (divCal.data && divCal.data.items) ? divCal.data.items[sym] : null;
     var cevs = (it && Array.isArray(it.events)) ? it.events : [];
-    var calEvs = [];
+    var calEvs = [], calOld = [];
     for (var j = 0; j < cevs.length; j++) {
       var ce = cevs[j] || {};
       if (ce.status === "estimated") continue;
@@ -5938,24 +5979,38 @@
       var exS = String(ce.exDate || "");
       if (!/^\d{4}-\d{2}-\d{2}$/.test(exS)) continue;
       var ct = pfYmdToSec(exS);
-      if (!(ct > 0) || ct > todaySec || ct < minSec) continue;
-      calEvs.push({ t: ct + 14 * 3600 + 1800, amount: ca });
+      if (!(ct > 0) || ct > todaySec || ct < oldFloorSec) continue;
+      var cev = { t: ct + 14 * 3600 + 1800, amount: ca };
+      if (ct >= minSec) calEvs.push(cev);
+      else calOld.push(cev);
     }
-    var replaced = [];
-    for (var k = 0; k < yahoo.length; k++) replaced.push(false);
-    for (var c = 0; c < calEvs.length; c++) {
-      var cDay = Math.floor(calEvs[c].t / 86400), bestK = -1, bestDiff = 4;
-      for (var y = 0; y < yahoo.length; y++) {
-        if (replaced[y]) continue;
-        var diff = Math.abs(Math.floor(yahoo[y].t / 86400) - cDay);
-        if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+    /* v44-30: 공시 확정 이벤트가 있으면 ±3일 내 가장 가까운 Yahoo 이벤트를 정밀 단가·정확한 날짜로 교체 (창 안·밖 각각) */
+    function calOverride(yArr, cArr) {
+      var repl = [];
+      for (var k = 0; k < yArr.length; k++) repl.push(false);
+      for (var c = 0; c < cArr.length; c++) {
+        var cDay = Math.floor(cArr[c].t / 86400), bestK = -1, bestDiff = 4;
+        for (var y = 0; y < yArr.length; y++) {
+          if (repl[y]) continue;
+          var diff = Math.abs(Math.floor(yArr[y].t / 86400) - cDay);
+          if (diff <= 3 && diff < bestDiff) { bestDiff = diff; bestK = y; }
+        }
+        if (bestK >= 0) repl[bestK] = true;
       }
-      if (bestK >= 0) replaced[bestK] = true;
+      var res = [];
+      for (var k2 = 0; k2 < yArr.length; k2++) if (!repl[k2]) res.push(yArr[k2]);
+      for (var c2 = 0; c2 < cArr.length; c2++) res.push(cArr[c2]);
+      return res;
     }
-    var out = [];
-    for (var k2 = 0; k2 < yahoo.length; k2++) if (!replaced[k2]) out.push(yahoo[k2]);
-    for (var c2 = 0; c2 < calEvs.length; c2++) out.push(calEvs[c2]);
+    var out = calOverride(yahoo, calEvs);
     out.sort(function (a, b) { return a.t - b.t; });
+    /* v44-83: 창 안 이벤트가 10~11개(월배당 1~2개 부족)면 창 밖 이전 이벤트를 최근 순으로 채워 12개로 */
+    if (out.length >= 10 && out.length <= 11) {
+      var older = calOverride(yahooOld, calOld);
+      older.sort(function (a, b) { return a.t - b.t; });
+      for (var o = older.length - 1; o >= 0 && out.length < 12; o--) out.push(older[o]);
+      out.sort(function (a, b) { return a.t - b.t; });
+    }
     return out;
   }
   function snapUtcMonthOf(tSec) { return new Date(Number(tSec) * 1000).getUTCMonth(); }
@@ -8849,8 +8904,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-82" defer></script>
-<script src="./nav-drawer.js?v=44-82" defer></script>
+<script src="./pwa-banner.js?v=44-83" defer></script>
+<script src="./nav-drawer.js?v=44-83" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

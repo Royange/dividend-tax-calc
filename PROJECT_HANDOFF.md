@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-82** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-83** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-82'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-83'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -77,6 +77,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-83** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-83 요약: **2027년 1월 배당 0원 버그 긴급 수정(해 넘어가는 365일 경계)** — 원인: 월배당의 ‘1월 몫’ 배당락이 전년 12월 말(JEPQ·JEPI 2025-12-31 → 2026-01-05 지급)이라 2027-01-01에 최근 365일 창 밖으로 밀려 11개월치만 남았고 겹치는 달이 없어 `divEventMonths()`가 빈 1월을 못 채움(1월 0원 · 12월 133만) · 수정: `mergedTickerEvents()`(calendar)·`homeMergedDivEvents()`(home)·`pfMergedDivEvents()`·`pfAllDivEvents()`·`snapMergedEvents()`(portfolio)가 창 안 이벤트 10~11개면 창 밖 75일 안 이전 이벤트(공시 정밀 단가 우선, ±3일 교체 창 안·밖 동일)를 최근 순으로 채워 12개로 맞춘 뒤 `divEventMonths()` 순환 보정(12월 겹침→1월)으로 넘김 · 결과 2027년 1월 JEPQ 1,510주+SCHD 100주 fx 1333.4: 1월 1,159,940원(세전)/985,948원(세후) · 1~12월 빠진 달 0 · 연 14,306,101원(세전)/12,160,185원(세후) 홈·월별 배당·포트폴리오 1원 일치 · `sw.js` `ronyanglab-shell-v44-83` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-82** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-82 요약: **홈 히어로 2버튼 50:50 대칭 · 공유 카드 기본 테마 클린 화이트** — `home.html` 히어로 아래 2버튼 `배당 명세서 | 포트폴리오 공유` (grid `1fr 1fr` · gap 8px · 같은 폭·높이 42px·민트 톤 `#F3F7F5` + `rgba(18,60,45,.20)` 보더 · 다크 대응 · 390px 1줄 · 클릭 동작 유지) · `rl-sharecard.js` 기본 선택 테마 `white`(클린 화이트) — 딥그린·골드 칩 전환 유지 · `sw.js` `ronyanglab-shell-v44-82` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-81** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
