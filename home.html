@@ -37,8 +37,8 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#1C4836" />
-<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#123C2D" />
+<meta name="theme-color" content="#123C2D" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -48,15 +48,15 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F4F6F5;
+    --bg: #F6F7F9;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
-    --line: #E1E7E4;
-    --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0;
+    --line: #ECEEF1;
+    --accent: #123C2D;
+    --accent-soft: #E7F2EC; --accent-ink: #123C2D; --accent-hover: #123C2D; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #F5F6F8;
     --good: #43714f;
-    --good-soft: #eaf3ec;
+    --good-soft: #E6F3EC;
     --warn: #9c5a0c;
     --warn-soft: #fef3c7;
     --bad: #b83c32;
@@ -611,7 +611,7 @@
   .goal-pct { margin-left: auto; font-size: 15px; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .goal-card-box.is-done .goal-pct { color: var(--good); }
   .goal-bar { height: 10px; margin-top: 7px; border-radius: 999px; overflow: hidden; background: var(--line); }
-  .goal-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3E8A6B 0%, #1C4836 55%, #163A2B 100%); transition: width .3s ease; }
+  .goal-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #3E8A6B 0%, #123C2D 55%, #123C2D 100%); transition: width .3s ease; }
   .goal-card-box.is-done .goal-fill { background: linear-gradient(90deg, #8fbf9a 0%, var(--good) 100%); }
   .goal-hint { margin: 7px 0 0; font-size: 11px; font-weight: 700; color: var(--accent-ink); line-height: 1.45; word-break: keep-all; }
   .goal-note { margin: 4px 0 0; font-size: 10px; color: var(--muted); line-height: 1.45; word-break: keep-all; }
@@ -671,8 +671,8 @@
   /* ================= v39: 홈 — 토스·도미노급 초심플 (웜톤 유지) ================= */
   .v39 {
     --v-card: #ffffff; --v-ink: #121916; --v-muted: #5C6963; --v-faint: #5C6963;
-    --v-line: #E1E7E4; --v-accent: #1C4836; --v-accent-ink: #163A2B; --v-accent-soft: #EBF2EE;
-    --v-soft: #EEF2F0; --v-bar: #E1E7E4; --v-track: #DCE4E0; --v-good: #3c7a55;
+    --v-line: #ECEEF1; --v-accent: #123C2D; --v-accent-ink: #123C2D; --v-accent-soft: #E7F2EC;
+    --v-soft: #F5F6F8; --v-bar: #ECEEF1; --v-track: #E4E7EC; --v-good: #3c7a55;
     --v-warn: #b96a00; --v-over: #c94a3c;
   }
   .wrap.v39 { padding: 0 0 22px; }
@@ -803,7 +803,7 @@
     font: inherit; font-size: 12px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer;
     white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #F4F6F5; font-weight: 800; }
+  .h39-tab.on { background: var(--v-ink); border-color: var(--v-ink); color: #F6F7F9; font-weight: 800; }
   .h39-tabs + label { margin-top: 10px; }
   .h39-presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .h39-presets[hidden] { display: none; }
@@ -829,7 +829,7 @@
   }
   .ob39-title { margin: 10px 0 0; font-size: 24px; font-weight: 800; line-height: 1.32; letter-spacing: -0.04em; }
   .ob39-sub { margin: 8px 0 0; font-size: 13px; color: var(--v-muted); line-height: 1.55; word-break: keep-all; }
-  /* v44-49: 빈 상태 CTA — 라이트 #1C4836 유지 · 다크는 rl-dark.css에서 밝은 에메랄드(#35A472)+진한 잉크 */
+  /* v44-49: 빈 상태 CTA — 라이트 #123C2D 유지 · 다크는 rl-dark.css에서 밝은 에메랄드(#35A472)+진한 잉크 */
   .ob39-cta {
     display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; margin-top: 18px;
     padding: 0 16px; border-radius: 16px; background: var(--v-accent); color: #FFFFFF; font-size: 15.5px; font-weight: 800;
@@ -977,8 +977,8 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
-  <script src="./rl-icons.js?v=44-73"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
+  <script src="./rl-icons.js?v=44-74"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1132,10 +1132,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-73"></script>
-<script src="./demo-session.js?v=44-73"></script>
-<script src="./rl-ledger.js?v=44-73"></script>
-<script src="./rl-calview.js?v=44-73"></script>
+<script src="./rl-portfolio.js?v=44-74"></script>
+<script src="./demo-session.js?v=44-74"></script>
+<script src="./rl-ledger.js?v=44-74"></script>
+<script src="./rl-calview.js?v=44-74"></script>
 <script>
 (function () {
   "use strict";
@@ -2752,12 +2752,12 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-73" defer></script>
-<script src="./nav-drawer.js?v=44-73" defer></script>
+<script src="./pwa-banner.js?v=44-74" defer></script>
+<script src="./nav-drawer.js?v=44-74" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
     });
   }
 </script>

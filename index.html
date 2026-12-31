@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#1C4836" />
-<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#123C2D" />
+<meta name="theme-color" content="#123C2D" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -49,24 +49,24 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F4F6F5;
+    --bg: #F6F7F9;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
-    --line: #E1E7E4;
-    --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0;
+    --line: #ECEEF1;
+    --accent: #123C2D;
+    --accent-soft: #E7F2EC; --accent-ink: #123C2D; --accent-hover: #123C2D; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #F5F6F8;
     --good: #43714f;
-    --good-soft: #eaf3ec;
+    --good-soft: #E6F3EC;
     --warn: #9c5a0c;
     --warn-soft: #fef3c7;
     --bad: #b83c32;
     --bad-soft: #fdecec;
     --radius: 16px;
     /* v44-64: 실수령 · 원천징수 · 추가 세금 · 추가 건보료 4색 게이지 */
-    --gg-net: #163A2B; --gg-wht: #64748B; --gg-add: #D97706; --gg-nhis: #E03131;
+    --gg-net: #123C2D; --gg-wht: #64748B; --gg-add: #D97706; --gg-nhis: #E03131;
     /* v44-72: 세전/실효 바 · 3칸 개별 카드 배경/테두리 (다크에서 변수만 교체) */
-    --brk-bg: #F3F6F4; --brk-line: #E3EAE6; --brk-eff-bg: #E3EFE8; --brk-eff-ink: #163A2B;
+    --brk-bg: #F6F7F9; --brk-line: #ECEEF1; --brk-eff-bg: #E1F1E8; --brk-eff-ink: #123C2D;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; --brk-bg: #26221E; --brk-line: #322C26; --brk-eff-bg: #152E24; --brk-eff-ink: #5EBD97; }
@@ -238,7 +238,7 @@
     border: 1.5px solid #CFE3DA; background: #EDF5F1;
   }
   .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
-  .ab-title { font-size: 13px; font-weight: 600; color: var(--accent-ink, #163A2B); }
+  .ab-title { font-size: 13px; font-weight: 600; color: var(--accent-ink, #123C2D); }
   .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
   .ab-result.good { color: #0F6B4E; }
   .ab-result .ab-big { display: block; margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #0F6B4E; }
@@ -261,7 +261,7 @@
   }
   .share-btn:active { transform: scale(0.98); }
   .share-btn:disabled { opacity: 0.6; }
-  .payslip-btn { border-color: #2f6b47; background: #eaf3ec; color: #2f6b47; }
+  .payslip-btn { border-color: #2f6b47; background: #E6F3EC; color: #2f6b47; }
   .chip-row {
     display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
   }
@@ -386,7 +386,7 @@
   details.tier-fold > summary { list-style: none; display: flex; align-items: center; gap: 6px; padding: 15px 16px; cursor: pointer; font-size: 13.5px; font-weight: 600; color: var(--ink); letter-spacing: -.02em; -webkit-tap-highlight-color: transparent; }
   details.tier-fold > summary::-webkit-details-marker { display: none; }
   details.tier-fold > summary::before { content: "▸"; color: var(--muted); font-size: 12px; line-height: 1; }
-  details.tier-fold[open] > summary::before { content: "▾"; color: var(--accent-ink, #163A2B); }
+  details.tier-fold[open] > summary::before { content: "▾"; color: var(--accent-ink, #123C2D); }
   details.tier-fold[open] > summary { padding-bottom: 10px; }
   details.tier-fold > .tbl-wrap, details.tier-fold > .tier-note { padding: 0 16px; }
   details.tier-fold > .tier-note { padding-bottom: 16px; }
@@ -669,15 +669,15 @@
     .c39s-brk-item b { font-size: 11px; letter-spacing: -.04em; }
   }
   /* v43: 기준 연봉 직접 입력 + 직장/지역가입자 토글 — 결과 카드 안에서 바로 고치고 즉시 재계산 */
-  .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #E1E7E4); }
+  .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #ECEEF1); }
   .c39s-salary-row { display: flex; align-items: center; gap: 8px; }
   .c39s-salary-lbl { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--ink, #121916); letter-spacing: -0.02em; white-space: nowrap; }
   .c39s-salary-field {
     flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 5px;
-    height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #E1E7E4);
-    background: var(--bg, #F4F6F5); color: var(--ink, #121916);
+    height: 42px; padding: 0 11px; border-radius: 13px; border: 1.5px solid var(--line, #ECEEF1);
+    background: var(--bg, #F6F7F9); color: var(--ink, #121916);
   }
-  .c39s-salary-field:focus-within { border-color: var(--accent, #1C4836); box-shadow: 0 0 0 3px var(--accent-soft, #EBF2EE); }
+  .c39s-salary-field:focus-within { border-color: var(--accent, #123C2D); box-shadow: 0 0 0 3px var(--accent-soft, #E7F2EC); }
   .c39s-salary-field input {
     flex: 1 1 auto; width: 100%; min-width: 0; border: 0; outline: none; padding: 0; background: transparent;
     color: inherit; font: inherit; font-size: 18px; font-weight: 600; text-align: right;
@@ -690,11 +690,11 @@
   .c39s-typechips { display: flex; gap: 6px; margin-top: 8px; }
   .c39s-typebtn {
     flex: 1 1 0; min-height: 38px; padding: 0 10px; border-radius: 999px;
-    border: 1.5px solid var(--line, #E1E7E4); background: var(--card, #FFFFFF); color: var(--muted);
+    border: 1.5px solid var(--line, #ECEEF1); background: var(--card, #FFFFFF); color: var(--muted);
     font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
-  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #163A2B); border-color: var(--accent-ink, #163A2B); color: var(--on-accent, #FFFFFF); }
+  .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #123C2D); border-color: var(--accent-ink, #123C2D); color: var(--on-accent, #FFFFFF); }
   .c39s-typebtn:active { transform: scale(.98); }
   .c39s-typebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* v40: 자동 연동 중에는 ② 결과 카드의 큰 숫자를 접어 상단 요약과 중복을 줄임 */
@@ -716,7 +716,7 @@
   details.c39s-fold > summary { display: none; }
   body.rl-calc-auto details.c39s-fold {
     border-radius: 20px; background: var(--card, #FFFFFF); overflow: hidden;
-    border: 1px solid var(--line, #E1E7E4);
+    border: 1px solid var(--line, #ECEEF1);
   }
   body.rl-calc-auto details.c39s-fold > summary {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -725,7 +725,7 @@
   }
   body.rl-calc-auto details.c39s-fold > summary::-webkit-details-marker { display: none; }
   body.rl-calc-auto details.c39s-fold > summary::after { content: "▼"; color: var(--muted); font-size: 11px; font-weight: 700; }
-  body.rl-calc-auto details.c39s-fold[open] > summary::after { content: "▲"; color: var(--accent-ink, #163A2B); }
+  body.rl-calc-auto details.c39s-fold[open] > summary::after { content: "▲"; color: var(--accent-ink, #123C2D); }
   .c39s-foldhint { font-size: 11.5px; font-weight: 600; color: var(--muted); margin-left: auto; padding-right: 6px; }
   body.rl-calc-auto details.c39s-fold > .card { box-shadow: none; border: 0; border-radius: 0; padding-top: 4px; margin: 0; }
   body.rl-calc-auto details.c39s-fold[open] > summary { border-bottom: 1px solid var(--line); }
@@ -747,41 +747,70 @@
   /* v44-67: 자동 연동 중에는 위 요약 카드가 조건을 보여주므로 중복되는 상단 조건 바는 숨기고 [직접 입력] 버튼만 남긴다 */
   body.rl-calc-auto .tax-cond-bar { display: none; }
   .tax-cond-edit {
-    flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1.5px solid var(--accent, #1C4836); border-radius: 999px;
-    background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 600;
+    flex: 0 0 auto; min-height: 36px; padding: 0 13px; border: 1.5px solid var(--accent, #123C2D); border-radius: 999px;
+    background: var(--accent-soft, #E7F2EC); color: var(--accent-ink, #123C2D); font: inherit; font-size: 12.5px; font-weight: 600;
     white-space: nowrap; cursor: pointer;
   }
   .tax-cond-edit:active { transform: scale(.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
 
-  /* v44-72: 슬림 1줄 조건 바 — 귀속연도 줄 바로 아래 · 자동 연동 중에만 표시 · [수정] → #taxCondSheet
-     숫자(연봉·공제·배당)는 절대 말줄임하지 않는다 (nowrap + JS가 필요 시 글자만 미세 축소) */
+  /* v44-74: 초슬림 1줄 인라인 입력 바 — [직장 ▾] | [ 2500 ]만 | [공제 600만 ▾] | [상세] (높이 42px)
+     시트를 열지 않고 그 자리에서 가입자 유형 전환 · 연봉 직접 입력 · 공제 프리셋 선택 → 즉시 재계산
+     숫자는 절대 말줄임하지 않는다: 한 줄 고정 · 가로 넘침 0 · 줄바꿈 0 */
   .tax-slim {
-    display: flex; align-items: center; gap: 6px;
-    margin: 0 0 10px; padding: 0 6px 0 12px; min-height: 40px;
-    border: 1px solid var(--line); border-radius: 999px; background: var(--card);
-    box-shadow: 0 1px 2px rgba(18,25,22,.05);
+    display: flex; align-items: center; gap: 4px;
+    margin: 0 0 10px; padding: 0 5px 0 5px; height: 42px; min-height: 42px;
+    border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+    overflow: hidden; white-space: nowrap;
   }
   .tax-slim[hidden] { display: none; }
   body:not(.rl-calc-auto) .tax-slim { display: none; }
-  .tax-slim-tag {
-    flex: 0 0 auto; padding: 1px 6px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent-ink);
-    font-size: 10px; font-weight: 700; letter-spacing: -.01em; line-height: 1.5; white-space: nowrap;
+  .ts-kind, .ts-more, .ts-ded {
+    flex: 0 0 auto; height: 32px; padding: 0 8px; border: 0; border-radius: 9px;
+    background: transparent; color: var(--ink); font: inherit; font-size: 12.5px; font-weight: 700;
+    letter-spacing: -.02em; line-height: 1; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent; display: inline-flex; align-items: center; gap: 2px;
   }
-  .tax-slim.is-direct .tax-slim-tag { background: var(--brk-bg); color: var(--muted); border: 1px solid var(--brk-line); padding: 0 5px; }
-  .tax-slim-text {
-    flex: 1 1 auto; min-width: 0;
-    font-size: 12.5px; font-weight: 600; color: var(--ink); letter-spacing: -.01em;
-    white-space: nowrap; font-variant-numeric: tabular-nums;
+  .ts-kind:active { transform: scale(.95); background: var(--soft); }
+  .ts-kind:focus-visible, .ts-more:focus-visible, .ts-ded:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .ts-caret { font-size: 10px; color: var(--muted); margin-top: 1px; }
+  .ts-div { flex: 0 0 auto; width: 1px; height: 16px; background: var(--line); }
+  .ts-sal {
+    flex: 1 1 auto; min-width: 54px; height: 32px; display: flex; align-items: center; gap: 2px;
+    padding: 0 4px 0 7px; border-radius: 9px; background: var(--soft);
   }
-  .tax-slim-edit {
-    flex: 0 0 auto; min-height: 30px; padding: 0 10px;
-    border: 1.5px solid var(--accent); border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent-ink);
-    font: inherit; font-size: 12px; font-weight: 700; line-height: 1; cursor: pointer; white-space: nowrap;
-    -webkit-tap-highlight-color: transparent;
+  .ts-sal:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--card); }
+  .ts-sal input {
+    flex: 1 1 auto; width: 100%; min-width: 0; height: 30px; padding: 0; border: 0; outline: none;
+    background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700;
+    text-align: right; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield; appearance: textfield;
   }
-  .tax-slim-edit:active { transform: scale(.96); background: var(--accent); color: var(--on-accent); }
+  .ts-sal input::-webkit-outer-spin-button, .ts-sal input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .ts-sal input::placeholder { font-weight: 600; }
+  .ts-unit { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  select.ts-ded {
+    appearance: none; -webkit-appearance: none; text-align: left;
+    padding: 0 17px 0 8px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C6963' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 4px center; background-size: 11px;
+  }
+  .ts-ded:active { background-color: var(--soft); }
+  /* v44-74: 다크 모드에서는 공제 선택 화살표도 밝은 웜그레이로 */
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) select.ts-ded {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6ABA0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+  }
+  :root[data-theme="dark"] select.ts-ded {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B6ABA0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  }
+  .ts-more { position: relative; padding: 0 10px; background: var(--accent-soft); color: var(--accent-ink); }
+  .ts-more:active { transform: scale(.95); background: var(--accent); color: var(--on-accent); }
+  .tax-slim.is-direct .ts-more { background: var(--accent-ink); color: var(--on-accent); }
+  .tax-slim.is-direct .ts-more::after {
+    content: ""; position: absolute; top: 5px; right: 4px; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--gold, #C9972C);
+  }
 
   /* v44-72: 조건 시트 — 배당 입력 방식(자동 연동 ↔ 직접 입력) 전환 */
   .tc-mode { margin: 0 0 12px; }
@@ -955,8 +984,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
-  <script src="./rl-icons.js?v=44-73"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
+  <script src="./rl-icons.js?v=44-74"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1008,12 +1037,23 @@
 
   <!-- v44-51: [연동] 배지 삭제 — 포트폴리오가 있으면 버튼·배지 없이 열자마자 조용히 자동 반영 -->
 
-  <!-- v44-72: 슬림 1줄 조건 바 — 귀속연도 줄 바로 아래 · 자동 연동 중에만 표시 · [수정] → #taxCondSheet
-       (기존 #v39CalcSummary의 큰 입력칸·버튼·안내는 첫 화면에서 제거 → 모든 조건 수정은 시트 1곳에서) -->
-  <section class="tax-slim" id="taxSlimBar" aria-label="적용 조건 요약" hidden>
-    <span class="tax-slim-tag" id="taxSlimTag">자동 연동</span>
-    <span class="tax-slim-text" id="taxSlimText">직장 · 연봉 5,000만 · 공제 150만</span>
-    <button type="button" class="tax-slim-edit" id="taxSlimEditBtn" aria-haspopup="dialog" aria-controls="taxCondSheet">수정</button>
+  <!-- v44-74: 초슬림 1줄 인라인 입력 바 — 귀속연도 줄 바로 아래 · 자동 연동 중에만 표시
+       [직장 ▾] | [ 2500 ]만 | [공제 600만 ▾] | [상세] — 시트 없이 바로 수정·즉시 재계산, [상세] → #taxCondSheet -->
+  <section class="tax-slim" id="taxSlimBar" aria-label="연봉·공제 바로 입력" hidden>
+    <button type="button" class="ts-kind" id="taxSlimKind" aria-label="가입자 유형 전환" aria-pressed="false"><span id="taxSlimKindTxt">직장</span><span class="ts-caret" aria-hidden="true">▾</span></button>
+    <span class="ts-div" aria-hidden="true"></span>
+    <label class="ts-sal" for="taxSlimSalary">
+      <input id="taxSlimSalary" type="number" inputmode="numeric" min="0" max="50000" step="100" value="5000" placeholder="연봉" aria-label="연봉 (만 원)" autocomplete="off" />
+      <span class="ts-unit">만</span>
+    </label>
+    <span class="ts-div" aria-hidden="true"></span>
+    <select class="ts-ded" id="taxSlimDed" aria-label="기본 소득공제 선택">
+      <option value="150">공제 150만</option>
+      <option value="600">공제 600만</option>
+      <option value="1000">공제 1,000만</option>
+    </select>
+    <span class="ts-div" aria-hidden="true"></span>
+    <button type="button" class="ts-more" id="taxSlimEditBtn" aria-haspopup="dialog" aria-controls="taxCondSheet" aria-label="상세 조건">상세</button>
   </section>
 
   <!-- v44-66: 상단 조건 바 — 적용 조건 요약 + [⚙ 조건 수정] (입력폼은 바텀시트로) -->
@@ -1409,8 +1449,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-73"></script>
-<script src="./demo-session.js?v=44-73"></script>
+<script src="./rl-portfolio.js?v=44-74"></script>
+<script src="./demo-session.js?v=44-74"></script>
 <script>
 (function () {
   "use strict";
@@ -2196,9 +2236,9 @@
     var c = document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    var ink = "#121916", muted = "#5C6963", line = "#E1E7E4", accent = "#1C4836";
+    var ink = "#121916", muted = "#5C6963", line = "#ECEEF1", accent = "#123C2D";
 
-    ctx.fillStyle = "#F4F6F5";
+    ctx.fillStyle = "#F6F7F9";
     ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = accent;
     ctx.fillRect(0, 0, W, 14);
@@ -2228,7 +2268,7 @@
 
     // 핵심 조건
     var condTop = 300, condH = 216;
-    drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#EEF2F0", line, 2);
+    drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#F5F6F8", line, 2);
     var col1X = L + 32, col2X = L + 32 + 436;
     var typeLabel = divType === "us" ? "미국 직투 배당 (15%)" : (divType === "domestic" ? "국내 일반배당 (가산 10%)" : (divType === "mixed" ? "혼합 입력 (미국+ETF+국내배당)" : "이자·국내ETF 등 (가산 없음)"));
     var conds = [
@@ -2249,7 +2289,7 @@
 
     // 월 실수령액 히어로
     var heroTop = 540, heroH = 234;
-    drawRoundedBox(ctx, L, heroTop, CW, heroH, 28, "#EBF2EE", "#BFD5C8", 2);
+    drawRoundedBox(ctx, L, heroTop, CW, heroH, 28, "#E7F2EC", "#BFD5C8", 2);
     ctx.fillStyle = accent;
     ctx.font = "700 27px " + shareFont;
     ctx.fillText("배당 월 실수령액 (세후·건보 후)", L + 36, heroTop + 52);
@@ -2271,7 +2311,7 @@
     ];
     for (var ki = 0; ki < kpis.length; ki++) {
       var kx = L + ki * (bw + gap);
-      drawRoundedBox(ctx, kx, kpiTop, bw, kpiH, 24, "#EEF2F0", line, 2);
+      drawRoundedBox(ctx, kx, kpiTop, bw, kpiH, 24, "#F5F6F8", line, 2);
       ctx.fillStyle = muted;
       ctx.font = "600 21px " + shareFont;
       ctx.fillText(kpis[ki].label, kx + 22, kpiTop + 54);
@@ -2364,9 +2404,9 @@
     var c = document.createElement("canvas");
     c.width = W; c.height = H;
     var ctx = c.getContext("2d");
-    var cocoa = "#121916", muted = "#5C6963", line = "#E1E7E4";
-    var accent = "#1C4836", accentSoft = "#EBF2EE", gold = "#C9972C", goldSoft = "#FDF5E2", goldInk = "#8A6218", sage = "#2f6b47", sageSoft = "#eaf3ec";
-    var cream = "#F4F6F5", paper = "#FFFFFF";
+    var cocoa = "#121916", muted = "#5C6963", line = "#ECEEF1";
+    var accent = "#123C2D", accentSoft = "#E7F2EC", gold = "#C9972C", goldSoft = "#FDF5E2", goldInk = "#8A6218", sage = "#2f6b47", sageSoft = "#E6F3EC";
+    var cream = "#F6F7F9", paper = "#FFFFFF";
 
     ctx.fillStyle = cream;
     ctx.fillRect(0, 0, W, H);
@@ -2526,7 +2566,7 @@
     // ---- 차인지급액 (실수령액) ----
     var boxY = 956, boxH = 190;
     drawRoundedBox(ctx, L, boxY, CW, boxH, 30, sage);
-    ctx.fillStyle = "#dcebdf";
+    ctx.fillStyle = "#DBEAE3";
     ctx.font = "700 26px " + shareFont;
     ctx.fillText("차인지급액 (실수령액)", L + 36, boxY + 54);
     ctx.fillStyle = "#FFFFFF";
@@ -2535,13 +2575,13 @@
     ctx.fillText(netStr, L + 36, boxY + 142);
 
     ctx.textAlign = "right";
-    ctx.fillStyle = "#dcebdf";
+    ctx.fillStyle = "#DBEAE3";
     ctx.font = "700 22px " + shareFont;
     ctx.fillText("실효 부담률", R - 36, boxY + 54);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "800 46px " + shareFont;
     ctx.fillText((r.effRate * 100).toFixed(1) + "%", R - 36, boxY + 120);
-    ctx.fillStyle = "#dcebdf";
+    ctx.fillStyle = "#DBEAE3";
     ctx.font = "600 19px " + shareFont;
     ctx.fillText("공제 합계 ÷ 세전 배당", R - 36, boxY + 154);
     ctx.textAlign = "left";
@@ -3008,9 +3048,9 @@
   /* v44-52: 안내 문구도 모드에 맞게 — 직접 입력 중에는 자동 반영 문구를 띄우지 않는다 */
   var CALC_NOTE_AUTO = "내 포트폴리오 일반계좌 예상 연 배당(세전) 자동 반영 · 연봉·유형·공제를 바꾸면 즉시 다시 계산돼요";
   var CALC_NOTE_DIRECT = "직접 입력한 배당액으로 계산 중 · [자동 연동으로]를 누르면 내 포트폴리오 기준으로 돌아가요";
-  /* v44-72: 슬림 조건 바 — 직장/지역 · 연봉 · 공제(자동) / 직접 입력 · 배당 · 연봉 · 공제(직접)
-     숫자는 절대 말줄임하지 않는다: 한 줄에 넘치면 글자 크기만 0.5px씩 줄여 꼭 맞춘다 */
-  function shortManCalc(s) { return String(s || "").replace(/\s*원$/, "").trim(); }
+  /* v44-74: 초슬림 1줄 인라인 입력 바 — [직장 ▾] | [ 2500 ]만 | [공제 600만 ▾] | [상세]
+     · #salaryInput · #dedInput · #salaryRange 와 완전히 같은 값을 읽고 쓴다(단일 진실 공급원).
+     · 연봉 칸은 사용자가 입력 중(포커스)일 때만 덮어쓰지 않는다. */
   function syncSlimBar() {
     var bar = document.getElementById("taxSlimBar");
     if (!bar) return;
@@ -3020,25 +3060,42 @@
     var direct = document.body.classList.contains("rl-direct") && isCalcManual();
     var kindTxt = (document.getElementById("typePill") || {}).textContent || "";
     var kind = String(kindTxt).indexOf("지역") >= 0 ? "지역" : "직장";
-    var sal = shortManCalc((document.getElementById("salaryLabel") || {}).textContent) || "—";
-    var ded = shortManCalc((document.getElementById("dedLabel") || {}).textContent) || "—";
-    var div = shortManCalc((document.getElementById("divLabel") || {}).textContent) || "—";
-    var tag = document.getElementById("taxSlimTag");
-    if (tag) tag.textContent = direct ? "직접 입력" : "자동 연동";
     bar.classList.toggle("is-direct", direct);
-    var tx = document.getElementById("taxSlimText");
-    if (!tx) return;
-    tx.textContent = direct
-      ? ("배당 " + div + " · 연봉 " + sal + " · 공제 " + ded)
-      : (kind + " · 연봉 " + sal + " · 공제 " + ded);
-    tx.style.fontSize = "";
-    tx.style.letterSpacing = "";
-    var fs = 12.5;
-    while (tx.scrollWidth > tx.clientWidth && fs > 9.5) {
-      fs -= 0.5;
-      tx.style.fontSize = fs + "px";
+    var kindTxtEl = document.getElementById("taxSlimKindTxt");
+    if (kindTxtEl) kindTxtEl.textContent = kind;
+    var kindBtn = document.getElementById("taxSlimKind");
+    if (kindBtn) {
+      kindBtn.setAttribute("aria-label", kind + "가입자 · 탭해서 " + (kind === "직장" ? "지역" : "직장") + "으로 전환");
+      kindBtn.setAttribute("aria-pressed", kind === "지역" ? "true" : "false");
     }
-    if (tx.scrollWidth > tx.clientWidth) tx.style.letterSpacing = "-.03em";
+    var salEl = document.getElementById("taxSlimSalary");
+    if (salEl && document.activeElement !== salEl) {
+      var sv = Math.max(0, Number(salaryInput.value) || 0);
+      salEl.value = String(Math.round(sv * 10000) / 10000);
+    }
+    var dedEl = document.getElementById("taxSlimDed");
+    var moreEl = document.getElementById("taxSlimEditBtn");
+    if (moreEl) moreEl.setAttribute("aria-label", direct ? "상세 조건 (직접 입력 중)" : "상세 조건");
+    if (dedEl) {
+      var dv = Math.max(0, Number(dedInput.value) || 0);
+      var dkey = String(Math.round(dv * 10000) / 10000);
+      var has = false;
+      for (var oi = 0; oi < dedEl.options.length; oi++) {
+        if (dedEl.options[oi].value === dkey) { has = true; break; }
+      }
+      if (!has) {
+        var extra = document.createElement("option");
+        extra.value = dkey;
+        extra.textContent = "공제 " + dv.toLocaleString("ko-KR") + "만";
+        extra.setAttribute("data-custom", "1");
+        dedEl.appendChild(extra);
+      }
+      for (var oj = dedEl.options.length - 1; oj >= 0; oj--) {
+        var op = dedEl.options[oj];
+        if (op.getAttribute("data-custom") === "1" && op.value !== dkey) dedEl.remove(oj);
+      }
+      dedEl.value = dkey;
+    }
   }
   window.__taxSlimSync = syncSlimBar;
   function syncDirectBtn() {
@@ -3383,13 +3440,12 @@
     if (r.addTax <= 0) {
       addEl.textContent = "0원";
       addEl.className = "kpi-v good";
-      addSub.textContent = div > RATES.finThreshold
-        ? whtRateText(r) + " 외 추가 없음 (종소세 신고 필요)"
-        : "원천징수 " + whtRateText(r) + " 외 추가 납부 없음";
+      /* v44-74: 다른 칸(월 385,000원 · 월 68,245원)과 같은 결의 짧은 한 줄 — 좁은 3칸 카드에서도 말줄임 0 */
+      addSub.textContent = "월 0원";
     } else {
       addEl.textContent = fmt(r.addTax);
       addEl.className = "kpi-v bad";
-      addSub.textContent = "월 약 " + fmt(r.addTax / 12) + " (종소세 신고 필요)";
+      addSub.textContent = "월 약 " + fmt(r.addTax / 12);
     }
 
     var nhisEl = document.getElementById("nhisYearly");
@@ -3719,6 +3775,34 @@
   if (slimEditEl) slimEditEl.addEventListener("click", function () {
     if (window.__taxUI && typeof window.__taxUI.openSheet === "function") window.__taxUI.openSheet();
   });
+  /* v44-74: 초슬림 1줄 인라인 입력 바 — 직장↔지역 · 연봉 직접 입력 · 공제 프리셋 즉시 재계산 */
+  var slimKindEl = document.getElementById("taxSlimKind");
+  if (slimKindEl) slimKindEl.addEventListener("click", function () {
+    var cur = Math.max(0, Number(salaryInput.value) || 0);
+    applyMemberType(cur > 0 ? "regional" : "employee");
+  });
+  var slimSalEl = document.getElementById("taxSlimSalary");
+  if (slimSalEl) {
+    slimSalEl.addEventListener("focus", function () {
+      try { this.select(); } catch (e) {}
+    });
+    slimSalEl.addEventListener("input", function () {
+      var raw = this.value;
+      var v = Math.max(0, Number(raw) || 0);
+      if (v > 50000) v = 50000;
+      salaryInput.value = String(v);
+      salaryRange.value = Math.min(20000, v);
+      saveKey("salary_man", String(v));
+      render();
+    });
+    slimSalEl.addEventListener("blur", function () { syncSlimBar(); });
+  }
+  var slimDedEl = document.getElementById("taxSlimDed");
+  if (slimDedEl) slimDedEl.addEventListener("change", function () {
+    dedInput.value = this.value;
+    saveKey("ded_man", this.value);
+    render();
+  });
   /* v44-72: 조건 시트 배당 입력 방식 전환 — [포트폴리오 자동] ↔ [직접 입력] */
   var tcModeAutoEl = document.getElementById("tcModeAuto");
   if (tcModeAutoEl) tcModeAutoEl.addEventListener("click", function () {
@@ -3884,13 +3968,13 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-73" defer></script>
-<script src="./rl-info.js?v=44-73" defer></script>
-<script src="./nav-drawer.js?v=44-73" defer></script>
+<script src="./pwa-banner.js?v=44-74" defer></script>
+<script src="./rl-info.js?v=44-74" defer></script>
+<script src="./nav-drawer.js?v=44-74" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
     });
   }
 </script>

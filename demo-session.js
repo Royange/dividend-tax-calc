@@ -165,12 +165,12 @@
   var BANNER_ID = "rlDemoBanner";
   var BANNER_CSS =
     "#rlDemoBanner{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:9px 12px;border-radius:14px;" +
-    "background:var(--accent-soft,#EBF2EE);color:var(--accent-ink,#163A2B);font-size:12.5px;font-weight:700;letter-spacing:-.02em;" +
+    "background:var(--accent-soft,#E7F2EC);color:var(--accent-ink,#123C2D);font-size:12.5px;font-weight:700;letter-spacing:-.02em;" +
     "font-family:\"Pretendard Variable\",Pretendard,-apple-system,\"Apple SD Gothic Neo\",\"Noto Sans KR\",sans-serif}" +
     "#rlDemoBanner[hidden]{display:none}" +
     "#rlDemoBanner .rl-demo-txt{flex:1 1 auto;min-width:0}" +
     "#rlDemoBanner .rl-demo-go{color:inherit;font-weight:800;text-decoration:underline;white-space:nowrap}" +
-    "#rlDemoBanner .rl-demo-end{flex:0 0 auto;border:0;background:var(--card,#fff);color:var(--accent-ink,#163A2B);" +
+    "#rlDemoBanner .rl-demo-end{flex:0 0 auto;border:0;background:var(--card,#fff);color:var(--accent-ink,#123C2D);" +
     "font:inherit;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}" +
     "#rlDemoBanner .rl-demo-end:active{transform:scale(.97)}";
 

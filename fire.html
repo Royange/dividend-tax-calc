@@ -37,8 +37,8 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#1C4836" />
-<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#123C2D" />
+<meta name="theme-color" content="#123C2D" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -48,15 +48,15 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F4F6F5;
+    --bg: #F6F7F9;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
-    --line: #E1E7E4;
-    --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0; --cons: #cf9a2e;
+    --line: #ECEEF1;
+    --accent: #123C2D;
+    --accent-soft: #E7F2EC; --accent-ink: #123C2D; --accent-hover: #123C2D; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #F5F6F8; --cons: #cf9a2e;
     --good: #43714f;
-    --good-soft: #eaf3ec;
+    --good-soft: #E6F3EC;
     --warn: #9c5a0c;
     --warn-soft: #fef3c7;
     --bad: #b83c32;
@@ -189,8 +189,8 @@
   .hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); word-break: keep-all; }
   .hint strong { color: var(--ink); }
   /* v44-55: 파이어 계산 원리 3줄 */
-  .fire-principle { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg, #F4F6F5); }
-  .fire-principle .fp-title { font-size: 12px; font-weight: 600; color: var(--accent-ink, #163A2B); letter-spacing: -0.01em; margin-bottom: 5px; }
+  .fire-principle { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg, #F6F7F9); }
+  .fire-principle .fp-title { font-size: 12px; font-weight: 600; color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; margin-bottom: 5px; }
   .fire-principle .fp-list { margin: 0; padding-left: 16px; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
   .fire-principle .fp-list b { color: var(--ink); font-weight: 700; }
 
@@ -628,7 +628,7 @@
   .scn-empty-pf {
     display: flex; align-items: center; justify-content: center; gap: 7px;
     width: fit-content; max-width: 100%; margin: 0 auto 14px; padding: 8px 13px;
-    border: 1px solid var(--line); border-radius: 14px; background: var(--soft, #EEF2F0);
+    border: 1px solid var(--line); border-radius: 14px; background: var(--soft, #F5F6F8);
     color: var(--muted); text-align: center;
     font-size: 12.5px; font-weight: 600; line-height: 1.45; letter-spacing: -0.02em;
   }
@@ -640,7 +640,7 @@
   }
   .scn-empty-pf .sepf-tx { min-width: 0; word-break: keep-all; white-space: pre-line; text-align: center; }
   .scn-empty-pf.is-linked {
-    border-color: #9ccdab; background: var(--good-soft, #eaf3ec); color: var(--good, #43714f);
+    border-color: #9ccdab; background: var(--good-soft, #E6F3EC); color: var(--good, #43714f);
     box-shadow: 0 0 0 3px rgba(67,113,79,.09);
   }
   .scn-empty-pf.is-linked .sepf-ic { background: var(--good, #43714f); color: var(--card, #FFFFFF); font-size: 12px; }
@@ -681,22 +681,22 @@
   /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
     display: flex; flex-direction: column; gap: 7px;
-    margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent, #1C4836);
-    background: var(--accent-soft, #EBF2EE); font-size: 12px; font-weight: 700; color: var(--accent-ink, #163A2B);
+    margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; border: 1px dashed var(--accent, #123C2D);
+    background: var(--accent-soft, #E7F2EC); font-size: 12px; font-weight: 700; color: var(--accent-ink, #123C2D);
   }
   .scn-demo-bar[hidden] { display: none; }
   .scn-demo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .scn-demo-msg { flex: 1 1 auto; min-width: 0; line-height: 1.45; word-break: keep-all; }
-  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #1C4836); border-radius: 999px; background: var(--card, #FFFFFF); color: var(--accent-ink, #163A2B); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .scn-demo-bar .link-btn { flex: none; padding: 6px 10px; border: 1px solid var(--accent, #123C2D); border-radius: 999px; background: var(--card, #FFFFFF); color: var(--accent-ink, #123C2D); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
   .scn-demo-cond {
     margin: 0; padding: 6px 9px; border-radius: 9px; background: var(--card, #FFFFFF);
     font-size: 12px; font-weight: 700; line-height: 1.5; color: #5C6963; letter-spacing: -0.01em;
     word-break: keep-all; overflow-wrap: anywhere;
   }
-  .scn-demo-cond b { margin-right: 5px; color: var(--accent-ink, #163A2B); font-weight: 600; }
+  .scn-demo-cond b { margin-right: 5px; color: var(--accent-ink, #123C2D); font-weight: 600; }
   .scn-demo-edit {
     display: block; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px;
-    background: var(--accent-ink, #163A2B); color: var(--on-accent, #FFFFFF);
+    background: var(--accent-ink, #123C2D); color: var(--on-accent, #FFFFFF);
     font: inherit; font-size: 13px; font-weight: 600; letter-spacing: -0.02em; cursor: pointer;
   }
   .scn-demo-edit:active { transform: scale(0.98); }
@@ -717,17 +717,17 @@
   }
   .scn-cond-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
   .scn-cond-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
-  .scn-cond-label { font-size: 11px; font-weight: 600; color: var(--accent-ink, #163A2B); letter-spacing: -0.01em; }
+  .scn-cond-label { font-size: 11px; font-weight: 600; color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; }
   .scn-cond-badge {
     display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px;
     background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.5;
   }
-  .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #163A2B); }
+  .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #123C2D); }
   /* v44-45: 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
   .scn-cond-chip {
     display: block; max-width: 100%; font-size: 11px; font-weight: 600; line-height: 1.45;
-    color: var(--accent-ink, #163A2B); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
+    color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-cond-chip[hidden] { display: none; }
   .scn-cond-chip.is-manual { color: var(--gold-ink, #8A6218); font-weight: 700; }
@@ -738,14 +738,14 @@
   }
   .scn-cond-restore {
     margin: 1px 0 0; padding: 2px 0; min-height: 26px; border: 0; background: none;
-    font: inherit; font-size: 11.5px; font-weight: 600; color: var(--accent-ink, #163A2B);
+    font: inherit; font-size: 11.5px; font-weight: 600; color: var(--accent-ink, #123C2D);
     text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left;
   }
   .scn-cond-restore[hidden] { display: none; }
   .scn-cond-restore:active { opacity: 0.7; }
   .scn-cond-edit {
-    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #1C4836); border-radius: 999px;
-    background: var(--accent-soft, #EBF2EE); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 600;
+    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #123C2D); border-radius: 999px;
+    background: var(--accent-soft, #E7F2EC); color: var(--accent-ink, #123C2D); font: inherit; font-size: 12.5px; font-weight: 600;
     white-space: nowrap; cursor: pointer;
   }
   .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
@@ -753,13 +753,13 @@
   /* v43-3: 시트 상단 내 포트폴리오 연동 버튼 */
   .scn-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -10px 0 16px; }
   .scn-link-btn {
-    min-height: 36px; padding: 0 12px; border: 1px dashed var(--accent, #1C4836); border-radius: 999px;
-    background: var(--card); color: var(--accent-ink, #163A2B); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    min-height: 36px; padding: 0 12px; border: 1px dashed var(--accent, #123C2D); border-radius: 999px;
+    background: var(--card); color: var(--accent-ink, #123C2D); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
   }
   .scn-link-btn:active { transform: scale(0.97); background: var(--accent-soft); }
   .scn-link-msg { font-size: 11.5px; font-weight: 700; line-height: 1.4; color: var(--muted); word-break: keep-all; }
   .scn-link-msg:empty { display: none; }
-  .scn-link-msg.is-ok { color: var(--accent-ink, #163A2B); }
+  .scn-link-msg.is-ok { color: var(--accent-ink, #123C2D); }
 
   /* 바텀시트 (입력) */
   .scn-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,17,14,0.52); }
@@ -886,13 +886,13 @@
   .f59-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; box-sizing: border-box; background: var(--card, #fff); color: var(--ink, #121916); border-radius: 28px 28px 0 0; padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -14px 44px rgba(12,20,17,.24); }
   @media (min-width: 768px) { .f59-sheet { left: 50%; right: auto; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); } }
   .f59-sheet[hidden] { display: none; }
-  .f59-handle { width: 40px; height: 4px; border-radius: 99px; background: #D9E2DD; margin: 0 auto 14px; }
+  .f59-handle { width: 40px; height: 4px; border-radius: 99px; background: #DFE2E7; margin: 0 auto 14px; }
   .f59-shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .f59-shead h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.035em; }
-  .f59-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft, #EEF2F0); color: var(--muted, #5C6963); display: grid; place-items: center; font-size: 14px; cursor: pointer; }
+  .f59-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft, #F5F6F8); color: var(--muted, #5C6963); display: grid; place-items: center; font-size: 14px; cursor: pointer; }
   .f59-info-sheet { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
   .f59-info-list { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-  .f59-info-list li { padding: 11px 13px; border-radius: 14px; background: var(--bg, #F4F6F5); font-size: 12.5px; font-weight: 500; color: var(--muted, #5C6963); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
+  .f59-info-list li { padding: 11px 13px; border-radius: 14px; background: var(--bg, #F6F7F9); font-size: 12.5px; font-weight: 500; color: var(--muted, #5C6963); line-height: 1.55; letter-spacing: -0.02em; word-break: keep-all; }
   .f59-info-list li b { color: var(--ink, #121916); font-weight: 700; }
   .f59-info-list li strong { color: var(--ink, #121916); }
   .f59-info-list li[hidden] { display: none; }
@@ -908,8 +908,8 @@
   .f59-ih-card .f59-ih-body .hi-row { display: block; }
   .f59-ih-card .f59-ih-body .hi-row + .hi-row { margin-top: 3px; }
   .f59-ih-card .f59-ih-body .hi-dim { font-size: 11.5px; color: var(--muted, #5C6963); }
-  .f59-ih-card .f59-ih-body .hi-eq { margin-top: 5px; padding-top: 6px; border-top: 1px dashed var(--line, #E1E7E4); color: var(--ink, #121916); font-weight: 600; }
-  .f59-ih-card .f59-ih-body .hi-eq strong { color: var(--accent-ink, #163A2B); font-weight: 700; }
+  .f59-ih-card .f59-ih-body .hi-eq { margin-top: 5px; padding-top: 6px; border-top: 1px dashed var(--line, #ECEEF1); color: var(--ink, #121916); font-weight: 600; }
+  .f59-ih-card .f59-ih-body .hi-eq strong { color: var(--accent-ink, #123C2D); font-weight: 700; }
 
   /* v44-59: 적용 조건 바 — 1줄 요약 + [⚙ 조건 수정] (backtest 조건 바와 같은 결) */
   .scn-cond-bar { padding: 6px 6px 6px 11px; border-radius: 14px; }
@@ -968,8 +968,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
-  <script src="./rl-icons.js?v=44-73"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
+  <script src="./rl-icons.js?v=44-74"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1706,8 +1706,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-73"></script>
-<script src="./demo-session.js?v=44-73"></script>
+<script src="./rl-portfolio.js?v=44-74"></script>
+<script src="./demo-session.js?v=44-74"></script>
 <script>
 (function () {
   "use strict";
@@ -3317,7 +3317,7 @@
    * Canvas 차트 (외부 라이브러리 없음)
    * ================================================================ */
   var chartModel = null;
-  var COLOR_CONS = "#cf9a2e", COLOR_BASE = "#1C4836", COLOR_OPT = "#43714f";
+  var COLOR_CONS = "#cf9a2e", COLOR_BASE = "#123C2D", COLOR_OPT = "#43714f";
   var chartHideTimer = null;
 
   function niceMax(v) {
@@ -3344,8 +3344,8 @@
     var isDark = (typeof window.rlIsDark === "function") ? !!window.rlIsDark() : !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); /* v44-26: 3단 테마(수동 data-theme 포함) 차트 색 */
     var ink = (css.getPropertyValue("--ink") || "#121916").trim();
     var muted = (css.getPropertyValue("--muted") || "#5C6963").trim();
-    var line = (css.getPropertyValue("--line") || "#E1E7E4").trim();
-    var accent = isDark ? "#4EA885" : "#1C4836";
+    var line = (css.getPropertyValue("--line") || "#ECEEF1").trim();
+    var accent = isDark ? "#4EA885" : "#123C2D";
     var good = isDark ? "#4EB39E" : "#43714f";
     var warn = isDark ? "#E8B45E" : "#9c5a0c";
     var cCons = (css.getPropertyValue("--cons") || "#cf9a2e").trim() || "#cf9a2e";
@@ -4235,12 +4235,12 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-73" defer></script>
-<script src="./nav-drawer.js?v=44-73" defer></script>
+<script src="./pwa-banner.js?v=44-74" defer></script>
+<script src="./nav-drawer.js?v=44-74" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
     });
   }
 </script>

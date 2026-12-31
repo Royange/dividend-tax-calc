@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-73** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-74** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,8 +40,8 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-73'`** + `PRECACHE_URLS` |
-| `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-74'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F6F7F9`/카드 `#FFFFFF`/선 `#ECEEF1`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
 | `rl-portfolio.js` | 멀티 포트폴리오 (`rl_portfolios_v1` → 선택/합산을 `rl_portfolio_v1`에 미러) |
@@ -76,6 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-74** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-74 요약: 라이트 모드 **토스·도미노 순백 리디자인**(배경 `#F6F7F9` · 카드 `#FFFFFF` · 선 `#ECEEF1` · 보조 `#F5F6F8` · 포인트 딥그린 `#123C2D` · 상단 헤더·탭 바 순백 불투명 · 다크 무변경) · `index.html` **초슬림 1줄 인라인 입력 바** `#taxSlimBar` (`[직장 ▾] | [2500]만 | [공제 600만 ▾] | [상세]` — 시트 없이 직장↔지역·연봉·공제 150/600/1000 즉시 재계산, `[상세]`는 `#taxCondSheet`, 직접 입력은 `상세` 점 표시) · 직접 입력 모드 `추가 종합소득세` 보조 문구 `월 약 9,167원` 말줄임 수정 · 서비스워커 구버전 고착 방지(network-first `cache:'no-store'`·`skipWaiting`·`clients.claim`·옛 캐시 삭제·`updateViaCache:'none'`·controllerchange 1회 새로고침) · `portfolio.html` 관리·환율·백업·복원 톱니 `.rl-ic` 통일 · `sw.js` `ronyanglab-shell-v44-74` · `compute()`/`assetlinks` 불변
 - **v44-73** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-73 요약: 전 화면 이모지→16px 선형 SVG(`rl-icons.js`·`.rl-ic`) · 숫자 tabular-nums/자간 · 터치 피드백 · 하단 탭바 바닥 밀착 불투명 풀폭(분석 아이콘 교체) · `ranking.html` 30개씩 더보기 · 홈 빈 상태 인기 ETF TOP5 미리보기 · `sw.js` `ronyanglab-shell-v44-73` · `compute()`/`assetlinks` 불변
 - 해결됨(v44-72): **세금 슬림 조건 바·결과 단일 통합·3칸 분리** — ① `index.html` 상단 `#v39CalcSummary`(큰 기준 연봉 입력·직장/지역 버튼·공제 칩·안내·[직접 입력]) 제거 → 귀속연도 줄 아래 **슬림 1줄 조건 바** `#taxSlimBar`(`자동 연동` 태그 · `직장 · 연봉 5,000만 · 공제 150만` / 지역 `지역 · …` / 직접 입력 `배당 … · 연봉 … · 공제 …` · `[수정]` → `#taxCondSheet`). 숫자는 말줄임 없이 한 줄에 다 보이고, 길면 글자 크기만 0.5px씩 줄여 맞춤. ② 결과를 2탭 아래 `#taxSummaryCard` 안 `#taxUnified`로 단일 통합(월 실수령 → 세전/실효 배경 바 → **원천징수·추가 종소세·건보 3칸 개별 카드** → 4색 게이지 → 문턱 → 부부 50:50 → 저장). 자동 연동 시 제목줄·`#resultHero`·`.kpi-grid` 숨김, 포트폴리오 없음·`?from=` 모드는 기존 유지. ③ 조건 시트에 **배당 입력 [포트폴리오 자동 | 직접 입력]** 세그먼트 추가 — 모든 조건 수정이 시트 1곳에서 끝남 · `compute()` 본문 불변(sha256 유지).

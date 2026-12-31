@@ -21,8 +21,8 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#1C4836" />
-<meta name="theme-color" content="#1C4836" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#123C2D" />
+<meta name="theme-color" content="#123C2D" media="(prefers-color-scheme: dark)" />
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png?v=44-39" />
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png?v=44-39" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -48,15 +48,15 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #F4F6F5;
+    --bg: #F6F7F9;
     --card: #FFFFFF;
     --ink: #121916;
     --muted: #5C6963;
-    --line: #E1E7E4;
-    --accent: #1C4836;
-    --accent-soft: #EBF2EE; --accent-ink: #163A2B; --accent-hover: #163A2B; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #EEF2F0;
+    --line: #ECEEF1;
+    --accent: #123C2D;
+    --accent-soft: #E7F2EC; --accent-ink: #123C2D; --accent-hover: #123C2D; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #F5F6F8;
     --good: #43714f;
-    --good-soft: #eaf3ec;
+    --good-soft: #E6F3EC;
     --warn: #9c5a0c;
     --warn-soft: #fef3c7;
     --bad: #b83c32;
@@ -393,7 +393,7 @@
   .mc-conf-pill {
     display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; border-radius: 999px;
     font-size: 9.5px; font-weight: 700; line-height: 16px; letter-spacing: -0.01em;
-    color: var(--on-accent, #FFFFFF); background: var(--accent-ink, #163A2B); border: 1px solid var(--accent-ink, #163A2B);
+    color: var(--on-accent, #FFFFFF); background: var(--accent-ink, #123C2D); border: 1px solid var(--accent-ink, #123C2D);
     white-space: nowrap;
   }
   .md-conf-pill { font-size: 10px; line-height: 17px; padding: 0 7px; }
@@ -464,7 +464,7 @@
     display: flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 44px; margin-top: 10px; padding: 10px 12px;
     border: 1px solid #2f6b47; border-radius: 12px;
-    background: #eaf3ec; color: #2f6b47;
+    background: #E6F3EC; color: #2f6b47;
     font-size: 13.5px; font-weight: 600; text-decoration: none; text-align: center;
     word-break: keep-all;
   }
@@ -556,8 +556,8 @@
   /* ================= v39: 월별 배당 — 첫 화면 결과 직행 ================= */
   .cal39 {
     --c-card: #ffffff; --c-ink: #121916; --c-muted: #5C6963; --c-faint: #5C6963; /* v44-26: 라이트 대비 4.5:1+ */
-    --c-line: #E1E7E4; --c-accent: #1C4836; --c-accent-ink: #163A2B; --c-accent-soft: #EBF2EE;
-    --c-soft: #EEF2F0; --c-good: #3c7a55;
+    --c-line: #ECEEF1; --c-accent: #123C2D; --c-accent-ink: #123C2D; --c-accent-soft: #E7F2EC;
+    --c-soft: #F5F6F8; --c-good: #3c7a55;
   }
   .cal39 .head { margin-bottom: 6px; }
   .cal39 .pf-bar { margin-top: 4px; border: 0; background: var(--c-accent-soft); color: var(--c-accent-ink); }
@@ -634,7 +634,7 @@
   @keyframes cal39-sheet-up { from { transform: translateY(24px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
   @media (min-width: 768px) { .cal39-sheet { left: 50%; right: auto; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); animation: none; } }
   .cal39-sheet[hidden] { display: none; }
-  .cal39-handle { width: 40px; height: 4px; border-radius: 99px; background: #D9E2DD; margin: 0 auto 14px; }
+  .cal39-handle { width: 40px; height: 4px; border-radius: 99px; background: #DFE2E7; margin: 0 auto 14px; }
   .cal39-shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .cal39-shead h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.035em; }
   .cal39-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--c-soft); color: var(--c-muted); display: grid; place-items: center; font-size: 14px; cursor: pointer; }
@@ -660,16 +660,16 @@
   .cal-filter-badge {
     display: inline-flex; align-items: center; min-width: 0; padding: 4px 10px; border-radius: 999px;
     font-size: 12px; font-weight: 600; line-height: 1.45; letter-spacing: -0.01em;
-    background: var(--c-accent, #1C4836); color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    background: var(--c-accent, #123C2D); color: #FFFFFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .cal-filter-reset {
     flex: 0 0 auto; min-height: 34px; padding: 5px 12px;
-    border: 1px solid var(--c-accent-ink, #163A2B); border-radius: 999px; background: var(--c-card, #fff);
-    color: var(--c-accent-ink, #163A2B); font: inherit; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--c-accent-ink, #123C2D); border-radius: 999px; background: var(--c-card, #fff);
+    color: var(--c-accent-ink, #123C2D); font: inherit; font-size: 12px; font-weight: 600;
     cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
   }
-  .cal-filter-reset:active { transform: scale(0.97); background: var(--c-accent-soft, #EBF2EE); }
-  .cal-filter-reset:focus-visible { outline: 2px solid var(--c-accent, #1C4836); outline-offset: 2px; }
+  .cal-filter-reset:active { transform: scale(0.97); background: var(--c-accent-soft, #E7F2EC); }
+  .cal-filter-reset:focus-visible { outline: 2px solid var(--c-accent, #123C2D); outline-offset: 2px; }
 
   /* v42-1: 해시·월 딥링크로 들어왔을 때 상단 고정 헤더(브랜드 56 + 서브탭 46)에 가리지 않게 */
   #monthChartCard { scroll-margin-top: 116px; }
@@ -739,8 +739,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
-  <script src="./rl-icons.js?v=44-73"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-74" />
+  <script src="./rl-icons.js?v=44-74"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -948,9 +948,9 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-73"></script>
-<script src="./demo-session.js?v=44-73"></script>
-<script src="./rl-ledger.js?v=44-73"></script>
+<script src="./rl-portfolio.js?v=44-74"></script>
+<script src="./demo-session.js?v=44-74"></script>
+<script src="./rl-ledger.js?v=44-74"></script>
 <script>
 (function () {
   "use strict";
@@ -2712,7 +2712,7 @@
   }
 
   /* v44-64: 도미노 스타일 막대 차트 — 격자선·최대값·툴팁 없음, 막대 위 금액 라벨 상시 표시,
-   * 선택한 달 = 딥그린(#163A2B / 다크 #34D399), 나머지 달 = 연한 세이지(#CBE0D6 / 다크 #2C4037) */
+   * 선택한 달 = 딥그린(#123C2D / 다크 #34D399), 나머지 달 = 연한 세이지(#C6DCD3 / 다크 #2C4037) */
   function drawChart() {
     if (!ctx || !chartGeom) return;
     var g = chartGeom;
@@ -2721,8 +2721,8 @@
 
     var dark = false;
     try { dark = !!(window.rlIsDark && window.rlIsDark()); } catch (e) { dark = false; }
-    var selColor = dark ? "#34D399" : "#163A2B";
-    var restColor = dark ? "#2C4037" : "#CBE0D6";
+    var selColor = dark ? "#34D399" : "#123C2D";
+    var restColor = dark ? "#2C4037" : "#C6DCD3";
     var ink = cssVar("--ink") || "#121916";
     var muted = cssVar("--muted") || "#5C6963";
     var fontFamily = "Pretendard Variable, Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', sans-serif";
@@ -4363,13 +4363,13 @@
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-73" defer></script>
-<script src="./rl-info.js?v=44-73" defer></script>
-<script src="./nav-drawer.js?v=44-73" defer></script>
+<script src="./pwa-banner.js?v=44-74" defer></script>
+<script src="./rl-info.js?v=44-74" defer></script>
+<script src="./nav-drawer.js?v=44-74" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
     });
   }
 </script>
