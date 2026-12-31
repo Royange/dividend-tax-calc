@@ -130,8 +130,8 @@ b, strong { font-weight: 700; }
   :root:not([data-theme="light"]) .scn-empty-pf.is-linked .sepf-ic { background: #4EB39E; color: #10201C; }
   :root:not([data-theme="light"]) .scn-demo-bar { background: #152E24; border-color: #4EA885; }
   :root:not([data-theme="light"]) .scn-demo-bar .link-btn { background: #1E1B18; color: #5EBD97; }
-  :root:not([data-theme="light"]) .scn-cond-edit { background: #152E24; color: #5EBD97; }
-  :root:not([data-theme="light"]) .scn-cond-edit:active { background: #4EA885; color: #10201C; }
+  :root:not([data-theme="light"]) .scn-cond-edit { background: transparent; color: #5EBD97; }
+  :root:not([data-theme="light"]) .scn-cond-edit:active { background: transparent; color: #5EBD97; opacity: 0.6; }
   :root:not([data-theme="light"]) .scn-cond-add { background: #1E1B18; color: #5EBD97; }
   :root:not([data-theme="light"]) .scn-cond-bar.is-linked .scn-cond-badge { background: #152E24; color: #5EBD97; }
   :root:not([data-theme="light"]) .scn-add-btn { background: #4EA885; color: #10201C; }
@@ -259,8 +259,8 @@ b, strong { font-weight: 700; }
   :root[data-theme="dark"] .scn-empty-pf.is-linked .sepf-ic { background: #4EB39E; color: #10201C; }
   :root[data-theme="dark"] .scn-demo-bar { background: #152E24; border-color: #4EA885; }
   :root[data-theme="dark"] .scn-demo-bar .link-btn { background: #1E1B18; color: #5EBD97; }
-  :root[data-theme="dark"] .scn-cond-edit { background: #152E24; color: #5EBD97; }
-  :root[data-theme="dark"] .scn-cond-edit:active { background: #4EA885; color: #10201C; }
+  :root[data-theme="dark"] .scn-cond-edit { background: transparent; color: #5EBD97; }
+  :root[data-theme="dark"] .scn-cond-edit:active { background: transparent; color: #5EBD97; opacity: 0.6; }
   :root[data-theme="dark"] .scn-cond-add { background: #1E1B18; color: #5EBD97; }
   :root[data-theme="dark"] .scn-cond-bar.is-linked .scn-cond-badge { background: #152E24; color: #5EBD97; }
   :root[data-theme="dark"] .scn-add-btn { background: #4EA885; color: #10201C; }
