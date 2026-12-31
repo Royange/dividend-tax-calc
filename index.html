@@ -3031,11 +3031,13 @@
       ? ("배당 " + div + " · 연봉 " + sal + " · 공제 " + ded)
       : (kind + " · 연봉 " + sal + " · 공제 " + ded);
     tx.style.fontSize = "";
+    tx.style.letterSpacing = "";
     var fs = 12.5;
-    while (tx.scrollWidth > tx.clientWidth + 1 && fs > 10) {
+    while (tx.scrollWidth > tx.clientWidth && fs > 9.5) {
       fs -= 0.5;
       tx.style.fontSize = fs + "px";
     }
+    if (tx.scrollWidth > tx.clientWidth) tx.style.letterSpacing = "-.03em";
   }
   window.__taxSlimSync = syncSlimBar;
   function syncDirectBtn() {
@@ -4034,6 +4036,9 @@
   syncTopBar();
   setTimeout(syncTopBar, 300);
   setTimeout(syncTopBar, 1200);
+  /* v44-72: 웹폰트 로딩 후 글자 폭이 달라질 수 있으니 슬림 바를 다시 맞춘다 */
+  setTimeout(function () { if (typeof window.__taxSlimSync === "function") { try { window.__taxSlimSync(); } catch (_) {} } }, 0);
+  try { if (document.fonts && document.fonts.ready && document.fonts.ready.then) document.fonts.ready.then(function () { if (typeof window.__taxSlimSync === "function") { try { window.__taxSlimSync(); } catch (_) {} } }); } catch (_) {}
 
   window.__taxUI = {
     setTab: setTab,
