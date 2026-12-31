@@ -1421,7 +1421,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1445,8 +1446,8 @@
 
   <!-- 세그먼트 탭: 📊 보유 종목 / 📝 배당 기록 (v41 용어 개편) -->
   <div class="seg-tabs" role="tablist" aria-label="내 포트폴리오 영역">
-    <button type="button" role="tab" id="tabHoldings" class="seg-tab" aria-selected="true" aria-controls="panelHoldings" data-tab="holdings"><span aria-hidden="true">📊</span> 보유 종목</button>
-    <button type="button" role="tab" id="tabLedger" class="seg-tab" aria-selected="false" aria-controls="panelLedger" data-tab="ledger"><span aria-hidden="true">📝</span> 배당 실수령 기록 <span class="tab-badge" id="tabLedgerBadge">입력</span></button>
+    <button type="button" role="tab" id="tabHoldings" class="seg-tab" aria-selected="true" aria-controls="panelHoldings" data-tab="holdings"><span aria-hidden="true" style="display:inline-flex"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></span>보유 종목</button>
+    <button type="button" role="tab" id="tabLedger" class="seg-tab" aria-selected="false" aria-controls="panelLedger" data-tab="ledger"><span aria-hidden="true" style="display:inline-flex"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17H5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></span>배당 실수령 기록 <span class="tab-badge" id="tabLedgerBadge">입력</span></button>
   </div>
 
   <!-- ============ 패널 1: 보유 종목 (v39 초심플 자산 화면) ============ -->
@@ -1661,7 +1662,7 @@
 
     <!-- 보조 기능: 환율 · 백업 · 복원 (접이식) -->
     <details class="aux" id="auxHoldings">
-    <summary>⚙ 환율 · 백업 · 복원</summary>
+    <summary><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>환율 · 백업 · 복원</summary>
     <div class="aux-body">
     <div class="field">
     <div class="field-top">
@@ -1702,7 +1703,7 @@
     <div class="backup-msg" id="restoreMsg" role="status"></div>
     </div>
 
-    <p class="device-note" id="privacyNote">🔒 이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
+    <p class="device-note" id="privacyNote"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
     </div>
     </details>
 
@@ -1730,7 +1731,7 @@
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
       <h2 id="pfInfoSheetTitle">현재가 기준 안내</h2>
-      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <ul class="pf39-info-list">
       <li><b>실시간 아님</b> · 최근 1년 주봉 데이터의 마지막 종가 기준이에요.</li>
@@ -1743,7 +1744,7 @@
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
       <h2 id="addSheetTitle">자산 추가</h2>
-      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <div class="pf39-opts">
       <button type="button" class="pf39-opt" id="optSearch">
@@ -1762,14 +1763,14 @@
         <span class="pf39-go" aria-hidden="true">›</span>
       </button>
     </div>
-    <p class="pf39-sheet-note">🔒 입력값은 이 기기에만 안전하게 저장됩니다</p>
+    <p class="pf39-sheet-note"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>입력값은 이 기기에만 안전하게 저장됩니다</p>
   </section>
 
   <section class="pf39-sheet" id="searchSheet" role="dialog" aria-modal="true" aria-labelledby="searchSheetTitle" hidden>
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
       <h2 id="searchSheetTitle">직접 검색해서 추가</h2>
-      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <div class="pf39-search">
       <label class="pf39-lbl" for="addSearchInput">종목명 · 티커</label>
@@ -1818,10 +1819,10 @@
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
       <h2 id="csvSheetTitle">CSV · 엑셀 불러오기</h2>
-      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <p class="pf39-hint">증권사 앱·홈페이지에서 내려받은 <b>CSV · TSV · TXT</b> 파일을 고르면 종목 · 수량 · 평단가(선택) · 계좌(선택)를 자동으로 읽어요. <b>파일은 서버로 전송되지 않고 이 브라우저에서만 처리</b>돼요. (100% 무료)</p>
-    <label class="pf39-filebtn" for="csvFileInput">📄 파일 선택 (CSV · TSV · TXT)</label>
+    <label class="pf39-filebtn" for="csvFileInput"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5"/></svg>파일 선택 (CSV · TSV · TXT)</label>
     <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden />
     <p class="pf39-hint">예: <b>종목(또는 티커) · 수량 · 평단가(선택) · 계좌(선택)</b> 열이 있으면 자동으로 맞춰요. 엑셀은 [다른 이름으로 저장 → CSV] 로 저장해 주세요.</p>
     <div class="pf39-preview" id="csvPreview" hidden></div>
@@ -1834,14 +1835,14 @@
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
       <h2 id="captureSheetTitle">잔고 캡처 올리기<span class="pf39-beta">베타 · 무료</span></h2>
-      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <p class="pf39-hint pf39-ocr-privacy">사진은 내 폰 안에서만 읽혀요(외부 전송 X) · 첫 인식 시 언어팩 약 19MB를 한 번만 내려받아요.</p>
     <div class="pf39-ocr-ccy" id="ocrCurrencyChips" role="group" aria-label="캡처 화면 통화 선택">
       <button type="button" data-ccy="KRW" aria-pressed="true">원화 캡처</button>
       <button type="button" data-ccy="USD" aria-pressed="false">달러 캡처</button>
     </div>
-    <label class="pf39-filebtn" for="captureFileInput">🖼 잔고 캡처 사진 고르기</label>
+    <label class="pf39-filebtn" for="captureFileInput"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L6 20"/></svg>잔고 캡처 사진 고르기</label>
     <input type="file" id="captureFileInput" accept="image/*" hidden />
     <div class="pf39-ocr-status" id="ocrStatus" role="status" hidden></div>
     <div class="pf39-preview pf39-ocr-preview" id="capturePreview" hidden></div>
@@ -1860,14 +1861,14 @@
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
       <h2 id="manageSheetTitle">관리</h2>
-      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기">✕</button>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <p class="pf39-hint" id="manageHint">티커를 바꾸거나 수량 −/＋, 계좌 · 계좌 별칭(증권사) · 평단가를 고치면 바로 저장되고 다른 탭에도 자동 연동돼요. 해외 종목 평단가는 <b>달러 평단가 + 매수 환율(선택)</b> 또는 <b>원화 평단가</b> 중 편한 방식으로 넣어요. 최대 50종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
     <div id="holdingList" aria-label="보유 종목 목록"></div>
     <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가</button>
     <div class="pf39-manage-tools">
       <button id="resetBtn" class="link-btn" type="button">초기화 (종목 모두 비우기)</button>
-      <button type="button" class="link-btn" id="syncAllBtn">🔄 전체 탭 한 번에 연동하기</button>
+      <button type="button" class="link-btn" id="syncAllBtn"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.5-2L20 12"/><path d="M17.9 15a7 7 0 0 1-11.5 2L4 12"/></svg>전체 탭 한 번에 연동하기</button>
     </div>
     <div class="sync-all-status" id="syncAllStatus" role="status" hidden>
       <span class="sync-msg" id="syncAllMsg"></span>
@@ -1877,7 +1878,7 @@
       <button type="button" class="pf39-primary" id="manageSingleDone">닫기(저장 완료)</button>
       <button type="button" class="pf39-single-all" id="manageSeeAll">전체 종목 관리 보기 →</button>
     </div>
-    <p class="pf39-sheet-note">🔒 입력값은 이 기기에만 저장 · 서버 전송 없음</p>
+    <p class="pf39-sheet-note"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>입력값은 이 기기에만 저장 · 서버 전송 없음</p>
   </section>
 
   <div class="pf39-toast" id="pfToast" role="status" hidden></div>
@@ -1902,7 +1903,7 @@
     <!-- ② 배당 기록 현황 · 월별 그래프 · 기록 목록 (기록 1건 이상일 때 맨 위) -->
     <section class="card ledger-stats" id="ledgerStatsCard" aria-label="배당 기록" hidden>
       <h2 class="card-title">
-        <span>📊 배당 기록 현황</span>
+        <span style="display:inline-flex;align-items:center;gap:5px"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>배당 기록 현황</span>
         <span class="cs-sub">올해 누적 · 월별 흐름</span>
       </h2>
 
@@ -1958,7 +1959,7 @@
         <input type="file" id="lgImportFile" accept="application/json,.json" hidden aria-label="배당 기록 JSON 파일 선택" />
       </div>
       <div class="backup-msg" id="lgBackupMsg" role="status"></div>
-      <p class="device-note">🔒 기록은 이 기기 브라우저(localStorage · rl_dividend_log_v1)에만 저장돼요. USD 기록은 적용 환율로 원화 환산해 집계합니다.</p>
+      <p class="device-note"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>기록은 이 기기 브라우저(localStorage · rl_dividend_log_v1)에만 저장돼요. USD 기록은 적용 환율로 원화 환산해 집계합니다.</p>
     </section>
 
 
@@ -2026,7 +2027,7 @@
 
     <!-- ③ 연간 실수령 한도 트래커 (일반계좌 배당만 반영 · 기록 없으면 포트폴리오 예상치 기준) — v44-51: 1줄 접힘 -->
     <details class="card lt-fold" id="ltFold">
-      <summary id="ltFoldSum"><span aria-hidden="true">⚙</span> 올해 기타 금융소득 추가 · 한도 보기<span class="lt-fold-caret" aria-hidden="true">▾</span></summary>
+      <summary id="ltFoldSum"><span aria-hidden="true" style="display:inline-flex"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>올해 기타 금융소득 추가 · 한도 보기<span class="lt-fold-caret" aria-hidden="true">▾</span></summary>
       <div class="lt-fold-body" aria-label="연간 실수령 한도 트래커">
       <h2 class="card-title">
         <span>연간 실수령 한도 트래커</span>
@@ -2073,7 +2074,7 @@
 <section class="pfp-sheet" id="pfpSheet" role="dialog" aria-modal="true" aria-labelledby="pfpSheetTitle" hidden>
   <div class="pfp-sheet-head">
     <h2 id="pfpSheetTitle">포트폴리오 추가</h2>
-    <button type="button" class="pfp-x" id="pfpSheetClose" aria-label="닫기">✕</button>
+    <button type="button" class="pfp-x" id="pfpSheetClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <div class="pfp-sheet-body">
     <label for="pfpNameInput">포트폴리오 이름</label>
@@ -2087,9 +2088,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-72"></script>
-<script src="./demo-session.js?v=44-72"></script>
-<script src="./rl-ledger.js?v=44-72"></script>
+<script src="./rl-portfolio.js?v=44-73"></script>
+<script src="./demo-session.js?v=44-73"></script>
+<script src="./rl-ledger.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -3661,7 +3662,7 @@
           el.statusEl.textContent = "최근 1년간 지급된 배당이 없어 연 배당은 0원으로 계산했어요.";
         } else {
           var span = document.createElement("span");
-          span.textContent = (isFetchError ? "⚠ " : "") + r.message;
+          span.innerHTML = (isFetchError ? RLIcon("warn", "rl-ic rl-ic-inline") : "") + r.message;
           el.statusEl.appendChild(span);
           if (isFetchError) {
             var btn = document.createElement("button");
@@ -3711,9 +3712,9 @@
     if (!els.syncAllStatus) return;
     var at = readSyncAt();
     if (!at) { els.syncAllStatus.hidden = true; return; }
-    els.syncAllMsg.textContent = justSynced
-      ? "✅ 7개 탭 전체에 내 포트폴리오가 연동됐어요! 이제 상단 탭에서 바로 이동하셔도 돼요."
-      : "✅ 7개 탭 전체 자동 연동이 설정돼 있어요.";
+    els.syncAllMsg.innerHTML = justSynced
+      ? RLIcon("check-circle", "rl-ic rl-ic-inline") + "7개 탭 전체에 내 포트폴리오가 연동됐어요. 상단 탭에서 바로 이동하셔도 돼요."
+      : RLIcon("check-circle", "rl-ic rl-ic-inline") + "7개 탭 전체 자동 연동이 설정돼 있어요.";
     renderSyncTime();
     els.syncAllStatus.hidden = false;
   }
@@ -3903,12 +3904,12 @@
     els.limitBox.classList.remove("warn", "over", "clear");
     var msg = "";
     if (emptyFilter) {
-      msg = "ℹ️ 선택한 조건에 해당하는 종목이 없어 합계가 0원이에요. 위 칩에서 다른 조건을 골라 보세요.";
+      msg = RLIcon("info", "rl-ic rl-ic-inline") + "선택한 조건에 해당하는 종목이 없어 합계가 0원이에요. 위 칩에서 다른 조건을 골라 보세요.";
     } else if (allTaxFree) {
       els.limitBox.classList.add("clear");
       msg = active
-        ? "✅ 선택한 종목이 전부 절세계좌(" + esc(sc.tfNames.join("·")) + ")라 2,000만 원 문턱(종합과세·건보료) 대상 배당이 0원이에요."
-        : "✅ 보유 종목이 전부 절세계좌라 종합과세·건보료 대상 배당이 0원이에요.";
+        ? RLIcon("check-circle", "rl-ic rl-ic-inline") + "선택한 종목이 전부 절세계좌(" + esc(sc.tfNames.join("·")) + ")라 2,000만 원 문턱(종합과세·건보료) 대상 배당이 0원이에요."
+        : RLIcon("check-circle", "rl-ic rl-ic-inline") + "보유 종목이 전부 절세계좌라 종합과세·건보료 대상 배당이 0원이에요.";
     } else if (pct >= 100) {
       els.limitBox.classList.add("over");
       msg = (active ? "선택한 일반계좌는 금융소득 2,000만 원 문턱을 넘었어요." : "금융소득 2,000만 원 문턱을 넘었어요.") + " 초과분은 다른 소득과 합산해 종합과세되고, 직장가입자도 건보료가 추가로 붙을 수 있어요. <a href=\"" + calcHref(model) + "\">배당·세금 계산기에서 확인 →</a>";
@@ -3926,7 +3927,7 @@
 
     if (model.tickers.length === 0 && model.errors.length > 0) {
       var lines = model.errors.map(function (e) { return "· " + e.sym + ": " + e.message; });
-      els.loadErrorBox.innerHTML = '<span class="err-line">⚠ 종목 데이터를 불러오지 못했어요.</span><span class="err-line">' + esc(lines.join(" / ")) + '</span>';
+      els.loadErrorBox.innerHTML = '<span class="err-line">' + RLIcon("warn", "rl-ic rl-ic-inline") + '종목 데이터를 불러오지 못했어요.</span><span class="err-line">' + esc(lines.join(" / ")) + '</span>';
       els.loadErrorBox.hidden = false;
     } else {
       els.loadErrorBox.hidden = true;
@@ -5915,7 +5916,7 @@
     var addMon = {};
     for (var ai = 0; ai < add.length; ai++) addMon[Number(String(add[ai].date || "").slice(5, 7)) - 1] = true;
     var addMonArr = Object.keys(addMon).map(Number).sort(function (a, b) { return a - b; });
-    toast(snapMonthRangeText(addMonArr) + " 배당 " + add.length + "건을 저장했어요 · 월별 배당에서 ✓ 확정으로 보여요");
+    toast(snapMonthRangeText(addMonArr) + " 배당 " + add.length + "건을 저장했어요 · 월별 배당에서 확정으로 보여요");
   }
   function bindSnapSheet() {
     var sc = document.getElementById("snapScrim");
@@ -7644,8 +7645,8 @@
     }
     el.className = "dc-warn" + (lim.level === "over" ? " over" : "");
     el.innerHTML = lim.level === "over"
-      ? "⚠️ 금융소득 한도를 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> 넘었어요. 종합과세·건보료 대상이에요. <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>"
-      : "⚠️ 금융소득 한도의 " + lim.pct.toFixed(0) + "%를 썼어요. 남은 한도 " + esc(L.fmtManWon(lim.remaining)) + ". <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>";
+      ? RLIcon("warn", "rl-ic rl-ic-inline") + "금융소득 한도를 <b>" + esc(L.fmtManWon(lim.overBy)) + "</b> 넘었어요. 종합과세·건보료 대상이에요. <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>"
+      : RLIcon("warn", "rl-ic rl-ic-inline") + "금융소득 한도의 " + lim.pct.toFixed(0) + "%를 썼어요. 남은 한도 " + esc(L.fmtManWon(lim.remaining)) + ". <a href=\"" + esc(href) + "\">세금·건보료 계산기에서 확인 →</a>";
     el.hidden = false;
   }
   /* v32: 실수령 기준 + 포트폴리오 일반계좌 예상 연 배당(세전) + 기타 금융소득이 80% 이상/초과일 때 연말 예상 예고 */
@@ -7661,8 +7662,8 @@
     var amtTxt = esc(L.fmtManWon(lim.forecastTotal));
     el.className = "dc-forecast" + (lim.forecastLevel === "over" ? " over" : "");
     el.innerHTML = lim.forecastLevel === "over"
-      ? "⚠️ 이대로 가면 연말엔 한도 초과(약 " + pctTxt + "%, " + amtTxt + ") 위험이에요! · <a href=\"" + esc(href) + "\">세금·건보료 확인 →</a>"
-      : "💡 이대로 가면 연말엔 약 " + pctTxt + "% (" + amtTxt + ") 예상돼요 — 한도 주의 · <a href=\"" + esc(href) + "\">계산기 확인 →</a>";
+      ? RLIcon("warn", "rl-ic rl-ic-inline") + "이대로 가면 연말엔 한도 초과(약 " + pctTxt + "%, " + amtTxt + ") 위험이에요! · <a href=\"" + esc(href) + "\">세금·건보료 확인 →</a>"
+      : RLIcon("bulb", "rl-ic rl-ic-inline") + "이대로 가면 연말엔 약 " + pctTxt + "% (" + amtTxt + ") 예상돼요 — 한도 주의 · <a href=\"" + esc(href) + "\">계산기 확인 →</a>";
     el.hidden = false;
   }
 
@@ -8051,7 +8052,7 @@
     els.lgMemo.value = e.memo || "";
     ledgerForm = { acct: e.acct, currency: e.currency, amountType: e.amountType };
     syncLedgerFormChips();
-    if (els.lgFormSummary) els.lgFormSummary.textContent = "✏️ 배당 기록 수정";
+    if (els.lgFormSummary) els.lgFormSummary.innerHTML = RLIcon("edit", "rl-ic rl-ic-inline") + "배당 기록 수정";
     if (els.lgSaveBtn) els.lgSaveBtn.textContent = "수정 저장";
     if (els.lgCancelBtn) els.lgCancelBtn.hidden = false;
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
@@ -8438,8 +8439,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -466,7 +466,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap">
@@ -637,7 +638,7 @@
   <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
 </div>
 
-<script src="./demo-session.js?v=44-72"></script>
+<script src="./demo-session.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -961,7 +962,7 @@
     bar.classList.toggle("is-manual", !linked && !!manual);
     if (link) link.hidden = !linked;
     if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
-    if (linked) msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨 · 상위 " + count + "종목" + (pfInvestMan > 0 ? " · 투자금 " + fmtMan(pfInvestMan) : "") + (pfFxRate > 0 ? " · 환율 " + pfFxRate.toLocaleString("ko-KR") + "원" : "");
+    if (linked) msg.innerHTML = RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + count + "종목 자동 연동됨 · 상위 " + count + "종목" + (pfInvestMan > 0 ? " · 투자금 " + fmtMan(pfInvestMan) : "") + (pfFxRate > 0 ? " · 환율 " + pfFxRate.toLocaleString("ko-KR") + "원" : "");
     else if (manual) msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
     else if (missing === "short") msg.textContent = "내 포트폴리오에 1종목만 있어요 — 비교하려면 2종목 이상이 필요해요";
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본 종목으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
@@ -2028,7 +2029,7 @@
   }
 
   function showError(msg) {
-    els.errorBox.textContent = "⚠️ " + msg;
+    els.errorBox.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + msg;
     els.errorBox.hidden = false;
   }
   function hideError() { els.errorBox.hidden = true; els.errorBox.textContent = ""; }
@@ -2142,7 +2143,7 @@
     }
     var altHtml = "";
     if (altItems.length) {
-      altHtml = '<div class="warn-alts"><span class="warn-alts-label">💡 대체 추천 (클릭 시 교체):</span>';
+      altHtml = '<div class="warn-alts"><span class="warn-alts-label">' + RLIcon("bulb", "rl-ic rl-ic-inline") + '대체 추천 (클릭 시 교체):</span>';
       for (var ai = 0; ai < altItems.length; ai++) {
         var it = altItems[ai];
         altHtml += '<button type="button" class="chip" data-alt-from="' + esc(it.from) + '" data-alt-to="' + esc(it.to) + '">' +
@@ -2151,7 +2152,7 @@
       altHtml += "</div>";
     }
 
-    el.innerHTML = "⚠️ 선택한 <strong>" + reqY + "년</strong> 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) +
+    el.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "선택한 <strong>" + reqY + "년</strong> 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) +
       "년</strong> (" + fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 비교됐어요." +
       '<div class="wb-tip">→ <strong>' + reqY + "년 전체</strong>를 보려면 <strong>" + lateNames +
       "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 이대로 " + a.years.toFixed(1) +
@@ -2976,9 +2977,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./rl-info.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./rl-info.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

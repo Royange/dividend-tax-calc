@@ -60,6 +60,7 @@
     ".rli-x{width:34px;height:34px;border:0;border-radius:50%;background:var(--soft,#EEF2F0);color:var(--muted,#5C6963);",
     "display:grid;place-items:center;font:inherit;font-size:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}",
     ".rli-x:active{transform:scale(.95)}",
+    ".rli-x svg{width:15px;height:15px;display:block}",
     ".rli-list{margin-top:12px;display:flex;flex-direction:column;gap:8px}",
     ".rli-item{padding:11px 13px;border-radius:14px;background:var(--bg,#F4F6F5);font-size:12.5px;font-weight:500;",
     "color:var(--muted,#5C6963);line-height:1.55;letter-spacing:-0.02em;word-break:keep-all}",
@@ -126,7 +127,7 @@
       '<div class="rli-handle" aria-hidden="true"></div>' +
       '<div class="rli-shead">' +
         '<h2 id="' + TITLE_ID + '"></h2>' +
-        '<button type="button" class="rli-x" id="' + CLOSE_ID + '" aria-label="닫기">✕</button>' +
+        '<button type="button" class="rli-x" id="' + CLOSE_ID + '" aria-label="닫기">' + '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg>' + '</button>' +
       "</div>" +
       '<div class="rli-list" id="' + BODY_ID + '"></div>';
     document.body.appendChild(sheet);

@@ -57,7 +57,7 @@ b, strong { font-weight: 700; }
   :root:not([data-theme="light"]) .dc-num.hi { color: #5EBD97; }
   :root:not([data-theme="light"]) .rl-brand-logo { background: #1E1B18; border-color: #322C26; }
   :root:not([data-theme="light"]) .rl-top { border-bottom-color: #322C26; }
-  :root:not([data-theme="light"]) .rl-tabbar { border: 1px solid #322C26; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4); }
+  :root:not([data-theme="light"]) .rl-tabbar { background: #1E1B18; border: 0; border-top: 1px solid #322C26; box-shadow: 0 -4px 16px rgba(0,0,0,.32); }
   :root:not([data-theme="light"]) .rl-topbtn { border-color: #322C26; box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35); }
   :root:not([data-theme="light"]) .rl-more-sheet { background: #1E1B18; color: #F3EDE6; box-shadow: 0 -14px 40px rgba(0,0,0,.6); }
   :root:not([data-theme="light"]) .rl-sheet-handle { background: #4A4138; }
@@ -186,7 +186,7 @@ b, strong { font-weight: 700; }
   :root[data-theme="dark"] .dc-num.hi { color: #5EBD97; }
   :root[data-theme="dark"] .rl-brand-logo { background: #1E1B18; border-color: #322C26; }
   :root[data-theme="dark"] .rl-top { border-bottom-color: #322C26; }
-  :root[data-theme="dark"] .rl-tabbar { border: 1px solid #322C26; box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 1px 3px rgba(0,0,0,.4); }
+  :root[data-theme="dark"] .rl-tabbar { background: #1E1B18; border: 0; border-top: 1px solid #322C26; box-shadow: 0 -4px 16px rgba(0,0,0,.32); }
   :root[data-theme="dark"] .rl-topbtn { border-color: #322C26; box-shadow: 0 6px 18px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35); }
   :root[data-theme="dark"] .rl-more-sheet { background: #1E1B18; color: #F3EDE6; box-shadow: 0 -14px 40px rgba(0,0,0,.6); }
   :root[data-theme="dark"] .rl-sheet-handle { background: #4A4138; }
@@ -481,3 +481,79 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #1C4
 :root[data-theme="dark"] .guide-open-btn:active { background: rgba(94, 189, 151, 0.2); }
 :root[data-theme="dark"] .gob-badge, :root[data-theme="dark"] .gob-arrow { background: #5EBD97; color: #10201C; }
 :root[data-theme="dark"] .gob-title, :root[data-theme="dark"] .gob-sub { color: #8FE0C6; }
+
+/* ══════════════════════════════════════════════════════════════════
+   v44-73: 네이티브 금융앱 폴리시 — 단색 선형 SVG 아이콘 · 숫자 타이포 · 터치 피드백
+   ══════════════════════════════════════════════════════════════════ */
+/* 공용 선형 SVG 아이콘 (rl-icons.js · 16px · stroke 1.75 · currentColor) */
+.rl-ic { width: 16px; height: 16px; display: inline-block; vertical-align: -0.19em; flex: 0 0 auto; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.rl-ic.rl-ic-x { margin-right: 0; }
+.rl-ic.rl-ic-sm { width: 14px; height: 14px; }
+.rl-ic.rl-ic-lg { width: 18px; height: 18px; }
+/* 인라인 텍스트 앞 아이콘은 5px 간격 — 이미 gap을 가진 flex 컨테이너에서는 여백을 겹치지 않게 0 */
+.rl-ic-inline { margin-right: 5px; }
+.share-btn > .rl-ic, .h39-payslip > .rl-ic, .tax-cond-edit > .rl-ic, .dd-kicker > .rl-ic,
+.tax-slim-edit > .rl-ic, .guide-title > .rl-ic, .scn-mini > .rl-ic, .rl-cafe-t > .rl-ic,
+.scn-plans-sum .spf-t > .rl-ic, .subst-title > .rl-ic, .aew-warn-title > .rl-ic,
+.sb-title > .rl-ic, .rb-ratio-title > .rl-ic, .scn-cond-chip > .rl-ic { margin-right: 0; }
+.tax-cond-edit, .scn-mini, .subst-title, .aew-warn-title, .g-tip, .sb-title, .rb-ratio-title, .scn-cond-chip { align-items: center; }
+.tax-cond-edit { display: inline-flex; justify-content: center; gap: 5px; }
+.subst-title, .aew-warn-title, .sb-title, .rb-ratio-title { display: flex; gap: 5px; }
+.g-tip { display: block; }
+.g-tip .rl-ic { margin-right: 4px; }
+
+/* 금융앱 숫자감 — 큰 금액 · KPI · 실수령 · 배당금액 */
+.num, .hero-num, .kpi-v, .kpi-m, .c39s-big, .c39s-brk-item b, .h39-big, .rlp-act-main,
+.ab-big, .mc39 .val, .rc-y, .rc-m, .dd-num, .hero-sub, .h39-foot, .pf39-val {
+  font-variant-numeric: tabular-nums;
+}
+.hero-num, .kpi-v, .c39s-big, .h39-big, .rlp-act-main, .ab-big, .mc39 .val, .rc-y,
+.pf39-hero-num, .hero-big, .kpi-big {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* 네이티브 앱 터치 눌림 피드백 — 고정 하단 내비/시트/플로팅 버튼은 제외 */
+@media (prefers-reduced-motion: no-preference) {
+  :where(.share-btn, .tax-cond-edit, .tax-slim-edit, .tax-tab, .h39-payslip, .h39-tab, .h39-save,
+    .scn-mini, .scn-acct-chip, .scn-cond-edit, .scn-plans-sum, .guide-open-btn, .rlp-chip, .rlp-btn,
+    .rlp-act, .f-filterbtn, .rc-head, .rcb, .acct-chip, .row, .bk-btn, .seg button, .chip,
+    .rl-blk-link, .rl-nmore, .rl-cafe, .rl-tile, .more-seg button, .rmore-btn) {
+    transition: transform 0.12s ease, opacity 0.12s ease;
+  }
+  :where(.share-btn, .tax-cond-edit, .tax-slim-edit, .tax-tab, .h39-payslip, .h39-tab, .h39-save,
+    .scn-mini, .scn-acct-chip, .scn-cond-edit, .scn-plans-sum, .guide-open-btn, .rlp-chip, .rlp-btn,
+    .rlp-act, .f-filterbtn, .rc-head, .rcb, .acct-chip, .row, .bk-btn, .seg button, .chip,
+    .rl-blk-link, .rl-nmore, .rl-cafe, .rl-tile, .more-seg button, .rmore-btn):active {
+    transform: scale(0.975);
+    opacity: 0.92;
+  }
+}
+
+/* ranking.html v44-73: 30개씩 더보기 */
+.rmore-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 16px 0 22px; }
+.rmore-btn {
+  width: 100%; min-height: 46px; padding: 0 16px; border-radius: 14px;
+  border: 1px solid var(--line, #E1E7E4); background: var(--card, #FFFFFF); color: var(--ink, #121916);
+  font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -0.02em;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+  font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent;
+}
+.rmore-btn b { font-weight: 700; color: var(--accent-ink, #163A2B); }
+.rmore-btn[hidden], .rmore-done[hidden] { display: none !important; }
+.rmore-done { margin: 0; font-size: 12px; font-weight: 600; color: var(--muted, #5C6963); letter-spacing: -0.01em; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rmore-btn { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+  :root:not([data-theme="light"]) .rmore-btn b { color: #5EBD97; }
+}
+:root[data-theme="dark"] .rmore-btn { background: #1E1B18; border-color: #322C26; color: #F3EDE6; }
+:root[data-theme="dark"] .rmore-btn b { color: #5EBD97; }
+
+/* v44-73: 공용 아이콘 정렬 보강 (계좌 배분 · 파이어 · 목표 공통 시나리오/조건 바) */
+.rl-ic.rl-ic-xs { width: 12px; height: 12px; stroke-width: 2; }
+.scn-mini { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.scn-cond-edit { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.scn-title, .scn-plans-sum .spf-t { display: inline-flex; align-items: center; gap: 5px; }
+.scn-title small, .scn-plans-sum .spf-t small { margin-left: 0 !important; }
+.scn-cond-chip .rl-ic-inline { margin-right: 4px; }
+.dot-note .rl-ic, .note-title .rl-ic, .case-note .rl-ic, .feature .rl-ic, .link-list .rl-ic { vertical-align: -3px; }

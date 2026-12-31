@@ -968,7 +968,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1025,9 +1026,9 @@
   <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
   <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
     <div class="scn-row">
-      <span class="scn-title">📁 내 시나리오 <small id="scnCount">0</small></span>
+      <span class="scn-title"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 시나리오 <small id="scnCount">0</small></span>
       <span class="scn-acts">
-        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
+        <button type="button" class="scn-mini edit" id="scnEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>수정</button>
         <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
       </span>
     </div>
@@ -1044,7 +1045,7 @@
       </button>
       <button type="button" class="scn-cond-restore" id="scnCondRestore" hidden></button>
     </div>
-    <button type="button" class="scn-cond-edit" id="scnCondEditBtn">⚙ 조건 수정</button>
+    <button type="button" class="scn-cond-edit" id="scnCondEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>조건 수정</button>
   </div>
 
   <!-- v44-59: 결과 — 히어로 + 슬림 D-데이 + 2탭(그래프 | 은퇴 분석) -->
@@ -1067,7 +1068,7 @@
     <!-- v44-58 → v44-59: 슬림 D-데이 카드 (월 +10/+30만 원 비교는 은퇴 분석 탭으로 이동) -->
     <div class="dday-card" id="ddayCard" aria-label="파이어 D-데이 카드">
       <div class="dd-top">
-        <span class="dd-kicker">🔥 파이어 D-데이 <button type="button" class="f59-info sm" data-info="fireInfoDday" aria-label="D-데이 계산 기준 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></span>
+        <span class="dd-kicker"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c3.9 0 6.5-2.6 6.5-6.2 0-3.2-2-5.5-3.6-7.3C13.7 6 12.6 4.3 12.3 2.5c-1.9 1.6-3 3.6-3 5.8-1 .6-3.8 3-3.8 6.5C5.5 18.4 8.1 21 12 21z"/></svg>파이어 D-데이 <button type="button" class="f59-info sm" data-info="fireInfoDday" aria-label="D-데이 계산 기준 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></span>
         <span class="dd-when" id="ddayWhen">—</span>
       </div>
       <div class="dd-big">
@@ -1254,7 +1255,7 @@
 
       <!-- v44-59: 2,000만 원 초과 경고는 2줄로 슬림하게 — 상세 근거(warnSub)는 계산 과정 ⓘ 시트로 -->
       <div class="warn-banner f59-warnbanner" id="limitWarn" hidden>
-        <p class="wb-title" id="warnTitle">⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 반영</p>
+        <p class="wb-title" id="warnTitle"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>연 금융소득 2,000만 원 초과 — 종합과세 반영</p>
         <p class="f59-warnhead">연 금융소득 <strong id="warnFinIncome">—</strong> · <span id="warnMain">초과분에는 6~45% 종합소득세가 붙고, 지역가입자는 금융소득 전액이 건강보험료에 반영돼요.</span></p>
         <a class="warn-link" id="warnLink" href="./">배당·세금 계산기에서 정확한 세금·건보료 확인 →</a>
       </div>
@@ -1272,7 +1273,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoPrincipleTitle">파이어 계산 원리</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li><b>배당률 ≤ 기대수익률</b> · 배당만 쓰고 남은 수익이 복리로 불어나 평생 유지·성장해요. (예: SCHD 4% ≤ 6%)</li>
@@ -1287,7 +1288,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoHeroTitle">파이어 계산 원리</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li class="f59-ih-card"><b>필요 자산 계산</b><div class="f59-ih-body" id="heroInfoNeed"></div></li>
@@ -1301,7 +1302,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoChartTitle">자산 추이 가정</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li><b>인출 가정</b> · <span id="chartNote"></span></li>
@@ -1315,7 +1316,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoDdayTitle">D-데이 계산 기준</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li><b>D-데이 환산</b> · <span id="ddayNote"></span></li>
@@ -1328,7 +1329,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoFlowTitle">은퇴 후 현금흐름 기준</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li><b>세전 필요 배당</b> · 세금·건보료를 빼고도 목표 생활비가 남는 최소 세전 배당이에요.</li>
@@ -1342,7 +1343,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoNhisTitle">지역 건보료 기준</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li><b>요율</b> · 2027년 건강보험료율 7.19% + 장기요양 0.9994%, 월 상한 4,715,790원.</li>
@@ -1356,7 +1357,7 @@
   <div class="f59-handle" aria-hidden="true"></div>
   <div class="f59-shead">
     <h2 id="fireInfoCalcTitle">계산 과정 · 근거</h2>
-    <button type="button" class="f59-x" data-info-close aria-label="닫기">✕</button>
+    <button type="button" class="f59-x" data-info-close aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <ul class="f59-info-list">
     <li id="resultNote"></li>
@@ -1376,7 +1377,7 @@
   <span class="scn-grip" aria-hidden="true"></span>
   <div class="scn-sheet-head">
     <h2 id="scnSheetTitle">플랜 입력</h2>
-    <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기">✕</button>
+    <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <div class="scn-sheet-body" id="scnSheetBody">
     <div class="scn-name-row">
@@ -1705,8 +1706,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-72"></script>
-<script src="./demo-session.js?v=44-72"></script>
+<script src="./rl-portfolio.js?v=44-73"></script>
+<script src="./demo-session.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -1888,7 +1889,7 @@
     var mode = linked ? "linked" : ((manual && count > 0) ? "manual" : "default");
     chip.classList.toggle("is-linked", mode === "linked");
     chip.classList.toggle("is-manual", mode === "manual");
-    if (ic) ic.textContent = mode === "linked" ? "✓" : (mode === "manual" ? "✎" : "i");
+    if (ic) ic.innerHTML = mode === "linked" ? RLIcon("check") : (mode === "manual" ? RLIcon("edit") : "i");
     /* v44: 한 줄 슬림 바용 짧은 문구 (전체 문구는 title에) */
     if (tx) tx.textContent = mode === "linked"
       ? ("자동 연동 · " + count + "종목")
@@ -2544,7 +2545,7 @@
   }
   function fillDdayOptUnreach(el, m1, d1) {
     if (m1 < 0 || d1 == null) { el.textContent = "90세까지는 아직 어려워요"; return; }
-    if (m1 === 0) { el.innerHTML = "지금 바로 파이어 가능! <strong>🎉</strong>"; return; }
+    if (m1 === 0) { el.innerHTML = RLIcon("party", "rl-ic rl-ic-inline") + "지금 바로 파이어 가능!"; return; }
     el.innerHTML = "<strong>D-" + fmtDaysNum(d1) + "일</strong> · 90세 이전 가능!";
   }
   /* ---------- v44-58 → v44-59: 홈 1줄 카드 스냅샷 ----------
@@ -2650,7 +2651,7 @@
       ddayWhen.textContent = "지금";
       ddayPrefix.hidden = true;
       ddayNum.classList.add("done");
-      ddayNum.textContent = "🎉 이미 파이어 달성 가능!";
+      ddayNum.innerHTML = RLIcon("party", "rl-ic rl-ic-inline") + "이미 파이어 달성 가능!";
       ddaySub.textContent = "투자 자산 " + fmtMan(st.assets) + "만으로 필요 자산 " + fmtMan(res.fireNumber / 10000) + "을 채웠어요.";
       ddayOpts.hidden = true;
       ddayNote.textContent = "";
@@ -2713,7 +2714,7 @@
     var r = "";
     r += '<span class="hi-row">현재 자산 <strong>' + fmtMan(st.assets) + '</strong> · 월 저축 <strong>' + fmtMan(st.monthly) + '</strong> · 연 기대수익률 <strong>' + retTxt + '</strong> 월복리</span>';
     if (mainProj.retireMonth === 0) {
-      r += '<span class="hi-row hi-eq">→ <strong>이미 은퇴 가능 🎉</strong> <span class="hi-dim">현재 자산이 필요 자산을 채웠어요</span></span>';
+      r += '<span class="hi-row hi-eq">→ <strong>이미 은퇴 가능 ' + RLIcon("party", "rl-ic rl-ic-inline") + '</strong> <span class="hi-dim">현재 자산이 필요 자산을 채웠어요</span></span>';
     } else if (mainProj.retireMonth < 0) {
       r += '<span class="hi-row hi-eq">→ <strong>90세까지 도달 어려움</strong> <span class="hi-dim">저축·수익률·생활비를 조정해 보세요</span></span>';
     } else {
@@ -2859,7 +2860,7 @@
     if (!reached) {
       retireTiming.textContent = "90세까지 도달 어려움";
     } else if (mainProj.retireMonth === 0) {
-      retireTiming.textContent = "이미 은퇴 가능 🎉";
+      retireTiming.innerHTML = "이미 은퇴 가능 " + RLIcon("party", "rl-ic rl-ic-inline");
     } else {
       retireTiming.textContent = fmtMonthsPeriod(mainProj.retireMonth) + " 뒤";
       retireTimingSub.hidden = false;
@@ -2875,7 +2876,7 @@
         depletionWarn.hidden = false;
         depletionBadge.hidden = depAgeRounded === null;
         var swrTxt = String(Math.round(Number(st.swrPct) * 100) / 100);
-        depletionBadge.textContent = depAgeRounded !== null ? ("⚠️ 단순 계산(배당률 " + swrTxt + "%) 시 약 " + depAgeRounded + "세 소진") : "";
+        depletionBadge.innerHTML = depAgeRounded !== null ? (RLIcon("warn", "rl-ic rl-ic-inline") + "단순 계산(배당률 " + swrTxt + "%) 시 약 " + depAgeRounded + "세 소진") : "";
         depletionSub.textContent = "기대수익률 " + fmtPct(Number(st.retPct), 1) + " 기준으로 90세까지 유지되는 필요 자산을 계산했어요";
       } else {
         depletionWarn.hidden = true;
@@ -2961,7 +2962,7 @@
     if (gapWon <= 0) {
       gapBox.classList.add("good");
       gapVal.classList.add("small");
-      gapVal.textContent = "🎉 이미 달성";
+      gapVal.innerHTML = RLIcon("party", "rl-ic rl-ic-inline") + "이미 달성";
       gapSub.textContent = gapWon < 0 ? ("필요 자산보다 " + fmtMan(-gapWon / 10000) + " 여유") : "딱 필요 자산과 같아요";
     } else {
       gapVal.textContent = fmtMan(gapWon / 10000);
@@ -3027,15 +3028,15 @@
       if (lowRet) {
         var diagDepAge = depletionAge !== null ? Math.round(depletionAge) : null;
         f59DiagCard.classList.add("warn");
-        f59DiagText.textContent = "⚠️ " + diagWord + " " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) +
+        f59DiagText.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + diagWord + " " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) +
           (diagDepAge !== null ? (" — 단순 계산이면 약 " + diagDepAge + "세에 자산이 소진돼요.") : " — 은퇴 후 자산이 줄어들어요.") +
           " 90세까지 유지되는 기대수익률 " + fmtPct(st.retPct, 1) + " 기준으로 계산했어요.";
       } else if (Number(st.swrPct) > Number(st.retPct)) {
         f59DiagCard.classList.add("warn");
-        f59DiagText.textContent = "⚠️ 인출률 " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) + " — 은퇴 후 자산이 줄어들 수 있어요.";
+        f59DiagText.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "인출률 " + fmtPct(swrPct, 2) + " > 기대수익률 " + fmtPct(st.retPct, 1) + " — 은퇴 후 자산이 줄어들 수 있어요.";
       } else {
         f59DiagCard.classList.add("good");
-        f59DiagText.textContent = "✅ 평생 유지 — " + diagRate + " " + fmtPct(swrPct, 2) + " ≤ 기대수익률 " + fmtPct(st.retPct, 1) +
+        f59DiagText.innerHTML = RLIcon("check-circle", "rl-ic rl-ic-inline") + "평생 유지 — " + diagRate + " " + fmtPct(swrPct, 2) + " ≤ 기대수익률 " + fmtPct(st.retPct, 1) +
           ", 은퇴 후에도 원금이 줄지 않아요.";
       }
     }
@@ -3047,13 +3048,13 @@
     if (over20) {
       warnFinIncome.textContent = fmtMan(res.finIncome / 10000);
       if (taxOn) {
-        warnTitle.textContent = "⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 반영됨" + (tax.addTax > 1
+        warnTitle.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "연 금융소득 2,000만 원 초과 — 종합과세 반영됨" + (tax.addTax > 1
           ? " (추가 세금 " + (tax.addTax >= 100000 ? fmtMan(tax.addTax / 10000) : fmtWon(tax.addTax)) + ")"
           : " (추가 세금 0원)");
         warnMain.innerHTML = "비교과세 <strong>" + (tax.appliedPlan === "A" ? "A안" : "B안") + "</strong> 적용 · " + (tax.addTax > 1 ? ("추가 종합소득세 <strong>" + fmtWon(tax.addTax) + "</strong>") : "추가 종합소득세 없음") + " — 원천징수 15.4%·지역 건보료와 함께 필요 자산에 반영했어요.";
         warnSub.innerHTML = "<b>종합과세 기준</b> · 배당 유형은 '이자·국내ETF 등'(가산 없음), 연봉 0원(지역가입자), 기본 소득공제 150만 원 기준이에요. 배당소득세 계산은 배당·세금 계산기와 같은 공식을 씁니다.";
       } else {
-        warnTitle.textContent = "⚠️ 연 금융소득 2,000만 원 초과 — 종합과세 + 지역 건보료 주의";
+        warnTitle.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "연 금융소득 2,000만 원 초과 — 종합과세 + 지역 건보료 주의";
         warnMain.innerHTML = "초과분에는 6~45% 종합소득세가 붙고, 지역가입자는 금융소득 전액이 건강보험료에 반영돼요.";
         warnSub.textContent = "이 계산기의 필요 자산에는 종합소득세를 반영하지 않았어요. 정확한 세금·건보료를 바로 확인해 보세요.";
       }
@@ -3238,8 +3239,8 @@
       var lowRetWarn = Number(st.retPct) < Number(st.swrPct);
       var depAgeWarn = res.depletionAge !== null ? Math.round(res.depletionAge) : null;
       chartRateWarnEl.hidden = !lowRetWarn;
-      chartRateWarnEl.textContent = lowRetWarn
-        ? ("⚠️ 배당률 " + fmtPct(Number(st.swrPct), 0) + " > 기대수익률 " + fmtPct(Number(st.retPct), 0) + " — 단순 계산 시 " +
+      chartRateWarnEl.innerHTML = lowRetWarn
+        ? (RLIcon("warn", "rl-ic rl-ic-inline") + "배당률 " + fmtPct(Number(st.swrPct), 0) + " > 기대수익률 " + fmtPct(Number(st.retPct), 0) + " — 단순 계산 시 " +
            (depAgeWarn !== null ? ("약 " + depAgeWarn + "세 소진") : "은퇴 후 평가액이 줄어요") +
            " · 90세 유지 기준으로 계산했어요.")
         : "";
@@ -3692,8 +3693,8 @@
   }
   /* v44-45: 카드 안 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
   function condChipInfo() {
-    if (pfUi.linked) return { text: "✓ " + pfUi.count + "종목 자동 연동 · 투자 자산·배당수익률 반영", cls: "" };
-    if (pfUi.manual && pfUi.count > 0) return { text: "✎ 직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
+    if (pfUi.linked) return { text: RLIcon("check", "rl-ic rl-ic-inline") + pfUi.count + "종목 자동 연동 · 투자 자산·배당수익률 반영", cls: "" };
+    if (pfUi.manual && pfUi.count > 0) return { text: RLIcon("edit", "rl-ic rl-ic-inline") + "직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
     if (pfUi.missing) return { text: "저장된 내 포트폴리오가 없어 기본값으로 열었어요", cls: "is-note" };
     if (pfUi.count > 0) return { text: "내 포트폴리오 " + pfUi.count + "종목을 불러올 수 있어요", cls: "is-note" };
     /* v44-59: 기본(미연동) 상태에서는 부가 줄을 숨결 — 적용 조건 바를 2줄로 슬림하게 */
@@ -3712,7 +3713,7 @@
     var ch = $("scnCondChip");
     if (ch) {
       ch.hidden = !ci;
-      ch.textContent = ci ? ci.text : "";
+      ch.innerHTML = ci ? ci.text : "";
       ch.className = "scn-cond-chip" + (ci && ci.cls ? " " + ci.cls : "");
     }
     var rs = $("scnCondRestore");
@@ -3730,7 +3731,7 @@
   function setLinkPfMsg(t, ok) {
     var m = $("scnLinkPfMsg");
     if (!m) return;
-    m.textContent = t || "";
+    m.innerHTML = t || "";
     m.className = "scn-link-msg" + (ok ? " is-ok" : (t ? " is-miss" : ""));
   }
   /* v43-3: 시트 안 [내 포트폴리오 연동하기] — state(메모리)만 채우고 localStorage 저장은 [저장하고 결과 보기] 때만 */
@@ -3744,7 +3745,7 @@
     draftPfLinked = true;
     draftPfLinkedCount = p.count;
     render();
-    setLinkPfMsg("✓ 내 포트폴리오 " + p.count + "종목 값 반영됨", true);
+    setLinkPfMsg(RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + p.count + "종목 값 반영됨", true);
     return true;
   }
   function onScnDemoEdit() {
@@ -4234,8 +4235,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -1011,7 +1011,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1040,7 +1041,7 @@
 
   <!-- v44-55: 📁 내 플랜 접힘 바를 화면 맨 위로 이동 -->
   <details class="scn-plans-fold" id="scnPlansFold">
-    <summary class="scn-plans-sum"><span class="spf-t">📁 내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
+    <summary class="scn-plans-sum"><span class="spf-t"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
     <div class="scn-plans-body">
   <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
   <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
@@ -1056,7 +1057,7 @@
   <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
     <div class="scn-row">
       <span class="scn-acts">
-        <button type="button" class="scn-mini edit" id="scnEditBtn">✎ 수정</button>
+        <button type="button" class="scn-mini edit" id="scnEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>수정</button>
         <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
       </span>
     </div>
@@ -1097,9 +1098,9 @@
       </div>
       <div class="scn-acct-row">
         <div class="scn-acct-chips" id="scnAcctChips" role="group" aria-label="사용할 절세계좌 선택">
-          <button type="button" class="scn-acct-chip" data-acct-use="pension" aria-pressed="true"><span class="ck" aria-hidden="true">✓</span>연금저축</button>
-          <button type="button" class="scn-acct-chip" data-acct-use="irp" aria-pressed="true"><span class="ck" aria-hidden="true">✓</span>IRP</button>
-          <button type="button" class="scn-acct-chip" data-acct-use="isa" aria-pressed="true"><span class="ck" aria-hidden="true">✓</span>ISA</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="pension" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>연금저축</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="irp" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>IRP</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="isa" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>ISA</button>
         </div>
         <button type="button" class="scn-cond-edit" id="scnCondEditBtn">조건 수정 →</button>
       </div>
@@ -1159,7 +1160,7 @@
     <div class="subst-card" id="substCard" hidden>
       <div class="subst-top">
         <div class="subst-headtext">
-          <div class="subst-title">🔄 미국 직투를 국내 상장 대체 ETF로 ISA·연금에 담아보기</div>
+          <div class="subst-title"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.5-2L20 12"/><path d="M17.9 15a7 7 0 0 1-11.5 2L4 12"/></svg>미국 직투를 국내 상장 대체 ETF로 ISA·연금에 담아보기</div>
           <span class="subst-badge" id="substBadge">대체 시뮬레이션 적용됨 · 끄면 원래 미국 직투 기준</span>
         </div>
         <button type="button" class="subst-toggle on" id="substToggle" role="switch" aria-checked="true" aria-label="미국 직투를 국내 상장 대체 ETF로 담아보기">
@@ -1173,7 +1174,7 @@
     </div>
 
     <div class="aew-warn" id="genEtfWarn" role="note" hidden>
-      <span class="aew-warn-title" id="genEtfWarnTitle">💡 일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
+      <span class="aew-warn-title" id="genEtfWarnTitle"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1.2 1.3-1.2 2.2H9.7c0-.9-.4-1.5-1.2-2.2z"/></svg>일반계좌에 남은 국내 상장 해외 ETF 0만 원 → 미국 직투 전환을 고려해 보세요</span>
       <p id="genEtfWarnDesc">국내 상장 해외 ETF는 일반계좌에서 매매차익(팔 때 수익)까지 배당소득세(15.4%)로 잡혀 금융소득종합과세(2,000만 원)·건보료에 합산돼요. 절세계좌 한도 초과분은 매매차익이 양도소득세 22% 분리과세(연 250만 원 공제)되는 미국 직투 ETF로 나누는 편이 실전에서 유리한 경우가 많아요.</p>
     </div>
     <div class="tbl-wrap" id="allocY1Wrap" hidden>
@@ -1302,13 +1303,13 @@
   <div class="rlp-sheet-handle" aria-hidden="true"></div>
   <div class="rlp-sheet-head">
     <h2 id="rebalTitle">이렇게 배분해 보세요</h2>
-    <button type="button" class="rlp-sheet-x" id="rebalClose" aria-label="닫기">✕</button>
+    <button type="button" class="rlp-sheet-x" id="rebalClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <div class="rlp-sheet-body" id="rebalBody">
   <!-- ④ 계좌별 실행 가이드 — STEP 1·2 리밸런싱 스텝 (v44-65: 바텀시트 본문) -->
   <section class="card" id="guideCard" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
     <h2 class="card-title">
-      <span class="guide-title">✅ 이렇게 배분해 보세요</span>
+      <span class="guide-title" style="display:inline-flex;align-items:center;gap:5px"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8.2 12.2 2.6 2.6 5-5.2"/></svg>이렇게 배분해 보세요</span>
       <span class="tsub" id="guideSub">배당 높은 순 · 절세계좌 먼저</span>
     </h2>
     <div class="seg g-view-seg" id="guideViewBtns" role="group" aria-label="가이드 기준 선택" hidden>
@@ -1330,7 +1331,7 @@
   <span class="scn-grip" aria-hidden="true"></span>
   <div class="scn-sheet-head">
     <h2 id="scnSheetTitle">플랜 입력</h2>
-    <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기">✕</button>
+    <button type="button" class="scn-x" id="scnSheetClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <div class="scn-sheet-body" id="scnSheetBody">
     <div class="scn-name-row">
@@ -1553,8 +1554,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-72"></script>
-<script src="./demo-session.js?v=44-72"></script>
+<script src="./rl-portfolio.js?v=44-73"></script>
+<script src="./demo-session.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -2320,7 +2321,7 @@
     var mode = linked ? "linked" : ((manual && count > 0) ? "manual" : "default");
     chip.classList.toggle("is-linked", mode === "linked");
     chip.classList.toggle("is-manual", mode === "manual");
-    if (ic) ic.textContent = mode === "linked" ? "✓" : (mode === "manual" ? "✎" : "i");
+    if (ic) ic.innerHTML = mode === "linked" ? RLIcon("check") : (mode === "manual" ? RLIcon("edit") : "i");
     /* v44: 한 줄 슬림 바용 짧은 문구 (전체 문구는 title에) */
     if (tx) tx.textContent = mode === "linked"
       ? ("자동 연동 · " + count + "종목")
@@ -2354,10 +2355,10 @@
     var bits = taxFreeBits(p);
     var html;
     if (p.generalValue > 0) {
-      html = '<span class="tf-line">✅ 절세계좌 보유분은 리밸런싱에서 제외했어요 — ' + (bits.length ? bits.join(" · ") : "절세계좌 보유분") + '</span>' +
+      html = '<span class="tf-line">' + RLIcon("check-circle") + ' 절세계좌 보유분은 리밸런싱에서 제외했어요 — ' + (bits.length ? bits.join(" · ") : "절세계좌 보유분") + '</span>' +
         '<span class="tf-sub">※ 올해 이미 넣은 금액이 있다면 남은 한도에서 빼 주세요.</span>';
     } else {
-      html = '<span class="tf-line">✅ 보유 종목이 전부 절세계좌에 있어요 — 리밸런싱할 일반계좌 금액 0원' +
+      html = '<span class="tf-line">' + RLIcon("check-circle") + ' 보유 종목이 전부 절세계좌에 있어요 — 리밸런싱할 일반계좌 금액 0원' +
         (bits.length ? ' <span class="tf-sub2">(' + bits.join(" · ") + ')</span>' : '') + '</span>' +
         '<span class="tf-sub">※ 절세계좌 보유분은 그대로 두고, 월 적립을 넣으면 앞으로의 배분만 안내해요.</span>';
     }
@@ -2742,9 +2743,9 @@
     var finPct = Math.round((recFin / FIN_THRESHOLD) * 1000) / 10;
     var finLine;
     if (!finOver) {
-      finLine = "✅ 금융소득 2,000만 원 이하 — 종합과세 대상 아님" + peakTag + " (일반계좌 연 배당 " + fmtWon(recFin) + " · 한도 사용률 " + finPct.toFixed(1) + "%)";
+      finLine = RLIcon("check-circle") + " 금융소득 2,000만 원 이하 — 종합과세 대상 아님" + peakTag + " (일반계좌 연 배당 " + fmtWon(recFin) + " · 한도 사용률 " + finPct.toFixed(1) + "%)";
     } else {
-      finLine = "⚠️ 금융소득 2,000만 원 초과 — 종합과세·추가 건보료 대상" + peakTag + " (일반계좌 연 배당 " + fmtWon(recFin) + " · 초과 " + fmtWon(recFin - FIN_THRESHOLD) + ")";
+      finLine = RLIcon("warn") + " 금융소득 2,000만 원 초과 — 종합과세·추가 건보료 대상" + peakTag + " (일반계좌 연 배당 " + fmtWon(recFin) + " · 초과 " + fmtWon(recFin - FIN_THRESHOLD) + ")";
     }
     var finSub = baseFin > FIN_THRESHOLD
       ? "일반계좌 몰빵이면 " + (mm > 0 ? N + "년 차 " : "") + "연 배당 " + fmtWon(baseFin) + " → 한도 초과. 추천 배분으로 " + fmtWon(Math.max(0, baseFin - recFin)) + "을 절세계좌로 옮겼어요."
@@ -2755,13 +2756,13 @@
     if (salary <= 0) {
       badgeLocal.className = "th-badge " + (localOver ? "warn" : "good");
       badgeLocal.innerHTML = (localOver
-        ? "⚠️ 지역건보료 1,000만 원 초과 — 금융소득 전액 반영 (일반계좌 연 배당 " + fmtWon(recFin) + " · 연 건보료 " + fmtWon(r.nhis) + ")"
-        : "✅ 지역건보료 1,000만 원 이하 — 건보료 0원 (일반계좌 연 배당 " + fmtWon(recFin) + ")") +
+        ? RLIcon("warn") + " 지역건보료 1,000만 원 초과 — 금융소득 전액 반영 (일반계좌 연 배당 " + fmtWon(recFin) + " · 연 건보료 " + fmtWon(r.nhis) + ")"
+        : RLIcon("check-circle") + " 지역건보료 1,000만 원 이하 — 건보료 0원 (일반계좌 연 배당 " + fmtWon(recFin) + ")") +
         '<span class="th-sub">' + (mm > 0 ? "월 적립 반영 " + N + "년 차 최대 기준 · " : "") + "지역가입자는 금융소득이 1,000만 원을 넘으면 전액이 건보료 소득에 반영돼요.</span>";
     } else {
       badgeLocal.className = "th-badge " + (recFin > EMP_NHIS_THRESHOLD ? "warn" : "neutral");
       badgeLocal.innerHTML = (recFin > EMP_NHIS_THRESHOLD
-        ? "⚠️ 직장가입자 추가 건보료 2,000만 원 초과 — 초과분에 8.1894% (연 건보료 " + fmtWon(r.nhis) + ")"
+        ? RLIcon("warn") + " 직장가입자 추가 건보료 2,000만 원 초과 — 초과분에 8.1894% (연 건보료 " + fmtWon(r.nhis) + ")"
         : "직장가입자 — 보수 외 소득 2,000만 원 이하라 추가 건보료 0원 (참고: 지역가입자 전환 시 1,000만 원 문턱)") +
         '<span class="th-sub">' + (mm > 0 ? "월 적립 반영 " + N + "년 차 최대 기준 · " : "") + "일반계좌 금융소득 " + fmtWon(recFin) + " · 1,000만 원 " + (localOver ? "초과" : "이하") + "</span>";
     }
@@ -2831,7 +2832,7 @@
     // 일반계좌에 국내 상장 해외주식형 ETF(A)가 남으면 미국 직투 전환 경고 배너
     var genA = r.alloc.general[0];
     if (genA > 0.5) {
-      genEtfWarnTitle.textContent = "💡 일반계좌에 남은 국내 상장 해외 ETF " + fmtManNum(genA) + "만 원 (" + N + "년 누적) → 미국 직투 전환을 고려해 보세요";
+      genEtfWarnTitle.innerHTML = RLIcon("bulb") + " 일반계좌에 남은 국내 상장 해외 ETF " + fmtManNum(genA) + "만 원 (" + N + "년 누적) → 미국 직투 전환을 고려해 보세요";
       genEtfWarn.hidden = false;
     } else {
       genEtfWarn.hidden = true;
@@ -3082,7 +3083,7 @@
     var note = "※ STEP 1 기존 보유분 리밸런싱(부족분만 이동)만 반영한 직후 금액이에요.";
     if (mm > 0) note += view === "cum" ? " 지금 보시는 " + r.input.N + "년 누적 합계·STEP 2 월 적립 플랜과는 별개예요." : " STEP 2 월 적립 플랜은 따로 계산돼요.";
     return '<div class="rb-ratio" id="rebalRatioBox" aria-label="리밸런싱 후 계좌별 총 비중">' +
-      '<div class="rb-ratio-head"><span class="rb-ratio-title">📊 리밸런싱 후 계좌별 총 비중</span>' +
+      '<div class="rb-ratio-head"><span class="rb-ratio-title">' + RLIcon("chart") + ' 리밸런싱 후 계좌별 총 비중</span>' +
       '<span class="rb-ratio-total">총 <strong>' + manStr(R.grandTotal) + '만 원</strong> · 100.0%</span></div>' +
       '<div class="' + subCls + '" id="rebalRatioSub">' + subTxt + '</div>' +
       '<div class="rb-ratio-bar" id="rebalRatioBar" role="img" aria-label="' + aria.join(", ") + '">' + segs + '</div>' +
@@ -3221,7 +3222,7 @@
     } else if (shortAmt <= 0.5 && moveAmt > 0.5) {
       // v44-35: 올해 남은 월 적립금만으로 절세 한도를 채울 수 있으면 → 매도 0원
       if (tfActive) aHtml += taxFreeKeepLead();
-      aHtml += "<div class=\"rb-line rb-sellzero\"><strong>✅ 매도 0원! 기존 보유분 그대로 유지</strong></div>";
+      aHtml += "<div class=\"rb-line rb-sellzero\"><strong>" + RLIcon("check-circle") + " 매도 0원! 기존 보유분 그대로 유지</strong></div>";
       aHtml += "<div class=\"rb-line\">올해 남은 " + rem.remMonths + "개월 적립금(<strong>" + fmtMan(rem.remSave) + "</strong>)만으로 절세 한도를 충분히 채울 수 있어요. 굳이 양도세·수수료 내며 매도하지 마세요!</div>";
       aHtml += "<div class=\"rb-line rb-subline\">이번 해 절세계좌 한도는 " + acctBitsFrom({ isa: initSums.isa, pension: initSums.pension, irp: initSums.irp }) + " — STEP 2의 월 적립금으로 먼저 채워요.</div>";
       aHtml += stayLine(scaledAlloc(initR.alloc.general, r.input.T));
@@ -3442,7 +3443,7 @@
     var ratio = getRebalRatio(r, initRR);
     // v44: 상세 블록 접힘 — 비중은 <details>, 계좌별 상세·대체 ETF 예시는 아래 moreFold로
     var ratioBody = buildRatioHtml(r, initRR, mm, (mm > 0 && state.guideView === "cum") ? "cum" : "year1");
-    var ratioFold = ratioBody ? ('<details class="alloc-fold" id="allocRatioFold"><summary>📊 리밸런싱 후 계좌별 총 비중 보기 ▾</summary>' + ratioBody + '</details>') : "";
+    var ratioFold = ratioBody ? ('<details class="alloc-fold" id="allocRatioFold"><summary>' + RLIcon("chart") + ' 리밸런싱 후 계좌별 총 비중 보기 ▾</summary>' + ratioBody + '</details>') : "";
     var MORE_SUM = '<summary>계좌별 상세 배분 · 대체 ETF 예시 보기 ▾</summary>';
 
     // v27: 보유 종목이 전부 절세계좌 + 일반계좌 0원 + 월 적립 0원 → 리밸런싱할 금액이 없음
@@ -3526,7 +3527,7 @@
           var irpTipSafe = irpTipMan - irpTipRisk;
           var irpTipLo = Math.round(irpTipMan * 0.132), irpTipHi = Math.round(irpTipMan * 0.165);
           bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 안전자산 30% 이상 의무 때문에 지금 구성으로는 담을 수 없어요. 채권·CD금리 ETF를 30% 이상 넣을 때만 이 한도를 쓸 수 있어요.</div>" +
-            "<div class=\"g-tip\">💡 <strong>IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁</strong>: 위험자산 " + irpTipRisk.toLocaleString("ko-KR") + "만(70%) + 채권/CD금리 등 안전자산 " + irpTipSafe.toLocaleString("ko-KR") + "만(30%)으로 채우면 세액공제 약 " + irpTipLo.toLocaleString("ko-KR") + "~" + irpTipHi.toLocaleString("ko-KR") + "만 원을 더 아낄 수 있어요.</div>";
+            "<div class=\"g-tip\">" + RLIcon("bulb") + " <strong>IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁</strong>: 위험자산 " + irpTipRisk.toLocaleString("ko-KR") + "만(70%) + 채권/CD금리 등 안전자산 " + irpTipSafe.toLocaleString("ko-KR") + "만(30%)으로 채우면 세액공제 약 " + irpTipLo.toLocaleString("ko-KR") + "~" + irpTipHi.toLocaleString("ko-KR") + "만 원을 더 아낄 수 있어요.</div>";
         } else {
           bodyHtml = "<div class=\"g-zero\">남은 한도 " + fmtManNum(room) + "만 원 — 담을 수 있는 국내 상장 상품이 없어요.</div>";
         }
@@ -3567,7 +3568,7 @@
       var gBody = "";
       for (var gi = 0; gi < gLines.length; gi++) gBody += "<div class=\"g-line\">" + gLines[gi] + "</div>";
       if (gAl[1] > 0) gBody += "<span class=\"g-sub\">미국 직투 그대로 유지 — 매매차익 양도소득세 22% 분리과세(연 250만 원 공제) · 금융소득 2,000만 원 초과 시에도 종합과세·건보료에서 분리</span>";
-      if (gAl[0] > 0.5) gBody += "<span class=\"g-sub\">⚠️ 국내 상장 해외 ETF " + fmtManNum(gAl[0]) + "만 원은 일반계좌에 남았어요 — 매매차익까지 15.4%·종합과세 대상이라 미국 직투 전환을 고려해 보세요.</span>";
+      if (gAl[0] > 0.5) gBody += "<span class=\"g-sub\">" + RLIcon("warn") + " 국내 상장 해외 ETF " + fmtManNum(gAl[0]) + "만 원은 일반계좌에 남았어요 — 매매차익까지 15.4%·종합과세 대상이라 미국 직투 전환을 고려해 보세요.</span>";
       if (gAl[1] <= 0 && gAl[0] <= 0.5) gBody += "<span class=\"g-sub\">일반계좌 적용 세율: 국내 15.4% · 미국 15% / 금융소득 2,000만 원 초과 시 종합과세·건보료</span>";
       var gOtherLine = hasCum ? "<div class=\"g-amt-sub\">" + otherLabel + "<strong>" + fmtManNum(gOtherAmt) + "만 원</strong></div>" : "";
       // v29: 일반계좌 카드 1줄 요약 — 리밸런싱 후 총액·최종 비중
@@ -3618,7 +3619,7 @@
     var totalN = r.savingN;
     if (Math.round(isaV + crV + penV) !== Math.round(totalN)) penV = totalN - isaV - crV;
 
-    var head = "<div class=\"sb-title\">💡 무엇으로 얼마를 아꼈나요? — 항목별 절세 내역</div>";
+    var head = "<div class=\"sb-title\">" + RLIcon("bulb") + " 무엇으로 얼마를 아꼈나요? — 항목별 절세 내역</div>";
     if (Math.round(totalN) === 0 && Math.round(isaV) === 0 && Math.round(crV) === 0 && Math.round(penV) === 0) {
       savingBreakdown.innerHTML = head + "<p class=\"sb-empty\">이 조건에서는 절세 효과가 0원이에요 — 절세계좌에 담긴 금액이 없거나 일반계좌 몰빵과 같아요." + ((lastCanSubst && !state.subst) ? " 계좌별 배치표의 <strong>대체 시뮬레이션을 켜면</strong> 절세 효과가 계산돼요." : "") + "</p>";
       return;
@@ -3873,7 +3874,7 @@
         else irpTipMan = Math.max(50, Math.min(irpRoomMan, 900));
         var irpRiskMan = Math.round(irpTipMan * 0.7), irpSafeMan = irpTipMan - irpRiskMan;
         var irpCreditLo = Math.round(irpTipMan * 0.132), irpCreditHi = Math.round(irpTipMan * 0.165);
-        irpTipEl.textContent = "💡 IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁: 위험자산 " + irpRiskMan.toLocaleString("ko-KR") +
+        irpTipEl.innerHTML = RLIcon("bulb") + " IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁: 위험자산 " + irpRiskMan.toLocaleString("ko-KR") +
           "만(70%) + 채권/CD금리 등 안전자산 " + irpSafeMan.toLocaleString("ko-KR") + "만(30%)으로 채우면 세액공제 약 " +
           irpCreditLo.toLocaleString("ko-KR") + "~" + irpCreditHi.toLocaleString("ko-KR") + "만 원을 더 아낄 수 있어요.";
       }
@@ -4206,8 +4207,8 @@
   }
   /* v44-44: 카드 안 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
   function condChipInfo() {
-    if (pfUi.linked) return { text: "✓ " + pfUi.count + "종목 자동 연동 · 자산군 비중 반영", cls: "" };
-    if (pfUi.manual && pfUi.count > 0) return { text: "✎ 직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
+    if (pfUi.linked) return { text: RLIcon("check", "rl-ic rl-ic-inline") + pfUi.count + "종목 자동 연동 · 자산군 비중 반영", cls: "" };
+    if (pfUi.manual && pfUi.count > 0) return { text: RLIcon("edit", "rl-ic rl-ic-inline") + "직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
     if (pfUi.missing) return { text: "저장된 내 포트폴리오가 없어 기본값으로 열었어요", cls: "is-note" };
     if (pfUi.count > 0) return { text: "내 포트폴리오 " + pfUi.count + "종목을 불러올 수 있어요", cls: "is-note" };
     return { text: "내 포트폴리오 미연동 · 자산 탭에서 종목 추가", cls: "is-note" };
@@ -4225,7 +4226,7 @@
     var ch = $("scnCondChip");
     if (ch) {
       ch.hidden = !ci;
-      ch.textContent = ci ? ci.text : "";
+      ch.innerHTML = ci ? ci.text : "";
       ch.className = "scn-cond-chip" + (ci && ci.cls ? " " + ci.cls : "");
     }
     var rs = $("scnCondRestore");
@@ -4243,7 +4244,7 @@
   function setLinkPfMsg(t, ok) {
     var m = $("scnLinkPfMsg");
     if (!m) return;
-    m.textContent = t || "";
+    m.innerHTML = t || "";
     m.className = "scn-link-msg" + (ok ? " is-ok" : (t ? " is-miss" : ""));
   }
   /* v43-3: 시트 안 [내 포트폴리오 연동하기] — state(메모리)만 채우고 localStorage 저장은 [저장하고 결과 보기] 때만 */
@@ -4256,7 +4257,7 @@
     draftPfLinked = true;
     draftPfLinkedCount = p.items.length;
     render();
-    setLinkPfMsg("✓ 내 포트폴리오 " + p.items.length + "종목 값 반영됨", true);
+    setLinkPfMsg(RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + p.items.length + "종목 값 반영됨", true);
     return true;
   }
   function onScnDemoEdit() {
@@ -4630,9 +4631,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./rl-info.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./rl-info.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

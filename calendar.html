@@ -391,7 +391,7 @@
   }
   /* v44-66: 확정 배지 — 배당 실수령 기록(rl_dividend_log_v1)에 기록이 있는 달 = ✓ 확정 */
   .mc-conf-pill {
-    display: inline-block; padding: 0 6px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; border-radius: 999px;
     font-size: 9.5px; font-weight: 700; line-height: 16px; letter-spacing: -0.01em;
     color: var(--on-accent, #FFFFFF); background: var(--accent-ink, #163A2B); border: 1px solid var(--accent-ink, #163A2B);
     white-space: nowrap;
@@ -739,7 +739,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -804,7 +805,7 @@
       <span class="c39-monthly">월평균 <b class="num" id="v39Monthly">—</b></span>
     </div>
     <p class="c39-sub" id="v39HeroSub">—</p>
-    <a class="payslip-link" id="calPayslipLink" href="./?open=payslip">🧾 배당 월급명세서 보기</a>
+    <a class="payslip-link" id="calPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
   </section>
 
   <!-- v39: 1월 ~ 12월 월별 배당 막대 (바로 아래) -->
@@ -831,7 +832,7 @@
 
   <!-- v39: ⚙ 종목 · 환율 설정 (접힘 — 첫 화면은 결과부터) -->
   <details class="cal39-set" id="calSettings" open>
-    <summary><span aria-hidden="true">⚙</span> 종목 · 환율 설정<span class="c39-sethint" id="calSetHint"></span></summary>
+    <summary><span aria-hidden="true" style="display:inline-flex;margin-right:5px"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>종목 · 환율 설정<span class="c39-sethint" id="calSetHint"></span></summary>
     <div class="cal39-set-body">
 <section class="card" aria-label="보유 종목과 수량 입력">
     <h2 class="card-title">
@@ -919,7 +920,7 @@
 
     <div class="load-error" id="loadErrorBox" hidden></div>
     <a class="calc-link" id="calcLink" href="./">배당·세금 계산기에서 세금·건보료 확인 →</a>
-    <a class="payslip-link" id="calPayslipLinkAlt" data-cal-payslip-alt href="./?open=payslip">🧾 배당 월급명세서 보기</a>
+    <a class="payslip-link" id="calPayslipLinkAlt" data-cal-payslip-alt href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
   </section>
     </div>
   </details>
@@ -931,7 +932,7 @@
     <div class="cal39-handle" aria-hidden="true"></div>
     <div class="cal39-shead">
       <h2 id="yearSheetTitle">조회 기간</h2>
-      <button type="button" class="cal39-x" id="yearSheetClose" aria-label="조회 기간 닫기">✕</button>
+      <button type="button" class="cal39-x" id="yearSheetClose" aria-label="조회 기간 닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <div class="y18-opts" id="yearSheetList" role="radiogroup" aria-labelledby="yearSheetTitle"></div>
     <p class="cal39-sheet-note">과거 연도는 배당 실수령 기록에 실제 입금을 남긴 해만 보여 드려요</p>
@@ -947,9 +948,9 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-72"></script>
-<script src="./demo-session.js?v=44-72"></script>
-<script src="./rl-ledger.js?v=44-72"></script>
+<script src="./rl-portfolio.js?v=44-73"></script>
+<script src="./demo-session.js?v=44-73"></script>
+<script src="./rl-ledger.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -1464,7 +1465,7 @@
     if (link) link.hidden = !linked;
     if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
     pfLinked = !!linked;
-    if (linked) msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨" + (pfFxApplied > 0 ? " · 환율 " + pfFxApplied.toLocaleString("ko-KR") + "원" : "");
+    if (linked) msg.innerHTML = RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + count + "종목 자동 연동됨" + (pfFxApplied > 0 ? " · 환율 " + pfFxApplied.toLocaleString("ko-KR") + "원" : "");
     else if (manual) msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본값으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
     else if (count > 0) msg.textContent = "저장된 내 포트폴리오 " + count + "종목을 불러올 수 있어요";
@@ -2445,7 +2446,7 @@
           el.statusEl.textContent = "최근 1년간 지급된 배당이 없어 0원으로 계산했어요.";
         } else {
           var span = document.createElement("span");
-          span.textContent = (isFetchError ? "⚠ " : "") + r.message;
+          span.innerHTML = (isFetchError ? RLIcon("warn", "rl-ic rl-ic-inline") : "") + r.message;
           el.statusEl.appendChild(span);
           if (isFetchError) {
             var btn = document.createElement("button");
@@ -2556,18 +2557,18 @@
       els.limitFill.style.width = "0%";
       els.limitSub.textContent = "선택한 조건(" + fLabel + ")에 해당하는 종목이 없어요 · 2,000만 문턱 제외";
       els.limitMsg.hidden = false;
-      els.limitMsg.innerHTML = "ℹ️ 선택한 조건에 해당하는 종목이 없어 합계가 0원이에요. 내 포트폴리오에서 다른 계좌·별칭을 골라 보세요.";
+      els.limitMsg.innerHTML = RLIcon("info", "rl-ic rl-ic-inline") + "선택한 조건에 해당하는 종목이 없어 합계가 0원이에요. 내 포트폴리오에서 다른 계좌·별칭을 골라 보세요.";
     } else if (onlyTaxFree) {
       els.limitPct.textContent = "0.0%";
       els.limitFill.style.width = "0%";
       els.limitSub.textContent = "절세계좌만 선택됨 · 2,000만 문턱 제외";
       els.limitMsg.hidden = false;
-      els.limitMsg.innerHTML = "✅ 선택한 종목이 전부 절세계좌(" + esc(tfNames.join("·")) + ")라 2,000만 원 문턱(종합과세·건보료) 대상 배당이 0원이에요.";
+      els.limitMsg.innerHTML = RLIcon("check-circle", "rl-ic rl-ic-inline") + "선택한 종목이 전부 절세계좌(" + esc(tfNames.join("·")) + ")라 2,000만 원 문턱(종합과세·건보료) 대상 배당이 0원이에요.";
     } else if (gross > FIN_LIMIT) {
       els.limitBox.classList.add("over");
       els.limitSub.textContent = limPre + "일반계좌 세전 연 배당 " + fmtWon(gross) + " / 20,000,000원 · 한도 초과 " + fmtWon(gross - FIN_LIMIT) + tfSuffix;
       els.limitMsg.hidden = false;
-      els.limitMsg.innerHTML = (filterOn ? "⚠️ 선택한 일반계좌는 금융소득 2,000만 원 한도를 넘었어요." : "⚠️ 금융소득 2,000만 원 한도를 넘었어요.") + " 초과분은 종합과세(6~45%)와 건강보험료 추가 부과 대상이 될 수 있어요. <a href=\"./\">계산기에서 정확한 세금·건보료 확인 →</a>";
+      els.limitMsg.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + (filterOn ? "선택한 일반계좌는 금융소득 2,000만 원 한도를 넘었어요." : "금융소득 2,000만 원 한도를 넘었어요.") + " 초과분은 종합과세(6~45%)와 건강보험료 추가 부과 대상이 될 수 있어요. <a href=\"./\">계산기에서 정확한 세금·건보료 확인 →</a>";
     } else {
       els.limitSub.textContent = limPre + "일반계좌 세전 연 배당 " + fmtWon(gross) + " / 20,000,000원 · 여유 " + fmtWon(FIN_LIMIT - gross) + tfSuffix;
       if (pct >= 80) {
@@ -2584,7 +2585,7 @@
 
     // 오류 종목 안내
     if (model.errors.length > 0) {
-      var html = "⚠️ " + model.errors.length + "개 종목은 계산에서 제외했어요. 나머지 종목은 정상적으로 반영했습니다.";
+      var html = RLIcon("warn", "rl-ic rl-ic-inline") + model.errors.length + "개 종목은 계산에서 제외했어요. 나머지 종목은 정상적으로 반영했습니다.";
       for (var i = 0; i < model.errors.length; i++) {
         var e = model.errors[i];
         html += "<span class=\"err-line\">· <strong>" + esc(e.sym || "(티커 없음)") + "</strong> — " + esc(e.message) + "</span>";
@@ -2636,7 +2637,7 @@
     if (ynote) {
       ynote.hidden = !past;
       if (past) {
-        ynote.innerHTML = 'ℹ️ ' + esc(yi.y + "년") + '은 <a href="./portfolio.html#ledger">배당 실수령 기록</a>에 남긴 실제 입금 기록 ' + model.entryCount + '건 기준이에요. 기록장 금액은 세후(실수령) 기준이라 세전은 세율(미국 15% · 국내 15.4%)로 환산했어요.' + (calFilterActive() ? ' 계좌·별칭 필터는 과거 연도 기록에 적용되지 않아요.' : '');
+        ynote.innerHTML = RLIcon("info", "rl-ic rl-ic-inline") + esc(yi.y + "년") + '은 <a href="./portfolio.html#ledger">배당 실수령 기록</a>에 남긴 실제 입금 기록 ' + model.entryCount + '건 기준이에요. 기록장 금액은 세후(실수령) 기준이라 세전은 세율(미국 15% · 국내 15.4%)로 환산했어요.' + (calFilterActive() ? ' 계좌·별칭 필터는 과거 연도 기록에 적용되지 않아요.' : '');
       } else {
         ynote.innerHTML = "";
       }
@@ -2842,7 +2843,7 @@
     var modeText = past ? ("배당 실수령 기록 · " + (after ? "세후" : "세전 환산")) : ((after ? "세후" : "세전") + " · " + (isUsdMode() ? "달러 환산" : "원화 환산") + (ledgerFixed ? " · 기록으로 확정" : ""));
     el.setAttribute("data-month", String(m));
     var html = '<div class="md-head"><span class="md-month-wrap"><span class="md-month">' + (m + 1) + '월</span>' +
-      (ledgerFixed ? '<span class="mc-conf-pill md-conf-pill" title="배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요">✓ 확정</span>' : '') +
+      (ledgerFixed ? '<span class="mc-conf-pill md-conf-pill" title="배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요"><svg class="rl-ic rl-ic-xs rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>확정</span>' : '') +
       (planned ? '<span class="mc-plan-pill" title="' + (next ? "최근 1년 배당 패턴 기준 예상 · 지급 전" : "최근 1년 기준 추정 · 지급·기록 전") + '">예정</span>' : '') +
       '</span><span class="md-total">' + fmtMoney(mo.total) + '</span></div>' +
       '<p class="md-sub">' + modeText + '</p>';
@@ -2931,7 +2932,7 @@
       /* v44-66: 배당 실수령 기록(rl_dividend_log_v1)에 기록이 있는 달 = ✓ 확정 */
       var ledgerFixed = !past && !!(model.ledgerMonths && model.ledgerMonths[m]);
       html += "<div class=\"month-card" + (zero ? " zero" : "") + (selectedMonth === m ? " active" : "") + "\" data-month=\"" + m + "\">";
-      html += "<div class=\"mc-head\"><span class=\"mc-name-wrap\"><span class=\"mc-name\">" + (m + 1) + "월</span>" + (ledgerFixed ? "<span class=\"mc-conf-pill\" title=\"배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요\" aria-label=\"확정\">✓ 확정</span>" : "") + (planned ? "<span class=\"mc-plan-pill\" title=\"" + pillTitle + "\" aria-label=\"" + pillAria + "\">예정</span>" : "") + "</span><span class=\"mc-total\">" + fmtMoney(mo.total) + "</span></div>";
+      html += "<div class=\"mc-head\"><span class=\"mc-name-wrap\"><span class=\"mc-name\">" + (m + 1) + "월</span>" + (ledgerFixed ? "<span class=\"mc-conf-pill\" title=\"배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요\" aria-label=\"확정\"><svg class='rl-ic rl-ic-xs rl-ic-x' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='m5 12.5 4.5 4.5L19 7'/></svg>확정</span>" : "") + (planned ? "<span class=\"mc-plan-pill\" title=\"" + pillTitle + "\" aria-label=\"" + pillAria + "\">예정</span>" : "") + "</span><span class=\"mc-total\">" + fmtMoney(mo.total) + "</span></div>";
       if (mo.items.length > 0) {
         html += "<div class=\"mc-items\">";
         for (var i = 0; i < mo.items.length; i++) {
@@ -4080,7 +4081,7 @@
       var on = o.y === yi.y;
       html += '<button type="button" class="y18-opt' + (on ? " on" : "") + '" role="radio" aria-checked="' + (on ? "true" : "false") + '" data-year="' + o.y + '" data-kind="' + o.kind + '">' +
         '<span class="y18-opt-tx"><span class="y18-opt-label">' + esc(o.label) + '</span><span class="y18-opt-desc">' + esc(yearOptDesc(o)) + '</span></span>' +
-        '<span class="y18-opt-chk" aria-hidden="true">' + (on ? "✓" : "") + '</span>' +
+        '<span class="y18-opt-chk" aria-hidden="true">' + (on ? RLIcon("check") : "") + '</span>' +
         '</button>';
     }
     list.innerHTML = html;
@@ -4362,9 +4363,9 @@
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./rl-info.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./rl-info.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -251,7 +251,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap">
@@ -298,9 +299,9 @@
         <div class="feature"><strong>내 포트폴리오 · 멀티 포트폴리오 (자산)</strong><span>보유 종목·수량·평단·수익률과 도넛 비중을 기록하고, <code>[전체 | 내 계좌 | 아내 계좌 | + 추가]</code>로 여러 계좌를 나눠 저장·전환해요. 비중은 <code>비중</code> 전용 화면에서 크게 봅니다.</span></div>
         <div class="feature"><strong>배당 실수령 기록</strong><span>실제 입금된 배당을 날짜·종목·계좌별로 남기면 월별 막대와 <code>금융소득 2,000만 원</code> 실수령 한도 트래커가 자동으로 갱신돼요.</span></div>
         <div class="feature"><strong>월별 배당 (분석)</strong><span>보유 종목의 1~12월 예상 배당금을 월별 막대·달력으로 보고, 배당락·지급일 일정과 <code>.ics</code> 내보내기를 쓸 수 있어요.</span></div>
-        <div class="feature"><strong>파이어 · 목표 월배당 (분석)</strong><span>은퇴 가능 시점·필요 자산을 <code>[그래프 | 은퇴 분석]</code> 2탭으로 — <code>🔥 파이어 D-데이</code>를 홈 1줄 카드로 띄우고, 목표 월배당까지 필요한 시드와 기간을 계산해요.</span></div>
+        <div class="feature"><strong>파이어 · 목표 월배당 (분석)</strong><span>은퇴 가능 시점·필요 자산을 <code>[그래프 | 은퇴 분석]</code> 2탭으로 — <code>파이어 D-데이</code>를 홈 1줄 카드로 띄우고, 목표 월배당까지 필요한 시드와 기간을 계산해요.</span></div>
         <div class="feature"><strong>계좌 배분 (분석)</strong><span>일반계좌·중개형 ISA·연금저축·IRP에 얼마씩 나눠 담을지 세금·건보료를 비교해 최적 배분과 리밸런싱 순서를 제안해요.</span></div>
-        <div class="feature"><strong>발굴 · 비교 · 백테스트 (발굴)</strong><span>배당 ETF·배당주 271종 랭킹과 <code>⚙ 필터</code>, 2~4종목 비교, 실제 시세 기반 과거 성과·미래 복리 백테스트.</span></div>
+        <div class="feature"><strong>발굴 · 비교 · 백테스트 (발굴)</strong><span>배당 ETF·배당주 317종 랭킹과 <code>필터</code>, 2~4종목 비교, 실제 시세 기반 과거 성과·미래 복리 백테스트.</span></div>
         <div class="feature"><strong>같은 조건끼리 비교</strong><span>이자·국내ETF 등과 국내 일반배당(2027년 지급분 가산율 11%)의 차이, 배당 금액별 한눈에 보기, 연봉별 '추가 세금 0원' 한도표까지.</span></div>
       </div>
       <p style="margin-top:12px;">계산기는 <strong>무료</strong>이고 <strong>회원가입·로그인이 없습니다</strong>. 입력한 연봉·배당금은 이용자 브라우저 안에서만 계산되고 서버로 전송·저장되지 않습니다.</p>
@@ -353,7 +354,7 @@
     <div class="card">
       <p>계산 결과가 이상하거나, 추가했으면 하는 기능이 있으면 아래 구글 폼으로 알려 주세요. <strong>로그인 없이</strong> 제출할 수 있고, 남겨 주신 연락처(선택)는 확인·회신 목적에만 사용합니다. 자세한 내용은 <a href="./privacy.html">개인정보처리방침</a>을 참고하세요.</p>
       <p>질문·배당 기록 공유·기능 요청은 <a href="https://cafe.naver.com/ronyanglab" target="_blank" rel="noopener noreferrer">공식 네이버 카페</a>에서도 나눌 수 있습니다.</p>
-      <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener">💡 기능 요청 / 오류 제보</a>
+      <a class="feedback-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf1-N0x0dyzL6Vzt2_sPgzRkd9GlWWdb9Iwuk567HW8jbj_6Q/viewform" target="_blank" rel="noopener"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M8.5 14.5a6 6 0 1 1 7 0c-.8.7-1.2 1.3-1.2 2.2H9.7c0-.9-.4-1.5-1.2-2.2z"/></svg>기능 요청 / 오류 제보</a>
       <p class="disclaimer" style="margin:8px 0 0;">※ 주민등록번호·계좌 비밀번호 등 민감한 개인정보는 적지 마세요. 오류 제보 시 계산기에 입력한 연봉·배당금 숫자와 배당 유형을 함께 적어 주시면 재현이 빠릅니다.</p>
     </div>
       </div>
@@ -364,16 +365,16 @@
     <div class="card">
       <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">화면 아래 5탭 <strong>홈 · 자산 · 분석 · 발굴 · 더보기</strong>로 나뉩니다.</p>
       <ul class="link-list">
-        <li><a href="./"><span>홈 <span class="desc">이번 달 예상 배당([세전 | 세후]) · 다가오는 배당 · 🔥 파이어 D-데이 카드</span></span><span class="arrow">→</span></a></li>
+        <li><a href="./"><span>홈 <span class="desc">이번 달 예상 배당([세전 | 세후]) · 다가오는 배당 · 파이어 D-데이 카드</span></span><span class="arrow">→</span></a></li>
         <li><a href="./portfolio.html"><span>자산 — 내 포트폴리오 <span class="desc">보유 종목·평단·수익률 · 멀티 포트폴리오 · 도넛 비중</span></span><span class="arrow">→</span></a></li>
         <li><a href="./calendar.html"><span>자산 — 월별 배당 <span class="desc">1~12월 예상 배당 · 배당락·지급일 달력</span></span><span class="arrow">→</span></a></li>
         <li><a href="./portfolio.html?tab=ledger"><span>자산 — 배당 실수령 기록 <span class="desc">실제 입금 기록 · 월별 막대 · 2,000만 원 실수령 한도 트래커</span></span><span class="arrow">→</span></a></li>
         <li><a href="./"><span>분석 — 세금 <span class="desc">배당소득세·건보료 계산기 · 절벽 손익분기 · 배당 금액별 한눈에 보기</span></span><span class="arrow">→</span></a></li>
         <li><a href="./portfolio.html#weight"><span>분석 — 비중 <span class="desc">포트폴리오 도넛 비중 전용 화면</span></span><span class="arrow">→</span></a></li>
         <li><a href="./allocate.html"><span>분석 — 계좌 배분 <span class="desc">일반·ISA·연금저축·IRP 절세 배분 · 리밸런싱 가이드</span></span><span class="arrow">→</span></a></li>
-        <li><a href="./fire.html"><span>분석 — 파이어 <span class="desc">은퇴 가능 시점·필요 자산 [그래프 | 은퇴 분석] · 🔥 D-데이</span></span><span class="arrow">→</span></a></li>
+        <li><a href="./fire.html"><span>분석 — 파이어 <span class="desc">은퇴 가능 시점·필요 자산 [그래프 | 은퇴 분석] · D-데이</span></span><span class="arrow">→</span></a></li>
         <li><a href="./goal.html"><span>분석 — 배당 목표 <span class="desc">목표까지 필요한 시드 · 예상 도달 기간</span></span><span class="arrow">→</span></a></li>
-        <li><a href="./ranking.html"><span>발굴 — ETF 랭킹 <span class="desc">배당 ETF·배당주 271종 · ⚙ 필터 · 정렬</span></span><span class="arrow">→</span></a></li>
+        <li><a href="./ranking.html"><span>발굴 — ETF 랭킹 <span class="desc">배당 ETF·배당주 317종 · 필터 · 정렬</span></span><span class="arrow">→</span></a></li>
         <li><a href="./compare.html"><span>발굴 — 종목 비교 <span class="desc">2~4종목 배당수익률·CAGR·MDD 나란히 비교</span></span><span class="arrow">→</span></a></li>
         <li><a href="./backtest.html"><span>발굴 — 백테스트 <span class="desc">과거 성과 · 미래 복리 2탭</span></span><span class="arrow">→</span></a></li>
         <li><a href="./more.html"><span>더보기 <span class="desc">모든 도구 · 가이드·FAQ · 사례집 · 다크 모드 · 백업/복원 · 문의하기</span></span><span class="arrow">→</span></a></li>
@@ -407,6 +408,7 @@
       <summary><span class="num">7</span><span class="acc-t">최근 업데이트<span class="acc-sub">최신 5개 · 이전 기록은 펼쳐서 보기</span></span><span class="chev" aria-hidden="true">▾</span></summary>
       <div class="acc-body">
         <ul class="update-list" id="updateList">
+        <li><span class="update-date">2026-12-31</span><span class="update-text">v44-73 — <b>네이티브 금융앱 폴리시 · ETF 30개씩 더보기 · 홈 빈 상태 개편</b>: ① <b>전 화면 UI 이모지 → 16px 단색 선형 SVG</b>(<code>rl-icons.js</code> · <code>.rl-ic</code> · <code>stroke="currentColor"</code> · <code>stroke-width="1.75"</code>) — <code>home</code> 배당 월급명세서 보기, <code>index</code> 결과 이미지 저장·공유·월급명세서 저장, <code>allocate</code> 내 플랜 폴더, <code>more</code>·<code>fire</code>·<code>goal</code>·<code>portfolio</code>·<code>calendar</code>·<code>ranking</code>·<code>backtest</code>·<code>compare</code>·<code>cases</code>의 버튼·제목·배지·빈 상태 정리(업데이트 로그 역사 문구는 유지) · ② <b>금융앱 타이포</b> — 큰 금액·KPI·실수령·배당 숫자 <code>font-variant-numeric: tabular-nums</code> + <code>letter-spacing: -0.03em</code> · <b>터치 눌림 피드백</b>(<code>:active scale(.975)</code> · <code>prefers-reduced-motion</code> 존중) · ③ <b>하단 5탭 바</b> — 플로팅 알약 → <b>바닥 밀착 풀폭 불투명</b>(라이트 <code>#FFFFFF</code> / 다크 <code>#1E1B18</code> · <code>border-radius: 0</code> · 뒤 글씨 비침 0 · 안전영역 패딩) · 가운데 <code>분석</code> 탭 아이콘을 원형 차트 선 SVG로 교체하고 라벨 상시 표시 · <code>맨 위로 ↑</code>는 탭바 위 우측 38px 원형 버튼으로 정리 · ④ <b><code>ranking.html</code></b> — ETF 목록 <b>30개씩 더보기</b>(<code>더보기 (30 / 317)</code> · 클릭마다 +30 · 검색·정렬·필터 변경 시 30개 리셋 · 검색·정렬·필터는 317종 전체 대상) · <code>?q=</code> 검색 연결 · ⑤ <b>홈 빈 상태(종목 0개)</b> — 상단 알약 배지 제거 · <code>배당과 세금, 한 곳에서</code> · <code>보유 종목 등록 시 월배당·건보료 자동 계산</code> · <code>[+ 내 종목 등록하기]</code>·<code>[샘플로 둘러보기]</code> · 빠른 메뉴 5개는 빈 상태에서 숨김 · <b>인기 배당 ETF TOP 5</b>(1억 투자 시 월 예상·배당수익률·<code>ranking.html?q=</code> 이동 · <code>전체 317종 보기</code>) 스냅샷 즉시 렌더 · 서비스워커 캐시 <code>ronyanglab-shell-v44-73</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-31</span><span class="update-text">v44-72 — <b>세금 슬림 조건 바 · 결과 단일 통합 · 3칸 분리</b>: ① <b>상단 초슬림 1줄 조건 바</b>(<code>#taxSlimBar</code>) — 기존 <code>#v39CalcSummary</code>의 큰 기준 연봉 입력칸·직장/지역 버튼·기본 소득공제 칩·안내·[직접 입력] 버튼을 첫 화면에서 빼고 <code>자동 연동 | 직장 · 연봉 5,000만 · 공제 150만 | [수정]</code> 한 줄로 → [수정]이 조건 수정 바텀시트(<code>#taxCondSheet</code>, 귀속연도·직장/지역·연봉·공제·배당 자동/직접 전환)를 연다 · ② <b>결과를 [세금 요약 | 상세 · 구간표] 탭 아래 <code>#taxSummaryCard</code> 안 <code>#taxUnified</code>로 단일 통합</b> — 월 실수령·연 실수령 → 세전/실효 배경 바 → <b>원천징수·추가 종소세·건보 3개의 개별 카드</b>(연한 배경·둥근 모서리·간격 7px) → 4색 게이지 → 문턱 게이지 → 부부 50:50 → 저장 버튼 · ③ 조건 시트에 <b>배당 입력 [포트폴리오 자동 | 직접 입력]</b> 세그먼트 추가 · 390×844 첫 화면에 슬림 바·탭·월 실수령·세전/실효·3칸·4색 게이지·문턱 카드까지 표시 · 서비스워커 캐시 <code>ronyanglab-shell-v44-72</code> · <code>compute()</code> 본문 불변</span></li>
         <li><span class="update-date">2026-12-31</span><span class="update-text">v44-71 — <b>세금 히어로 중복 제거 · 컴팩트화</b>: ① <b>세금 <code>index.html</code> 상단 히어로 카드</b> — 세전·원천징수·추가 종소세·건보 숫자가 두 번 보이던 아래 빨간 박스 2개(<code>추가 종합소득세 (연)</code> · <code>추가 건보료 (연)</code>) 제거 → <code>#c39sBrk</code> 요약 바 하나로 통합 · <code>세전 월/연</code> ↔ <code>실효 %</code> 배지 간격 10px · 원천징수·추가 종소세·건보 3칸 아래 <code>월 약 Y원</code> 보조줄 · 0원 초과 추가 종소세·건보는 빨간 강조, 0원은 흐린 회색 · ② <b>자동 연동 시 <code>#taxSummaryCard</code>의 <code>한눈에 보는 결과 / 실효 부담률</code> 제목줄 · KPI 3칸(<code>.kpi-grid</code>) 숨김</b>(위 요약과 중복 → 카드가 4색 게이지부터 시작, 직접 입력·포트폴리오 없음 모드에서는 유지) · 서비스워커 캐시 <code>ronyanglab-shell-v44-71</code> · <code>compute()</code> 본문 불변</span></li>
         <li><span class="update-date">2026-12-31</span><span class="update-text">v44-70 — <b>세전 요약 바 · 홈 깜빡임 제거 · 전 화면 숫자 점프 전수 정리</b>: ① <b>세금 <code>index.html</code> 상단 히어로 카드(c39s)</b> <code>연 실수령</code> 아래 <b>세전·공제 요약 바</b> — <code>세전 월 2,500,000원 (연 30,000,000원)</code> + <code>실효 18.5%</code> 배지 · <code>원천징수 (연)</code> <code>추가 종소세 (연)</code> <code>건보 (연)</code> 3칸(연 기준 <code>compute()</code> 값 그대로 1원 일치 · 빨간 박스 유지 · 라이트/다크) · 귀속연도·직장/지역·직접 입력 시 즉시 갱신 · ② <b>홈 <code>home.html</code> 배당 숫자 깜빡임 제거</b> — 종목 배당 이력이 하나씩 도착할 때마다 부분 합계로 다시 그리던 버그 수정: <code>pending &gt; 0</code> 동안 부분합 금지 · 마지막 정상 완료 결과 캐시 <code>rl_home_div_cache_v1</code>(포트폴리오 해시 포함)로 재진입 시 즉시 표시 · 완료 후 변경분만 1회 조용히 반영 · 첫 로딩은 <code>—</code> 스켈레톤 → 완료 시 1회 · ③ <b>전 화면 숫자 점프 정리</b> — <code>calendar.html</code>·<code>portfolio.html</code> 종목 fetch·공시 달력이 끝나기 전 부분합을 그리지 않고 완료 후 1회 렌더 · 마지막 성공 환율 캐시 <code>rl_last_fx_v1</code>(홈·월별 배당·포트폴리오·비교·랭킹·목표)로 1,350원 임시 환율 계산 방지 · 홈 <code>다가오는 배당</code> 폴백→실이력 금액 변경 제거(완료 후 1회) · 서비스워커 캐시 <code>ronyanglab-shell-v44-70</code> · <code>compute()</code> 본문 불변</span></li>
@@ -524,8 +526,8 @@
     <div class="footer-note">배당연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2027년 공식 요율 · 시세·배당 데이터 기준 <span id="aboutFnAsOf">최신</span> 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   /* v44-60: 아코디언(#해시) 딥링크 — 주소에 #id 가 있으면 그 아코디언을 펼치고 그 자리로 스크롤 */
   (function () {

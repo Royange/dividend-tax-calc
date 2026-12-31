@@ -847,6 +847,25 @@
   }
   .ob39-demo:active { background: var(--v-accent-soft); transform: scale(.99); }
   .ob39-demo:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 2px; }
+  /* v44-73: 빈 상태(종목 0개) — 빠른 메뉴 숨김 + 인기 배당 ETF 미리보기 카드 */
+  .q39[hidden] { display: none !important; }
+  .pop39 { margin-top: 18px; padding: 15px 16px 6px; border-radius: 22px; background: var(--v-card); box-shadow: 0 1px 3px rgba(18,25,22,.05); }
+  .pop39[hidden] { display: none !important; }
+  .pop39-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .pop39-head h2 { margin: 0; font-size: 16px; font-weight: 800; letter-spacing: -.03em; color: var(--v-ink); }
+  .pop39-head span { font-size: 11px; font-weight: 600; color: var(--v-muted); letter-spacing: -.01em; white-space: nowrap; }
+  .pop39-list { list-style: none; margin: 0; padding: 0; }
+  .pop39-row { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 9px 2px; border-top: 1px solid var(--v-line); text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+  .pop39-list li:first-child .pop39-row { border-top: 0; }
+  .pop39-id { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .pop39-id b { font-size: 14px; font-weight: 700; letter-spacing: -.02em; color: var(--v-ink); }
+  .pop39-id small { font-size: 11.5px; font-weight: 500; color: var(--v-muted); letter-spacing: -.015em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pop39-val { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; }
+  .pop39-val b { font-size: 14px; font-weight: 700; letter-spacing: -.03em; color: var(--v-ink); font-variant-numeric: tabular-nums; }
+  .pop39-val small { font-size: 11px; font-weight: 600; color: var(--v-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pop39-chev { width: 15px; height: 15px; flex: 0 0 auto; color: #9AA7A0; }
+  .pop39-all { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; margin-top: 2px; border-top: 1px solid var(--v-line); font-size: 12.5px; font-weight: 700; color: var(--v-accent-ink); letter-spacing: -.02em; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .pop39-all:active { opacity: .72; }
 
   /* 퀵 아이콘 5개 — v44-49 카드 그리드 → v44-64 이중 테두리 제거: 연한 민트 둥근 아이콘 + 라벨만 (토스/뱅크샐러드 스타일) */
   .q39 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 18px 12px 0; }
@@ -958,7 +977,8 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1000,7 +1020,7 @@
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
       <p class="h39-foot" id="heroFoot">금융소득종합과세(2,000만)까지 — 남음</p>
       <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i id="heroLimFill" style="width:0%"></i></div>
-      <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip">🧾 배당 월급명세서 보기</a>
+      <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
       <div class="h39-edit" id="heroGoalEdit" hidden>
         <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류 (내가 고른 1개만 홈에 표시)">
           <button type="button" class="h39-tab" role="tab" data-goal-type="monthly" aria-selected="false" aria-label="월 배당 목표">월 배당</button>
@@ -1036,11 +1056,10 @@
 
     <div id="heroOnboard" hidden>
       <div class="ob39">
-        <span class="ob39-badge">지금 바로 시작해 보세요</span>
-        <p class="ob39-title">내 종목을 넣어 보세요<br>이번 달 배당·세금이 한눈에</p>
-        <p class="ob39-sub">보유 종목과 수량만 넣으면 이번 달 배당·세금·목표가 자동으로 채워져요.</p>
-        <a class="ob39-cta" href="./portfolio.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>내 종목 등록하기</a>
-        <button type="button" class="ob39-demo" id="demoStartBtn">샘플로 체험하기</button>
+        <p class="ob39-title">배당과 세금,<br>한 곳에서</p>
+        <p class="ob39-sub">보유 종목 등록 시 월배당·건보료 자동 계산</p>
+        <a class="ob39-cta" href="./portfolio.html"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14"/><path d="M5 12h14"/></svg>내 종목 등록하기</a>
+        <button type="button" class="ob39-demo" id="demoStartBtn">샘플로 둘러보기</button>
       </div>
     </div>
   </section>
@@ -1058,7 +1077,7 @@
   <div class="fh39-toast" id="fireHomeToast" role="status" hidden></div>
 
   <!-- ② 퀵 아이콘 5개 (로냥랩 오리지널 라인 아이콘 — %·¥ 없음) -->
-  <nav class="q39" aria-label="빠른 메뉴">
+  <nav class="q39" id="quickNav" aria-label="빠른 메뉴">
     <a href="./">
       <span class="q39-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s7.5-3.8 7.5-9.5V5.2L12 2.3 4.5 5.2v6.8c0 5.7 7.5 9.5 7.5 9.5z"/><path d="m9 11.8 2.1 2.1 4-4.2"/></svg></span>
       세금
@@ -1082,6 +1101,13 @@
     </a>
   </nav>
 
+  <!-- v44-73: 빈 상태(종목 0개) 전용 — 인기 배당 ETF TOP 5 미리보기 (스냅샷 즉시 렌더 + 데이터 갱신) -->
+  <section class="pop39" id="homePopEtf" aria-label="인기 배당 ETF" hidden>
+    <div class="pop39-head"><h2>인기 배당 ETF</h2><span id="pop39AsOf">2026-12-30 기준</span></div>
+    <ul class="pop39-list" id="pop39List"><li><a class="pop39-row" href="./ranking.html?q=JEPQ"><span class="pop39-id"><b>JEPQ</b><small>JPMorgan 나스닥 커버드콜</small></span><span class="pop39-val"><b class="num">12.76%</b><small>1억 투자 시 월 90.4만 원</small></span><svg class="pop39-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li><li><a class="pop39-row" href="./ranking.html?q=SCHD"><span class="pop39-id"><b>SCHD</b><small>Schwab 미국 배당주 ETF</small></span><span class="pop39-val"><b class="num">3.05%</b><small>1억 투자 시 월 21.6만 원</small></span><svg class="pop39-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li><li><a class="pop39-row" href="./ranking.html?q=458730"><span class="pop39-id"><b>458730</b><small>TIGER 미국배당다우존스</small></span><span class="pop39-val"><b class="num">2.87%</b><small>1억 투자 시 월 20.2만 원</small></span><svg class="pop39-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li><li><a class="pop39-row" href="./ranking.html?q=O"><span class="pop39-id"><b>O</b><small>Realty Income 리츠</small></span><span class="pop39-val"><b class="num">5.52%</b><small>1억 투자 시 월 39.1만 원</small></span><svg class="pop39-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li><li><a class="pop39-row" href="./ranking.html?q=JEPI"><span class="pop39-id"><b>JEPI</b><small>JPMorgan 미국 주식 커버드콜</small></span><span class="pop39-val"><b class="num">8.11%</b><small>1억 투자 시 월 57.4만 원</small></span><svg class="pop39-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a></li></ul>
+    <a class="pop39-all" id="pop39All" href="./ranking.html"><span>전체 <b id="pop39Count">317</b>종 보기</span><span aria-hidden="true">→</span></a>
+  </section>
+
   <!-- ③ 이번 주 배당 (박스 없는 얇은 선 리스트 · 최대 3줄) -->
   <section class="wk39" id="weekSec" aria-label="다가오는 배당" hidden>
     <div class="s39-h">
@@ -1101,15 +1127,15 @@
 <section class="wk39-info-sheet" id="weekInfoSheet" role="dialog" aria-modal="true" aria-labelledby="weekInfoTitle" hidden>
   <div class="wk39-info-head">
     <h2 id="weekInfoTitle">공시 기준 안내</h2>
-    <button type="button" class="wk39-info-x" id="weekInfoClose" aria-label="닫기">✕</button>
+    <button type="button" class="wk39-info-x" id="weekInfoClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-72"></script>
-<script src="./demo-session.js?v=44-72"></script>
-<script src="./rl-ledger.js?v=44-72"></script>
-<script src="./rl-calview.js?v=44-72"></script>
+<script src="./rl-portfolio.js?v=44-73"></script>
+<script src="./demo-session.js?v=44-73"></script>
+<script src="./rl-ledger.js?v=44-73"></script>
+<script src="./rl-calview.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -1237,6 +1263,11 @@
     fireHomeBar: document.getElementById("fireHomeBar"),
     fireHomeHide: document.getElementById("fireHomeHide"),
     fireHomeToast: document.getElementById("fireHomeToast"),
+    quickNav: document.getElementById("quickNav"),
+    popEtf: document.getElementById("homePopEtf"),
+    pop39List: document.getElementById("pop39List"),
+    pop39AsOf: document.getElementById("pop39AsOf"),
+    pop39Count: document.getElementById("pop39Count"),
   };
 
   /* ---------- 저장된 내 포트폴리오 판별 (v33 autoSeed 가드 유지) ---------- */
@@ -2302,23 +2333,23 @@
     var ageTxt = snap.targetAge ? esc(String(snap.targetAge)) : "";
     card.classList.toggle("is-done", achieved);
     if (achieved) {
-      els.fireHomeLine.innerHTML = "🎉 <b>파이어 달성!</b>";
+      els.fireHomeLine.innerHTML = RLIcon("party", "rl-ic rl-ic-inline") + "<b>파이어 달성!</b>";
       els.fireHomeSub.hidden = true;
       els.fireHomeSub.textContent = "";
       els.fireHomeBar.style.width = "100%";
     } else if (snap.reached === false) {
-      els.fireHomeLine.innerHTML = "🔥 파이어 목표 · 90세까지 도달 어려움 <span class=\"fh39-pct\">(" + pctInt + "%)</span>";
+      els.fireHomeLine.innerHTML = RLIcon("flame", "rl-ic rl-ic-inline") + "파이어 목표 · 90세까지 도달 어려움 <span class=\"fh39-pct\">(" + pctInt + "%)</span>";
       els.fireHomeSub.hidden = true;
       els.fireHomeSub.textContent = "";
       els.fireHomeBar.style.width = pct.toFixed(1) + "%";
     } else if (!ageTxt || daysLeft === null) {
-      els.fireHomeLine.innerHTML = "🔥 파이어 목표" + (ageTxt ? " <b>" + ageTxt + "</b>" : "") +
+      els.fireHomeLine.innerHTML = RLIcon("flame", "rl-ic rl-ic-inline") + "파이어 목표" + (ageTxt ? " <b>" + ageTxt + "</b>" : "") +
         " <span class=\"fh39-pct\">(" + pctInt + "%)</span>";
       els.fireHomeSub.hidden = true;
       els.fireHomeSub.textContent = "";
       els.fireHomeBar.style.width = pct.toFixed(1) + "%";
     } else {
-      els.fireHomeLine.innerHTML = "🔥 파이어 목표 <b>" + ageTxt + "</b> · <b class=\"fh39-dday\">D-" +
+      els.fireHomeLine.innerHTML = RLIcon("flame", "rl-ic rl-ic-inline") + "파이어 목표 <b>" + ageTxt + "</b> · <b class=\"fh39-dday\">D-" +
         daysLeft.toLocaleString("ko-KR") + "일</b> <span class=\"fh39-pct\">(" + pctInt + "%)</span>";
       var s10 = Number(snap.save10Days);
       if (isFinite(s10) && s10 > 0) {
@@ -2363,6 +2394,62 @@
     if (els.heroSaved) els.heroSaved.hidden = first;
     if (els.heroOnboard) els.heroOnboard.hidden = !first;
     if (els.weekSec) els.weekSec.hidden = first;
+    /* v44-73: 빈 상태(종목 0개)에서만 빠른 메뉴 5개를 숨기고 인기 배당 ETF 미리보기를 띄운다 */
+    if (els.quickNav) els.quickNav.hidden = first;
+    if (els.popEtf) els.popEtf.hidden = !first;
+  }
+
+  /* ---------- v44-73: 빈 상태 인기 배당 ETF 미리보기 (스냅샷 즉시 · data/dividend-etfs.json 갱신) ---------- */
+  var POP39_SNAP = {
+    asOf: "2026-12-30", total: 317,
+    items: [
+      { sym: "JEPQ", name: "JPMorgan 나스닥 커버드콜", y: 12.76, m: 903833 },
+      { sym: "SCHD", name: "Schwab 미국 배당주 ETF", y: 3.05, m: 216042 },
+      { sym: "458730", name: "TIGER 미국배당다우존스", y: 2.87, m: 202335 },
+      { sym: "O", name: "Realty Income 리츠", y: 5.52, m: 391000 },
+      { sym: "JEPI", name: "JPMorgan 미국 주식 커버드콜", y: 8.11, m: 574458 }
+    ]
+  };
+  function pop39Chev() {
+    return '<svg class="pop39-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+  }
+  function pop39RowHtml(it) {
+    var m = Number(it.m) || 0;
+    var manTxt = (Math.round(m / 10000 * 10) / 10).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    var yTxt = (Number(it.y) || 0).toFixed(2) + "%";
+    return '<li><a class="pop39-row" href="./ranking.html?q=' + encodeURIComponent(String(it.sym || "")) + '">' +
+      '<span class="pop39-id"><b>' + esc(it.sym || "") + '</b><small>' + esc(it.name || "") + '</small></span>' +
+      '<span class="pop39-val"><b class="num">' + yTxt + '</b><small>1억 투자 시 월 ' + manTxt + '만 원</small></span>' +
+      pop39Chev() + '</a></li>';
+  }
+  function renderPopularEtfs(data) {
+    if (!els.pop39List) return;
+    var d = (data && data.items && data.items.length) ? data : POP39_SNAP;
+    var rows = "";
+    for (var i = 0; i < d.items.length; i++) rows += pop39RowHtml(d.items[i]);
+    els.pop39List.innerHTML = rows;
+    if (els.pop39AsOf) els.pop39AsOf.textContent = (d.asOf || POP39_SNAP.asOf) + " 기준";
+    if (els.pop39Count) els.pop39Count.textContent = String(d.total || POP39_SNAP.total || 317);
+  }
+  function loadPopularEtfs() {
+    renderPopularEtfs(POP39_SNAP);
+    if (!window.fetch) return;
+    fetch("./data/dividend-etfs.json", { method: "GET", cache: "no-store", headers: { "Accept": "application/json" } })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (j) {
+        if (!j || !Array.isArray(j.items) || !j.items.length) return;
+        var arr = j.items.slice().sort(function (a, b) {
+          return (Number(a.popularity) || 999) - (Number(b.popularity) || 999);
+        }).slice(0, 5).map(function (it) {
+          return {
+            sym: String(it.ticker || it.sym || ""),
+            name: it.name || "",
+            y: Number(it.yieldPct) || 0,
+            m: Number(it.monthlyAfterTaxPer100m) || Math.round(100000000 * (Number(it.yieldPct) || 0) / 100 * 0.85 / 12)
+          };
+        });
+        if (arr.length) renderPopularEtfs({ asOf: j.asOf || POP39_SNAP.asOf, total: Number(j.count) || j.items.length, items: arr });
+      }).catch(function () {});
   }
 
   function renderAll() {
@@ -2533,6 +2620,7 @@
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && els.weekInfoSheet && !els.weekInfoSheet.hidden) setOpen(false); });
   }
 
+  loadPopularEtfs();
   applyVisitMode();
   bindGoal();
   bindDemo();
@@ -2664,8 +2752,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

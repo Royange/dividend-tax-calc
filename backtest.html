@@ -680,7 +680,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-72" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-73" />
+  <script src="./rl-icons.js?v=44-73"></script>
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #163A2B; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -728,7 +729,7 @@
   </div>
 
   <div class="notice warn" id="demoNotice" hidden>
-    <span class="notice-title">🔧 미리보기 모드 — 아직 Worker 주소가 연결되지 않았어요</span>
+    <span class="notice-title"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>미리보기 모드 — 아직 Worker 주소가 연결되지 않았어요</span>
     <p>지금은 실제 시세가 아닌 <strong>예시(모의) 데이터</strong>로 화면을 보여 주고 있습니다. Cloudflare Worker 주소를 받으면 코드 안의 <code>WORKER_BASE_URL</code> 한 줄만 바꿔 실제 과거 시세(Yahoo Finance)로 바로 동작합니다.</p>
   </div>
 
@@ -903,7 +904,7 @@
     <div class="bt-sheet-handle" aria-hidden="true"></div>
     <div class="bt-sheet-head">
       <h2 id="cfgSheetTitle">백테스트 설정</h2>
-      <button type="button" class="bt-sheet-x" id="cfgCloseX" aria-label="닫기">✕</button>
+      <button type="button" class="bt-sheet-x" id="cfgCloseX" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <div class="bt-sheet-body" id="cfgSheetBody">
       <div class="bt-sheet-sec">
@@ -1056,7 +1057,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
 </div>
 
-<script src="./demo-session.js?v=44-72"></script>
+<script src="./demo-session.js?v=44-73"></script>
 <script>
 (function () {
   "use strict";
@@ -1984,7 +1985,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     if (linked) {
       if (link) { link.hidden = false; link.textContent = "수정 →"; }
       if (btn) btn.hidden = true;
-      msg.textContent = "✓ 내 포트폴리오 " + count + "종목 자동 연동됨 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
+      msg.innerHTML = RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + count + "종목 자동 연동됨 (비중 자동)" + (pfInitMan > 0 ? " · 초기 투자금 " + fmtMan(pfInitMan) : "");
     } else if (manual && count > 0) {
       if (link) link.hidden = true;
       if (btn) { btn.hidden = false; btn.textContent = "포트폴리오 값으로 되돌리기"; }
@@ -3667,7 +3668,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   }
 
   function showError(msg) {
-    elErrorBox.textContent = "⚠️ " + msg;
+    elErrorBox.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + msg;
     elErrorBox.hidden = false;
   }
   function hideError() { elErrorBox.hidden = true; elErrorBox.textContent = ""; }
@@ -3732,8 +3733,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         await applyBenchmark(seq, analysis, range, interval, initialWon, monthlyWon);
         if (seq !== runSeq) return;
       }
-      elStatusHint.textContent = IS_DEMO
-        ? "🔧 예시(모의) 데이터로 계산 중 — Worker 주소를 연결하면 실제 과거 시세로 계산됩니다."
+      elStatusHint.innerHTML = IS_DEMO
+        ? RLIcon("gear", "rl-ic rl-ic-inline") + "예시(모의) 데이터로 계산 중 — Worker 주소를 연결하면 실제 과거 시세로 계산됩니다."
         : "마지막 계산 완료 · 입력값을 바꾸면 자동으로 다시 계산합니다.";
     } catch (err) {
       if (seq !== runSeq) return;
@@ -3804,7 +3805,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       }
       if (altItems.length > 0) {
         altHtml = '<div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
-          '<span style="font-size:12px;font-weight:700;">💡 대체 추천 (클릭 시 교체):</span>';
+          '<span style="font-size:12px;font-weight:700;">' + RLIcon("bulb", "rl-ic rl-ic-inline") + '대체 추천 (클릭 시 교체):</span>';
         for (var ai = 0; ai < altItems.length; ai++) {
           var it = altItems[ai];
           altHtml += '<button type="button" class="chip" data-alt-from="' + esc(it.from) + '" data-alt-to="' + esc(it.to) + '" ' +
@@ -3818,7 +3819,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         : "→ 더 긴 과거 기간을 보려면 <strong>" + lateNames + "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 위 <strong>미래 복리</strong> 탭에서도 10~30년을 확인할 수 있어요.";
       adjustNote = prefix + " 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) + "년</strong>(" +
         fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 계산됐어요.";
-      elRangeAdjustNotice.innerHTML = "⚠️ " + adjustNote + "<div style=\"margin-top:6px;font-weight:500;font-size:12.5px;line-height:1.5;\">" + adjustTip + "</div>" + altHtml;
+      elRangeAdjustNotice.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + adjustNote + "<div style=\"margin-top:6px;font-weight:500;font-size:12.5px;line-height:1.5;\">" + adjustTip + "</div>" + altHtml;
       var altBtns = elRangeAdjustNotice.querySelectorAll("button[data-alt-to]");
       for (var bi = 0; bi < altBtns.length; bi++) {
         altBtns[bi].addEventListener("click", function () {
@@ -3942,7 +3943,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function showBenchMessage(sym, msg) {
     var box = document.getElementById("benchSummary");
     box.hidden = false;
-    box.innerHTML = '<div class="bench-msg">⚠️ 벤치마크 ' + esc(sym) + ' 비교 불가 — ' + esc(msg) + ' 내 포트폴리오 결과는 그대로 표시합니다.</div>';
+    box.innerHTML = '<div class="bench-msg">' + RLIcon("warn", "rl-ic rl-ic-inline") + '벤치마크 ' + esc(sym) + ' 비교 불가 — ' + esc(msg) + ' 내 포트폴리오 결과는 그대로 표시합니다.</div>';
   }
 
   function addBenchmarkToChart(analysis, bench) {
@@ -4648,7 +4649,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     }
     elDemoNotice.hidden = !IS_DEMO;
     if (IS_DEMO) {
-      elStatusHint.textContent = "🔧 미리보기 모드 — 예시(모의) 데이터로 화면을 먼저 보여 드립니다.";
+      elStatusHint.innerHTML = RLIcon("gear", "rl-ic rl-ic-inline") + "미리보기 모드 — 예시(모의) 데이터로 화면을 먼저 보여 드립니다.";
     }
     initChart();
     initSimChart();
@@ -4726,9 +4727,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-72" defer></script>
-<script src="./rl-info.js?v=44-72" defer></script>
-<script src="./nav-drawer.js?v=44-72" defer></script>
+<script src="./pwa-banner.js?v=44-73" defer></script>
+<script src="./rl-info.js?v=44-73" defer></script>
+<script src="./nav-drawer.js?v=44-73" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
