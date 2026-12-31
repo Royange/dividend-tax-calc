@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-71** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-72** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-71'`** + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-72'`** + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -76,6 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-72** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 해결됨(v44-72): **세금 슬림 조건 바·결과 단일 통합·3칸 분리** — ① `index.html` 상단 `#v39CalcSummary`(큰 기준 연봉 입력·직장/지역 버튼·공제 칩·안내·[직접 입력]) 제거 → 귀속연도 줄 아래 **슬림 1줄 조건 바** `#taxSlimBar`(`자동 연동` 태그 · `직장 · 연봉 5,000만 · 공제 150만` / 지역 `지역 · …` / 직접 입력 `배당 … · 연봉 … · 공제 …` · `[수정]` → `#taxCondSheet`). 숫자는 말줄임 없이 한 줄에 다 보이고, 길면 글자 크기만 0.5px씩 줄여 맞춤. ② 결과를 2탭 아래 `#taxSummaryCard` 안 `#taxUnified`로 단일 통합(월 실수령 → 세전/실효 배경 바 → **원천징수·추가 종소세·건보 3칸 개별 카드** → 4색 게이지 → 문턱 → 부부 50:50 → 저장). 자동 연동 시 제목줄·`#resultHero`·`.kpi-grid` 숨김, 포트폴리오 없음·`?from=` 모드는 기존 유지. ③ 조건 시트에 **배당 입력 [포트폴리오 자동 | 직접 입력]** 세그먼트 추가 — 모든 조건 수정이 시트 1곳에서 끝남 · `compute()` 본문 불변(sha256 유지).
 - **v44-71** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - 해결됨(v44-71): **세금 히어로 중복 제거·컴팩트화** — ① `index.html` `#v39CalcSummary` 안의 큰 빨간 박스 2개(`추가 종합소득세 (연)` · `추가 건보료 (연)` · `.c39s-grid`) 제거 → `#c39sBrk` 요약 바 하나로 통합 · 첫 줄 `세전 월 {월}원 (연 {연}원)` ↔ `실효 {부담률}%` 배지 `gap: 10px`(390px에서도 안 붙음) · 둘째 줄 3칸 아래 작은 보조줄 `월 약 Y원`(원천징수·추가 종소세·건보) · 추가 종소세·건보는 `0원` 초과 시 빨간 강조(`.is-pay`), `0원`은 흐린 회색(`.is-zero`) · ② 자동 연동(`body.rl-calc-auto`)일 때 `#taxSummaryCard > .card-title`(`한눈에 보는 결과 / 실효 부담률`) · KPI 3칸(`.kpi-grid`) 숨김 + 카드 상단 여백 12px(카드가 4색 게이지부터 시작) — 직접 입력·포트폴리오 없음 모드에서는 `#resultHero`·제목줄 그대로 · `compute()` 본문 불변(sha256 유지).
 - **v44-70** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
