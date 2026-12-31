@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-70** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-71** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-70'`** + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-71'`** + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -76,6 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-71** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 해결됨(v44-71): **세금 히어로 중복 제거·컴팩트화** — ① `index.html` `#v39CalcSummary` 안의 큰 빨간 박스 2개(`추가 종합소득세 (연)` · `추가 건보료 (연)` · `.c39s-grid`) 제거 → `#c39sBrk` 요약 바 하나로 통합 · 첫 줄 `세전 월 {월}원 (연 {연}원)` ↔ `실효 {부담률}%` 배지 `gap: 10px`(390px에서도 안 붙음) · 둘째 줄 3칸 아래 작은 보조줄 `월 약 Y원`(원천징수·추가 종소세·건보) · 추가 종소세·건보는 `0원` 초과 시 빨간 강조(`.is-pay`), `0원`은 흐린 회색(`.is-zero`) · ② 자동 연동(`body.rl-calc-auto`)일 때 `#taxSummaryCard > .card-title`(`한눈에 보는 결과 / 실효 부담률`) · KPI 3칸(`.kpi-grid`) 숨김 + 카드 상단 여백 12px(카드가 4색 게이지부터 시작) — 직접 입력·포트폴리오 없음 모드에서는 `#resultHero`·제목줄 그대로 · `compute()` 본문 불변(sha256 유지).
 - **v44-70** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - 해결됨(v44-70): **세전 요약 바 · 홈 깜빡임 제거 · 전 화면 숫자 점프 전수 정리** — ① `index.html` 상단 히어로 카드(`#v39CalcSummary`) `연 실수령` 아래 요약 바 `#c39sBrk` — `세전 월 {월}원 (연 {연}원)` + `실효 {부담률}%` 배지 · `원천징수 (연)` · `추가 종소세 (연)` · `건보 (연)` 3칸(연 기준 `compute()` 값 그대로 1원 일치 · 0원은 `0원`) · 라이트 `#F3F6F4` / 다크 `#26221E` · 귀속연도·직장/지역·직접 입력 시 즉시 갱신 · ② `home.html` 배당금액 깜빡임 제거 — `pending > 0` 동안 부분 합계 금지(이전 `divNowTotalBefore` 임시 추정·종목별 부분합 제거) · 마지막 정상 완료 결과 `rl_home_div_cache_v1`(hash·taxMode·fxRate·months[12]·monthsBefore[12]) 저장 → 재진입 시 같은 해시면 즉시 표시 · 모든 fetch+공시 달력+환율 완료 후 변경분만 1회 반영 · 캐시 불일치·첫 로딩은 `—` 스켈레톤 → 완료 시 1회 · `heroAmount[data-div-state]` · ③ 전 화면 점프 정리 — `calendar.html`·`portfolio.html` 은 행 상태만 먼저 갱신하고 합계·히어로·차트·비중은 종목 fetch + `dividend-calendar.json` 완료 후 1회 렌더 · `rl_last_fx_v1`(마지막 성공 환율 캐시) 공유(홈·월별 배당·포트폴리오·비교·랭킹·목표, 첫 진입 `fetchFx` 전 1,350원 계산 방지) · 홈 `다가오는 배당`/달력 뷰는 폴백 이력으로 먼저 그리지 않고 완료 후 1회 · 검수 결과 index·ranking·goal·fire·allocate·compare 는 변경 없음(숫자 깜빡임 0) · `compute()` 본문 불변(sha256 유지).
 - **v44-69** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
