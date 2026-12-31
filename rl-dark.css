@@ -36,7 +36,7 @@ b, strong { font-weight: 700; }
   :root:not([data-theme="light"]) :where(input, select, textarea)::placeholder { color: #8E8277; -webkit-text-fill-color: #8E8277; opacity: 1; }
   :root:not([data-theme="light"]) :where(input, select, textarea):disabled { color: #8E8277; -webkit-text-fill-color: #8E8277; opacity: .75; }
   :root:not([data-theme="light"]) .card, :root:not([data-theme="light"]) .dc, :root:not([data-theme="light"]) .hero, :root:not([data-theme="light"]) .mc39, :root:not([data-theme="light"]) .ob39, :root:not([data-theme="light"]) .c39-up, :root:not([data-theme="light"]) .c39s { box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28); }
-  :root:not([data-theme="light"]) .h39-payslip { background: #1E322D; border-color: #4EB39E; color: #7AD8C3; }
+  :root:not([data-theme="light"]) .h39-heroacts { --acts-bg: #1B2E28; --acts-line: rgba(122,216,195,.30); --acts-ink: #8FE0C6; }
   :root:not([data-theme="light"]) .h39-edit { box-shadow: 0 1px 2px rgba(0,0,0,.35); }
   :root:not([data-theme="light"]) .h39-save { background: #4EA885; color: #10201C; }
   :root:not([data-theme="light"]) .h39-tab.on { background: #F3EDE6; border-color: #F3EDE6; color: #141210; }
@@ -165,7 +165,7 @@ b, strong { font-weight: 700; }
   :root[data-theme="dark"] :where(input, select, textarea)::placeholder { color: #8E8277; -webkit-text-fill-color: #8E8277; opacity: 1; }
   :root[data-theme="dark"] :where(input, select, textarea):disabled { color: #8E8277; -webkit-text-fill-color: #8E8277; opacity: .75; }
   :root[data-theme="dark"] .card, :root[data-theme="dark"] .dc, :root[data-theme="dark"] .hero, :root[data-theme="dark"] .mc39, :root[data-theme="dark"] .ob39, :root[data-theme="dark"] .c39-up, :root[data-theme="dark"] .c39s { box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28); }
-  :root[data-theme="dark"] .h39-payslip { background: #1E322D; border-color: #4EB39E; color: #7AD8C3; }
+  :root[data-theme="dark"] .h39-heroacts { --acts-bg: #1B2E28; --acts-line: rgba(122,216,195,.30); --acts-ink: #8FE0C6; }
   :root[data-theme="dark"] .h39-edit { box-shadow: 0 1px 2px rgba(0,0,0,.35); }
   :root[data-theme="dark"] .h39-save { background: #4EA885; color: #10201C; }
   :root[data-theme="dark"] .h39-tab.on { background: #F3EDE6; border-color: #F3EDE6; color: #141210; }

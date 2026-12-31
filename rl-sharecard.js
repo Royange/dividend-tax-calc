@@ -1,8 +1,8 @@
 /*
- * 배당연구소 — v44-81 포트폴리오 공유 카드 (window.RLShareCard)
+ * 배당연구소 — v44-82 포트폴리오 공유 카드 (window.RLShareCard)
  * ----------------------------------------------------------------------------
  * 1080×1350 (4:5) Canvas PNG — 카페·블로그·인스타·단톡방 공유용 시그니처 카드
- *  · 2테마: `deep`(딥그린 · 골드, 기본 시그니처) / `white`(클린 화이트)
+ *  · 2테마: `white`(클린 화이트, 기본) / `deep`(딥그린 · 골드)
  *  · 금액 숨기기: 원화·총자산 숫자는 `****원` 으로 가리고 비중% · 배당률% · 월별 막대만 표시
  *  · 구성: 헤더(골드 비커 + 배당연구소 + 기준일 + 내 배당 포트폴리오)
  *          → 연 예상 배당금(세후/세전 · 배당수익률 · 투자배당률) & 월 평균 / 총 평가액
@@ -62,7 +62,7 @@
     }
   };
 
-  var S = { open: false, theme: "deep", hidden: false, payload: null, texts: [], drawn: false };
+  var S = { open: false, theme: "white", hidden: false, payload: null, texts: [], drawn: false };
   var M = null; /* 모달 DOM 캐시 */
 
   /* ---------------- 숫자 · 날짜 도우미 ---------------- */
@@ -571,8 +571,8 @@
           '<div class="rlsc-canvaswrap"><canvas id="rlShareCardCanvas" width="1080" height="1350" aria-hidden="true"></canvas></div>' +
         '</div>' +
         '<div class="rlsc-themes" role="group" aria-label="카드 테마">' +
-          '<button type="button" class="rlsc-chip on" id="rlscThemeDeep" data-rlsc-theme="deep" aria-pressed="true">딥그린 · 골드</button>' +
-          '<button type="button" class="rlsc-chip" id="rlscThemeWhite" data-rlsc-theme="white" aria-pressed="false">클린 화이트</button>' +
+          '<button type="button" class="rlsc-chip" id="rlscThemeDeep" data-rlsc-theme="deep" aria-pressed="false">딥그린 · 골드</button>' +
+          '<button type="button" class="rlsc-chip on" id="rlscThemeWhite" data-rlsc-theme="white" aria-pressed="true">클린 화이트</button>' +
         '</div>' +
         '<button type="button" class="rlsc-toggle" id="rlscMaskBtn" role="switch" aria-checked="false">' +
           '<span class="rlsc-ttrack" aria-hidden="true"><i></i></span>' +
@@ -649,12 +649,12 @@
     var mod = ensureModal();
     var raw = (typeof getter === "function") ? getter() : getter;
     S.payload = normPayload(raw || {});
-    S.theme = "deep";
+    S.theme = "white";
     S.hidden = false;
     S.open = true;
     S.drawn = false;
     for (var i = 0; i < mod.themeBtns.length; i++) {
-      var on = mod.themeBtns[i].getAttribute("data-rlsc-theme") === "deep";
+      var on = mod.themeBtns[i].getAttribute("data-rlsc-theme") === "white";
       mod.themeBtns[i].classList.toggle("on", on);
       mod.themeBtns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
