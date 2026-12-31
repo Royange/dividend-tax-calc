@@ -770,29 +770,7 @@
   .h39-lim.is-over .h39-lim-over { border-radius: 0 99px 99px 0; }
   .h39-lim-mark { position: absolute; top: 0; bottom: 0; left: 0; width: 2px; margin-left: -1px; background: #FFFFFF; box-shadow: 0 0 0 1px rgba(18,25,22,.24); pointer-events: none; }
   .h39-lim-mark[hidden] { display: none; }
-  /* v43-7: 배당 월급명세서 보기 링크 — 누르면 세금 탭(?open=payslip)에서 미리보기가 바로 열려요 */
-  .h39-payslip {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 42px; margin-top: 12px; padding: 9px 12px;
-    border: 1px solid var(--good); border-radius: 12px;
-    background: var(--good-soft); color: var(--good);
-    font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em;
-    text-decoration: none; text-align: center; word-break: keep-all;
-  }
-  .h39-payslip:active { transform: scale(0.98); }
-  /* v44-82: 히어로 2버튼 50:50 대칭 — 배당 명세서 | 포트폴리오 공유 (같은 폭·높이·톤) */
-  .h39-heroacts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; --acts-bg: #F3F7F5; --acts-line: rgba(18,60,45,.20); --acts-ink: #123C2D; }
-  .h39-heroacts .h39-payslip, .h39-heroacts .h39-share {
-    display: flex; align-items: center; justify-content: center; gap: 5px;
-    min-width: 0; height: 42px; min-height: 42px; margin-top: 0; padding: 0 8px;
-    border: 1px solid var(--acts-line); border-radius: 12px;
-    background: var(--acts-bg); color: var(--acts-ink);
-    font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
-    text-decoration: none; text-align: center; white-space: nowrap; word-break: keep-all;
-    cursor: pointer; -webkit-tap-highlight-color: transparent;
-  }
-  .h39-heroacts .h39-payslip svg, .h39-heroacts .h39-share svg { width: 15px; height: 15px; flex: 0 0 auto; }
-  .h39-heroacts .h39-payslip:active, .h39-heroacts .h39-share:active { transform: scale(0.98); }
+  /* v44-83: 히어로 2버튼(.h39-heroacts: 배당 명세서 | 포트폴리오 공유) 제거 → 상단 헤더 공유 아이콘(rlTopShareBtn)으로 이동 */
   .h39-edit { margin-top: 10px; padding: 12px; border-radius: 16px; background: var(--v-card); box-shadow: inset 0 0 0 1px var(--hairline), 0 1px 2px rgba(18,25,22,.05); }
   .h39-edit[hidden] { display: none; }
   .h39-edit label { display: block; font-size: 12px; font-weight: 700; color: var(--v-muted); }
@@ -998,11 +976,6 @@
   }
   .fh39-toast[hidden] { display: none; }
 
-  /* v44-80: 배당 월급명세서 오버레이 — 홈·월별 배당 화면을 벗어나지 않고 그 자리에서 미리보기(닫으면 보던 화면 그대로) */
-  html.rlp-ov-open, html.rlp-ov-open body { overflow: hidden; }
-  .rlp-ov { position: fixed; inset: 0; z-index: 2147483400; background: transparent; }
-  .rlp-ov[hidden] { display: none !important; }
-  .rlp-ov-frame { display: block; width: 100%; height: 100%; border: 0; background: transparent; }
 </style>
   <link rel="stylesheet" href="./rl-dark.css?v=44-83" />
   <script src="./rl-icons.js?v=44-83"></script>
@@ -1050,10 +1023,6 @@
         <span class="h39-limratio" id="heroLimRatio">— / 2,000만</span>
       </div>
       <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i class="h39-lim-base" id="heroLimFill" style="width:0%"></i><i class="h39-lim-over" id="heroLimOver" style="width:0%"></i><span class="h39-lim-mark" id="heroLimMark" hidden></span></div>
-      <div class="h39-heroacts">
-      <a class="h39-payslip" id="heroPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 명세서</a>
-      <button type="button" class="h39-share" id="heroShareBtn" aria-haspopup="dialog" aria-label="포트폴리오 공유 카드 열기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg>포트폴리오 공유</button>
-      </div>
       <div class="h39-edit" id="heroGoalEdit" hidden>
         <div class="h39-tabs" id="heroGoalTabs" role="tablist" aria-label="목표 종류 (내가 고른 1개만 홈에 표시)">
           <button type="button" class="h39-tab" role="tab" data-goal-type="monthly" aria-selected="false" aria-label="월 배당 목표">월 배당</button>
@@ -2825,8 +2794,13 @@
       count: pf.items.length
     };
   }
-  var heroShareBtnEl = document.getElementById("heroShareBtn");
-  if (heroShareBtnEl) heroShareBtnEl.addEventListener("click", function () {
+  /* v44-83: 홈 히어로 2버튼 제거 — 상단 헤더 우측 공유 아이콘(#rlTopShareBtn, nav-drawer.js가 홈에만 주입)으로 진입.
+   *   헤더는 defer nav-drawer.js가 DOMContentLoaded 뒤에 만들므로 문서 위임으로 받는다. */
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var btn = (t && t.closest) ? t.closest("#rlTopShareBtn") : null;
+    if (!btn) return;
+    ev.preventDefault();
     if (window.RLShareCard) window.RLShareCard.open(buildShareCardPayload);
   });
 
@@ -2896,78 +2870,8 @@
   };
 })();
 </script>
-<!-- v44-80: 배당 월급명세서 보기 — 탭 이동 없이 그 자리에서 오버레이(iframe ?embed=1&open=payslip)로 미리보기 -->
-<div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
-  <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
-</div>
 <script src="./pwa-banner.js?v=44-83" defer></script>
 <script src="./nav-drawer.js?v=44-83" defer></script>
-<script>
-/* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
-   닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */
-(function () {
-  var ov = document.getElementById("rlpOverlay");
-  var frame = document.getElementById("rlpOverlayFrame");
-  if (!ov || !frame) return;
-  var PAYSLIP_URL = "./?open=payslip";
-  var LAYER_ID = "rlpPayslipOverlay";
-  var open = false, fallbackTimer = null, fallbackDone = false;
-
-  function clearTimer() { if (fallbackTimer) { clearTimeout(fallbackTimer); fallbackTimer = null; } }
-  function hide() {
-    if (!open) return;
-    open = false; clearTimer();
-    ov.hidden = true;
-    try { document.documentElement.classList.remove("rlp-ov-open"); } catch (e) {}
-    try { frame.contentWindow.location.replace("about:blank"); } catch (e) { try { frame.src = "about:blank"; } catch (e2) {} }
-  }
-  function close() {
-    if (!open) return;
-    hide();
-    if (window.RLBackStack) { try { window.RLBackStack.close(LAYER_ID); } catch (e) {} }
-  }
-  function onBack() { hide(); } /* 뒤로가기: RLBackStack 이 레이어를 이미 뺀 상태 */
-  function goFallback() {
-    fallbackDone = true; clearTimer();
-    hide();
-    window.location.replace(PAYSLIP_URL);
-  }
-  function openOverlay() {
-    if (open) return;
-    fallbackDone = false;
-    open = true;
-    /* v44-80: location.replace 로 이동 — iframe 이동이 브라우저 공동 히스토리에 칸을 쌓지 않게(뒤로가기 = 오버레이만 닫기 유지) */
-    try { frame.contentWindow.location.replace(PAYSLIP_URL + "&embed=1"); } catch (e) { frame.src = PAYSLIP_URL + "&embed=1"; }
-    ov.hidden = false;
-    try { document.documentElement.classList.add("rlp-ov-open"); } catch (e) {}
-    if (window.RLBackStack) { try { window.RLBackStack.push(LAYER_ID, onBack); } catch (e) {} }
-    clearTimer();
-    fallbackTimer = setTimeout(function () { if (open && !fallbackDone) goFallback(); }, 6000);
-  }
-
-  window.addEventListener("message", function (e) {
-    if (!open) return;
-    var d = e.data;
-    if (!d || d.src !== "rl-payslip") return;
-    if (e.source !== frame.contentWindow) return;
-    if (d.type === "rl-payslip-opened") { fallbackDone = true; clearTimer(); }
-    else if (d.type === "rl-payslip-closed") { close(); }
-    else if (d.type === "rl-payslip-fallback") { goFallback(); }
-  });
-  document.addEventListener("keydown", function (e) {
-    if ((e.key === "Escape" || e.key === "Esc") && open) close();
-  });
-
-  var links = document.querySelectorAll('a[href="./?open=payslip"]');
-  for (var i = 0; i < links.length; i++) {
-    links[i].addEventListener("click", function (ev) {
-      if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
-      ev.preventDefault();
-      openOverlay();
-    });
-  }
-})();
-</script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

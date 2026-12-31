@@ -258,7 +258,7 @@
 
   var APP_VERSION = "v44-83";
   var UPDATES = [
-    { ver: "v44-83", text: "2027년 1월 배당 0원 긴급 수정 — 해가 바뀌며 월배당의 1월 몫(전년 12월 말 배당락 JEPQ·JEPI 2025-12-31)이 365일 창 밖으로 밀려 11개월치만 남던 경계 버그 · 창 안 이벤트가 10~11개면 창 밖 75일 안 이전 이벤트를 최근 순으로 채워 12개로 맞춘 뒤 순환 보정(12월 겹침→1월) · 2027년 1월 정상 표시 · 홈·월별 배당·포트폴리오 월별 1원 일치 · sw ronyanglab-shell-v44-83", date: "2027-01-01" },
+    { ver: "v44-83", text: "2027년 1월 배당 0원 긴급 수정 — 해가 바뀌며 월배당의 1월 몫(전년 12월 말 배당락 JEPQ·JEPI 2025-12-31)이 365일 창 밖으로 밀려 11개월치만 남던 경계 버그 · 창 안 이벤트가 10~11개면 창 밖 75일 안 이전 이벤트를 최근 순으로 채워 12개로 맞춘 뒤 순환 보정(12월 겹침→1월) · 2027년 1월 정상 표시 · 홈·월별 배당·포트폴리오 월별 1원 일치 · 홈 히어로 2버튼(배당 명세서|포트폴리오 공유) 제거 → 헤더 우측 공유 아이콘(포트폴리오 공유)으로 · sw ronyanglab-shell-v44-83", date: "2027-01-01" },
     { ver: "v44-82", text: "홈 히어로 2버튼 50:50 대칭 — [배당 명세서 | 포트폴리오 공유] 같은 폭·높이·민트 톤(1fr 1fr · 42px · 한 줄 · 다크 대응) · 포트폴리오 공유 카드 기본 테마 클린 화이트(딥그린·골드 칩 전환 유지) · sw ronyanglab-shell-v44-82", date: "2027-01-01" },
     { ver: "v44-81", text: "배당연구소 시그니처 포트폴리오 공유 카드(1080×1350) — portfolio 상단 공유 · home 배당 월급명세서 옆 포트폴리오 공유 · 딥그린·골드 / 클린 화이트 2테마 · 금융소득 2,000만 원 한도 게이지(딥그린|빨강 · 세로 기준선 · 안전 구간/초과) · 종목 도넛(상위 8+기타) · 1~12월 배당 막대 · 금액 숨기기(비중%·배당률만) · PNG 저장·공유 · calendar 상단 다이어트(녹색 배지 2개·자동연동 바 제거 → 라벨 오른쪽 작은 회색 환율만 · 종목·환율 설정 아코디언 유지) · portfolio 자산 추가 아래 작은 회색 환율 · sw ronyanglab-shell-v44-81", date: "2026-12-31" },
     { ver: "v44-80", text: "홈 빠른 메뉴 5개 = 세금 · 비중 · 월별 배당 · 계좌 배분 · 파이어(월별 배당은 달력 라인 아이콘 · 배당 목표는 더보기로) · 백테스트 탭 위 조건 줄 통일 — 과거 성과|미래 복리 탭을 오가면 같은 자리에서 #condBar ↔ #simCondBar 토글(탭 바 y 고정 · 보이는 수정 › 1개 · 미래 복리 수정 › → #simSheet) · 배당 월급명세서 보기 → 탭 이동 없이 그 자리에서 오버레이(iframe ?embed=1)로 열고 닫으면 보던 화면 유지(X·배경·뒤로가기·닫기) · sw ronyanglab-shell-v44-80", date: "2026-12-31" },
@@ -392,6 +392,13 @@
     ".rl-hide-btn:focus-visible{outline:2px solid var(--accent,#123C2D);outline-offset:2px}",
     ".rl-hide-btn[aria-pressed=\"true\"]{background:var(--accent-soft,#E7F2EC);color:var(--accent-ink,#123C2D)}",
     "@media (max-width:339px){.rl-hide-btn{padding:0 9px 0 7px;gap:4px;font-size:12px}.rl-hide-btn svg{width:16px;height:16px}}",
+    "/* v44-83: 홈 헤더 우측 공유 아이콘 버튼(금액 눈 아이콘 옆 · 테두리 0 · 최소 36px · 단색 선형 SVG) */",
+    ".rl-top-share-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 6px;margin-left:6px;border:0;border-radius:999px;background:transparent;color:var(--ink,#121916);cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rl-top-share-btn svg{width:20px;height:20px;display:block;flex:0 0 auto}",
+    ".rl-top-share-btn:active{transform:scale(.94)}",
+    ".rl-top-share-btn:focus-visible{outline:2px solid var(--accent,#123C2D);outline-offset:2px}",
+    ".rl-top-meta[hidden] + .rl-top-share-btn{margin-left:auto}",
+    ".rl-top-share-btn + .rl-hide-btn{margin-left:6px}",
     "/* v41: 맨 위로 버튼 — 플로팅 5탭 바 위(절대 탭을 가리지 않음) */",
     "/* v44-61: 맨 위로 버튼 — 우측 하단 고정(right 16px) · 하단 탭바 위 20px 여유(탭을 절대 가리지 않음) */",
     ".rl-topbtn{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom,0px) + var(--rl-nav-h) + 12px);",
@@ -584,6 +591,7 @@
     "  :root:not([data-theme=\"light\"]) .rl-top-meta{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rl-hide-btn{background:#26221E;color:#F3EDE6}",
     "  :root:not([data-theme=\"light\"]) .rl-hide-btn[aria-pressed=\"true\"]{background:#152E24;color:#5EBD97}",
+    "  :root:not([data-theme=\"light\"]) .rl-top-share-btn{color:#F3EDE6}",
     "  :root:not([data-theme=\"light\"]) .rl-tabbar{background:#1E1B18;background-color:#1E1B18;border:0;border-top:1px solid #322C26;box-shadow:0 -4px 16px rgba(0,0,0,.32)}",
     "  :root:not([data-theme=\"light\"]) .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
     "  :root:not([data-theme=\"light\"]) .rl-subtabs{border-bottom-color:#322C26}",
@@ -628,6 +636,7 @@
     ":root[data-theme=\"dark\"] .rl-top-meta{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rl-hide-btn{background:#26221E;color:#F3EDE6}",
     ":root[data-theme=\"dark\"] .rl-hide-btn[aria-pressed=\"true\"]{background:#152E24;color:#5EBD97}",
+    ":root[data-theme=\"dark\"] .rl-top-share-btn{color:#F3EDE6}",
     ":root[data-theme=\"dark\"] .rl-tabbar{background:#1E1B18;background-color:#1E1B18;border:0;border-top:1px solid #322C26;box-shadow:0 -4px 16px rgba(0,0,0,.32)}",
     ":root[data-theme=\"dark\"] .rl-topbtn{border-color:#322C26;box-shadow:0 6px 18px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.35)}",
     ":root[data-theme=\"dark\"] .rl-subtabs{border-bottom-color:#322C26}",
@@ -718,6 +727,7 @@
           '<span class="rl-brand-name">배당연구소</span>' +
         "</a>" +
         '<span class="rl-top-meta" id="rlTopMeta" hidden></span>' +
+        (isHome ? '<button type="button" class="rl-top-share-btn" id="rlTopShareBtn" aria-haspopup="dialog" aria-label="포트폴리오 공유" title="포트폴리오 공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="M15.4 6.5l-6.8 4"/></svg></button>' : '') +
         '<button type="button" class="rl-hide-btn" id="rlHideBtn" aria-pressed="false" aria-label="금액 가리기" title="금액 가리기">' +
           '<svg class="rl-eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></svg>' +
           '<svg class="rl-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 18-.72-3.25"/><path d="M2 8a10.645 10.645 0 0 0 20 0"/><path d="m20 15-1.73-2.05"/><path d="m4 15 1.73-2.05"/><path d="m9 18 .72-3.25"/></svg>' +
