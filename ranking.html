@@ -467,7 +467,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-70" />
 </head>
 <body>
 <div class="wrap">
@@ -621,7 +621,7 @@
   </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./demo-session.js?v=44-69"></script>
+<script src="./demo-session.js?v=44-70"></script>
 <script>
 (function () {
   "use strict";
@@ -966,7 +966,15 @@
   var updatedAt = "";
   var datasetSource = "snapshot"; // dataset | snapshot
   var basket = [];
-  var fxState = { rate: DEFAULT_FX, source: "default", date: "" };
+  /* v44-70: 마지막 성공 환율 캐시(rl_last_fx_v1)로 시작 — 시가총액 달러 환산·정렬에 1,350원 임시값이 쓰이지 않게 */
+  var fxState = (function () {
+    try {
+      var c = JSON.parse(localStorage.getItem("rl_last_fx_v1") || "null");
+      var r = Number(c && c.rate);
+      if (isFinite(r) && r >= 500 && r <= 3000) return { rate: Math.round(r * 100) / 100, source: "cache", date: String(c.date || "") };
+    } catch (e) {}
+    return { rate: DEFAULT_FX, source: "default", date: "" };
+  })();
   var toastTimer = null;
 
   var listEl = document.getElementById("rankList");
@@ -1928,6 +1936,11 @@
       liveText.textContent = "시세·배당 데이터 기준 " + (asOf || "—") + " 종가 스냅샷" + " · " + SYMS.length + "종 (매일 아침 자동 갱신)" + fxPart;
     }
   }
+  /* v44-70: 마지막 성공 환율 캐시(rl_last_fx_v1) — 시가총액 달러 환산·정렬이 1,350원 임시값으로 계산되지 않게 */
+  var FX_LAST_KEY = "rl_last_fx_v1";
+  function writeLastFxCache(rate, date) {
+    try { localStorage.setItem(FX_LAST_KEY, JSON.stringify({ rate: Math.round(rate * 100) / 100, date: String(date || ""), savedAt: new Date().toISOString() })); } catch (e) {}
+  }
   function fetchFx() {
     if (!window.fetch) { updateLiveBar(); return; }
     fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" } })
@@ -1938,6 +1951,7 @@
           fxState.rate = Math.round(r * 100) / 100;
           fxState.source = "auto";
           fxState.date = String(j.date || "");
+          writeLastFxCache(fxState.rate, fxState.date);
         }
         updateLiveBar();
       })
@@ -2001,8 +2015,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-69" defer></script>
-<script src="./nav-drawer.js?v=44-69" defer></script>
+<script src="./pwa-banner.js?v=44-70" defer></script>
+<script src="./nav-drawer.js?v=44-70" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

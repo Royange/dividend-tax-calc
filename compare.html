@@ -466,7 +466,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-70" />
 </head>
 <body>
 <div class="wrap">
@@ -637,7 +637,7 @@
   <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
 </div>
 
-<script src="./demo-session.js?v=44-69"></script>
+<script src="./demo-session.js?v=44-70"></script>
 <script>
 (function () {
   "use strict";
@@ -1522,9 +1522,22 @@
       })
       .catch(function () {});
   }
+  /* v44-70: 마지막 성공 환율 캐시(rl_last_fx_v1 · 홈·자산·월별 배당과 공유) — 첫 진입 직후 1,350원 대신 최근 환율 사용 */
+  var FX_LAST_KEY = "rl_last_fx_v1";
+  function readLastFxCache() {
+    try {
+      var o = JSON.parse(localStorage.getItem(FX_LAST_KEY) || "null");
+      var r = Number(o && o.rate);
+      if (isFinite(r) && r >= 500 && r <= 3000) return { rate: Math.round(r * 100) / 100, date: String(o.date || "") };
+    } catch (e) {}
+    return null;
+  }
+  function writeLastFxCache(rate, date) {
+    try { localStorage.setItem(FX_LAST_KEY, JSON.stringify({ rate: Math.round(rate * 100) / 100, date: String(date || ""), savedAt: new Date().toISOString() })); } catch (e) {}
+  }
   var fxLoading = false;
   function fetchFx() {
-    if (state.fxManual) return;
+    if (state.fxManual) return Promise.resolve();
     fxLoading = true;
     updateFxLabel(true);
     var ctrl = null;
@@ -1533,7 +1546,7 @@
       ctrl = new AbortController();
       timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 5000);
     }
-    fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
+    return fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) { return res.ok ? res.json() : null; })
       .then(function (data) {
         if (timer) clearTimeout(timer);
@@ -1543,6 +1556,7 @@
           state.fxRate = Math.round(r * 100) / 100;
           state.fxSource = "auto";
           state.fxDate = String(data.date || "");
+          writeLastFxCache(state.fxRate, state.fxDate);
           saveState();
           syncFxInput();
           updateInvestHint();
@@ -2898,9 +2912,21 @@
         if (navShift > 0) nav.scrollLeft = navShift;
       }
     } catch (e) {}
-    fetchFx();
+    /* v44-70: 저장된 자동 환율이 없으면 마지막 성공 환율 캐시를 우선 사용 — 캐시도 없으면 fetchFx 응답 후 한 번만 계산 */
+    var fxPendingInit = false;
+    if (!state.fxManual && state.fxSource !== "auto") {
+      var c0 = readLastFxCache();
+      if (c0) { state.fxRate = c0.rate; state.fxDate = c0.date; syncFxInput(); updateFxLabel(false); updateInvestHint(); }
+      else fxPendingInit = true;
+    }
     fetchDataAsOf();
-    runComparison();
+    if (fxPendingInit) {
+      var runAfterFx = function () { runComparison(); };
+      fetchFx().then(runAfterFx, runAfterFx);
+    } else {
+      fetchFx();
+      runComparison();
+    }
   }
 
   // 디버그·검증용 API
@@ -2950,9 +2976,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-69" defer></script>
-<script src="./rl-info.js?v=44-69" defer></script>
-<script src="./nav-drawer.js?v=44-69" defer></script>
+<script src="./pwa-banner.js?v=44-70" defer></script>
+<script src="./rl-info.js?v=44-70" defer></script>
+<script src="./nav-drawer.js?v=44-70" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

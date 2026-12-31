@@ -68,8 +68,13 @@
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; }
+    /* v44-70: 상단 히어로 카드 세전·공제 요약 바 다크 */
+    :root:not([data-theme="light"]) .c39s-brk { background: #26221E; border-color: #322C26; }
+    :root:not([data-theme="light"]) .c39s-brk-eff { background: #152E24; color: #5EBD97; }
   }
   :root[data-theme="dark"] { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; }
+  :root[data-theme="dark"] .c39s-brk { background: #26221E; border-color: #322C26; }
+  :root[data-theme="dark"] .c39s-brk-eff { background: #152E24; color: #5EBD97; }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
   input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
@@ -640,6 +645,26 @@
   .c39s-big .u { font-size: 18px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
   @media (max-width: 359px) { .c39s-big { font-size: 25px; } .c39s-big .u { font-size: 16px; } }
   .c39s-sub { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
+  /* v44-70: 세전·원천징수·추가 종소세·건보 한눈 요약 바 — 연 실수령 바로 아래 · 빨간 박스 위 · 라이트/다크 연한 배경 */
+  .c39s-brk { margin-top: 10px; padding: 10px 12px 11px; border-radius: 14px; background: #F3F6F4; border: 1px solid #E3EAE6; }
+  .c39s-brk[hidden] { display: none; }
+  .c39s-brk-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .c39s-brk-pre { min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c39s-brk-pre b { color: var(--ink); font-weight: 700; }
+  .c39s-brk-yr { color: var(--muted); font-weight: 600; }
+  .c39s-brk-yr b { font-weight: 600; }
+  .c39s-brk-eff { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; background: #E3EFE8; color: var(--accent-ink); font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c39s-brk-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .c39s-brk-item { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .c39s-brk-ck { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c39s-brk-ck em { font-style: normal; opacity: .72; font-weight: 600; }
+  .c39s-brk-item b { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c39s-brk-item.is-zero b { color: var(--muted); }
+  @media (max-width: 359px) {
+    .c39s-brk { padding: 9px 10px 10px; }
+    .c39s-brk-pre { font-size: 11.5px; }
+    .c39s-brk-item b { font-size: 11px; letter-spacing: -.04em; }
+  }
   .c39s-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
   .c39s-cell { padding: 12px 13px; border-radius: 16px; background: var(--soft, #EEF2F0); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .c39s-ck { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
@@ -881,7 +906,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-70" />
 </head>
 <body>
 <div class="wrap">
@@ -938,6 +963,18 @@
     <p class="c39s-k">내 배당 <b>월 실수령액</b> <em>(세후·건보 후)</em></p>
     <p class="c39s-big num"><span id="c39sNetMonthly">—</span><span class="u">원</span></p>
     <p class="c39s-sub" id="c39sNetYearly">연 실수령 —</p>
+    <!-- v44-70: 세전·원천징수·추가 종소세·건보 요약 바 (연 기준 = compute() 값 그대로 · 1원 일치) -->
+    <div class="c39s-brk" id="c39sBrk" role="group" aria-label="세전·공제 요약">
+      <div class="c39s-brk-top">
+        <span class="c39s-brk-pre">세전 월 <b id="c39sBrkPreM">—</b><span class="c39s-brk-yr"> (연 <b id="c39sBrkPreY">—</b>)</span></span>
+        <span class="c39s-brk-eff" id="c39sBrkEff">실효 —%</span>
+      </div>
+      <div class="c39s-brk-row">
+        <span class="c39s-brk-item" id="c39sBrkWhtItem"><span class="c39s-brk-ck">원천징수 <em>(연)</em></span><b class="num" id="c39sBrkWht">-—</b></span>
+        <span class="c39s-brk-item" id="c39sBrkAddItem"><span class="c39s-brk-ck">추가 종소세 <em>(연)</em></span><b class="num" id="c39sBrkAdd">-—</b></span>
+        <span class="c39s-brk-item" id="c39sBrkNhisItem"><span class="c39s-brk-ck">건보 <em>(연)</em></span><b class="num" id="c39sBrkNhis">-—</b></span>
+      </div>
+    </div>
     <div class="c39s-grid">
       <div class="c39s-cell">
         <span class="c39s-ck">추가 종합소득세 (연)</span>
@@ -1341,8 +1378,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-69"></script>
-<script src="./demo-session.js?v=44-69"></script>
+<script src="./rl-portfolio.js?v=44-70"></script>
+<script src="./demo-session.js?v=44-70"></script>
 <script>
 (function () {
   "use strict";
@@ -2904,6 +2941,18 @@
     function setT(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
     setT("c39sNetMonthly", Math.round(Number(r.netMonth) || 0).toLocaleString("ko-KR"));
     setT("c39sNetYearly", "연 실수령 " + fmt(r.netYear));
+    /* v44-70: 세전·원천징수·추가 종소세·건보 요약 바 — 세전 월은 반올림, 공제 3종은 연 기준 compute() 값 그대로(1원 일치) */
+    setT("c39sBrkPreM", fmt(Math.round((Number(r.div) || 0) / 12)));
+    setT("c39sBrkPreY", fmt(r.div));
+    setT("c39sBrkEff", "실효 " + ((Number(r.effRate) || 0) * 100).toFixed(1) + "%");
+    setT("c39sBrkWht", r.wht > 0 ? "-" + fmt(r.wht) : "0원");
+    setT("c39sBrkAdd", r.addTax > 0 ? "-" + fmt(r.addTax) : "0원");
+    setT("c39sBrkNhis", r.nhis > 0 ? "-" + fmt(r.nhis) : "0원");
+    var brkZero = [["c39sBrkWhtItem", r.wht > 0], ["c39sBrkAddItem", r.addTax > 0], ["c39sBrkNhisItem", r.nhis > 0]];
+    for (var bz = 0; bz < brkZero.length; bz++) {
+      var bzEl = document.getElementById(brkZero[bz][0]);
+      if (bzEl) bzEl.classList.toggle("is-zero", !brkZero[bz][1]);
+    }
     setT("c39sAddTax", r.addTax <= 0 ? "없음" : fmt(r.addTax));
     setT("c39sAddTaxSub", r.addTax <= 0 ? "추가 납부 없음" : ("월 약 " + fmt(r.addTax / 12)));
     setT("c39sNhis", r.nhis <= 0 ? "없음" : fmt(r.nhis));
@@ -3820,9 +3869,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-69" defer></script>
-<script src="./rl-info.js?v=44-69" defer></script>
-<script src="./nav-drawer.js?v=44-69" defer></script>
+<script src="./pwa-banner.js?v=44-70" defer></script>
+<script src="./rl-info.js?v=44-70" defer></script>
+<script src="./nav-drawer.js?v=44-70" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

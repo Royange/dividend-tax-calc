@@ -688,7 +688,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-70" />
 </head>
 <body>
 <div class="wrap">
@@ -1054,9 +1054,9 @@
   <p class="hint" id="chartNote"></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-69"></script>
-<script src="./demo-session.js?v=44-69"></script>
-<script src="./rl-ledger.js?v=44-69"></script>
+<script src="./rl-portfolio.js?v=44-70"></script>
+<script src="./demo-session.js?v=44-70"></script>
+<script src="./rl-ledger.js?v=44-70"></script>
 <script>
 (function () {
   "use strict";
@@ -2065,6 +2065,12 @@
       var fx = p ? Number(p.fxRate) : NaN;
       if (isFinite(fx) && fx >= 500 && fx <= 3000) return Math.round(fx * 100) / 100;
     } catch (e) {}
+    /* v44-70: 포트폴리오 환율이 없으면 마지막 성공 환율 캐시(rl_last_fx_v1) 우선 — 1,350원 고정값 대신 */
+    try {
+      var c = JSON.parse(localStorage.getItem("rl_last_fx_v1") || "null");
+      var cr = Number(c && c.rate);
+      if (isFinite(cr) && cr >= 500 && cr <= 3000) return Math.round(cr * 100) / 100;
+    } catch (e2) {}
     return 1350;
   }
 
@@ -2572,9 +2578,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-69" defer></script>
-<script src="./rl-info.js?v=44-69" defer></script>
-<script src="./nav-drawer.js?v=44-69" defer></script>
+<script src="./pwa-banner.js?v=44-70" defer></script>
+<script src="./rl-info.js?v=44-70" defer></script>
+<script src="./nav-drawer.js?v=44-70" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

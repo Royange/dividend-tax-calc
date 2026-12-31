@@ -729,6 +729,11 @@
     color: var(--v-ink); font-variant-numeric: tabular-nums; white-space: nowrap;
   }
   .h39-big .u { font-size: 18px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
+  /* v44-70: 배당 데이터 로딩 중에는 부분합 대신 플레이스홀더(—) 스켈레톤 펄스 */
+  .h39-big #heroAmount[data-div-state="loading"] { display: inline-block; min-width: 1.2em; color: var(--v-faint); animation: h39skel 1.1s ease-in-out infinite; }
+  .h39-big #heroAmount[data-div-state="loading"] + .u { visibility: hidden; }
+  @keyframes h39skel { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .h39-big #heroAmount[data-div-state="loading"] { animation: none; } }
   @media (max-width: 359px) { .h39-big { font-size: 25px; } .h39-big .u { font-size: 16px; } }
   .h39-goal {
     display: flex; align-items: center; gap: 8px; width: 100%; margin: 8px 0 0; padding: 0;
@@ -953,7 +958,7 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-70" />
 </head>
 <body>
 <div class="wrap v39">
@@ -987,7 +992,7 @@
         </div>
         <a class="h39-ledger" id="heroLedgerBtn" href="./portfolio.html#ledger" aria-label="이번 달 실수령 배당 기록하기">+ 실수령 입력</a>
       </div>
-      <p class="h39-big num"><span id="heroAmount">0</span><span class="u">원</span></p>
+      <p class="h39-big num"><span id="heroAmount" data-div-state="loading">—</span><span class="u">원</span></p>
       <button type="button" class="h39-goal" id="heroGoalBtn" aria-controls="heroGoalEdit" aria-expanded="false" aria-label="올해 배당 목표 설정">
         <span class="h39-meta" id="heroMeta">연 목표 0만원 / 1,200만원 (0%)</span>
         <span class="h39-caret">목표 설정</span>
@@ -1101,10 +1106,10 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-69"></script>
-<script src="./demo-session.js?v=44-69"></script>
-<script src="./rl-ledger.js?v=44-69"></script>
-<script src="./rl-calview.js?v=44-69"></script>
+<script src="./rl-portfolio.js?v=44-70"></script>
+<script src="./demo-session.js?v=44-70"></script>
+<script src="./rl-ledger.js?v=44-70"></script>
+<script src="./rl-calview.js?v=44-70"></script>
 <script>
 (function () {
   "use strict";
@@ -1368,8 +1373,22 @@
     return true;
   }
 
-  /* ---------- 환율 (내 포트폴리오 저장 환율 우선 → ECB 실시간) ---------- */
-  var fxState = { rate: DEFAULT_FX, source: "default", date: "" };
+  /* ---------- 환율 (내 포트폴리오 저장 환율 우선 → 마지막 성공 환율 캐시 → ECB 실시간) ---------- */
+  /* v44-70: 마지막 성공 환율 캐시(rl_last_fx_v1) — 새로고침 직후 ECB 응답 전까지 1,350원 임시값 대신 마지막 성공 환율 사용 */
+  var FX_LAST_KEY = "rl_last_fx_v1";
+  function readLastFxCache() {
+    try {
+      var o = JSON.parse(localStorage.getItem(FX_LAST_KEY) || "null");
+      var r = Number(o && o.rate);
+      if (isFinite(r) && r >= 500 && r <= 3000) return { rate: Math.round(r * 100) / 100, date: String(o.date || "") };
+    } catch (e) {}
+    return null;
+  }
+  function writeLastFxCache(rate, date) {
+    try { localStorage.setItem(FX_LAST_KEY, JSON.stringify({ rate: Math.round(rate * 100) / 100, date: String(date || ""), savedAt: new Date().toISOString() })); } catch (e) {}
+  }
+  var fxCached0 = readLastFxCache();
+  var fxState = { rate: fxCached0 ? fxCached0.rate : DEFAULT_FX, source: fxCached0 ? "cache" : "default", date: fxCached0 ? fxCached0.date : "", ready: !!fxCached0, fetchDone: false };
   function effectiveFx() {
     var pf = L.readPortfolio();
     if (pf && pf.fxRate) return pf.fxRate;
@@ -1381,20 +1400,36 @@
     try { document.dispatchEvent(new Event("rl-topmeta")); } catch (e) {}
   }
   function fetchFx() {
-    if (!window.fetch) return;
-    fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" } })
+    if (!window.fetch) { fxState.ready = true; fxState.fetchDone = true; return; }
+    var ctrl = null, timer = null;
+    if (window.AbortController) {
+      ctrl = new AbortController();
+      timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 5000);
+    }
+    fetch(FX_API_URL, { method: "GET", headers: { "Accept": "application/json" }, signal: ctrl ? ctrl.signal : undefined })
       .then(function (res) { return res.json(); })
       .then(function (j) {
+        if (timer) clearTimeout(timer);
+        var wasDone = fxState.fetchDone;
+        var prevEff = effectiveFx();
         var r = j && j.rates && Number(j.rates.KRW);
         if (isFinite(r) && r >= 500 && r <= 3000) {
           fxState.rate = Math.round(r * 100) / 100;
           fxState.source = "auto";
           fxState.date = String(j.date || "");
+          writeLastFxCache(fxState.rate, fxState.date);
           if (els.fnFxDate && fxState.date) els.fnFxDate.textContent = fxState.date;
         }
-        renderAll();
+        fxState.ready = true; fxState.fetchDone = true;
+        /* v44-70: 환율이 실제로 바뀌어 화면 숫자가 달라질 때만 재렌더 (pf.fxRate·캐시 환율 그대로면 숫자 안 흔들림) */
+        if (!wasDone || effectiveFx() !== prevEff) renderAll();
       })
-      .catch(function () { /* 기본값 유지 */ });
+      .catch(function () {
+        if (timer) clearTimeout(timer);
+        var wasDone = fxState.fetchDone;
+        fxState.fetchDone = true;
+        if (!wasDone) renderAll(); /* 실패: 캐시·기본값 유지하고 로딩만 끝냄 */
+      });
   }
   /* v44-45: 푸터 '시세·배당 데이터 기준' 날짜 — 하드코딩 대신 data/dividend-etfs.json asOf 자동 표시 */
   var dataAsOfRequested = false;
@@ -1416,6 +1451,46 @@
   var divNowTotalBefore = 0;
   var divNowPfFx = 0;
   var divNowMonth = new Date().getMonth();
+
+  /* v44-70: 홈 배당금액 깜빡임 제거 — 마지막 정상 완료 결과 캐시(rl_home_div_cache_v1) + 완료 전 부분합 금지
+   *   · pending > 0 인 동안에는 부분 합계를 절대 화면에 내지 않는다.
+   *   · 모든 종목 fetch + 공시 달력 + 환율이 끝나(pending === 0)면 한 번에 최종 금액을 그리고 캐시에 저장.
+   *   · 재진입·새로고침 시 포트폴리오 해시·환율이 같은 캐시가 있으면 그 금액을 바로 안정적으로 보여 준다. */
+  var DIV_CACHE_KEY = "rl_home_div_cache_v1";
+  function divCompHash(pf) {
+    if (!pf || !pf.items || !pf.items.length) return "";
+    var parts = [];
+    for (var i = 0; i < pf.items.length; i++) parts.push(pf.items[i].symbol + ":" + pf.items[i].shares);
+    parts.sort();
+    return parts.join("|");
+  }
+  function readDivCache() {
+    try {
+      var o = JSON.parse(localStorage.getItem(DIV_CACHE_KEY) || "null");
+      if (!o || o.v !== 1 || !o.hash) return null;
+      if (!Array.isArray(o.months) || o.months.length !== 12) return null;
+      if (!Array.isArray(o.monthsBefore) || o.monthsBefore.length !== 12) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function writeDivCache(r, hash, fx) {
+    try {
+      localStorage.setItem(DIV_CACHE_KEY, JSON.stringify({
+        v: 1, hash: hash, taxMode: heroTaxMode, fxRate: Math.round(fx * 100) / 100,
+        months: r.months.slice(), monthsBefore: r.monthsBefore.slice(),
+        annualAfter: r.annualAfter, annualBefore: r.annualBefore,
+        savedAt: new Date().toISOString()
+      }));
+    } catch (e) {}
+  }
+  function divCalSettled() {
+    var st = homeDivCal ? homeDivCal.state : "done";
+    return st === "done" || st === "error";
+  }
+  function isFxReadyForDiv() {
+    if (divNowPfFx >= 500 && divNowPfFx <= 3000) return true; /* 포트폴리오 저장 환율 고정 */
+    return !!fxState.fetchDone; /* 실시간 환율 응답(성공/실패)까지 기다려 임시 환율 숫자를 안 보여 준다 */
+  }
 
   /* v44-50: 홈 `이번 달 예상 배당` [세전 | 세후] 기준 — 내 포트폴리오(portfolio.html)·월별 배당(calendar.html)과 같은 공유 키
    *   rl_tax_mode_v1 을 읽고 쓴다(기본 세후 · divcal_state_v1.taxMode 가 있으면 그 값을 이어받음). */
@@ -1772,6 +1847,12 @@
       var fx = Number(raw.fxRate);
       if (isFinite(fx) && fx >= 500 && fx <= 3000) return Math.round(fx * 100) / 100;
     }
+    /* v44-70: goal.html 과 같은 규칙 — 포트폴리오 환율이 없으면 마지막 성공 환율 캐시(rl_last_fx_v1) 우선 */
+    try {
+      var c = JSON.parse(localStorage.getItem(FX_LAST_KEY) || "null");
+      var cr = Number(c && c.rate);
+      if (isFinite(cr) && cr >= 500 && cr <= 3000) return Math.round(cr * 100) / 100;
+    } catch (e2) {}
     return DEFAULT_FX;
   }
   function goalCurrentState(sumOpt) {
@@ -1833,12 +1914,37 @@
 
     var actual = sum.monthCount > 0;
     var taxBefore = heroTaxMode === "before";
-    var monthAmt = 0, monthBeforeAmt = 0, loading = false;
+    var monthAmt = 0, monthBeforeAmt = 0, loading = false, placeholder = false, divState = "final";
     if (actual) { monthAmt = sum.monthAfter; monthBeforeAmt = sum.monthGross; }
     else if (r) {
-      if (r.done > 0) { monthAmt = r.monthAmount; monthBeforeAmt = r.monthBeforeAmount; }
-      else if (divNowTotalBefore > 0) { monthAmt = Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12); monthBeforeAmt = Math.round(divNowTotalBefore / 12); }
-      else if (r.pending > 0) loading = true;
+      var pfNow = readDivNowPortfolio();
+      var curHash = divCompHash(pfNow);
+      var curFx = Math.round((divNowPfFx || fxState.rate || DEFAULT_FX) * 100) / 100;
+      var divSettled = (r.pending === 0) && divCalSettled() && isFxReadyForDiv();
+      if (divSettled) {
+        if (r.done > 0) {
+          monthAmt = r.monthAmount; monthBeforeAmt = r.monthBeforeAmount;
+          if (r.failed === 0) writeDivCache(r, curHash, curFx); /* 모든 종목 정상 완료 → 마지막 최종 결과 저장 */
+          divState = "final";
+        } else if (divNowTotalBefore > 0) {
+          /* 모든 종목 조회 실패 시에만: 저장된 예상 연 배당으로 단순 폴백 (안전장치) */
+          monthAmt = Math.round(divNowTotalBefore * (1 - TAX_RATE_USD) / 12);
+          monthBeforeAmt = Math.round(divNowTotalBefore / 12);
+          divState = "fallback";
+        }
+      } else {
+        /* 로딩 중(부분합 금지): 같은 포트폴리오 해시의 마지막 최종 결과가 있으면 그 금액을 유지(환율이 바뀌었으면 완료 후 한 번만 업데이트), 없으면 플레이스홀더 */
+        var dc = readDivCache();
+        if (dc && dc.hash === curHash) {
+          monthAmt = Number(dc.months[divNowMonth]) || 0;
+          monthBeforeAmt = Number(dc.monthsBefore[divNowMonth]) || 0;
+          divState = "cached";
+        } else {
+          placeholder = true;
+          divState = "loading";
+        }
+        loading = true;
+      }
     }
     var shownAmt = taxBefore ? monthBeforeAmt : monthAmt;
     /* v44-50: 라벨의 (세후) 고정 표기 대신 [세전 | 세후] 토글이 기준을 보여 준다 · 실수령 기록의 세전은 환산값 */
@@ -1851,7 +1957,8 @@
       els.heroLedgerBtn.textContent = actual ? "실수령 수정" : "+ 실수령 입력";
       els.heroLedgerBtn.setAttribute("aria-label", actual ? "이번 달 실수령 배당 수정하기" : "이번 달 실수령 배당 기록하기");
     }
-    els.heroAmount.textContent = loading ? "…" : fmtDigits(shownAmt);
+    els.heroAmount.textContent = placeholder ? "—" : fmtDigits(shownAmt);
+    els.heroAmount.setAttribute("data-div-state", divState);
 
     var goalMan = readGoalMan();
     var cur = goalCurrentState(null); /* v44: 목표 탭(goal.html)과 같은 환율 규칙(goalFxRate)로 올해 합계 계산 */
@@ -1861,7 +1968,7 @@
     if (gType === "monthly") {
       // v40: 월 배당 목표 — 이번 달 세후 배당(첫 방문·로딩 제외)과 비교
       gGoalMan = readManKey(GOAL_MONTHLY_KEY, GOAL_DEFAULT_MONTHLY_MAN);
-      gCurMan = loading ? 0 : (Number(shownAmt) || 0) / 10000;
+      gCurMan = placeholder ? 0 : (Number(shownAmt) || 0) / 10000;
       gNowLabel = actual ? "이번 달 실수령" : "이번 달 예상";
     } else if (gType === "dca") {
       // v41: 목표 월 적립액 + 이번 달 실제 적립액(실적) → 진행 막대·달성률까지 완성
@@ -1925,6 +2032,9 @@
   var SCHED_MAX = 3;
   var schedToken = 0;
   var schedState = { items: [], source: "", note: "", settled: false, mode: "week" };
+  /* v44-70: 다가오는 배당 깜빡임 제거 — 폴백 이력으로 먼저 그리지 않고, 종목 이력 + 공시 달력이 모두 준비된 뒤 한 번만 그린다 */
+  var schedSettled = false;
+  var schedReadyArgs = null;
   /* v44-24: 월간 배당 달력 뷰 — 보유 종목 주기 추정용 Yahoo 이력 맵 · [전체] 확정 공시 파일 */
   var schedEventsMap = {};
   var schedLastArgs = null;
@@ -2047,8 +2157,22 @@
     });
   }
 
+  function divCalSettledForSched() {
+    return homeDivCal.state === "done" || homeDivCal.state === "error";
+  }
+  function flushSchedRender() {
+    if (!schedReadyArgs || !divCalSettledForSched()) return;
+    var a = schedReadyArgs;
+    schedReadyArgs = null;
+    schedSettled = true;
+    renderSched(a.list, a.source, true, a.note);
+  }
+
   function loadSchedule() {
     var token = ++schedToken;
+    var hadSched = schedSettled;
+    schedSettled = false;
+    schedReadyArgs = null;
     if (visitState.first) { if (els.weekSec) els.weekSec.hidden = true; return; }
     var pf = L.readPortfolio();
     var held = [];
@@ -2064,9 +2188,14 @@
     var fb = L.fallbackMap(symbols);
     schedEventsMap = fb; /* v44-24: 달력 뷰의 배당락 추정(최근 1년 주기) 이력 */
 
-    // 저장된 이력으로 먼저 그리고, Worker 응답으로 최신 이력이 오면 다시 계산
-    var quick = L.estimateUpcoming(fb, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
-    renderSched(quick, source, false, "");
+    /* v44-70: 폴백 이력으로 먼저 그리면 실제 이력 도착 때 금액이 바뀌므로 — 완료 전에는 로딩 안내만
+     *   (이미 그린 결과가 있으면 그대로 두고 완료 후 한 번만 갱신) */
+    if (!hadSched && els.weekSec) {
+      els.weekSec.hidden = false;
+      if (els.weekTitle) els.weekTitle.textContent = "다가오는 배당";
+      if (els.weekList) els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
+      if (els.weekNote) els.weekNote.hidden = true;
+    }
 
     Promise.all(symbols.map(function (sym) {
       return fetchSchedEvents(sym).then(function (res) { return { sym: sym, res: res }; }, function () { return { sym: sym, res: null }; });
@@ -2086,16 +2215,17 @@
       schedEventsMap = map; /* v44-24: 최신 Yahoo 이력으로 추정 갱신 */
       var list = L.estimateUpcoming(map, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
       var note = "";
+      var outSource = source;
       if (!list.length && source === "holdings") {
         var fball = L.fallbackMap();
         list = L.estimateUpcoming(fball, { today: new Date(), horizonDays: L.HORIZON_DAYS, maxItems: 8 });
         if (list.length) {
           note = okCount === 0 ? "보유 종목 일정을 불러오지 못해 인기 ETF 기준" : "보유 종목은 30일 내 예정 없음 · 인기 ETF 기준";
-          renderSched(list, "popular", true, note);
-          return;
+          outSource = "popular";
         }
       }
-      renderSched(list, source, true, note);
+      schedReadyArgs = { list: list, source: outSource, note: note };
+      flushSchedRender();
     });
   }
 
@@ -2103,8 +2233,14 @@
   function refreshAfterHomeDivCal() {
     /* 확정 공시 파일이 도착하면 달력·전체 목록뿐 아니라 [내 종목 | 리스트]도 다시 그린다 */
     renderAll(); /* v44-29: 공시 달력 확정 이벤트를 '이번 달 예상 배당'에 병합 반영 */
-    if (schedLastArgs) renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
-    else if (homeCalview) homeCalview.refresh();
+    var hadReady = !!schedReadyArgs;
+    flushSchedRender(); /* v44-70: 종목 이력 + 공시 달력이 모두 준비된 뒤 한 번만 */
+    if (!hadReady && schedSettled) {
+      if (schedLastArgs) renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
+      else if (homeCalview) homeCalview.refresh();
+    } else if (!schedSettled && visitState.first && homeCalview) {
+      homeCalview.refresh();
+    }
   }
   function fetchHomeDividendCalendar() {
     if (homeDivCal.state === "loading" || homeDivCal.state === "done") return;
@@ -2433,6 +2569,7 @@
     getUsd: function () { return false; },       /* 홈은 원화 기준 */
     getFx: effectiveFx,
     getEstimate: function (sym) {
+      if (!schedSettled) return null; /* v44-70: 일정 로딩 중에는 폴백 추정 금액을 그리지 않는다 */
       var m = schedEventsMap[sym];
       if (!m || !m.events || !m.events.length) return null;
       if (typeof L === "undefined" || !L.estimateNext) return null;
@@ -2449,6 +2586,7 @@
       return /\.(KS|KQ)$/.test(sym) ? "KRW" : "USD";
     },
     onMineListNeeded: function () {
+      if (!schedSettled) return; /* v44-70: 일정 로딩 중에는 이전/폴백 데이터로 다시 그리지 않는다 */
       if (schedLastArgs) renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
       else loadSchedule();
     }
@@ -2508,6 +2646,8 @@
       };
     },
     getDivNow: function () { return JSON.parse(JSON.stringify(computeDivNow())); },
+    getDivCache: function () { return readDivCache(); },
+    getDivState: function () { return els.heroAmount ? els.heroAmount.getAttribute("data-div-state") : null; },
     getLedgerSummary: function () { return L.summarize(L.loadLog(), { fxRate: effectiveFx() }); },
     getLimit: function () { return L.computeLimit(L.loadLog(), L.loadPrefs(), { fxRate: effectiveFx() }); },
     getSchedule: function () { return JSON.parse(JSON.stringify(schedState)); },
@@ -2524,8 +2664,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-69" defer></script>
-<script src="./nav-drawer.js?v=44-69" defer></script>
+<script src="./pwa-banner.js?v=44-70" defer></script>
+<script src="./nav-drawer.js?v=44-70" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

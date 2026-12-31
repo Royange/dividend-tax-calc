@@ -1421,7 +1421,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-70" />
 </head>
 <body>
 <div class="wrap">
@@ -2087,9 +2087,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-69"></script>
-<script src="./demo-session.js?v=44-69"></script>
-<script src="./rl-ledger.js?v=44-69"></script>
+<script src="./rl-portfolio.js?v=44-70"></script>
+<script src="./demo-session.js?v=44-70"></script>
+<script src="./rl-ledger.js?v=44-70"></script>
 <script>
 (function () {
   "use strict";
@@ -3953,6 +3953,19 @@
       if (r.status === "loading" && r.sym && !dataCache[r.sym]) fetchTickerData(r.sym);
     }
     pfRefreshQuoteAsOf(rows); /* v44-45: 실제 시세 기준일(마지막 거래일) 자동 연동 */
+    /* v44-70: 데이터 로딩 중(부분합 금지) — 종목 fetch·공시 달력이 끝나기 전에는 합계·히어로·비중을 그리지 않는다.
+     *   행은 플레이스홀더(—/…)만 보여 주고, 완료(pending 0) 후 한 번에 최종 금액을 그린다. */
+    var pfPending = (divCal.state === "idle" || divCal.state === "loading");
+    if (!pfPending) {
+      for (var pi = 0; pi < rows.length; pi++) if (rows[pi].status === "loading") { pfPending = true; break; }
+    }
+    if (pfPending) {
+      /* 첫 로딩: 행도 플레이스홀더만 · 이미 최종 결과를 그린 뒤의 재로딩(종목 추가 등)은 이전 숫자를 유지하고 행 상태만 갱신 */
+      updateRowUI(rows, currentModel || buildModel([]));
+      renderMemoChips();
+      renderLedger();
+      return;
+    }
     var model = buildModel(rows);
     currentModel = model;
     if (model.totalValue > 0) {
@@ -4359,6 +4372,19 @@
     updateFxLabel(false);
   }
 
+  /* v44-70: 마지막 성공 환율 캐시(rl_last_fx_v1 · 홈·월별 배당·비교와 공유) */
+  var FX_LAST_KEY = "rl_last_fx_v1";
+  function readLastFxCache() {
+    try {
+      var o = JSON.parse(localStorage.getItem(FX_LAST_KEY) || "null");
+      var r = Number(o && o.rate);
+      if (isFinite(r) && r >= 500 && r <= 3000) return { rate: Math.round(r * 100) / 100, date: String(o.date || "") };
+    } catch (e) {}
+    return null;
+  }
+  function writeLastFxCache(rate, date) {
+    try { localStorage.setItem(FX_LAST_KEY, JSON.stringify({ rate: Math.round(rate * 100) / 100, date: String(date || ""), savedAt: new Date().toISOString() })); } catch (e) {}
+  }
   var fxLoading = false;
   function fetchFx() {
     if (state.fxManual) return;
@@ -4380,6 +4406,7 @@
           state.fxRate = Math.round(r * 100) / 100;
           state.fxSource = "auto";
           state.fxDate = String(data.date || "");
+          writeLastFxCache(state.fxRate, state.fxDate);
           if (els.pfFnFxDate && state.fxDate) els.pfFnFxDate.textContent = state.fxDate;
           syncFxInput();
           refreshNow();
@@ -7347,6 +7374,11 @@
   function init() {
     var saved = loadState();
     state = saved || defaultState();
+    /* v44-70: 첫 방문(저장값 없음)이면 마지막 성공 환율 캐시(rl_last_fx_v1)를 우선 사용 — 1,350원 임시값 방지 */
+    if (!saved && !state.fxManual) {
+      var fx0 = readLastFxCache();
+      if (fx0) { state.fxRate = fx0.rate; state.fxDate = fx0.date; }
+    }
     /* v44-34: 세후·세전 보기 기준 복원 (월별 배당과 공유 키 rl_tax_mode_v1 · 기본 세후) */
     pfView.taxMode = resolveTaxMode();
     /* v44-53: [원 | $] 표시 통화 복원 + 버튼 상태 초기화 (rl_cur_mode_v1) */
@@ -8406,8 +8438,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-69" defer></script>
-<script src="./nav-drawer.js?v=44-69" defer></script>
+<script src="./pwa-banner.js?v=44-70" defer></script>
+<script src="./nav-drawer.js?v=44-70" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
