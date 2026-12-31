@@ -493,7 +493,7 @@
     var pw = document.getElementById("rlscPreview");
     if (pw) pw.style.background = S.theme === "deep" ? "#0B2119" : "#EEF0EE";
     var st = document.getElementById("rlscStatus");
-    if (st && st.getAttribute("data-keep") !== "1") st.textContent = "";
+    if (st) st.textContent = "";
   }
 
   /* ---------------- 모달 ---------------- */
@@ -641,7 +641,6 @@
     M.share.disabled = !ok;
     M.img.hidden = !ok;
     M.empty.hidden = ok;
-    if (!ok) M.empty.hidden = false; else M.empty.hidden = true;
   }
 
   /* ---------------- 열기 / 닫기 ---------------- */
