@@ -38,12 +38,12 @@
 <meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/" />
 <meta property="og:site_name" content="배당연구소" />
 <meta property="og:locale" content="ko_KR" />
-<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="배당연구소 — 배당소득세·건보료 계산기" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png" />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
 <meta name="twitter:title" content="배당 계산기 · 배당소득세·건보료 계산기 (2027) | 배당연구소" />
 <title>배당 계산기 · 배당소득세·건보료 계산기 (2027) | 배당연구소</title>
 <style>
@@ -722,15 +722,57 @@
   }
   .tax-cond-edit:active { transform: scale(.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
 
-  /* v44-68: 귀속연도 세그먼트 (상단 + 조건 수정 시트) */
-  .year-seg-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 0 0 12px; }
-  .year-seg { display: inline-flex; align-items: center; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 11px; background: var(--card); }
-  .year-seg-lbl { padding: 0 4px 0 7px; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
-  .year-seg button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; white-space: nowrap; }
-  .year-seg button.on { background: var(--accent-ink); color: var(--on-accent); }
-  .year-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* v44-69: 귀속연도 드롭다운 (상단 + 조건 수정 시트) — calendar.html 조회 기간 버튼·바텀시트와 같은 결 */
+  .year-dd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin: 0 0 12px; }
+  .year-dd-lbl { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+  .year-dd-btn {
+    display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+    min-height: 36px; padding: 0 11px 0 14px;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--card);
+    color: var(--ink); font: inherit; font-size: 14.5px; font-weight: 600; letter-spacing: -.02em;
+    line-height: 1; cursor: pointer; white-space: nowrap; box-shadow: 0 1px 2px rgba(18,25,22,.06);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .year-dd-btn:active { transform: scale(.97); background: var(--accent-soft); }
+  .year-dd-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .year-dd-caret { font-size: 11px; color: var(--muted); margin-top: 2px; margin-left: 1px; }
+  .year-dd-btn .js-tax-year-label { font-variant-numeric: tabular-nums; }
   .year-seg-note { flex: 1 1 100%; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; line-height: 1.4; }
   .tc-year-row { margin: 0 0 10px; }
+  /* v44-69: 귀속연도 선택 바텀시트 (calendar.html 조회 기간 시트와 같은 결 · 조건 시트 위에도 뜨도록 z-index 더 높게) */
+  .yd-scrim { position: fixed; inset: 0; z-index: 2147480030; background: rgba(10,17,14,0.52); }
+  .yd-scrim[hidden], .yd-sheet[hidden] { display: none; }
+  html.yd-open, html.yd-open body { overflow: hidden; }
+  .yd-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480031; margin: 0 auto;
+    width: 100%; max-width: 720px; max-height: 88vh; max-height: 88dvh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    box-sizing: border-box; background: var(--card); color: var(--ink);
+    border-radius: 28px 28px 0 0; padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -14px 44px rgba(12,20,17,.24); animation: yd-sheet-up .18s ease-out;
+  }
+  @keyframes yd-sheet-up { from { transform: translateY(24px); opacity: .6; } to { transform: translateY(0); opacity: 1; } }
+  @media (min-width: 768px) { .yd-sheet { max-width: 640px; animation: none; } }
+  .yd-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 0 auto 14px; }
+  .yd-shead { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .yd-shead h2 { margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -.035em; }
+  .yd-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; font: inherit; font-size: 14px; cursor: pointer; }
+  .yd-opts { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .yd-opt {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+    padding: 13px 14px; border: 1px solid transparent; border-radius: 18px; background: var(--bg);
+    color: inherit; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .yd-opt:active { transform: scale(.99); }
+  .yd-opt.on { border-color: #A9C4B5; background: var(--accent-soft); }
+  .yd-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .yd-opt-tx { display: flex; flex-direction: column; line-height: 1.32; min-width: 0; }
+  .yd-opt-label { font-size: 15.5px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+  .yd-opt-desc { margin-top: 3px; font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
+  .yd-opt-chk { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: transparent; background: transparent; }
+  .yd-opt.on .yd-opt-chk { color: var(--on-accent); background: var(--accent); }
+  .yd-note { margin: 14px 0 0; text-align: center; font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .yd-opt.on { border-color: #3E6B58; } }
+  :root[data-theme="dark"] .yd-opt.on { border-color: #3E6B58; }
   .tax-tabs { display: flex; gap: 4px; padding: 4px; margin: 0 0 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
   .tax-tab { flex: 1 1 0; min-height: 40px; padding: 0 10px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .tax-tab.on { background: var(--accent-ink); color: var(--on-accent); }
@@ -839,7 +881,7 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-68" />
+  <link rel="stylesheet" href="./rl-dark.css?v=44-69" />
 </head>
 <body>
 <div class="wrap">
@@ -870,13 +912,12 @@
     <p class="sub">연봉과 연 배당금만 넣으면 배당소득세(추가 종합소득세)와 금융소득종합과세·건보료·실수령액을 바로 계산합니다.</p>
   </header>
 
-  <!-- v44-68: 귀속연도 선택 — 2027년 지급분(가산 11% · 건보+장기요양 8.1894%) / 2026년 지급분(2027년 5월 신고 · 가산 10% · 8.1348%) -->
-  <div class="year-seg-row">
-    <div class="year-seg" id="taxYearSeg" role="group" aria-label="귀속연도 선택">
-      <span class="year-seg-lbl">귀속연도</span>
-      <button type="button" class="on" data-taxyear="2027" aria-pressed="true">2027년 귀속</button>
-      <button type="button" data-taxyear="2026" aria-pressed="false">2026년 귀속</button>
-    </div>
+  <!-- v44-69: 귀속연도 드롭다운 — 2027년 지급분(가산 11% · 건보+장기요양 8.1894%) / 2026년 지급분(2027년 5월 신고 · 가산 10% · 8.1348%) -->
+  <div class="year-dd-row">
+    <span class="year-dd-lbl">귀속연도</span>
+    <button type="button" class="year-dd-btn" id="taxYearBtn" data-taxyear-open aria-haspopup="dialog" aria-expanded="false" aria-controls="taxYearSheet" aria-label="귀속연도 선택">
+      <span class="js-tax-year-label">2027년 귀속</span><span class="year-dd-caret" aria-hidden="true">▾</span>
+    </button>
     <span class="year-seg-note" id="taxYearNote">2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%</span>
   </div>
 
@@ -1124,12 +1165,11 @@
     <button type="button" class="tc-x" id="taxCondClose" aria-label="닫기">✕</button>
   </div>
   <div class="tc-body" id="taxCondBody">
-    <div class="year-seg-row tc-year-row">
-      <div class="year-seg" role="group" aria-label="귀속연도 선택">
-        <span class="year-seg-lbl">귀속연도</span>
-        <button type="button" class="on" data-taxyear="2027" aria-pressed="true">2027년 귀속</button>
-        <button type="button" data-taxyear="2026" aria-pressed="false">2026년 귀속</button>
-      </div>
+    <div class="year-dd-row tc-year-row">
+      <span class="year-dd-lbl">귀속연도</span>
+      <button type="button" class="year-dd-btn" id="taxYearBtnSheet" data-taxyear-open aria-haspopup="dialog" aria-expanded="false" aria-controls="taxYearSheet" aria-label="귀속연도 선택">
+        <span class="js-tax-year-label">2027년 귀속</span><span class="year-dd-caret" aria-hidden="true">▾</span>
+      </button>
       <span class="year-seg-note" data-taxynote>2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%</span>
     </div>
     <div class="c39s-fold" id="v39InputFold">
@@ -1245,6 +1285,27 @@
   </div>
 </section>
 
+<!-- v44-69: 귀속연도 선택 바텀시트 (calendar.html 조회 기간 시트와 같은 결) -->
+<div class="yd-scrim" id="taxYearScrim" hidden></div>
+<section class="yd-sheet" id="taxYearSheet" role="dialog" aria-modal="true" aria-labelledby="taxYearSheetTitle" hidden>
+  <span class="yd-handle" aria-hidden="true"></span>
+  <div class="yd-shead">
+    <h2 id="taxYearSheetTitle">귀속연도</h2>
+    <button type="button" class="yd-x" id="taxYearSheetClose" aria-label="귀속연도 닫기">✕</button>
+  </div>
+  <div class="yd-opts" id="taxYearList" role="radiogroup" aria-labelledby="taxYearSheetTitle">
+    <button type="button" class="yd-opt on" role="radio" aria-checked="true" data-taxyear="2027">
+      <span class="yd-opt-tx"><span class="yd-opt-label">2027년 귀속</span><span class="yd-opt-desc">2027년 지급분 · 가산 11% · 건보+장기요양 8.1894% · 월 상한 471만 원</span></span>
+      <span class="yd-opt-chk" aria-hidden="true">✓</span>
+    </button>
+    <button type="button" class="yd-opt" role="radio" aria-checked="false" data-taxyear="2026">
+      <span class="yd-opt-tx"><span class="yd-opt-label">2026년 귀속</span><span class="yd-opt-desc">2026년에 받은 배당(2027년 5월 신고) · 가산 10% · 건보+장기요양 8.1348% · 월 상한 459만 원</span></span>
+      <span class="yd-opt-chk" aria-hidden="true"></span>
+    </button>
+  </div>
+  <p class="yd-note">고른 귀속연도의 요율로 바로 다시 계산해요</p>
+</section>
+
 <div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
   <div class="share-modal-backdrop" id="shareModalBackdrop"></div>
   <div class="share-modal-sheet" role="document">
@@ -1280,8 +1341,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-68"></script>
-<script src="./demo-session.js?v=44-68"></script>
+<script src="./rl-portfolio.js?v=44-69"></script>
+<script src="./demo-session.js?v=44-69"></script>
 <script>
 (function () {
   "use strict";
@@ -3119,11 +3180,21 @@
 
   /* v44-68: 귀속연도 세그먼트·배지·안내 문구 동기화 */
   function syncYearUI() {
+    /* v44-69: 드롭다운 라벨(상단·조건 시트) + 바텀시트 라디오 옵션 동기화 */
+    var lbls = document.querySelectorAll(".js-tax-year-label");
+    for (var li = 0; li < lbls.length; li++) lbls[li].textContent = taxYear + "년 귀속";
     var ys = document.querySelectorAll("[data-taxyear]");
     for (var i = 0; i < ys.length; i++) {
       var on = Number(ys[i].getAttribute("data-taxyear")) === taxYear;
       ys[i].classList.toggle("on", on);
-      ys[i].setAttribute("aria-pressed", on ? "true" : "false");
+      if (ys[i].getAttribute("role") === "radio") ys[i].setAttribute("aria-checked", on ? "true" : "false");
+      else ys[i].setAttribute("aria-pressed", on ? "true" : "false");
+      var chk = ys[i].querySelector(".yd-opt-chk");
+      if (chk) chk.textContent = on ? "✓" : "";
+    }
+    var opens = document.querySelectorAll("[data-taxyear-open]");
+    for (var oi = 0; oi < opens.length; oi++) {
+      if (!opens[oi].id || opens[oi].id === "taxYearBtn") opens[oi].setAttribute("aria-label", "귀속연도 " + taxYear + "년 귀속 · 눌러서 변경");
     }
     var note = taxYear === 2027
       ? "2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%"
@@ -3749,9 +3820,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-68" defer></script>
-<script src="./rl-info.js?v=44-68" defer></script>
-<script src="./nav-drawer.js?v=44-68" defer></script>
+<script src="./pwa-banner.js?v=44-69" defer></script>
+<script src="./rl-info.js?v=44-69" defer></script>
+<script src="./nav-drawer.js?v=44-69" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -3836,6 +3907,61 @@
   document.addEventListener("keydown", function (e) {
     if (sheetOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeSheet(); }
   });
+
+  /* ---------- v44-69: 귀속연도 드롭다운 바텀시트 ---------- */
+  var yearOpen = false, yearTrigger = null;
+  function openYearSheet(trigger) {
+    if (yearOpen) return;
+    var sc = $("taxYearScrim"), sh = $("taxYearSheet");
+    if (!sc || !sh) return;
+    yearTrigger = trigger || $("taxYearBtn");
+    sc.hidden = false;
+    sh.hidden = false;
+    document.documentElement.classList.add("yd-open");
+    yearOpen = true;
+    var trs = document.querySelectorAll("[data-taxyear-open]");
+    for (var i = 0; i < trs.length; i++) trs[i].setAttribute("aria-expanded", "true");
+    var on = sh.querySelector(".yd-opt.on");
+    if (on) { try { on.focus(); } catch (e) {} }
+    if (window.RLBackStack) window.RLBackStack.push("taxYearSheet", function () { hideYearSheet(); });
+  }
+  function hideYearSheet() {
+    var sc = $("taxYearScrim"), sh = $("taxYearSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    if (!yearOpen) return;
+    yearOpen = false;
+    document.documentElement.classList.remove("yd-open");
+    var trs = document.querySelectorAll("[data-taxyear-open]");
+    for (var i = 0; i < trs.length; i++) trs[i].setAttribute("aria-expanded", "false");
+    if (window.RLBackStack) window.RLBackStack.close("taxYearSheet");
+    var tg = yearTrigger;
+    yearTrigger = null;
+    if (tg && tg.focus) { try { tg.focus(); } catch (e) {} }
+  }
+  function closeYearSheet() { if (yearOpen) hideYearSheet(); }
+  var yearTriggers = document.querySelectorAll("[data-taxyear-open]");
+  for (var yti = 0; yti < yearTriggers.length; yti++) {
+    (function (b) {
+      b.addEventListener("click", function () { if (yearOpen) closeYearSheet(); else openYearSheet(b); });
+    })(yearTriggers[yti]);
+  }
+  var yScrim = $("taxYearScrim"); if (yScrim) yScrim.addEventListener("click", closeYearSheet);
+  var yClose = $("taxYearSheetClose"); if (yClose) yClose.addEventListener("click", closeYearSheet);
+  var yList = $("taxYearList");
+  if (yList) yList.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest ? e.target.closest("[data-taxyear]") : null;
+    if (!b) return;
+    /* 옵션 자체의 data-taxyear 클릭 핸들러(앞 스크립트)가 요율 적용·저장·재계산을 먼저 마친 뒤 시트만 닫는다 */
+    closeYearSheet();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (yearOpen && (e.key === "Escape" || e.key === "Esc")) {
+      e.preventDefault();
+      try { e.stopImmediatePropagation(); } catch (_) {}
+      closeYearSheet();
+    }
+  }, true);
 
   /* #detail 해시로 들어오면 상세 탭으로 */
   try {

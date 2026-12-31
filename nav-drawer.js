@@ -26,13 +26,13 @@
  * 전 페이지 공통 네비게이션을 한 스크립트에서 그립니다(파일명은 기존 호환용으로 유지).
  *  - 상단: sticky 브랜드 헤더(로냥이 로고 + '배당연구소', 누르면 홈 '/')
  *  - 그룹 페이지(자산/계산/종목)에만 sticky 상단 서브탭(밑줄 인디케이터 #1C4836)
- *      · 자산: portfolio.html — 내 포트폴리오 · 배당 기록(portfolio.html?tab=ledger) (2탭)
- *      · 계산(v44-46 · 홈 바로가기 5개와 1:1): 세금 · 월별 배당 · 비중(portfolio.html#weight) · 계좌 배분 · 파이어
- *          - fire.html · goal.html 은 5탭 바로 아래 슬림 세그먼트 [파이어 | 목표 월배당]
- *          - portfolio.html#weight 는 계산(분석) 그룹으로 보고 하단 '계산' 탭 활성
+ *      · 자산(v44-69 3탭): portfolio.html — 내 포트폴리오 · calendar.html — 월별 배당 · 배당 실수령 기록(portfolio.html?tab=ledger)
+ *      · 분석(v44-69 · 홈 바로가기 5개와 1:1): 세금(./) · 비중(portfolio.html#weight) · 계좌 배분(allocate.html) · 파이어(fire.html) · 배당 목표(goal.html)
+ *          - v44-69: 파이어·목표 월배당 슬림 세그먼트([파이어 | 목표 월배당])는 제거 — `배당 목표`가 분석 5번째 서브탭
+ *          - portfolio.html#weight 는 분석 그룹으로 보고 하단 '분석' 탭 활성
  *      · 종목: ranking.html — ETF 랭킹 · 종목 비교 · 백테스트
  *  - 하단 고정 5탭 바(높이 62px + env(safe-area-inset-bottom), SVG 선 아이콘)
- *      · 홈('/') · 자산(portfolio.html) · 계산(./) · 종목(ranking.html) · 더보기(바텀 시트)
+ *      · 홈('/') · 자산(portfolio.html) · 분석(./) · 발굴(ranking.html) · 더보기(more.html)
  *      · 활성 #1C4836 + 굵은 아이콘/라벨, 비활성 #9d9084 (다크 모드는 웜톤 액센트로 분기)
  *      · PC(>=768px)에서는 max-width 560px 중앙 정렬 플로팅 도크로 보기 좋게 처리
  *  - 더보기 시트: 블러 배경(scrim) 위로 올라오는 바텀 시트
@@ -55,7 +55,6 @@
   var STYLE_ID = "rl-v37-nav-style";
   var TOP_ID = "rlTop";
   var SUB_ID = "rlSubtabs";
-  var SWITCH_ID = "rlSubSwitch";
   var BAR_ID = "rlTabbar";
   var MORE_BTN_ID = "rlMoreBtn";
   var SHEET_ID = "rlMoreSheet";
@@ -222,11 +221,12 @@
   var TABS = [
     { id: "home", label: "홈", href: "/", icon: "i-home",
       files: ["home.html"] },
+    /* v44-69: 자산(3탭) = 내 포트폴리오 · 월별 배당 · 배당 실수령 기록 (calendar.html 이 분석 → 자산으로 이동) */
     { id: "asset", label: "자산", href: "./portfolio.html", icon: "i-asset",
-      files: ["portfolio.html"] },
-    /* v44-46: 계산(분석) 그룹 = 홈 바로가기 5개와 1:1 — 월별 배당도 계산 그룹 · portfolio.html#weight 는 currentGroup() 이 계산으로 */
+      files: ["portfolio.html", "calendar.html"] },
+    /* v44-69: 분석(5탭) = 세금 · 비중 · 계좌 배분 · 파이어 · 배당 목표 (홈 바로가기 5개와 1:1 · portfolio.html#weight 는 currentGroup() 이 분석으로) */
     { id: "calc", label: "분석", href: "./", icon: "i-calc",
-      files: ["index.html", "calendar.html", "allocate.html", "goal.html", "fire.html"] },
+      files: ["index.html", "allocate.html", "fire.html", "goal.html"] },
     { id: "stocks", label: "발굴", href: "./ranking.html", icon: "i-stocks",
       files: ["ranking.html", "compare.html", "backtest.html"] },
     /* v44-60: `더보기` 탭 = 드로어 시트 대신 풀 화면 more.html (토스 `전체` 탭 스타일 · 하단 탭 활성 유지) */
@@ -235,17 +235,19 @@
   ];
 
   var SUBTABS = {
+    /* v44-69: 자산 3탭 — 내 포트폴리오 | 월별 배당 | 배당 실수령 기록 */
     asset: [
       { key: "holdings", label: "내 포트폴리오", href: "./portfolio.html", files: ["portfolio.html"] },
+      { key: "calendar", label: "월별 배당", href: "./calendar.html", files: ["calendar.html"] },
       { key: "ledger", label: "배당 실수령 기록", href: "./portfolio.html?tab=ledger", files: ["portfolio.html"] }
     ],
-    /* v44-46: 홈 바로가기 5개와 1:1 — 세금 | 월별 배당 | 비중 | 계좌 배분 | 파이어 */
+    /* v44-69: 분석 5탭 (홈 바로가기 5개와 1:1) — 세금 | 비중 | 계좌 배분 | 파이어 | 배당 목표 */
     calc: [
       { key: "index", label: "세금", href: "./", files: ["index.html"] },
-      { key: "calendar", label: "월별 배당", href: "./calendar.html", files: ["calendar.html"] },
       { key: "weight", label: "비중", href: "./portfolio.html#weight", files: [] },
       { key: "allocate", label: "계좌 배분", href: "./allocate.html", files: ["allocate.html"] },
-      { key: "fire", label: "파이어", href: "./fire.html", files: ["fire.html", "goal.html"] }
+      { key: "fire", label: "파이어", href: "./fire.html", files: ["fire.html"] },
+      { key: "goal", label: "배당 목표", href: "./goal.html", files: ["goal.html"] }
     ],
     stocks: [
       { key: "ranking", label: "ETF 랭킹", href: "./ranking.html", files: ["ranking.html"] },
@@ -254,8 +256,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-68";
+  var APP_VERSION = "v44-69";
   var UPDATES = [
+    { ver: "v44-69", text: "귀속연도 드롭다운(2027년 귀속 ▾ · calendar.html 조회 기간과 같은 결 · 바텀시트 · 기본 2027년) · 탭 대이동 — 자산 3탭(내 포트폴리오 | 월별 배당 | 배당 실수령 기록) / 분석 5탭(세금 | 비중 | 계좌 배분 | 파이어 | 배당 목표) · OG 배너 리뉴얼(딥그린+골드 골드 비커 · ?v=4469)", date: "2026-12-31" },
     { ver: "v44-68", text: "2027년 공식 요율 반영 — 세금 계산기 귀속연도 선택(2027년 기본: 가산 11% · 장기요양 0.9994% · 8.1894% · 월 상한 4,715,790원 / 2026년 귀속: 가산 10% · 0.9448% · 8.1348%) · 계좌 배분·파이어·사례집·가이드 2027년 요율로 갱신 · 계좌 배분 내 플랜 중복 내 시나리오 헤더 제거", date: "2026-12-31" },
     { ver: "v44-67", text: "세금 계산기 [직접 입력] 버그 수정 — 자동 연동 중에는 중복되는 적용 조건 바를 숨기고 [직접 입력]을 누르면 조건 수정 바텀시트가 바로 열림([이 조건으로 계산하기] → 직접 입력 반영 · [자동 연동으로] 복귀) · 직장가입자 문턱 게이지 제목 '보' 글자 잘림 수정 · 포트폴리오 스냅샷 확인 시트 쉬운 문구(이미 받은 1~11월 배당을 저장할까요? · 저장 안 함 · 1~11월 배당 저장)", date: "2026-12-31" },
     { ver: "v44-66", text: "4건 일괄 개편 — 계좌 배분 [이렇게 배분해 보세요 →] 풀폭 강조 버튼(딥그린 틴트·테두리·아이콘 배지) · 월별 배당 확정(✓ 확정 배지·기록값 고정) vs 예상(현재 포트폴리오) + 포트폴리오 수정 시 지난달까지 확정 저장 원클릭 스냅샷 · 더보기 앱처럼 홈 화면에 추가 앱(standalone/TWA) 환경 자동 숨김 · 세금 계산기 [세금 요약 | 상세 · 구간표] 2탭 + [⚙ 조건 수정] 바텀시트", date: "2026-12-31" },
@@ -406,13 +409,10 @@
     ".rl-subtabs.five .rl-subtabs-in{padding:0 4px}",
     ".rl-subtabs.five .rl-subtab{font-size:12.8px;padding:0 1px;letter-spacing:-.045em}",
     "@media (max-width:359px){.rl-subtabs.five .rl-subtab{font-size:11.9px;letter-spacing:-.05em}}",
-    "/* v44-46: 파이어 · 목표 월배당 슬림 세그먼트 토글 */",
-    ".rl-subswitch{padding:8px 16px 0;box-sizing:border-box}",
-    ".rl-subswitch-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:999px;background:var(--soft,#EEF2F0)}",
-    ".rl-subsw{display:flex;align-items:center;justify-content:center;height:32px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--rl-sub-off);letter-spacing:-.02em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}",
-    ".rl-subsw:active{opacity:.72}",
-    ".rl-subsw:focus-visible{outline:2px solid var(--accent,#1C4836);outline-offset:-2px}",
-    ".rl-subsw.is-active{background:var(--rl-bar-bg);color:var(--rl-tab);font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
+    "/* v44-69: 자산 3탭 — 390px·320px 에서도 한 줄 (내 포트폴리오 · 월별 배당 · 배당 실수령 기록) */",
+    ".rl-subtabs.three .rl-subtabs-in{padding:0 6px}",
+    ".rl-subtabs.three .rl-subtab{font-size:13px;letter-spacing:-.035em}",
+    "@media (max-width:359px){.rl-subtabs.three .rl-subtab{font-size:12px;letter-spacing:-.045em}}",
     "/* 하단 플로팅 라운드 5탭 바 (v39) */",
     ".rl-tabbar{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:2147480003;",
     "height:var(--rl-nav-h);border-radius:31px;box-sizing:border-box;",
@@ -670,7 +670,7 @@
     return null;
   }
   var GROUP = groupOf(CUR);
-  /* v44-46: portfolio.html 은 해시로 화면이 갈린다 — #weight 는 계산(분석) 그룹(5탭), 그 외는 자산 그룹(2탭) */
+  /* v44-46: portfolio.html 은 해시로 화면이 갈린다 — #weight 는 분석 그룹(5탭), 그 외는 자산 그룹(3탭) */
   function currentGroup() {
     if (CUR === "portfolio.html") return (window.location.hash === "#weight") ? "calc" : "asset";
     return GROUP;
@@ -717,7 +717,7 @@
     var items = SUBTABS[grp];
     var wrap = document.createElement("nav");
     wrap.id = SUB_ID;
-    wrap.className = "rl-subtabs" + (items.length === 5 ? " five" : "");
+    wrap.className = "rl-subtabs" + (items.length === 5 ? " five" : (items.length === 3 ? " three" : ""));
     wrap.setAttribute("aria-label", "하위 메뉴");
     var inner = document.createElement("div");
     inner.className = "rl-subtabs-in";
@@ -789,7 +789,7 @@
     if (key) setSubActive(key);
   }
 
-  /* v44-46: portfolio.html 안에서 해시(#weight ↔ 일반 자산)가 바뀌면 상단 서브탭·하단 탭 활성을 함께 스왑 */
+  /* v44-69: portfolio.html 안에서 해시(#weight ↔ 일반 자산)가 바뀌면 상단 서브탭·하단 탭 활성을 함께 스왑 */
   function syncPortfolioChrome() {
     if (CUR !== "portfolio.html") return;
     var grp = currentGroup();
@@ -821,33 +821,9 @@
     });
   }
 
-  /* v44-46: 파이어 · 목표 월배당 슬림 세그먼트 토글 — 상단 5탭 바로 아래 */
-  function buildSubSwitch() {
-    if (CUR !== "fire.html" && CUR !== "goal.html") return null;
-    var items = [
-      { key: "fire", label: "파이어", href: "./fire.html", file: "fire.html" },
-      { key: "goal", label: "목표 월배당", href: "./goal.html", file: "goal.html" }
-    ];
-    var nav = document.createElement("nav");
-    nav.id = SWITCH_ID;
-    nav.className = "rl-subswitch";
-    nav.setAttribute("aria-label", "파이어 · 목표 월배당");
-    var inner = document.createElement("div");
-    inner.className = "rl-subswitch-in";
-    for (var i = 0; i < items.length; i++) {
-      var a = document.createElement("a");
-      a.className = "rl-subsw" + (CUR === items[i].file ? " is-active" : "");
-      a.href = resolve(items[i].href);
-      a.textContent = items[i].label;
-      a.setAttribute("data-subsw", items[i].key);
-      if (CUR === items[i].file) a.setAttribute("aria-current", "page");
-      inner.appendChild(a);
-    }
-    nav.appendChild(inner);
-    return nav;
-  }
+  /* v44-69: 파이어·목표 월배당 슬림 세그먼트 토글은 제거 — 분석 5탭에 `배당 목표`가 정식 서브탭으로 들어감 */
 
-  /* v44-46: 하단 5탭 활성 — portfolio.html#weight 는 '계산', 일반 portfolio.html 은 '자산' */
+  /* v44-46: 하단 5탭 활성 — portfolio.html#weight 는 '분석', 일반 portfolio.html 은 '자산' */
   function syncTabbarActive() {
     var grp = currentGroup();
     var bar = document.getElementById(BAR_ID);
@@ -1603,8 +1579,6 @@
     var anchor = document.body.firstChild;
     document.body.insertBefore(top, anchor);
     if (subs) document.body.insertBefore(subs, top.nextSibling);
-    var subsw = buildSubSwitch();
-    if (subsw) document.body.insertBefore(subsw, subs ? subs.nextSibling : top.nextSibling);
     document.body.appendChild(bar);
     /* v44-60: 하단 `더보기` 탭은 <a href="./more.html"> 로 이동 — 옛 더보기 드로어 시트(buildMoreSheet)는 더 이상 만들지 않는다.
        문의하기 바텀시트(RLInquiry)는 more.html 에서도 그대로 호출하므로 계속 준비해 둔다. */

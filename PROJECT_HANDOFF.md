@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-68** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-69** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -13,7 +13,7 @@
 | 루트 미러 | `Royange/royange.github.io` (public, `CNAME`=ronyanglab.com) — `index.html`(= `home.html` 미러, 상대경로 `./`→`/dividend-tax-calc/...` 치환) · `404.html` · `sitemap.xml` · `robots.txt` · `.nojekyll` · `.well-known/assetlinks.json` |
 | Android 앱 | TWA **`com.ronyanglab.twa`** (`배당연구소 - 배당 관리의 모든 것`, 1.0.0, Google Play) — ronyanglab.com을 로드하므로 **웹만 고치면 앱 자동 반영**(.aab 재업로드 불필요) |
 
-- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-68">`로 공유.
+- **빌드 도구 없음 · 프레임워크 없음**: 각 HTML이 인라인 CSS/JS를 가진 단일 파일. 공용 JS/CSS만 `<script src="...?v=44-69">`로 공유.
 - 외부 의존: Pretendard(jsDelivr) · GA4(`G-J96D86H5EG`) · AdSense(`ca-pub-8460879372485255`) · 환율 `api.frankfurter.dev` · 시세는 Cloudflare Worker **`ronyang-chart`**(`https://ronyang-chart.kimjy882.workers.dev` → Yahoo chart/search 중계; 소스 `worker/worker.js`, 실제 배포는 Cloudflare 대시보드 붙여넣기) · OCR은 `portfolio.html`만 Tesseract.js(jsDelivr).
 - 배포 확인: push 뒤 Pages 캐시로 최대 ~10분 옛 파일이 보일 수 있음. `gh api repos/Royange/dividend-tax-calc/pages --jq .status` → `built` + 라이브 URL 200 확인.
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-68'`** + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-69'`** + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 `#F4F6F5`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -76,6 +76,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-69** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- 해결됨(v44-69): **귀속연도 드롭다운 · 탭 대이동(자산 ↔ 분석) · OG 배너 리뉴얼** — ① `index.html` 귀속연도 컨트롤을 `2027년 귀속 ▾` 드롭다운(알약 버튼 + 바텀시트 `#taxYearSheet` · 조건 수정 시트 안에도 같은 드롭다운 · `rl_tax_year_v1` 유지 · 기본 2027년 · 2026년 귀속 전환 시 가산 10% · 0.9448% · 8.1348% · 4,591,740원으로 즉시 재계산) · ② `nav-drawer.js` 탭 대이동 — **자산 3탭** `내 포트폴리오 | 월별 배당 | 배당 실수령 기록`(`calendar.html`을 자산 그룹으로) · **분석 5탭** `세금 | 비중 | 계좌 배분 | 파이어 | 배당 목표`(`goal.html` 전용 서브탭 · 파이어·목표 월배당 슬림 세그먼트 제거) · `home.html` 빠른 메뉴 5개 = 분석 5탭 · `more.html` `배당 목표` · `about.html` 사이트 구성 · `guide.html` `분석 › 배당 목표` · ③ `icons/og-image.png` 1200×630 리뉴얼(딥그린 `#0F2D24`/`#133A2E` + 골드 `#D4AF37`/`#E2C15A` + 골드 비커 `icon-512.png` · 고양이·로냥랩 제거) + 전 HTML `og:image`·`twitter:image` `?v=4469` · `compute()` 본문 불변(sha256 유지).
 - **v44-68** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - 해결됨(v44-68): **2027년 공식 요율 전면 반영** — ① `index.html` 귀속연도 세그먼트 `[2027년 귀속 | 2026년 귀속]`(기본 2027: 가산 11% · 장기요양 0.9994% · 8.1894% · 월 상한 4,715,790원 / 2026: 가산 10% · 0.9448% · 8.1348% · 4,591,740원 · `rl_tax_year_v1` 저장 · 상단 + `#taxCondSheet` 안) · ② 문구·메타·공유 카드·계산 과정 동적화 · ③ `allocate.html`·`fire.html` 2027년 요율(장기요양 0.9994% · 상한 4,715,790원 · 8.1894%) — `fire.html` 211.5원 동결 유지 · ④ `cases.html` 2027년 요율로 전면 재계산(안전 한도표·사례 ①~⑥·1만 원 초과 세금 · 공제 600만 3,000만 원 칸 4,573만 원으로 실제 `compute()`와 일치시킴) · ⑤ `guide.html`·`about.html`·`README.md` 출처(소득세법 제17조 제3항 법률 제22151호 · 노인장기요양보험법 시행령 제4조 대통령령 제37003호 · 보건복지부고시 제2026-280호) · ⑥ `allocate.html` `📁 내 플랜` 아래 중복 `📁 내 시나리오` 헤더 제거 + `📁 내 플랜 (N개)` 표기 · `compute()` 본문 불변 · 2026년 귀속 결과 기존과 1원까지 일치.
 - 해결됨(v44-67): 3건 버그 수정 — ① `index.html` 세금 `[직접 입력]` 버그 수정 — 포트폴리오 자동 연동(`body.rl-calc-auto`) 중에는 중복되는 상단 `적용 조건 · [⚙ 조건 수정]` 바(`.tax-cond-bar`)를 숨기고 `[직접 입력]` 버튼 하나만 남김 · 누르면 `#taxCondSheet` 바텀시트 즉시 오픈(`openSheet()` · 입력폼 `#v39InputFold` 항상 펼침) · 시트에서 배당·연봉·유형을 고친 뒤 `[이 조건으로 계산하기]` → 직접 입력 모드(`rl-direct` + `rl_calc_manual_v1`)로 반영·계산 · 직접 입력 중 버튼 텍스트 `[자동 연동으로]` → 누르면 포트폴리오 자동 연동 복귀 · 포트폴리오 없는 직접 진입(`!rl-calc-auto`)은 기존처럼 상단 조건 바 유지 · ② `index.html` 문턱 게이지 제목 `보` 글자 잘림 수정 — `.gauge-top` flex-start · `.gauge-title` flex 축소 허용 + `word-break: keep-all` · `small` 부제(`보수 외 소득 · 종합과세 공통 기준`)를 아래 줄로 분리 · ③ `portfolio.html` 스냅샷 확인 시트(`#snapSheet`) 쉬운 문구 — `이미 받은 1~11월 배당을 저장할까요?` / `종목을 바꾸기 전 기준으로 1~11월 배당을 기록해요 (N건). 12월부터만 새 종목으로 계산돼요.` / `[저장 안 함]` · `[1~11월 배당 저장]`(월 범위 `1~${lastMonth}월`·이달 `${thisMonth}월` 동적) · `compute()` 불변.
