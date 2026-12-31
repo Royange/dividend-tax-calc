@@ -348,6 +348,47 @@
   .md-amt { flex: 0 0 auto; font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-empty { padding: 12px 0 6px; font-size: 12.5px; color: var(--muted); }
   .md-foot { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  /* v44-78: 선택 달 상세 — 삭제(휴지통 선형 SVG) · 제외 되돌리기 · 이 달 배당 추가 */
+  .md-del {
+    flex: 0 0 auto; width: 32px; height: 32px; margin: -4px -4px -4px 0; display: grid; place-items: center;
+    border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .md-del svg { width: 17px; height: 17px; display: block; }
+  .md-del:active { background: var(--bad-soft); color: var(--bad); }
+  .md-del:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .md-undo {
+    display: block; margin: 6px 0 0; padding: 4px 0; border: 0; background: none; font: inherit;
+    font-size: 11.5px; font-weight: 600; color: var(--accent-ink); text-decoration: underline;
+    text-underline-offset: 2px; cursor: pointer; text-align: left;
+  }
+  .md-add {
+    display: flex; width: 100%; align-items: center; justify-content: center; gap: 5px; min-height: 40px;
+    margin-top: 8px; border: 1px dashed var(--line); border-radius: 10px;
+    background: var(--field, #F5F6F8); color: var(--accent-ink); font: inherit; font-size: 12.5px;
+    font-weight: 600; letter-spacing: -0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .md-add:active { background: var(--accent-soft); }
+
+  /* v44-78: 이 달 배당 추가 바텀시트 */
+  .cal-add-form { display: flex; flex-direction: column; }
+  .cal-add-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cal-add-form .field { margin-bottom: 12px; }
+  .cal-add-form label, .cal-add-form .lg-lbl { display: block; margin-bottom: 5px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .cal-add-form input[type="text"], .cal-add-form input[type="date"] {
+    width: 100%; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--field); color: var(--ink); font-size: 15px; font-weight: 600; font-family: inherit;
+  }
+  .cal-add-form input[type="text"]:focus, .cal-add-form input[type="date"]:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .cal-add-chips { margin-top: 6px; }
+  .cal-add-chips[hidden] { display: none; }
+  .cal-add-chips .chip { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  .cal-add-msg { min-height: 16px; margin: 2px 0 0; font-size: 12px; font-weight: 600; color: var(--bad); }
+  .cal-add-msg:empty { display: none; }
+  .cal-add-actions { display: flex; gap: 8px; margin-top: 10px; }
+  .cal-add-cancel { flex: 0 0 34%; min-height: 48px; border-radius: 14px; border: 1px solid var(--line); background: var(--soft); color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .cal-add-save { flex: 1 1 0; min-height: 48px; border: 0; border-radius: 14px; background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+  .cal-add-cancel:active, .cal-add-save:active { transform: scale(.99); }
 
   /* v44-64: 1~12월 전체 보기 접힘 아코디언 1줄 */
   .month-all-fold { margin-top: 6px; border-top: 1px solid var(--line); padding-top: 0; }
@@ -739,8 +780,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
-  <script src="./rl-icons.js?v=44-77"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
+  <script src="./rl-icons.js?v=44-78"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -937,6 +978,68 @@
     <div class="y18-opts" id="yearSheetList" role="radiogroup" aria-labelledby="yearSheetTitle"></div>
     <p class="cal39-sheet-note">과거 연도는 배당 실수령 기록에 실제 입금을 남긴 해만 보여 드려요</p>
   </section>
+
+  <!-- v44-78: 이 달 배당 추가 바텀시트 (rl_dividend_log_v1 에 바로 저장 → 배당 실수령 기록과 자동 동기화) -->
+  <div class="cal39-scrim" id="calAddScrim" hidden></div>
+  <section class="cal39-sheet" id="calAddSheet" role="dialog" aria-modal="true" aria-labelledby="calAddTitle" hidden>
+    <div class="cal39-handle" aria-hidden="true"></div>
+    <div class="cal39-shead">
+      <h2 id="calAddTitle">이 달 배당 추가</h2>
+      <button type="button" class="cal39-x" id="calAddClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+    </div>
+    <form id="calAddForm" class="cal-add-form" novalidate>
+      <div class="cal-add-row2">
+        <div class="field">
+          <label for="calAddDate">지급일</label>
+          <input id="calAddDate" type="date" required />
+        </div>
+        <div class="field">
+          <label for="calAddAmount">금액 <span id="calAddCcyLabel">KRW</span></label>
+          <input id="calAddAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="calAddSymbol">종목 · 티커</label>
+        <input id="calAddSymbol" type="text" autocomplete="off" autocapitalize="characters" placeholder="예: SCHD · 458730.KS · 자유 입력" maxlength="30" />
+        <div class="chip-row cal-add-chips" id="calAddChips" role="group" aria-label="내 포트폴리오 종목 빠른 선택" hidden></div>
+      </div>
+      <div class="field">
+        <span class="lg-lbl">계좌</span>
+        <div class="chip-row" id="calAddAcctChips" role="group" aria-label="계좌 선택">
+          <button type="button" class="chip active" data-add-acct="general" aria-pressed="true">일반</button>
+          <button type="button" class="chip" data-add-acct="isa" aria-pressed="false">ISA</button>
+          <button type="button" class="chip" data-add-acct="pension" aria-pressed="false">연금저축</button>
+          <button type="button" class="chip" data-add-acct="irp" aria-pressed="false">IRP</button>
+        </div>
+      </div>
+      <div class="cal-add-row2">
+        <div class="field">
+          <span class="lg-lbl">통화</span>
+          <div class="chip-row" id="calAddCcyChips" role="group" aria-label="통화 선택">
+            <button type="button" class="chip active" data-add-ccy="KRW" aria-pressed="true">KRW</button>
+            <button type="button" class="chip" data-add-ccy="USD" aria-pressed="false">USD</button>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lg-lbl">입력 금액 기준</span>
+          <div class="chip-row" id="calAddTypeChips" role="group" aria-label="세후·세전 선택">
+            <button type="button" class="chip active" data-add-type="after" aria-pressed="true">세후 실수령</button>
+            <button type="button" class="chip" data-add-type="before" aria-pressed="false">세전</button>
+          </div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="calAddMemo">메모 (선택)</label>
+        <input id="calAddMemo" type="text" maxlength="120" placeholder="예: 11월 분기 배당" />
+      </div>
+      <p class="hint">저장하면 <strong>배당 실수령 기록(rl_dividend_log_v1)</strong>에 바로 저장되고, 그 달은 예상 대신 확정 금액으로 바뀌어요(중복 합산 없음).</p>
+      <p class="cal-add-msg" id="calAddMsg" role="status"></p>
+      <div class="cal-add-actions">
+        <button type="button" class="cal-add-cancel" id="calAddCancel">취소</button>
+        <button type="submit" class="cal-add-save" id="calAddSave">저장</button>
+      </div>
+    </form>
+  </section>
 </div>
 
 <!-- ============ v44-60: ⓘ 정보 바텀시트 소스 (rl-info.js) ============ -->
@@ -948,9 +1051,9 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-77"></script>
-<script src="./demo-session.js?v=44-77"></script>
-<script src="./rl-ledger.js?v=44-77"></script>
+<script src="./rl-portfolio.js?v=44-78"></script>
+<script src="./demo-session.js?v=44-78"></script>
+<script src="./rl-ledger.js?v=44-78"></script>
 <script>
 (function () {
   "use strict";
@@ -1124,6 +1227,45 @@
       }
     } catch (err) {}
     return out;
+  }
+
+  /* ================================================================
+   * v44-78: '이 달 제외' — 예상 종목을 그 달 합계에서 빼기
+   *   localStorage rl_calendar_excluded_v1 = {"YYYY-MM": ["SYM", ...]}
+   *   · 확정 기록(rl_dividend_log_v1)이 있는 달·종목은 기록만 표시(예상 자동 제외) — 중복 합산 0
+   * ================================================================ */
+  var CAL_EXCLUDED_KEY = "rl_calendar_excluded_v1";
+  function calLoadExcluded() {
+    try {
+      var o = JSON.parse(localStorage.getItem(CAL_EXCLUDED_KEY) || "{}");
+      if (!o || typeof o !== "object" || Array.isArray(o)) return {};
+      return o;
+    } catch (e) { return {}; }
+  }
+  function calSaveExcluded(o) {
+    try { localStorage.setItem(CAL_EXCLUDED_KEY, JSON.stringify(o || {})); } catch (e) {}
+  }
+  function calExclKey(year, m) { return String(year) + "-" + pad2num(m + 1); }
+  function calExcludedList(year, m) {
+    if (!year) return [];
+    var o = calLoadExcluded();
+    var a = o[calExclKey(year, m)];
+    return Array.isArray(a) ? a : [];
+  }
+  function calAddExcluded(year, m, sym) {
+    var o = calLoadExcluded();
+    var k = calExclKey(year, m);
+    var a = Array.isArray(o[k]) ? o[k].slice() : [];
+    var S = String(sym || "").trim().toUpperCase();
+    if (!S) return;
+    if (a.indexOf(S) === -1) a.push(S);
+    o[k] = a;
+    calSaveExcluded(o);
+  }
+  function calRestoreExcluded(year, m) {
+    var o = calLoadExcluded();
+    delete o[calExclKey(year, m)];
+    calSaveExcluded(o);
   }
 
   /* ================================================================
@@ -2082,8 +2224,9 @@
     };
   }
 
-  function buildModel(rows) {
+  function buildModel(rows, year) {
     var before = state.taxMode === "before";
+    var exclMap = year ? calLoadExcluded() : {};
     var model = {
       tickers: [],
       months: [],
@@ -2114,6 +2257,23 @@
       var t = computeTicker(r);
       t.months = before ? t.monthsBefore : t.monthsAfter;
       t.annual = before ? t.annualBefore : t.annualAfter;
+      /* v44-78: 이 달 제외(rl_calendar_excluded_v1) 종목은 그 달 배당을 0으로 */
+      if (year) {
+        var exChanged = false;
+        for (m = 0; m < 12; m++) {
+          var exArr = exclMap[String(year) + "-" + pad2num(m + 1)];
+          if (exArr && exArr.indexOf(String(t.sym || "").toUpperCase()) !== -1) {
+            t.monthsBefore[m] = 0; t.monthsAfter[m] = 0;
+            if (t.months) t.months[m] = 0;
+            exChanged = true;
+          }
+        }
+        if (exChanged) {
+          var exB = 0, exA = 0;
+          for (m = 0; m < 12; m++) { exB += t.monthsBefore[m]; exA += t.monthsAfter[m]; }
+          t.annualBefore = exB; t.annualAfter = exA; t.annual = before ? exB : exA;
+        }
+      }
       model.tickers.push(t);
       model.totalBefore += t.annualBefore;
       model.totalAfter += t.annualAfter;
@@ -2856,15 +3016,26 @@
         var code = (typeof L.codeOf === "function") ? L.codeOf(it.symbol) : it.symbol;
         var dTxt = fmtItemDates(it.dates);
         var whenTxt = past ? "실제 입금 기록" : (ledgerFixed ? "확정 기록" : (planned ? "예상" : "확정"));
+        var delKind = (past || ledgerFixed) ? "ledger" : "est";
+        var delLabel = code + " " + (m + 1) + "월 배당 " + (delKind === "ledger" ? "기록 삭제" : "이 달 제외");
         html += '<li class="md-item">' +
           '<span class="md-date">' + (dTxt || "—") + '</span>' +
           '<span class="md-main"><span class="md-tick">' + esc(code) + '</span><span class="md-when">' + whenTxt + '</span></span>' +
           '<span class="md-amt">' + fmtMoney(it.amount) + '</span>' +
+          '<button type="button" class="md-del" data-md-del="1" data-del-kind="' + delKind + '" data-sym="' + esc(it.symbol) + '" data-month="' + m + '" aria-label="' + esc(delLabel) + '" title="' + (delKind === "ledger" ? "기록 삭제" : "이 달 제외") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg></button>' +
           '</li>';
       }
       html += '</ul>';
     }
     html += '<p class="md-foot">' + (past ? "배당 실수령 기록에 남긴 실제 입금" : (ledgerFixed ? "배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 그대로" : "배당락·지급 기준 최근 1년 이력으로 추정")) + '</p>';
+    /* v44-78: 제외된 종목 되돌리기 + 이 달 배당 추가 */
+    if (!past) {
+      var exList = calExcludedList(model.year, m);
+      if (exList.length) {
+        html += '<button type="button" class="md-undo" data-md-undo="1">제외된 종목 ' + exList.length + '건 되돌리기</button>';
+      }
+    }
+    html += '<button type="button" class="md-add" data-md-add="1">＋ 이 달 배당 추가</button>';
     el.innerHTML = html;
   }
 
@@ -3136,7 +3307,7 @@
     //    v44-15: 계좌·별칭 필터가 걸리면 선택된 종목만 화면 집계(차트·KPI·월별 카드·상세·문턱)에 쓴다.
     //    state.holdings(편집 목록 · 저장값 divcal_state_v1)는 언제나 전체 그대로다.
     //    v44-18: 과거 연도(배당 실수령 기록에 실제 입금이 있는 해)는 기록장 기반 모델로 따로 그린다.
-    var fullModel = buildModel(rows);
+    var fullModel = buildModel(rows, yi.y);
     var filterOn = calFilterActive();
     var viewRows = rows;
     if (filterOn) {
@@ -3150,7 +3321,7 @@
     if (yi.kind === "past") {
       model = buildLedgerModel(yi.y);
     } else {
-      model = filterOn ? buildModel(viewRows) : fullModel;
+      model = filterOn ? buildModel(viewRows, yi.y) : fullModel;
       /* v44-66: 기록(rl_dividend_log_v1)이 있는 달 = 확정 · 없는 달 = 지금 포트폴리오 예상 */
       ledgerMonths = ledgerConfirmedMonths(yi.y);
       var anyLedgerMonth = false;
@@ -4115,6 +4286,188 @@
     if (btn) { btn.setAttribute("aria-expanded", "false"); try { btn.focus(); } catch (e) {} }
     if (window.RLBackStack) window.RLBackStack.close("yearSheet");
   }
+  /* ================================================================
+   * v44-78: 선택 달 상세 액션 — 삭제(확정 기록 / 예상 이 달 제외) · 되돌리기 · 이 달 배당 추가
+   * ================================================================ */
+  var calAddOpen = false;
+  var calAddState = { acct: "general", currency: "KRW", amountType: "after", name: "" };
+  function calAddDefaultDate(year, m) {
+    var t = seoulTodayYMD();
+    if (year === t.y && m === t.m) return year + "-" + pad2num(m + 1) + "-" + pad2num(t.d);
+    var dim = new Date(Date.UTC(year, m + 1, 0)).getUTCDate();
+    return year + "-" + pad2num(m + 1) + "-" + pad2num(Math.min(15, dim));
+  }
+  function calPortfolioSymbols() {
+    var out = [], seen = {};
+    try {
+      var p = JSON.parse(localStorage.getItem("rl_portfolio_v1") || "null");
+      var items = p && Array.isArray(p.items) ? p.items : [];
+      for (var i = 0; i < items.length; i++) {
+        var sym = String(items[i].symbol || "").trim().toUpperCase();
+        if (!sym || seen[sym]) continue;
+        seen[sym] = true;
+        out.push({ symbol: sym, name: String(items[i].name || ""), acct: acctOf(items[i].acct) });
+      }
+    } catch (e) {}
+    return out;
+  }
+  function calAddChipSync() {
+    function sync(groupId, attr, val) {
+      var g = document.getElementById(groupId);
+      if (!g) return;
+      var bs = g.querySelectorAll(".chip");
+      for (var i = 0; i < bs.length; i++) {
+        var on = bs[i].getAttribute("data-" + attr) === val;
+        bs[i].classList.toggle("active", on);
+        bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    sync("calAddAcctChips", "acct", calAddState.acct);
+    sync("calAddCcyChips", "ccy", calAddState.currency);
+    sync("calAddTypeChips", "type", calAddState.amountType);
+    var cc = document.getElementById("calAddCcyLabel");
+    if (cc) cc.textContent = calAddState.currency === "USD" ? "USD" : "KRW";
+    var symInput = document.getElementById("calAddSymbol");
+    var chips = document.getElementById("calAddChips");
+    if (!chips) return;
+    var list = calPortfolioSymbols();
+    var cur = String(symInput ? symInput.value : "").trim().toUpperCase();
+    var html = "";
+    for (var j = 0; j < list.length; j++) {
+      var l = list[j];
+      var code = (typeof L.codeOf === "function") ? L.codeOf(l.symbol) : l.symbol;
+      var on2 = !!cur && (cur === l.symbol || cur === String(code).toUpperCase());
+      html += '<button type="button" class="chip' + (on2 ? " active" : "") + '" data-add-sym="' + esc(l.symbol) +
+        '" data-add-name="' + esc(l.name) + '" data-add-acct="' + esc(l.acct) + '" aria-pressed="' + (on2 ? "true" : "false") + '">' +
+        esc(code) + '</button>';
+    }
+    chips.innerHTML = html;
+    chips.hidden = list.length === 0;
+  }
+  function calAddSetMsg(t) { var m = document.getElementById("calAddMsg"); if (m) m.textContent = t || ""; }
+  function openCalAddSheet() {
+    if (!currentModel) return;
+    var year = currentModel.year || (currentYearInfo && currentYearInfo.y) || seoulTodayYMD().y;
+    var month = selectedMonth;
+    var sc = document.getElementById("calAddScrim"), sh = document.getElementById("calAddSheet");
+    if (!sc || !sh) return;
+    calAddState = { acct: "general", currency: "KRW", amountType: "after", name: "" };
+    var t = document.getElementById("calAddTitle");
+    if (t) t.textContent = (month + 1) + "월 배당 추가";
+    var d = document.getElementById("calAddDate"); if (d) d.value = calAddDefaultDate(year, month);
+    var sym = document.getElementById("calAddSymbol"); if (sym) sym.value = "";
+    var amt = document.getElementById("calAddAmount"); if (amt) amt.value = "";
+    var memo = document.getElementById("calAddMemo"); if (memo) memo.value = "";
+    calAddSetMsg("");
+    calAddChipSync();
+    sc.hidden = false; sh.hidden = false; calAddOpen = true;
+    document.documentElement.classList.add("cal39-open");
+    if (window.RLBackStack) window.RLBackStack.push("calAddSheet", function () { hideCalAddSheet(true); });
+  }
+  function hideCalAddSheet(fromBack) {
+    if (!calAddOpen) return;
+    var sc = document.getElementById("calAddScrim"), sh = document.getElementById("calAddSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    calAddOpen = false;
+    document.documentElement.classList.remove("cal39-open");
+    if (!fromBack && window.RLBackStack) window.RLBackStack.close("calAddSheet");
+  }
+  function submitCalAddForm(ev) {
+    if (ev) ev.preventDefault();
+    var dateEl = document.getElementById("calAddDate");
+    var amtEl = document.getElementById("calAddAmount");
+    var symEl = document.getElementById("calAddSymbol");
+    var memoEl = document.getElementById("calAddMemo");
+    var date = String(dateEl ? dateEl.value : "").trim();
+    var amt = Number(amtEl ? amtEl.value : "");
+    var sym = String(symEl ? symEl.value : "").trim().slice(0, 30);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || (typeof L.parseYMD === "function" && !L.parseYMD(date))) {
+      calAddSetMsg("지급일을 먼저 골라 주세요."); return;
+    }
+    if (!isFinite(amt) || amt <= 0) { calAddSetMsg("금액을 0보다 크게 입력해 주세요."); return; }
+    var upper = sym.toUpperCase();
+    var entry = L.normalizeEntry({
+      id: L.makeId(), date: date, symbol: sym,
+      name: (typeof L.shortNameOf === "function" ? L.shortNameOf(upper) : "") || calAddState.name || "",
+      acct: calAddState.acct, currency: calAddState.currency, amount: amt, amountType: calAddState.amountType,
+      memo: memoEl ? memoEl.value || "" : "", demo: false, createdAt: Date.now()
+    });
+    var cur = (typeof L.loadLog === "function") ? L.loadLog() : [];
+    L.saveLog(cur.concat([entry]));
+    hideCalAddSheet();
+    refreshNow();
+  }
+  function bindMonthDetailActions() {
+    var md = els.monthDetail;
+    if (md) {
+      md.addEventListener("click", function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        var del = t.closest("button[data-md-del]");
+        if (del) {
+          var sym = del.getAttribute("data-sym") || "";
+          var mm = Number(del.getAttribute("data-month"));
+          var kind = del.getAttribute("data-del-kind");
+          var year = (currentModel && currentModel.year) ? currentModel.year : seoulTodayYMD().y;
+          if (!isFinite(mm) || mm < 0 || mm > 11) return;
+          if (kind === "ledger") {
+            var log = (typeof L.loadLog === "function") ? L.loadLog() : [];
+            var prefix = year + "-" + pad2num(mm + 1);
+            var S = sym.toUpperCase();
+            var next = [];
+            for (var i = 0; i < log.length; i++) {
+              var ed = String((log[i] && log[i].date) || "");
+              var es = String((log[i] && log[i].symbol) || "").trim().toUpperCase();
+              if (ed.indexOf(prefix) === 0 && es === S) continue;
+              next.push(log[i]);
+            }
+            L.saveLog(next);
+          } else {
+            calAddExcluded(year, mm, sym);
+          }
+          refreshNow();
+          return;
+        }
+        var undo = t.closest("button[data-md-undo]");
+        if (undo) {
+          var y2 = (currentModel && currentModel.year) ? currentModel.year : seoulTodayYMD().y;
+          calRestoreExcluded(y2, selectedMonth);
+          refreshNow();
+          return;
+        }
+        if (t.closest("button[data-md-add]")) { openCalAddSheet(); return; }
+      });
+    }
+    var addForm = document.getElementById("calAddForm");
+    if (addForm) addForm.addEventListener("submit", submitCalAddForm);
+    var closeBtn = document.getElementById("calAddClose");
+    if (closeBtn) closeBtn.addEventListener("click", function () { hideCalAddSheet(); });
+    var cancelBtn = document.getElementById("calAddCancel");
+    if (cancelBtn) cancelBtn.addEventListener("click", function () { hideCalAddSheet(); });
+    var scrim = document.getElementById("calAddScrim");
+    if (scrim) scrim.addEventListener("click", function () { hideCalAddSheet(); });
+    var sheet = document.getElementById("calAddSheet");
+    if (sheet) sheet.addEventListener("click", function (ev) {
+      var chip = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
+      if (!chip) return;
+      /* 종목 칩은 data-add-acct 도 함께 갖고 있으므로 반드시 종목 칩을 먼저 판별 */
+      if (chip.hasAttribute("data-add-sym")) {
+        var sIn = document.getElementById("calAddSymbol");
+        if (sIn) sIn.value = chip.getAttribute("data-add-sym");
+        calAddState.name = chip.getAttribute("data-add-name") || "";
+        var ac = chip.getAttribute("data-add-acct");
+        if (ac) calAddState.acct = ac;
+      }
+      else if (chip.hasAttribute("data-add-acct")) calAddState.acct = chip.getAttribute("data-add-acct");
+      else if (chip.hasAttribute("data-add-ccy")) calAddState.currency = chip.getAttribute("data-add-ccy");
+      else if (chip.hasAttribute("data-add-type")) calAddState.amountType = chip.getAttribute("data-add-type");
+      calAddChipSync();
+    });
+    var symIn = document.getElementById("calAddSymbol");
+    if (symIn) symIn.addEventListener("input", calAddChipSync);
+  }
+
   function bindYearSheet() {
     var btn = document.getElementById("calYearBtn");
     var scrim = document.getElementById("yearSheetScrim");
@@ -4211,6 +4564,7 @@
     syncFxInput();
     updateFxLabel(false);
     bindChartEvents();
+    bindMonthDetailActions();
 
     window.addEventListener("resize", scheduleResize);
     window.addEventListener("scroll", scheduleAcPosition, true);
@@ -4340,6 +4694,8 @@
         };
       },
       getState: function () { return JSON.parse(JSON.stringify({ holdings: state.holdings, taxMode: state.taxMode, fxRate: state.fxRate, currencyMode: state.currencyMode })); },
+      getExcluded: function () { return calLoadExcluded(); },
+      isAddSheetOpen: function () { return !!calAddOpen; },
       getPlanStatus: function () {
         var tdy = seoulTodayYMD();
         var yi = currentYearInfo || activeYearInfo();
@@ -4363,9 +4719,9 @@
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-77" defer></script>
-<script src="./rl-info.js?v=44-77" defer></script>
-<script src="./nav-drawer.js?v=44-77" defer></script>
+<script src="./pwa-banner.js?v=44-78" defer></script>
+<script src="./rl-info.js?v=44-78" defer></script>
+<script src="./nav-drawer.js?v=44-78" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

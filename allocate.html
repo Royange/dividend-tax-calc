@@ -856,6 +856,7 @@
   .scn-acct-hint { display: block; font-size: 11px; font-weight: 700; line-height: 1.45; color: var(--muted); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; }
   .scn-acct-hint[hidden] { display: none; }
   .scn-plans-fold { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .scn-plans-fold[hidden] { display: none; }
   .scn-plans-sum { display: flex; align-items: center; gap: 8px; padding: 11px 14px; cursor: pointer; list-style: none; font-size: 12.5px; font-weight: 600; color: var(--ink); }
   .scn-plans-sum::-webkit-details-marker { display: none; }
   .scn-plans-sum .spf-t { flex: 0 0 auto; }
@@ -989,8 +990,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
-  <script src="./rl-icons.js?v=44-77"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
+  <script src="./rl-icons.js?v=44-78"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1020,11 +1021,8 @@
   <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
   <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
 
-  <!-- v44-77: 3형제 상단 통일 — 제목 → [내 계좌 ▾][직접 입력] → 플랜 컨트롤(내 플랜) → 적용 조건 → 결과 카드 -->
-  <details class="scn-plans-fold" id="scnPlansFold">
-    <summary class="scn-plans-sum"><span class="spf-t"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
-    <div class="scn-plans-body">
-  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
+  <!-- v44-77: 3형제 상단 통일 — 제목 → [내 계좌 ▾][직접 입력] → 플랜 컨트롤 → 적용 조건 → 결과 카드 -->
+  <!-- v44-78: 저장한 플랜이 0개일 때만 goal/fire 와 똑같은 [+ 첫 플랜 만들기] + [예시] 슬림 1줄 -->
   <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
     <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
       <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
@@ -1034,6 +1032,10 @@
     <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
   </section>
 
+  <!-- 플랜이 1개 이상 저장되면 내 플랜 (N개) 접힘 바 유지 -->
+  <details class="scn-plans-fold" id="scnPlansFold" hidden>
+    <summary class="scn-plans-sum"><span class="spf-t"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
+    <div class="scn-plans-body">
   <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
   <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
     <div class="scn-row">
@@ -1044,8 +1046,6 @@
     </div>
     <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
   </div>
-
-
     </div>
   </details>
 
@@ -1526,8 +1526,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-77"></script>
-<script src="./demo-session.js?v=44-77"></script>
+<script src="./rl-portfolio.js?v=44-78"></script>
+<script src="./demo-session.js?v=44-78"></script>
 <script>
 (function () {
   "use strict";
@@ -4297,8 +4297,10 @@
 
   function renderScenarioBar() {
     var n = scnStore.items.length;
-    var bar = $("scnBar"), empty = $("scnEmptyCard"), demoBar = $("scnDemoBar");
+    var bar = $("scnBar"), empty = $("scnEmptyCard"), demoBar = $("scnDemoBar"), fold = $("scnPlansFold");
     if (bar) bar.hidden = n === 0;
+    /* v44-78: 플랜 0개면 '내 플랜 (0개)' 접힘 바 대신 goal/fire 와 같은 [+ 첫 플랜 만들기]+[예시] 슬림 1줄만 */
+    if (fold) fold.hidden = n === 0;
     if (empty) empty.hidden = !(n === 0 && !demoPreview);
     if (demoBar) demoBar.hidden = !demoPreview;
     var ct = $("scnDemoCondText"); if (ct) ct.textContent = demoCondText();
@@ -4595,9 +4597,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-77" defer></script>
-<script src="./rl-info.js?v=44-77" defer></script>
-<script src="./nav-drawer.js?v=44-77" defer></script>
+<script src="./pwa-banner.js?v=44-78" defer></script>
+<script src="./rl-info.js?v=44-78" defer></script>
+<script src="./nav-drawer.js?v=44-78" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

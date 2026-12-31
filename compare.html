@@ -243,21 +243,21 @@
 
   /* 경고 배너 · 오류 · 로딩 */
   .warn-banner {
-    margin: 0 0 12px; padding: 12px 14px; border-radius: 12px;
-    border: 1px solid var(--warn); background: var(--warn-soft);
-    font-size: 13.5px; font-weight: 700; line-height: 1.55; color: var(--ink);
+    margin: 0 0 12px; padding: 8px 10px; border-radius: 10px;
+    border: 1px solid var(--warn); border-left-width: 3px; background: var(--warn-soft);
+    font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink);
     word-break: keep-all;
   }
   .warn-banner strong { color: var(--warn); font-weight: 600; }
   .warn-banner .wb-tip {
-    margin-top: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.55; color: var(--ink);
+    margin-top: 2px; font-size: 11.5px; font-weight: 500; line-height: 1.45; color: var(--ink);
   }
   .warn-banner .wb-tip a { color: var(--accent-ink); font-weight: 700; text-decoration: none; }
   .warn-banner .warn-alts {
-    margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+    margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
   }
-  .warn-banner .warn-alts-label { font-size: 12px; font-weight: 700; }
-  .warn-banner .warn-alts .chip { background: var(--card); }
+  .warn-banner .warn-alts-label { font-size: 11px; font-weight: 700; color: var(--muted); }
+  .warn-banner .warn-alts .chip { min-height: 28px; padding: 3px 8px; font-size: 11px; font-weight: 600; border-radius: 8px; background: var(--card); }
 
   .load-error {
     margin: 0 0 12px; padding: 12px 14px; border-radius: 12px;
@@ -416,6 +416,60 @@
   .pf-bar-link:hover { text-decoration: underline; }
   .pf-bar-link[hidden] { display: none; }
 
+  /* v44-78: 도미노 다이어트 — 헤더 1줄 + 작은 [내 포트폴리오 불러오기] · 회색 1줄 조건 바 + 수정 시트 */
+  .head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .head-row h1 { flex: 1 1 auto; min-width: 0; }
+  .pf-mini-btn {
+    flex: 0 0 auto; min-height: 30px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--card); color: var(--accent-ink); font: inherit; font-size: 11px; font-weight: 600;
+    letter-spacing: -0.01em; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent;
+  }
+  .pf-mini-btn:active { transform: scale(0.97); background: var(--accent-soft); }
+  .pf-mini-btn[hidden] { display: none; }
+  .pf-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-width: 0; font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; }
+  .pf-line[hidden] { display: none; }
+  .pf-line .pf-bar-msg { font-size: 11px; font-weight: 500; color: var(--muted); line-height: 1.5; }
+  .pf-line .pf-bar-link { font-size: 11px; font-weight: 600; margin-left: 0; }
+  .pf-line .pf-bar-btn {
+    min-height: 24px; padding: 0; border: 0; border-radius: 0; background: none; color: var(--accent-ink);
+    font: inherit; font-size: 11px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px;
+  }
+  .pf-line .pf-bar-btn[hidden] { display: none; }
+  .pf-line .rl-ic-inline { vertical-align: -2px; }
+
+  .cmp-condbar { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 10px; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .cmp-cond-text {
+    flex: 1 1 auto; min-width: 0; font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.5;
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+  }
+  .cmp-cond-edit {
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0; min-height: 28px; padding: 2px 0 2px 2px;
+    border: 0; border-radius: 0; background: transparent; color: var(--accent-ink); font: inherit; font-size: 12px;
+    font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .cmp-cond-edit .rl-ic-chev { width: 15px; height: 15px; margin-left: 1px; stroke-width: 2; }
+  .cmp-cond-edit:active { opacity: 0.6; }
+  .cmp-cond-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .cmp-scrim { position: fixed; inset: 0; z-index: 2147480010; background: rgba(10,18,15,.32); }
+  .cmp-scrim[hidden] { display: none; }
+  html.cmp-open, html.cmp-open body { overflow: hidden; }
+  .cmp-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480011; display: flex; flex-direction: column;
+    max-height: 88vh; background: var(--card); color: var(--ink); border-radius: 28px 28px 0 0;
+    box-shadow: 0 -14px 44px rgba(12,20,17,.24); box-sizing: border-box;
+  }
+  .cmp-sheet[hidden] { display: none !important; }
+  @media (min-width: 768px) { .cmp-sheet { left: 50%; right: auto; width: min(560px, calc(100% - 32px)); transform: translateX(-50%); } }
+  .cmp-sheet-handle { flex: none; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 10px auto 0; }
+  .cmp-sheet-head { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 18px 8px; }
+  .cmp-sheet-head h2 { flex: 1 1 auto; margin: 0; font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
+  .cmp-sheet-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--field); color: var(--muted); display: grid; place-items: center; cursor: pointer; flex: none; }
+  .cmp-sheet-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4px 18px 14px; }
+  .cmp-sheet-foot { flex: none; display: flex; padding: 10px 18px calc(14px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--card); }
+  .cmp-sheet-done { flex: 1 1 0; min-height: 50px; border: 0; border-radius: 14px; background: var(--accent-ink); color: var(--on-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .cmp-sheet-done:active { transform: scale(0.99); }
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -466,8 +520,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
-  <script src="./rl-icons.js?v=44-77"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
+  <script src="./rl-icons.js?v=44-78"></script>
 </head>
 <body>
 <div class="wrap">
@@ -485,20 +539,16 @@
   </nav>
 
   <header class="head">
-    <div class="badge-row">
-      <span class="badge">배당 재투자 기준</span>
-      <span class="badge alt">최대 4종목 비교</span>
+    <div class="head-row">
+      <h1>배당 ETF 비교</h1>
+      <button type="button" class="pf-mini-btn" id="pfLoadBtn">내 포트폴리오 불러오기</button>
     </div>
-    <h1>배당 ETF 비교</h1>
-    <p class="sub">SCHD·JEPI·VOO 같은 배당 ETF의 최근 1년 배당수익률, 기간 누적 수익률·CAGR·최대 낙폭을 한눈에 나란히 비교합니다.</p>
+    <!-- 내 포트폴리오 연동 상태 — 필요할 때만 작은 회색 1줄 -->
+    <div class="pf-line" id="pfBar" role="status" hidden>
+      <span class="pf-bar-msg" id="pfBarMsg"></span>
+      <a class="pf-bar-link" id="pfEditLink" href="./portfolio.html" hidden>수정 →</a>
+    </div>
   </header>
-
-  <!-- 내 포트폴리오 연동 바 (기기 저장값 rl_portfolio_v1) -->
-  <div class="pf-bar" id="pfBar" role="status">
-    <span class="pf-bar-msg" id="pfBarMsg">기기에 저장된 내 포트폴리오를 불러올 수 있어요</span>
-    <a class="pf-bar-link" id="pfEditLink" href="./portfolio.html" hidden>수정 →</a>
-    <button type="button" class="pf-bar-btn" id="pfLoadBtn">내 포트폴리오 불러오기</button>
-  </div>
 
   <!-- ① 비교 종목 선택 -->
   <section class="card" aria-label="비교할 종목 선택">
@@ -507,68 +557,15 @@
       <span class="type-pill" id="tickerCountPill">3종목</span>
     </h2>
 
-    <div class="chip-row" id="presetChips" role="group" aria-label="빠른 프리셋">
-      <button type="button" class="chip" data-preset="covered">미국 배당성장 vs 커버드콜 (SCHD·JEPI·JEPQ)</button>
-      <button type="button" class="chip" data-preset="growth">배당 vs 지수성장 (SCHD·VOO·QQQ)</button>
-      <button type="button" class="chip" data-preset="cash">초단기 채권·월배당 (SGOV·O·SCHD)</button>
-    </div>
-
-    <div id="tickerRows" style="margin-top:12px"></div>
+    <div id="tickerRows"></div>
     <button id="addRowBtn" class="add-row-btn" type="button">＋ 종목 추가 (최대 4종목)</button>
   </section>
 
-  <!-- ② 기간 · 투자금 · 환율 -->
-  <section class="card" aria-label="기간과 투자금 설정">
-    <h2 class="card-title">
-      <span class="ct-l"><span>기간 · 투자금 · 환율</span><button type="button" class="rl-info-btn" data-rlinfo="cmpPeriod" aria-label="비교 기간 안내">ⓘ</button></span>
-      <span class="type-pill" id="rangePill">최근 5년</span>
-    </h2>
-
-    <div class="field">
-      <div class="field-top">
-        <label id="rangeTitle">비교 기간</label>
-        <span class="field-val" id="rangeValLabel">최근 5년</span>
-      </div>
-      <div class="seg" id="rangeChips" role="group" aria-labelledby="rangeTitle">
-        <button type="button" data-range="1y">1년</button>
-        <button type="button" data-range="3y">3년</button>
-        <button type="button" data-range="5y" class="active">5년</button>
-        <button type="button" data-range="10y">10년</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <div class="field-top">
-        <label for="investInput">투자금</label>
-        <span class="field-val" id="investLabel">1억 원</span>
-      </div>
-      <div class="input-row">
-        <input id="investInput" type="number" min="100" max="500000" step="100" value="10000" inputmode="numeric" />
-        <span class="unit">만 원</span>
-      </div>
-      <input id="investRange" type="range" min="1000" max="50000" step="500" value="10000" aria-label="투자금 슬라이더 (만 원)" />
-      <div class="chip-row" id="investChips" role="group" aria-label="투자금 빠른 선택">
-        <button type="button" class="chip" data-val="3000">3,000만</button>
-        <button type="button" class="chip" data-val="5000">5,000만</button>
-        <button type="button" class="chip active" data-val="10000">1억</button>
-        <button type="button" class="chip" data-val="20000">2억</button>
-        <button type="button" class="chip" data-val="30000">3억</button>
-      </div>
-      <p class="hint" id="investHint">투자금 <strong>1억 원</strong> 기준으로 계산합니다.</p>
-    </div>
-
-    <div class="field">
-      <div class="field-top">
-        <label for="fxInput">적용 환율 (원/달러)</label>
-        <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
-      </div>
-      <div class="input-row">
-        <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
-        <span class="unit">원</span>
-      </div>
-      <p class="hint" id="fxHint">ECB 기준 환율을 자동으로 불러옵니다. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
-    </div>
-  </section>
+  <!-- ② 기간 · 투자금 · 환율 — v44-78 도미노식 테두리 0 회색 1줄 + 수정 › -->
+  <div class="cmp-condbar" id="cmpCondBar" aria-label="비교 조건 요약">
+    <span class="cmp-cond-text" id="cmpCondText">—</span>
+    <button type="button" class="cmp-cond-edit" id="cmpCondEditBtn" aria-label="비교 기간·투자금·환율 수정">수정<svg class="rl-ic rl-ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
 
   <div class="load-error" id="errorBox" hidden></div>
   <div class="warn-banner" id="rangeAdjustNotice" role="status" hidden></div>
@@ -621,6 +618,64 @@
 
 </div>
 
+<!-- v44-78: 기간 · 투자금 · 환율 수정 바텀시트 -->
+<div class="cmp-scrim" id="cmpScrim" hidden></div>
+<section class="cmp-sheet" id="cmpSheet" role="dialog" aria-modal="true" aria-labelledby="cmpSheetTitle" hidden>
+  <div class="cmp-sheet-handle" aria-hidden="true"></div>
+  <div class="cmp-sheet-head">
+    <h2 id="cmpSheetTitle">기간 · 투자금 · 환율</h2>
+    <span class="type-pill" id="rangePill">최근 5년</span>
+    <button type="button" class="cmp-sheet-x" id="cmpSheetClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+  </div>
+  <div class="cmp-sheet-body">
+  <div class="field">
+    <div class="field-top">
+      <label id="rangeTitle">비교 기간</label>
+      <span class="field-val" id="rangeValLabel">최근 5년</span>
+    </div>
+    <div class="seg" id="rangeChips" role="group" aria-labelledby="rangeTitle">
+      <button type="button" data-range="1y">1년</button>
+      <button type="button" data-range="3y">3년</button>
+      <button type="button" data-range="5y" class="active">5년</button>
+      <button type="button" data-range="10y">10년</button>
+    </div>
+  </div>
+
+  <div class="field">
+    <div class="field-top">
+      <label for="investInput">투자금</label>
+      <span class="field-val" id="investLabel">1억 원</span>
+    </div>
+    <div class="input-row">
+      <input id="investInput" type="number" min="100" max="500000" step="100" value="10000" inputmode="numeric" />
+      <span class="unit">만 원</span>
+    </div>
+    <input id="investRange" type="range" min="1000" max="50000" step="500" value="10000" aria-label="투자금 슬라이더 (만 원)" />
+    <div class="chip-row" id="investChips" role="group" aria-label="투자금 빠른 선택">
+      <button type="button" class="chip" data-val="3000">3,000만</button>
+      <button type="button" class="chip" data-val="5000">5,000만</button>
+      <button type="button" class="chip active" data-val="10000">1억</button>
+      <button type="button" class="chip" data-val="20000">2억</button>
+      <button type="button" class="chip" data-val="30000">3억</button>
+    </div>
+    <p class="hint" id="investHint">투자금 <strong>1억 원</strong> 기준으로 계산합니다.</p>
+  </div>
+
+  <div class="field">
+    <div class="field-top">
+      <label for="fxInput">적용 환율 (원/달러)</label>
+      <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
+    </div>
+    <div class="input-row">
+      <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
+      <span class="unit">원</span>
+    </div>
+    <p class="hint" id="fxHint">ECB 기준 환율을 자동으로 불러옵니다. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
+  </div>
+  </div>
+  <div class="cmp-sheet-foot"><button type="button" class="cmp-sheet-done" id="cmpSheetDone">완료</button></div>
+</section>
+
 <!-- ============ v44-60: ⓘ 정보 바텀시트 소스 (rl-info.js) ============ -->
 <div class="rli-src" id="rli-cmpTickers" data-title="비교 종목 선택 안내" hidden>
   <p class="hint">티커를 입력하면 자동완성에서 고를 수 있어요. <strong>2~4종목</strong> · 같은 통화 종목끼리만 비교합니다(미국 티커는 그대로, 국내 종목은 6자리.KS).</p>
@@ -638,7 +693,7 @@
   <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
 </div>
 
-<script src="./demo-session.js?v=44-77"></script>
+<script src="./demo-session.js?v=44-78"></script>
 <script>
 (function () {
   "use strict";
@@ -960,9 +1015,15 @@
     bar.classList.toggle("is-linked", !!linked);
     bar.classList.toggle("is-auto", !!linked);
     bar.classList.toggle("is-manual", !linked && !!manual);
-    if (link) link.hidden = !linked;
-    if (btn) btn.textContent = manual ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
-    if (linked) msg.innerHTML = RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + count + "종목 자동 연동됨 · 상위 " + count + "종목" + (pfInvestMan > 0 ? " · 투자금 " + fmtMan(pfInvestMan) : "") + (pfFxRate > 0 ? " · 환율 " + pfFxRate.toLocaleString("ko-KR") + "원" : "");
+    /* v44-78: 상태 줄은 자동 연동·직접 수정·부족 안내일 때만 작은 회색 1줄로. 맨 처음(포트폴리오 없음)은 숨김 */
+    var showLine = !!linked || (!!manual && count > 0) || !!missing;
+    bar.hidden = !showLine;
+    if (link) link.hidden = true;
+    if (btn) {
+      btn.hidden = !!linked;
+      btn.textContent = (manual && count > 0) ? "포트폴리오 값으로 되돌리기" : "내 포트폴리오 불러오기";
+    }
+    if (linked) msg.innerHTML = RLIcon("check", "rl-ic rl-ic-inline") + "내 포트폴리오 " + count + "종목 자동 연동" + (pfInvestMan > 0 ? " · 투자금 " + fmtMan(pfInvestMan) : "") + (pfFxRate > 0 ? " · 환율 " + pfFxRate.toLocaleString("ko-KR") + "원" : "");
     else if (manual) msg.textContent = "내 포트폴리오 " + count + "종목 · 직접 수정한 값 사용 중";
     else if (missing === "short") msg.textContent = "내 포트폴리오에 1종목만 있어요 — 비교하려면 2종목 이상이 필요해요";
     else if (missing) msg.textContent = "저장된 내 포트폴리오가 없어 기본 종목으로 열었어요 — 내 포트폴리오에서 먼저 저장해 주세요";
@@ -1443,6 +1504,7 @@
   }
 
   function syncPresetChips() {
+    if (!els.presetChips) return;
     var cur = currentSymbols();
     var btns = els.presetChips.querySelectorAll(".chip");
     for (var i = 0; i < btns.length; i++) {
@@ -1467,8 +1529,26 @@
       btns[i].setAttribute("aria-pressed", active ? "true" : "false");
     }
     var label = RANGE_LABEL[state.range] || "최근 5년";
-    els.rangePill.textContent = label;
-    els.rangeValLabel.textContent = label;
+    if (els.rangePill) els.rangePill.textContent = label;
+    if (els.rangeValLabel) els.rangeValLabel.textContent = label;
+    updateCmpCondBar();
+  }
+
+  /* v44-78: 도미노식 조건 1줄 — 예) 최근 5년 · 1억 · 환율 1,334.75원 */
+  function fmtManCompact(man) {
+    var x = Math.round(Number(man) || 0);
+    if (x >= 10000) {
+      var eok = Math.floor(x / 10000), rest = Math.round(x % 10000);
+      return rest === 0 ? (eok + "억") : (eok + "억 " + rest.toLocaleString("ko-KR") + "만");
+    }
+    return x.toLocaleString("ko-KR") + "만";
+  }
+  function updateCmpCondBar() {
+    var el = document.getElementById("cmpCondText");
+    if (!el) return;
+    var rl = RANGE_LABEL[state.range] || "최근 5년";
+    var fx = Number(state.fxRate) > 0 ? state.fxRate : 0;
+    el.textContent = rl + " · " + fmtManCompact(state.investMan) + " · 환율 " + (fx ? fx.toLocaleString("ko-KR") : "—") + "원";
   }
 
   function syncInvestUI(skipRange) {
@@ -1482,6 +1562,7 @@
       chips[i].setAttribute("aria-pressed", active ? "true" : "false");
     }
     updateInvestHint();
+    updateCmpCondBar();
   }
 
   function updateInvestHint() {
@@ -1507,6 +1588,7 @@
     if (document.activeElement === els.fxInput) return;
     els.fxInput.value = String(state.fxRate);
     updateFxLabel(false);
+    updateCmpCondBar();
   }
 
   /* v44-45: 푸터 '시세·배당 데이터 기준' 날짜 — 하드코딩 대신 data/dividend-etfs.json asOf 자동 표시 */
@@ -1561,6 +1643,7 @@
           saveState();
           syncFxInput();
           updateInvestHint();
+          updateCmpCondBar();
           if (lastMetrics) renderTable(lastMetrics);
         } else if (!state.fxManual) {
           fxLoading = false;
@@ -2143,7 +2226,7 @@
     }
     var altHtml = "";
     if (altItems.length) {
-      altHtml = '<div class="warn-alts"><span class="warn-alts-label">' + RLIcon("bulb", "rl-ic rl-ic-inline") + '대체 추천 (클릭 시 교체):</span>';
+      altHtml = '<div class="warn-alts"><span class="warn-alts-label">대체 종목</span>';
       for (var ai = 0; ai < altItems.length; ai++) {
         var it = altItems[ai];
         altHtml += '<button type="button" class="chip" data-alt-from="' + esc(it.from) + '" data-alt-to="' + esc(it.to) + '">' +
@@ -2152,11 +2235,10 @@
       altHtml += "</div>";
     }
 
-    el.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "선택한 <strong>" + reqY + "년</strong> 대신 " + lateLabel + " 기준으로 실제 <strong>" + a.years.toFixed(1) +
-      "년</strong> (" + fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 비교됐어요." +
-      '<div class="wb-tip">→ <strong>' + reqY + "년 전체</strong>를 보려면 <strong>" + lateNames +
-      "</strong> 대신 상장일이 더 오래된 종목을 넣어 주세요. 이대로 " + a.years.toFixed(1) +
-      '년 결과로 비교하거나, <a href="./backtest.html">포트폴리오 백테스트</a>에서 더 긴 기간을 확인할 수 있어요.</div>' + altHtml;
+    el.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "선택한 <strong>" + reqY + "년</strong> 대신 " + lateLabel + " 기준 실제 <strong>" + a.years.toFixed(1) +
+      "년</strong>(" + fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 비교" +
+      '<div class="wb-tip">→ <strong>' + reqY + "년 전체</strong>는 상장일이 더 오래된 종목으로 바꾸면 볼 수 있어요. " +
+      '<a href="./backtest.html">포트폴리오 백테스트</a></div>' + altHtml;
     el.hidden = false;
 
     var btns = el.querySelectorAll("button[data-alt-to]");
@@ -2707,12 +2789,34 @@
   /* ================================================================
    * 이벤트 바인딩 · 초기화
    * ================================================================ */
+  /* v44-78: 기간 · 투자금 · 환율 바텀시트 */
+  var cmpSheetOpen = false;
+  function openCmpSheet() {
+    if (cmpSheetOpen) return;
+    var sc = document.getElementById("cmpScrim"), sh = document.getElementById("cmpSheet");
+    if (!sc || !sh) return;
+    sc.hidden = false; sh.hidden = false; cmpSheetOpen = true;
+    document.documentElement.classList.add("cmp-open");
+    syncRangeChips(); syncInvestUI(); syncFxInput();
+    if (window.RLBackStack) window.RLBackStack.push("cmpCondSheet", function () { closeCmpSheet(true); });
+  }
+  function closeCmpSheet(fromBack) {
+    if (!cmpSheetOpen) return;
+    var sc = document.getElementById("cmpScrim"), sh = document.getElementById("cmpSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    cmpSheetOpen = false;
+    document.documentElement.classList.remove("cmp-open");
+    updateCmpCondBar();
+    if (!fromBack && window.RLBackStack) window.RLBackStack.close("cmpCondSheet");
+  }
+
   function bindEvents() {
     var pfBtn = document.getElementById("pfLoadBtn");
     if (pfBtn) pfBtn.addEventListener("click", function () { applySavedPortfolio(); });
 
-    // 프리셋
-    els.presetChips.addEventListener("click", function (e) {
+    // 프리셋 (v44-78: 예시 칩 3줄 제거 — 요소가 있을 때만)
+    if (els.presetChips) els.presetChips.addEventListener("click", function (e) {
       var btn = e.target && e.target.closest ? e.target.closest(".chip") : null;
       if (!btn) return;
       var key = btn.getAttribute("data-preset");
@@ -2725,6 +2829,16 @@
       syncPresetChips();
       runComparison();
     });
+
+    // v44-78: 조건 바 [수정 ›] → 기간 · 투자금 · 환율 바텀시트
+    var condEditBtn = document.getElementById("cmpCondEditBtn");
+    if (condEditBtn) condEditBtn.addEventListener("click", openCmpSheet);
+    var cmpSheetClose = document.getElementById("cmpSheetClose");
+    if (cmpSheetClose) cmpSheetClose.addEventListener("click", function () { closeCmpSheet(); });
+    var cmpSheetDone = document.getElementById("cmpSheetDone");
+    if (cmpSheetDone) cmpSheetDone.addEventListener("click", function () { closeCmpSheet(); });
+    var cmpScrimEl = document.getElementById("cmpScrim");
+    if (cmpScrimEl) cmpScrimEl.addEventListener("click", function () { closeCmpSheet(); });
 
     // 기간
     els.rangeChips.addEventListener("click", function (e) {
@@ -2810,6 +2924,7 @@
         saveState();
         updateFxLabel(false);
         updateInvestHint();
+        updateCmpCondBar();
         if (lastMetrics) renderTable(lastMetrics);
       }
     });
@@ -2902,6 +3017,7 @@
     syncInvestUI();
     syncFxInput();
     updateFxLabel(false);
+    updateCmpCondBar();
     bindEvents();
     initChart();
     // 모바일 390px에서 현재 탭이 보이도록 상단 탭 가로 스크롤을 맞춤
@@ -2969,7 +3085,9 @@
       };
     },
     isErrorShown: function () { return !els.errorBox.hidden; },
-    getErrorText: function () { return els.errorBox.textContent; }
+    getErrorText: function () { return els.errorBox.textContent; },
+    isCondSheetOpen: function () { return !!cmpSheetOpen; },
+    getCondText: function () { return (document.getElementById("cmpCondText") || {}).textContent || ""; }
   };
 
   init();
@@ -2977,9 +3095,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-77" defer></script>
-<script src="./rl-info.js?v=44-77" defer></script>
-<script src="./nav-drawer.js?v=44-77" defer></script>
+<script src="./pwa-banner.js?v=44-78" defer></script>
+<script src="./rl-info.js?v=44-78" defer></script>
+<script src="./nav-drawer.js?v=44-78" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

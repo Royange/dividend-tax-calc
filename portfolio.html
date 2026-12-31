@@ -703,6 +703,10 @@
   .chip:active { transform: scale(0.97); }
   .chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .chip.active { background: var(--accent-ink); border-color: var(--accent-ink); color: var(--on-accent); }
+  /* v44-78: 배당 실수령 기록 종목 원탭 선택 칩 */
+  .lg-quick-chips { margin-top: 6px; }
+  .lg-quick-chips[hidden] { display: none; }
+  .lg-quick-chips .chip { min-height: 32px; padding: 5px 10px; font-size: 12px; border-radius: 8px; }
   .lg-form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
   .lg-form-actions .backup-msg { margin-top: 0; }
   /* v44-77: [+ 기록 추가] 카드 상단 [배당 | 이자·기타] 2탭 세그먼트 · 이자·기타(기타 금융소득) 입력 */
@@ -1183,6 +1187,18 @@
   .snap-btn.ghost { flex: 0 0 34%; border: 1px solid var(--v-line, var(--line)); background: var(--v-soft, var(--soft)); color: var(--v-muted, var(--muted)); }
   .snap-btn.main { border: 0; background: var(--v-accent-ink, var(--accent-ink, #123C2D)); color: var(--on-accent, #FFFFFF); }
   .snap-btn:active { transform: scale(.98); }
+  .snap-btn:disabled { opacity: .45; cursor: default; }
+  /* v44-78: #snapSheet 저장 월 범위 [시작 월] ~ [끝 월] */
+  .snap-range { display: flex; align-items: center; gap: 6px; margin: 0 0 14px; }
+  .snap-range-lbl { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--v-muted, var(--muted)); }
+  .snap-select {
+    flex: 1 1 0; min-width: 0; height: 42px; padding: 0 10px;
+    border-radius: 10px; border: 1px solid var(--v-line, var(--line));
+    background: var(--field, #F5F6F8); color: var(--v-ink, var(--ink));
+    font: inherit; font-size: 13.5px; font-weight: 600;
+  }
+  .snap-select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .snap-range-tilde { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--v-muted, var(--muted)); }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) .snap-btn.main { background: #4EA885; color: #10201C; }
   }
@@ -1428,8 +1444,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
-  <script src="./rl-icons.js?v=44-77"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
+  <script src="./rl-icons.js?v=44-78"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1725,6 +1741,13 @@
     <div class="snap-handle" aria-hidden="true"></div>
     <h2 class="snap-title" id="snapTitle">이미 받은 1~11월 배당을 저장할까요?</h2>
     <p class="snap-desc" id="snapDesc"></p>
+    <div class="snap-range" id="snapRange">
+      <label class="snap-range-lbl" for="snapStartMonth">시작 월</label>
+      <select class="snap-select" id="snapStartMonth" aria-label="저장 시작 월"></select>
+      <span class="snap-range-tilde" aria-hidden="true">~</span>
+      <label class="snap-range-lbl" for="snapEndMonth">끝 월</label>
+      <select class="snap-select" id="snapEndMonth" aria-label="저장 끝 월"></select>
+    </div>
     <div class="snap-btns">
       <button type="button" class="snap-btn ghost" id="snapLater">저장 안 함</button>
       <button type="button" class="snap-btn main" id="snapSave">1~11월 배당 저장</button>
@@ -1998,6 +2021,8 @@
             <label for="lgSymbol">종목 · 티커</label>
             <input id="lgSymbol" type="text" list="lgSymbolList" autocomplete="off" autocapitalize="characters" placeholder="예: SCHD · 458730.KS · 자유 입력" maxlength="30" />
             <datalist id="lgSymbolList"></datalist>
+            <!-- v44-78: 내 포트폴리오 종목 원탭 선택 칩 (티커·종목명·계좌 자동 입력) -->
+            <div class="chip-row lg-quick-chips" id="lgQuickChips" role="group" aria-label="내 포트폴리오 종목 빠른 선택" hidden></div>
           </div>
           <div class="field">
             <span class="lg-lbl">계좌</span>
@@ -2107,9 +2132,9 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-77"></script>
-<script src="./demo-session.js?v=44-77"></script>
-<script src="./rl-ledger.js?v=44-77"></script>
+<script src="./rl-portfolio.js?v=44-78"></script>
+<script src="./demo-session.js?v=44-78"></script>
+<script src="./rl-ledger.js?v=44-78"></script>
 <script>
 (function () {
   "use strict";
@@ -5879,10 +5904,36 @@
     for (var mm2 in monTotal) if (Object.prototype.hasOwnProperty.call(monTotal, mm2)) filled.push(Number(mm2));
     filled.sort(function (a, b) { return a - b; });
     if (!filled.length) return;
-    snapPending = { entries: entries, year: cy, lastMonth: lastM, months: filled, count: entries.length };
+    /* v44-78: 기본 범위 1월 ~ 지난달(lastM) · 사용자가 시작/끝 월을 직접 고를 수 있다 */
+    snapPending = { entries: entries, year: cy, lastMonth: lastM, months: filled, count: entries.length,
+      startM: 0, endM: lastM };
     snapPromptDone = true; /* 한 번만 조용히 묻는다 */
     renderSnapSheet();
     openSnapSheet();
+  }
+  function snapSelectedRangeText(p) {
+    if (!p) return "";
+    if (p.startM === p.endM) return (p.startM + 1) + "월";
+    return (p.startM + 1) + "~" + (p.endM + 1) + "월";
+  }
+  function snapFilteredEntries(p) {
+    if (!p || !p.entries) return [];
+    var out = [];
+    for (var i = 0; i < p.entries.length; i++) {
+      var e = p.entries[i];
+      var mm = Number(String(e.date || "").slice(5, 7)) - 1;
+      if (mm >= p.startM && mm <= p.endM) out.push(e);
+    }
+    return out;
+  }
+  function snapFillMonthSelect(sel, lastM, val) {
+    if (!sel) return;
+    if (sel.options.length !== lastM + 1) {
+      var html = "";
+      for (var m = 0; m <= lastM; m++) html += '<option value="' + m + '">' + (m + 1) + '월</option>';
+      sel.innerHTML = html;
+    }
+    sel.value = String(val);
   }
   function snapMonthRangeText(months) {
     if (!months.length) return "";
@@ -5890,21 +5941,33 @@
     if (first === last) return (first + 1) + "월";
     return (first + 1) + "~" + (last + 1) + "월";
   }
-  /* v44-67: 스냅샷 확인 시트 — 딱딱하던 문구를 쉬운 말로 교체 */
+  /* v44-67 → v44-78: 스냅샷 확인 시트 — 시작 월 ~ 끝 월 선택 · 문구/건수/버튼이 선택 범위와 1:1 */
   function renderSnapSheet() {
     if (!snapPending) return;
-    var range = snapMonthRangeText(snapPending.months);
-    var thisMonth = snapPending.lastMonth + 2; /* 이달 (서울 기준 · 1월이면 maybeAskSnapshot에서 미노출) */
+    var p = snapPending;
+    if (p.startM > p.endM) p.startM = p.endM;
+    if (p.endM < p.startM) p.endM = p.startM;
+    var sSel = document.getElementById("snapStartMonth"), eSel = document.getElementById("snapEndMonth");
+    snapFillMonthSelect(sSel, p.lastMonth, p.startM);
+    snapFillMonthSelect(eSel, p.lastMonth, p.endM);
+    var range = snapSelectedRangeText(p);
+    var filtered = snapFilteredEntries(p);
+    var thisMonth = p.lastMonth + 2; /* 이달 (서울 기준 · 1월이면 maybeAskSnapshot에서 미노출) */
     var t = document.getElementById("snapTitle");
     if (t) t.textContent = "이미 받은 " + range + " 배당을 저장할까요?";
     var d = document.getElementById("snapDesc");
-    if (d) d.innerHTML = "종목을 바꾸기 전 기준으로 <b>" + range + "</b> 배당을 기록해요" +
-      (snapPending.count ? " <b>(" + snapPending.count + "건)</b>" : "") +
-      ". <b>" + thisMonth + "월부터만</b> 새 종목으로 계산돼요.";
+    if (d) {
+      d.innerHTML = filtered.length
+        ? ("종목을 바꾸기 전 기준으로 <b>" + range + "</b> 배당을 기록해요 <b>(" + filtered.length + "건)</b>. <b>" + thisMonth + "월부터만</b> 새 종목으로 계산돼요.")
+        : ("선택한 <b>" + range + "</b>에 저장할 배당 기록이 없어요. 다른 달을 골라 주세요.");
+    }
     var later = document.getElementById("snapLater");
     if (later) later.textContent = "저장 안 함";
     var save = document.getElementById("snapSave");
-    if (save) save.textContent = range + " 배당 저장";
+    if (save) {
+      save.textContent = range + " 배당 저장";
+      save.disabled = filtered.length === 0;
+    }
   }
   function openSnapSheet() {
     var sc = document.getElementById("snapScrim"), sh = document.getElementById("snapSheet");
@@ -5926,9 +5989,10 @@
     if (!L || typeof L.saveLog !== "function") { hideSnapSheet(); return; }
     var cur = L.loadLog();
     var recNow = (typeof L.recordedMonths === "function") ? L.recordedMonths(p.year) : null;
+    var rangeEntries = snapFilteredEntries(p);
     var add = [];
-    for (var i = 0; i < p.entries.length; i++) {
-      var e = p.entries[i];
+    for (var i = 0; i < rangeEntries.length; i++) {
+      var e = rangeEntries[i];
       var mm = Number(String(e.date || "").slice(5, 7)) - 1;
       if (recNow && recNow[mm]) continue; /* 사용자가 직접 적은 달은 절대 덮어쓰지 않는다 */
       add.push(e);
@@ -5939,11 +6003,9 @@
       return;
     }
     L.saveLog(cur.concat(add));
+    var savedRangeText = snapSelectedRangeText(p);
     hideSnapSheet();
-    var addMon = {};
-    for (var ai = 0; ai < add.length; ai++) addMon[Number(String(add[ai].date || "").slice(5, 7)) - 1] = true;
-    var addMonArr = Object.keys(addMon).map(Number).sort(function (a, b) { return a - b; });
-    toast(snapMonthRangeText(addMonArr) + " 배당 " + add.length + "건을 저장했어요 · 월별 배당에서 확정으로 보여요");
+    toast(savedRangeText + " 배당 " + add.length + "건을 저장했어요 · 월별 배당에서 확정으로 보여요");
   }
   function bindSnapSheet() {
     var sc = document.getElementById("snapScrim");
@@ -5952,6 +6014,25 @@
     if (later) later.addEventListener("click", function () { hideSnapSheet(); });
     var sv = document.getElementById("snapSave");
     if (sv) sv.addEventListener("click", snapConfirmSave);
+    /* v44-78: 시작 월 · 끝 월 선택 → 문구·건수·버튼 즉시 갱신 */
+    var sSel = document.getElementById("snapStartMonth");
+    if (sSel) sSel.addEventListener("change", function () {
+      if (!snapPending) return;
+      var v = Number(sSel.value);
+      if (!isFinite(v)) return;
+      snapPending.startM = v;
+      if (snapPending.endM < v) snapPending.endM = v;
+      renderSnapSheet();
+    });
+    var eSel = document.getElementById("snapEndMonth");
+    if (eSel) eSel.addEventListener("change", function () {
+      if (!snapPending) return;
+      var v = Number(eSel.value);
+      if (!isFinite(v)) return;
+      snapPending.endM = v;
+      if (snapPending.startM > v) snapPending.startM = v;
+      renderSnapSheet();
+    });
     document.addEventListener("keydown", function (e) {
       if (snapSheetOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); hideSnapSheet(); }
     });
@@ -7600,6 +7681,7 @@
   /* v41-1: 예시 데이터 체험은 메모리 전용(비저장) — 저장하지 않고 화면·집계에만 얹어 보여 준다 */
   var ledgerDemoPreview = false;
   var ledgerEditingId = null;
+  var ledgerPickedName = "";
   var ledgerPendingDel = "";
   var ledgerPendingDelTimer = null;
   var ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
@@ -7696,6 +7778,7 @@
   }
 
   function renderLedger() {
+    renderLedgerQuickChips();
     if (!els.lgYearAfter) return;
     var m = ledgerModel();
     var sum = m.sum, lim = m.lim;
@@ -8041,8 +8124,34 @@
         : "받은 금액(세후 실수령)을 그대로 적으면 돼요. 세전으로 적으려면 ‘세전’을 골라 주세요.";
     }
   }
+  function renderLedgerQuickChips() {
+    var box = document.getElementById("lgQuickChips");
+    if (!box) return;
+    var seen = {}, list = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i] || {};
+      var sym = String(it.symbol || "").trim().toUpperCase();
+      if (!sym || seen[sym]) continue;
+      seen[sym] = true;
+      list.push({ symbol: sym, name: String(it.name || ""), acct: acctOf(it.acct) });
+    }
+    if (!list.length) { box.innerHTML = ""; box.hidden = true; return; }
+    box.hidden = false;
+    var cur = String(els.lgSymbol ? els.lgSymbol.value : "").trim().toUpperCase();
+    var html = "";
+    for (var j = 0; j < list.length; j++) {
+      var l = list[j];
+      var code = (typeof L.codeOf === "function") ? L.codeOf(l.symbol) : l.symbol;
+      var on = !!cur && (cur === l.symbol || cur === String(code).toUpperCase());
+      html += '<button type="button" class="chip' + (on ? " active" : "") + '" data-quick-sym="' + esc(l.symbol) +
+        '" data-quick-name="' + esc(l.name) + '" data-quick-acct="' + esc(l.acct) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        esc(code) + '</button>';
+    }
+    box.innerHTML = html;
+  }
   function resetLedgerForm() {
     ledgerEditingId = null;
+    ledgerPickedName = "";
     if (els.lgForm) els.lgForm.reset();
     if (els.lgDate) els.lgDate.value = todayIso();
     ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
@@ -8075,7 +8184,7 @@
     }
     var entry = L.normalizeEntry({
       id: ledgerEditingId || L.makeId(),
-      date: date, symbol: sym, name: L.shortNameOf(upper) || (orig && orig.symbol === sym ? orig.name : ""),
+      date: date, symbol: sym, name: L.shortNameOf(upper) || ledgerPickedName || (orig && orig.symbol === sym ? orig.name : ""),
       acct: ledgerForm.acct, currency: ledgerForm.currency,
       amount: amt, amountType: ledgerForm.amountType, memo: els.lgMemo.value || "",
       demo: orig ? !!orig.demo : false,
@@ -8107,6 +8216,7 @@
     for (var i = 0; i < ledgerEntries.length; i++) if (ledgerEntries[i].id === id) e = ledgerEntries[i];
     if (!e) return;
     ledgerEditingId = id;
+    ledgerPickedName = e.name || "";
     ledgerPendingDel = "";
     if (els.ledgerAddCard) els.ledgerAddCard.hidden = false;
     if (ledgerKind !== "div") setLedgerKind("div", { silent: true });
@@ -8372,12 +8482,23 @@
       els.lgForm.addEventListener("click", function (ev) {
         var chip = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
         if (!chip) return;
+        if (chip.hasAttribute("data-quick-sym")) {
+          var qsym = chip.getAttribute("data-quick-sym") || "";
+          if (els.lgSymbol) els.lgSymbol.value = qsym;
+          ledgerPickedName = chip.getAttribute("data-quick-name") || "";
+          var qacct = chip.getAttribute("data-quick-acct");
+          if (qacct) ledgerForm.acct = qacct;
+          syncLedgerFormChips();
+          renderLedgerQuickChips();
+          return;
+        }
         if (chip.hasAttribute("data-acct")) ledgerForm.acct = chip.getAttribute("data-acct");
         else if (chip.hasAttribute("data-ccy")) ledgerForm.currency = chip.getAttribute("data-ccy");
         else if (chip.hasAttribute("data-type")) ledgerForm.amountType = chip.getAttribute("data-type");
         syncLedgerFormChips();
       });
       els.lgForm.addEventListener("submit", submitLedgerForm);
+      if (els.lgSymbol) els.lgSymbol.addEventListener("input", function () { renderLedgerQuickChips(); });
     }
     if (els.lgCancelBtn) els.lgCancelBtn.addEventListener("click", function () {
       resetLedgerForm();
@@ -8509,8 +8630,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-77" defer></script>
-<script src="./nav-drawer.js?v=44-77" defer></script>
+<script src="./pwa-banner.js?v=44-78" defer></script>
+<script src="./nav-drawer.js?v=44-78" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -78,6 +78,29 @@
   .row .chev { flex: 0 0 auto; color: var(--muted); font-size: 18px; line-height: 1; font-weight: 500; }
   .row .chev svg { width: 18px; height: 18px; display: block; }
 
+  /* v44-78: 도구 · 분석 8개 — 2열(4×2) 컴팩트 그리드 (1장 카드 내부 2열 · 얇은 #F0F2F5 구분선) */
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .tool {
+    display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 50px;
+    padding: 8px 12px; color: var(--ink); text-decoration: none; cursor: pointer;
+    border-top: 1px solid var(--divider); border-left: 1px solid var(--divider);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tool:nth-child(1), .tool:nth-child(2) { border-top: 0; }
+  .tool:nth-child(odd) { border-left: 0; }
+  .tool:active { background: var(--soft); }
+  .tool .ic {
+    flex: 0 0 auto; width: 22px; height: 22px; display: grid; place-items: center;
+    background: transparent; border: 0; box-shadow: none; color: var(--accent-ink);
+  }
+  .tool .ic svg { width: 20px; height: 20px; display: block; }
+  .tool .tx { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0; }
+  .tool .tx b { font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tool .tx small { font-size: 10.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
   /* 화면 테마 [시스템 | 라이트 | 다크] — 더보기 시트와 같은 3단 토글 */
   .seg { flex: 0 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 3px; border-radius: 12px; background: var(--soft); }
   .seg button { appearance: none; border: 0; min-width: 54px; height: 32px; padding: 0 6px; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; letter-spacing: -0.01em; cursor: pointer; }
@@ -110,8 +133,8 @@
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-77" />
-  <script src="./rl-icons.js?v=44-77"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-78" />
+  <script src="./rl-icons.js?v=44-78"></script>
 </head>
 <body>
 <div class="wrap">
@@ -135,46 +158,38 @@
 
   <section class="grp" aria-labelledby="grpTools">
     <h2 class="grp-t" id="grpTools">도구 · 분석</h2>
-    <div class="list">
-      <a class="row" href="./">
+    <div class="tools-grid" id="toolsGrid">
+      <a class="tool" href="./">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="2.6"/><path d="M8 7h8"/><path d="M8 11h.01"/><path d="M12 11h.01"/><path d="M16 11h.01"/><path d="M8 14.5h.01"/><path d="M12 14.5h.01"/><path d="M16 14.5h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></span>
-        <span class="tx"><b>배당·세금</b><small>배당소득세 · 건보료 · 월 실수령액</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>배당·세금</b><small>배당세 · 건보료</small></span>
       </a>
-      <a class="row" href="./calendar.html">
+      <a class="tool" href="./calendar.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.4"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M3.5 10h17"/></svg></span>
-        <span class="tx"><b>월별 배당</b><small>1~12월 예상 배당금 한눈에</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>월별 배당</b><small>1~12월 배당금</small></span>
       </a>
-      <a class="row" href="./portfolio.html#weight">
+      <a class="tool" href="./portfolio.html#weight">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M14.5 3.4A9 9 0 0 1 20.6 9.5h-6.1z"/></svg></span>
-        <span class="tx"><b>비중</b><small>포트폴리오 도넛 비중</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>비중</b><small>도넛 비중</small></span>
       </a>
-      <a class="row" href="./allocate.html">
+      <a class="tool" href="./allocate.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2 3.6 7.4 12 11.6l8.4-4.2L12 3.2z"/><path d="M3.6 12 12 16.2 20.4 12"/><path d="M3.6 16.4 12 20.6l8.4-4.2"/></svg></span>
-        <span class="tx"><b>계좌 배분</b><small>일반 · ISA · 연금저축 · IRP 절세 배분</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>계좌 배분</b><small>ISA · 연금 절세</small></span>
       </a>
-      <a class="row" href="./fire.html">
+      <a class="tool" href="./fire.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/><path d="M12 18.2a2.2 2.2 0 0 0 2.2-2.2c0-1.1-.7-1.9-1.3-2.7-.3-.4-.6-.9-.9-1.5-.3.6-.6 1.1-.9 1.5-.6.8-1.3 1.6-1.3 2.7a2.2 2.2 0 0 0 2.2 2.2z"/></svg></span>
-        <span class="tx"><b>파이어</b><small>은퇴 가능 시점 · 필요 자산 · D-데이</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>파이어</b><small>은퇴 · D-데이</small></span>
       </a>
-      <a class="row" href="./goal.html">
+      <a class="tool" href="./goal.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/></svg></span>
-        <span class="tx"><b>배당 목표</b><small>목표까지 필요한 시드 · 도달 기간</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>배당 목표</b><small>필요 시드 · 기간</small></span>
       </a>
-      <a class="row" href="./backtest.html">
+      <a class="tool" href="./backtest.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5 9 12l3.5 3.5L20 7"/><path d="M15 7h5v5"/></svg></span>
-        <span class="tx"><b>백테스트</b><small>과거 성과 · 미래 복리 2탭</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>백테스트</b><small>과거 성과 · 미래</small></span>
       </a>
-      <a class="row" href="./compare.html">
+      <a class="tool" href="./compare.html">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4v16"/><path d="M16 4v16"/><path d="M4 8h8"/><path d="M12 16h8"/></svg></span>
-        <span class="tx"><b>비교</b><small>배당 ETF 2~4종목 나란히 비교</small></span>
-        <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
+        <span class="tx"><b>비교</b><small>ETF 2~4종목</small></span>
       </a>
     </div>
   </section>
@@ -235,7 +250,7 @@
       <a class="row" href="./about.html#changelog">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg></span>
         <span class="tx"><b>업데이트 내역</b><small>앱을 조금 더 쓸 만하게 만든 기록</small></span>
-        <span class="right">v44-77</span>
+        <span class="right">v44-78</span>
         <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></span>
       </a>
     </div>
@@ -264,10 +279,10 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-77"></script>
-<script src="./rl-ledger.js?v=44-77"></script>
-<script src="./pwa-banner.js?v=44-77" defer></script>
-<script src="./nav-drawer.js?v=44-77" defer></script>
+<script src="./rl-portfolio.js?v=44-78"></script>
+<script src="./rl-ledger.js?v=44-78"></script>
+<script src="./pwa-banner.js?v=44-78" defer></script>
+<script src="./nav-drawer.js?v=44-78" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
