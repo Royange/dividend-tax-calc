@@ -251,8 +251,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
-  <script src="./rl-icons.js?v=44-75"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
+  <script src="./rl-icons.js?v=44-76"></script>
 </head>
 <body>
 <div class="wrap">
@@ -408,6 +408,7 @@
       <summary><span class="num">7</span><span class="acc-t">최근 업데이트<span class="acc-sub">최신 5개 · 이전 기록은 펼쳐서 보기</span></span><span class="chev" aria-hidden="true">▾</span></summary>
       <div class="acc-body">
         <ul class="update-list" id="updateList">
+        <li><span class="update-date">2026-12-31</span><span class="update-text">v44-76 — <b>적용 조건 도미노 통일 · 홈↔더보기 아이콘 1:1 · 하단 탭 분석/발굴 교체</b>: ① <b>계좌 배분 <code>allocate.html</code> 적용 조건</b> — 두꺼운 테두리 박스·배지·긴 안내 제거 → <b>테두리 0 · 투명 배경 · 회색 1줄 + 우측 <code>수정 ›</code></b> (예: <code>내 계좌 2종목 자동 연동 · 연금저축 · IRP · ISA 반영</code>, 모두 끄면 <code>일반계좌만</code>) · <code>연금저축 / IRP / ISA</code> 체크 토글과 <code>0원 계좌 · IRP 안전자산 30%</code> 안내는 <b>플랜 시트 안</b>으로 이동(기능 그대로) · ② <b>배당 목표 <code>goal.html</code></b> — 상단 알약 배지 2개 제거 · 두꺼운 적용 조건 박스 → <b>회색 1~2줄 + <code>수정 ›</code></b> · 큰 초록 테두리 건보료 안내 → <b>회색 1줄 + <code>파이어에서 정확히 보기 ›</code></b> 링크 · ③ <b>파이어 <code>fire.html</code></b> — 같은 도미노식 <b>회색 1줄 + <code>수정 ›</code></b> 로 통일 · ④ <b>홈 빠른 메뉴 ↔ 더보기 도구 메뉴 아이콘 1:1 통일</b> — 세금=계산기 · 비중=파이차트 · 계좌 배분=레이어 · <b>파이어=불꽃(안쪽 작은 불꽃 포함)</b> · 배당 목표=과녁 · ⑤ <b>하단 탭바</b> — 분석=<b>리포트(문서+작은 막대 3개)</b> · 발굴=<b>돋보기(Search)</b> 로 교체(비중 파이차트·막대그래프와 구분) · ⑥ <b>서비스워커 <code>ronyanglab-shell-v44-76</code></b> · 계산 로직·수치 무수정 · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-31</span><span class="update-text">v44-75 — <b>100% 순백 · 도미노 감성 마감 · 사각배경 제거 · ETF 단일 리스트</b>: ① <b>라이트 모드 전 화면 배경 완전 순백(<code>#FFFFFF</code>)</b> — 연회색 <code>#F6F7F9</code> 제거, 구분은 얇은 헤어라인(<code>1px #ECEEF1</code>·<code>#F0F2F5</code>)과 여백으로 · 조작 요소(입력창·선택 칩·세그먼트 토글·시트 옵션)만 <code>--field</code>(<code>#F5F6F8</code>) · 다크 모드 색상 무변경(<code>--field #141210</code>·<code>--hairline transparent</code>) · ② <b><code>더보기</code>·<code>홈</code> 빠른 메뉴 아이콘 사각 배경 제거</b> — <code>more.html</code> <code>.row .ic</code> · <code>home.html</code> <code>.q39-ic</code> · <code>nav-drawer.js</code> <code>.rl-ico-bub</code> 배경 투명·테두리 0 → 단색 선형 SVG만 · ③ <b><code>ranking.html</code> ETF 랭킹 개별 카드 제거 → 도미노·토스식 단일 리스트</b> — 얇은 가로 구분선(<code>1px #F0F2F5</code>) · 미니멀 원형 이니셜 배지(32px) · 배당수익률 <code>tabular-nums</code>·<code>1억 월 ~만</code>·<code>▾</code> 정렬 · 펼침 상세 그대로 · 더보기 유지 · ④ <b>서비스워커 <code>ronyanglab-shell-v44-75</code></b> · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-31</span><span class="update-text">v44-74 — <b>토스·도미노 순백 리디자인 · 세금 1줄 인라인 입력 바 · 서비스워커 구버전 고착 방지</b>: ① <b>라이트 모드 전 화면 초클린 순백</b> — 탁한 연회록 바탕을 쿨 라이트그레이(<code>#F6F7F9</code>)·순백 카드(<code>#FFFFFF</code>)·얇은 구분선(<code>#ECEEF1</code>)·보조 박스(<code>#F5F6F8</code>)로 정돈하고 포인트는 딥그린(<code>#123C2D</code>)으로 통일 · 상단 헤더·탭 바 순백 불투명 + <code>1px #ECEEF1</code> · 다크 모드 무변경 ② <b>세금 <code>index.html</code> <code>#taxSlimBar</code> 초슬림 1줄 인라인 입력 바</b> — <code>[직장 ▾] | [2500]만 | [공제 600만 ▾] | [상세]</code>에서 시트를 열지 않고 가입자 유형 전환·연봉 직접 입력·공제 프리셋(<code>150/600/1,000만</code>) 즉시 재계산(<code>#salaryInput</code>·<code>#dedInput</code>과 완전 동기화) · <code>[상세]</code>는 기존 조건 수정 시트 ③ <b>직접 입력 모드 <code>추가 종합소득세</code> 보조 문구 말줄임 수정</b> — <code>월 약 9,167원</code> 한 줄 ④ <b>서비스워커 <code>ronyanglab-shell-v44-74</code></b> — HTML·CSS·JS <code>network-first</code>(<code>cache:'no-store'</code>) · <code>skipWaiting</code> · <code>clients.claim</code> · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침 ⑤ <b><code>portfolio.html</code> 관리·환율·백업·복원 톱니 아이콘 통일</b>(<code>.rl-ic</code>) · <code>compute()</code> 불변</span></li>
         <li><span class="update-date">2026-12-31</span><span class="update-text">v44-73 — <b>네이티브 금융앱 폴리시 · ETF 30개씩 더보기 · 홈 빈 상태 개편</b>: ① <b>전 화면 UI 이모지 → 16px 단색 선형 SVG</b>(<code>rl-icons.js</code> · <code>.rl-ic</code> · <code>stroke="currentColor"</code> · <code>stroke-width="1.75"</code>) — <code>home</code> 배당 월급명세서 보기, <code>index</code> 결과 이미지 저장·공유·월급명세서 저장, <code>allocate</code> 내 플랜 폴더, <code>more</code>·<code>fire</code>·<code>goal</code>·<code>portfolio</code>·<code>calendar</code>·<code>ranking</code>·<code>backtest</code>·<code>compare</code>·<code>cases</code>의 버튼·제목·배지·빈 상태 정리(업데이트 로그 역사 문구는 유지) · ② <b>금융앱 타이포</b> — 큰 금액·KPI·실수령·배당 숫자 <code>font-variant-numeric: tabular-nums</code> + <code>letter-spacing: -0.03em</code> · <b>터치 눌림 피드백</b>(<code>:active scale(.975)</code> · <code>prefers-reduced-motion</code> 존중) · ③ <b>하단 5탭 바</b> — 플로팅 알약 → <b>바닥 밀착 풀폭 불투명</b>(라이트 <code>#FFFFFF</code> / 다크 <code>#1E1B18</code> · <code>border-radius: 0</code> · 뒤 글씨 비침 0 · 안전영역 패딩) · 가운데 <code>분석</code> 탭 아이콘을 원형 차트 선 SVG로 교체하고 라벨 상시 표시 · <code>맨 위로 ↑</code>는 탭바 위 우측 38px 원형 버튼으로 정리 · ④ <b><code>ranking.html</code></b> — ETF 목록 <b>30개씩 더보기</b>(<code>더보기 (30 / 317)</code> · 클릭마다 +30 · 검색·정렬·필터 변경 시 30개 리셋 · 검색·정렬·필터는 317종 전체 대상) · <code>?q=</code> 검색 연결 · ⑤ <b>홈 빈 상태(종목 0개)</b> — 상단 알약 배지 제거 · <code>배당과 세금, 한 곳에서</code> · <code>보유 종목 등록 시 월배당·건보료 자동 계산</code> · <code>[+ 내 종목 등록하기]</code>·<code>[샘플로 둘러보기]</code> · 빠른 메뉴 5개는 빈 상태에서 숨김 · <b>인기 배당 ETF TOP 5</b>(1억 투자 시 월 예상·배당수익률·<code>ranking.html?q=</code> 이동 · <code>전체 317종 보기</code>) 스냅샷 즉시 렌더 · 서비스워커 캐시 <code>ronyanglab-shell-v44-73</code> · 계산 로직 무수정 · <code>compute()</code> 불변</span></li>
@@ -528,8 +529,8 @@
     <div class="footer-note">배당연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2027년 공식 요율 · 시세·배당 데이터 기준 <span id="aboutFnAsOf">최신</span> 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-75" defer></script>
-<script src="./nav-drawer.js?v=44-75" defer></script>
+<script src="./pwa-banner.js?v=44-76" defer></script>
+<script src="./nav-drawer.js?v=44-76" defer></script>
 <script>
   /* v44-60: 아코디언(#해시) 딥링크 — 주소에 #id 가 있으면 그 아코디언을 펼치고 그 자리로 스크롤 */
   (function () {

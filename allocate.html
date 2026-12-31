@@ -804,60 +804,40 @@
   .scn-demo-edit:active { transform: scale(0.98); }
 
 
-  /* v43-3 → v44-44: 적용 조건 카드 하나 — 포트폴리오 연동 상태(칩 1줄)까지 이 카드 안에 통합 */
+  /* v44-76: 적용 조건 — 도미노식 테두리 0 · 회색 1줄 + 수정 › (절세계좌 토글·안내는 플랜 시트 안으로) */
   .scn-cond-bar {
     display: flex; align-items: center; gap: 8px;
-    margin: 0 0 10px; padding: 7px 8px 7px 12px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    margin: 0 0 10px; padding: 0;
+    border: 0; border-radius: 0; background: transparent;
   }
   .scn-cond-bar[hidden] { display: none; }
-  .scn-cond-bar.is-linked { border-color: var(--accent); }
   .scn-cond-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
-  .scn-cond-main {
-    width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-    padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
-  }
-  .scn-cond-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-  .scn-cond-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
-  .scn-cond-label { font-size: 11px; font-weight: 600; color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; }
-  .scn-cond-badge {
-    display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.5;
-  }
-  .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #123C2D); }
-  /* v44-44: 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
-  .scn-cond-chip {
-    display: block; max-width: 100%; font-size: 11px; font-weight: 600; line-height: 1.45;
-    color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .scn-cond-chip[hidden] { display: none; }
-  .scn-cond-chip.is-manual { color: var(--gold-ink, #8A6218); font-weight: 700; }
-  .scn-cond-chip.is-note { color: var(--muted); font-weight: 600; }
   .scn-cond-text {
-    font-size: 12px; font-weight: 700; line-height: 1.5; color: #5C6963; letter-spacing: -0.01em;
-    word-break: keep-all; overflow-wrap: anywhere;
+    display: block; min-width: 0; max-width: 100%;
+    font-size: 11.5px; font-weight: 500; line-height: 1.5; color: var(--muted);
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-cond-restore {
-    margin: 1px 0 0; padding: 2px 0; min-height: 26px; border: 0; background: none;
-    font: inherit; font-size: 11.5px; font-weight: 600; color: var(--accent-ink, #123C2D);
+    margin: 0; padding: 2px 0; min-height: 24px; border: 0; background: none;
+    font: inherit; font-size: 11px; font-weight: 500; color: var(--muted);
     text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left;
   }
   .scn-cond-restore[hidden] { display: none; }
   .scn-cond-restore:active { opacity: 0.7; }
   .scn-cond-edit {
-    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #123C2D); border-radius: 999px;
-    background: var(--accent-soft, #E7F2EC); color: var(--accent-ink, #123C2D); font: inherit; font-size: 12.5px; font-weight: 600;
-    white-space: nowrap; cursor: pointer;
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0;
+    min-height: 28px; padding: 2px 0 2px 2px; border: 0; border-radius: 0; background: transparent;
+    color: var(--accent-ink, #123C2D); font: inherit; font-size: 12px; font-weight: 600;
+    letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
+  .scn-cond-edit .rl-ic-chev { width: 15px; height: 15px; margin-left: 1px; stroke-width: 2; }
+  .scn-cond-edit:active { opacity: 0.6; }
+  .scn-cond-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-  /* v44-53: 적용 조건 카드 — 절세계좌 체크 칩 [✓ 연금저축] [✓ IRP] [✓ ISA] + [조건 수정 →] */
-  .scn-cond-bar { flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; border-radius: 14px; }
-  .scn-cond-top { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
-  .scn-cond-headbtn { padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-  .scn-cond-headbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-  .scn-acct-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap; }
+  /* v44-53 → v44-76: 절세계좌 체크 토글 — 첫 화면 적용 조건 바에서 플랜 시트 안으로 이동 */
+  .scn-acct-block { display: flex; flex-direction: column; gap: 4px; margin: -8px 0 16px; }
+  .scn-acct-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .scn-acct-label { flex: 0 0 auto; font-size: 12px; font-weight: 600; color: var(--ink); letter-spacing: -0.02em; }
   /* v44-68: 무거운 알약 테두리 → 가벼운 체크박스(18px 둥근 사각 · 체크 시 딥그린+흰 체크) + 글자 한 줄 */
   .scn-acct-chips { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; }
   .scn-acct-chip {
@@ -1011,8 +991,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
-  <script src="./rl-icons.js?v=44-75"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
+  <script src="./rl-icons.js?v=44-76"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1086,27 +1066,13 @@
     <button type="button" class="scn-demo-edit" id="scnDemoEditBtn">이 조건으로 수정 →</button>
   </div>
 
-  <!-- v44-53: 적용 조건 카드 — 긴 조건 나열은 숨기고, 절세계좌 체크 칩 [✓ 연금저축][✓ IRP][✓ ISA] + [조건 수정 →] -->
+  <!-- v44-76: 적용 조건 — 도미노식 테두리 0 · 회색 1줄 + 수정 › (절세계좌 체크 토글은 플랜 시트 안) -->
   <div class="scn-cond-bar" id="scnCondBar" aria-label="적용 조건 요약">
     <div class="scn-cond-body">
-      <div class="scn-cond-top">
-        <button type="button" class="scn-cond-headbtn" id="scnCondOpen" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">
-          <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
-        </button>
-        <span class="scn-cond-chip" id="scnCondChip" hidden></span>
-        <span class="scn-cond-text" id="scnCondText" hidden></span>
-      </div>
-      <div class="scn-acct-row">
-        <div class="scn-acct-chips" id="scnAcctChips" role="group" aria-label="사용할 절세계좌 선택">
-          <button type="button" class="scn-acct-chip" data-acct-use="pension" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>연금저축</button>
-          <button type="button" class="scn-acct-chip" data-acct-use="irp" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>IRP</button>
-          <button type="button" class="scn-acct-chip" data-acct-use="isa" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>ISA</button>
-        </div>
-        <button type="button" class="scn-cond-edit" id="scnCondEditBtn">조건 수정 →</button>
-      </div>
-      <span class="scn-acct-hint" id="scnAcctHint" hidden></span>
+      <span class="scn-cond-text" id="scnCondText"></span>
       <button type="button" class="scn-cond-restore" id="scnCondRestore" hidden></button>
     </div>
+    <button type="button" class="scn-cond-edit" id="scnCondEditBtn" aria-label="적용 조건 수정 — 현재 값이 채워진 플랜 시트 열기">수정<svg class="rl-ic rl-ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
 
   <!-- v44-64: 10년 누적 절세액 히어로 카드 1장 (절세계좌 선택 칩은 위 적용 조건 카드) -->
@@ -1344,6 +1310,19 @@
       <button type="button" class="scn-link-btn" id="scnLinkPfBtn">내 포트폴리오 연동하기</button>
       <span class="scn-link-msg" id="scnLinkPfMsg" role="status"></span>
     </div>
+
+    <!-- v44-76: 절세계좌 사용 토글 — 첫 화면 적용 조건 바에서 플랜 시트 안으로 이동 (기능 동일 · 토글 즉시 재계산) -->
+    <div class="scn-acct-block" id="scnAcctBlock">
+      <div class="scn-acct-row">
+        <span class="scn-acct-label">사용할 절세계좌</span>
+        <div class="scn-acct-chips" id="scnAcctChips" role="group" aria-label="사용할 절세계좌 선택">
+          <button type="button" class="scn-acct-chip" data-acct-use="pension" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>연금저축</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="irp" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>IRP</button>
+          <button type="button" class="scn-acct-chip" data-acct-use="isa" aria-pressed="true"><span class="ck" aria-hidden="true"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>ISA</button>
+        </div>
+      </div>
+      <span class="scn-acct-hint" id="scnAcctHint" hidden></span>
+    </div>
       <!-- ① 투자 조건 -->
   <section class="card" aria-label="투자 조건 입력">
     <h2 class="card-title">
@@ -1554,8 +1533,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-75"></script>
-<script src="./demo-session.js?v=44-75"></script>
+<script src="./rl-portfolio.js?v=44-76"></script>
+<script src="./demo-session.js?v=44-76"></script>
 <script>
 (function () {
   "use strict";
@@ -4198,37 +4177,29 @@
     return "투자 자산 " + fmtMan(d.total * 10000) + " · 월 적립 " + fmtMan(d.monthlyMan * 10000) + " · 배당수익률 " + demoPct(d.yieldPct) + " · " + (d.salary > 0 ? "연봉 " + fmtMan(d.salary * 10000) : "연봉 0원(무소득)") + " · 기간 " + d.years + "년";
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
-  /* v43-3 → v44-44: 일반 상태 — 적용 조건 카드 하나 (포트폴리오 연동 / 플랜명 / 기본값 배지 + 연동 상태 칩) */
-  function condBadgeText() {
-    if (pfUi.linked) return "포트폴리오 연동";
+  /* v44-76: 적용 조건 1줄 — 연동·플랜 상태 + 켜 둔 절세계좌 (모두 끄면 일반계좌만) */
+  function condStatusShort() {
+    if (pfUi.linked) return "내 계좌 " + pfUi.count + "종목 자동 연동";
+    if (pfUi.manual && pfUi.count > 0) return "직접 수정";
     var a = scnActive();
     if (a) return a.name;
+    if (pfUi.missing) return "기본값";
+    if (pfUi.count > 0) return "내 계좌 " + pfUi.count + "종목";
     return "기본값";
   }
-  /* v44-44: 카드 안 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
-  function condChipInfo() {
-    if (pfUi.linked) return { text: RLIcon("check", "rl-ic rl-ic-inline") + pfUi.count + "종목 자동 연동 · 자산군 비중 반영", cls: "" };
-    if (pfUi.manual && pfUi.count > 0) return { text: RLIcon("edit", "rl-ic rl-ic-inline") + "직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
-    if (pfUi.missing) return { text: "저장된 내 포트폴리오가 없어 기본값으로 열었어요", cls: "is-note" };
-    if (pfUi.count > 0) return { text: "내 포트폴리오 " + pfUi.count + "종목을 불러올 수 있어요", cls: "is-note" };
-    return { text: "내 포트폴리오 미연동 · 자산 탭에서 종목 추가", cls: "is-note" };
+  function acctUseSummary() {
+    var on = [];
+    if (state.usePension) on.push("연금저축");
+    if (state.useIrp) on.push("IRP");
+    if (state.useIsa) on.push("ISA");
+    return on.length ? on.join(" · ") + " 반영" : "일반계좌만";
   }
   function renderCondBar() {
     var bar = $("scnCondBar");
     if (!bar) return;
     bar.hidden = !!demoPreview;
     if (demoPreview) return;
-    var tx = $("scnCondText"); if (tx) tx.textContent = condSummaryText(state);
-    var bd = $("scnCondBadge"); if (bd) bd.textContent = condBadgeText();
-    bar.classList.toggle("is-linked", pfUi.linked);
-    bar.classList.toggle("is-manual", pfUi.manual);
-    var ci = condChipInfo();
-    var ch = $("scnCondChip");
-    if (ch) {
-      ch.hidden = !ci;
-      ch.innerHTML = ci ? ci.text : "";
-      ch.className = "scn-cond-chip" + (ci && ci.cls ? " " + ci.cls : "");
-    }
+    var tx = $("scnCondText"); if (tx) tx.textContent = (condStatusShort() + " · " + acctUseSummary()).split(" · ").map(function (s) { return s.replace(/ /g, "\u00A0"); }).join("\u00A0· ");
     var rs = $("scnCondRestore");
     if (rs) {
       var canRestore = !pfUi.linked && pfUi.count > 0;
@@ -4631,9 +4602,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-75" defer></script>
-<script src="./rl-info.js?v=44-75" defer></script>
-<script src="./nav-drawer.js?v=44-75" defer></script>
+<script src="./pwa-banner.js?v=44-76" defer></script>
+<script src="./rl-info.js?v=44-76" defer></script>
+<script src="./nav-drawer.js?v=44-76" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

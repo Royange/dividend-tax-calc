@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2026-12-31 · **v44-75** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2026-12-31 · **v44-76** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-75'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-76'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -76,8 +76,10 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-76** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-76 요약: 계좌 배분·배당 목표·파이어의 두꺼운 `적용 조건` 박스 → **테두리 0 · 투명 · 회색 1줄 + `수정 ›`** 도미노 통일 · 배당 목표 상단 알약 배지 2개 제거·건보료 안내 1줄 다이어트 · 절세계좌 체크 토글은 플랜 시트 안으로 이동 · 홈↔더보기 아이콘 1:1 통일(세금 계산기 · 비중 파이차트 · 계좌 배분 레이어 · 파이어 불꽃 · 배당 목표 과녁) · 하단 탭 분석=리포트 · 발굴=돋보기 · `sw.js` `ronyanglab-shell-v44-76` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변
 - **v44-75** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
-- v44-75 요약: 라이트 전 화면 배경 **100% 순백 `#FFFFFF`** (연회색 `#F6F7F9` 제거 · 구분은 `1px #ECEEF1`/`#F0F2F5` 헤어라인과 여백 · 조작 요소만 `--field #F5F6F8` · 다크 무변경) · `more.html` `.row .ic`·`home.html` `.q39-ic`·`nav-drawer.js` `.rl-ico-bub` 아이콘 사각 배경 제거(선형 SVG만) · `ranking.html` ETF 랭킹 개별 카드 제거 → 단일 리스트 컨테이너 + 얇은 가로 구분선 `#F0F2F5` · 미니멀 원형 이니셜 배지(32px) · 펼침 상세 유지 · 더보기 유지 · `sw.js` `ronyanglab-shell-v44-75` · `compute()`/`assetlinks` 불변
+- v44-75 요약: 라이트 전 화면 배경 **100% 순백 `#FFFFFF`** (연회색 `#F6F7F9` 제거 · 구분은 `1px #ECEEF1`/`#F0F2F5` 헤어라인과 여백 · 조작 요소만 `--field #F5F6F8` · 다크 무변경) · `more.html` `.row .ic`·`home.html` `.q39-ic`·`nav-drawer.js` `.rl-ico-bub` 아이콘 사각 배경 제거(선형 SVG만) · `ranking.html` ETF 랭킹 개별 카드 제거 → 단일 리스트 컨테이너 + 얇은 가로 구분선 `#F0F2F5` · 미니멀 원형 이니셜 배지(32px) · 펼침 상세 유지 · 더보기 유지 · `sw.js` `ronyanglab-shell-v44-76` · `compute()`/`assetlinks` 불변
 - **v44-74** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-74 요약: 라이트 모드 **토스·도미노 순백 리디자인**(배경 `#F6F7F9` · 카드 `#FFFFFF` · 선 `#ECEEF1` · 보조 `#F5F6F8` · 포인트 딥그린 `#123C2D` · 상단 헤더·탭 바 순백 불투명 · 다크 무변경) · `index.html` **초슬림 1줄 인라인 입력 바** `#taxSlimBar` (`[직장 ▾] | [2500]만 | [공제 600만 ▾] | [상세]` — 시트 없이 직장↔지역·연봉·공제 150/600/1000 즉시 재계산, `[상세]`는 `#taxCondSheet`, 직접 입력은 `상세` 점 표시) · 직접 입력 모드 `추가 종합소득세` 보조 문구 `월 약 9,167원` 말줄임 수정 · 서비스워커 구버전 고착 방지(network-first `cache:'no-store'`·`skipWaiting`·`clients.claim`·옛 캐시 삭제·`updateViaCache:'none'`·controllerchange 1회 새로고침) · `portfolio.html` 관리·환율·백업·복원 톱니 `.rl-ic` 통일 · `sw.js` `ronyanglab-shell-v44-74` · `compute()`/`assetlinks` 불변
 - **v44-73** (2026-12-31) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/

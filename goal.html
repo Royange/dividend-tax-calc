@@ -495,17 +495,19 @@
     font-size: 11.5px; color: var(--muted); white-space: nowrap;
   }
 
-  /* v44: 결과 카드 상단 기준 배지 — 건보료·종합과세 제외(원천징수만) + 파이어 계산기 링크 */
+  /* v44-76: 기준 안내 — 테두리 0 · 회색 1줄 + 파이어 링크 (큰 초록 테두리 박스 다이어트) */
   .wht-basis-banner {
-    margin: 0 0 12px; padding: 10px 12px; border: 1.5px solid var(--accent);
-    border-radius: 12px; background: var(--accent-soft); color: var(--accent-ink);
-    text-align: center; line-height: 1.45;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 2px 8px;
+    margin: 0 0 10px; padding: 0; border: 0; border-radius: 0; background: transparent;
+    text-align: left; line-height: 1.45;
   }
-  .wht-basis-banner .wbb-main { display: block; font-size: 13.5px; font-weight: 600; letter-spacing: -0.02em; word-break: keep-all; }
+  .wht-basis-banner .wbb-main { display: inline; font-size: 11.5px; font-weight: 500; color: var(--muted); letter-spacing: -0.01em; word-break: keep-all; }
   .wht-basis-banner .wbb-link {
-    display: inline-block; margin-top: 4px; font-size: 12px; font-weight: 600;
-    color: var(--accent-ink); text-decoration: underline; text-underline-offset: 2px; word-break: keep-all;
+    display: inline-flex; align-items: center; gap: 0; font-size: 11.5px; font-weight: 600;
+    color: var(--accent-ink); text-decoration: none; word-break: keep-all; white-space: nowrap;
   }
+  .wht-basis-banner .wbb-link .rl-ic-chev { width: 14px; height: 14px; margin-left: 1px; stroke-width: 2; }
+  .wht-basis-banner .wbb-link:active { opacity: 0.6; }
   /* v43-2: 예시 체험 바 — 1행 안내+[예시 끝내기], 2행 예시 조건 요약, 3행 [이 조건으로 수정] */
   .scn-demo-bar {
     display: flex; flex-direction: column; gap: 7px;
@@ -530,53 +532,35 @@
   .scn-demo-edit:active { transform: scale(0.98); }
 
 
-  /* v43-3 → v44-45: 적용 조건 카드 하나 — 포트폴리오 연동 상태(칩 1줄)까지 이 카드 안에 통합 (v44-44 allocate 와 같은 패턴) */
+  /* v44-76: 적용 조건 — 도미노식 테두리 0 · 회색 1줄 + 수정 › */
   .scn-cond-bar {
-    display: flex; align-items: center; gap: 8px;
-    margin: 0 0 10px; padding: 7px 8px 7px 12px;
-    border: 1px solid var(--line); border-radius: 12px; background: var(--card);
+    display: flex; align-items: flex-start; gap: 8px;
+    margin: 0 0 10px; padding: 0;
+    border: 0; border-radius: 0; background: transparent;
   }
   .scn-cond-bar[hidden] { display: none; }
-  .scn-cond-bar.is-linked { border-color: var(--accent); }
   .scn-cond-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; }
-  .scn-cond-main {
-    width: 100%; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
-    padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
-  }
-  .scn-cond-main:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-  .scn-cond-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; }
-  .scn-cond-label { font-size: 11px; font-weight: 600; color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; }
-  .scn-cond-badge {
-    display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px;
-    background: var(--bg); color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.5;
-  }
-  .scn-cond-bar.is-linked .scn-cond-badge { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink, #123C2D); }
-  /* v44-45: 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
-  .scn-cond-chip {
-    display: block; max-width: 100%; font-size: 11px; font-weight: 600; line-height: 1.45;
-    color: var(--accent-ink, #123C2D); letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .scn-cond-chip[hidden] { display: none; }
-  .scn-cond-chip.is-manual { color: var(--gold-ink, #8A6218); font-weight: 700; }
-  .scn-cond-chip.is-note { color: var(--muted); font-weight: 600; }
   .scn-cond-text {
-    font-size: 12px; font-weight: 700; line-height: 1.5; color: #5C6963; letter-spacing: -0.01em;
-    word-break: keep-all; overflow-wrap: anywhere;
+    display: block; min-width: 0; max-width: 100%;
+    font-size: 11.5px; font-weight: 500; line-height: 1.5; color: var(--muted);
+    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
   }
   .scn-cond-restore {
-    margin: 1px 0 0; padding: 2px 0; min-height: 26px; border: 0; background: none;
-    font: inherit; font-size: 11.5px; font-weight: 600; color: var(--accent-ink, #123C2D);
+    margin: 0; padding: 2px 0; min-height: 24px; border: 0; background: none;
+    font: inherit; font-size: 11px; font-weight: 500; color: var(--muted);
     text-decoration: underline; text-underline-offset: 2px; cursor: pointer; text-align: left;
   }
   .scn-cond-restore[hidden] { display: none; }
   .scn-cond-restore:active { opacity: 0.7; }
   .scn-cond-edit {
-    flex: 0 0 auto; min-height: 34px; padding: 0 13px; border: 1.5px solid var(--accent, #123C2D); border-radius: 999px;
-    background: var(--accent-soft, #E7F2EC); color: var(--accent-ink, #123C2D); font: inherit; font-size: 12.5px; font-weight: 600;
-    white-space: nowrap; cursor: pointer;
+    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0;
+    min-height: 28px; padding: 2px 0 2px 2px; border: 0; border-radius: 0; background: transparent;
+    color: var(--accent-ink, #123C2D); font: inherit; font-size: 12px; font-weight: 600;
+    letter-spacing: -0.01em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
   }
-  .scn-cond-edit:active { transform: scale(0.97); background: var(--accent); color: var(--on-accent, #FFFFFF); }
+  .scn-cond-edit .rl-ic-chev { width: 15px; height: 15px; margin-left: 1px; stroke-width: 2; }
+  .scn-cond-edit:active { opacity: 0.6; }
+  .scn-cond-edit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
   /* v43-3: 시트 상단 내 포트폴리오 연동 버튼 */
   .scn-link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: -10px 0 16px; }
@@ -688,8 +672,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-75" />
-  <script src="./rl-icons.js?v=44-75"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-76" />
+  <script src="./rl-icons.js?v=44-76"></script>
 </head>
 <body>
 <div class="wrap">
@@ -707,10 +691,6 @@
   </nav>
 
   <header class="head">
-    <div class="badge-row">
-      <span class="badge">세후 월배당 기준</span>
-      <span class="badge alt">금융소득 2,000만 원 자동 경고</span>
-    </div>
     <h1>목표 월배당 설계기</h1>
     <p class="sub">세후 월 200만 원·300만 원을 받으려면 필요한 총 시드와 모아야 하는 기간을 계산합니다.</p>
   </header>
@@ -756,17 +736,13 @@
   </div>
 
 
-  <!-- v44-45: 적용 조건 카드 하나 — 포트폴리오 연동 상태(칩 1줄)까지 카드 안에 통합 (상단 초록 연동 배너 삭제 · v44-44 allocate 와 같은 패턴) -->
+  <!-- v44-76: 적용 조건 — 도미노식 테두리 0 · 회색 1줄 + 수정 › -->
   <div class="scn-cond-bar" id="scnCondBar" aria-label="적용 조건 요약">
     <div class="scn-cond-body">
-      <button type="button" class="scn-cond-main" id="scnCondOpen" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">
-        <span class="scn-cond-head"><span class="scn-cond-label">적용 조건</span><span class="scn-cond-badge" id="scnCondBadge">기본값</span></span>
-        <span class="scn-cond-chip" id="scnCondChip" hidden></span>
-        <span class="scn-cond-text" id="scnCondText"></span>
-      </button>
+      <span class="scn-cond-text" id="scnCondText"></span>
       <button type="button" class="scn-cond-restore" id="scnCondRestore" hidden></button>
     </div>
-    <button type="button" class="scn-cond-edit" id="scnCondEditBtn">수정하기</button>
+    <button type="button" class="scn-cond-edit" id="scnCondEditBtn" aria-label="적용 조건 수정 — 현재 값이 채워진 편집 시트 열기">수정<svg class="rl-ic rl-ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
   </div>
 
   <!-- ② 결과 -->
@@ -776,10 +752,10 @@
       <span class="type-pill" id="resultPill">세후 기준</span>
     </h2>
 
-    <!-- v44: 원천징수만 반영한 기준임을 크게 안내 + 종합과세·건보료 포함 계산은 파이어 계산기로 연결 -->
+    <!-- v44-76: 기준 안내 — 테두리 0 · 회색 1줄 + 파이어 링크 -->
     <div class="wht-basis-banner" id="whtBasisBanner" role="note">
-      <span class="wbb-main">※ 건보료·종합과세 제외 (원천징수 15.4%만 기준)</span>
-      <a class="wbb-link" id="whtBasisFireLink" href="./fire.html">종합과세·지역 건보료 포함 정확한 세후 설계는 → 파이어 계산기</a>
+      <span class="wbb-main">건보료·종합과세 제외 (원천징수 15.4%)</span>
+      <a class="wbb-link" id="whtBasisFireLink" href="./fire.html">파이어에서 정확히 보기<svg class="rl-ic rl-ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></a>
     </div>
 
     <div class="hero-main" id="needHero">
@@ -1055,9 +1031,9 @@
   <p class="hint" id="chartNote"></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-75"></script>
-<script src="./demo-session.js?v=44-75"></script>
-<script src="./rl-ledger.js?v=44-75"></script>
+<script src="./rl-portfolio.js?v=44-76"></script>
+<script src="./demo-session.js?v=44-76"></script>
+<script src="./rl-ledger.js?v=44-76"></script>
 <script>
 (function () {
   "use strict";
@@ -2098,43 +2074,28 @@
 
   var DEMO_STATE = { goal: 300, taxMode: "net", yieldPct: 4.5, seed: 5000, monthly: 100, growthPct: 5.0, reinvest: true };
 
-  /* v43-3: 조건 1줄 요약 — 실제 state와 DEMO_STATE 모두 같은 포맷(하드코딩 없음) */
+  /* v43-3 → v44-76: 조건 1줄 요약 — 도미노식 짧은 표기 (월 200만 목표 · 투자 5,000만 · …) */
   function condSummaryText(st) {
     var d = sanitizeState(st);
-    return "목표 월배당 " + fmtMan(d.goal) + (d.taxMode === "net" ? "(세후)" : "(세전)") + " · 투자 자산 " + fmtMan(d.seed) + " · 월 적립금 " + (d.monthly > 0 ? fmtMan(d.monthly) : "0원") + " · 배당수익률 " + fmtPct(d.yieldPct, 2) + " · 주가 상승률 " + fmtPct(d.growthPct, 1) + " · 재투자 " + (d.reinvest ? "ON" : "OFF");
+    function man(v) { return fmtMan(v).replace(/ 원$/, ""); }
+    return "월 " + man(d.goal) + " 목표" + (d.taxMode === "net" ? "(세후)" : "(세전)") + " · 투자 " + man(d.seed) + " · 월 " + (d.monthly > 0 ? man(d.monthly) : "0원") + " · 배당 " + fmtPct(d.yieldPct, 2) + " · 상승 " + fmtPct(d.growthPct, 1) + " · 재투자 " + (d.reinvest ? "ON" : "OFF");
   }
   function demoCondText() { return condSummaryText(DEMO_STATE); }
-  /* v43-3 → v44-45: 일반 상태 — 적용 조건 카드 하나 (포트폴리오 연동 / 플랜명 / 기본값 배지 + 연동 상태 칩) */
-  function condBadgeText() {
-    if (pfUi.linked) return "포트폴리오 연동";
+  /* v44-76: 적용 조건 — 연동·플랜 상태 짧은 접두어 */
+  function condStatusShort() {
+    if (pfUi.linked) return pfUi.count + "종목 자동 연동";
+    if (pfUi.manual && pfUi.count > 0) return "직접 수정";
     var a = scnActive();
     if (a) return a.name;
+    if (pfUi.count > 0) return "내 계좌 " + pfUi.count + "종목";
     return "기본값";
-  }
-  /* v44-45: 카드 안 짧은 부가 상태 1줄 — 연동 / 직접 수정 / 미연동 안내 */
-  function condChipInfo() {
-    if (pfUi.linked) return { text: RLIcon("check", "rl-ic rl-ic-inline") + pfUi.count + "종목 자동 연동 · 투자 자산·배당수익률 반영", cls: "" };
-    if (pfUi.manual && pfUi.count > 0) return { text: RLIcon("edit", "rl-ic rl-ic-inline") + "직접 수정한 값 사용 중 · 내 포트폴리오 " + pfUi.count + "종목", cls: "is-manual" };
-    if (pfUi.missing) return { text: "저장된 내 포트폴리오가 없어 기본값으로 열었어요", cls: "is-note" };
-    if (pfUi.count > 0) return { text: "내 포트폴리오 " + pfUi.count + "종목을 불러올 수 있어요", cls: "is-note" };
-    return { text: "내 포트폴리오 미연동 · 자산 탭에서 종목 추가", cls: "is-note" };
   }
   function renderCondBar() {
     var bar = $("scnCondBar");
     if (!bar) return;
     bar.hidden = !!demoPreview;
     if (demoPreview) return;
-    var tx = $("scnCondText"); if (tx) tx.textContent = condSummaryText(state);
-    var bd = $("scnCondBadge"); if (bd) bd.textContent = condBadgeText();
-    bar.classList.toggle("is-linked", pfUi.linked);
-    bar.classList.toggle("is-manual", pfUi.manual);
-    var ci = condChipInfo();
-    var ch = $("scnCondChip");
-    if (ch) {
-      ch.hidden = !ci;
-      ch.innerHTML = ci ? ci.text : "";
-      ch.className = "scn-cond-chip" + (ci && ci.cls ? " " + ci.cls : "");
-    }
+    var tx = $("scnCondText"); if (tx) tx.textContent = (condStatusShort() + " · " + condSummaryText(state)).split(" · ").map(function (s) { return s.replace(/ /g, "\u00A0"); }).join("\u00A0· ");
     var rs = $("scnCondRestore");
     if (rs) {
       var canRestore = !pfUi.linked && pfUi.count > 0;
@@ -2579,9 +2540,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-75" defer></script>
-<script src="./rl-info.js?v=44-75" defer></script>
-<script src="./nav-drawer.js?v=44-75" defer></script>
+<script src="./pwa-banner.js?v=44-76" defer></script>
+<script src="./rl-info.js?v=44-76" defer></script>
+<script src="./nav-drawer.js?v=44-76" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
