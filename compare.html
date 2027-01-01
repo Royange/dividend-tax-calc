@@ -128,7 +128,9 @@
     margin: 0 0 12px; font-size: 15px; font-weight: 600;
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
   }
-  .card-title .tsub { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: right; }
+  .card-title .tsub { font-size: 11.5px; color: var(--muted); font-weight: 600; text-align: right; white-space: nowrap; }
+  /* v44-92: 제목이 단어 중간에서 꺾이지 않게(예: '배당 재투자') — 투자금이 크면 배지·제목이 두 줄로 정리 */
+  .card-title .ct-l { min-width: 0; word-break: keep-all; }
   .type-pill {
     font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
@@ -2323,7 +2325,7 @@
     drawBarChart();
 
     var interval = (RANGE_DEFS[a.range] || RANGE_DEFS["5y"]).interval;
-    els.chartBadge.textContent = "투자금 " + fmtWonCompact(a.investWon) + " 기준 · " + (INTERVAL_LABEL[interval] || interval);
+    els.chartBadge.textContent = fmtWonCompact(a.investWon) + " · " + (INTERVAL_LABEL[interval] || interval);
     els.chartNote.innerHTML = "입력한 투자금 <strong>" + fmtWonCompact(a.investWon) + "</strong>을 공통 기간 시작일(" +
       fmtMonth(a.startT) + ")에 넣고, 배당을 배당락일이 속한 봉의 종가로 재투자했다고 가정했어요. 세금·수수료·환율 변동은 반영하지 않았고, 과거 수익률이 미래 수익을 보장하지 않습니다.";
   }
