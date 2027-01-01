@@ -637,7 +637,8 @@
 
   /* 배당 기록 */
   .lg-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .lg-sum-cell { padding: 10px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); min-width: 0; }
+  /* v44-91: 요약 카드·그래프 테두리 제거 (박스 안의 박스 줄이기) */
+  .lg-sum-cell { padding: 10px 2px 8px; border: 0; border-radius: 0; background: transparent; min-width: 0; }
   .lg-k { font-size: 11px; font-weight: 700; color: var(--muted); line-height: 1.3; white-space: nowrap; }
   .lg-v { margin-top: 2px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lg-m { margin-top: 2px; font-size: 10.5px; color: var(--muted); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -662,7 +663,7 @@
   .lg-acct-legend .dot.gen { background: var(--accent); }
   .lg-acct-legend .dot.tf { background: var(--good); }
 
-  .lg-chart-wrap { margin-top: 10px; padding: 8px 6px 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+  .lg-chart-wrap { margin-top: 10px; padding: 6px 0 2px; border: 0; border-radius: 0; background: transparent; }
   #lgChart { display: block; width: 100%; height: 168px; }
 
   .lg-empty { margin-top: 10px; padding: 12px; border: 1px dashed var(--line); border-radius: 12px; text-align: center; }
@@ -727,6 +728,21 @@
     padding: 9px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--bg);
   }
   .lg-item.editing { border-color: var(--accent); background: var(--accent-soft); }
+  /* v44-91: 항목 탭 → 수정 폼 열기 (수정/삭제 버튼 제거 · 삭제는 수정 폼 안에) */
+  .lg-item-tap { cursor: pointer; -webkit-tap-highlight-color: transparent; align-items: center; }
+  .lg-item-tap:active { background: var(--soft); }
+  .lg-item-tap:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .lg-item-chev { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 18px; color: var(--muted); opacity: .55; }
+  .lg-item-chev svg { width: 16px; height: 16px; display: block; }
+  .lg-edit-del {
+    margin-left: auto; min-height: 38px; padding: 0 12px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--card); color: var(--bad, #B83C32);
+    font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lg-edit-del:active { transform: scale(.98); }
+  .lg-edit-del[hidden] { display: none; }
+  .lg-edit-del.armed { background: var(--bad, #B83C32); border-color: var(--bad, #B83C32); color: #FFFFFF; }
   .lg-item-main { flex: 1 1 auto; min-width: 0; }
   .lg-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .lg-item-date { font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -2162,6 +2178,7 @@
           <div class="lg-form-actions">
             <button type="submit" class="btn-primary" id="lgSaveBtn">기록 저장</button>
             <button type="button" class="link-btn" id="lgCancelBtn" hidden>수정 취소</button>
+            <button type="button" class="lg-edit-del" id="lgEditDelBtn" hidden>삭제</button>
             <span class="backup-msg" id="lgFormMsg" role="status"></span>
           </div>
         </form>
@@ -3068,6 +3085,7 @@
     lgFormHint: document.getElementById("lgFormHint"),
     lgSaveBtn: document.getElementById("lgSaveBtn"),
     lgCancelBtn: document.getElementById("lgCancelBtn"),
+    lgEditDelBtn: document.getElementById("lgEditDelBtn"),
     lgFormMsg: document.getElementById("lgFormMsg"),
     lgList: document.getElementById("lgList"),
     lgListSub: document.getElementById("lgListSub"),
@@ -8154,12 +8172,25 @@
     if (!skipRender) renderLedger();
     return true;
   }
+  /* v44-91: 예시 데이터의 기준 연·월 = 예시의 가장 최근 기록 달 — '올해 누적·이번 달'을 예시 기준으로 보여 준다 */
+  function ledgerDemoRef() {
+    var demo = L.demoEntries();
+    var latest = "";
+    for (var i = 0; i < demo.length; i++) if (demo[i].date && demo[i].date > latest) latest = demo[i].date;
+    var m = /^(\d{4})-(\d{2})/.exec(latest || "");
+    return m ? { y: Number(m[1]), m: Number(m[2]) - 1 } : null;
+  }
   function ledgerModel() {
     var fx = ledgerFx();
     var entries = ledgerViewEntries();
+    var opt = { fxRate: fx };
+    if (ledgerDemoPreview) {
+      var ref = ledgerDemoRef();
+      if (ref) { opt.year = ref.y; opt.month = ref.m; opt.now = new Date(ref.y, ref.m, 15); }
+    }
     return {
-      sum: L.summarize(entries, { fxRate: fx }),
-      lim: L.computeLimit(entries, limitPrefs, { fxRate: fx })
+      sum: L.summarize(entries, opt),
+      lim: L.computeLimit(entries, limitPrefs, opt)
     };
   }
   function basisClassOf(basis) {
@@ -8428,9 +8459,9 @@
       var sym = e.symbol ? L.codeOf(e.symbol) : "(종목 없음)";
       var lname = e.symbol ? L.nameOf(e.symbol, e.name || "") : "";
       var nameTxt = (lname && lname !== sym) ? "<small>" + esc(lname) + "</small>" : "";
-      var pendingDel = ledgerPendingDel === e.id;
+      /* v44-91: 수정/삭제 버튼 제거 — 항목을 누르면 수정 폼이 열리고 삭제는 폼 안에서 */
       html +=
-        '<div class="lg-item' + (ledgerEditingId === e.id ? " editing" : "") + '" data-id="' + esc(e.id) + '">' +
+        '<div class="lg-item lg-item-tap' + (ledgerEditingId === e.id ? " editing" : "") + '" data-id="' + esc(e.id) + '" role="button" tabindex="0" aria-label="' + esc(e.date + " " + sym + " 기록 수정") + '">' +
           '<div class="lg-item-main">' +
             '<div class="lg-item-top">' +
               '<span class="lg-item-date">' + esc(e.date) + '</span>' +
@@ -8441,10 +8472,7 @@
             '<div class="lg-item-amt num">' + amtHtml + '</div>' +
             (e.memo ? '<div class="lg-item-memo">' + esc(e.memo) + '</div>' : '') +
           '</div>' +
-          '<div class="lg-item-actions">' +
-            '<button type="button" class="lg-act" data-act="edit">수정</button>' +
-            '<button type="button" class="lg-act' + (pendingDel ? " danger" : "") + '" data-act="del">' + (pendingDel ? "삭제할까요?" : "삭제") + '</button>' +
-          '</div>' +
+          '<span class="lg-item-chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>' +
         '</div>';
     }
     box.innerHTML = html;
@@ -8593,6 +8621,7 @@
     if (els.lgFormSummary) els.lgFormSummary.textContent = "＋ 기록 추가";
     if (els.lgSaveBtn) els.lgSaveBtn.textContent = "기록 저장";
     if (els.lgCancelBtn) els.lgCancelBtn.hidden = true;
+    if (els.lgEditDelBtn) { els.lgEditDelBtn.hidden = true; els.lgEditDelBtn.textContent = "삭제"; els.lgEditDelBtn.classList.remove("armed"); }
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
   }
   function submitLedgerForm(ev) {
@@ -8665,41 +8694,63 @@
     if (els.lgFormSummary) els.lgFormSummary.innerHTML = RLIcon("edit", "rl-ic rl-ic-inline") + "배당 기록 수정";
     if (els.lgSaveBtn) els.lgSaveBtn.textContent = "수정 저장";
     if (els.lgCancelBtn) els.lgCancelBtn.hidden = false;
+    if (els.lgEditDelBtn) { els.lgEditDelBtn.hidden = false; els.lgEditDelBtn.textContent = "삭제"; els.lgEditDelBtn.classList.remove("armed"); }
     if (els.lgFormMsg) els.lgFormMsg.textContent = "";
+    /* v44-91: 항목을 탭해 수정을 열면 그 폼이 바로 보이도록 — 상단으로 스크롤 */
+    try { (els.ledgerAddCard || els.lgFormWrap).scrollIntoView({ block: "nearest" }); } catch (err0) {}
     renderLedgerList();
     try { els.lgFormWrap.scrollIntoView({ block: "nearest" }); } catch (err) {}
   }
-  function onLedgerListClick(ev) {
-    var btn = ev.target && ev.target.closest ? ev.target.closest("button[data-act]") : null;
-    if (!btn) return;
-    var item = btn.closest(".lg-item");
-    var id = item ? item.getAttribute("data-id") : "";
+  /* v44-91: 항목을 누르면 수정 폼을 연다 (버튼 없음) */
+  function openLedgerItemById(id) {
     if (!id) return;
-    var act = btn.getAttribute("data-act");
-    /* v41-1: 예시 체험 중 예시 항목을 수정·삭제로 누르면 체험만 끝낸다 (예시는 저장되지 않음) */
+    /* v41-1: 예시 체험 중 예시 항목을 누르면 체험만 끝낸다 (예시는 저장되지 않음) */
     if (ledgerDemoPreview) {
       var viewList = ledgerViewEntries();
       var target = null;
       for (var vi = 0; vi < viewList.length; vi++) if (viewList[vi].id === id) target = viewList[vi];
       if (!target || target.demo) { endLedgerDemo(); toast("예시 체험이 끝났어요."); return; }
     }
-    if (act === "edit") { startEditLedger(id); return; }
-    if (act === "del") {
-      if (ledgerPendingDel !== id) {
-        ledgerPendingDel = id;
-        renderLedgerList();
-        if (ledgerPendingDelTimer) clearTimeout(ledgerPendingDelTimer);
-        ledgerPendingDelTimer = setTimeout(function () { ledgerPendingDel = ""; ledgerPendingDelTimer = null; renderLedgerList(); }, 4000);
-        return;
-      }
-      ledgerEntries = ledgerEntries.filter(function (e) { return e.id !== id; });
-      ledgerEntries = L.saveLog(ledgerEntries);
-      if (ledgerDemoPreview) endLedgerDemo(true);
-      ledgerPendingDel = "";
-      if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
-      if (ledgerEditingId === id) resetLedgerForm();
-      renderLedger();
+    startEditLedger(id);
+  }
+  function onLedgerListClick(ev) {
+    var item = ev.target && ev.target.closest ? ev.target.closest(".lg-item") : null;
+    if (!item) return;
+    openLedgerItemById(item.getAttribute("data-id") || "");
+  }
+  function onLedgerListKey(ev) {
+    if (ev.key !== "Enter" && ev.key !== " ") return;
+    var item = ev.target && ev.target.closest ? ev.target.closest(".lg-item") : null;
+    if (!item || item !== ev.target) return;
+    ev.preventDefault();
+    openLedgerItemById(item.getAttribute("data-id") || "");
+  }
+  /* v44-91: 수정 폼 안 [삭제] — 한 번 더 누르면 삭제 (4초 안에 두 번) */
+  function onLedgerEditDelete() {
+    var id = ledgerEditingId;
+    var btn = els.lgEditDelBtn;
+    if (!id || !btn) return;
+    if (ledgerPendingDel !== id) {
+      ledgerPendingDel = id;
+      btn.textContent = "한 번 더 누르면 삭제";
+      btn.classList.add("armed");
+      if (ledgerPendingDelTimer) clearTimeout(ledgerPendingDelTimer);
+      ledgerPendingDelTimer = setTimeout(function () {
+        ledgerPendingDel = ""; ledgerPendingDelTimer = null;
+        if (els.lgEditDelBtn) { els.lgEditDelBtn.textContent = "삭제"; els.lgEditDelBtn.classList.remove("armed"); }
+      }, 4000);
+      return;
     }
+    ledgerEntries = ledgerEntries.filter(function (e) { return e.id !== id; });
+    ledgerEntries = L.saveLog(ledgerEntries);
+    if (ledgerDemoPreview) endLedgerDemo(true);
+    ledgerPendingDel = "";
+    if (ledgerPendingDelTimer) { clearTimeout(ledgerPendingDelTimer); ledgerPendingDelTimer = null; }
+    resetLedgerForm();
+    if (els.lgFormWrap) els.lgFormWrap.open = false;
+    syncLedgerFormLayer();
+    renderLedger();
+    toast("삭제했어요.");
   }
 
   /* ---------- 예시 데이터 (v41-1: 저장하지 않는 메모리 전용 체험) ---------- */
@@ -8942,6 +8993,8 @@
       syncLedgerFormLayer();
     });
     if (els.lgList) els.lgList.addEventListener("click", onLedgerListClick);
+    if (els.lgList) els.lgList.addEventListener("keydown", onLedgerListKey);
+    if (els.lgEditDelBtn) els.lgEditDelBtn.addEventListener("click", onLedgerEditDelete);
     if (els.lgDemoBtn) els.lgDemoBtn.addEventListener("click", onLedgerDemo);
     if (els.lgDemoBtnZero) els.lgDemoBtnZero.addEventListener("click", onLedgerDemo);
     if (els.lgFirstBtn) els.lgFirstBtn.addEventListener("click", openLedgerAdd);

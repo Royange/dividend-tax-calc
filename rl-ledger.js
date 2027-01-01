@@ -1019,26 +1019,38 @@
 
   /* ----------------------------------------------------------------
    * 예시 데이터 (사용자가 '예시 데이터 체험'을 누를 때만 저장)
+   * v44-91: 오늘(Asia/Seoul) 기준 '지난 12개월'(이번 달 전달부터 11개월 전까지)로 자동 생성
+   *   — 해가 바뀌어도 미래 날짜가 생기지 않는다 (2027-01-01 → 2026-01 ~ 2026-12)
    * ---------------------------------------------------------------- */
-  function demoEntries(year) {
-    var y = year || new Date().getFullYear();
-    function iso(yy, mm, dd) { return yy + "-" + pad2(mm) + "-" + pad2(dd); }
+  function demoEntries(nowDate) {
+    var baseMs = nowDate ? new Date(nowDate).getTime() : Date.now();
+    var k = new Date(baseMs + 9 * 3600 * 1000); /* Asia/Seoul 벽시계를 UTC 메서드로 읽는다 */
+    var curY = k.getUTCFullYear(), curM = k.getUTCMonth(); /* 이번 달(0-based) */
+    function ymBack(back) { /* 지난달 = 0 · 그 전 달 = 1 … 11개월 전 = 11 */
+      var mm = curM - 1 - back, yy = curY;
+      while (mm < 0) { mm += 12; yy -= 1; }
+      return { y: yy, m: mm };
+    }
+    function iso(back, dd) {
+      var t = ymBack(back);
+      var dim = new Date(Date.UTC(t.y, t.m + 1, 0)).getUTCDate();
+      return t.y + "-" + pad2(t.m + 1) + "-" + pad2(Math.min(dd, dim));
+    }
     var rows = [
-      [iso(y - 1, 12, 11), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 12.30, "after", "예시 · 작년 12월 (전년 동월 비교용)"],
-      [iso(y, 1, 15), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 18.40, "after", "예시 · 분기 배당"],
-      [iso(y, 2, 2), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 16.10, "after", "예시 · 월배당"],
-      [iso(y, 3, 25), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 19.60, "after", "예시 · 분기 배당"],
-      [iso(y, 4, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "isa", "USD", 14.80, "after", "예시 · ISA 계좌"],
-      [iso(y, 5, 15), "458730.KS", "TIGER 미국배당다우존스", "pension", "KRW", 38000, "after", "예시 · 연금저축"],
-      [iso(y, 6, 24), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 15.90, "after", "예시 · 분기 배당"],
-      [iso(y, 7, 31), "O", "리얼티인컴 (월배당)", "general", "USD", 7.90, "after", "예시 · 월배당"],
-      [iso(y, 8, 3), "JEPQ", "JPMorgan 나스닥 커버드콜", "isa", "USD", 22.50, "after", "예시 · ISA 계좌"],
-      [iso(y, 9, 23), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 17.20, "after", "예시 · 분기 배당"],
-      [iso(y, 10, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 15.30, "after", "예시 · 월배당"],
-      [iso(y, 11, 2), "JEPQ", "JPMorgan 나스닥 커버드콜", "general", "USD", 24.60, "after", "예시 · 월배당"],
-      [iso(y, 12, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 16.80, "after", "예시 · 월배당"],
-      [iso(y, 12, 9), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 20.50, "before", "예시 · 세전으로 적은 기록"],
-      [iso(y, 12, 15), "458730.KS", "TIGER 미국배당다우존스", "pension", "KRW", 37500, "after", "예시 · 연금저축"]
+      [iso(11, 15), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 18.40, "after", "예시 · 분기 배당"],
+      [iso(10, 2), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 16.10, "after", "예시 · 월배당"],
+      [iso(9, 25), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 19.60, "after", "예시 · 분기 배당"],
+      [iso(8, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "isa", "USD", 14.80, "after", "예시 · ISA 계좌"],
+      [iso(7, 15), "458730.KS", "TIGER 미국배당다우존스", "pension", "KRW", 38000, "after", "예시 · 연금저축"],
+      [iso(6, 24), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 15.90, "after", "예시 · 분기 배당"],
+      [iso(5, 31), "O", "리얼티인컴 (월배당)", "general", "USD", 7.90, "after", "예시 · 월배당"],
+      [iso(4, 3), "JEPQ", "JPMorgan 나스닥 커버드콜", "isa", "USD", 22.50, "after", "예시 · ISA 계좌"],
+      [iso(3, 23), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 17.20, "after", "예시 · 분기 배당"],
+      [iso(2, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 15.30, "after", "예시 · 월배당"],
+      [iso(1, 2), "JEPQ", "JPMorgan 나스닥 커버드콜", "general", "USD", 24.60, "after", "예시 · 월배당"],
+      [iso(0, 1), "JEPI", "JPMorgan 미국 주식 커버드콜", "general", "USD", 16.80, "after", "예시 · 월배당"],
+      [iso(0, 9), "SCHD", "Schwab 미국 배당주 ETF", "general", "USD", 20.50, "before", "예시 · 세전으로 적은 기록"],
+      [iso(0, 15), "458730.KS", "TIGER 미국배당다우존스", "pension", "KRW", 37500, "after", "예시 · 연금저축"]
     ];
     var out = [];
     for (var i = 0; i < rows.length; i++) {

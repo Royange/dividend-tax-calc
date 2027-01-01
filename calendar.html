@@ -81,6 +81,7 @@
     padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
   }
   .head { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .badge {
     display: inline-flex; align-items: center; gap: 4px;
@@ -341,7 +342,7 @@
   .md-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .md-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
   .md-item:first-child { border-top: 0; }
-  .md-date { flex: 0 0 40px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .md-date { flex: 0 0 auto; min-width: 40px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .md-tick { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .md-when { font-size: 11px; font-weight: 500; color: var(--muted); }
@@ -808,10 +809,8 @@
     <a href="./fire.html">파이어</a>
   </nav>
 
-  <header class="head">
-    <h1>월별 배당</h1>
-    <p class="sub">보유 종목과 수량만 넣으면 1월~12월 예상 배당금을 월별로 보여 드립니다.</p>
-  </header>
+  <!-- v44-91: 제목·설명문 제거 (탭 이름이 이미 '월별 배당') — SEO용 h1은 화면에서 숨김 -->
+  <h1 class="sr-only">월별 배당</h1>
 
   <!-- v44-15: 내 포트폴리오에서 고른 계좌·별칭 필터 기준 배지 + [전체 보기] -->
   <div class="cal-filter-bar" id="calFilterBar" hidden>
@@ -859,7 +858,6 @@
       <span class="c39-monthly">월평균 <b class="num" id="v39Monthly">—</b></span>
     </div>
     <p class="c39-sub" id="v39HeroSub">—</p>
-    <a class="payslip-link" id="calPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
   </section>
 
   <!-- v39: 1월 ~ 12월 월별 배당 막대 (바로 아래) -->
@@ -883,6 +881,9 @@
     </details>
 
   </section>
+
+  <!-- v44-91: [배당 월급명세서 보기]를 히어로에서 그래프 카드 아래로 이동 (카드와 붙어 보이던 것 해소) -->
+    <a class="payslip-link" id="calPayslipLink" href="./?open=payslip"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 보기</a>
 
   <!-- v39: ⚙ 종목 · 환율 설정 (접힘 — 첫 화면은 결과부터) -->
   <details class="cal39-set" id="calSettings" open>
@@ -2208,19 +2209,42 @@
     var monthsBefore = [];
     var monthsAfter = [];
     var annualBefore = 0;
-    var annualAfter = 0;
+    var annualAfterMonthSum = 0;
     for (var k = 0; k < 12; k++) {
       var grossKrw = grossOrigPerMonth[k] * rate;
       monthsBefore.push(Math.round(grossKrw));
       monthsAfter.push(Math.round(grossKrw * (1 - taxRate)));
       /* 연간 합계는 보정 전(v44-5-1)과 1원도 달라지지 않도록 보정 전 월별 반올림 합계를 기준으로 삼는다 */
       annualBefore += Math.round(grossBeforeFix[k] * rate);
-      annualAfter += Math.round(grossBeforeFix[k] * rate * (1 - taxRate));
+      annualAfterMonthSum += Math.round(grossBeforeFix[k] * rate * (1 - taxRate));
     }
     /* 월을 옮긴 뒤 월별 반올림 잔차(보통 0~1원)는 옮겨진 달에 흡수해 월 합계 = 연간 합계를 유지 */
     if (firstDest >= 0) {
       monthsBefore[firstDest] += annualBefore - sumArr(monthsBefore);
-      monthsAfter[firstDest] += annualAfter - sumArr(monthsAfter);
+      monthsAfter[firstDest] += annualAfterMonthSum - sumArr(monthsAfter);
+    }
+    /* v44-91: 연간 세후·원천징수는 세금 탭과 같은 '연 단위 반올림' —
+     *   연 세전 × 세율을 반올림해 원천징수를 빼고 세후를 정한다.
+     *   예] 세전 14,554,599 · 미국 15% → 원천징수 round(14,554,599×0.15)=2,183,190 · 세후 12,371,409 (세금 탭과 1원 일치) */
+    var annualWht = Math.round(annualBefore * taxRate);
+    var annualAfter = annualBefore - annualWht;
+    /* v44-91: 연 단위 반올림(annualAfter)과 월별 반올림 합의 잔차 ±1~2원은
+     *   소수부가 가장 작은(내림에 가장 가까운) 달부터 ±1로 흡수 — 이번 달·홈과 대조하는 달 값은 그대로 둔다 */
+    var resAfter = annualAfter - sumArr(monthsAfter);
+    if (resAfter !== 0) {
+      var frA = [];
+      for (var fk = 0; fk < 12; fk++) {
+        if (!(monthsAfter[fk] > 0)) continue;
+        var exv = grossOrigPerMonth[fk] * rate * (1 - taxRate);
+        var frac = exv - Math.floor(exv);
+        frA.push({ i: fk, f: resAfter > 0 ? frac : (1 - frac) });
+      }
+      frA.sort(function (a, b) { return a.f - b.f; });
+      var stepA = resAfter > 0 ? 1 : -1;
+      for (var fi = 0; fi < frA.length && resAfter !== 0; fi++) {
+        monthsAfter[frA[fi].i] += stepA;
+        resAfter -= stepA;
+      }
     }
 
     /* v44-17: 올해(Asia/Seoul) 해당 월에 이미 지난 실제 배당 이벤트가 있는 달 = 확정(월배당 보정으로 옮긴 달은 옮긴 달 기준) */
@@ -3070,11 +3094,14 @@
         var it = mo.items[i];
         var code = (typeof L.codeOf === "function") ? L.codeOf(it.symbol) : it.symbol;
         var dTxt = fmtItemDates(it.dates);
-        var whenTxt = past ? "실제 입금 기록" : (ledgerFixed ? "확정 기록" : (planned ? "예상" : "확정"));
+        /* v44-91: 상태 표시 통일 — 홈의 '금액 확정'과 같은 '확정'으로 (예상 → 확정) */
+        var whenTxt = past ? "실제 입금 기록" : (ledgerFixed ? "확정 기록" : "확정");
+        /* v44-91: 1월 지급분이 헷갈리지 않게 날짜 앞에 '배당락' 표기 */
+        var dateTxt = dTxt ? ((past ? "" : "배당락 ") + dTxt) : "—";
         var delKind = (past || ledgerFixed) ? "ledger" : "est";
         var delLabel = code + " " + (m + 1) + "월 배당 " + (delKind === "ledger" ? "기록 삭제" : "이 달 제외");
         html += '<li class="md-item">' +
-          '<span class="md-date">' + (dTxt || "—") + '</span>' +
+          '<span class="md-date">' + dateTxt + '</span>' +
           '<span class="md-main"><span class="md-tick">' + esc(code) + '</span><span class="md-when">' + whenTxt + '</span></span>' +
           '<span class="md-amt">' + fmtMoney(it.amount) + '</span>' +
           '<button type="button" class="md-del" data-md-del="1" data-del-kind="' + delKind + '" data-sym="' + esc(it.symbol) + '" data-month="' + m + '" aria-label="' + esc(delLabel) + '" title="' + (delKind === "ledger" ? "기록 삭제" : "이 달 제외") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg></button>' +
@@ -3082,7 +3109,7 @@
       }
       html += '</ul>';
     }
-    html += '<p class="md-foot">' + (past ? "배당 실수령 기록에 남긴 실제 입금" : (ledgerFixed ? "배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 그대로" : "배당락·지급 기준 최근 1년 이력으로 추정")) + '</p>';
+    html += '<p class="md-foot">' + (past ? "배당 실수령 기록에 남긴 실제 입금" : (ledgerFixed ? "배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 그대로" : "지급일은 최근 1년 이력으로 추정")) + '</p>';
     /* v44-78: 제외된 종목 되돌리기 + 이 달 배당 추가 */
     if (!past) {
       var exList = calExcludedList(model.year, m);
