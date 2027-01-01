@@ -895,6 +895,43 @@
 
   /* v44-59 → v44-76: 적용 조건 바는 도미노식 테두리 0 회색 1줄 + 수정 › 로 통일 (구 1줄 말줄임 오버라이드 제거) */
 
+  /* ============ v44-91: 파이어 마감 ============ */
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* 상단 2줄 압축 */
+  #rlpTopbar.v91-top { flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+  #rlpTopbar.v91-top .rlp-chip, #rlpTopbar.v91-top .rlp-btn { flex: 0 0 auto; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; border-radius: 0; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim[hidden] { display: none; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim .scn-empty-first { flex: 0 1 auto; min-width: 0; min-height: 36px; padding: 0 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim .scn-empty-demo { flex: 0 0 auto; min-height: 36px; padding: 0 9px; font-size: 11.5px; }
+  #rlpTopbar.v91-top .scn-plans-fold { position: relative; flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; padding: 0; border: 0; background: transparent; border-radius: 0; }
+  #rlpTopbar.v91-top .scn-plans-fold[hidden] { display: none; }
+  #rlpTopbar.v91-top .scn-plans-sum { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border: 1.5px solid var(--line, #ECEEF1); border-radius: 999px; background: var(--card, #FFFFFF); }
+  #rlpTopbar.v91-top .scn-plans-sum .spf-t { display: none; }
+  #rlpTopbar.v91-top .scn-plans-sum .spf-hint { flex: 0 1 auto; min-width: 0; max-width: 104px; text-align: left; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  #rlpTopbar.v91-top .scn-plans-fold .scn-plans-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 264px; max-width: 80vw; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 10px 28px rgba(12,20,17,.18); }
+  #rlpTopbar.v91-top .scn-plans-body .scn-bar { margin: 0; border: 0; padding: 0; background: transparent; }
+  /* 결과 — 바깥 카드 테두리 제거 · 은퇴 카드 + D-데이 카드 1개로 통합 */
+  #resultCard.f59-result { border: 0; padding: 0; background: transparent; }
+  #fireHero.v91-hero { position: relative; margin: 0; border: 0; box-shadow: none; border-radius: 18px 18px 0 0; background: var(--accent-soft); padding: 18px 16px 12px; }
+  #fireHero.v91-hero .hero-top.v91-hero-top { position: absolute; top: 10px; right: 8px; margin: 0; }
+  #fireHero.v91-hero #resultPill { display: none; }
+  #ddayCard.v91-dday { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 10px; padding: 10px 16px 12px; border: 0; border-radius: 0 0 18px 18px; box-shadow: none; background: var(--accent-soft); }
+  #ddayCard.v91-dday .dd-top { margin: 0; gap: 4px; }
+  #ddayCard.v91-dday .dd-when { display: none; }
+  #ddayCard.v91-dday .dd-big { gap: 5px; }
+  #ddayCard.v91-dday .dd-prefix { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  #ddayCard.v91-dday .dd-num { font-size: 16px; font-weight: 700; }
+  #ddayCard.v91-dday .dd-sub { flex: 1 1 100%; margin: 2px 0 0; }
+  #ddayCard.v91-dday .dd-home-row { flex: 1 1 100%; margin-top: 4px; padding-top: 8px; border-top: 1px solid rgba(18,25,22,.08); }
+  #ddayCard.v91-dday .dd-home-txt { flex-direction: row; align-items: center; }
+  #ddayCard.v91-dday .dd-home-hint { display: none; }
+  #ddayCard.v91-dday .dd-home-track { width: 34px; height: 20px; }
+  #ddayCard.v91-dday .dd-home-knob { top: 2px; left: 2px; width: 16px; height: 16px; }
+  #ddayCard.v91-dday .dd-home-toggle.on .dd-home-knob { left: 16px; }
+  #ddayCard.v91-dday .dd-home-state { font-size: 10.5px; min-width: 22px; }
+  /* 박스 안의 박스 제거 */
+  #resultCard .f59-subcard { border: 0; background: transparent; padding: 4px 0 0; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -963,50 +1000,51 @@
     <a href="./fire.html" aria-current="page">파이어</a>
   </nav>
 
-  <header class="head">
-    <h1>파이어(은퇴) 계산기</h1>
-    <p class="sub">생활비와 자산을 넣으면 배당소득세와 퇴직 후 지역 건강보험료까지 반영한 필요 자산과 은퇴 가능 시점을 계산합니다.</p>
-  </header>
+  <!-- v44-91: 제목·부제 제거 (앱처럼) — SEO용 h1은 화면에서 숨김 -->
+  <h1 class="sr-only">파이어(은퇴) 계산기</h1>
 
   <!-- v44-51: 포트폴리오 칩 [내 계좌 ▾] + [직접 입력] -->
-  <div class="rlp-topbar" id="rlpTopbar">
+  <!-- v44-91: 상단 압축 — [내 계좌 ▾][직접 입력] + 첫 플랜/내 플랜을 한 줄로 (총 2줄: 이 줄 + 적용 조건) -->
+  <div class="rlp-topbar v91-top" id="rlpTopbar">
     <button type="button" class="rlp-chip" id="rlpPfChip" aria-haspopup="listbox" aria-expanded="false" aria-controls="rlpPfMenu"><span id="rlpPfName">내 계좌</span><span class="rlp-caret" aria-hidden="true">▾</span></button>
     <button type="button" class="rlp-btn ghost" id="rlpDirectBtn">직접 입력</button>
+      <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
+        <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite" hidden>
+          <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
+          <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
+        </span>
+        <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
+        <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
+      </section>
+    
+      <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
+      <div class="scn-demo-bar" id="scnDemoBar" hidden>
+        <div class="scn-demo-top">
+          <span class="scn-demo-msg" id="scnDemoMsg">지금은 예시로 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
+          <button type="button" class="link-btn" id="scnDemoClearBtn">예시 끝내기</button>
+        </div>
+        <p class="scn-demo-cond" id="scnDemoCond"><b>예시 조건</b><span id="scnDemoCondText"></span></p>
+        <button type="button" class="scn-demo-edit" id="scnDemoEditBtn">이 조건으로 수정 →</button>
+      </div>
+      <!-- v44-91: 플랜이 저장되면 상단 한 줄 칩(내 플랜 ▾) → 누르면 플랜 선택·수정·삭제 드롭다운 -->
+      <details class="scn-plans-fold" id="scnPlansFold" hidden>
+        <summary class="scn-plans-sum"><span class="spf-t"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
+        <div class="scn-plans-body">
+            <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
+              <div class="scn-row">
+                <span class="scn-title"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 시나리오 <small id="scnCount">0</small></span>
+                <span class="scn-acts">
+                  <button type="button" class="scn-mini edit" id="scnEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>수정</button>
+                  <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
+                </span>
+              </div>
+              <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
+            </div>
+        </div>
+      </details>
   </div>
   <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
   <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
-
-  <!-- v44: 저장한 플랜 0개 — 한 줄 슬림 바(자동 연동 배지 + [+ 첫 플랜 만들기] + [예시]) -->
-  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite" hidden>
-      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
-    </span>
-    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
-    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
-  </section>
-
-  <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
-  <div class="scn-demo-bar" id="scnDemoBar" hidden>
-    <div class="scn-demo-top">
-      <span class="scn-demo-msg" id="scnDemoMsg">지금은 예시로 체험 중이에요 · 다른 탭에 가거나 새로고침하면 자동으로 사라져요</span>
-      <button type="button" class="link-btn" id="scnDemoClearBtn">예시 끝내기</button>
-    </div>
-    <p class="scn-demo-cond" id="scnDemoCond"><b>예시 조건</b><span id="scnDemoCondText"></span></p>
-    <button type="button" class="scn-demo-edit" id="scnDemoEditBtn">이 조건으로 수정 →</button>
-  </div>
-
-  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
-  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
-    <div class="scn-row">
-      <span class="scn-title"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 시나리오 <small id="scnCount">0</small></span>
-      <span class="scn-acts">
-        <button type="button" class="scn-mini edit" id="scnEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>수정</button>
-        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
-      </span>
-    </div>
-    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
-  </div>
 
   <!-- v44-76: 적용 조건 — 도미노식 테두리 0 · 회색 1줄 + 수정 › -->
   <div class="scn-cond-bar" id="scnCondBar" aria-label="적용 조건 요약">
@@ -1019,10 +1057,10 @@
 
   <!-- v44-59: 결과 — 히어로 + 슬림 D-데이 + 2탭(그래프 | 은퇴 분석) -->
   <section class="card f59-result" id="resultCard" aria-label="은퇴 가능 시점과 필요 자산">
-    <div class="hero-main" id="fireHero">
-      <div class="hero-top">
-        <div class="hero-label" id="heroLabel"><span id="heroLabelText">은퇴 가능 시점</span><button type="button" class="f59-info sm" data-info="fireInfoHero" aria-label="은퇴 가능 시점 계산식 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></div>
-        <span class="type-pill" id="resultPill">연 기대수익률 6.0%</span>
+    <div class="hero-main v91-hero" id="fireHero">
+      <div class="hero-top v91-hero-top">
+        <div class="hero-label" id="heroLabel"><span class="sr-only" id="heroLabelText">은퇴 가능 시점</span><button type="button" class="f59-info sm" data-info="fireInfoHero" aria-label="은퇴 가능 시점 계산식 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></div>
+        <span class="type-pill" id="resultPill" hidden></span>
       </div>
       <div class="hero-timing" id="retireTiming">—</div>
       <div class="hero-timing-sub" id="retireTimingSub" hidden></div>
@@ -1035,7 +1073,7 @@
     </div>
 
     <!-- v44-58 → v44-59: 슬림 D-데이 카드 (월 +10/+30만 원 비교는 은퇴 분석 탭으로 이동) -->
-    <div class="dday-card" id="ddayCard" aria-label="파이어 D-데이 카드">
+    <div class="dday-card v91-dday" id="ddayCard" aria-label="파이어 D-데이 카드">
       <div class="dd-top">
         <span class="dd-kicker"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/><path d="M12 18.2a2.2 2.2 0 0 0 2.2-2.2c0-1.1-.7-1.9-1.3-2.7-.3-.4-.6-.9-.9-1.5-.3.6-.6 1.1-.9 1.5-.6.8-1.3 1.6-1.3 2.7a2.2 2.2 0 0 0 2.2 2.2z"/></svg>파이어 D-데이 <button type="button" class="f59-info sm" data-info="fireInfoDday" aria-label="D-데이 계산 기준 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></span>
         <span class="dd-when" id="ddayWhen">—</span>
@@ -1067,7 +1105,7 @@
     <div class="f59-panel" id="panelGraph" role="tabpanel" aria-labelledby="tabGraph">
       <div class="f59-subcard">
         <div class="f59-subhead">
-          <h3>자산 추이 <span class="tsub" id="chartBadge">기본 6%</span></h3>
+          <h3>자산 추이</h3>
           <button type="button" class="f59-info" data-info="fireInfoChart" aria-label="자산 추이 가정 안내"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button>
         </div>
         <div class="seg f59-scnseg" id="fireScnSeg" role="group" aria-label="시나리오 선택">
@@ -3210,7 +3248,7 @@
     // ---- 차트 ----
     var scnActiveRate = null;
     for (var sr0 = 0; sr0 < SCENARIO_RATES.length; sr0++) if (Math.abs(Number(st.retPct) - SCENARIO_RATES[sr0]) < 0.05) scnActiveRate = SCENARIO_RATES[sr0];
-    chartBadge.textContent = scnActiveRate !== null ? ((scnActiveRate === 4 ? "보수 " : (scnActiveRate === 8 ? "낙관 " : "기본 ")) + scnActiveRate + "%") : ("내 수익률 " + fmtPct(st.retPct, 1));
+    if (chartBadge) chartBadge.textContent = scnActiveRate !== null ? ((scnActiveRate === 4 ? "보수 " : (scnActiveRate === 8 ? "낙관 " : "기본 ")) + scnActiveRate + "%") : ("내 수익률 " + fmtPct(st.retPct, 1));
     if (fireScnSeg) markActive(fireScnSeg.querySelectorAll("button"), function (b) { return Math.abs(Number(b.getAttribute("data-rate")) - Number(st.retPct)) < 0.05; });
     /* v44-59: 기대수익률 < 배당률이면 소진 경고 1줄 — 자산 추이 ⓘ 시트 안 노란 박스 (아니면 숨김) */
     if (chartRateWarnEl) {
@@ -3785,6 +3823,9 @@
     var n = scnStore.items.length;
     var bar = $("scnBar"), empty = $("scnEmptyCard"), demoBar = $("scnDemoBar");
     if (bar) bar.hidden = n === 0;
+    /* v44-91: 내 플랜은 상단 한 줄 칩(details) 안으로 — 접힘 요약에 지금 플랜 이름 */
+    var fold = $("scnPlansFold"); if (fold) fold.hidden = n === 0;
+    var pHint = $("scnPlansHint"); if (pHint) { var pAct = scnActive(); pHint.textContent = demoPreview ? "예시 체험 중" : (pAct ? pAct.name : ""); }
     if (empty) empty.hidden = !(n === 0 && !demoPreview);
     if (demoBar) demoBar.hidden = !demoPreview;
     /* v44-77: 상단 [직접 입력]은 플랜 0개일 때도 항상 표시 — goal·allocate 와 3형제 상단 통일 */
