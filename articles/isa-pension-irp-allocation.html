@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("rl_theme_v1");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}window.rlIsDark=function(){var t=d.getAttribute("data-theme");return t==="dark"||(t!=="light"&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));};window.rlThemeListen=function(fn){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);}catch(e){}window.addEventListener("rl-theme-change",fn);};})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J96D86H5EG');
+</script>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#123C2D" />
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=44-39" />
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=44-39" />
+<meta name="description" content="중개형 ISA(연 2,000만·총 1억·3년 의무·비과세 200만/400만·초과 9.9% 분리과세)와 연금저축·IRP(세액공제 600만·900만, 16.5%/13.2%, 위험자산 70% 한도)의 비교와 배당 ETF 배치 순서·예시를 정리했습니다." />
+<meta name="keywords" content="중개형 ISA, 연금저축 IRP, ISA 비과세 200만원, ISA 9.9% 분리과세, 연금저축 세액공제 600만원, IRP 900만원, 16.5% 13.2%, 배당 ETF 계좌 배치, 절세계좌 순서" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/articles/isa-pension-irp-allocation.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략과 한도 비교 (2027)" />
+<meta property="og:description" content="중개형 ISA(연 2,000만·총 1억·3년 의무·비과세 200만/400만·초과 9.9% 분리과세)와 연금저축·IRP(세액공제 600만·900만, 16.5%/13.2%, 위험자산 70% 한도)의 비교와 배당 ETF 배치 순서·예시를 정리했습니다." />
+<meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/articles/isa-pension-irp-allocation.html" />
+<meta property="og:site_name" content="배당연구소" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="배당연구소 — 배당·세금·건보료 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략과 한도 비교 (2027)" />
+<meta name="twitter:description" content="중개형 ISA(연 2,000만·총 1억·3년 의무·비과세 200만/400만·초과 9.9% 분리과세)와 연금저축·IRP(세액공제 600만·900만, 16.5%/13.2%, 위험자산 70% 한도)의 비교와 배당 ETF 배치 순서·예시를 정리했습니다." />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
+<title>중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략과 한도 비교 (2027) | 배당연구소</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5; --card: #FFFFFF; --ink: #121916; --muted: #5C6963;
+    --line: #ECEEF1; --accent: #123C2D; --accent-soft: #E7F2EC; --accent-ink: #123C2D; --accent-hover: #123C2D; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #F5F6F8;
+    --good: #43714f; --good-soft: #E6F3EC; --warn: #9c5a0c; --warn-soft: #fef3c7; --bad: #b83c32; --bad-soft: #fdecec; --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    line-height: 1.75; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+  a { color: var(--accent-ink); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .brand i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .tbnav { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .tbnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .tbnav a.on { color: var(--accent-ink); }
+  .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 4px 0 10px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb .sep { color: #B9C2BD; }
+  .head { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); }
+  .badge.alt { background: var(--gold-soft); color: var(--gold-ink); }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.34; word-break: keep-all; }
+  .sub { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .meta .dot { color: #B9C2BD; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0 0 14px; }
+  .toc-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+  .toc { margin: 0; padding: 0; list-style: none; counter-reset: toc; font-size: 14px; }
+  .toc li { margin: 0; border-top: 1px solid var(--divider); }
+  .toc li:first-child { border-top: 0; }
+  .toc a { display: flex; align-items: baseline; gap: 8px; min-height: 40px; padding: 8px 2px; color: var(--ink); text-decoration: none; font-weight: 500; line-height: 1.45; word-break: keep-all; }
+  .toc a .n { flex: 0 0 auto; color: var(--accent-ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .article p { margin: 0 0 12px; font-size: 15px; line-height: 1.82; word-break: keep-all; }
+  .article h2 { display: flex; align-items: baseline; gap: 8px; margin: 30px 0 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; scroll-margin-top: 12px; }
+  .article h2 .n { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 700; transform: translateY(-1px); }
+  .article h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; word-break: keep-all; }
+  .article ul, .article ol { margin: 0 0 12px; padding-left: 20px; font-size: 15px; line-height: 1.78; }
+  .article li { margin: 0 0 6px; word-break: keep-all; }
+  .article li > ul { margin: 4px 0 2px; }
+  .article strong { font-weight: 700; }
+  .article code { font-size: 0.9em; padding: 1px 5px; border-radius: 6px; background: var(--soft); }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 10px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  thead th { background: var(--soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--divider); text-align: left; vertical-align: top; line-height: 1.5; word-break: keep-all; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td:first-child, th:first-child { white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td:nth-child(2) { min-width: 64px; }
+  .tbl-wrap.wide table { min-width: 660px; }
+  .tbl-wrap.wide td:nth-child(2) { min-width: 130px; }
+  th.r, td.r { text-align: right; }
+  .tbl-cap { margin: -4px 0 14px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .callout { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; line-height: 1.7; color: var(--ink); word-break: keep-all; }
+  .callout strong { color: var(--accent-ink); }
+  .callout.gold { background: var(--gold-soft); }
+  .note { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .faq { margin: 4px 0 0; }
+  .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 0 0 8px; overflow: hidden; }
+  .faq summary { display: flex; align-items: flex-start; gap: 8px; min-height: 48px; padding: 12px 14px; font-size: 14.5px; font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; word-break: keep-all; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::marker { content: ""; }
+  .faq summary .q { flex: 0 0 auto; color: var(--accent-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .faq details[open] summary { border-bottom: 1px solid var(--divider); }
+  .faq .a { padding: 12px 14px 14px; font-size: 14px; line-height: 1.78; word-break: keep-all; }
+  .faq .a p { font-size: 14px; margin: 0 0 8px; }
+  .faq .a p:last-child { margin-bottom: 0; }
+  .cta-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin: 14px 0 8px; padding: 0 14px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; }
+  .cta-btn.ghost { background: var(--card); color: var(--accent-ink); border: 1px solid var(--line); font-weight: 600; }
+  .cta-btn:active { transform: scale(0.99); }
+  .sources { margin-top: 22px; }
+  .sources h3 { margin: 0 0 8px; font-size: 14px; }
+  .sources ul { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .sources li { margin-bottom: 4px; word-break: keep-all; }
+  .disclaimer { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .related { margin-top: 26px; }
+  .related-title { margin: 0 0 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .rel-list { display: grid; gap: 8px; }
+  .rel-item { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+  .rel-item b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.42; word-break: keep-all; }
+  .rel-item span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .rel-item .k { display: inline-block; margin-right: 6px; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); }
+  footer.site-footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent-ink); text-decoration: none; }
+  .footer-note { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  /* 허브(목차) 전용 */
+  .cat-title { display: flex; align-items: center; gap: 8px; margin: 24px 0 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .cat-title .tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; }
+  .art-list { display: grid; gap: 8px; }
+  .art-item { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; }
+  .art-item .no { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; margin-right: 6px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .art-item b { display: inline; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; word-break: keep-all; }
+  .art-item span.d { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .art-item span.t { display: block; margin-top: 6px; font-size: 12px; color: var(--accent-ink); font-weight: 600; }
+  @media (min-width: 560px) { .rel-list { grid-template-columns: 1fr 1fr; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략과 한도 비교 (2027)",
+   "description": "중개형 ISA(연 2,000만·총 1억·3년 의무·비과세 200만/400만·초과 9.9% 분리과세)와 연금저축·IRP(세액공제 600만·900만, 16.5%/13.2%, 위험자산 70% 한도)의 비교와 배당 ETF 배치 순서·예시를 정리했습니다.",
+   "inLanguage": "ko-KR",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "articleSection": "절세계좌",
+   "author": {
+    "@type": "Organization",
+    "name": "배당연구소",
+    "url": "https://ronyanglab.com/dividend-tax-calc/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "배당연구소",
+    "url": "https://ronyanglab.com/dividend-tax-calc/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ronyanglab.com/dividend-tax-calc/icons/icon-512.png"
+    }
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ronyanglab.com/dividend-tax-calc/articles/isa-pension-irp-allocation.html"
+   },
+   "url": "https://ronyanglab.com/dividend-tax-calc/articles/isa-pension-irp-allocation.html",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "배당연구소",
+    "url": "https://ronyanglab.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://ronyanglab.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "세금 계산기",
+     "item": "https://ronyanglab.com/dividend-tax-calc/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "심층 가이드",
+     "item": "https://ronyanglab.com/dividend-tax-calc/articles/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략 (세금 이연·비과세 한도 비교)",
+     "item": "https://ronyanglab.com/dividend-tax-calc/articles/isa-pension-irp-allocation.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ISA에서 받은 배당은 금융소득 2,000만 원에 합산되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "합산되지 않아요. ISA에서 발생한 이익은 비과세 한도까지 비과세, 초과분은 9.9% 분리과세로 과세가 종결돼 금융소득 2,000만 원과 건강보험료 합산에서 빠져요. 다만 3년 의무가입 등 요건을 지켜야 해요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "연금저축·IRP는 얼마까지 세액공제 받나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "연금저축은 연 600만 원까지(단독), IRP는 연금저축과 합산해 연 900만 원까지 세액공제돼요. 공제율은 총급여 5,500만 원 이하 16.5%, 초과 13.2%(지방세 포함)이고, 5,000만 원이면 900만 원 납입 시 1,485,000원을 돌려받아요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "미국 배당 ETF(SCHD·JEPQ)를 ISA에 담을 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아니요. 중개형 ISA는 해외 상장 ETF를 직접 담을 수 없어요. ISA에는 국내 상장 ETF를, 미국 상장 ETF는 연금저축·IRP나 일반계좌에 담아요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "계좌 배분 순서는 어떻게 되나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "배당수익률(세금 부담)이 높은 자산부터 연금저축 → IRP → ISA → 일반계좌 순으로 담는 것이 기본이에요. 연금저축은 세액공제 한도(600만 원)까지, IRP는 합산 900만 원까지, ISA는 연 2,000만 원·총 1억 원까지 채울 수 있어요."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../rl-dark.css?v=44-85" />
+<script src="../rl-icons.js?v=44-85"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/"><i aria-hidden="true"></i>배당연구소</a>
+    <nav class="tbnav" aria-label="배당연구소 안내">
+      <a href="../">세금 계산기</a>
+      <a href="../guide.html">계산 원리</a>
+      <a href="../cases.html">사례집</a>
+    </nav>
+  </header>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span class="sep">›</span><a href="../">세금 계산기</a><span class="sep">›</span><a href="./index.html">심층 가이드</a><span class="sep">›</span><span aria-current="page">중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략 (세금 이연·비과세 한도 비교)</span></nav>
+  <header class="head">
+    <div class="badge-row">
+      <span class="badge">절세계좌</span>
+      <span class="badge alt">2027년 공식 요율 기준</span>
+    </div>
+    <h1>중개형 ISA·연금저축·IRP 계좌별 배당 ETF 배치 전략</h1>
+    <p class="sub">같은 배당이라도 어느 계좌에 담느냐에 따라 2,000만 원 합산과 건보료, 세금이 달라져요. 세 계좌의 한도와 과세를 비교하고 배치 순서를 정리해요.</p>
+    <div class="meta"><span>배당연구소 편집</span><span class="dot">·</span><span>2027년 1월 1일</span><span class="dot">·</span><span>읽는 데 약 8분</span></div>
+  </header>
+  <main>
+  <article class="article">
+<p>배당 ETF를 어느 계좌에 담느냐에 따라 세금이 크게 달라져요. 일반계좌에서는 15.4% 원천징수에 2,000만 원 초과 시 종합과세, 직장인은 건강보험료까지 붙지만, <strong>중개형 ISA·연금저축·IRP</strong>는 과세 방식이 다르거나 아예 금융소득 합산에서 빠져요.</p>
+<p>이 글에서는 세 계좌의 한도와 과세를 나란히 비교하고, 어떤 ETF를 어느 계좌에 어떤 순서로 담으면 유리한지 정리해요.</p><nav class="card" aria-label="목차"><p class="toc-title">목차</p><ol class="toc"><li><a href="#why"><span class="n">01</span><span>왜 계좌를 나눠 담나 — 일반계좌와 무엇이 다른가</span></a></li><li><a href="#compare"><span class="n">02</span><span>계좌별 한도·세제 비교</span></a></li><li><a href="#order"><span class="n">03</span><span>배치 순서 — 연금저축 → IRP → ISA → 일반계좌</span></a></li><li><a href="#credit"><span class="n">04</span><span>예시 ① 세액공제 — 납입만 해도 돌려받는 금액</span></a></li><li><a href="#isa"><span class="n">05</span><span>예시 ② ISA vs 일반계좌 — 같은 3,000만 원 수익이면</span></a></li><li><a href="#place"><span class="n">06</span><span>어떤 ETF를 어디에 담나</span></a></li><li><a href="#cautions"><span class="n">07</span><span>주의할 점</span></a></li></ol></nav><h2 id="why"><span class="n">01</span><span>왜 계좌를 나눠 담나 — 일반계좌와 무엇이 다른가</span></h2>
+
+<p>일반계좌에서 받는 배당은 원칙적으로 15.4% 원천징수 대상이고, 금융소득이 연 2,000만 원을 넘으면 종합과세, 지역가입자는 1,000만 원 문턱(03편), 직장가입자는 보수 외 소득 2,000만 원 초과분 8.1894%(04편)가 따라와요.</p>
+<p>절세계좌는 이 구조에서 빠지거나 세율이 낮아요.</p>
+<ul>
+<li><strong>중개형 ISA</strong>: 운용수익 중 비과세 한도를 넘는 부분은 9.9% 분리과세로 과세가 끝나고, <strong>금융소득 2,000만 원·건보료 합산에서 제외</strong>돼요.</li>
+<li><strong>연금저축·IRP</strong>: 납입 시 세액공제를 받고, 운용수익은 <strong>과세이연</strong>(과세 미루기)되다가 55세 이후 연금으로 받을 때 연금소득세로 과세돼요. 금융소득 합산에서 빠져요.</li>
+</ul>
+<h2 id="compare"><span class="n">02</span><span>계좌별 한도·세제 비교</span></h2>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>항목</th><th>중개형 ISA</th><th>연금저축</th><th>IRP</th></tr></thead>
+<tbody>
+<tr><td>납입 한도</td><td>연 2,000만 원 · 총 1억 원</td><td>연 1,800만 원</td><td>연 900만 원</td></tr>
+<tr><td>세액공제</td><td>없음(비과세·분리과세)</td><td>연 600만 원까지(단독)<br>IRP와 합산 900만 원</td><td>연금저축과 합산 900만 원까지</td></tr>
+<tr><td>공제율</td><td>—</td><td colspan="2">총급여 5,500만 원 이하 16.5% · 초과 13.2% (지방세 포함)</td></tr>
+<tr><td>과세</td><td>비과세 200만 원(일반형)·400만 원(서민형·농어민형), 초과분 9.9% 분리과세</td><td colspan="2">과세이연 후 55세 이후 연금소득세로 과세</td></tr>
+<tr><td>금융소득 2,000만 원·건보</td><td colspan="3">합산 제외</td></tr>
+<tr><td>투자 제약</td><td>해외 직투 불가(국내 상장 ETF만)</td><td>—</td><td>위험자산 70% 한도 → 안전자산 30% 이상 필수</td></tr>
+<tr><td>의무</td><td>3년 의무가입</td><td colspan="2">55세 이후 연금 수령 조건</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">2027년 1월 기준 제도 · 배당연구소 계좌 배분 계산기(allocate.html) 안내 기준.</p>
+<p>배당연구소 계좌 배분 계산기가 '절세계좌 사용 가능 한도'로 잡는 금액은 ISA 2,000만 원 + 연금저축 600만 원 + IRP 300만 원 = <strong>2,900만 원</strong>이에요(올해 세액공제 한도 기준). 연금저축·IRP는 세액공제 한도(합산 900만 원)를 넘겨 넣으면 초과분은 세액공제 없이 과세이연만 돼요.</p>
+<h2 id="order"><span class="n">03</span><span>배치 순서 — 연금저축 → IRP → ISA → 일반계좌</span></h2>
+
+<p>계좌 배분 계산기는 <strong>연금저축 → IRP → ISA → 일반계좌</strong> 순으로, <strong>배당수익률(세금 부담)이 높은 자산부터</strong> 담는 것을 권해요. 세금 부담이 큰 고배당 자산을 비과세·과세이연 계좌에 넣어 절세 효과를 극대화하는 원리예요.</p>
+<ol>
+<li><strong>연금저축</strong>: 세액공제 한도(연 600만 원)까지 가장 먼저 채워요. 납입만으로 세액공제를 받고 수익은 과세이연돼요.</li>
+<li><strong>IRP</strong>: 연금저축과 합산 900만 원까지 세액공제. 다만 위험자산 70% 한도(안전자산 30% 이상 필수)가 있어요.</li>
+<li><strong>ISA</strong>: 연 2,000만 원·총 1억 원까지. 비과세 한도(일반형 200만 원)를 넘는 수익은 9.9% 분리과세로 종결되고 2,000만 원·건보 합산에서 빠져요.</li>
+<li><strong>일반계좌</strong>: 나머지. 절세계좌 한도를 넘는 금액은 일반계좌로 가요.</li>
+</ol>
+<h2 id="credit"><span class="n">04</span><span>예시 ① 세액공제 — 납입만 해도 돌려받는 금액</span></h2>
+
+<p>세액공제율은 총급여 5,500만 원 이하면 <strong>16.5%</strong>(지방세 포함), 5,500만 원을 넘으면 <strong>13.2%</strong>예요. 무소득·은퇴자는 세액공제 없이 과세이연만 적용돼요.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>총급여</th><th>납입</th><th class="num">세액공제</th></tr></thead>
+<tbody>
+<tr><td>5,000만 원(16.5%)</td><td>연금저축 600만 원</td><td class="num">990,000원</td></tr>
+<tr><td>5,000만 원(16.5%)</td><td>연금저축 600만 + IRP 300만 = 900만 원</td><td class="num">1,485,000원</td></tr>
+<tr><td>6,000만 원(13.2%)</td><td>연금저축 600만 + IRP 300만 = 900만 원</td><td class="num">1,188,000원</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">세액공제 한도는 연금저축 단독 600만 원, 연금저축·IRP 합산 900만 원(2027년 1월 기준).</p>
+<p>총급여 5,000만 원이면 연금저축 600만 원 납입으로 990,000원, IRP 300만 원을 더 채우면 900만 원 × 16.5% = <strong>1,485,000원</strong>을 세액공제 받아요. 같은 돈을 일반계좌에 넣으면 받을 수 없는 혜택이에요.</p>
+<h2 id="isa"><span class="n">05</span><span>예시 ② ISA vs 일반계좌 — 같은 3,000만 원 수익이면</span></h2>
+
+<p>ISA에서 연 3,000만 원의 수익(분배금+매매차익)이 났다고 가정해요. 일반형 ISA(비과세 200만 원) 기준으로 비과세 200만 원을 빼고, 초과분 2,800만 원 × 9.9% = <strong>2,772,000원</strong>만 분리과세돼요. 세후 27,228,000원이고, 금융소득 2,000만 원 합산과 건강보험료에서 빠져요.</p>
+<p>같은 3,000만 원을 일반계좌에서 배당(이자·국내ETF 등)으로 받으면 어떨까요? 연봉 5,000만 원 직장인 기준 원천징수 4,620,000원, 추가 종합소득세 110,000원, 추가 건강보험료 818,940원으로 총 부담 <strong>5,548,940원</strong>, 세후 24,451,060원이에요.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>구분</th><th class="num">일반계좌 배당 3,000만 원</th><th class="num">ISA 수익 3,000만 원(일반형)</th></tr></thead>
+<tbody>
+<tr><td>과세 방식</td><td>15.4% 원천징수 + 종합과세 + 건보</td><td>비과세 200만 + 초과분 9.9% 분리과세</td></tr>
+<tr><td>세금·건보 부담</td><td class="num">5,548,940원</td><td class="num">2,772,000원</td></tr>
+<tr><td>세후</td><td class="num">24,451,060원</td><td class="num">27,228,000원</td></tr>
+<tr><td>차이</td><td class="num">—</td><td class="num">+2,776,940원</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">연봉 5,000만 원·기본공제 150만 원·직장가입자 · 2027년 요율 · 계산기 동일 로직(일반계좌). ISA는 일반형 비과세 200만 원·분리과세 9.9% 기준.</p>
+<p>ISA는 3년 의무가입 기간 안에 손실이 나면 수익과 통산되는 구조 등 추가 혜택이 있을 수 있어요. 자세한 내용은 가입 금융사 안내를 확인하세요.</p>
+<h2 id="place"><span class="n">06</span><span>어떤 ETF를 어디에 담나</span></h2>
+
+<ul>
+<li><strong>미국 상장 배당 ETF(SCHD·JEPI·JEPQ)</strong>: 중개형 ISA에는 직접 담을 수 없어요(해외 직투 불가). 일반계좌에 담으면 매매차익은 양도소득세 22% 분리과세(연 250만 원 공제), 분배금은 15% 미국 원천징수 후 금융소득 합산 대상이에요(05편). 연금계좌에 담으면 과세이연 효과를 볼 수 있어요.</li>
+<li><strong>국내 상장 해외 ETF</strong>: ISA·연금계좌에 담을 수 있어요. 다만 일반계좌에서는 매매차익까지 배당소득세(15.4%)로 과세되고 2,000만 원·건보료에 합산돼요. 절세계좌 한도 안에 이 ETF를 담고, 한도를 넘는 금액은 미국 직투 ETF로 나누는 배분이 실전에서 유리한 경우가 많아요.</li>
+<li><strong>IRP</strong>: 위험자산 70% 한도가 있어 배당 ETF(위험자산)만으로 채울 수 없어요. 안전자산(채권·CD금리 등) 30% 이상을 함께 담아야 해요.</li>
+<li><strong>연금저축</strong>: 세액공제 한도(600만 원)까지 채우고, 추가로 넣는 금액은 세액공제 없이 과세이연만 돼요.</li>
+</ul>
+<p>내 조건에 맞는 배분 비율과 절세액은 <a href="../allocate.html">계좌 배분 계산기</a>에서 연봉·투자 자산·납입 한도를 넣어 비교해 볼 수 있어요.</p>
+<h2 id="cautions"><span class="n">07</span><span>주의할 점</span></h2>
+
+<ul>
+<li><strong>ISA 의무기간</strong>: 3년 의무가입 기간을 채우지 않고 해지하면 받았던 세제 혜택이 회수될 수 있어요.</li>
+<li><strong>연금계좌 중도인출</strong>: 55세 이전에 중도인출하면 세액공제 받은 금액에 대한 기타소득세 등 불이익이 있을 수 있어요.</li>
+<li><strong>연금 수령 과세</strong>: 연금계좌 수익은 55세 이후 연금으로 받을 때 연금소득세로 과세돼요. 연 수령액이 커지면(현행 1,500만 원 초과 등) 종합과세 등 다른 과세 규칙이 적용될 수 있어 제도 변경 여부를 금융사·국세청 안내로 확인하세요.</li>
+<li><strong>한도 초과 납입</strong>: 연금저축·IRP 세액공제 한도(합산 900만 원)를 넘는 납입은 세액공제가 없어요. 연금저축 납입 한도는 연 1,800만 원이에요.</li>
+<li><strong>세액공제율</strong>: 총급여 5,500만 원 이하 16.5%, 초과 13.2%(지방세 포함). 무소득·은퇴자는 세액공제가 없어요.</li>
+</ul>
+<h2 id="faq"><span class="n">FAQ</span><span>자주 묻는 질문</span></h2>
+<div class="faq"><details><summary><span class="q">Q1</span><span>ISA에서 받은 배당은 금융소득 2,000만 원에 합산되나요?</span></summary><div class="a"><p>합산되지 않아요. ISA에서 발생한 이익은 비과세 한도까지 비과세, 초과분은 9.9% 분리과세로 과세가 종결돼 금융소득 2,000만 원과 건강보험료 합산에서 빠져요. 다만 3년 의무가입 등 요건을 지켜야 해요.</p></div></details><details><summary><span class="q">Q2</span><span>연금저축·IRP는 얼마까지 세액공제 받나요?</span></summary><div class="a"><p>연금저축은 연 600만 원까지(단독), IRP는 연금저축과 합산해 연 900만 원까지 세액공제돼요. 공제율은 총급여 5,500만 원 이하 16.5%, 초과 13.2%(지방세 포함)이고, 5,000만 원이면 900만 원 납입 시 1,485,000원을 돌려받아요.</p></div></details><details><summary><span class="q">Q3</span><span>미국 배당 ETF(SCHD·JEPQ)를 ISA에 담을 수 있나요?</span></summary><div class="a"><p>아니요. 중개형 ISA는 해외 상장 ETF를 직접 담을 수 없어요. ISA에는 국내 상장 ETF를, 미국 상장 ETF는 연금저축·IRP나 일반계좌에 담아요.</p></div></details><details><summary><span class="q">Q4</span><span>계좌 배분 순서는 어떻게 되나요?</span></summary><div class="a"><p>배당수익률(세금 부담)이 높은 자산부터 연금저축 → IRP → ISA → 일반계좌 순으로 담는 것이 기본이에요. 연금저축은 세액공제 한도(600만 원)까지, IRP는 합산 900만 원까지, ISA는 연 2,000만 원·총 1억 원까지 채울 수 있어요.</p></div></details></div><section class="card sources" aria-label="공식 출처와 주의사항"><h3>공식 출처 · 계산 기준</h3><ul><li>조세특례제한법 — 개인종합자산관리계좌(ISA) 및 연금계좌 세제 (비과세·분리과세·세액공제) — 국가법령정보센터 law.go.kr</li><li>소득세법 제20조의3(연금소득), 제59조의3(연금계좌세액공제) — 국가법령정보센터 law.go.kr</li><li>배당연구소 계좌 배분 계산기(allocate.html) 안내 — ISA 연 2,000만·총 1억·3년 의무·일반형 비과세 200만(서민형·농어민형 400만)·초과분 9.9% 분리과세 · 연금저축 1,800만·세액공제 600만 · IRP 900만·합산 900만 세액공제 · 공제율 16.5%(총급여 5,500만 이하)/13.2% · IRP 위험자산 70% 한도</li><li>소득세법 제14조 제3항 제6호(금융소득 2,000만 원 분리과세)</li><li>국민건강보험공단 「2027년도 보험료율 안내」 — 건강보험료 7.19% + 장기요양 0.9994% = 8.1894%</li></ul><p class="disclaimer">이 글은 세금·건강보험 제도를 이해하기 위한 <strong>참고용 설명이며 세무·법률 자문이 아닙니다.</strong> 세법 요율 기준은 2027년 공식 요율(2027년 지급분 · 2026년 귀속은 가산 10% · 장기요양 0.9448% · 합계 8.1348%)이고, 모든 계산 예시는 배당연구소 계산기와 같은 로직으로 계산했습니다. 최종 신고·납부 전에는 국세청 홈택스·국민건강보험공단·금융사·세무 전문가 기준으로 확인해 주세요.</p></section>
+  </article>
+  <section class="related" aria-label="함께 읽으면 좋은 글"><p class="related-title">함께 읽으면 좋은 글</p><div class="rel-list"><a class="rel-item" href="./us-dividend-etf-withholding.html"><b><span class="k">05</span>미국 배당 ETF(SCHD·JEPI·JEPQ) 15% 원천징수와 한국 종합과세 이중과세 방지</b><span>미국 15% 원천징수, 국내 증권사 vs 해외 직거래 신고 차이, 외국납부세액공제 한도·10년 이월, 연봉 5,000만 원 기준 1,800만→6,000만 원 계산표.</span></a><a class="rel-item" href="./covered-call-etf-tax-guide.html"><b><span class="k">07</span>커버드콜 ETF(JEPQ·SPYI·QQQI) 분배금 구조와 과세·원금 관리 체크포인트</b><span>JEPQ·JEPI·SPYI·QQQI·GPIQ 스냅샷(배당수익률·TTM 분배금·1억 원 투자 시 월 세후), 2,000만 원 도달 투자금, 원금 관리 5가지 체크포인트.</span></a><a class="rel-item" href="./dividend-fire-living-cost.html"><b><span class="k">08</span>배당으로 생활비 대체하는 파이어(FIRE) 시뮬레이션: 세전 vs 세후 실수령 차이</b><span>세전 월 300만 원의 세후 실수령 2,292,318원, 세후 월 200·300·400·500만 원을 위한 세전 배당·4% 배당 시드 역산표, 4%/6%/8% 시나리오.</span></a><a class="rel-item" href="./health-insurance-skinship.html"><b><span class="k">03</span>배당·이자 소득으로 직장 피부양자 탈락하는 기준과 지역가입자 전환 주의점</b><span>피부양자 소득 요건 2,000만 원, 탈락 시 지역가입자 전환, 1,000만 원 문턱(1,001만 원→연 819,759원)과 3,600만 원까지 보험료 예시.</span></a></div></section>
+  <div style="margin-top:18px">
+    <a class="cta-btn" href="../">내 조건으로 세금·건보료 직접 계산해 보기 →</a><a class="cta-btn ghost" href="./index.html">심층 가이드 10편 목차 보기</a>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="../guide.html">계산 원리 · FAQ</a>
+      <a href="../cases.html">한도표 · 사례집</a>
+      <a href="./index.html">심층 가이드 목차</a>
+      <a href="../about.html">사이트 소개 · 면책</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../">세금 계산기</a>
+    </nav>
+    <div class="footer-note">배당연구소 (ronyanglab.com)<br><span>세법 요율 기준 2027년 공식 요율 · 2026년 귀속은 계산기에서 선택</span></div>
+  </footer>
+</div>
+</body>
+</html>

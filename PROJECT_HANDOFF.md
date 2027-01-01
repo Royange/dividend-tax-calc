@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-85** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-86** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -33,6 +33,7 @@
 | `goal.html` | 목표 월배당 설계기 |
 | `fire.html` | 파이어(은퇴) 계산기 — 필요 자산·D-데이·연 기대수익률 |
 | `guide.html`·`cases.html`·`about.html`·`privacy.html` | 계산 원리·FAQ / 사례·한도표 / 소개·**최근 업데이트 changelog** / 개인정보처리방침 (v44-60 아코디언 카드) |
+| `articles/*.html` | **심층 배당·세금 가이드 10편 + 목차 허브**(v44-86) — 순수 정적 HTML(JS 렌더링 의존 0) · 10편 각 4,600~6,600자 · 표·FAQ·JSON-LD Article/FAQPage/Breadcrumb · AdSense `ca-pub-8460879372485255` · 가이드·사례·계산기 링크. `articles/index.html` = 카테고리별 목차 허브 |
 | `more.html` | **더보기 풀 화면**(v44-60) — 하단 `더보기` 탭. 도구·안내·설정 3그룹 · 다크 모드 · 백업/복원(시트) · 문의하기 · 업데이트 내역 |
 | `404.html` | 404 페이지 (루트 미러와 같은 파일) |
 
@@ -77,6 +78,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-86** (2027-01-01) · 라이브 https://ronyanglab.com/dividend-tax-calc/articles/ (루트 미러 변경 없음 — `home.html` 불변)
+- v44-86 요약: **애드센스 '가치가 별로 없는 콘텐츠' 대응 — 심층 배당·세금 가이드 10편 + 목차 허브 신설** — `articles/index.html`(허브) + `dividend-tax-2000-threshold`(금융소득 2,000만 원) · `gross-up-dividend-credit`(배당가산 11%·배당세액공제) · `health-insurance-skinship`(피부양자·지역가입자) · `health-insurance-income-monthly`(직장인 소득월액보험료) · `us-dividend-etf-withholding`(미국 15%·외국납부세액공제) · `isa-pension-irp-allocation`(ISA·연금저축·IRP) · `covered-call-etf-tax-guide`(커버드콜) · `dividend-fire-living-cost`(배당 파이어) · `parental-leave-dividend-strategy`(육아휴직·은퇴기) · `dividend-calendar-record-guide`(배당락일·환율·실수령 기록) — 각 편 순수 정적 HTML·표 1개 이상·FAQ·JSON-LD(Article/FAQPage/Breadcrumb)·canonical·og·AdSense `ca-pub-8460879372485255`·계산기/가이드/소개/개인정보 링크 · 모든 계산 예시는 `compute()`/`computeWithSplit()` 포팅(계산기와 1원 일치, `cases.html` 16개 체크포인트 재검증) · `guide.html` 상단 `심층 배당·세금 가이드 10편` 카드 링크 섹션 · `sitemap.xml` 11 URL(lastmod 2027-01-01) · `sw.js` `ronyanglab-shell-v44-86` + `PRECACHE_URLS`에 articles 11개 추가 · 앱 메인 화면 11개 파일 무수정(홈·세금·자산·분석·발굴) · `compute()`/`assetlinks` 불변. ⚠️ 이번 배포는 `nav-drawer.js` `APP_VERSION`·`about.html` 업데이트 줄·전 HTML `?v=`는 건드리지 않음(메인 화면 불변 제약).
 - **v44-85** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-85 요약: **가산율 11%/10% 문구 동적화** — `index.html` 혼합 입력 국내 일반배당 라벨(`#mixDomTypeLabel`, 기본 HTML 텍스트 `가산 11%`)과 공유 이미지(`buildShareCanvas`) 배당 유형 문구 `국내 일반배당 (가산 " + grossUpPct() + ")`가 선택한 귀속연도(`syncYearUI()`·`applyTaxYear()`)를 따름(2027년 귀속 가산 11% · 2026년 귀속 가산 10%) · `sw.js` `ronyanglab-shell-v44-85` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변.
 - **v44-84** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/

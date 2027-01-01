@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<script>(function(){var d=document.documentElement;try{var t=localStorage.getItem("rl_theme_v1");if(t==="light"||t==="dark")d.setAttribute("data-theme",t);}catch(e){}window.rlIsDark=function(){var t=d.getAttribute("data-theme");return t==="dark"||(t!=="light"&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches));};window.rlThemeListen=function(fn){try{var mq=window.matchMedia("(prefers-color-scheme: dark)");if(mq.addEventListener)mq.addEventListener("change",fn);else if(mq.addListener)mq.addListener(fn);}catch(e){}window.addEventListener("rl-theme-change",fn);};})();</script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J96D86H5EG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-J96D86H5EG');
+</script>
+<meta charset="utf-8" />
+<meta name="color-scheme" content="light dark" />
+<meta name="supported-color-schemes" content="light dark" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="manifest" href="../manifest.webmanifest" />
+<meta name="theme-color" content="#123C2D" />
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png?v=44-39" />
+<link rel="icon" type="image/png" sizes="192x192" href="../icons/icon-192.png?v=44-39" />
+<meta name="description" content="배당락일(ex-date)·기준일(record date)·지급일(pay date)의 차이, JEPQ·JEPI·SPYI·QQQI·SCHD의 실제 배당 일정 패턴, 달러 배당의 환율 변동 영향, 배당 실수령 기록(확정 vs 예상) 관리법을 정리했습니다." />
+<meta name="keywords" content="배당락일, 배당 지급일, 배당 기준일, ex-date, record date, pay date, JEPQ 배당락일, SCHD 배당일, 배당 환율, 배당 실수령 기록, 배당 달력" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://ronyanglab.com/dividend-tax-calc/articles/dividend-calendar-record-guide.html" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="배당락일·지급일·환율 변동 이해와 연간 배당 실수령 기록 관리법 (2027)" />
+<meta property="og:description" content="배당락일(ex-date)·기준일(record date)·지급일(pay date)의 차이, JEPQ·JEPI·SPYI·QQQI·SCHD의 실제 배당 일정 패턴, 달러 배당의 환율 변동 영향, 배당 실수령 기록(확정 vs 예상) 관리법을 정리했습니다." />
+<meta property="og:url" content="https://ronyanglab.com/dividend-tax-calc/articles/dividend-calendar-record-guide.html" />
+<meta property="og:site_name" content="배당연구소" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="배당연구소 — 배당·세금·건보료 계산기" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="배당락일·지급일·환율 변동 이해와 연간 배당 실수령 기록 관리법 (2027)" />
+<meta name="twitter:description" content="배당락일(ex-date)·기준일(record date)·지급일(pay date)의 차이, JEPQ·JEPI·SPYI·QQQI·SCHD의 실제 배당 일정 패턴, 달러 배당의 환율 변동 영향, 배당 실수령 기록(확정 vs 예상) 관리법을 정리했습니다." />
+<meta name="twitter:image" content="https://ronyanglab.com/dividend-tax-calc/icons/og-image.png?v=4469" />
+<title>배당락일·지급일·환율 변동 이해와 연간 배당 실수령 기록 관리법 (2027) | 배당연구소</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #FFFFFF; --field: #F5F6F8; --hairline: #ECEEF1; --divider: #F0F2F5; --card: #FFFFFF; --ink: #121916; --muted: #5C6963;
+    --line: #ECEEF1; --accent: #123C2D; --accent-soft: #E7F2EC; --accent-ink: #123C2D; --accent-hover: #123C2D; --gold: #C9972C; --gold-ink: #8A6218; --gold-soft: #FDF5E2; --on-accent: #FFFFFF; --soft: #F5F6F8;
+    --good: #43714f; --good-soft: #E6F3EC; --warn: #9c5a0c; --warn-soft: #fef3c7; --bad: #b83c32; --bad-soft: #fdecec; --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    line-height: 1.75; -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+  a { color: var(--accent-ink); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .brand i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .tbnav { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .tbnav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 7px; font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .tbnav a.on { color: var(--accent-ink); }
+  .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 4px 0 10px; font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .crumb a { color: var(--muted); text-decoration: none; }
+  .crumb .sep { color: #B9C2BD; }
+  .head { display: flex; flex-direction: column; gap: 8px; margin: 0 0 16px; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--accent-soft); color: var(--accent-ink); }
+  .badge.alt { background: var(--gold-soft); color: var(--gold-ink); }
+  h1 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.34; word-break: keep-all; }
+  .sub { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--muted); }
+  .meta .dot { color: #B9C2BD; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0 0 14px; }
+  .toc-title { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+  .toc { margin: 0; padding: 0; list-style: none; counter-reset: toc; font-size: 14px; }
+  .toc li { margin: 0; border-top: 1px solid var(--divider); }
+  .toc li:first-child { border-top: 0; }
+  .toc a { display: flex; align-items: baseline; gap: 8px; min-height: 40px; padding: 8px 2px; color: var(--ink); text-decoration: none; font-weight: 500; line-height: 1.45; word-break: keep-all; }
+  .toc a .n { flex: 0 0 auto; color: var(--accent-ink); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .article p { margin: 0 0 12px; font-size: 15px; line-height: 1.82; word-break: keep-all; }
+  .article h2 { display: flex; align-items: baseline; gap: 8px; margin: 30px 0 10px; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.4; word-break: keep-all; scroll-margin-top: 12px; }
+  .article h2 .n { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 5px; border-radius: 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: 12px; font-weight: 700; transform: translateY(-1px); }
+  .article h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; word-break: keep-all; }
+  .article ul, .article ol { margin: 0 0 12px; padding-left: 20px; font-size: 15px; line-height: 1.78; }
+  .article li { margin: 0 0 6px; word-break: keep-all; }
+  .article li > ul { margin: 4px 0 2px; }
+  .article strong { font-weight: 700; }
+  .article code { font-size: 0.9em; padding: 1px 5px; border-radius: 6px; background: var(--soft); }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 12px 0 10px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  thead th { background: var(--soft); font-weight: 600; color: var(--ink); white-space: nowrap; }
+  th, td { padding: 8px 9px; border-bottom: 1px solid var(--divider); text-align: left; vertical-align: top; line-height: 1.5; word-break: keep-all; }
+  tbody tr:last-child td { border-bottom: 0; }
+  td:first-child, th:first-child { white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  td:nth-child(2) { min-width: 64px; }
+  .tbl-wrap.wide table { min-width: 660px; }
+  .tbl-wrap.wide td:nth-child(2) { min-width: 130px; }
+  th.r, td.r { text-align: right; }
+  .tbl-cap { margin: -4px 0 14px; font-size: 12px; color: var(--muted); line-height: 1.55; word-break: keep-all; }
+  .callout { margin: 0 0 14px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 14px; line-height: 1.7; color: var(--ink); word-break: keep-all; }
+  .callout strong { color: var(--accent-ink); }
+  .callout.gold { background: var(--gold-soft); }
+  .note { margin: 0 0 12px; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .faq { margin: 4px 0 0; }
+  .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 0 0 8px; overflow: hidden; }
+  .faq summary { display: flex; align-items: flex-start; gap: 8px; min-height: 48px; padding: 12px 14px; font-size: 14.5px; font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; word-break: keep-all; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::marker { content: ""; }
+  .faq summary .q { flex: 0 0 auto; color: var(--accent-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .faq details[open] summary { border-bottom: 1px solid var(--divider); }
+  .faq .a { padding: 12px 14px 14px; font-size: 14px; line-height: 1.78; word-break: keep-all; }
+  .faq .a p { font-size: 14px; margin: 0 0 8px; }
+  .faq .a p:last-child { margin-bottom: 0; }
+  .cta-btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; margin: 14px 0 8px; padding: 0 14px; border-radius: 14px; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700; text-decoration: none; text-align: center; }
+  .cta-btn.ghost { background: var(--card); color: var(--accent-ink); border: 1px solid var(--line); font-weight: 600; }
+  .cta-btn:active { transform: scale(0.99); }
+  .sources { margin-top: 22px; }
+  .sources h3 { margin: 0 0 8px; font-size: 14px; }
+  .sources ul { margin: 0 0 10px; padding-left: 18px; font-size: 12.5px; color: var(--muted); line-height: 1.65; }
+  .sources li { margin-bottom: 4px; word-break: keep-all; }
+  .disclaimer { margin: 0; font-size: 12.5px; line-height: 1.65; color: var(--muted); word-break: keep-all; }
+  .related { margin-top: 26px; }
+  .related-title { margin: 0 0 10px; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; }
+  .rel-list { display: grid; gap: 8px; }
+  .rel-item { display: block; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+  .rel-item b { display: block; font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.42; word-break: keep-all; }
+  .rel-item span { display: block; margin-top: 3px; font-size: 12.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+  .rel-item .k { display: inline-block; margin-right: 6px; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); }
+  footer.site-footer { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line); }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 2px 14px; font-size: 13px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 36px; color: var(--accent-ink); text-decoration: none; }
+  .footer-note { margin-top: 6px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  /* 허브(목차) 전용 */
+  .cat-title { display: flex; align-items: center; gap: 8px; margin: 24px 0 8px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+  .cat-title .tag { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; }
+  .art-list { display: grid; gap: 8px; }
+  .art-item { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; }
+  .art-item .no { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 5px; margin-right: 6px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-ink); font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .art-item b { display: inline; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.45; word-break: keep-all; }
+  .art-item span.d { display: block; margin-top: 6px; font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  .art-item span.t { display: block; margin-top: 6px; font-size: 12px; color: var(--accent-ink); font-weight: 600; }
+  @media (min-width: 560px) { .rel-list { grid-template-columns: 1fr 1fr; } }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@context": "https://schema.org",
+   "@type": "Article",
+   "headline": "배당락일·지급일·환율 변동 이해와 연간 배당 실수령 기록 관리법 (2027)",
+   "description": "배당락일(ex-date)·기준일(record date)·지급일(pay date)의 차이, JEPQ·JEPI·SPYI·QQQI·SCHD의 실제 배당 일정 패턴, 달러 배당의 환율 변동 영향, 배당 실수령 기록(확정 vs 예상) 관리법을 정리했습니다.",
+   "inLanguage": "ko-KR",
+   "datePublished": "2027-01-01",
+   "dateModified": "2027-01-01",
+   "articleSection": "기록·관리",
+   "author": {
+    "@type": "Organization",
+    "name": "배당연구소",
+    "url": "https://ronyanglab.com/dividend-tax-calc/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "배당연구소",
+    "url": "https://ronyanglab.com/dividend-tax-calc/",
+    "logo": {
+     "@type": "ImageObject",
+     "url": "https://ronyanglab.com/dividend-tax-calc/icons/icon-512.png"
+    }
+   },
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ronyanglab.com/dividend-tax-calc/articles/dividend-calendar-record-guide.html"
+   },
+   "url": "https://ronyanglab.com/dividend-tax-calc/articles/dividend-calendar-record-guide.html",
+   "isPartOf": {
+    "@type": "WebSite",
+    "name": "배당연구소",
+    "url": "https://ronyanglab.com/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "홈",
+     "item": "https://ronyanglab.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "세금 계산기",
+     "item": "https://ronyanglab.com/dividend-tax-calc/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "심층 가이드",
+     "item": "https://ronyanglab.com/dividend-tax-calc/articles/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "배당락일·지급일·환율 변동 이해하기: 연간 배당 실수령 기록 관리법",
+     "item": "https://ronyanglab.com/dividend-tax-calc/articles/dividend-calendar-record-guide.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "배당락일에 사면 그 달 배당을 못 받나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 배당락일은 그날부터 배당 받을 권리가 없는 첫 거래일이에요. 배당락일 전일까지 매수해 보유해야 이번 배당을 받아요. 월배당 ETF는 이 날짜가 매달 달라요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "JEPQ와 SPYI는 배당 지급일이 언제인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "2026년 패턴을 보면 JEPQ·JEPI는 매월 1~3일 무렵 배당락, 그로부터 2~5일 후 지급이었고, SPYI·QQQI는 매월 셋째 주 수요일 무렵 배당락·금요일 무렵 지급이었어요. SCHD는 3·6·9·12월 분기 배당이에요. 2027년 1월 일정은 확정 공시 전 추정값이에요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "환율이 바뀌면 배당 세금도 바뀌나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 미국 배당은 원화 환산 금액으로 금융소득 2,000만 원 판정과 세금을 계산해요. 환율이 오르면 같은 달러 배당이라도 원화 기준 소득이 늘어 문턱을 넘을 수 있고, 원화 수령액도 달라져요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "배당 실수령 기록은 왜 남겨야 하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "실제 받은 배당(세전·원천징수·세후·환율·계좌)을 기록해 두면 금융소득 2,000만 원 문턱을 미리 알 수 있고, 5월 종합소득세 신고와 11월 건강보험료 정산에도 대비할 수 있어요. 기록이 있는 달은 '확정'으로 고정돼 이후 포트폴리오가 바뀌어도 변하지 않아요."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../rl-dark.css?v=44-85" />
+<script src="../rl-icons.js?v=44-85"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/"><i aria-hidden="true"></i>배당연구소</a>
+    <nav class="tbnav" aria-label="배당연구소 안내">
+      <a href="../">세금 계산기</a>
+      <a href="../guide.html">계산 원리</a>
+      <a href="../cases.html">사례집</a>
+    </nav>
+  </header>
+  <nav class="crumb" aria-label="위치"><a href="/">홈</a><span class="sep">›</span><a href="../">세금 계산기</a><span class="sep">›</span><a href="./index.html">심층 가이드</a><span class="sep">›</span><span aria-current="page">배당락일·지급일·환율 변동 이해하기: 연간 배당 실수령 기록 관리법</span></nav>
+  <header class="head">
+    <div class="badge-row">
+      <span class="badge">기록·관리</span>
+      <span class="badge alt">2027년 공식 요율 기준</span>
+    </div>
+    <h1>배당락일·지급일·환율 변동 이해하기 — 연간 배당 실수령 기록 관리법</h1>
+    <p class="sub">배당락일이 지나면 그달 배당은 못 받아요. 지급일·환율·실수령 기록까지, 배당을 월급처럼 관리하는 방법을 정리했어요.</p>
+    <div class="meta"><span>배당연구소 편집</span><span class="dot">·</span><span>2027년 1월 1일</span><span class="dot">·</span><span>읽는 데 약 7분</span></div>
+  </header>
+  <main>
+  <article class="article">
+<p>배당은 받는 날만 알면 될 것 같지만, 실제로는 <strong>배당락일·기준일·지급일</strong> 세 날짜가 따로 있어요. 그리고 미국 배당은 달러로 들어오기 때문에 <strong>환율</strong>에 따라 원화 실수령액이 달라져요.</p>
+<p>이 글에서는 세 날짜의 뜻과 대표 ETF의 실제 일정 패턴, 환율이 배당에 미치는 영향, 그리고 연간 배당 실수령 기록을 어떻게 관리하면 좋은지 정리해요. 숫자는 배당연구소 월별 배당 달력(2027-01-01 스냅샷) 기준이에요.</p><nav class="card" aria-label="목차"><p class="toc-title">목차</p><ol class="toc"><li><a href="#three"><span class="n">01</span><span>배당락일·기준일·지급일 — 세 날짜의 뜻</span></a></li><li><a href="#sched"><span class="n">02</span><span>실제 일정 — JEPQ·JEPI는 매월 초, SPYI·QQQI는 셋째 주, SCHD는 분기</span></a></li><li><a href="#why"><span class="n">03</span><span>배당락일이 중요한 이유 — 그날 사면 이번 배당은 없다</span></a></li><li><a href="#fx"><span class="n">04</span><span>환율 변동 — 같은 $0.64도 원화로는 달라진다</span></a></li><li><a href="#record"><span class="n">05</span><span>연간 배당 실수령 기록 관리법 — 확정과 예상</span></a></li><li><a href="#cautions"><span class="n">06</span><span>주의사항</span></a></li></ol></nav><h2 id="three"><span class="n">01</span><span>배당락일·기준일·지급일 — 세 날짜의 뜻</span></h2>
+
+<div class="tbl-wrap"><table>
+<thead><tr><th>용어</th><th>뜻</th><th>투자자가 기억할 것</th></tr></thead>
+<tbody>
+<tr><td><strong>배당락일</strong><br>(ex-date)</td><td>그날부터 배당을 받을 권리가 없는 첫 거래일</td><td>배당락일 <em>전일까지</em> 매수해 보유해야 이번 배당을 받아요. 배당락일 당일 매수는 못 받아요.</td></tr>
+<tr><td><strong>기준일</strong><br>(record date)</td><td>회사·운용사가 배당받을 주주 명부를 확정하는 날</td><td>미국 ETF는 결제 주기(T+1) 기준으로 배당락일과 같은 날로 공시되는 경우가 많아요(아래 표).</td></tr>
+<tr><td><strong>지급일</strong><br>(pay date)</td><td>실제로 배당금이 입금되는 날</td><td>미국 ETF는 배당락일 2~5일 후가 보통이에요. 증권사 계좌에 입금되는 날짜는 환전·정산에 따라 하루 이틀 차이 날 수 있어요.</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">미국 ETF 일정은 운용사·증권사 안내에 따라 달라질 수 있어요.</p>
+<div class="callout"><strong>월배당 ETF가 헷갈리는 이유</strong> — 매달 배당락일이 오기 때문에 "이번 달 배당은 언제까지 사야 받지?"를 매달 확인해야 해요. 배당연구소 월별 배당 달력은 종목별 배당락일·지급일을 한 화면에 보여 줘요.</div>
+<h2 id="sched"><span class="n">02</span><span>실제 일정 — JEPQ·JEPI는 매월 초, SPYI·QQQI는 셋째 주, SCHD는 분기</span></h2>
+
+<p>배당연구소 월별 배당 달력에 기록된 2026년 마지막 배당 일정이에요.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>종목</th><th>배당락일</th><th>기준일</th><th>지급일</th><th class="num">주당 분배금</th><th>빈도</th></tr></thead>
+<tbody>
+<tr><td>JEPQ</td><td>2026-12-01</td><td>2026-12-01</td><td>2026-12-03</td><td class="num">$0.64041</td><td>월배당(매월 초)</td></tr>
+<tr><td>JEPI</td><td>2026-12-01</td><td>2026-12-01</td><td>2026-12-03</td><td class="num">$0.40906</td><td>월배당(매월 초)</td></tr>
+<tr><td>SPYI</td><td>2026-12-16</td><td>2026-12-16</td><td>2026-12-18</td><td class="num">$0.4866</td><td>월배당(셋째 주)</td></tr>
+<tr><td>QQQI</td><td>2026-12-16</td><td>2026-12-16</td><td>2026-12-18</td><td class="num">$0.5566</td><td>월배당(셋째 주)</td></tr>
+<tr><td>SCHD</td><td>2026-12-09</td><td>2026-12-09</td><td>2026-12-14</td><td class="num">$0.2798</td><td>분기(3·6·9·12월)</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">배당연구소 월별 배당 달력(data/dividend-calendar.json, asOf 2027-01-01) · 확정(confirmed) 일정.</p>
+<ul>
+<li><strong>JEPQ·JEPI</strong>: 2026년 2월~12월 배당락일이 매월 1~3일(첫 영업일) 무렵, 지급일은 그로부터 2~5일 후였어요.</li>
+<li><strong>SPYI·QQQI</strong>: 매월 셋째 주 수요일 무렵 배당락, 금요일 무렵 지급이 반복됐어요.</li>
+<li><strong>SCHD</strong>: 3·6·9·12월에 한 번씩, 배당락일(예: 12월 9일)에서 5일 후 지급(12월 14일) 패턴이었어요.</li>
+</ul>
+<p>2027년 1월 일정은 확정 공시 전이라 배당연구소 달력이 추정값으로 보여 줘요(2027-01-01 기준 JEPQ·JEPI 2027-01-04, SPYI·QQQI 2027-01-19, SCHD 2027-03-10 추정). 확정 공시가 나오면 달력에 확정 일정이 우선 표시돼요.</p>
+<h2 id="why"><span class="n">03</span><span>배당락일이 중요한 이유 — 그날 사면 이번 배당은 없다</span></h2>
+
+<ul>
+<li><strong>매수 시점</strong>: 배당락일 전일까지 매수해 보유해야 이번 배당을 받아요. 배당락일 당일 매수하면 다음 배당(월배당이면 다음 달)부터 받아요.</li>
+<li><strong>가격 조정</strong>: 이론적으로 배당락일에는 배당금만큼 주가가 조정돼요. "배당 받으려고 전일 매수"하면 그만큼 가격이 올라가 있을 수 있어, 세금·환율·수수료를 감안하면 득실이 갈려요.</li>
+<li><strong>세금·문턱</strong>: 배당을 받는 귀속연도(지급 기준)가 금융소득 2,000만 원·건보료 문턱 판정에 들어가요. 12월 말 배당락·1월 초 지급처럼 해를 넘기는 일정은 어느 해 소득인지 확인이 필요해요.</li>
+<li><strong>현금흐름 설계</strong>: 월배당 ETF의 지급일을 월별 생활비 지출일에 맞추면, 배당을 월급처럼 쓸 수 있어요.</li>
+</ul>
+<h2 id="fx"><span class="n">04</span><span>환율 변동 — 같은 $0.64도 원화로는 달라진다</span></h2>
+
+<p>미국 배당은 <strong>달러</strong>로 지급돼요. 원화 계좌로 받을 때는 환율에 따라 원화 수령액이 달라지고, 금융소득 2,000만 원 판정도 원화 환산 금액으로 해요.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>환율</th><th class="num">$1,000 배당의 원화 가치</th><th class="num">JEPQ 1,000주($640.41)의 원화 가치</th></tr></thead>
+<tbody>
+<tr><td>1,300원</td><td class="num">1,300,000원</td><td class="num">약 832,533원</td></tr>
+<tr><td>1,350원</td><td class="num">1,350,000원</td><td class="num">약 864,554원</td></tr>
+<tr><td>1,400원</td><td class="num">1,400,000원</td><td class="num">약 896,574원</td></tr>
+</tbody></table></div>
+<p class="tbl-cap">원화 가치 = 달러 금액 × 환율. 실제 적용 환율은 증권사 고시 환율·환전 시점에 따라 달라져요.</p>
+<p>환율이 1,300원에서 1,400원으로 오르면 같은 달러 배당의 원화 가치가 약 7.7% 늘어요. 반대로 환율이 내리면 원화 수령액이 줄어요. 배당연구소 계산기·월별 배당 화면은 환율을 반영해 원화 기준 세전·세후 배당을 보여 주고, 어느 계좌·어느 해인지에 따라 세금이 달라지니 환율과 지급일을 함께 확인하는 게 좋아요.</p>
+<h2 id="record"><span class="n">05</span><span>연간 배당 실수령 기록 관리법 — 확정과 예상</span></h2>
+
+<p>배당을 꾸준히 받으려면 '올해 실제로 얼마를 받았는지'를 기록해 두는 게 중요해요. 배당연구소 앱에서는 이렇게 관리해요.</p>
+<ul>
+<li><strong>내 포트폴리오 · 배당 실수령 기록</strong>: 종목별·월별 실제 받은 배당을 기록해요. <code>[배당 | 이자·기타]</code> 두 탭으로 나뉘어 이자·기타 금융소득도 함께 기록하고 2,000만 원 한도에 합산할 수 있어요.</li>
+<li><strong>월별 배당 — 확정 vs 예상</strong>: 기록이 있는 달은 '확정'(기록값으로 고정), 기록이 없는 달은 현재 포트폴리오 기준 '예상'이에요. 종목을 바꾸거나 수량을 조정해도 이미 지난 달의 확정 기록은 바뀌지 않아요.</li>
+<li><strong>백업·복원</strong>: 기록은 같은 기기 브라우저에만 저장돼요. 폰을 바꾸거나 PC로 옮길 때는 <a href="../more.html">더보기</a> 탭의 백업/복원으로 옮겨요.</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>기록 항목</th><th>예시</th><th>왜 적나</th></tr></thead>
+<tbody>
+<tr><td>수령일·종목</td><td>2026-12-03 · JEPQ</td><td>지급일·환율 확인</td></tr>
+<tr><td>세전·원천징수·세후</td><td>$640.41 → 15% 원천징수 → $544.35</td><td>실제 부담률 점검</td></tr>
+<tr><td>원화 환산·환율</td><td>1,350원 기준 864,554원</td><td>환율 변동 영향 파악</td></tr>
+<tr><td>계좌 구분</td><td>일반계좌 / ISA / 연금</td><td>2,000만 원·건보 합산 여부 구분</td></tr>
+<tr><td>연 누계</td><td>일반계좌 누계 1,842만 원</td><td>2,000만 원 문턱 관리</td></tr>
+</tbody></table></div>
+<p>이렇게 기록해 두면 연말에 금융소득 2,000만 원 문턱을 미리 알 수 있고, 5월 종합소득세 신고와 11월 건강보험료 정산에도 대비할 수 있어요. 기록을 바탕으로 <a href="../">세금·건보료 계산기</a>에 넣어 추가 세금·건보료를 미리 확인해 보세요.</p>
+<h2 id="cautions"><span class="n">06</span><span>주의사항</span></h2>
+
+<ul>
+<li>배당락일·지급일은 운용사 공시와 증권사 정산 일정에 따라 달라질 수 있어요. 확정 공시를 우선 확인하세요.</li>
+<li>추정 일정(달력의 예상 배당락일)은 확정 공시 전 참고값이에요.</li>
+<li>해외 ETF 분배금의 세부 과세(자본 반환 등)는 증권사·운용사 안내를 확인하세요.</li>
+<li>환율은 적용 시점·증권사에 따라 다르고, 환전 시 환전 수수료가 붙을 수 있어요.</li>
+</ul>
+<h2 id="faq"><span class="n">FAQ</span><span>자주 묻는 질문</span></h2>
+<div class="faq"><details><summary><span class="q">Q1</span><span>배당락일에 사면 그 달 배당을 못 받나요?</span></summary><div class="a"><p>네. 배당락일은 그날부터 배당 받을 권리가 없는 첫 거래일이에요. 배당락일 전일까지 매수해 보유해야 이번 배당을 받아요. 월배당 ETF는 이 날짜가 매달 달라요.</p></div></details><details><summary><span class="q">Q2</span><span>JEPQ와 SPYI는 배당 지급일이 언제인가요?</span></summary><div class="a"><p>2026년 패턴을 보면 JEPQ·JEPI는 매월 1~3일 무렵 배당락, 그로부터 2~5일 후 지급이었고, SPYI·QQQI는 매월 셋째 주 수요일 무렵 배당락·금요일 무렵 지급이었어요. SCHD는 3·6·9·12월 분기 배당이에요. 2027년 1월 일정은 확정 공시 전 추정값이에요.</p></div></details><details><summary><span class="q">Q3</span><span>환율이 바뀌면 배당 세금도 바뀌나요?</span></summary><div class="a"><p>네. 미국 배당은 원화 환산 금액으로 금융소득 2,000만 원 판정과 세금을 계산해요. 환율이 오르면 같은 달러 배당이라도 원화 기준 소득이 늘어 문턱을 넘을 수 있고, 원화 수령액도 달라져요.</p></div></details><details><summary><span class="q">Q4</span><span>배당 실수령 기록은 왜 남겨야 하나요?</span></summary><div class="a"><p>실제 받은 배당(세전·원천징수·세후·환율·계좌)을 기록해 두면 금융소득 2,000만 원 문턱을 미리 알 수 있고, 5월 종합소득세 신고와 11월 건강보험료 정산에도 대비할 수 있어요. 기록이 있는 달은 '확정'으로 고정돼 이후 포트폴리오가 바뀌어도 변하지 않아요.</p></div></details></div><section class="card sources" aria-label="공식 출처와 주의사항"><h3>공식 출처 · 계산 기준</h3><ul><li>배당연구소 월별 배당 달력(data/dividend-calendar.json, asOf 2027-01-01) — 확정 배당락일(exDate)·기준일(recordDate)·지급일(payDate)·주당 배당금</li><li>배당연구소 내 포트폴리오(portfolio.html) — 배당 실수령 기록, 월별 배당(calendar.html) — 확정 vs 예상, 더보기(more.html) — 백업/복원</li><li>소득세법 제129조(원천징수세율), 제14조 제3항 제6호(금융소득 2,000만 원) — 국가법령정보센터 law.go.kr</li><li>한미 조세조약 — 미국 배당 원천징수 15%</li><li>각 운용사(JPMorgan·NEOS·Schwab) 배당 공시 — 종목별 배당락일·지급일·분배금</li></ul><p class="disclaimer">이 글은 세금·건강보험 제도를 이해하기 위한 <strong>참고용 설명이며 세무·법률 자문이 아닙니다.</strong> 세법 요율 기준은 2027년 공식 요율(2027년 지급분 · 2026년 귀속은 가산 10% · 장기요양 0.9448% · 합계 8.1348%)이고, 모든 계산 예시는 배당연구소 계산기와 같은 로직으로 계산했습니다. 최종 신고·납부 전에는 국세청 홈택스·국민건강보험공단·금융사·세무 전문가 기준으로 확인해 주세요.</p></section>
+  </article>
+  <section class="related" aria-label="함께 읽으면 좋은 글"><p class="related-title">함께 읽으면 좋은 글</p><div class="rel-list"><a class="rel-item" href="./covered-call-etf-tax-guide.html"><b><span class="k">07</span>커버드콜 ETF(JEPQ·SPYI·QQQI) 분배금 구조와 과세·원금 관리 체크포인트</b><span>JEPQ·JEPI·SPYI·QQQI·GPIQ 스냅샷(배당수익률·TTM 분배금·1억 원 투자 시 월 세후), 2,000만 원 도달 투자금, 원금 관리 5가지 체크포인트.</span></a><a class="rel-item" href="./us-dividend-etf-withholding.html"><b><span class="k">05</span>미국 배당 ETF(SCHD·JEPI·JEPQ) 15% 원천징수와 한국 종합과세 이중과세 방지</b><span>미국 15% 원천징수, 국내 증권사 vs 해외 직거래 신고 차이, 외국납부세액공제 한도·10년 이월, 연봉 5,000만 원 기준 1,800만→6,000만 원 계산표.</span></a><a class="rel-item" href="./dividend-fire-living-cost.html"><b><span class="k">08</span>배당으로 생활비 대체하는 파이어(FIRE) 시뮬레이션: 세전 vs 세후 실수령 차이</b><span>세전 월 300만 원의 세후 실수령 2,292,318원, 세후 월 200·300·400·500만 원을 위한 세전 배당·4% 배당 시드 역산표, 4%/6%/8% 시나리오.</span></a><a class="rel-item" href="./dividend-tax-2000-threshold.html"><b><span class="k">01</span>금융소득종합과세 2,000만 원 기준과 초과 시 세금 계산 원리</b><span>2,000만 원 기준의 정확한 의미, 비교과세 A안·B안 구조, 연봉 5,000만 원 기준 1,900만→3,600만 원 계산표와 1만 원 초과 시 110원이 붙는 이유.</span></a></div></section>
+  <div style="margin-top:18px">
+    <a class="cta-btn" href="../">내 조건으로 세금·건보료 직접 계산해 보기 →</a><a class="cta-btn ghost" href="./index.html">심층 가이드 10편 목차 보기</a>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <nav class="footer-links" aria-label="사이트 안내">
+      <a href="../guide.html">계산 원리 · FAQ</a>
+      <a href="../cases.html">한도표 · 사례집</a>
+      <a href="./index.html">심층 가이드 목차</a>
+      <a href="../about.html">사이트 소개 · 면책</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../">세금 계산기</a>
+    </nav>
+    <div class="footer-note">배당연구소 (ronyanglab.com)<br><span>세법 요율 기준 2027년 공식 요율 · 2026년 귀속은 계산기에서 선택</span></div>
+  </footer>
+</div>
+</body>
+</html>

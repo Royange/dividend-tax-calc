@@ -1,5 +1,5 @@
 /*
- * 배당연구소 서비스워커 (PWA) — v44-85 (가산율 11%/10% 문구 동적화)
+ * 배당연구소 서비스워커 (PWA) — v44-86 (심층 가이드 10편 · articles 허브 추가)
  * ------------------------------------------------------------
  * 전략: Network-First (HTML·CSS·JS는 HTTP 캐시까지 건너뛰고 항상 네트워크 최신본)
  *  - 온라인일 때는 항상 네트워크에서 최신 배포본을 먼저 받아옵니다.
@@ -12,7 +12,7 @@
  *    으로 즉시 교체합니다.
  *  - 외부 도메인(GA4, Cloudflare Worker 등)과 GET 외 요청은 가로채지 않고 그대로 통과시킵니다.
  */
-const CACHE_NAME = 'ronyanglab-shell-v44-85';
+const CACHE_NAME = 'ronyanglab-shell-v44-86';
 const OFFLINE_FALLBACK = './index.html';
 const PRECACHE_URLS = [
   './home.html',
@@ -27,6 +27,18 @@ const PRECACHE_URLS = [
   './allocate.html',
   './guide.html',
   './cases.html',
+  // v44-86: 심층 배당·세금 가이드 10편 + 목차 허브(정적 HTML)
+  './articles/index.html',
+  './articles/dividend-tax-2000-threshold.html',
+  './articles/gross-up-dividend-credit.html',
+  './articles/health-insurance-skinship.html',
+  './articles/health-insurance-income-monthly.html',
+  './articles/us-dividend-etf-withholding.html',
+  './articles/isa-pension-irp-allocation.html',
+  './articles/covered-call-etf-tax-guide.html',
+  './articles/dividend-fire-living-cost.html',
+  './articles/parental-leave-dividend-strategy.html',
+  './articles/dividend-calendar-record-guide.html',
   './about.html',
   './privacy.html',
   './more.html',
