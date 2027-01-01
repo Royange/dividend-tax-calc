@@ -482,6 +482,18 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #123
 :root[data-theme="dark"] .gob-badge, :root[data-theme="dark"] .gob-arrow { background: #5EBD97; color: #10201C; }
 :root[data-theme="dark"] .gob-title, :root[data-theme="dark"] .gob-sub { color: #8FE0C6; }
 
+/* ── v44-92: 계좌 배분 [옮기는 순서 보기] — 다크에서도 카드 바탕 유지 + 앞 아이콘·우측 › 선명하게 ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .guide-open-btn.v91-order-btn { border-color: var(--line); background: var(--card); }
+  :root:not([data-theme="light"]) .v91-order-btn .gob-title { color: var(--ink); }
+  :root:not([data-theme="light"]) .v91-order-btn .gob-arrow { background: transparent; color: #8FE0B0; }
+  :root:not([data-theme="light"]) .v91-order-btn .gob-lead { background: var(--soft); color: #8FE0B0; }
+}
+:root[data-theme="dark"] .guide-open-btn.v91-order-btn { border-color: var(--line); background: var(--card); }
+:root[data-theme="dark"] .v91-order-btn .gob-title { color: var(--ink); }
+:root[data-theme="dark"] .v91-order-btn .gob-arrow { background: transparent; color: #8FE0B0; }
+:root[data-theme="dark"] .v91-order-btn .gob-lead { background: var(--soft); color: #8FE0B0; }
+
 /* ══════════════════════════════════════════════════════════════════
    v44-73: 네이티브 금융앱 폴리시 — 단색 선형 SVG 아이콘 · 숫자 타이포 · 터치 피드백
    ══════════════════════════════════════════════════════════════════ */
