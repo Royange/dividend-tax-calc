@@ -734,8 +734,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-92" />
-  <script src="./rl-icons.js?v=44-92"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-93" />
+  <script src="./rl-icons.js?v=44-93"></script>
   <style>
     /* v44-55: 과거 성과 차트 곡선 구분 — 실선/점선 + 뚜렷한 색 */
     :root { --bt-base: #123C2D; --bt-bench: #2563EB; --bt-off: #0F766E; --bt-invest: #9CA3AF; }
@@ -1183,7 +1183,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       <p class="hint">배당 <strong>현금 수령(OFF)</strong>은 배당금을 다시 투자하지 않고 현금으로 수령합니다(생활비 등으로 꺼내 쓰는 경우 · 이자 미반영).</p>
 </div>
 
-<script src="./demo-session.js?v=44-92"></script>
+<script src="./demo-session.js?v=44-93"></script>
 <script>
 (function () {
   "use strict";
@@ -2065,22 +2065,36 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         var sym = String(it.symbol || "").trim().toUpperCase().replace(/[^A-Z0-9.\-^]/g, "").slice(0, 15);
         if (!sym) continue;
         var w = Number(it.weight);
+        var sh = Number(it.shares != null ? it.shares : it.qty);
         /* v44-9: 같은 종목이 여러 계좌에 나뉘어 있으면 비중을 합산해 한 줄로 백테스트 */
-        if (!bySym[sym]) { bySym[sym] = { symbol: sym, weight: 0 }; list.push(bySym[sym]); }
+        if (!bySym[sym]) { bySym[sym] = { symbol: sym, weight: 0, shares: 0 }; list.push(bySym[sym]); }
         if (isFinite(w) && w > 0) bySym[sym].weight += w;
+        if (isFinite(sh) && sh > 0) bySym[sym].shares += sh;
       }
       if (!list.length) return null;
       // 최대 5종목: 비중(평가액 기준)이 큰 순서로
       if (list.length > 5) {
-        list.sort(function (a, b) { return b.weight - a.weight; });
+        list.sort(function (a, b) { return (b.weight - a.weight) || (b.shares - a.shares); });
         list = list.slice(0, 5);
       }
-      var anyW = false;
-      for (var k = 0; k < list.length; k++) if (list[k].weight > 0) anyW = true;
+      /* v44-93: 저장된 비중(weight)이 비어 있으면 실제 보유 주식수(shares)로 평가액 비중을 계산한다.
+         예전에는 anyW=false일 때 모두 1 → 1:1(50:50) 균등 배분으로 빠졌다.
+         실제 비중은 종목 시세를 불러온 직후 shares × 종가로 계산해 applyValueWeights에서 반영한다. */
+      var allW = true;
+      for (var k0 = 0; k0 < list.length; k0++) if (!(list[k0].weight > 0)) allW = false;
+      pfWeightByValue = false; pfSharesBySym = null;
+      if (!allW) {
+        var totalShares = 0;
+        for (var ks = 0; ks < list.length; ks++) totalShares += list[ks].shares;
+        if (totalShares > 0) {
+          pfWeightByValue = true; pfSharesBySym = {};
+          for (var kk = 0; kk < list.length; kk++) pfSharesBySym[list[kk].symbol] = list[kk].shares;
+        }
+      }
       var rows = [];
       var sum = 0;
       for (var m = 0; m < list.length; m++) {
-        var wv = anyW ? list[m].weight : 1;
+        var wv = allW ? list[m].weight : 1;
         rows.push({ symbol: list[m].symbol, weight: wv });
         sum += wv;
       }
@@ -2118,6 +2132,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 
   // 내 포트폴리오 평가액 → 초기 투자금(만 원)
   var pfInitMan = 0;
+  /* v44-93: 저장된 비중이 없을 때 — 종목별 보유 주식수(shares)로 평가액 비중을 계산하기 위한 임시 상태 */
+  var pfWeightByValue = false;
+  var pfSharesBySym = null;
   function applyPortfolioInit(initFromUrl) {
     var man = NaN;
     if (initFromUrl != null && initFromUrl !== "") man = Number(initFromUrl);
@@ -2143,6 +2160,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
   function markPfManual() {
     if (pfManual) return;
     pfManual = true;
+    /* v44-93: 직접 수정한 비중은 자동 평가액 비중(shares×종가)으로 덮어쓰지 않는다 */
+    pfWeightByValue = false; pfSharesBySym = null;
     try { localStorage.setItem(PF_MANUAL_KEY, "1"); } catch (e) {}
     var rows = portfolioToRows();
     if (rows) setPfBar(false, rows.length, false, true);
@@ -4015,6 +4034,36 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
     elLoadingBox.hidden = !b;
   }
 
+  /* v44-93: 저장된 비중이 없으면 실제 보유 주식수 × 최근 종가 = 평가액으로 비중을 계산해 반영
+     (예: JEPQ 1,510주 · SCHD 100주 → JEPQ 95.9 : SCHD 4.1) */
+  function applyValueWeights(rows, preparedList) {
+    if (!pfWeightByValue || !pfSharesBySym) return;
+    var vals = [], sum = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var srs = preparedList[i];
+      var pts = (srs && srs.points) ? srs.points : [];
+      var close = pts.length ? Number(pts[pts.length - 1].close) : 0;
+      var sh = Number(pfSharesBySym[rows[i].symbol]) || 0;
+      var v = (sh > 0 && close > 0) ? sh * close : 0;
+      vals.push(v); sum += v;
+    }
+    if (!(sum > 0)) return;
+    var acc = 0;
+    for (var j = 0; j < rows.length; j++) { vals[j] = Math.round((vals[j] / sum) * 1000) / 10; acc += vals[j]; }
+    var lastJ = rows.length - 1;
+    vals[lastJ] = Math.round((vals[lastJ] + (100 - acc)) * 10) / 10;
+    if (vals[lastJ] < 0) vals[lastJ] = 0;
+    var changed = false;
+    for (var k = 0; k < rows.length; k++) {
+      if (rows[k].weight !== vals[k]) changed = true;
+      rows[k].weight = vals[k];
+      for (var p = 0; p < state.portfolio.length; p++) {
+        if (String(state.portfolio[p].symbol || "").toUpperCase() === rows[k].symbol) state.portfolio[p].weight = vals[k];
+      }
+    }
+    if (changed) { saveState(); renderRows(); updateCondBar(); }
+  }
+
   async function runBacktest() {
     var seq = ++runSeq;
 
@@ -4050,6 +4099,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         if (seq !== runSeq) return;
         preparedList.push(s);
       }
+      applyValueWeights(rows, preparedList);
+      if (seq !== runSeq) return;
 
       var analysis = computeBacktest(preparedList, {
         weights: rows.map(function (r) { return r.weight; }),
@@ -4994,6 +5045,8 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       saveState();
       setPfBar(true, pfProbe.length);
     } else if (pfProbe) {
+      /* v44-93: 수동 비중을 쓰는 상태에서는 자동 평가액 비중으로 덮어쓰지 않는다 */
+      pfWeightByValue = false; pfSharesBySym = null;
       setPfBar(false, pfProbe.length, false, true);
     } else {
       setPfBar(false, 0);
@@ -5093,9 +5146,9 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
 })();
 </script>
 
-<script src="./pwa-banner.js?v=44-92" defer></script>
-<script src="./rl-info.js?v=44-92" defer></script>
-<script src="./nav-drawer.js?v=44-92" defer></script>
+<script src="./pwa-banner.js?v=44-93" defer></script>
+<script src="./rl-info.js?v=44-93" defer></script>
+<script src="./nav-drawer.js?v=44-93" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

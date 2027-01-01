@@ -958,6 +958,12 @@
   #rlpTopbar.v91-top .scn-plans-fold .scn-plans-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 256px; max-width: 80vw; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 10px 28px rgba(12,20,17,.18); }
   /* 절세 히어로 — "N년 동안 N만 원 아껴요" 크게 + "연평균 N만 원" 한 줄 */
   .hero-main .hero-num.v91-saving { font-size: clamp(20px, 5.9vw, 25px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; white-space: nowrap; }
+  /* v44-93: 상단 한 줄 — 내 조건 수정 (기존 직접 입력 · 플랜 · 예시 · 요약은 조건 편집 시트 안으로) */
+  .mycond-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; text-align: left; }
+  .mycond-row .mc-chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--muted); }
+  .mycond-row[hidden] { display: none; }
+  .scn-sheet-body .rlp-topbar { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .scn-sheet-body .scn-demo-bar { margin-bottom: 10px; }
   .hero-num.v91-saving .sv-pre { color: var(--accent-ink); font-weight: 700; }
   .hero-main.done .hero-num.v91-saving .sv-pre, .hero-main.done .hero-num.v91-saving .sv-post { color: var(--good); }
   .hero-num.v91-saving .sv-post { font-weight: 700; }
@@ -1033,8 +1039,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-92" />
-  <script src="./rl-icons.js?v=44-92"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-93" />
+  <script src="./rl-icons.js?v=44-93"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1559,8 +1565,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-92"></script>
-<script src="./demo-session.js?v=44-92"></script>
+<script src="./rl-portfolio.js?v=44-93"></script>
+<script src="./demo-session.js?v=44-93"></script>
 <script>
 (function () {
   "use strict";
@@ -4228,7 +4234,9 @@
   function renderCondBar() {
     var bar = $("scnCondBar");
     if (!bar) return;
-    bar.hidden = !!demoPreview;
+    /* v44-93: 상단 요약 줄은 '내 조건 수정' 한 줄로 압축 — 요약·되돌리기는 조건 시트 안에서 쓴다 */
+    bar.hidden = true;
+    var mcBtn = $("myCondOpenBtn"); if (mcBtn) mcBtn.hidden = !!demoPreview;
     if (demoPreview) return;
     var tx = $("scnCondText"); if (tx) tx.textContent = (condStatusShort() + " · " + acctUseSummary()).split(" · ").map(function (s) { return s.replace(/ /g, "\u00A0"); }).join("\u00A0· ");
     var rs = $("scnCondRestore");
@@ -4546,7 +4554,8 @@
         if (!btn || !chips.contains(btn)) return;
         if (btn.id === "scnAddBtn") { openScenarioSheet(true); return; }
         var id = btn.getAttribute("data-id");
-        if (id && id !== scnStore.activeId) switchScenario(id);
+        /* v44-93: 플랜 칩이 조건 시트 안으로 들어옴 — 편집 중이면 초안을 닫고 고른 플랜으로 전환 */
+        if (id && id !== scnStore.activeId) { if (draftMode) cancelScenarioSheet(); switchScenario(id); }
       });
     }
     var eb = $("scnEditBtn"); if (eb) eb.addEventListener("click", function () { openScenarioSheet(false); });
@@ -4594,10 +4603,26 @@
     linkPortfolio: linkPortfolioInSheet
   };
 
+  /* v44-93: 상단 한 줄 '내 조건 수정' 버튼 + 기존 상단 칩(내 계좌·직접 입력·플랜·예시)을 조건 시트 안으로 이동 */
+  function initMyCondRow() {
+    var tb = $("rlpTopbar"), body = $("scnSheetBody"), demoBar = $("scnDemoBar");
+    if (!tb) return;
+    var parent = tb.parentNode, next = tb.nextElementSibling;
+    if (demoBar && tb.contains(demoBar)) parent.insertBefore(demoBar, tb);
+    if (body) body.insertBefore(tb, body.firstChild);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "myCondOpenBtn"; btn.className = "mycond-row";
+    btn.setAttribute("aria-label", "내 조건 수정 — 조건 편집 시트 열기");
+    btn.innerHTML = '<span class="mc-label">내 조건 수정</span><svg class="mc-chev rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>';
+    btn.addEventListener("click", function () { openCondEdit(); });
+    parent.insertBefore(btn, next);
+  }
+
   /* ---------- 초기화 ---------- */
   loadState();
   initScenarios(); // v43: 사용자가 저장한 플랜만 로드 (자동 '내 기본 플랜' 없음)
   bindScenarioUI();
+  initMyCondRow(); /* v44-93: 상단 한 줄 '내 조건 수정' */
   bindRlpUI(); /* v44-51: 포트폴리오 칩 · 직접 계산하기 · 액션 카드 → 리밸런싱 가이드 */
   bindAllocTabs(); /* v44-64: 2탭 [배분안 | 절세 상세] */
   setAllocTab(readAllocTab() || "plan"); /* v44-79: 새로고침 시 보던 탭 복원 */
@@ -4636,9 +4661,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-92" defer></script>
-<script src="./rl-info.js?v=44-92" defer></script>
-<script src="./nav-drawer.js?v=44-92" defer></script>
+<script src="./pwa-banner.js?v=44-93" defer></script>
+<script src="./rl-info.js?v=44-93" defer></script>
+<script src="./nav-drawer.js?v=44-93" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

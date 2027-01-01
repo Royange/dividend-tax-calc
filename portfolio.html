@@ -1014,6 +1014,7 @@
   .pf39-sub b.dn { color: var(--down); }
   .pf39-sub .sep { color: var(--v-faint); margin: 0 4px; }
   .pf39-sub .pf39-hint { font-size: 11px; color: var(--v-faint); margin-left: 3px; }
+  .pf39-sub .pf-fx-tag { font-style: normal; font-size: 11px; font-weight: 600; color: var(--v-faint); margin-left: 3px; letter-spacing: -0.01em; }
   .pf39-sub [hidden] { display: none !important; }
   /* v44-43: 현재가 기준일 1줄 + ⓘ 안내 버튼 (자세한 설명은 ⓘ 시트로) */
   /* v44-63: ⓘ 아이콘 16px 통일 — 18px 투명 버튼 + 16px 선 SVG(rl-info.js 와 동일), 터치 영역 ::after inset -10px */
@@ -1533,8 +1534,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-92" />
-  <script src="./rl-icons.js?v=44-92"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-93" />
+  <script src="./rl-icons.js?v=44-93"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1608,6 +1609,7 @@
       <p class="pf39-big num"><span id="pfTotal">—</span><span class="u" id="pfTotalUnit">원</span></p>
       <p class="pf39-sub">
         <span id="pfProfitWrap" hidden><b id="pfProfit" class="num">—</b></span>
+        <em id="pfFxTag" class="pf-fx-tag" hidden></em>
         <span id="pfProfitSep" class="sep" hidden>·</span>
         <span><span id="pfAnnualLabel">연 세후 배당</span> <b id="pfAnnualAfter" class="num">—</b></span>
       </p>
@@ -2059,17 +2061,17 @@
     <section class="card ledger-stats" id="ledgerStatsCard" aria-label="배당 기록" hidden>
       <h2 class="card-title">
         <span style="display:inline-flex;align-items:center;gap:5px"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg>배당 기록 현황</span>
-        <span class="cs-sub">올해 누적 · 월별 흐름</span>
+        <span class="cs-sub" id="lgStatsSub">올해 누적 · 월별 흐름</span>
       </h2>
 
       <div class="lg-sum">
         <div class="lg-sum-cell">
-          <div class="lg-k">올해 누적 실수령</div>
+          <div class="lg-k" id="lgYearK">올해 누적 실수령</div>
           <div class="lg-v num" id="lgYearAfter">0원</div>
           <div class="lg-m" id="lgYearSub">기록 0건</div>
         </div>
         <div class="lg-sum-cell">
-          <div class="lg-k">이번 달 실수령</div>
+          <div class="lg-k" id="lgMonthK">이번 달 실수령</div>
           <div class="lg-v num" id="lgMonthAfter">0원</div>
           <div class="lg-m" id="lgMonthSub">—</div>
         </div>
@@ -2257,11 +2259,11 @@
   </div>
 </section>
 
-<script src="./rl-taxdrop.js?v=44-92"></script>
-<script src="./rl-portfolio.js?v=44-92"></script>
-<script src="./demo-session.js?v=44-92"></script>
-<script src="./rl-ledger.js?v=44-92"></script>
-<script src="./rl-sharecard.js?v=44-92"></script>
+<script src="./rl-taxdrop.js?v=44-93"></script>
+<script src="./rl-portfolio.js?v=44-93"></script>
+<script src="./demo-session.js?v=44-93"></script>
+<script src="./rl-ledger.js?v=44-93"></script>
+<script src="./rl-sharecard.js?v=44-93"></script>
 <script>
 (function () {
   "use strict";
@@ -3050,6 +3052,10 @@
     lgYearSub: document.getElementById("lgYearSub"),
     lgMonthAfter: document.getElementById("lgMonthAfter"),
     lgMonthSub: document.getElementById("lgMonthSub"),
+    /* v44-93: 체험 모드 라벨(최근 12개월 · 최근 달) 전환용 */
+    lgStatsSub: document.getElementById("lgStatsSub"),
+    lgYearK: document.getElementById("lgYearK"),
+    lgMonthK: document.getElementById("lgMonthK"),
     lgCmpPrev: document.getElementById("lgCmpPrev"),
     lgCmpPrevYear: document.getElementById("lgCmpPrevYear"),
     lgAcctGenBar: document.getElementById("lgAcctGenBar"),
@@ -3103,6 +3109,7 @@
     pfTotalUnit: document.getElementById("pfTotalUnit"),
     pfProfitWrap: document.getElementById("pfProfitWrap"),
     pfProfit: document.getElementById("pfProfit"),
+    pfFxTag: document.getElementById("pfFxTag"),
     pfProfitSep: document.getElementById("pfProfitSep"),
     pfAsOf: document.getElementById("pfAsOf"),
     pfInfoSheet: document.getElementById("pfInfoSheet"),
@@ -3744,8 +3751,9 @@
         annualBefore = 0;
         for (var em = 0; em < 12; em++) {
           annualBefore += Math.round(grossByMonth[em]);
-          annualAfter += Math.round(grossByMonth[em] * (1 - taxRate));
         }
+        /* v44-93: 연 세후 배당은 세금·월별 배당과 같은 ‘연 단위 반올림’ — 원천징수 round(세전×세율)을 빼고 세후를 정한다(1원 일치) */
+        annualAfter = annualBefore - Math.round(annualBefore * taxRate);
       } else {
         annualBefore = d.dps * r.shares * rate;
         annualAfter = annualBefore * (1 - taxRate);
@@ -5762,7 +5770,7 @@
     var taxBefore = pfView.taxMode === "before";
     var useUsd = pfView.curMode === "usd";
     var totalValue = 0, totalAfter = 0, totalBefore = 0, totalProfit = 0, totalCost = 0, hasCost = false;
-    var unrefCount = 0, unknownUsdCount = 0;
+    var unrefCount = 0, unknownUsdCount = 0, usdCostCount = 0;
     for (var i = 0; i < vis.length; i++) {
       var t = vis[i];
       totalValue += t.valueKrw;
@@ -5773,7 +5781,7 @@
         if (t.profitUsd != null && isFinite(t.profitUsd)) { totalProfit += t.profitUsd; totalCost += t.costUsd; hasCost = true; }
         if (t.usdReturnUnknown) unknownUsdCount++;
       } else {
-        if (t.profitKrw != null && isFinite(t.profitKrw)) { totalProfit += t.profitKrw; totalCost += t.costKrw; hasCost = true; if (t.fxUnreflected) unrefCount++; }
+        if (t.profitKrw != null && isFinite(t.profitKrw)) { totalProfit += t.profitKrw; totalCost += t.costKrw; hasCost = true; if (t.fxUnreflected) unrefCount++; if (t.currency === "USD" && t.costKrw > 0) usdCostCount++; }
       }
     }
     var totalReturnPct = (hasCost && totalCost > 0) ? (totalProfit / totalCost * 100) : null;
@@ -5799,6 +5807,17 @@
       } else {
         els.pfProfitWrap.hidden = true;
         if (els.pfProfitSep) els.pfProfitSep.hidden = true;
+      }
+    }
+    /* v44-93: 원화 손익 옆에 환율 영향 표시 — 원화 평단·매수 환율로 계산했으면 '환율 포함',
+       평단×현재환율(환차 미반영)이면 '환율 제외'. 달러 보기·환율 없는 국내 종목만이면 숨김 */
+    if (els.pfFxTag) {
+      if (!useUsd && hasCost && usdCostCount > 0) {
+        els.pfFxTag.textContent = unrefCount >= usdCostCount ? "환율 제외" : (unrefCount > 0 ? "일부 환율 제외" : "환율 포함");
+        els.pfFxTag.hidden = false;
+      } else {
+        els.pfFxTag.hidden = true;
+        els.pfFxTag.textContent = "";
       }
     }
     /* v44-43: 히어로 아래 2줄 설명은 ⓘ 안내 시트로 이동 — 여기서는 시트 본문만 갱신 */
@@ -8303,6 +8322,16 @@
     if (els.sumYearGo) els.sumYearGo.textContent = sum.yearCount > 0 ? "보기 →" : "기록 →";
     els.ledgerCountPill.textContent = view.length + "건";
     els.lgYearAfter.textContent = L.fmtWon(sum.yearAfter);
+    /* v44-93: 예시 데이터 체험 중에는 '올해 누적'·'이번 달' 대신 '최근 12개월'·'최근 달'로 표기 (실제 기록은 기존 그대로) */
+    var lgDemoMode = ledgerDemoPreview;
+    if (!lgDemoMode && view.length) {
+      lgDemoMode = true;
+      for (var dmi = 0; dmi < view.length; dmi++) { if (view[dmi].demo !== true) { lgDemoMode = false; break; } }
+    }
+    if (els.lgStatsSub) els.lgStatsSub.textContent = lgDemoMode ? "최근 12개월 · 월별 흐름" : "올해 누적 · 월별 흐름";
+    if (els.lgYearK) els.lgYearK.textContent = lgDemoMode ? "최근 12개월 실수령" : "올해 누적 실수령";
+    if (els.lgMonthK) els.lgMonthK.textContent = lgDemoMode ? "최근 달 실수령" : "이번 달 실수령";
+    if (els.lgChart) els.lgChart.setAttribute("aria-label", (lgDemoMode ? "최근 12개월" : "올해") + " 월별 실수령 배당 막대 그래프");
     els.lgYearSub.textContent = sum.yearCount > 0 ? ("세전 환산 " + L.fmtManWon(sum.yearGross) + " · 기록 " + sum.yearCount + "건") : "기록 0건";
     els.lgMonthAfter.textContent = L.fmtWon(sum.monthAfter);
     els.lgMonthSub.textContent = (sum.month + 1) + "월 · " + sum.monthCount + "건";
@@ -9151,8 +9180,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-92" defer></script>
-<script src="./nav-drawer.js?v=44-92" defer></script>
+<script src="./pwa-banner.js?v=44-93" defer></script>
+<script src="./nav-drawer.js?v=44-93" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -932,6 +932,12 @@
   #ddayCard.v91-dday .dd-home-state { font-size: 10.5px; min-width: 22px; }
   /* 박스 안의 박스 제거 */
   #resultCard .f59-subcard { border: 0; background: transparent; padding: 4px 0 0; }
+  /* v44-93: 상단 한 줄 — 내 조건 수정 (기존 직접 입력 · 플랜 · 예시 · 요약은 조건 편집 시트 안으로) */
+  .mycond-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; text-align: left; }
+  .mycond-row .mc-chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--muted); }
+  .mycond-row[hidden] { display: none; }
+  .scn-sheet-body .rlp-topbar { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .scn-sheet-body .scn-demo-bar { margin-bottom: 10px; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -982,8 +988,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-92" />
-  <script src="./rl-icons.js?v=44-92"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-93" />
+  <script src="./rl-icons.js?v=44-93"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1713,8 +1719,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-92"></script>
-<script src="./demo-session.js?v=44-92"></script>
+<script src="./rl-portfolio.js?v=44-93"></script>
+<script src="./demo-session.js?v=44-93"></script>
 <script>
 (function () {
   "use strict";
@@ -2890,10 +2896,12 @@
       if (lowRet) {
         var depAgeRounded = depletionAge !== null ? Math.round(depletionAge) : null;
         depletionWarn.hidden = false;
-        depletionBadge.hidden = depAgeRounded === null;
+        depletionBadge.hidden = true;
+        depletionBadge.textContent = "";
+        /* v44-93: '54세 소진' vs '90세까지 유지' 충돌 해소 — 한 문장으로 통일 */
         var swrTxt = String(Math.round(Number(st.swrPct) * 100) / 100);
-        depletionBadge.innerHTML = depAgeRounded !== null ? (RLIcon("warn", "rl-ic rl-ic-inline") + "단순 계산(배당률 " + swrTxt + "%) 시 약 " + depAgeRounded + "세 소진") : "";
-        depletionSub.textContent = "기대수익률 " + fmtPct(Number(st.retPct), 1) + " 기준으로 90세까지 유지되는 필요 자산을 계산했어요";
+        var retTxt = String(Math.round(Number(st.retPct) * 10) / 10);
+        depletionSub.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + "배당률 " + swrTxt + "%로 단순 계산하면 부족할 수 있어, 기대수익률 " + retTxt + "% 기준으로 계산했어요";
       } else {
         depletionWarn.hidden = true;
         depletionBadge.hidden = true;
@@ -3713,7 +3721,9 @@
   function renderCondBar() {
     var bar = $("scnCondBar");
     if (!bar) return;
-    bar.hidden = !!demoPreview;
+    /* v44-93: 상단 요약 줄은 '내 조건 수정' 한 줄로 압축 — 요약·되돌리기는 조건 시트 안에서 쓴다 */
+    bar.hidden = true;
+    var mcBtn = $("myCondOpenBtn"); if (mcBtn) mcBtn.hidden = !!demoPreview;
     if (demoPreview) return;
     var tx = $("scnCondText"); if (tx) tx.textContent = (condStatusShort() + " · " + condSummaryText(state)).split(" · ").map(function (s) { return s.replace(/ /g, "\u00A0"); }).join("\u00A0· ");
     var rs = $("scnCondRestore");
@@ -4089,7 +4099,8 @@
         if (!btn || !chips.contains(btn)) return;
         if (btn.id === "scnAddBtn") { openScenarioSheet(true); return; }
         var id = btn.getAttribute("data-id");
-        if (id && id !== scnStore.activeId) switchScenario(id);
+        /* v44-93: 플랜 칩이 조건 시트 안으로 들어옴 — 편집 중이면 초안을 닫고 고른 플랜으로 전환 */
+        if (id && id !== scnStore.activeId) { if (draftMode) cancelScenarioSheet(); switchScenario(id); }
       });
     }
     var eb = $("scnEditBtn"); if (eb) eb.addEventListener("click", function () { openScenarioSheet(false); });
@@ -4203,6 +4214,22 @@
     fireHome: function () { return { enabled: fireHomeEnabled, snap: readFireHomeSnap(), last: lastFireHomeSnap ? JSON.parse(JSON.stringify(lastFireHomeSnap)) : null }; }
   };
 
+  /* v44-93: 상단 한 줄 '내 조건 수정' 버튼 + 기존 상단 칩을 조건 시트 안으로 이동 */
+  function initMyCondRow() {
+    var tb = $("rlpTopbar"), body = $("scnSheetBody"), demoBar = $("scnDemoBar");
+    if (!tb) return;
+    var parent = tb.parentNode, next = tb.nextElementSibling;
+    /* 예시 체험 표시줄은 메인 화면에 그대로 남긴다 */
+    if (demoBar && tb.contains(demoBar)) parent.insertBefore(demoBar, tb);
+    if (body) body.insertBefore(tb, body.firstChild);
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.id = "myCondOpenBtn"; btn.className = "mycond-row";
+    btn.setAttribute("aria-label", "내 조건 수정 — 조건 편집 시트 열기");
+    btn.innerHTML = '<span class="mc-label">내 조건 수정</span><svg class="mc-chev rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>';
+    btn.addEventListener("click", function () { openCondEdit(); });
+    parent.insertBefore(btn, next);
+  }
+
   /* ---------- 초기화 ---------- */
   /* v44-45: 연동 배너의 [내 포트폴리오 불러오기/되돌리기] 버튼 → 적용 조건 카드 안으로 이동 */
   var pfBtn = document.getElementById("scnCondRestore");
@@ -4210,6 +4237,8 @@
   loadState();
   initScenarios(); // v43: 사용자가 저장한 플랜만 로드 (자동 '내 기본 플랜' 없음)
   bindScenarioUI();
+  /* v44-93: 상단 한 줄 '내 조건 수정' — 기존 상단 칩(내 계좌·직접 입력·플랜·예시)은 조건 편집 시트 안으로 옮겨 그대로 쓴다 */
+  initMyCondRow();
   bindFire59UI(); /* v44-59: 2탭 · 시나리오 선택 · ⓘ 정보 시트 */
   setResultTab(readFireTab() || "graph"); /* v44-79: 새로고침 시 보던 탭 복원 */
   bindRlpTop(); /* v44-51: 포트폴리오 칩 · [＋ 새 플랜] */
@@ -4239,8 +4268,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-92" defer></script>
-<script src="./nav-drawer.js?v=44-92" defer></script>
+<script src="./pwa-banner.js?v=44-93" defer></script>
+<script src="./nav-drawer.js?v=44-93" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
