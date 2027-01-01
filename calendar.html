@@ -347,8 +347,17 @@
   .md-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .md-tick { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .md-when { font-size: 11px; font-weight: 500; color: var(--muted); }
-  .md-when.md-when-conf { color: var(--accent-ink); font-weight: 600; } /* v44-96: 확정 — 라이트 #123C2D · 다크 #5EBD97 (--accent-ink) */
-  .md-when.md-when-est { color: var(--muted); } /* v44-96: 예상 — 회색 */
+  /* v44-98: 확정 = 선명한 에메랄드 알약 배지 · 예상 = 배경·테두리 없는 담백한 회색 텍스트 */
+  .md-when.md-when-conf {
+    display: inline-flex; align-items: center; align-self: flex-start; padding: 1px 6px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 700; line-height: 1.4;
+    background: #DCFCE7; color: #047857; border: 1px solid #BBF7D0;
+  }
+  .md-when.md-when-est { color: var(--muted); font-weight: 500; font-size: 11px; background: none; border: 0; padding: 0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .md-when.md-when-conf { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
+  }
+  :root[data-theme="dark"] .md-when.md-when-conf { background: rgba(16, 185, 129, 0.18); color: #6EE7B7; border-color: rgba(16, 185, 129, 0.35); }
   .md-amt { flex: 0 0 auto; font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-empty { padding: 12px 0 6px; font-size: 12.5px; color: var(--muted); }
   .md-foot { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10.5px; font-weight: 600; color: var(--muted); }
@@ -788,8 +797,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-97" />
-  <script src="./rl-icons.js?v=44-97"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-98" />
+  <script src="./rl-icons.js?v=44-98"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -1067,11 +1076,11 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-taxdrop.js?v=44-97"></script>
-<script src="./rl-portfolio.js?v=44-97"></script>
-<script src="./demo-session.js?v=44-97"></script>
-<script src="./rl-ledger.js?v=44-97"></script>
-<script src="./rl-divyear.js?v=44-97"></script>
+<script src="./rl-taxdrop.js?v=44-98"></script>
+<script src="./rl-portfolio.js?v=44-98"></script>
+<script src="./demo-session.js?v=44-98"></script>
+<script src="./rl-ledger.js?v=44-98"></script>
+<script src="./rl-divyear.js?v=44-98"></script>
 <script>
 (function () {
   "use strict";
@@ -3309,6 +3318,18 @@
     return best;
   }
 
+  /* v44-98: 월 항목 정렬 사본 — 빠른 날짜 오름차순 · 날짜 없음 맨 뒤 · 같은 날이면 금액 큰 순 (선택 달 상세·1~12월 미니 카드 공용) */
+  function sortMonthItemsByDate(items, slotM) {
+    return (items || []).slice().sort(function (a, b) {
+      var ka = itemFirstDateKey(a, slotM), kb = itemFirstDateKey(b, slotM);
+      if (ka === null && kb === null) return (b.amount - a.amount) || ((a.symbol || "") < (b.symbol || "") ? -1 : 1);
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      if (ka !== kb) return ka - kb;
+      return (b.amount - a.amount) || ((a.symbol || "") < (b.symbol || "") ? -1 : 1);
+    });
+  }
+
   /* v44-64: 선택한 달 상세 카드 1장 — '12월 · 2,015,457원' + 종목별 티커·날짜·금액 */
   function renderMonthDetail(model) {
     var el = els.monthDetail;
@@ -3328,15 +3349,8 @@
       (ledgerFixed ? '<span class="mc-conf-pill md-conf-pill" title="배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요"><svg class="rl-ic rl-ic-xs rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>확정</span>' : '') +
       '</span><span class="md-total">' + fmtMoney(mo.total) + '</span></div>' +
       '<p class="md-sub">' + modeText + '</p>';
-    /* v44-97: 날짜 오름차순(빠른 날짜 먼저) · 날짜 없음 맨 뒤 · 같은 날이면 금액 큰 순 */
-    var items = mo.items.slice().sort(function (a, b) {
-      var ka = itemFirstDateKey(a, m), kb = itemFirstDateKey(b, m);
-      if (ka === null && kb === null) return (b.amount - a.amount) || ((a.symbol || "") < (b.symbol || "") ? -1 : 1);
-      if (ka === null) return 1;
-      if (kb === null) return -1;
-      if (ka !== kb) return ka - kb;
-      return (b.amount - a.amount) || ((a.symbol || "") < (b.symbol || "") ? -1 : 1);
-    });
+    /* v44-97: 날짜 오름차순(빠른 날짜 먼저) · 날짜 없음 맨 뒤 · 같은 날이면 금액 큰 순 (v44-98: mc-items와 공용 헬퍼) */
+    var items = sortMonthItemsByDate(mo.items, m);
     if (!items.length) {
       html += '<div class="md-empty">' + (past ? "배당 기록이 없는 달이에요." : (actual ? "지급된 배당이 없는 달이에요." : "지급 예상 배당이 없는 달이에요.")) + '</div>';
     } else {
@@ -3440,8 +3454,10 @@
       html += "<div class=\"mc-head\"><span class=\"mc-name-wrap\"><span class=\"mc-name\">" + (m + 1) + "월</span>" + (ledgerFixed ? "<span class=\"mc-conf-pill\" title=\"배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요\" aria-label=\"확정\"><svg class='rl-ic rl-ic-xs rl-ic-x' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='m5 12.5 4.5 4.5L19 7'/></svg>확정</span>" : "") + "</span><span class=\"mc-total\">" + fmtMoney(mo.total) + "</span></div>";
       if (mo.items.length > 0) {
         html += "<div class=\"mc-items\">";
-        for (var i = 0; i < mo.items.length; i++) {
-          html += "<div class=\"mc-item\"><span class=\"mc-tick\">" + esc((typeof L.codeOf === "function" ? L.codeOf(mo.items[i].symbol) : mo.items[i].symbol)) + "</span><span class=\"mc-amt\">" + fmtMoney(mo.items[i].amount) + "</span></div>";
+        /* v44-98: 미니 카드 안 종목 목록도 선택 달 상세와 같은 날짜 오름차순 */
+        var mcItems = sortMonthItemsByDate(mo.items, m);
+        for (var i = 0; i < mcItems.length; i++) {
+          html += "<div class=\"mc-item\"><span class=\"mc-tick\">" + esc((typeof L.codeOf === "function" ? L.codeOf(mcItems[i].symbol) : mcItems[i].symbol)) + "</span><span class=\"mc-amt\">" + fmtMoney(mcItems[i].amount) + "</span></div>";
         }
         html += "</div>";
       } else {
@@ -5070,9 +5086,9 @@
 <div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
   <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
 </div>
-<script src="./pwa-banner.js?v=44-97" defer></script>
-<script src="./rl-info.js?v=44-97" defer></script>
-<script src="./nav-drawer.js?v=44-97" defer></script>
+<script src="./pwa-banner.js?v=44-98" defer></script>
+<script src="./rl-info.js?v=44-98" defer></script>
+<script src="./nav-drawer.js?v=44-98" defer></script>
 <script>
 /* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
    닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */
