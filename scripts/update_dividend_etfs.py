@@ -61,6 +61,11 @@ TAX_US = 0.15      # 미국 직투 15% 선원천징수
 TAX_KR = 0.154     # 국내 상장 14% + 지방소득세 1.4%
 WORKERS = 4
 
+# v44-92: Yahoo 이벤트 이력만으로는 고칠 수 없는 지급 주기 수동 보정 (sym -> (표시 라벨, 빈도 표시값))
+FREQ_OVERRIDE = {
+    "HDV": ("분기배당", 4),   # iShares Core High Dividend — 분기(3·6·9·12월). Yahoo 최근 1년 이벤트가 8회로 잡혀 월배당으로 오표기됨
+}
+
 
 def freq_label(count):
     if count >= 7:
@@ -209,6 +214,31 @@ def compute_metrics(res):
         ttm = 0.0
         cnt = 0
 
+    # v44-92: 지급 주기 판정 — 최근 1년 '지급 횟수'만 보면 창 경계에서 분기배당의 마지막 1회가 빠져
+    #   '연 3회'로, 소액 특별배당이 섞이면 '격월배당'으로 잘못 잡힌다. 소액 특별배당(금액 중앙값의 20% 미만)을
+    #   빼고 남은 규칙 배당 간격의 중앙값으로 주기를 추정한다. (예: HDV·VYM·OBDC·TSLX → 분기배당)
+    freq = freq_label(cnt)
+    win_reg = []
+    if window:
+        amts = sorted(a for _, a in window)
+        med_amt = amts[len(amts) // 2]
+        win_reg = [(t, a) for t, a in window if a >= med_amt * 0.2]
+    if cnt == 0:
+        freq = "—"
+    elif len(win_reg) >= 2:
+        gaps = sorted((win_reg[i][0] - win_reg[i - 1][0]) / DAY for i in range(1, len(win_reg)))
+        g = gaps[len(gaps) // 2]
+        if g <= 45:
+            freq = "월배당"
+        elif g <= 75:
+            freq = "격월배당"
+        elif g <= 135:
+            freq = "분기배당"
+        elif g <= 250:
+            freq = "반기배당"
+        else:
+            freq = "연배당"
+
     # 1년 수익률(수정종가 = 배당 재투자 가정)
     target = last_t - 365 * DAY
     best_diff, bi = float("inf"), 0
@@ -229,6 +259,7 @@ def compute_metrics(res):
         "price": round(price, 4),
         "ttmDiv": round(ttm, 4),
         "freqCount": cnt,
+        "freq": freq,
         "yieldPct": round(ttm / price * 100.0, 2),
         "return1yPct": round(r1y, 2),
         "divGrowth5y": growth,
@@ -304,8 +335,8 @@ def build_item(meta, m, prev, mcap):
     monthly = int(round(100_000_000 * (m["yieldPct"] / 100.0) * (1.0 - tax) / 12.0))
     out.update({
         "nameEn": m["nameEn"],
-        "freq": freq_label(m["freqCount"]),
-        "freqCount": m["freqCount"],
+        "freq": FREQ_OVERRIDE.get(meta["sym"], (m.get("freq") or freq_label(m["freqCount"]), None))[0],
+        "freqCount": FREQ_OVERRIDE.get(meta["sym"], (None, m["freqCount"]))[1],
         "yieldPct": m["yieldPct"],
         "return1yPct": m["return1yPct"],
         "ttmDiv": m["ttmDiv"],

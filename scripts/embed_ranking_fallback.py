@@ -93,6 +93,7 @@ def static_row(it):
     cur = "USD" if is_us else "KRW"
     badge = '<span class="rc-badge us">미국</span>' if is_us else '<span class="rc-badge kr">국내</span>'
     freq = it.get("freq") or freq_label(it.get("freqCount", 0))
+    warn = '<span class="rc-warn">원금 손실 주의</span>' if it.get("yieldPct", 0) >= 15 else ''
     return (
         f'<li class="rc" data-sym="{esc(sym)}">'
         f'<button type="button" class="rc-head" aria-expanded="false" aria-controls="rcb-{esc(sym)}">'
@@ -100,10 +101,11 @@ def static_row(it):
         f'<span class="rc-id">'
         f'<span class="rc-line1"><span class="rc-tkr">{esc(it.get("ticker") or sym)}</span>{badge}<span class="rc-freq">{esc(freq)}</span></span>'
         f'<span class="rc-name">{esc(it.get("name"))}</span>'
+        f'{warn}'
         f'</span>'
         f'<span class="rc-right">'
         f'<span class="rc-y num">{it["yieldPct"]:.2f}%</span>'
-        f'<span class="rc-m num">1억 월 {esc(fmt_man_short(it.get("monthlyAfterTaxPer100m", 0)))}</span>'
+        f'<span class="rc-m num">1억 월 {esc(fmt_man_short(it.get("monthlyAfterTaxPer100m", 0)))} (세후)</span>'
         f'</span>'
         f'<svg class="rc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>'
         f'</button></li>'
