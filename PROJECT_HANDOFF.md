@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-95** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-96** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -41,7 +41,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-95'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-96'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-divyear.js` | v44-95 공용 — 확정 공시 배당의 지급일(귀속연도) 기준 연도 합계(`window.RLDivYear`) · `calendar.html` 2026년 보기와 `index.html` 2026년 귀속 자동 연동이 같은 식(1원 일치) |
@@ -79,6 +79,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-96** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-96 요약: **월별 배당 종목(이벤트) 단위 `확정`/`예상` + 색 구분** — `calendar.html` 선택 달 상세의 종목 상태를 달 단위가 아니라 **그 이벤트의 배당락일(또는 확정 공시) 기준**으로 판정. ① `buildModel()` item에 `confirmed` 추가(`eventConfirmedForItem` · `itemConfirmedByDates`): 올해 보기에서 배당락일 <= 오늘(Asia/Seoul)이고 이번 해 배당이면 확정(올해 실제로 지난 이벤트 `evY===Y`, 전년 12월 배당락 → 1월 지급 전환으로 1월 슬롯 0에 놓인 이벤트) · 전년 패턴 이벤트(예: SPYI 1월 패턴 2026-01-21 = 2027-01-21 예정)·내년(2028)은 예상 · `buildActualYearModel()`은 확정 공시(`payBased`)만 확정, 패턴 추정은 예상 · `buildLedgerModel()` 기록 item은 confirmed true. ② 렌더 `whenTxt = past ? '실제 입금 기록' : ledgerFixed ? '확정 기록' : (it.confirmed ? '확정' : '예상')` + `md-when-conf`(`var(--accent-ink)` = 라이트 `#123C2D` · 다크 `#5EBD97`) / `md-when-est`(`var(--muted)`). ③ 검증: 2027년 1월 JEPQ(배당락 12/31)=확정 · SPYI(배당락 1/21)=예상 혼재 · 2027년 2월 전부 예상 · 2027년 12월 예상 · 2026년 1월 확정 · 2028년 1·2월 예상 · 기록 달 확정 기록 유지. 계산 로직 0줄 변경 · `compute()` 본문 sha256 `8e7e48f4…6619` 불변 · `.well-known/assetlinks.json` md5 `1b57dcf3…4876` 불변 · `sw.js` `ronyanglab-shell-v44-96` · `?v=44-96`.
 - **v44-95** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-95 요약: **월별 배당 2026년 확정 + 2028년 성장률 · 세금 2026/2027년 귀속 지급일 기준 연동 · 보기 전환 localStorage 유지 · 종목 비교 세로축 잘림 수정** — ① `calendar.html` 연도 선택 `2026년 · 2027년 · 2028년`(기본 2027년 유지) · 2026년은 `data/dividend-calendar.json` 확정 공시를 지급일(payDate) 기준으로 월별 집계(`buildActualYearModel` · 보기 전용 · 공시 없는 종목은 최근 1년 패턴 추정+예정 배지) · ② 2028년(예상) = 최근 1년 패턴 × (1 + `divGrowth5y` 제한 -10~+15% · ultrashort 0%) — 2026/2027/2028 합계 각각 다름 · ③ `rl-divyear.js`(신규 공용) `RLDivYear.tickerYear/yearTotals` — `index.html` 2026년 귀속 자동 연동은 `data/dividend-calendar.json` + `rl_portfolio_v1` 일반계좌 보유로 계산해 calendar 2026 합계와 1원 일치(2027년 귀속은 기존 `generalBefore` = calendar 2027과 1원 일치), 직접 입력 모드는 미덮어쓰기 · 기준 문구 `2026년 확정 배당 기준`/`2027년 예상 배당 기준` · ④ 보기 전환 localStorage 유지 — `rl_tax_sum_mode_v1`(세금 [월|연]) · `rl_cal_year_v1`(조회 연도) · `rl_tab_*`(탭·정렬·선택 달, 기존 sessionStorage → localStorage + 폴백) · `rl_cmp_chart_hidden_v1`(비교 범례) · ⑤ `compare.html` 누적 성과 그래프 왼쪽 여백을 눈금 라벨 최대 폭으로 자동 계산(5,000만 잘림 0px) · `compute()` 본문 sha256 `8e7e48f4…6619` 불변 · `.well-known/assetlinks.json` md5 `1b57dcf3…4876` 불변 · `sw.js` `ronyanglab-shell-v44-95` · `?v=44-95`.\n- **v44-94** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-94 요약: **내 조건 수정 아래 핵심 입력값 1줄** — `allocate.html` `연봉 · 월 적립 · 투자금` / `fire.html` `나이 · 월 적립 · 생활비` / `goal.html` `목표 월배당 · 월 적립 · 투자금`. `initMyCondRow()`가 버튼 바로 아래 `#myCondSummary.mycond-sum`(12px · var(--muted) · tabular-nums · nowrap/ellipsis)을 만들고, `renderCondBar()`가 `render()`마다 현재 state 값으로 즉시 갱신(플랜 전환·시트 저장·예시 체험·초기 로드). 예시 체험 중에는 버튼만 숨기고 요약 줄은 유지. 계좌 배분 버튼 문구 `옮기는 순서 보기` → `배분 순서 보기`(aria-label 포함 통일). `index.html` 세금 요약 카드 `[월 | 연]` 토글 추가(`#taxSumSeg` · 기본 월 · 연 선택 시 `연 실수령 배당` 크게·`월평균` 보조·연 기준 4줄·`연 기준 · 원 단위 반올림` · `syncV39CalcSummary` 표시 전환만). 슬림 바 연봉 input 기본 포커스 링 제거(`:focus`/`:focus-visible` outline·border·box-shadow none) + `.ts-sal:focus-within` 딥그린 1px 1겹. 계산 로직 0줄 변경 · `compute()`/`assetlinks` 불변 · `sw.js` `ronyanglab-shell-v44-94` · `?v=44-94`.

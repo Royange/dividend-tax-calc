@@ -347,6 +347,8 @@
   .md-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .md-tick { font-size: 14px; font-weight: 600; color: var(--ink); letter-spacing: .01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .md-when { font-size: 11px; font-weight: 500; color: var(--muted); }
+  .md-when.md-when-conf { color: var(--accent-ink); font-weight: 600; } /* v44-96: 확정 — 라이트 #123C2D · 다크 #5EBD97 (--accent-ink) */
+  .md-when.md-when-est { color: var(--muted); } /* v44-96: 예상 — 회색 */
   .md-amt { flex: 0 0 auto; font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .md-empty { padding: 12px 0 6px; font-size: 12.5px; color: var(--muted); }
   .md-foot { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 10.5px; font-weight: 600; color: var(--muted); }
@@ -792,8 +794,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-95" />
-  <script src="./rl-icons.js?v=44-95"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-96" />
+  <script src="./rl-icons.js?v=44-96"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -1071,11 +1073,11 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-taxdrop.js?v=44-95"></script>
-<script src="./rl-portfolio.js?v=44-95"></script>
-<script src="./demo-session.js?v=44-95"></script>
-<script src="./rl-ledger.js?v=44-95"></script>
-<script src="./rl-divyear.js?v=44-95"></script>
+<script src="./rl-taxdrop.js?v=44-96"></script>
+<script src="./rl-portfolio.js?v=44-96"></script>
+<script src="./demo-session.js?v=44-96"></script>
+<script src="./rl-ledger.js?v=44-96"></script>
+<script src="./rl-divyear.js?v=44-96"></script>
 <script>
 (function () {
   "use strict";
@@ -1235,6 +1237,31 @@
   function seoulTodayYMD() {
     var d = new Date(Date.now() + 9 * 3600 * 1000);
     return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate() };
+  }
+  /* v44-96: 종목(이벤트) 단위 확정 판정 — 달 단위가 아니라 그 이벤트 하나하나의 배당락일 기준.
+   *  - 올해 보기(current): 배당락일이 오늘(Asia/Seoul) 이하이고 이번 해(Y)의 배당이면 확정
+   *    · 올해(Y) 실제로 지나간 이벤트(evY === Y) → 확정
+   *    · 전년 12월 배당락 → 1월 지급(divEventMonths가 1월 슬롯 0으로 옮긴 이번 해 1월 배당) → 확정 (예: JEPQ 2026-12-31)
+   *    · 그 외(전년 패턴 이벤트로 이번 해 아직 안 온 배당락) → 예상 (예: SPYI 2026-01-21 패턴 = 2027-01-21 예정)
+   *  - 내년(예상, next): 성장률을 곱한 추정이라 전부 예상(false) */
+  function eventConfirmedForItem(tSec, slotM, yearKind, Y) {
+    if (yearKind !== "current") return false;
+    var t = Number(tSec);
+    if (!(t > 0) || !isFinite(t)) return false;
+    var dt = new Date(t * 1000);
+    var y = dt.getUTCFullYear(), mo = dt.getUTCMonth(), dd = dt.getUTCDate();
+    var tdy = seoulTodayYMD();
+    if (y > tdy.y || (y === tdy.y && (mo > tdy.m || (mo === tdy.m && dd > tdy.d)))) return false;
+    if (y === Y) return true;
+    if (slotM === 0 && y === Y - 1 && mo === 11) return true;
+    return false;
+  }
+  function itemConfirmedByDates(dates, slotM, yearKind, Y) {
+    if (!dates || !dates.length) return false;
+    for (var i = 0; i < dates.length; i++) {
+      if (!eventConfirmedForItem(dates[i], slotM, yearKind, Y)) return false;
+    }
+    return true;
   }
   function ledgerConfirmedMonths(year) {
     var out = [false, false, false, false, false, false, false, false, false, false, false, false];
@@ -2426,12 +2453,15 @@
         else model.months[m].taxFreeBefore += t.monthsBefore[m];
         if (t.confirmedMonths[m]) model.confirmedByEvent[m] = true;
         if (amt > 0) {
+          var itemDates = (t.eventDatesByMonth && t.eventDatesByMonth[m]) ? t.eventDatesByMonth[m] : [];
           model.months[m].items.push({
             symbol: t.sym,
             amount: amt,
             orig: t.grossOrigPerMonth[m],
             currency: t.currency,
-            dates: (t.eventDatesByMonth && t.eventDatesByMonth[m]) ? t.eventDatesByMonth[m] : []
+            dates: itemDates,
+            /* v44-96: 종목(이벤트) 단위 확정 — 그 이벤트의 배당락일이 오늘 이하이고 이번 해 배당일 때만 확정 */
+            confirmed: itemConfirmedByDates(itemDates, m, yearKind, year)
           });
         }
       }
@@ -2562,7 +2592,9 @@
             orig: t.grossOrigPerMonth[mm],
             currency: t.currency,
             dates: (t.eventDatesByMonth && t.eventDatesByMonth[mm]) ? t.eventDatesByMonth[mm] : [],
-            datesKind: payBased ? "pay" : "ex"
+            datesKind: payBased ? "pay" : "ex",
+            /* v44-96: 2026년 확정 공시(지급일 기준)는 종목 단위 확정 · 공시 없는 종목의 패턴 추정은 예상 */
+            confirmed: !!payBased
           });
         }
       }
@@ -2703,7 +2735,8 @@
             amount: amt,
             orig: 0,
             currency: t.currency,
-            dates: (t.eventDatesByMonth && t.eventDatesByMonth[m]) ? t.eventDatesByMonth[m] : []
+            dates: (t.eventDatesByMonth && t.eventDatesByMonth[m]) ? t.eventDatesByMonth[m] : [],
+            confirmed: true
           });
         }
       }
@@ -3302,8 +3335,10 @@
         var it = mo.items[i];
         var code = (typeof L.codeOf === "function") ? L.codeOf(it.symbol) : it.symbol;
         var dTxt = fmtItemDates(it.dates);
-        /* v44-91: 상태 표시 통일 — 홈의 '금액 확정'과 같은 '확정'으로 (예상 → 확정) */
-        var whenTxt = past ? "실제 입금 기록" : (ledgerFixed ? "확정 기록" : "확정");
+        /* v44-96: 달 단위가 아니라 종목(이벤트) 단위 판정 — 그 이벤트의 배당락일이 오늘 이하·공시 확정이면 '확정'(딥그린), 아직 안 온 미래 배당락이면 '예상'(회색).
+         *   past(실제 입금 기록) · ledgerFixed(확정 기록) 라벨은 기존 그대로 */
+        var whenTxt = past ? "실제 입금 기록" : (ledgerFixed ? "확정 기록" : (it.confirmed ? "확정" : "예상"));
+        var whenCls = whenTxt === "확정" ? " md-when-conf" : (whenTxt === "예상" ? " md-when-est" : "");
         /* v44-91: 1월 지급분이 헷갈리지 않게 날짜 앞에 '배당락' 표기
            v44-95: 2026년(확정)의 공시 지급일 항목은 '지급 M/D'로 표기 */
         var datePrefix = past ? "" : (it.datesKind === "pay" ? "지급 " : "배당락 ");
@@ -3312,7 +3347,7 @@
         var delLabel = code + " " + (m + 1) + "월 배당 " + (delKind === "ledger" ? "기록 삭제" : "이 달 제외");
         html += '<li class="md-item">' +
           '<span class="md-date">' + dateTxt + '</span>' +
-          '<span class="md-main"><span class="md-tick">' + esc(code) + '</span><span class="md-when">' + whenTxt + '</span></span>' +
+          '<span class="md-main"><span class="md-tick">' + esc(code) + '</span><span class="md-when' + whenCls + '">' + whenTxt + '</span></span>' +
           '<span class="md-amt">' + fmtMoney(it.amount) + '</span>' +
           (actual ? '' : '<button type="button" class="md-del" data-md-del="1" data-del-kind="' + delKind + '" data-sym="' + esc(it.symbol) + '" data-month="' + m + '" aria-label="' + esc(delLabel) + '" title="' + (delKind === "ledger" ? "기록 삭제" : "이 달 제외") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16"/><path d="M9 7V4.5h6V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5.5"/><path d="M14 11v5.5"/></svg></button>') +
           '</li>';
@@ -5030,9 +5065,9 @@
 <div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
   <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
 </div>
-<script src="./pwa-banner.js?v=44-95" defer></script>
-<script src="./rl-info.js?v=44-95" defer></script>
-<script src="./nav-drawer.js?v=44-95" defer></script>
+<script src="./pwa-banner.js?v=44-96" defer></script>
+<script src="./rl-info.js?v=44-96" defer></script>
+<script src="./nav-drawer.js?v=44-96" defer></script>
 <script>
 /* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
    닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */
