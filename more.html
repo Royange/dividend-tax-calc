@@ -57,15 +57,17 @@
   .sub { margin: 0; font-size: 13px; color: var(--muted); word-break: keep-all; }
 
   .grp { margin: 0 0 20px; }
-  .grp-t { margin: 0 0 8px 4px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
-  .list { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .grp-t { margin: 0 0 4px 2px; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; }
+  /* v44-92: 바깥 테두리(박스 안 박스) 제거 — 얇은 구분선만 남긴 목록 */
+  .list { background: transparent; border: 0; border-radius: 0; overflow: visible; }
   .row {
     display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px;
-    padding: 10px 14px; border: 0; border-top: 1px solid var(--line);
+    padding: 10px 2px; border: 0; border-top: 1px solid var(--divider); background: transparent;
     background: transparent; color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
   }
   .row:first-child { border-top: 0; }
-  .row:active { background: var(--soft); }
+  .row:last-child { border-bottom: 1px solid var(--divider); }
+  .row:active { background: var(--soft); border-radius: 10px; }
   .row .ic {
     flex: 0 0 auto; width: 26px; height: 26px; border-radius: 0; display: grid; place-items: center;
     background: transparent; border: 0; box-shadow: none; color: var(--accent-ink);
@@ -81,17 +83,19 @@
   /* v44-78: 도구 · 분석 8개 — 2열(4×2) 컴팩트 그리드 (1장 카드 내부 2열 · 얇은 #F0F2F5 구분선) */
   .tools-grid {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    background: transparent; border: 0; border-radius: 0; overflow: visible;
   }
   .tool {
-    display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 50px;
-    padding: 8px 12px; color: var(--ink); text-decoration: none; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 52px;
+    padding: 8px 4px; color: var(--ink); text-decoration: none; cursor: pointer;
     border-top: 1px solid var(--divider); border-left: 1px solid var(--divider);
     -webkit-tap-highlight-color: transparent;
   }
   .tool:nth-child(1), .tool:nth-child(2) { border-top: 0; }
   .tool:nth-child(odd) { border-left: 0; }
-  .tool:active { background: var(--soft); }
+  .tool:nth-child(even) { padding-left: 12px; }
+  .tool:nth-child(n+7) { border-bottom: 1px solid var(--divider); }
+  .tool:active { background: var(--soft); border-radius: 10px; }
   .tool .ic {
     flex: 0 0 auto; width: 22px; height: 22px; display: grid; place-items: center;
     background: transparent; border: 0; box-shadow: none; color: var(--accent-ink);
@@ -153,7 +157,6 @@
 
   <header class="head">
     <h1>더보기</h1>
-    <p class="sub">도구 · 안내 · 설정을 한곳에서.</p>
   </header>
 
   <section class="grp" aria-labelledby="grpTools">
