@@ -1426,7 +1426,7 @@
     return true;
   }
 
-  /* ---------- 환율 (내 포트폴리오 저장 환율 우선 → 마지막 성공 환율 캐시 → ECB 실시간) ---------- */
+  /* ---------- 환율 (v44-92: ECB 자동 최신 환율 단일 기준 — 사용자가 포트폴리오에서 직접 입력한 경우에만 그 값) ---------- */
   /* v44-70: 마지막 성공 환율 캐시(rl_last_fx_v1) — 새로고침 직후 ECB 응답 전까지 1,350원 임시값 대신 마지막 성공 환율 사용 */
   var FX_LAST_KEY = "rl_last_fx_v1";
   function readLastFxCache() {
@@ -1442,14 +1442,29 @@
   }
   var fxCached0 = readLastFxCache();
   var fxState = { rate: fxCached0 ? fxCached0.rate : DEFAULT_FX, source: fxCached0 ? "cache" : "default", date: fxCached0 ? fxCached0.date : "", ready: !!fxCached0, fetchDone: false };
+  function pfFxIsManual() {
+    try { return localStorage.getItem("rl_portfolio_fx_manual_v1") === "1"; } catch (e) { return false; }
+  }
   function effectiveFx() {
     var pf = L.readPortfolio();
+    /* v44-92: 자산 화면에서 사용자가 직접 입력한 환율(fxManual)일 때만 우선 —
+       자동 환율이면 랭킹·자산·월별 배당과 같은 ECB 최신 환율(캐시 → fetchFx)을 따라간다.
+       (예전에는 포트폴리오에 저장된 옛 환율이 홈에서 새 ECB 환율을 덮어써 화면마다 달랐다) */
+    if (pf && pf.fxRate && pfFxIsManual()) return pf.fxRate;
+    if (fxState.rate && fxState.rate >= 500 && fxState.rate <= 3000) return fxState.rate;
     if (pf && pf.fxRate) return pf.fxRate;
-    return (fxState.rate && fxState.rate >= 500 && fxState.rate <= 3000) ? fxState.rate : DEFAULT_FX;
+    return DEFAULT_FX;
+  }
+  function fmtFxWon(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return "—";
+    var r = Math.round(n * 10) / 10;
+    var parts = r.toFixed(1).split(".");
+    return parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "." + parts[1] + "원";
   }
   function updateTopMeta() {
     var rate = effectiveFx();
-    window.__rlTopMeta = "USD " + Number(rate).toLocaleString("ko-KR", { maximumFractionDigits: 2 }) + "원";
+    window.__rlTopMeta = "USD " + fmtFxWon(rate);
     try { document.dispatchEvent(new Event("rl-topmeta")); } catch (e) {}
   }
   function fetchFx() {
@@ -1803,7 +1818,7 @@
     if (!pf) return null;
     divNowItems = pf.items;
     divNowTotalBefore = pf.totalBefore;
-    divNowPfFx = pf.fxRate;
+    divNowPfFx = effectiveFx();
     for (var i = 0; i < divNowItems.length; i++) {
       if (!divEventCache[divNowItems[i].symbol]) fetchDivEvents(divNowItems[i].symbol);
     }
