@@ -233,23 +233,26 @@
   .gauge-foot[hidden] { display: none; }
   .gauge[hidden] { display: none; }
 
-  /* 부부 반반 분산 비교 — v44-99: 토스식 기본 접힘 1줄 아코디언 (더 절약하려면? · 부부 분산 연 N만 원 › → 탭하면 상세 펼침) */
+  /* 부부 반반 분산 비교 — v44-100: allocate.html '배분 순서 보기'(.guide-open-btn.v91-order-btn)와 100% 동일 스타일
+     [아이콘 박스] 더 절약하려면? · 부부 분산 연 N만 원 › (탭하면 상세 펼침) */
   details.ab-teaser { margin-top: 18px; }
   details.ab-teaser[hidden] { display: none; }
   details.ab-teaser > summary.ab-sum {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    min-height: 50px; padding: 0 14px; border-radius: 14px;
-    background: var(--soft, #F5F6F8); color: var(--ink);
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 10px 11px 12px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--card); box-shadow: none; color: var(--ink);
     list-style: none; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   }
   details.ab-teaser > summary.ab-sum::-webkit-details-marker { display: none; }
   details.ab-teaser > summary.ab-sum:active { transform: scale(.99); }
   details.ab-teaser > summary.ab-sum:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   details.ab-teaser[open] > summary.ab-sum { margin-bottom: 0; }
-  .ab-sum-k { font-size: 14px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
-  .ab-sum-r { display: inline-flex; align-items: center; gap: 2px; min-width: 0; }
+  .ab-lead { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; background: var(--soft); display: inline-flex; align-items: center; justify-content: center; color: var(--accent-ink); }
+  .ab-lead svg { width: 17px; height: 17px; display: block; }
+  .ab-sum-k { flex: 1 1 auto; font-size: 14.5px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+  .ab-sum-r { flex: 0 0 auto; display: inline-flex; align-items: center; min-width: 0; }
   .ab-sum-v { font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; color: #047857; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .ab-sum-chev { flex: none; width: 18px; height: 18px; color: var(--muted); transition: transform .18s ease; }
+  .ab-sum-chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--accent-ink); stroke-width: 2; transition: transform .18s ease; }
   details.ab-teaser[open] .ab-sum-chev { transform: rotate(90deg); }
   .ab-body { margin-top: 10px; padding: 16px 16px 14px; border-radius: 16px; background: var(--accent-soft); }
   .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
@@ -1070,8 +1073,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-99" />
-  <script src="./rl-icons.js?v=44-99"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-100" />
+  <script src="./rl-icons.js?v=44-100"></script>
   <script>/* v44-80: ?embed=1 이면 첫 페인트 전에 rl-embed 클래스 (임베드 오버레이 안에서만 명세서 시트 표시) */try{if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("rl-embed");}catch(e){}</script>
 </head>
 <body>
@@ -1203,11 +1206,13 @@
           </div>
         </div>
 
-        <!-- 부부 50:50 분산 비교 — v44-99: 기본 접힘 1줄 아코디언 (절약액 > 0일 때만 표시) -->
+        <!-- 부부 50:50 분산 비교 — v44-100: allocate.html '배분 순서 보기'와 동일 스타일 아코디언 (절약액 > 0일 때만 표시) -->
         <details class="ab-teaser" id="abTeaser" hidden>
           <summary class="ab-sum">
+            <span class="ab-lead" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6"/><path d="M14 12h6"/><path d="m8 8-4 4 4 4"/><path d="m16 8 4 4-4 4"/></svg></span>
             <span class="ab-sum-k">더 절약하려면?</span>
-            <span class="ab-sum-r"><span class="ab-sum-v" id="abSumVal">—</span><svg class="ab-sum-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></span>
+            <span class="ab-sum-r"><span class="ab-sum-v" id="abSumVal">—</span></span>
+            <svg class="ab-sum-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
           </summary>
           <div class="ab-body">
             <div class="ab-head">
@@ -1547,9 +1552,9 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-99"></script>
-<script src="./rl-divyear.js?v=44-99"></script>
-<script src="./demo-session.js?v=44-99"></script>
+<script src="./rl-portfolio.js?v=44-100"></script>
+<script src="./rl-divyear.js?v=44-100"></script>
+<script src="./demo-session.js?v=44-100"></script>
 <script>
 (function () {
   "use strict";
@@ -2038,7 +2043,7 @@
     var el = document.getElementById("abResult");
     if (!el) return;
     var teaserEl = document.getElementById("abTeaser");   /* v44-89: 절약액 > 0일 때만 카드 표시 */
-    var sumValEl = document.getElementById("abSumVal");   /* v44-99: 접힘 1줄 오른쪽 '부부 분산 연 N만 원' */
+    var sumValEl = document.getElementById("abSumVal");   /* v44-100: 오른쪽 '부부 분산 연 N만 원' */
     var subEl = document.getElementById("abSub");
     var tipEl = document.getElementById("abTip");
     var noteEl = document.getElementById("abNote");
@@ -4338,9 +4343,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-99" defer></script>
-<script src="./rl-info.js?v=44-99" defer></script>
-<script src="./nav-drawer.js?v=44-99" defer></script>
+<script src="./pwa-banner.js?v=44-100" defer></script>
+<script src="./rl-info.js?v=44-100" defer></script>
+<script src="./nav-drawer.js?v=44-100" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

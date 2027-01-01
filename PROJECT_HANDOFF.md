@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-02 · **v44-99** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-02 · **v44-100** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -41,7 +41,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-99'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-100'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-divyear.js` | v44-95 공용 — 확정 공시 배당의 지급일(귀속연도) 기준 연도 합계(`window.RLDivYear`) · `calendar.html` 2026년 보기와 `index.html` 2026년 귀속 자동 연동이 같은 식(1원 일치) |
@@ -79,6 +79,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-100** (2027-01-02) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-100 요약: **`더 절약하려면?` 아코디언 → 계좌 배분 `배분 순서 보기` 버튼과 100% 동일 스타일** — `index.html` `details.ab-teaser > summary.ab-sum` 을 `allocate.html` `.guide-open-btn.v91-order-btn` 스펙 그대로 맞췄다: `padding: 11px 10px 11px 12px` · `border-radius: 14px` · `border: 1px solid var(--line)` · `background: var(--card)` · `box-shadow: none` · `gap: 10px` · `display: flex; align-items: center` — 앞에 30×30 `.ab-lead` 아이콘 박스(`border-radius: 10px`, `background: var(--soft)`, `color: var(--accent-ink)`, 안에 17×17 선형 SVG 분산 아이콘 `stroke-width=2`) · 가운데 `.ab-sum-k` `더 절약하려면?`(14.5px/700/-0.02em/`var(--ink)`, `flex:1 1 auto`) · 오른쪽 `.ab-sum-v` `부부 분산 연 N만 원`(13.5px/700, `#047857` · 다크 `#6EE7B7`, `flex:0 0 auto`) · 우측 끝 `.ab-sum-chev` `›`(`color: var(--accent-ink)`, `stroke-width: 2`, `[open]` 시 `rotate(90deg)`) · `rl-dark.css` 에 다크 `.ab-lead`/`.ab-sum-chev` `#8FE0B0` 2벌 추가 · 계산 로직 0줄 변경 · `compute()` 본문 sha256 `8e7e48f4…6619` 불변 · `.well-known/assetlinks.json` md5 `1b57dcf3…4876` 불변 · `sw.js` `ronyanglab-shell-v44-100` · `?v=44-100`.
 - **v44-99** (2027-01-02) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-99 요약: **부부 50:50 분산 박스 → 기본 접힘 1줄 아코디언** — `index.html` `#abTeaser` 를 `<details class="ab-teaser">` 로 바꿔 기본 접힘 1줄 행(`<summary class="ab-sum">` 왼쪽 `더 절약하려면?` 14px/700 · 오른쪽 `#abSumVal` `부부 분산 연 N만 원` 13.5px/700 에메랄드 `#047857` · 다크 `#6EE7B7` + `›` 선 SVG `.ab-sum-chev` 가 `[open]` 시 `rotate(90deg)`) — 행 배경 `var(--soft)`(#F5F6F8 / 다크 #26221E) · radius 14px · min-height 50px · 탭하면 `.ab-body`(var(--accent-soft) 민트 박스 radius 16px) 안에 기존 상세(제목·ⓘ·`연 N만 원 절약!`·`혼자 내면 X만 → 둘이 나누면 Y만 원`·`증여세 등은 별도 확인`) 그대로 펼침 · `updateAbTeaser()` 는 `saving > 100` 일 때만 행 표시(기존과 동일)하고 `#abSumVal` 에 `부부 분산 연 ` + svTxt 를 넣는다 · `rl-dark.css` 의 옛 `.ab-teaser` 민트 박스 규칙은 제거하고 다크 `.ab-sum-v` 색만 추가 · 계산 로직 0줄 변경 · `compute()` 본문 sha256 `8e7e48f4…6619` 불변 · `.well-known/assetlinks.json` md5 `1b57dcf3…4876` 불변 · `sw.js` `ronyanglab-shell-v44-99` · `?v=44-99`.
 - **v44-98** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/

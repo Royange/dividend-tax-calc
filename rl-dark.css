@@ -389,6 +389,8 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #123
   :root:not([data-theme="light"]) .c39s-direct { color: #5EBD97; border-color: #5EBD97; }
   :root:not([data-theme="light"]) .c39s-direct.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
   :root:not([data-theme="light"]) .ab-sum-v { color: #6EE7B7; }
+  :root:not([data-theme="light"]) .ab-lead { background: var(--soft); color: #8FE0B0; }
+  :root:not([data-theme="light"]) .ab-sum-chev { color: #8FE0B0; }
   :root:not([data-theme="light"]) .ab-teaser .ab-title { color: #5EBD97; }
   :root:not([data-theme="light"]) .ab-teaser .ab-result { color: #F3EDE6; }
   :root:not([data-theme="light"]) .ab-teaser .ab-result.good { color: #34D399; }
@@ -418,6 +420,8 @@ body.rl-calc-auto.rl-direct details.c39s-fold { border-color: var(--accent, #123
 :root[data-theme="dark"] .c39s-direct { color: #5EBD97; border-color: #5EBD97; }
 :root[data-theme="dark"] .c39s-direct.is-on { background: #35A472; border-color: #35A472; color: #08170F; }
 :root[data-theme="dark"] .ab-sum-v { color: #6EE7B7; }
+:root[data-theme="dark"] .ab-lead { background: var(--soft); color: #8FE0B0; }
+:root[data-theme="dark"] .ab-sum-chev { color: #8FE0B0; }
 :root[data-theme="dark"] .ab-teaser .ab-title { color: #5EBD97; }
 :root[data-theme="dark"] .ab-teaser .ab-result { color: #F3EDE6; }
 :root[data-theme="dark"] .ab-teaser .ab-result.good { color: #34D399; }
