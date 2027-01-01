@@ -480,8 +480,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-94" />
-  <script src="./rl-icons.js?v=44-94"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-95" />
+  <script src="./rl-icons.js?v=44-95"></script>
 </head>
 <body>
 <div class="wrap">
@@ -639,7 +639,7 @@
   </section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="./demo-session.js?v=44-94"></script>
+<script src="./demo-session.js?v=44-95"></script>
 <script>
 (function () {
   "use strict";
@@ -977,13 +977,14 @@
 
   /* v44-54: 필터 바텀시트용 배당수익률 구간(yPreset·yMin·yMax)·배당성장률(growth) 추가 */
   var state = { q: "", filters: [], sort: "popular", asset: "all", market: "all", yPreset: "all", yMin: null, yMax: null, growth: "all" };
-  /* v44-79: 새로고침해도 정렬·필터 보기 상태 유지 (sessionStorage rl_tab_ranking_view) — 검색어 q 는 저장하지 않아 고착 혼란 방지 */
+  /* v44-79: 새로고침해도 정렬·필터 보기 상태 유지 — 검색어 q 는 저장하지 않아 고착 혼란 방지
+     v44-95: sessionStorage → localStorage (앱 재실행·새 탭도 보던 정렬·필터 유지 · 예전 sessionStorage 값 폴백) */
   var RANK_VIEW_KEY = "rl_tab_ranking_view";
   var RANK_SORTS = ["yield", "growth", "return1y", "monthly", "popular", "cap", "name"];
   var RANK_FILTER_FLAGS = ["monthly", "isa", "high8", "stable", "month50", "ultrashort", "covered", "reit"];
   function saveRankView() {
     try {
-      sessionStorage.setItem(RANK_VIEW_KEY, JSON.stringify({
+      localStorage.setItem(RANK_VIEW_KEY, JSON.stringify({
         sort: state.sort, filters: state.filters, asset: state.asset, market: state.market,
         yPreset: state.yPreset, yMin: state.yMin, yMax: state.yMax, growth: state.growth
       }));
@@ -991,7 +992,8 @@
   }
   function restoreRankView() {
     var o = null;
-    try { o = JSON.parse(sessionStorage.getItem(RANK_VIEW_KEY) || "null"); } catch (e) { o = null; }
+    try { o = JSON.parse(localStorage.getItem(RANK_VIEW_KEY) || "null"); } catch (e) { o = null; }
+    if (!o || typeof o !== "object") { try { o = JSON.parse(sessionStorage.getItem(RANK_VIEW_KEY) || "null"); } catch (e2) { o = null; } }
     if (!o || typeof o !== "object") return;
     if (RANK_SORTS.indexOf(o.sort) !== -1) state.sort = o.sort;
     if (Array.isArray(o.filters)) {
@@ -2096,8 +2098,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-94" defer></script>
-<script src="./nav-drawer.js?v=44-94" defer></script>
+<script src="./pwa-banner.js?v=44-95" defer></script>
+<script src="./nav-drawer.js?v=44-95" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -1534,8 +1534,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-94" />
-  <script src="./rl-icons.js?v=44-94"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-95" />
+  <script src="./rl-icons.js?v=44-95"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2259,11 +2259,11 @@
   </div>
 </section>
 
-<script src="./rl-taxdrop.js?v=44-94"></script>
-<script src="./rl-portfolio.js?v=44-94"></script>
-<script src="./demo-session.js?v=44-94"></script>
-<script src="./rl-ledger.js?v=44-94"></script>
-<script src="./rl-sharecard.js?v=44-94"></script>
+<script src="./rl-taxdrop.js?v=44-95"></script>
+<script src="./rl-portfolio.js?v=44-95"></script>
+<script src="./demo-session.js?v=44-95"></script>
+<script src="./rl-ledger.js?v=44-95"></script>
+<script src="./rl-sharecard.js?v=44-95"></script>
 <script>
 (function () {
   "use strict";
@@ -5482,13 +5482,17 @@
   }
   var MONOGRAM_COLORS = ["#3B6FA0", "#123C2D", "#2E7D6F", "#7E5A9B", "#8A6218", "#A04452", "#5E7A32", "#6E6860"];
   var SORT_LABELS = { value_desc: "평가액 높은 순", value_asc: "평가액 낮은 순", return_desc: "수익률 높은 순", div_desc: "연 배당 높은 순", yield_desc: "배당수익률 높은 순", name_asc: "이름순" };
-  /* v44-79: 새로고침해도 보던 정렬 유지 (sessionStorage rl_tab_portfolio_sort) */
+  /* v44-79: 새로고침해도 보던 정렬 유지 · v44-95: sessionStorage → localStorage (앱 재실행·새 탭도 유지, 예전 값 폴백) */
   var SORT_VIEW_KEY = "rl_tab_portfolio_sort";
   function resolveSortMode() {
-    try { var v = sessionStorage.getItem(SORT_VIEW_KEY); return (v && SORT_LABELS[v]) ? v : "value_desc"; } catch (e) { return "value_desc"; }
+    try {
+      var v = localStorage.getItem(SORT_VIEW_KEY);
+      if (!(v && SORT_LABELS[v])) v = sessionStorage.getItem(SORT_VIEW_KEY);
+      return (v && SORT_LABELS[v]) ? v : "value_desc";
+    } catch (e) { return "value_desc"; }
   }
   function saveSortMode(v) {
-    try { sessionStorage.setItem(SORT_VIEW_KEY, SORT_LABELS[v] ? v : "value_desc"); } catch (e) {}
+    try { localStorage.setItem(SORT_VIEW_KEY, SORT_LABELS[v] ? v : "value_desc"); } catch (e) {}
   }
   function syncSortUI() {
     if (els.sortLabel) els.sortLabel.textContent = SORT_LABELS[pfView.sort] || SORT_LABELS.value_desc;
@@ -8142,13 +8146,17 @@
   var ledgerPendingDelTimer = null;
   var ledgerForm = { acct: "general", currency: "KRW", amountType: "after" };
   var ledgerKind = "div"; // v44-77: "div" = 배당 기록 · "other" = 이자·기타 (기타 금융소득)
-  /* v44-79: 새로고침해도 보던 [배당 | 이자·기타] 탭 유지 (sessionStorage rl_tab_portfolio_ledger_kind) */
+  /* v44-79: 새로고침해도 보던 [배당 | 이자·기타] 탭 유지 · v44-95: localStorage 저장(예전 sessionStorage 값 폴백) */
   var LEDGER_KIND_KEY = "rl_tab_portfolio_ledger_kind";
   function readLedgerKindPref() {
-    try { var v = sessionStorage.getItem(LEDGER_KIND_KEY); return (v === "other" || v === "div") ? v : ""; } catch (e) { return ""; }
+    try {
+      var v = localStorage.getItem(LEDGER_KIND_KEY);
+      if (v !== "other" && v !== "div") v = sessionStorage.getItem(LEDGER_KIND_KEY);
+      return (v === "other" || v === "div") ? v : "";
+    } catch (e) { return ""; }
   }
   function saveLedgerKindPref(k) {
-    try { sessionStorage.setItem(LEDGER_KIND_KEY, k === "other" ? "other" : "div"); } catch (e) {}
+    try { localStorage.setItem(LEDGER_KIND_KEY, k === "other" ? "other" : "div"); } catch (e) {}
   }
   var limitPrefs = L.loadPrefs();
   var ledgerChartInfo = { byMonth: null, drawn: false, max: 0 };
@@ -9180,8 +9188,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-94" defer></script>
-<script src="./nav-drawer.js?v=44-94" defer></script>
+<script src="./pwa-banner.js?v=44-95" defer></script>
+<script src="./nav-drawer.js?v=44-95" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

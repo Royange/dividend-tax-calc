@@ -1042,8 +1042,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-94" />
-  <script src="./rl-icons.js?v=44-94"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-95" />
+  <script src="./rl-icons.js?v=44-95"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1568,8 +1568,8 @@
   <p class="res-assume" id="resultAssume">※ 주가 상승·배당 성장·배당 재투자는 뺀 현재 원금 기준 세금·건보료 비교예요.</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-94"></script>
-<script src="./demo-session.js?v=44-94"></script>
+<script src="./rl-portfolio.js?v=44-95"></script>
+<script src="./demo-session.js?v=44-95"></script>
 <script>
 (function () {
   "use strict";
@@ -3941,14 +3941,18 @@
   var allocTabPlanEl = $("allocTabPlan"), allocTabDetailEl = $("allocTabDetail");
   var allocPanelPlanEl = $("allocPanelPlan"), allocPanelDetailEl = $("allocPanelDetail");
   var activeAllocTab = "plan";
-  /* v44-79: 새로고침해도 보던 탭 유지 (URL ?tab=plan|detail 우선 · sessionStorage rl_tab_allocate) */
+  /* v44-79: 새로고침해도 보던 탭 유지 (URL ?tab=plan|detail 우선) · v44-95: sessionStorage → localStorage (예전 값 폴백) */
   var ALLOC_TAB_KEY = "rl_tab_allocate";
   function readAllocTab() {
     try { var q = new URLSearchParams(location.search).get("tab"); if (q === "detail" || q === "plan") return q; } catch (e) {}
-    try { var v = sessionStorage.getItem(ALLOC_TAB_KEY); return (v === "detail" || v === "plan") ? v : ""; } catch (e) { return ""; }
+    try {
+      var v = localStorage.getItem(ALLOC_TAB_KEY);
+      if (v !== "detail" && v !== "plan") v = sessionStorage.getItem(ALLOC_TAB_KEY);
+      return (v === "detail" || v === "plan") ? v : "";
+    } catch (e) { return ""; }
   }
   function writeAllocTab(t) {
-    try { sessionStorage.setItem(ALLOC_TAB_KEY, t === "detail" ? "detail" : "plan"); } catch (e) {}
+    try { localStorage.setItem(ALLOC_TAB_KEY, t === "detail" ? "detail" : "plan"); } catch (e) {}
   }
   function setAllocTab(tab) {
     var isDetail = tab === "detail";
@@ -4686,9 +4690,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-94" defer></script>
-<script src="./rl-info.js?v=44-94" defer></script>
-<script src="./nav-drawer.js?v=44-94" defer></script>
+<script src="./pwa-banner.js?v=44-95" defer></script>
+<script src="./rl-info.js?v=44-95" defer></script>
+<script src="./nav-drawer.js?v=44-95" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

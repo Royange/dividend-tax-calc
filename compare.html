@@ -546,8 +546,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-94" />
-  <script src="./rl-icons.js?v=44-94"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-95" />
+  <script src="./rl-icons.js?v=44-95"></script>
 </head>
 <body>
 <div class="wrap">
@@ -719,7 +719,7 @@
   <p class="hint">배당수익률은 최근 1년 실제 배당(TTM) ÷ 현재 주가, CAGR·MDD는 위에서 고른 공통 기간의 배당 재투자 기준이에요. MDD는 기간 중 고점 대비 가장 크게 하락했던 폭입니다.</p>
 </div>
 
-<script src="./demo-session.js?v=44-94"></script>
+<script src="./demo-session.js?v=44-95"></script>
 <script>
 (function () {
   "use strict";
@@ -2497,7 +2497,11 @@
    * 차트 ① 누적 성과 비교 (선 그래프 · Canvas)
    * ================================================================ */
   var chartData = null;
+  /* v44-95: 범례에서 끈 종목(보기 전환)도 새로고침·앱 재실행 뒤 유지 (rl_cmp_chart_hidden_v1) */
+  var CHART_HIDDEN_KEY = "rl_cmp_chart_hidden_v1";
   var chartHidden = {};
+  try { var _chv = JSON.parse(localStorage.getItem(CHART_HIDDEN_KEY) || "{}"); if (_chv && typeof _chv === "object") chartHidden = _chv; } catch (e) {}
+  function saveChartHidden() { try { localStorage.setItem(CHART_HIDDEN_KEY, JSON.stringify(chartHidden)); } catch (e) {} }
   var chartHover = -1;
   var chartGeom = null;
 
@@ -2511,6 +2515,7 @@
       btn.innerHTML = '<span class="lg-swatch" style="background:var(' + s.colorVar + ')"></span><span>' + esc(s.label) + "</span>";
       btn.addEventListener("click", function () {
         chartHidden[s.key] = !chartHidden[s.key];
+        saveChartHidden();
         btn.classList.toggle("off", !!chartHidden[s.key]);
         btn.setAttribute("aria-pressed", chartHidden[s.key] ? "false" : "true");
         drawChart();
@@ -2606,13 +2611,10 @@
 
     var series = chartData.series.filter(function (s) { return !chartHidden[s.key]; });
     var n = chartData.calendar.length;
-    var pad = { l: cssW < 380 ? 48 : 60, r: 10, t: 14, b: 24 };
-    var plotW = Math.max(10, cssW - pad.l - pad.r);
-    var plotH = Math.max(10, cssH - pad.t - pad.b);
-
-    chartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n };
 
     if (!series.length || n < 2) {
+      var padE = { l: cssW < 380 ? 48 : 60, r: 10, t: 14, b: 24 };
+      chartGeom = { padL: padE.l, plotW: Math.max(10, cssW - padE.l - padE.r), padT: padE.t, plotH: Math.max(10, cssH - padE.t - padE.b), cssW: cssW, cssH: cssH, n: n };
       ctx.fillStyle = colors.muted;
       ctx.font = "12px " + fontFamily;
       ctx.textAlign = "center";
@@ -2643,6 +2645,21 @@
     var yMax = Math.ceil(maxV / step) * step;
     if (yMin < 0) yMin = 0;
     if (yMax <= yMin) yMax = yMin + step;
+
+    /* v44-95: 세로축 눈금 라벨(예: 5,000만)이 왼쪽에서 잘리지 않게 가장 넓은 라벨 폭을 재서 왼쪽 여백을 정한다.
+       (11px Pretendard 기준 … 실제 measureText 로 측정 · 라벨 오른쪽 끝 = padL − 6) */
+    ctx.font = "11px " + fontFamily;
+    var maxTickW = 0;
+    for (var tk = yMin; tk <= yMax + step * 0.001; tk += step) {
+      var twk = ctx.measureText(fmtAxis(tk)).width;
+      if (twk > maxTickW) maxTickW = twk;
+    }
+    var padL = Math.max(cssW < 380 ? 48 : 60, Math.ceil(maxTickW) + 12);
+    var pad = { l: padL, r: 10, t: 14, b: 24 };
+    var plotW = Math.max(10, cssW - pad.l - pad.r);
+    var plotH = Math.max(10, cssH - pad.t - pad.b);
+
+    chartGeom = { padL: pad.l, plotW: plotW, padT: pad.t, plotH: plotH, cssW: cssW, cssH: cssH, n: n };
     chartGeom.yMin = yMin;
     chartGeom.yMax = yMax;
 
@@ -3235,9 +3252,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-94" defer></script>
-<script src="./rl-info.js?v=44-94" defer></script>
-<script src="./nav-drawer.js?v=44-94" defer></script>
+<script src="./pwa-banner.js?v=44-95" defer></script>
+<script src="./rl-info.js?v=44-95" defer></script>
+<script src="./nav-drawer.js?v=44-95" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

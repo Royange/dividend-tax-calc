@@ -991,8 +991,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-94" />
-  <script src="./rl-icons.js?v=44-94"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-95" />
+  <script src="./rl-icons.js?v=44-95"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1722,8 +1722,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-94"></script>
-<script src="./demo-session.js?v=44-94"></script>
+<script src="./rl-portfolio.js?v=44-95"></script>
+<script src="./demo-session.js?v=44-95"></script>
 <script>
 (function () {
   "use strict";
@@ -2422,14 +2422,18 @@
   var fireScnSeg = $("fireScnSeg");
   var activeResultTab = "graph";
   var lastFireRes = null;
-  /* v44-79: 새로고침해도 보던 결과 탭 유지 (URL ?tab=graph|retire 우선 · sessionStorage rl_tab_fire) */
+  /* v44-79: 새로고침해도 보던 결과 탭 유지 (URL ?tab=graph|retire 우선) · v44-95: sessionStorage → localStorage (예전 값 폴백) */
   var FIRE_TAB_KEY = "rl_tab_fire";
   function readFireTab() {
     try { var q = new URLSearchParams(location.search).get("tab"); if (q === "retire" || q === "graph") return q; } catch (e) {}
-    try { var v = sessionStorage.getItem(FIRE_TAB_KEY); return (v === "retire" || v === "graph") ? v : ""; } catch (e) { return ""; }
+    try {
+      var v = localStorage.getItem(FIRE_TAB_KEY);
+      if (v !== "retire" && v !== "graph") v = sessionStorage.getItem(FIRE_TAB_KEY);
+      return (v === "retire" || v === "graph") ? v : "";
+    } catch (e) { return ""; }
   }
   function writeFireTab(t) {
-    try { sessionStorage.setItem(FIRE_TAB_KEY, t === "retire" ? "retire" : "graph"); } catch (e) {}
+    try { localStorage.setItem(FIRE_TAB_KEY, t === "retire" ? "retire" : "graph"); } catch (e) {}
   }
 
   /* ---------- 입력 동기화 ---------- */
@@ -4293,8 +4297,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-94" defer></script>
-<script src="./nav-drawer.js?v=44-94" defer></script>
+<script src="./pwa-banner.js?v=44-95" defer></script>
+<script src="./nav-drawer.js?v=44-95" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
