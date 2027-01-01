@@ -426,14 +426,8 @@
   .month-card.active { border-color: var(--accent); background: var(--accent-soft); }
   .mc-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .mc-name { font-size: 12.5px; font-weight: 500; white-space: nowrap; }
-  /* v44-17: 예정 배지 — 아직 지급·기록 전인 추정 달에만 얇은 알약으로 표시(확정되면 사라짐) */
+  /* v44-97: 월 옆 중복 [예정] 배지(.mc-plan-pill) 제거 — 종목마다 확정/예상이 이미 표시됨 */
   .mc-name-wrap { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
-  .mc-plan-pill {
-    display: inline-block; padding: 0 5px; border-radius: 999px;
-    font-size: 9.5px; font-weight: 700; line-height: 16px; letter-spacing: -0.01em;
-    color: var(--accent-ink); background: var(--accent-soft); border: 1px solid #BFD5C8;
-    white-space: nowrap;
-  }
   /* v44-66: 확정 배지 — 배당 실수령 기록(rl_dividend_log_v1)에 기록이 있는 달 = ✓ 확정 */
   .mc-conf-pill {
     display: inline-flex; align-items: center; gap: 2px; padding: 0 6px; border-radius: 999px;
@@ -794,8 +788,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-96" />
-  <script src="./rl-icons.js?v=44-96"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-97" />
+  <script src="./rl-icons.js?v=44-97"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -1073,11 +1067,11 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-taxdrop.js?v=44-96"></script>
-<script src="./rl-portfolio.js?v=44-96"></script>
-<script src="./demo-session.js?v=44-96"></script>
-<script src="./rl-ledger.js?v=44-96"></script>
-<script src="./rl-divyear.js?v=44-96"></script>
+<script src="./rl-taxdrop.js?v=44-97"></script>
+<script src="./rl-portfolio.js?v=44-97"></script>
+<script src="./demo-session.js?v=44-97"></script>
+<script src="./rl-ledger.js?v=44-97"></script>
+<script src="./rl-divyear.js?v=44-97"></script>
 <script>
 (function () {
   "use strict";
@@ -1351,9 +1345,6 @@
     return (y < curY) ? "past" : "other";
   }
   function yearLabelOf(y, curY) { return (y === curY + 1) ? (y + "년 (예상)") : (y + "년"); }
-  /* v44-17 ‘예정’ 배지 안내 (올해 보기) — 내년(예상) 보기에서는 renderSummary가 문구를 바꿔 넣는다 */
-  var PLAN_HINT_CURRENT = '<span class="mc-plan-pill" aria-hidden="true">예정</span> 배지는 최근 1년 배당 이벤트가 아직 지급 전이라 추정으로 남은 달이에요. 지급일이 지나거나 <a href="./portfolio.html#ledger">배당 실수령 기록</a>에 실제 입금을 남기면 그 달의 배지는 자동으로 사라집니다.';
-
   /* 배당 실수령 기록의 과거 연도별 실제 입금 기록 수 (demo 제외 · y < curY) */
   function ledgerPastYearCounts(curY) {
     var counts = {};
@@ -3099,15 +3090,6 @@
     syncYearBtn();
     var chartTitle = document.getElementById("monthChartTitle");
     if (chartTitle) chartTitle.textContent = past ? "1월 ~ 12월 배당 기록" : (actual ? "1월 ~ 12월 확정 배당금" : "1월 ~ 12월 예상 배당금");
-    var planHint = document.getElementById("planBadgeHint");
-    if (planHint) {
-      planHint.hidden = past || actual;
-      if (!past && !actual) {
-        planHint.innerHTML = next
-          ? '<span class="mc-plan-pill" aria-hidden="true">예정</span> 배지는 <b>' + esc(yi.y + "년 (예상)") + '</b>이 최근 1년 배당 패턴에 배당성장률을 반영한 예상치라 배당금이 있는 모든 달에 붙어요. <a href="./portfolio.html#ledger">배당 실수령 기록</a>에 그 달의 실제 입금을 남기면 그 달의 배지는 사라집니다.'
-          : PLAN_HINT_CURRENT;
-      }
-    }
     var ynote = document.getElementById("pastYearNote");
     if (ynote) {
       ynote.hidden = !(past || actual);
@@ -3305,6 +3287,28 @@
     return arr.join(" · ");
   }
 
+  /* v44-97: 선택 달 상세 항목 정렬 키 — 첫 날짜의 월·일 오름차순(1월 상세는 전년 12월 배당락을 1월 초보다 앞에) */
+  function itemFirstDateKey(it, slotM) {
+    var dates = (it && it.dates) ? it.dates : [];
+    var best = null;
+    for (var i = 0; i < dates.length; i++) {
+      var d = dates[i];
+      var mm = -1, dd = -1;
+      if (typeof d === "number" && isFinite(d) && d > 0) {
+        var dt = new Date(d * 1000);
+        mm = dt.getUTCMonth() + 1; dd = dt.getUTCDate();
+      } else {
+        var g = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ""));
+        if (g) { mm = Number(g[2]); dd = Number(g[3]); }
+      }
+      if (!(mm >= 1 && mm <= 12)) continue;
+      if (slotM === 0 && mm === 12) mm = 0; /* 전년 12월 배당락 → 1월 지급 · 1월 초보다 앞 */
+      var key = mm * 100 + dd;
+      if (best === null || key < best) best = key;
+    }
+    return best;
+  }
+
   /* v44-64: 선택한 달 상세 카드 1장 — '12월 · 2,015,457원' + 종목별 티커·날짜·금액 */
   function renderMonthDetail(model) {
     var el = els.monthDetail;
@@ -3313,10 +3317,8 @@
     var m = selectedMonth;
     var mo = model.months[m];
     var past = model.yearMode === "past";
-    var next = model.yearMode === "next";
     var actual = model.yearMode === "actual"; /* v44-95: 2026년 확정 공시(지급일 기준) — 보기 전용 */
-    var zero = !(mo.total > 0);
-    var planned = !zero && model.confirmedMonths && !model.confirmedMonths[m];
+    /* v44-97: 월 옆 [예정] 배지 제거 — 종목마다 확정/예상이 이미 표시됨 */
     /* v44-66: 배당 실수령 기록(rl_dividend_log_v1)에 기록이 있는 달 = ✓ 확정 */
     var ledgerFixed = !past && !actual && !!(model.ledgerMonths && model.ledgerMonths[m]);
     var after = state.taxMode !== "before";
@@ -3324,15 +3326,23 @@
     el.setAttribute("data-month", String(m));
     var html = '<div class="md-head"><span class="md-month-wrap"><span class="md-month">' + (m + 1) + '월</span>' +
       (ledgerFixed ? '<span class="mc-conf-pill md-conf-pill" title="배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요"><svg class="rl-ic rl-ic-xs rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>확정</span>' : '') +
-      (planned ? '<span class="mc-plan-pill" title="' + (next ? "최근 1년 배당 패턴 기준 예상 · 지급 전" : "최근 1년 기준 추정 · 지급·기록 전") + '">예정</span>' : '') +
       '</span><span class="md-total">' + fmtMoney(mo.total) + '</span></div>' +
       '<p class="md-sub">' + modeText + '</p>';
-    if (!mo.items.length) {
+    /* v44-97: 날짜 오름차순(빠른 날짜 먼저) · 날짜 없음 맨 뒤 · 같은 날이면 금액 큰 순 */
+    var items = mo.items.slice().sort(function (a, b) {
+      var ka = itemFirstDateKey(a, m), kb = itemFirstDateKey(b, m);
+      if (ka === null && kb === null) return (b.amount - a.amount) || ((a.symbol || "") < (b.symbol || "") ? -1 : 1);
+      if (ka === null) return 1;
+      if (kb === null) return -1;
+      if (ka !== kb) return ka - kb;
+      return (b.amount - a.amount) || ((a.symbol || "") < (b.symbol || "") ? -1 : 1);
+    });
+    if (!items.length) {
       html += '<div class="md-empty">' + (past ? "배당 기록이 없는 달이에요." : (actual ? "지급된 배당이 없는 달이에요." : "지급 예상 배당이 없는 달이에요.")) + '</div>';
     } else {
       html += '<ul class="md-list">';
-      for (var i = 0; i < mo.items.length; i++) {
-        var it = mo.items[i];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
         var code = (typeof L.codeOf === "function") ? L.codeOf(it.symbol) : it.symbol;
         var dTxt = fmtItemDates(it.dates);
         /* v44-96: 달 단위가 아니라 종목(이벤트) 단위 판정 — 그 이벤트의 배당락일이 오늘 이하·공시 확정이면 '확정'(딥그린), 아직 안 온 미래 배당락이면 '예상'(회색).
@@ -3419,20 +3429,15 @@
   function renderMonthGrid(model) {
     var html = "";
     var past = model.yearMode === "past";
-    var next = model.yearMode === "next";
     var actual = model.yearMode === "actual";
-    /* v44-18: 배지 설명·이름은 조회 기간에 따라 — 내년(예상)은 최근 1년 패턴 예상, 과거 연도는 배지 없음 */
-    var pillTitle = next ? "최근 1년 배당 패턴 + 배당성장률 반영 예상 · 지급 전" : "최근 1년 기준 추정 · 지급·기록 전";
-    var pillAria = next ? "예정(예상)" : "예정(추정)";
+    /* v44-97: 월 옆 [예정] 배지(.mc-plan-pill) 제거 — 종목마다 확정/예상이 이미 표시됨 */
     for (var m = 0; m < 12; m++) {
       var mo = model.months[m];
       var zero = mo.total <= 0;
-      /* v44-17: 지급 예상 금액이 있고, 확정(기록·지난 이벤트)이 아닌 달만 ‘예정’ 배지 */
-      var planned = !zero && model.confirmedMonths && !model.confirmedMonths[m];
       /* v44-66: 배당 실수령 기록(rl_dividend_log_v1)에 기록이 있는 달 = ✓ 확정 */
       var ledgerFixed = !past && !actual && !!(model.ledgerMonths && model.ledgerMonths[m]);
       html += "<div class=\"month-card" + (zero ? " zero" : "") + (selectedMonth === m ? " active" : "") + "\" data-month=\"" + m + "\">";
-      html += "<div class=\"mc-head\"><span class=\"mc-name-wrap\"><span class=\"mc-name\">" + (m + 1) + "월</span>" + (ledgerFixed ? "<span class=\"mc-conf-pill\" title=\"배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요\" aria-label=\"확정\"><svg class='rl-ic rl-ic-xs rl-ic-x' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='m5 12.5 4.5 4.5L19 7'/></svg>확정</span>" : "") + (planned ? "<span class=\"mc-plan-pill\" title=\"" + pillTitle + "\" aria-label=\"" + pillAria + "\">예정</span>" : "") + "</span><span class=\"mc-total\">" + fmtMoney(mo.total) + "</span></div>";
+      html += "<div class=\"mc-head\"><span class=\"mc-name-wrap\"><span class=\"mc-name\">" + (m + 1) + "월</span>" + (ledgerFixed ? "<span class=\"mc-conf-pill\" title=\"배당 실수령 기록에 남긴 확정 금액 · 포트폴리오를 고쳐도 바뀌지 않아요\" aria-label=\"확정\"><svg class='rl-ic rl-ic-xs rl-ic-x' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true' focusable='false'><path d='m5 12.5 4.5 4.5L19 7'/></svg>확정</span>" : "") + "</span><span class=\"mc-total\">" + fmtMoney(mo.total) + "</span></div>";
       if (mo.items.length > 0) {
         html += "<div class=\"mc-items\">";
         for (var i = 0; i < mo.items.length; i++) {
@@ -5065,9 +5070,9 @@
 <div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
   <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
 </div>
-<script src="./pwa-banner.js?v=44-96" defer></script>
-<script src="./rl-info.js?v=44-96" defer></script>
-<script src="./nav-drawer.js?v=44-96" defer></script>
+<script src="./pwa-banner.js?v=44-97" defer></script>
+<script src="./rl-info.js?v=44-97" defer></script>
+<script src="./nav-drawer.js?v=44-97" defer></script>
 <script>
 /* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
    닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */

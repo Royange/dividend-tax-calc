@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-96** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-97** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -41,7 +41,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-96'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-97'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-divyear.js` | v44-95 공용 — 확정 공시 배당의 지급일(귀속연도) 기준 연도 합계(`window.RLDivYear`) · `calendar.html` 2026년 보기와 `index.html` 2026년 귀속 자동 연동이 같은 식(1원 일치) |
@@ -79,6 +79,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-97** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-97 요약: **월 옆 중복 `[예정]` 배지 제거 + 선택 달 상세 날짜 오름차순 정렬** — ① `calendar.html` `renderMonthDetail()` md-head 와 `renderMonthGrid()` mc-head 에서 `.mc-plan-pill`(`예정`) 제거(`ledgerFixed` `✓ 확정` pill 은 유지) · 미사용 CSS `.mc-plan-pill` · 죽은 안내 코드(`PLAN_HINT_CURRENT` · `planBadgeHint`) 정리 · ② `renderMonthDetail()` 이 `mo.items.slice()` 를 `itemFirstDateKey(it, m)`(첫 날짜의 월·일 · 1월 슬롯은 전년 12월 → 0월 취급해 1월 초보다 앞) 오름차순, 날짜 없음 맨 뒤, 같은 날 금액 내림차순으로 정렬 — 2027년 1월 JEPQ(배당락 12/31) → SPYI(1/21) · 2027년 2월 JEPQ(2/2) → SPYI(2/18) · 2026년 1월 JEPQ(지급 1/5) → SPYI(1/23). 계산 로직 0줄 변경 · `compute()` 본문 sha256 `8e7e48f4…6619` 불변 · `.well-known/assetlinks.json` md5 `1b57dcf3…4876` 불변 · `sw.js` `ronyanglab-shell-v44-97` · `?v=44-97`.
 - **v44-96** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-96 요약: **월별 배당 종목(이벤트) 단위 `확정`/`예상` + 색 구분** — `calendar.html` 선택 달 상세의 종목 상태를 달 단위가 아니라 **그 이벤트의 배당락일(또는 확정 공시) 기준**으로 판정. ① `buildModel()` item에 `confirmed` 추가(`eventConfirmedForItem` · `itemConfirmedByDates`): 올해 보기에서 배당락일 <= 오늘(Asia/Seoul)이고 이번 해 배당이면 확정(올해 실제로 지난 이벤트 `evY===Y`, 전년 12월 배당락 → 1월 지급 전환으로 1월 슬롯 0에 놓인 이벤트) · 전년 패턴 이벤트(예: SPYI 1월 패턴 2026-01-21 = 2027-01-21 예정)·내년(2028)은 예상 · `buildActualYearModel()`은 확정 공시(`payBased`)만 확정, 패턴 추정은 예상 · `buildLedgerModel()` 기록 item은 confirmed true. ② 렌더 `whenTxt = past ? '실제 입금 기록' : ledgerFixed ? '확정 기록' : (it.confirmed ? '확정' : '예상')` + `md-when-conf`(`var(--accent-ink)` = 라이트 `#123C2D` · 다크 `#5EBD97`) / `md-when-est`(`var(--muted)`). ③ 검증: 2027년 1월 JEPQ(배당락 12/31)=확정 · SPYI(배당락 1/21)=예상 혼재 · 2027년 2월 전부 예상 · 2027년 12월 예상 · 2026년 1월 확정 · 2028년 1·2월 예상 · 기록 달 확정 기록 유지. 계산 로직 0줄 변경 · `compute()` 본문 sha256 `8e7e48f4…6619` 불변 · `.well-known/assetlinks.json` md5 `1b57dcf3…4876` 불변 · `sw.js` `ronyanglab-shell-v44-96` · `?v=44-96`.
 - **v44-95** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
