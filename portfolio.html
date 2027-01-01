@@ -1453,8 +1453,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-85" />
-  <script src="./rl-icons.js?v=44-85"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-87" />
+  <script src="./rl-icons.js?v=44-87"></script>
 </head>
 <body>
 <div class="wrap">
@@ -2145,10 +2145,10 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-85"></script>
-<script src="./demo-session.js?v=44-85"></script>
-<script src="./rl-ledger.js?v=44-85"></script>
-<script src="./rl-sharecard.js?v=44-85"></script>
+<script src="./rl-portfolio.js?v=44-87"></script>
+<script src="./demo-session.js?v=44-87"></script>
+<script src="./rl-ledger.js?v=44-87"></script>
+<script src="./rl-sharecard.js?v=44-87"></script>
 <script>
 (function () {
   "use strict";
@@ -3620,8 +3620,12 @@
           dps += ea;
           grossByMonth[new Date(mergedEv[ei].t * 1000).getUTCMonth()] += ea * r.shares * rate;
         }
-        annualBefore = dps * r.shares * rate;
-        for (var em = 0; em < 12; em++) annualAfter += Math.round(grossByMonth[em] * (1 - taxRate));
+        /* v44-87: 세전 연 배당도 달력·홈과 같은 ‘지급월(UTC)별 반올림 합’으로 — float 합산이면 달력·홈 세전과 1~3원 어긋났다 */
+        annualBefore = 0;
+        for (var em = 0; em < 12; em++) {
+          annualBefore += Math.round(grossByMonth[em]);
+          annualAfter += Math.round(grossByMonth[em] * (1 - taxRate));
+        }
       } else {
         annualBefore = d.dps * r.shares * rate;
         annualAfter = annualBefore * (1 - taxRate);
@@ -8904,8 +8908,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-85" defer></script>
-<script src="./nav-drawer.js?v=44-85" defer></script>
+<script src="./pwa-banner.js?v=44-87" defer></script>
+<script src="./nav-drawer.js?v=44-87" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

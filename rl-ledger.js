@@ -921,6 +921,11 @@
     var lastDaySec = Math.floor(evs[n - 1].t / 86400) * 86400;
     /* v44-84: 월배당 판정 — 간격 중앙값 25~35일이거나 최근 1년 이벤트가 10~13건 */
     var monthly = (ivDays >= 25 && ivDays <= 35) || (n >= 10 && n <= 13);
+    /* v44-87: 다음 배당락은 마지막 배당락보다 최소 한 주기(약 1/4 주기 · 7일 이상)는 떨어져야 한다.
+     *   — 전년 12/30·31 배당락(JEPQ·JEPI·JPST 등 ‘1월 몫’) 나흘 뒤인 1/4을 다음 배당락으로 또 내놓아
+     *     ‘다가오는 배당’이 1월 배당(세후 1,239,489원)과 다른 금액(최근 4회 평균 1,054,291원)을 같은 달에 겹쳐 보이던 버그.
+     *     (주기 30일 → 최소 8일 · 12/31 뒤 1/4은 탈락 → 다음 달 2/1) */
+    var minGapSec = Math.max(7, Math.round(ivDays * 0.25)) * 86400;
     var next = 0, guard = 0;
     if (monthly) {
       /* 최근 최대 12개 이벤트의 UTC 일자 중앙값 (연말 12/31 같은 예외 1건은 중앙값이 흡수) */
@@ -936,7 +941,7 @@
         var dim = new Date(Date.UTC(cy, cm + 1, 0)).getUTCDate();
         var raw = Date.UTC(cy, cm, Math.min(domDay, dim)) / 1000;
         var adj = nextTradingDaySec(raw);
-        if (adj >= todaySec) { next = adj; break; }
+        if (adj >= todaySec && adj >= lastDaySec + minGapSec) { next = adj; break; }
         cm += 1;
         if (cm > 11) { cm = 0; cy += 1; }
       }
