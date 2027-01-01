@@ -299,7 +299,7 @@ b, strong { font-weight: 700; }
 .pfp-edit { border-style: solid; border-color: var(--line, #ECEEF1); color: var(--muted, #5C6963); font-weight: 700; }
 .pfp-allnote { margin: 0 0 8px; padding: 10px 12px; border-radius: 12px; background: var(--soft, #F5F6F8); color: var(--muted, #5C6963); font-size: 12px; font-weight: 600; line-height: 1.5; }
 body.pfp-all-mode .pf39-list .pf39-row { cursor: default; }
-body.pfp-all-mode #addAssetBtn, body.pfp-all-mode #addRowBtn, body.pfp-all-mode #resetBtn, body.pfp-all-mode #manageBtn { opacity: .45; }
+body.pfp-all-mode #addAssetBtn, body.pfp-all-mode #addRowBtn, body.pfp-all-mode #resetBtn { opacity: .45; }
 /* 포트폴리오 추가·이름 수정·삭제 시트 */
 .pfp-scrim { position: fixed; inset: 0; background: rgba(10, 16, 14, .42); z-index: 2147480050; }
 .pfp-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480051; background: var(--card, #fff); color: var(--ink, #121916); border-radius: 24px 24px 0 0; padding: 18px 18px calc(18px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -12px 40px rgba(0, 0, 0, .18); }

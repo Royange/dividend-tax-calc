@@ -656,19 +656,21 @@
   /* v44-89: 추가 세금·건보료 > 0일 때만 3칸 + 막대 + 범례 표시 (테두리 없는 연한 셀) */
   .c39s-brk { margin-top: 16px; padding: 0; border: 0; background: transparent; }
   .c39s-brk[hidden] { display: none; }
-  .c39s-brk-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
-  .c39s-brk-item { min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px 11px; border-radius: 12px; background: var(--soft); border: 0; }
+  /* v44-90: 고배당 3칸 요약 — 첫 칸 ‘-4,337,695원’ 끝자리 ＜원＞이 우측 여백에 닿지 않도록 금액 칸을 살짝 넓히고 폰트·패딩을 줄임 */
+  .c39s-brk-row { display: grid; grid-template-columns: 1.16fr 1fr 1fr; gap: 6px; }
+  .c39s-brk-item { min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 8px 11px; border-radius: 12px; background: var(--soft); border: 0; }
   .c39s-brk-ck { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c39s-brk-ck em { font-style: normal; opacity: .72; font-weight: 600; }
-  .c39s-brk-item b { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c39s-brk-item b { font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: -.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .c39s-brk-item.is-zero b { color: var(--muted); }
   .c39s-brk-item.is-pay b { color: var(--bad, #b83c32); }
   .c39s-brk-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c39s-brk-item.is-zero .c39s-brk-sub { opacity: .72; }
   .c39s-brk .bar-wrap { margin-top: 12px; }
   @media (max-width: 359px) {
-    .c39s-brk-item { padding: 9px 7px; }
-    .c39s-brk-item b { font-size: 12px; letter-spacing: -.04em; }
+    .c39s-brk-row { grid-template-columns: 1.16fr 1fr 1fr; gap: 5px; }
+    .c39s-brk-item { padding: 9px 6px; }
+    .c39s-brk-item b { font-size: 11.5px; letter-spacing: -.05em; }
   }
   /* v43: 기준 연봉 직접 입력 + 직장/지역가입자 토글 — 결과 카드 안에서 바로 고치고 즉시 재계산 */
   .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #ECEEF1); }
@@ -1021,8 +1023,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-89" />
-  <script src="./rl-icons.js?v=44-89"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-90" />
+  <script src="./rl-icons.js?v=44-90"></script>
   <script>/* v44-80: ?embed=1 이면 첫 페인트 전에 rl-embed 클래스 (임베드 오버레이 안에서만 명세서 시트 표시) */try{if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("rl-embed");}catch(e){}</script>
 </head>
 <body>
@@ -1483,8 +1485,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-89"></script>
-<script src="./demo-session.js?v=44-89"></script>
+<script src="./rl-portfolio.js?v=44-90"></script>
+<script src="./demo-session.js?v=44-90"></script>
 <script>
 (function () {
   "use strict";
@@ -4054,9 +4056,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-89" defer></script>
-<script src="./rl-info.js?v=44-89" defer></script>
-<script src="./nav-drawer.js?v=44-89" defer></script>
+<script src="./pwa-banner.js?v=44-90" defer></script>
+<script src="./rl-info.js?v=44-90" defer></script>
+<script src="./nav-drawer.js?v=44-90" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

@@ -935,6 +935,36 @@
   .pf39-memo-chips .pf39-chip { height: 30px; padding: 0 11px; font-size: 12.5px; background: var(--v-card); border: 1px solid var(--v-line); }
   .pf39-memo-chips .pf39-chip.on { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-bg, #FFFFFF); font-weight: 800; }
 
+  /* ===== v44-90: 포트폴리오 · 계좌 선택 드롭다운 1개 (전체 포트폴리오 ▾) ===== */
+  .pfpick { position: relative; margin: 0 0 6px; }
+  .pfpick-btn { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; height: 36px; padding: 0 9px 0 13px; border: 1px solid var(--v-line, #ECEEF1); border-radius: 999px; background: var(--v-card, #FFFFFF); color: var(--v-ink, #121916); font: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: -.02em; line-height: 1; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pfpick-btn:active { background: var(--v-soft, #F5F6F8); }
+  .pfpick-btn:focus-visible { outline: 2px solid var(--v-accent, #123C2D); outline-offset: 2px; }
+  .pfpick-label { max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+  .pfpick-caret { flex: none; width: 15px; height: 15px; color: var(--v-muted, #5C6963); transition: transform .15s ease; }
+  .pfpick.is-open .pfpick-caret { transform: rotate(180deg); }
+  .pfpick-menu { position: absolute; left: 0; top: calc(100% + 6px); z-index: 45; width: min(300px, calc(100vw - 40px)); max-height: 64vh; overflow-y: auto; padding: 8px; border-radius: 18px; background: var(--v-card, #FFFFFF); box-shadow: 0 12px 30px rgba(18,25,22,.18), 0 0 0 1px var(--v-line, #ECEEF1); display: flex; flex-direction: column; gap: 2px; }
+  .pfpick-menu[hidden] { display: none; }
+  .pfpick-lab { margin: 6px 8px 4px; font-size: 11px; font-weight: 700; color: var(--v-muted, #5C6963); letter-spacing: -.01em; }
+  .pfpick-lab:first-child { margin-top: 2px; }
+  .pfpick-menu .pfp-chips { display: flex; flex-direction: column; gap: 2px; overflow: visible; padding: 0; }
+  .pfpick-row { position: relative; display: flex; align-items: center; gap: 4px; }
+  .pfpick-row .pfpick-opt { flex: 1 1 auto; min-width: 0; }
+  .pfpick-opt { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 42px; padding: 6px 10px; border: 0; border-radius: 12px; background: transparent; color: var(--v-ink, #121916); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: -.02em; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pfpick-opt:active { background: var(--v-soft, #F5F6F8); }
+  .pfpick-opt-t { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+  .pfpick-opt-t b { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pfpick-opt-t small { font-size: 11px; font-weight: 500; color: var(--v-muted, #5C6963); }
+  .pfpick-opt.is-on, .pfpick-row.is-on .pfpick-opt { background: var(--v-accent-soft, #E7F2EC); color: var(--v-accent-ink, #123C2D); font-weight: 800; }
+  .pfpick-check { flex: none; width: 17px; height: 17px; color: var(--v-accent-ink, #123C2D); }
+  .pfpick-pen { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--v-muted, #5C6963); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pfpick-pen svg { width: 15px; height: 15px; }
+  .pfpick-pen:active { background: var(--v-soft, #F5F6F8); }
+  .pfpick-menu .pfp-add { width: 100%; height: 40px; margin-top: 2px; border-radius: 12px; border: 1.5px dashed var(--v-line, #ECEEF1); background: transparent; color: var(--v-accent-ink, #123C2D); font-size: 12.5px; }
+  .pfpick-sep { height: 1px; margin: 6px 4px; background: var(--v-line, #ECEEF1); }
+  .pfpick-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; padding: 0 2px 2px; }
+  .pfpick-chips .pf39-chip { height: 34px; padding: 0 3px; font-size: 12px; text-align: center; }
+
   /* 히어로 */
   .pf39-hero { padding: 18px 0 0; }
   /* v44-81: 공유 카드 버튼 — 히어로 상단 오른쪽에 작은 슬림 버튼 */
@@ -981,6 +1011,8 @@
   }
   /* v44-51: 반대 통화 평단 입력 안내 (탭 → 해당 종목 수정 시트) */
   .pf39-miss { display: inline-block; padding: 0 2px; border: 0; background: none; font: inherit; font-size: 11.5px; font-weight: 700; color: var(--v-accent-ink, #123C2D); letter-spacing: -0.01em; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  /* v44-90: 평단 미입력 — 작은 회색 글씨 */
+  .pf39-val .pf39-noavg { display: inline-block; font-size: 11px; font-weight: 500; color: var(--v-faint, #5C6963); letter-spacing: -0.01em; white-space: nowrap; }
   /* v44-11: 정렬 라벨이 길어져도(배당수익률 높은 순) 390px에서 한 줄 유지 — 넘치면 말줄임 */
   .pf39-sort #sortLabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pf39-sort svg { flex: none; width: 15px; height: 15px; color: var(--v-muted); }
@@ -1073,6 +1105,11 @@
   .pf39-wpill[aria-expanded="true"] .pf39-wpill-caret { transform: rotate(180deg); }
   .pf39-wbar > .wc-body { padding: 10px 0 4px; margin-top: 10px; border-top: 1px dashed var(--v-line); }
   .pf39-wbar > .wc-body[hidden] { display: none; }
+  /* v44-90: 2종목 이하일 때는 비중 막대·‘상위 2종목 100%’ 캐션은 숨기고 [비중 보기]만 */
+  .pf39-wbar.is-few .pf39-wtrack { display: none; }
+  .pf39-wbar.is-few .pf39-wcap { justify-content: flex-end; }
+  .pf39-wbar.is-few .pf39-wcap > span { display: none; }
+  .pf39-wbar.is-few > .wc-body { margin-top: 0; border-top: 0; padding-top: 4px; }
 
   /* ================= v44-46: 비중 전용 화면 (계산 → 비중 · portfolio.html#weight) ================= */
   body.pf-weight-mode .head,
@@ -1086,6 +1123,7 @@
   body.pf-weight-mode .pf39-empty,
   body.pf-weight-mode .pf39-dvnote,
   body.pf-weight-mode .pf39-acts,
+  body.pf-weight-mode .pf39-mnglink,
   body.pf-weight-mode .pf39-more,
   body.pf-weight-mode .wrap > details { display: none !important; }
   body.pf-weight-mode .pf39-wbar {
@@ -1121,6 +1159,25 @@
   .pf39-act svg { width: 18px; height: 18px; }
   .pf39-act.pri { flex: 1.55; background: var(--v-accent); color: #FFFFFF; box-shadow: 0 8px 18px rgba(28,72,54,.26); }
   .pf39-act.pri svg { stroke-width: 2.4; }
+  /* v44-90: [관리 ▾] 작은 링크 버튼 + 관리 메뉴 시트 (종목 관리 · 환율·백업·복원) */
+  .pf39-act.pri { flex: 1 1 100%; }
+  .pf39-mnglink { display: flex; align-items: center; justify-content: center; gap: 3px; width: 100%; min-height: 40px; margin-top: 2px; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; font-weight: 700; letter-spacing: -.02em; color: var(--v-muted, #5C6963); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pf39-mnglink:active { opacity: .65; }
+  .pf39-mnglink:focus-visible { outline: 2px solid var(--v-accent, #123C2D); outline-offset: -2px; border-radius: 12px; }
+  .pf39-mnglink-caret { font-size: 10px; line-height: 1; }
+  .pf39-mngmenu { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .pf39-mngmenu[hidden] { display: none; }
+  .pf39-mngrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 62px; padding: 12px 14px; border: 0; border-radius: 16px; background: var(--v-soft, #F5F6F8); color: var(--v-ink, #121916); font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .pf39-mngrow:active { transform: scale(.99); opacity: .88; }
+  .pf39-mngrow-t { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .pf39-mngrow-t b { font-size: 15px; font-weight: 800; letter-spacing: -.03em; }
+  .pf39-mngrow-t small { font-size: 11.5px; font-weight: 500; color: var(--v-muted, #5C6963); letter-spacing: -.01em; }
+  .pf39-mngrow-chev { flex: none; width: 18px; height: 18px; color: var(--v-faint, #5C6963); }
+  .pf39-mngaux[hidden] { display: none; }
+  .pf39-sheet #auxHoldings { margin: 4px 0 0; padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .pf39-sheet #auxHoldings > summary { display: none; }
+  .pf39-sheet #auxHoldings .aux-body { margin-top: 0; padding: 0; }
+  body.pfp-all-mode #mngManageRow { opacity: .45; }
 
   /* 접힌 상세 (예상 배당·한도 / 다른 탭 / 환율·백업) */
   details.pf39-fold { margin: 14px 0 0; padding: 0; border: 1px solid var(--v-line); border-radius: 18px; background: var(--v-card); overflow: hidden; }
@@ -1453,8 +1510,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-89" />
-  <script src="./rl-icons.js?v=44-89"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-90" />
+  <script src="./rl-icons.js?v=44-90"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1485,13 +1542,27 @@
   <!-- ============ 패널 1: 보유 종목 (v39 초심플 자산 화면) ============ -->
   <div class="tab-panel v39pf" id="panelHoldings" role="tabpanel" aria-labelledby="tabHoldings">
 
-    <!-- v44-51: 멀티 포트폴리오 칩 바 [전체 | 내 계좌 | 아내 계좌 | + 추가] -->
-    <div class="pfp-bar" id="pfpBar" role="group" aria-label="포트폴리오 선택">
-      <div class="pfp-chips" id="pfpChips"></div>
-      <!-- v44-52: 별도 [이름 · 삭제] 버튼 제거 → 선택된 계좌 칩 안의 연필 아이콘(✎)으로 이동 -->
-      <button type="button" class="pfp-add" id="pfpAddBtn">＋ 포트폴리오 추가</button>
+    <!-- v44-90: 포트폴리오 · 계좌 선택을 드롭다운 1개로 통합 (전체 포트폴리오 ▾) — ‘전체’ 중복 제거 -->
+    <div class="pfpick" id="pfPick">
+      <button type="button" class="pfpick-btn" id="pfPickBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="pfPickMenu" aria-label="포트폴리오 선택">
+        <span class="pfpick-label" id="pfPickLabel">전체 포트폴리오</span>
+        <svg class="pfpick-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="pfpick-menu" id="pfPickMenu" role="listbox" aria-label="포트폴리오 · 계좌 선택" hidden>
+        <p class="pfpick-lab">포트폴리오</p>
+        <div class="pfp-chips" id="pfpChips" role="group" aria-label="포트폴리오 선택"></div>
+        <button type="button" class="pfp-add" id="pfpAddBtn">＋ 새 포트폴리오</button>
+        <div class="pfpick-sep" aria-hidden="true"></div>
+        <p class="pfpick-lab">계좌</p>
+        <div class="pfpick-chips" id="acctChips" role="group" aria-label="계좌 필터">
+          <button type="button" class="pf39-chip on" data-acct-filter="all" aria-pressed="true">전체 계좌</button>
+          <button type="button" class="pf39-chip" data-acct-filter="general" aria-pressed="false">일반</button>
+          <button type="button" class="pf39-chip" data-acct-filter="isa" aria-pressed="false">ISA</button>
+          <button type="button" class="pf39-chip" data-acct-filter="taxfree" aria-pressed="false">연금·IRP</button>
+        </div>
+      </div>
     </div>
-    <div class="pfp-allnote" id="pfpAllNote" hidden>전체 보기는 모든 계좌를 합산한 화면이에요. 종목을 추가·수정하려면 계좌 칩을 선택하세요.</div>
+    <div class="pfp-allnote" id="pfpAllNote" hidden>전체 보기는 모든 포트폴리오를 합산한 화면이에요. 종목을 추가·수정하려면 포트폴리오를 선택하세요.</div>
 
     <!-- 월별 배당에 저장된 종목이 있을 때만 보이는 제안 -->
     <div class="pf-suggest" id="calSuggest" hidden role="status">
@@ -1502,13 +1573,6 @@
     </span>
     </div>
 
-    <!-- v39: 계좌 필터 칩 -->
-    <div class="pf39-chips" id="acctChips" role="group" aria-label="계좌 필터">
-      <button type="button" class="pf39-chip on" data-acct-filter="all" aria-pressed="true">전체</button>
-      <button type="button" class="pf39-chip" data-acct-filter="general" aria-pressed="false">일반</button>
-      <button type="button" class="pf39-chip" data-acct-filter="isa" aria-pressed="false">ISA</button>
-      <button type="button" class="pf39-chip" data-acct-filter="taxfree" aria-pressed="false">연금·IRP</button>
-    </div>
     <!-- v44-12: 별칭(메모) 필터 칩 2줄 — 보유 종목에 별칭이 하나라도 있을 때만 표시 -->
     <div class="pf39-chips pf39-memo-chips" id="memoChips" role="group" aria-label="별칭 필터" hidden></div>
 
@@ -1553,11 +1617,14 @@
       </div>
     </div>
 
-    <!-- v44-34: 배당 보기 전용 [세후 | 세전] 토글 — 배당 모드일 때만 표시 -->
+    <!-- v44-34: 배당 보기 전용 [세후 | 세전] — v44-90 드롭다운(세후 ▾)으로 통일 -->
     <div class="pf39-taxrow" id="taxRow" hidden>
-      <div class="pf39-seg pf39-taxseg" id="taxModeSeg" role="group" aria-label="배당 세후·세전 기준">
-        <button type="button" data-tax="after" class="on" aria-pressed="true">세후</button>
-        <button type="button" data-tax="before" aria-pressed="false">세전</button>
+      <div class="taxdrop" id="taxModeSeg" data-taxdrop-name="배당 기준">
+        <button type="button" class="taxdrop-btn" aria-haspopup="listbox" aria-expanded="false"><span class="taxdrop-val">세후</span><span class="taxdrop-caret" aria-hidden="true">▾</span></button>
+        <div class="taxdrop-menu" role="listbox" aria-label="배당 세후·세전 기준" hidden>
+          <button type="button" role="option" data-tax="after" data-taxdrop-mode="after" data-taxdrop-label="세후" class="on" aria-selected="true" aria-pressed="true">세후</button>
+          <button type="button" role="option" data-tax="before" data-taxdrop-mode="before" data-taxdrop-label="세전" aria-selected="false" aria-pressed="false">세전</button>
+        </div>
       </div>
     </div>
 
@@ -1581,9 +1648,13 @@
           </div>
           <!-- v44-46: 비중 카드 전용 [세후 | 세전](배당 모드일 때만 표시) · [원 | $] 토글 -->
           <div class="wc-top-r">
-            <div class="pf39-seg pf39-taxseg wc-tax-seg" id="wcTaxSeg" role="group" aria-label="배당 세후·세전 기준" hidden>
-              <button type="button" data-wctax="after" class="on" aria-pressed="true">세후</button>
-              <button type="button" data-wctax="before" aria-pressed="false">세전</button>
+            <!-- v44-46: 비중 카드 전용 [세후 | 세전](배당 모드일 때만 표시) — v44-90 세후 ▾ 드롭다운 -->
+            <div class="taxdrop wc-tax-seg" id="wcTaxSeg" data-taxdrop-name="배당 기준" hidden>
+              <button type="button" class="taxdrop-btn" aria-haspopup="listbox" aria-expanded="false"><span class="taxdrop-val">세후</span><span class="taxdrop-caret" aria-hidden="true">▾</span></button>
+              <div class="taxdrop-menu" role="listbox" aria-label="배당 세후·세전 기준" hidden>
+                <button type="button" role="option" data-wctax="after" data-taxdrop-mode="after" data-taxdrop-label="세후" class="on" aria-selected="true" aria-pressed="true">세후</button>
+                <button type="button" role="option" data-wctax="before" data-taxdrop-mode="before" data-taxdrop-label="세전" aria-selected="false" aria-pressed="false">세전</button>
+              </div>
             </div>
             <div class="pf39-seg pf39-taxseg wc-cur-seg" id="wcCurSeg" role="group" aria-label="표시 통화">
               <button type="button" data-wccur="krw" class="on" aria-pressed="true">원</button>
@@ -1609,11 +1680,11 @@
     <!-- v44-46: 비중 전용 화면 — 내 포트폴리오(자산)로 돌아가는 작은 링크 1개 -->
     <a class="wf-back" id="wfBack" href="./portfolio.html">← 내 포트폴리오에서 종목 편집하기</a>
 
-    <!-- v39: [관리] [+ 자산 추가] -->
+    <!-- v44-90: 큰 메인 버튼은 [자산 추가]만 · [관리 ▾]는 환율·백업·복원까지 한 메뉴로 묶는 작은 링크 -->
     <div class="pf39-acts">
-      <button type="button" class="pf39-act" id="manageBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>관리</button>
       <button type="button" class="pf39-act pri" id="addAssetBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>자산 추가</button>
     </div>
+    <button type="button" class="pf39-mnglink" id="manageBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="mngSheet">관리 <span class="pf39-mnglink-caret" aria-hidden="true">▾</span></button>
     <p class="pf-fxnote" id="pfFxNote" aria-label="적용 환율"></p>
 
     <!-- v44-43: 하단 접힘 — 얇은 텍스트 링크형 아코디언 1단 (v44-48: 계산 기준·한계 제거 → 3종) -->
@@ -1696,52 +1767,6 @@
 
     <!-- v44-55: `다른 탭으로 이어서 보기 · 전체 연동` 7카드 삭제 (예상 배당·한도 자세히 + 환율·백업·복원만 유지) -->
 
-    <!-- 보조 기능: 환율 · 백업 · 복원 (접이식) -->
-    <details class="aux" id="auxHoldings">
-    <summary><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>환율 · 백업 · 복원</summary>
-    <div class="aux-body">
-    <div class="field">
-    <div class="field-top">
-    <label for="fxInput">적용 환율 (원/달러)</label>
-    <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
-    </div>
-    <div class="input-row">
-    <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
-    <span class="unit">원</span>
-    </div>
-    <p class="hint">ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용해요. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
-    </div>
-
-    <hr class="divider" />
-
-    <div class="backup-row">
-    <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
-    <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
-    </div>
-    <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요. 배당 기록도 함께 백업돼요.</p>
-    <div class="backup-msg" id="backupMsg" role="status"></div>
-
-    <div class="backup-box" id="copyBox" hidden>
-    <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
-    <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
-    <div class="backup-actions">
-    <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
-    </div>
-    </div>
-
-    <div class="backup-box" id="restoreBox" hidden>
-    <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
-    <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
-    <div class="backup-actions">
-    <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
-    <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
-    </div>
-    <div class="backup-msg" id="restoreMsg" role="status"></div>
-    </div>
-
-    <p class="device-note" id="privacyNote"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
-    </div>
-    </details>
 
     </details>
     </div>
@@ -1903,7 +1928,7 @@
   <section class="pf39-sheet pf39-sheet-tall" id="manageSheet" role="dialog" aria-modal="true" aria-labelledby="manageSheetTitle" hidden>
     <div class="pf39-handle" aria-hidden="true"></div>
     <div class="pf39-shead">
-      <h2 id="manageSheetTitle">관리</h2>
+      <h2 id="manageSheetTitle">종목 관리</h2>
       <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
     </div>
     <p class="pf39-hint" id="manageHint">티커를 바꾸거나 수량 −/＋, 계좌 · 계좌 별칭(증권사) · 평단가를 고치면 바로 저장되고 다른 탭에도 자동 연동돼요. 해외 종목 평단가는 <b>달러 평단가 + 매수 환율(선택)</b> 또는 <b>원화 평단가</b> 중 편한 방식으로 넣어요. 최대 50종목 · 국내 종목은 6자리.KS 형식(예: 005930.KS)</p>
@@ -1922,6 +1947,73 @@
       <button type="button" class="pf39-single-all" id="manageSeeAll">전체 종목 관리 보기 →</button>
     </div>
     <p class="pf39-sheet-note"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>입력값은 이 기기에만 저장 · 서버 전송 없음</p>
+  </section>
+
+  <!-- v44-90: [관리 ▾] 메뉴 시트 — 종목 관리 · 환율 · 백업 · 복원을 한 메뉴로 -->
+  <section class="pf39-sheet" id="mngSheet" role="dialog" aria-modal="true" aria-labelledby="mngSheetTitle" hidden>
+    <div class="pf39-handle" aria-hidden="true"></div>
+    <div class="pf39-shead">
+      <h2 id="mngSheetTitle">관리</h2>
+      <button type="button" class="pf39-x" data-close-sheet aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+    </div>
+    <div class="pf39-mngmenu" id="mngMenu">
+      <button type="button" class="pf39-mngrow" id="mngManageRow">
+        <span class="pf39-mngrow-t"><b>종목 관리</b><small>종목 추가·수정·삭제 · 평단가 · CSV · 잔고 캡처</small></span>
+        <svg class="pf39-mngrow-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+      <button type="button" class="pf39-mngrow" id="mngAuxRow">
+        <span class="pf39-mngrow-t"><b>환율 · 백업 · 복원</b><small>적용 환율 · 백업 코드 복사 / 불러오기</small></span>
+        <svg class="pf39-mngrow-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="pf39-mngaux" id="mngAuxPane" hidden>
+      <button type="button" class="pf39-back" id="mngAuxBack">← 관리로 돌아가기</button>
+    <details class="aux" id="auxHoldings" open>
+    <summary><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>환율 · 백업 · 복원</summary>
+    <div class="aux-body">
+    <div class="field">
+    <div class="field-top">
+    <label for="fxInput">적용 환율 (원/달러)</label>
+    <span class="field-val" id="fxSourceLabel">불러오는 중…</span>
+    </div>
+    <div class="input-row">
+    <input id="fxInput" type="number" min="500" max="3000" step="0.01" inputmode="decimal" />
+    <span class="unit">원</span>
+    </div>
+    <p class="hint">ECB 기준 환율을 자동으로 불러오며, 불러오지 못하면 기본값 1,350원을 적용해요. 직접 고치면 그 값이 다음 방문에도 유지돼요. <button type="button" class="link-btn" id="fxAutoBtn">자동 환율 다시 불러오기</button></p>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="backup-row">
+    <button type="button" class="link-btn" id="copyJsonBtn">백업 코드 복사</button>
+    <button type="button" class="link-btn" id="restoreBtn">백업 불러오기</button>
+    </div>
+    <p class="hint" id="backupHint" style="margin:0 0 8px;">카톡 나에게 보내기나 메모장에 붙여두면, 폰을 바꾸거나 PC에서도 그대로 불러올 수 있어요. 배당 기록도 함께 백업돼요.</p>
+    <div class="backup-msg" id="backupMsg" role="status"></div>
+
+    <div class="backup-box" id="copyBox" hidden>
+    <p class="hint" style="margin:0 0 6px;">자동 복사가 막혀 있으면 아래 글자를 길게 눌러 전체 복사해 주세요.</p>
+    <textarea id="copyInput" readonly aria-label="포트폴리오 백업 코드"></textarea>
+    <div class="backup-actions">
+    <button type="button" class="link-btn" id="copyCloseBtn">닫기</button>
+    </div>
+    </div>
+
+    <div class="backup-box" id="restoreBox" hidden>
+    <p class="hint" style="margin:0 0 6px;">다른 기기에서 ‘백업 코드 복사’로 저장한 내용을 그대로 붙여넣고 ‘불러오기’를 눌러 주세요.</p>
+    <textarea id="restoreInput" placeholder="백업 코드를 여기에 붙여넣어 주세요" aria-label="불러올 포트폴리오 백업 코드"></textarea>
+    <div class="backup-actions">
+    <button type="button" class="btn-primary" id="restoreApplyBtn">불러오기</button>
+    <button type="button" class="link-btn" id="restoreCancelBtn">취소</button>
+    </div>
+    <div class="backup-msg" id="restoreMsg" role="status"></div>
+    </div>
+
+    <p class="device-note" id="privacyNote"><svg class="rl-ic rl-ic-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>이 기기 브라우저에만 안전하게 저장돼요(서버 전송 없음).</p>
+    </div>
+    </details>
+    </div>
   </section>
 
   <div class="pf39-toast" id="pfToast" role="status" hidden></div>
@@ -2145,10 +2237,11 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-89"></script>
-<script src="./demo-session.js?v=44-89"></script>
-<script src="./rl-ledger.js?v=44-89"></script>
-<script src="./rl-sharecard.js?v=44-89"></script>
+<script src="./rl-taxdrop.js?v=44-90"></script>
+<script src="./rl-portfolio.js?v=44-90"></script>
+<script src="./demo-session.js?v=44-90"></script>
+<script src="./rl-ledger.js?v=44-90"></script>
+<script src="./rl-sharecard.js?v=44-90"></script>
 <script>
 (function () {
   "use strict";
@@ -3019,6 +3112,12 @@
     csvSheet: document.getElementById("csvSheet"),
     captureSheet: document.getElementById("captureSheet"),
     manageSheet: document.getElementById("manageSheet"),
+    mngSheet: document.getElementById("mngSheet"), /* v44-90: [관리 ▾] 메뉴 시트 */
+    mngMenu: document.getElementById("mngMenu"),
+    mngAuxPane: document.getElementById("mngAuxPane"),
+    mngManageRow: document.getElementById("mngManageRow"),
+    mngAuxRow: document.getElementById("mngAuxRow"),
+    mngAuxBack: document.getElementById("mngAuxBack"),
     manageSheetTitle: document.getElementById("manageSheetTitle"),
     manageHint: document.getElementById("manageHint"),
     manageSingleFoot: document.getElementById("manageSingleFoot"),
@@ -3738,6 +3837,7 @@
         monAfter: monAfter, monBefore: monBefore,
         yieldPct: yieldPct, yocPct: yocPct, weight: 0,
         avgPrice: avgPrice, avgMode: avgMode, avgFx: avgFx, avgPriceKrw: avgPriceKrw,
+        hasAvg: (avgPrice > 0 || avgPriceKrw > 0), /* v44-90: 평단 미입력 표시용 */
         costKrw: costKrw, profitKrw: profitKrw, returnPct: returnPctKrw, returnPctKrw: returnPctKrw,
         costUsd: costUsd, profitUsd: profitUsd, returnPctUsd: returnPctUsd,
         fxUnreflected: fxUnreflected, usdReturnUnknown: usdReturnUnknown,
@@ -4299,6 +4399,7 @@
         wtbs[wti].classList.toggle("on", wton);
         wtbs[wti].setAttribute("aria-pressed", wton ? "true" : "false");
       }
+      if (window.RLTaxDrop) window.RLTaxDrop.set(wcTaxSeg, taxBefore ? "before" : "after");
     }
     var wcCurSeg = document.getElementById("wcCurSeg");
     if (wcCurSeg) {
@@ -5317,6 +5418,7 @@
         nodes[i].classList.toggle("on", on);
         nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
       }
+      if (window.RLTaxDrop) window.RLTaxDrop.set(els.taxModeSeg, pfView.taxMode === "before" ? "before" : "after");
     }
   }
   /* v44-53: [원 | $] 표시 통화 선택 유지 — 새로고침해도 $ 모드 유지 (TAX_MODE_KEY 와 같은 패턴) */
@@ -5376,7 +5478,7 @@
     }
   }
   var currentSheet = null;
-  var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet", "pfInfoSheet"];
+  var SHEET_IDS = ["addSheet", "searchSheet", "csvSheet", "captureSheet", "manageSheet", "mngSheet", "pfInfoSheet"];
   /* v44-53: 열려 있는 시트 레이어 스택 — 뒤로가기로 맨 위 시트만 닫히도록 RLBackStack 에 쌓는다 */
   var pfSheetStack = [];
   var sheetLayerSeq = 0;
@@ -5459,6 +5561,7 @@
       nodes[i].classList.toggle("on", on);
       nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
+    try { pfPickSyncLabel(); } catch (e) {} /* v44-90: 드롭다운 버튼 라벨에 계좌 필터 반영 */
   }
   /* 공유 필터를 pfView에 반영, 바뀐 값이 있으면 true */
   function applySharedFilterFromStorage() {
@@ -5522,6 +5625,18 @@
       weightOrder.push(row);
       byIdx[x.idx] = row;
     }
+    /* v44-90: 종목 행 비중은 정수로 — 큰 나머지법으로 합이 정확히 100% (96% / 4%) */
+    var intFl = [], intSum = 0;
+    for (var fi = 0; fi < wl.length; fi++) {
+      var rawI = Number(wl[fi].raw) || 0;
+      var flI = Math.floor(rawI + 1e-9);
+      intFl.push({ fl: flI, rem: rawI - flI, i: fi });
+      intSum += flI;
+    }
+    var leftI = Math.max(0, 100 - intSum);
+    var ordI = intFl.slice().sort(function (a, b) { return (b.rem - a.rem) || (a.i - b.i); });
+    for (var oi = 0; oi < ordI.length && leftI > 0; oi++) { intFl[ordI[oi].i].fl += 1; leftI -= 1; }
+    for (var pi = 0; pi < weightOrder.length; pi++) weightOrder[pi].pctInt = intFl[pi].fl;
     return { vis: vis, totalValue: total, totalAfter: totalAfter, totalBefore: totalBefore, weightOrder: weightOrder, weightByIdx: byIdx };
   }
   function pfUsd(krw) { return (Number(krw) || 0) / (state.fxRate || DEFAULT_FX); }
@@ -5729,9 +5844,13 @@
             ? (useUsd ? fmtSignedUsd(pAmt, vRet) : fmtSignedMan(pAmt, vRet))
             : ((up ? "+" : "") + vRet.toFixed(1) + "%");
           sec += '<em class="' + (up ? "up" : "dn") + '">' + esc(lossTxt) + '</em> · ';
+        } else if (!tk.hasAvg) {
+          /* v44-90: 평단을 안 넣은 종목 — 손익 계산에서 빠진 게 아니라 입력 전임을 작은 회색 글씨로 */
+          sec += '<span class="pf39-noavg">평단 미입력</span> · ';
         }
         var wPct = (wRow && isFinite(wRow.weightAdj)) ? wRow.weightAdj : 0;
-        sec += '<span class="pf39-vol-pct">' + (wPct >= 10 ? Math.round(wPct) : wPct.toFixed(1)) + "%</span>";
+        var wPctTxt = (wRow && isFinite(wRow.pctInt)) ? String(wRow.pctInt) : (wPct >= 10 ? String(Math.round(wPct)) : wPct.toFixed(1));
+        sec += '<span class="pf39-vol-pct">' + wPctTxt + "%</span>";
       }
       /* v44-55: 행 제목은 티커 단독(미국) · 국내는 짧은 종목명 — 긴 풀네임은 눌러서 여는 수정 시트에서 */
       var codeTxt = L.codeOf(tk.sym);
@@ -5795,6 +5914,9 @@
     if (!track) return;
     if (!view) view = buildView(model);
     var items = (view && Array.isArray(view.weightOrder)) ? view.weightOrder : [];
+    var wbar = track.closest ? track.closest(".pf39-wbar") : null;
+    /* v44-90: 2종목 이하면 막대·‘상위 2종목 100%’ 숨김 */
+    if (wbar) wbar.classList.toggle("is-few", items.length > 0 && items.length <= 2);
     if (!items.length) {
       track.innerHTML = '<i style="flex:1;background:var(--v-track)"></i>';
       if (cap) cap.textContent = filterLabelOf() ? "이 조건에 해당하는 종목이 없어요" : "종목을 추가하면 비중이 여기에 표시돼요";
@@ -5874,10 +5996,16 @@
     applySheetVisibility(prev);
   }
   function openSheet(name) {
-    /* v44-51: [전체] 합산 보기에서는 종목 편집 시트를 열지 않는다 (계좌를 고르고 수정) */
-    if (name && name !== "pfInfoSheet" && window.RLPortfolio && window.RLPortfolio.isAll()) {
-      toast("전체 보기는 합산 화면이에요 · 계좌 칩을 선택해 수정하세요");
+    /* v44-51: [전체] 합산 보기에서는 종목 편집 시트를 열지 않는다 (계좌를 고르고 수정)
+       v44-90: 관리 메뉴 시트(mngSheet)는 환율·백업·복원도 있어 열어 주고, 종목 관리만 따로 막는다 */
+    if (name && name !== "pfInfoSheet" && name !== "mngSheet" && window.RLPortfolio && window.RLPortfolio.isAll()) {
+      toast("전체 보기는 합산 화면이에요 · 포트폴리오를 선택해 수정하세요");
       return;
+    }
+    if (name === "mngSheet") {
+      /* v44-90: 관리 메뉴는 항상 목록부터 */
+      if (els.mngAuxPane) els.mngAuxPane.hidden = true;
+      if (els.mngMenu) els.mngMenu.hidden = false;
     }
     resetSheetTemp(name || "");
     if (name === "csvSheet") resetCsvSheet();
@@ -7183,6 +7311,11 @@
   }
 
   function bindV39() {
+    /* v44-90: 배당 보기·비중 카드의 [세후 | 세전] → 드롭다운(세후 ▾) 연결 */
+    if (window.RLTaxDrop) {
+      window.RLTaxDrop.attach(els.taxModeSeg);
+      window.RLTaxDrop.attach(document.getElementById("wcTaxSeg"));
+    }
     /* v44-46: 종목 행(.pf39-row) 탭 → [관리] 시트를 열고 그 종목 카드로 스크롤 + 하이라이트 */
     if (els.assetList) els.assetList.addEventListener("click", function (ev) {
       var li = ev.target && ev.target.closest ? ev.target.closest("li.pf39-row[data-idx]") : null;
@@ -7198,6 +7331,7 @@
       syncAcctChipsUI();
       /* v44-15: 고른 계좌 필터를 월별 배당과 공유 */
       saveSharedFilter();
+      try { pfPickClose(); } catch (e2) {} /* v44-90: 계좌 필터를 고르면 드롭다운 닫기 */
       /* v44-12: 계좌 필터도 목록·총 평가액·연 배당·비중을 같은 필터 기준으로 다시 계산 */
       refreshNow();
     });
@@ -7260,7 +7394,19 @@
       saveTaxMode(m);
       refreshNow();
     });
-    if (els.manageBtn) els.manageBtn.addEventListener("click", function () { openSheet("manageSheet"); });
+    if (els.manageBtn) els.manageBtn.addEventListener("click", function () { openSheet("mngSheet"); });
+    /* v44-90: [관리 ▾] 시트 — 종목 관리 / 환율 · 백업 · 복원 */
+    if (els.mngManageRow) els.mngManageRow.addEventListener("click", function () { openSheet("manageSheet"); });
+    if (els.mngAuxRow) els.mngAuxRow.addEventListener("click", function () {
+      if (els.mngMenu) els.mngMenu.hidden = true;
+      if (els.mngAuxPane) els.mngAuxPane.hidden = false;
+      if (els.mngSheet) els.mngSheet.scrollTop = 0;
+    });
+    if (els.mngAuxBack) els.mngAuxBack.addEventListener("click", function () {
+      if (els.mngAuxPane) els.mngAuxPane.hidden = true;
+      if (els.mngMenu) els.mngMenu.hidden = false;
+      if (els.mngSheet) els.mngSheet.scrollTop = 0;
+    });
     if (els.pfAsOf) els.pfAsOf.addEventListener("click", function () { openSheet("pfInfoSheet"); });
     if (els.pfInfoManageBtn) els.pfInfoManageBtn.addEventListener("click", function () { openSheet("manageSheet"); });
     /* v44-47: 단일 종목 수정 모드의 [닫기(저장 완료)] · [전체 종목 관리 보기 →] */
@@ -7555,7 +7701,7 @@
     sheet.classList.toggle("is-single", single);
     if (single) sheet.setAttribute("data-single-idx", String(manageSingleIdx));
     else sheet.removeAttribute("data-single-idx");
-    if (els.manageSheetTitle) els.manageSheetTitle.textContent = single ? (manageSingleLabel(manageSingleIdx) + " 수정") : "관리";
+    if (els.manageSheetTitle) els.manageSheetTitle.textContent = single ? (manageSingleLabel(manageSingleIdx) + " 수정") : "종목 관리";
     if (els.manageSingleFoot) els.manageSingleFoot.hidden = !single;
     var cards = els.holdingList ? els.holdingList.querySelectorAll(".hold-row") : [];
     for (var i = 0; i < cards.length; i++) {
@@ -7584,7 +7730,10 @@
   var PFP = window.RLPortfolio || null;
   var pfpSheetMode = "add", pfpEditId = null;
   var pfpEls = {
-    bar: document.getElementById("pfpBar"), chips: document.getElementById("pfpChips"),
+    root: document.getElementById("pfPick"),
+    pickBtn: document.getElementById("pfPickBtn"),
+    pickLabel: document.getElementById("pfPickLabel"),
+    bar: document.getElementById("pfPickMenu"), chips: document.getElementById("pfpChips"),
     addBtn: document.getElementById("pfpAddBtn"),
     allNote: document.getElementById("pfpAllNote"),
     scrim: document.getElementById("pfpScrim"), sheet: document.getElementById("pfpSheet"),
@@ -7594,24 +7743,55 @@
     close: document.getElementById("pfpSheetClose")
   };
   function pfpIsAll() { return !!(PFP && PFP.isAll()); }
-  /* v44-52: 연필 라인 아이콘 — 선택된 계좌 칩 안(오른쪽 끝)에만 표시. 누르면 이름 수정·삭제 시트 */
+  /* v44-52: 연필 라인 아이콘 — 선택된 계좌 항목 오른쪽에만 표시. 누르면 이름 수정·삭제 시트 */
   var PFP_PEN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+  var PFP_CHECK_SVG = '<svg class="pfpick-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  /* v44-90: 드롭다운 열기/닫기 + 버튼 라벨(현재 포트폴리오 · 계좌 필터) */
+  function pfPickClose() {
+    if (pfpEls.root) pfpEls.root.classList.remove("is-open");
+    if (pfpEls.bar) pfpEls.bar.hidden = true;
+    if (pfpEls.pickBtn) pfpEls.pickBtn.setAttribute("aria-expanded", "false");
+  }
+  function pfPickOpen() {
+    if (!pfpEls.root || !pfpEls.bar) return;
+    pfpEls.root.classList.add("is-open");
+    pfpEls.bar.hidden = false;
+    if (pfpEls.pickBtn) pfpEls.pickBtn.setAttribute("aria-expanded", "true");
+  }
+  function pfPickSyncLabel() {
+    if (!pfpEls.pickLabel) return;
+    var txt = "전체 포트폴리오";
+    if (PFP) {
+      var act = PFP.getActiveId();
+      if (act !== PFP.ALL_ID) {
+        var l = PFP.list();
+        for (var i = 0; i < l.length; i++) if (l[i].id === act) { txt = l[i].name; break; }
+      }
+    }
+    var fl = filterLabelOf();
+    if (fl) txt += " · " + fl;
+    if (pfpEls.pickLabel.textContent !== txt) pfpEls.pickLabel.textContent = txt;
+  }
   function pfpRender() {
     if (!PFP || !pfpEls.chips) return;
     var act = PFP.getActiveId();
     var items = PFP.list();
-    var html = '<button type="button" class="pfp-chip' + (act === PFP.ALL_ID ? " is-on" : "") + '" data-pfp="' + PFP.ALL_ID + '" aria-pressed="' + (act === PFP.ALL_ID ? "true" : "false") + '">전체</button>';
+    /* v44-90: 칩 나열 → 드롭다운 목록 항목(전체 포트폴리오 · 내 계좌 · 아내 계좌) 1개 메뉴 */
+    var allOn = act === PFP.ALL_ID;
+    var html = '<button type="button" class="pfpick-opt' + (allOn ? " is-on" : "") + '" role="option" aria-selected="' + (allOn ? "true" : "false") + '" aria-pressed="' + (allOn ? "true" : "false") + '" data-pfp="' + PFP.ALL_ID + '">' +
+      '<span class="pfpick-opt-t"><b>전체 포트폴리오</b><small>모든 포트폴리오 합산</small></span>' + (allOn ? PFP_CHECK_SVG : '') + '</button>';
     for (var i = 0; i < items.length; i++) {
       var on = items[i].id === act;
-      /* v44-52: 칩 옆 종목 수 숫자 제거(계좌 번호로 오해) · 선택된 계좌 칩에만 연필 아이콘 */
-      html += '<span class="pfp-chipbox' + (on ? " has-pen" : "") + '">' +
-        '<button type="button" class="pfp-chip' + (on ? " is-on" : "") + '" data-pfp="' + esc(items[i].id) + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(items[i].name) + '</button>' +
-        (on ? '<button type="button" class="pfp-pen" data-pfp-edit="' + esc(items[i].id) + '" aria-label="' + esc(items[i].name) + ' 이름 수정 · 삭제" title="이름 · 삭제">' + PFP_PEN_SVG + '</button>' : '') +
-        '</span>';
+      html += '<div class="pfpick-row' + (on ? " is-on" : "") + '">' +
+        '<button type="button" class="pfpick-opt' + (on ? " is-on" : "") + '" role="option" aria-selected="' + (on ? "true" : "false") + '" aria-pressed="' + (on ? "true" : "false") + '" data-pfp="' + esc(items[i].id) + '">' +
+          '<span class="pfpick-opt-t"><b>' + esc(items[i].name) + '</b></span>' + (on ? PFP_CHECK_SVG : '') + '</button>' +
+        (on ? '<button type="button" class="pfpick-pen" data-pfp-edit="' + esc(items[i].id) + '" aria-label="' + esc(items[i].name) + ' 이름 수정 · 삭제" title="이름 · 삭제">' + PFP_PEN_SVG + '</button>' : '') +
+        '</div>';
     }
     pfpEls.chips.innerHTML = html;
-    if (pfpEls.allNote) pfpEls.allNote.hidden = !(act === PFP.ALL_ID);
-    document.body.classList.toggle("pfp-all-mode", act === PFP.ALL_ID);
+    if (pfpEls.allNote) pfpEls.allNote.hidden = !allOn;
+    document.body.classList.toggle("pfp-all-mode", allOn);
+    pfPickSyncLabel();
   }
   function pfpReloadState() {
     var saved = loadState();
@@ -7627,8 +7807,9 @@
   }
   function pfpSetActive(id) {
     if (!PFP) return;
-    if (PFP.getActiveId() === id) return;
+    if (PFP.getActiveId() === id) { pfPickClose(); return; }
     if (!PFP.setActive(id)) return;
+    pfPickClose();
     pfpReloadState();
   }
   function pfpOpenSheet(mode, id) {
@@ -7656,15 +7837,30 @@
   }
   function pfpBind() {
     if (!PFP || !pfpEls.bar) return;
+    /* v44-90: 드롭다운 버튼 열기/닫기 + 바깥 클릭·Esc 닫기 */
+    if (pfpEls.pickBtn) pfpEls.pickBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      if (pfpEls.bar.hidden) pfPickOpen(); else pfPickClose();
+    });
+    document.addEventListener("click", function (ev) {
+      if (!pfpEls.root || pfpEls.bar.hidden) return;
+      if (pfpEls.root.contains(ev.target)) return;
+      pfPickClose();
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && pfpEls.root && !pfpEls.bar.hidden) pfPickClose();
+    });
     pfpEls.chips.addEventListener("click", function (ev) {
-      /* v44-52: 선택된 계좌 칩 안 연필 아이콘 → 이름 수정·삭제 시트 */
+      /* v44-52: 선택된 계좌의 연필 아이콘 → 이름 수정·삭제 시트 */
       var pen = ev.target && ev.target.closest ? ev.target.closest("button[data-pfp-edit]") : null;
-      if (pen) { ev.preventDefault(); pfpOpenSheet("edit", pen.getAttribute("data-pfp-edit")); return; }
+      if (pen) { ev.preventDefault(); pfPickClose(); pfpOpenSheet("edit", pen.getAttribute("data-pfp-edit")); return; }
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-pfp]") : null;
       if (!b) return;
       pfpSetActive(b.getAttribute("data-pfp"));
     });
     if (pfpEls.addBtn) pfpEls.addBtn.addEventListener("click", function () {
+      pfPickClose();
       if (PFP.list().length >= PFP.MAX) { toast("포트폴리오는 최대 " + PFP.MAX + "개까지 만들 수 있어요"); return; }
       pfpOpenSheet("add", null);
     });
@@ -8908,8 +9104,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-89" defer></script>
-<script src="./nav-drawer.js?v=44-89" defer></script>
+<script src="./pwa-banner.js?v=44-90" defer></script>
+<script src="./nav-drawer.js?v=44-90" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

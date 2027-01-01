@@ -790,8 +790,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-89" />
-  <script src="./rl-icons.js?v=44-89"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-90" />
+  <script src="./rl-icons.js?v=44-90"></script>
 </head>
 <body>
 <div class="wrap cal39">
@@ -825,9 +825,13 @@
       <span id="calYearBtnLabel">연도</span><span class="c39-year-caret" aria-hidden="true">▾</span>
     </button>
     <div class="c39-togs">
-      <div class="c39-toggle" id="v39TaxToggle" role="group" aria-label="실수령(세후)·세전 기준">
-        <button type="button" data-tax="after" class="on" aria-pressed="true">실수령(세후)</button>
-        <button type="button" data-tax="before" aria-pressed="false">세전</button>
+      <!-- v44-90: [실수령(세후) | 세전] 세그먼트 → 작은 드롭다운(세후 ▾ · rl-taxdrop.js) -->
+      <div class="taxdrop" id="v39TaxToggle" data-taxdrop-name="배당 기준">
+        <button type="button" class="taxdrop-btn" aria-haspopup="listbox" aria-expanded="false"><span class="taxdrop-val">세후</span><span class="taxdrop-caret" aria-hidden="true">▾</span></button>
+        <div class="taxdrop-menu" role="listbox" aria-label="실수령(세후)·세전 기준" hidden>
+          <button type="button" role="option" data-tax="after" data-taxdrop-mode="after" data-taxdrop-label="세후" class="on" aria-selected="true" aria-pressed="true">실수령(세후)</button>
+          <button type="button" role="option" data-tax="before" data-taxdrop-mode="before" data-taxdrop-label="세전" aria-selected="false" aria-pressed="false">세전</button>
+        </div>
       </div>
       <div class="cur-toggle" id="curToggle" role="group" aria-label="표시 통화 (원화·달러)">
         <button type="button" data-cur="KRW" class="on" aria-pressed="true">₩ 원화</button>
@@ -909,9 +913,13 @@
         <label id="taxModeTitle">세금 적용</label>
         <span class="field-val" id="taxModeLabel">세후 기준</span>
       </div>
-      <div class="chip-row" id="taxModeChips" role="group" aria-labelledby="taxModeTitle">
-        <button type="button" class="chip active" data-mode="after">세후 (미국 15% / 국내 15.4% 자동 차감)</button>
-        <button type="button" class="chip" data-mode="before">세전</button>
+      <!-- v44-90: [세후 | 세전] 긴 칩 대신 드롭다운 하나로 -->
+      <div class="taxdrop" id="taxModeChips" data-taxdrop-name="세금 적용">
+        <button type="button" class="taxdrop-btn" aria-haspopup="listbox" aria-expanded="false"><span class="taxdrop-val">세후</span><span class="taxdrop-caret" aria-hidden="true">▾</span></button>
+        <div class="taxdrop-menu is-wide" role="listbox" aria-labelledby="taxModeTitle" hidden>
+          <button type="button" role="option" data-mode="after" data-taxdrop-mode="after" data-taxdrop-label="세후" aria-selected="true" aria-pressed="true">세후 (미국 15% / 국내 15.4% 자동 차감)</button>
+          <button type="button" role="option" data-mode="before" data-taxdrop-mode="before" data-taxdrop-label="세전" aria-selected="false" aria-pressed="false">세전</button>
+        </div>
       </div>
     </div>
 
@@ -1060,9 +1068,10 @@
   <p class="hint">금융소득 2,000만 원 한도는 <strong>일반계좌의 세전 연 배당(이자 포함) 기준</strong>이며, 해외 배당은 원천징수 전 금액으로 합산됩니다. 초과 시 종합과세·건보료가 달라질 수 있으니 <a href="./" id="hintCalcLink">배당·세금 계산기에서 정확히 확인 →</a></p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-89"></script>
-<script src="./demo-session.js?v=44-89"></script>
-<script src="./rl-ledger.js?v=44-89"></script>
+<script src="./rl-taxdrop.js?v=44-90"></script>
+<script src="./rl-portfolio.js?v=44-90"></script>
+<script src="./demo-session.js?v=44-90"></script>
+<script src="./rl-ledger.js?v=44-90"></script>
 <script>
 (function () {
   "use strict";
@@ -2859,6 +2868,7 @@
       btns[i].classList.toggle("on", on);
       btns[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
+    if (window.RLTaxDrop) window.RLTaxDrop.set(tg, state.taxMode === "before" ? "before" : "after");
   }
 
   /* ================================================================
@@ -4102,13 +4112,16 @@
    * 이벤트 바인딩 · 초기화
    * ================================================================ */
   function syncTaxChips() {
-    var chips = els.taxModeChips.querySelectorAll(".chip");
+    var chips = els.taxModeChips.querySelectorAll("button[data-mode]");
     for (var i = 0; i < chips.length; i++) {
       var active = chips[i].getAttribute("data-mode") === state.taxMode;
       chips[i].classList.toggle("active", active);
+      chips[i].classList.toggle("on", active);
       chips[i].setAttribute("aria-pressed", active ? "true" : "false");
+      chips[i].setAttribute("aria-selected", active ? "true" : "false");
     }
     els.taxModeLabel.textContent = state.taxMode === "before" ? "세전 기준" : "세후 기준";
+    if (window.RLTaxDrop) window.RLTaxDrop.set(els.taxModeChips, state.taxMode === "before" ? "before" : "after");
   }
 
   function bindStaticEvents() {
@@ -4122,9 +4135,10 @@
     var icsBtn = document.getElementById("icsBtn");
     if (icsBtn) icsBtn.addEventListener("click", downloadDividendIcs);
 
-    // 세금 토글
+    // 세금 토글 (v44-90: 드롭다운)
+    if (window.RLTaxDrop) window.RLTaxDrop.attach(els.taxModeChips);
     els.taxModeChips.addEventListener("click", function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest(".chip") : null;
+      var btn = e.target && e.target.closest ? e.target.closest("button[data-mode]") : null;
       if (!btn) return;
       var mode = btn.getAttribute("data-mode");
       if (mode !== "after" && mode !== "before") return;
@@ -4231,6 +4245,7 @@
   function bindV39TaxToggle() {
     var tg = document.getElementById("v39TaxToggle");
     if (!tg) return;
+    if (window.RLTaxDrop) window.RLTaxDrop.attach(tg);
     tg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-tax]") : null;
       if (!b) return;
@@ -4769,9 +4784,9 @@
 <div class="rlp-ov" id="rlpOverlay" role="dialog" aria-modal="true" aria-label="배당 월급명세서 미리보기" hidden>
   <iframe class="rlp-ov-frame" id="rlpOverlayFrame" title="배당 월급명세서 미리보기" src="about:blank"></iframe>
 </div>
-<script src="./pwa-banner.js?v=44-89" defer></script>
-<script src="./rl-info.js?v=44-89" defer></script>
-<script src="./nav-drawer.js?v=44-89" defer></script>
+<script src="./pwa-banner.js?v=44-90" defer></script>
+<script src="./rl-info.js?v=44-90" defer></script>
+<script src="./nav-drawer.js?v=44-90" defer></script>
 <script>
 /* v44-80: '배당 월급명세서 보기' — 홈·월별 배당에서 탭 이동 없이 오버레이(iframe ?embed=1&open=payslip)로 명세서를 열고,
    닫기(X·배경·뒤로가기)하면 보던 화면 그대로 돌아온다. (결과가 없거나 로드가 늦으면 기존 ./?open=payslip 이동으로 폴백) */

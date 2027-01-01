@@ -120,15 +120,20 @@
   var CSS_TEXT = [
     /* 리스트(전체) 배지 — 기존 c39-bdg / home 카드 */
     /* v44-25: 정식 웜 다크 테마 — 달력·배지·리스트를 어두운 배경에서도 선명하게 */
-    ".rlcal-ctrls{margin-top:10px}",
-    ".rlcal-top{display:flex;justify-content:flex-end;align-items:center;gap:8px}",
-    ".rlcal-scope{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--field,#F5F6F8)}",
-    ".rlcal-scope button{appearance:none;border:0;background:transparent;padding:6px 13px;border-radius:999px;font:inherit;font-size:12.5px;font-weight:700;line-height:17px;color:#5C6963;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}",
+    ".rlcal-ctrls{margin-top:10px;min-width:0}",
+    ".rlcal-top{display:flex;justify-content:flex-end;align-items:center;gap:5px;flex-wrap:nowrap}",
+    ".rlcal-scope{display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:var(--field,#F5F6F8)}",
+    ".rlcal-scope button{appearance:none;border:0;background:transparent;height:26px;padding:0 9px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:700;line-height:1;color:#5C6963;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}",
     ".rlcal-scope button.on{background:#FFFFFF;color:#123C2D;font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
     ".rlcal-scope button:focus-visible,.rlcal-viewseg button:focus-visible,.rlcal-navbtn:focus-visible,.rlcal-cell:focus-visible,.rlcal-more:focus-visible{outline:2px solid #123C2D;outline-offset:2px}",
-    ".rlcal-viewseg{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:8px;padding:3px;border-radius:14px;background:var(--field,#F5F6F8)}",
-    ".rlcal-viewseg button{appearance:none;border:0;background:transparent;height:34px;border-radius:11px;font:inherit;font-size:13px;font-weight:700;color:#5C6963;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent}",
+    ".rlcal-viewseg{display:inline-flex;align-items:center;gap:1px;padding:2px;border-radius:999px;background:var(--field,#F5F6F8)}",
+    ".rlcal-viewseg button{appearance:none;border:0;background:transparent;height:26px;padding:0 9px;border-radius:999px;font:inherit;font-size:11.5px;font-weight:700;line-height:1;color:#5C6963;letter-spacing:-.01em;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}",
     ".rlcal-viewseg button.on{background:#FFFFFF;color:#123C2D;font-weight:800;box-shadow:0 1px 3px rgba(18,25,22,.12)}",
+    /* v44-90: 배지·보조줄을 대신하는 한 줄 통합 상태 문구 — 금액 확정(딥그린) · 배당락 추정(블루) */
+    ".rlcal-stat{display:inline-block;min-width:0;font-size:11.5px;font-weight:700;line-height:16px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+    ".rlcal-stat.sure{color:#1f6357}",
+    ".rlcal-stat.est{color:#1D4ED8}",
+    ".rlcal-info .rlcal-stat{display:block}",
     ".rlcal-cal{margin-top:2px}",
     ".rlcal-cal[hidden]{display:none}",
     ".rlcal-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}",
@@ -247,6 +252,8 @@
     "  :root:not([data-theme=\"light\"]) .rlcal-wsubtx{color:#B6ABA0}",
     "  :root:not([data-theme=\"light\"]) .rlcal-amtlab.sure{color:#6FD0BA}",
     "  :root:not([data-theme=\"light\"]) .rlcal-amtlab.est{color:#93C5FD}",
+    "  :root:not([data-theme=\"light\"]) .rlcal-stat.sure{color:#6FD0BA}",
+    "  :root:not([data-theme=\"light\"]) .rlcal-stat.est{color:#93C5FD}",
     "}",
     ":root[data-theme=\"dark\"] .rlcal-scope{background:#26221E}",
     ":root[data-theme=\"dark\"] .rlcal-scope button{color:#B6ABA0}",
@@ -299,6 +306,8 @@
     ":root[data-theme=\"dark\"] .rlcal-wsubtx{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rlcal-amtlab.sure{color:#6FD0BA}",
     ":root[data-theme=\"dark\"] .rlcal-amtlab.est{color:#93C5FD}",
+    ":root[data-theme=\"dark\"] .rlcal-stat.sure{color:#6FD0BA}",
+    ":root[data-theme=\"dark\"] .rlcal-stat.est{color:#93C5FD}",
     /* v44-88: ‘지급 예정’ 배지 — 배당락 추정(점선 블루)과 구분되는 딥그린 은은한 배지 */
     ".rlcal-bdg.pay-w,.c39-bdg.pay,.rlcal-wbdg.pay{background:#E3F1E9;color:#14532D;border:1px solid #2F7D5B}",
     "@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) .rlcal-bdg.pay-w,:root:not([data-theme=\"light\"]) .c39-bdg.pay,:root:not([data-theme=\"light\"]) .rlcal-wbdg.pay{background:#143024;color:#8FE0B0;border:1px solid #3E9B72}}",
@@ -844,10 +853,10 @@
             '<button type="button" data-rlcal-scope="mine" aria-pressed="true">내 종목</button>' +
             '<button type="button" data-rlcal-scope="all" aria-pressed="false">전체</button>' +
           '</div>' +
-        '</div>' +
-        '<div class="rlcal-viewseg" role="group" aria-label="보기 방식">' +
-          '<button type="button" data-rlcal-view="list" aria-pressed="true">리스트</button>' +
-          '<button type="button" data-rlcal-view="calendar" aria-pressed="false">달력</button>' +
+          '<div class="rlcal-viewseg" role="group" aria-label="보기 방식">' +
+            '<button type="button" data-rlcal-view="list" aria-pressed="true">리스트</button>' +
+            '<button type="button" data-rlcal-view="calendar" aria-pressed="false">달력</button>' +
+          '</div>' +
         '</div>';
       controlsEl.setAttribute("data-rlcal-ready", "1");
       controlsEl.addEventListener("click", function (ev) {
@@ -929,45 +938,43 @@
     }
 
     /* ----- 리스트(전체) ----- */
+    /* v44-90: ‘지급 예정 · 지급일 추정 · 확정·세후’가 섞이던 배지·보조줄을 한 줄 문구로 통합
+     *   · 금액 확정 · 지급일 01-15   (배당락 확정 + 지급일 공시)
+     *   · 금액 확정 · 지급일 미정     (배당락 확정 + 지급일 공시 전)
+     *   · 금액 확정 · 지급 예정       (지급일 공시 · 아직 지급 전)
+     *   · 금액 확정 · 지급일 예상     (지급일 미공시 · 배당락 + 7일 추정)
+     *   · 금액 확정 · 지급 완료       (지급일 지남 · 입금 유예 2일 이내)
+     *   · 배당락 추정 · 예상 금액     (최근 1년 지급 이력 주기 추정) */
+    function statusLineOf(ev, isMineScope) {
+      if (ev.kind === "ex") {
+        if (ev.determ === "estimated") return "배당락 추정 · 예상 금액" + (!isMineScope && ev.freqLabel ? " · " + ev.freqLabel : "");
+        if (ev.payDate) return "금액 확정 · 지급일 " + mmdd(ev.payDate);
+        return "금액 확정 · 지급일 미정";
+      }
+      if (ev.determ === "paid") return "금액 확정 · 지급 완료";
+      if (ev.payEst || (ev.pendingPay && !ev.payDate)) return "금액 확정 · 지급일 예상";
+      return "금액 확정 · 지급 예정";
+    }
     function allListRowHtml(it, todayStr) {
       var p = parseYmd(it.ymd);
       var mm = p ? p.mo : 0, dd = p ? p.d : 0;
       var du = diffDays(todayStr, it.ymd);
       var dday = du === 0 ? "오늘" : (du > 0 ? "D-" + du : "D+" + (-du));
-      var badge, bcls;
-      if (it.kind === "ex") {
-        if (it.determ === "estimated") { badge = "배당락 추정"; bcls = "est"; }
-        else { badge = "배당락 확정"; bcls = "exs"; }
-      } else {
-        badge = it.determ === "paid" ? "지급 확정" : "지급 예정";
-        bcls = "pay";
-      }
-      var sub;
-      if (it.kind === "ex") {
-        if (it.determ === "estimated") sub = (it.freqLabel ? it.freqLabel + " · " : "") + "내 종목";
-        else if (it.refRec) sub = (it.exDate ? "배당락 " + mmdd(it.exDate) + " (확정) · " : "") + "지급 공시 전";
-        else if (it.payDate) sub = "지급 " + mmdd(it.payDate);
-        else if (it.recordDate) sub = "기준일 " + mmdd(it.recordDate) + " · 지급 공시 전";
-        else sub = "지급 공시 전";
-      } else if (it.payEst) {
-        sub = it.exDate ? ("배당락 " + mmdd(it.exDate) + " · 지급일 추정") : "지급일 추정";
-      } else {
-        sub = it.exDate ? ("배당락 " + mmdd(it.exDate) + " (확정)") : "지급 예정";
-      }
+      var bclsShort = it.determ === "estimated" ? "est" : "sure";
+      var status = statusLineOf(it, false);
       var amt = fmtPerShare(it.perShare, it.cur);
       /* v44-56: 전체 리스트도 같은 종목명 규칙 — 미국·해외는 티커 단독, 국내는 짧은 종목명 · 보조줄 중복 티커 제거 */
       var nm = listNameOf(it.sym, it.name || it.sym);
-      var subCode = listSubOf(it.code + " · " + sub, it.code, nm);
       if (kind === "wk") {
         return '<li data-sym="' + esc(it.sym) + '" data-kind="' + esc(it.kind) + '" data-determ="' + esc(it.determ) + '">' +
           '<span class="wd39"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
-          '<span class="wn39"><b>' + esc(nm) + '</b><small class="rlcal-wsub"><span class="rlcal-wbdg ' + bcls + '">' + badge + '</span><span class="rlcal-wsubtx">' + esc(subCode) + '</span></small></span>' +
+          '<span class="wn39"><b>' + esc(nm) + '</b><small class="rlcal-wsub"><span class="rlcal-stat ' + bclsShort + '">' + esc(status) + '</span></small></span>' +
           '<span class="wa39"><b>' + esc(amt) + '</b><small>1주당·세전</small></span>' +
           '</li>';
       }
       return '<li data-sym="' + esc(it.sym) + '" data-kind="' + esc(it.kind) + '" data-determ="' + esc(it.determ) + '">' +
         '<span class="c39-upd"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
-        '<span class="c39-upn"><b>' + esc(nm) + '</b><small class="c39-sub"><span class="c39-bdg ' + bcls + '">' + badge + '</span><span class="c39-subtx">' + esc(subCode) + '</span></small></span>' +
+        '<span class="c39-upn"><b>' + esc(nm) + '</b><small class="c39-sub"><span class="rlcal-stat ' + bclsShort + '">' + esc(status) + '</span></small></span>' +
         '<span class="c39-upa"><b>' + esc(amt) + '</b><small>1주당·세전</small></span>' +
         '</li>';
     }
@@ -1030,26 +1037,10 @@
 
     /* ----- 달력 ----- */
     function detailParts(ev, todayStr, forceMine) {
-      var btxt, bcls;
-      if (ev.kind === "ex") {
-        if (ev.determ === "estimated") { btxt = "배당락 추정"; bcls = "ex-e"; }
-        else { btxt = "배당락 확정"; bcls = "ex-c"; }
-      } else {
-        if (ev.determ === "paid") { btxt = "지급 확정"; bcls = "pay-d"; }
-        else { btxt = "지급 예정"; bcls = "pay-w"; }
-      }
-      var sub, amt, label, sure = false;
+      var amt, label, sure = false;
       var isMineScope = forceMine || state.scope === "mine";
+      var status = statusLineOf(ev, isMineScope);
       if (!isMineScope) {
-        if (ev.kind === "ex") {
-          if (ev.determ === "estimated") sub = ev.code + (ev.freqLabel ? " · " + ev.freqLabel : "") + " · 내 종목";
-          else if (ev.payDate) sub = ev.code + " · 지급 " + mmdd(ev.payDate);
-          else if (ev.recordDate) sub = ev.code + " · 기준일 " + mmdd(ev.recordDate) + " · 지급 공시 전";
-          else sub = ev.code + " · 지급 공시 전";
-        } else {
-          sub = ev.code + (ev.exDate ? " · 배당락 " + mmdd(ev.exDate) : "");
-          if (ev.payEst) sub += " · 지급일 추정";
-        }
         amt = fmtPerShare(ev.perShare, ev.cur);
         label = "1주당·세전";
       } else {
@@ -1060,30 +1051,17 @@
         var won = (Number(ev.perShare) || 0) * (Number(ev.qty) || 0) * rate * (before ? 1 : (1 - tax));
         amt = isUsd() ? fmtUsdMoney(won / fx) : fmtKrw(won);
         sure = ev.kind === "pay" || ev.determ === "confirmed" || ev.determ === "paid";
-        label = sure ? (before ? "확정·세전" : "확정·세후") : (before ? "예상·세전" : "예상·세후");
-        if (ev.kind === "ex") {
-          if (sure) {
-            if (ev.payDate) sub = ev.code + " · 지급 " + mmdd(ev.payDate);
-            else if (ev.recordDate) sub = ev.code + " · 기준일 " + mmdd(ev.recordDate) + " · 지급 공시 전";
-            else sub = ev.code + " · 지급 공시 전";
-          } else {
-            sub = ev.code + (ev.freqLabel ? " · " + ev.freqLabel : "");
-          }
-        } else {
-          sub = ev.code + (ev.exDate ? " · 배당락 " + mmdd(ev.exDate) : " · 지급");
-          if (ev.payEst) sub += " · 지급일 추정";
-        }
+        /* v44-90: 확정·예상 표시는 통합 상태 문구가 맡고, 금액 옆에는 세후·세전만 */
+        label = before ? "세전" : "세후";
       }
-      return { btxt: btxt, bcls: bcls, sub: sub, amt: amt, label: label, sure: sure };
+      return { status: status, amt: amt, label: label, sure: sure, est: ev.determ === "estimated" };
     }
     function detailRowHtml(ev, todayStr) {
       var p = detailParts(ev, todayStr, false);
       /* v44-56: 달력 상세 행도 같은 종목명 규칙 — 미국·해외는 티커 단독, 국내는 짧은 종목명 · 보조줄 중복 티커 제거 */
       var dnm = listNameOf(ev.sym, ev.name);
-      var dsub = listSubOf(p.sub, ev.code, dnm);
       return '<li class="rlcal-row" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
-        '<span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span>' +
-        '<span class="rlcal-info"><b>' + esc(dnm || ev.sym) + '</b><small>' + esc(dsub) + '</small></span>' +
+        '<span class="rlcal-info"><b>' + esc(dnm || ev.sym) + '</b><small><span class="rlcal-stat ' + (p.est ? "est" : "sure") + '">' + esc(p.status) + '</span></small></span>' +
         '<span class="rlcal-amt"><b>' + esc(p.amt) + '</b><small>' + esc(p.label) + '</small></span>' +
         '</li>';
     }
@@ -1099,17 +1077,17 @@
       /* v44-56: 리스트 제목을 portfolio.html과 통일 — 미국·해외는 티커 단독(JEPQ·SPYI), 국내는 짧은 종목명 · 보조줄 중복 티커 제거 */
       var nm = listNameOf(ev.sym, ev.name);
       var amtCls = "rlcal-amtlab " + (p.sure ? "sure" : "est");
-      var subCode = esc(listSubOf(p.sub, ev.code, nm));
+      var statusCls = p.est ? "est" : "sure";
       if (kind === "wk") {
         return '<li class="rlcal-mine-li" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
           '<span class="wd39"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
-          '<span class="wn39"><b>' + esc(nm) + '</b><small class="rlcal-wsub"><span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span><span class="rlcal-wsubtx">' + subCode + '</span></small></span>' +
+          '<span class="wn39"><b>' + esc(nm) + '</b><small class="rlcal-wsub"><span class="rlcal-stat ' + statusCls + '">' + esc(p.status) + '</span></small></span>' +
           '<span class="wa39"><b>' + esc(p.amt) + '</b><small class="' + amtCls + '">' + esc(p.label) + '</small></span>' +
           '</li>';
       }
       return '<li class="rlcal-mine-li" data-sym="' + esc(ev.sym) + '" data-kind="' + esc(ev.kind) + '" data-determ="' + esc(ev.determ) + '">' +
         '<span class="c39-upd"><b>' + mm + "/" + dd + '</b><em>' + dday + '</em></span>' +
-        '<span class="c39-upn"><b>' + esc(nm) + '</b><small class="c39-sub"><span class="rlcal-bdg ' + p.bcls + '">' + p.btxt + '</span><span class="c39-subtx">' + subCode + '</span></small></span>' +
+        '<span class="c39-upn"><b>' + esc(nm) + '</b><small class="c39-sub"><span class="rlcal-stat ' + statusCls + '">' + esc(p.status) + '</span></small></span>' +
         '<span class="c39-upa"><b>' + esc(p.amt) + '</b><small class="' + amtCls + '">' + esc(p.label) + '</small></span>' +
         '</li>';
     }

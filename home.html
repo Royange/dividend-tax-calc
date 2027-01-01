@@ -705,15 +705,11 @@
   /* v44-50: 홈 `이번 달 예상 배당` [세전 | 세후] 세그먼트 토글 — 내 포트폴리오·월별 배당과 공유 키 rl_tax_mode_v1 */
   .h39-ktitle { display: flex; align-items: center; gap: 7px; flex: 1 1 auto; min-width: 0; }
   .h39-ktitle .h39-k { flex: 0 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .h39-taxseg { flex: 0 0 auto; display: inline-flex; align-items: center; height: 26px; padding: 2px; border-radius: 999px; background: var(--v-soft); }
-  .h39-taxseg[hidden] { display: none; }
-  .h39-taxseg button {
-    height: 22px; padding: 0 8px; border: 0; border-radius: 999px; background: transparent;
-    color: var(--v-muted); font: inherit; font-size: 11px; font-weight: 700; line-height: 1;
-    letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  }
-  .h39-taxseg button.on { background: var(--v-card); color: var(--v-accent-ink); font-weight: 800; box-shadow: 0 1px 2px rgba(18,25,22,.12); }
-  .h39-taxseg button:focus-visible { outline: 2px solid var(--v-accent); outline-offset: 1px; }
+  /* v44-90: [세전 | 세후] 세그먼트 → 작은 드롭다운(세후 ▾ · rl-taxdrop.js)으로 통일 */
+  .h39-taxdrop { flex: 0 0 auto; }
+  .h39-taxdrop .taxdrop-btn { height: 26px; padding: 0 7px 0 9px; font-size: 11.5px; }
+  .h39-taxdrop .taxdrop-menu { min-width: 96px; }
+  .h39-taxdrop .taxdrop-menu button { min-height: 36px; font-size: 12.5px; }
   .h39-ledger {
     flex: 0 0 auto; display: inline-flex; align-items: center;
     padding: 4px 10px; border-radius: 999px; border: 1px solid var(--v-line);
@@ -734,8 +730,9 @@
   @keyframes h39skel { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
   @media (prefers-reduced-motion: reduce) { .h39-big #heroAmount[data-div-state="loading"] { animation: none; } }
   @media (max-width: 359px) { .h39-big { font-size: 25px; } .h39-big .u { font-size: 16px; } }
+  /* v44-90: 목표 설정을 히어로 금액 바로 아래 왼쪽으로 이동 */
   .h39-goal {
-    display: flex; align-items: center; gap: 8px; width: 100%; margin: 8px 0 0; padding: 0;
+    display: flex; align-items: center; justify-content: flex-start; gap: 8px; width: 100%; margin: 5px 0 0; padding: 0;
     border: 0; background: none; text-align: left; font: inherit; cursor: pointer; color: var(--v-muted);
   }
   .h39-meta { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
@@ -743,7 +740,7 @@
   .h39-meta b.ac { color: var(--v-accent-ink); font-weight: 800; }
   .h39-caret { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--v-accent-ink); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
   /* v44-45: 목표 설정 OFF — 큰 숫자와 겹치는 "이번 달 예상 N만원" 문구를 숨기고 [목표 설정] 링크만 오른쪽 정렬 1줄 */
-  .h39-goal.is-off { justify-content: flex-end; }
+  .h39-goal.is-off { justify-content: flex-start; }
   .h39-goal.is-off .h39-meta { display: none; }
   .h39-bar { height: 4px; border-radius: 99px; background: var(--v-bar); overflow: hidden; margin-top: 10px; }
   .h39-bar[hidden] { display: none; }
@@ -884,8 +881,10 @@
   .q39-ic svg { width: 24px; height: 24px; display: block; }
 
   /* 섹션 헤더 */
-  .s39-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .s39-h h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; }
+  /* v44-90: 배당 일정 제목 줄 오른쪽에 [내 종목|전체] · [리스트|달력] 칩을 1줄로 */
+  .s39-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; }
+  .s39-h h2 { flex: 0 0 auto; margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; }
+  .s39-h .rlcal-ctrls { margin-top: 0; flex: 0 1 auto; min-width: 0; }
 
   /* 이번 주 배당 */
   .wk39 { padding: 28px 20px 0; }
@@ -979,8 +978,8 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-89" />
-  <script src="./rl-icons.js?v=44-89"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-90" />
+  <script src="./rl-icons.js?v=44-90"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1007,17 +1006,20 @@
       <div class="h39-krow">
         <div class="h39-ktitle">
           <p class="h39-k" id="heroLabel">이번 달 예상 배당</p>
-          <div class="h39-taxseg" id="heroTaxSeg" role="group" aria-label="배당 세전·세후 기준">
-            <button type="button" data-tax="before" aria-pressed="false">세전</button>
-            <button type="button" data-tax="after" class="on" aria-pressed="true">세후</button>
+          <div class="taxdrop h39-taxdrop" id="heroTaxSeg" data-taxdrop-name="배당 기준">
+            <button type="button" class="taxdrop-btn" aria-haspopup="listbox" aria-expanded="false"><span class="taxdrop-val">세후</span><span class="taxdrop-caret" aria-hidden="true">▾</span></button>
+            <div class="taxdrop-menu" role="listbox" aria-label="배당 세전·세후 기준" hidden>
+              <button type="button" role="option" data-tax="after" data-taxdrop-mode="after" data-taxdrop-label="세후" class="on" aria-selected="true" aria-pressed="true">세후</button>
+              <button type="button" role="option" data-tax="before" data-taxdrop-mode="before" data-taxdrop-label="세전" aria-selected="false" aria-pressed="false">세전</button>
+            </div>
           </div>
         </div>
         <a class="h39-ledger" id="heroLedgerBtn" href="./portfolio.html#ledger" aria-label="이번 달 실수령 배당 기록하기">+ 실수령 입력</a>
       </div>
       <p class="h39-big num"><span id="heroAmount" data-div-state="loading">—</span><span class="u">원</span></p>
       <button type="button" class="h39-goal" id="heroGoalBtn" aria-controls="heroGoalEdit" aria-expanded="false" aria-label="올해 배당 목표 설정">
-        <span class="h39-meta" id="heroMeta">연 목표 0만원 / 1,200만원 (0%)</span>
         <span class="h39-caret">목표 설정</span>
+        <span class="h39-meta" id="heroMeta">연 목표 0만원 / 1,200만원 (0%)</span>
       </button>
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
       <div class="h39-limhead">
@@ -1114,11 +1116,11 @@
 
   <!-- ③ 이번 주 배당 (박스 없는 얇은 선 리스트 · 최대 3줄) -->
   <section class="wk39" id="weekSec" aria-label="배당 일정" hidden>
+    <!-- v44-90: [내 종목 | 전체] · [리스트 | 달력] 전환 칩을 제목 줄 오른쪽 1줄로 압축 -->
     <div class="s39-h">
       <h2 id="weekTitle">배당 일정</h2>
+      <div class="rlcal-ctrls" id="weekCtrls"></div>
     </div>
-    <!-- v44-24: [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 배당 달력 뷰 (rl-calview.js) -->
-    <div class="rlcal-ctrls" id="weekCtrls"></div>
     <ul id="weekList"></ul>
     <div class="rlcal-cal" id="weekCal" hidden></div>
     <button type="button" class="wk39-note-btn" id="weekNote" aria-haspopup="dialog" aria-expanded="false" aria-controls="weekInfoSheet"><span>공시 기준 안내</span><span class="wk39-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span></button>
@@ -1136,11 +1138,12 @@
   <p class="wk39-info-body">공식 공시 확정 일정 우선 · 배당락이 지나도 입금 전까지 ‘지급 예정’(지급일 +2일까지) · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-89"></script>
-<script src="./demo-session.js?v=44-89"></script>
-<script src="./rl-ledger.js?v=44-89"></script>
-<script src="./rl-calview.js?v=44-89"></script>
-<script src="./rl-sharecard.js?v=44-89"></script>
+<script src="./rl-taxdrop.js?v=44-90"></script>
+<script src="./rl-portfolio.js?v=44-90"></script>
+<script src="./demo-session.js?v=44-90"></script>
+<script src="./rl-ledger.js?v=44-90"></script>
+<script src="./rl-calview.js?v=44-90"></script>
+<script src="./rl-sharecard.js?v=44-90"></script>
 <script>
 (function () {
   "use strict";
@@ -1941,6 +1944,7 @@
       nodes[i].classList.toggle("on", on);
       nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
+    if (window.RLTaxDrop) window.RLTaxDrop.set(els.heroTaxSeg, heroTaxMode === "before" ? "before" : "after");
   }
   /* v44-88: [내 종목 | 리스트] 보기일 때 세전/세후가 바뀌면 리스트 렌더러(renderSched)를 다시 호출 */
   function refreshMineListOnTax() {
@@ -1950,6 +1954,7 @@
   }
   function bindHeroTax() {
     if (!els.heroTaxSeg) return;
+    if (window.RLTaxDrop) window.RLTaxDrop.attach(els.heroTaxSeg); /* v44-90: 세전/세후 드롭다운 */
     syncHeroTaxUI();
     els.heroTaxSeg.addEventListener("click", function (ev) {
       var b = ev.target && ev.target.closest ? ev.target.closest("button[data-tax]") : null;
@@ -2902,8 +2907,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-89" defer></script>
-<script src="./nav-drawer.js?v=44-89" defer></script>
+<script src="./pwa-banner.js?v=44-90" defer></script>
+<script src="./nav-drawer.js?v=44-90" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
