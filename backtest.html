@@ -743,6 +743,50 @@
       :root:not([data-theme="light"]) { --bt-base: #35A472; --bt-bench: #60A5FA; --bt-off: #5EEAD4; --bt-invest: #9CA3AF; }
     }
     :root[data-theme="dark"] { --bt-base: #35A472; --bt-bench: #60A5FA; --bt-off: #5EEAD4; --bt-invest: #9CA3AF; }
+  /* ================= v44-92: 핵심 지표 목록 3줄 · 최종 자산 크게 · 재투자 비교 [자세히] ================= */
+  .bt-kpi4 { display: block; margin-bottom: 0; }
+  .bt-kpi4 .kpi-hero { display: block; padding: 15px 16px 16px; margin-bottom: 4px; border: 0; border-radius: 14px; }
+  .bt-kpi4 .kpi-hero .kpi-k { font-size: 12.5px; font-weight: 700; color: var(--accent-ink); }
+  .bt-kpi4 .kpi-hero .kpi-v { margin-top: 2px; font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+  .bt-kpi4 .kpi-hero .kpi-m { margin-top: 4px; font-size: 11.5px; }
+  .bt-kpi4 .range-adjust-banner { margin: 0 0 4px; }
+  .kpi-list { list-style: none; margin: 0 0 4px; padding: 0; }
+  .kpi-list li {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 2px; border-top: 1px solid var(--line);
+  }
+  .kpi-list li:first-child { border-top: 0; }
+  .kpi-list .kpi-k { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.35; word-break: keep-all; }
+  .kpi-list .kpi-k small { display: block; margin-top: 1px; font-size: 10.5px; font-weight: 500; color: var(--muted); }
+  .kpi-list .kpi-v { flex: 0 0 auto; margin-top: 0; font-size: 16.5px; font-weight: 700; text-align: right; letter-spacing: -0.01em; }
+  .bt-more { margin: 0; }
+  .bt-more > summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 2px; list-style: none; cursor: pointer;
+    font-size: 12px; font-weight: 600; color: var(--muted);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bt-more > summary::-webkit-details-marker { display: none; }
+  .bt-more > summary .bt-more-toggle { display: inline-flex; align-items: center; gap: 0; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+  .bt-more > summary svg { width: 14px; height: 14px; transition: transform .15s ease; }
+  .bt-more[open] > summary svg { transform: rotate(180deg); }
+  .bt-more > .compare-box { margin-top: 2px; border: 0; background: var(--soft); }
+  /* 상장일 경고 한 줄 + [자세히] 접기 */
+  .range-adjust-banner details.wb-more { margin: 0; }
+  .range-adjust-banner details.wb-more > summary {
+    display: flex; align-items: center; gap: 5px; list-style: none;
+    font-size: 12px; font-weight: 600; line-height: 1.5; color: var(--ink);
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .range-adjust-banner details.wb-more > summary::-webkit-details-marker { display: none; }
+  .range-adjust-banner details.wb-more > summary .wb-ic { flex: 0 0 auto; display: inline-flex; }
+  .range-adjust-banner details.wb-more > summary .wb-ic .rl-ic { width: 15px; height: 15px; color: var(--warn); }
+  .range-adjust-banner details.wb-more > summary .wb-one { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .range-adjust-banner details.wb-more > summary .wb-toggle { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0; font-size: 11.5px; font-weight: 700; color: var(--warn); white-space: nowrap; }
+  .range-adjust-banner details.wb-more > summary .wb-toggle svg { width: 13px; height: 13px; transition: transform .15s ease; }
+  .range-adjust-banner details.wb-more[open] > summary .wb-toggle svg { transform: rotate(180deg); }
+  .range-adjust-banner details.wb-more > .wb-body { margin-top: 5px; padding-top: 6px; border-top: 1px solid var(--line); font-size: 11.5px; font-weight: 500; line-height: 1.5; color: var(--ink); }
+  .range-adjust-banner details.wb-more > .wb-body .wb-tip { margin-top: 4px; }
   </style>
 </head>
 <body>
@@ -816,24 +860,19 @@
         </div>
         <!-- v44-78: 상장일 부족 경고 — 최종 자산 카드 바로 아래 슬림 안내 + 대체 종목 칩 -->
         <div class="notice warn range-adjust-banner" id="rangeAdjustNotice" role="status" hidden></div>
-        <div class="kpi">
-          <div class="kpi-k">연평균 수익률 (CAGR)</div>
-          <div class="kpi-v" id="kpiCagr">—</div>
-          <div class="kpi-m">적립 시점 반영(XIRR)</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">최대 낙폭 (MDD)</div>
-          <div class="kpi-v" id="kpiMdd">—</div>
-          <div class="kpi-m">고점 대비 최대 하락</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">배당 총액</div>
-          <div class="kpi-v good" id="kpiDiv">—</div>
-          <div class="kpi-m" id="kpiDivSub">세전</div>
-        </div>
+        <!-- v44-92: 지표 카드 3개 → 깔끔한 목록 3줄 -->
+        <ul class="kpi-list" id="kpiList" aria-label="핵심 지표 목록">
+          <li><span class="kpi-k">연평균 수익률 (CAGR)<small>적립 시점 반영(XIRR)</small></span><b class="kpi-v" id="kpiCagr">—</b></li>
+          <li><span class="kpi-k">최대 낙폭 (MDD)<small>고점 대비 최대 하락</small></span><b class="kpi-v" id="kpiMdd">—</b></li>
+          <li><span class="kpi-k">배당 총액<small id="kpiDivSub">세전</small></span><b class="kpi-v good" id="kpiDiv">—</b></li>
+        </ul>
       </div>
 
-      <div class="compare-box" id="compareBox" aria-label="배당 재투자 ON/OFF 비교"></div>
+      <!-- v44-92: 재투자 ON/OFF 비교 내역은 [자세히]로 접기 -->
+      <details class="bt-more" id="compareFold">
+        <summary><span>재투자 ON/OFF 비교 내역</span><span class="bt-more-toggle">자세히<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="compare-box" id="compareBox" aria-label="배당 재투자 ON/OFF 비교"></div>
+      </details>
     </section>
 
     <section class="card" aria-label="과거 수익률 비교 차트">
@@ -1279,6 +1318,53 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
    * 백테스트 계산 엔진 (순수 함수 · DOM 없음)
    * ================================================================ */
 
+  /* v44-92: 봉 날짜 통일 — 같은 주봉이라도 Yahoo가 종목마다 기준 요일을 다르게 준다
+   *   (대부분 토요일 00:00 ET · JEPQ·FEPI·MSTY 등은 월요일 00:00 ET · 국내는 월요일 00:00 KST = 일요일 15:00 UTC).
+   *   합집합 달력으로 맞추면 JEPQ(월)와 SCHD(토)가 번갈아 갱신돼 SCHD(벤치마크) 선이 계단처럼 꺾였다.
+   *   → 주봉은 그 주의 '토요일 00:00 UTC'(금요일 종가 뒤), 월봉은 그 달 1일 00:00 UTC로 스냅.
+   *   마지막 진행 중인 주봉은 부분봉 시각(분 단위)으로 합쳐 당일 배당락도 빠지지 않게 한다. */
+  function normalizeBarTimes(pts) {
+    if (!pts || pts.length < 3) return pts;
+    var DAY = 86400;
+    var gaps = [];
+    for (var i = 1; i < pts.length; i++) gaps.push(pts[i].t - pts[i - 1].t);
+    gaps.sort(function (a, b) { return a - b; });
+    var med = gaps[Math.floor(gaps.length / 2)];
+    if (med >= 20 * DAY && med <= 45 * DAY) {
+      for (var m = 0; m < pts.length; m++) {
+        var dm = new Date(pts[m].t * 1000);
+        pts[m].t = Date.UTC(dm.getUTCFullYear(), dm.getUTCMonth(), 1) / 1000;
+      }
+    } else if (med >= 4 * DAY && med <= 10 * DAY) {
+      var hasPartial = pts.length >= 2 && (pts[pts.length - 1].t - pts[pts.length - 2].t) < 6.5 * DAY;
+      var tailT = hasPartial ? Math.floor(pts[pts.length - 1].t / 60) * 60 : 0;
+      var body = hasPartial ? pts.slice(0, pts.length - 1) : pts;
+      var cnt = [0, 0, 0, 0, 0, 0, 0];
+      var modal = 1;
+      for (var w = 0; w < body.length; w++) cnt[new Date(body[w].t * 1000).getUTCDay()]++;
+      for (var k = 0; k < 7; k++) if (cnt[k] > cnt[modal]) modal = k;
+      var shift = modal === 5 ? -4 : ((1 - modal + 7) % 7);
+      if (shift > 3) shift -= 7;
+      for (var w2 = 0; w2 < body.length; w2++) {
+        var dw = new Date(body[w2].t * 1000);
+        var dayStart = Date.UTC(dw.getUTCFullYear(), dw.getUTCMonth(), dw.getUTCDate()) / 1000;
+        var isModal = dw.getUTCDay() === modal;
+        body[w2].t = isModal ? (dayStart + (shift + 5) * DAY) : dayStart;
+      }
+      if (hasPartial) body[body.length - 1].t = tailT;
+      pts = body;
+    }
+    if (pts.length > 1) {
+      var out = [pts[0]];
+      for (var j = 1; j < pts.length; j++) {
+        if (pts[j].t === out[out.length - 1].t) out[out.length - 1] = pts[j];
+        else if (pts[j].t > out[out.length - 1].t) out.push(pts[j]);
+      }
+      pts = out;
+    }
+    return pts;
+  }
+
   function prepareSeries(raw) {
     var ts = Array.isArray(raw.timestamps) ? raw.timestamps : [];
     var closes = Array.isArray(raw.closes) ? raw.closes : [];
@@ -1300,6 +1386,7 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
       pts.push({ t: t, close: c, adj: a });
     }
     pts.sort(function (a, b) { return a.t - b.t; });
+    pts = normalizeBarTimes(pts);
 
     var divs = [];
     if (Array.isArray(raw.dividends)) {
@@ -4065,8 +4152,19 @@ const WORKER_BASE_URL = "https://ronyang-chart.kimjy882.workers.dev";
         : "→ 더 긴 기간은 상장일이 더 오래된 종목으로 바꿔 보세요.";
       adjustNote = prefix + " 대신 " + lateLabel + " 기준 실제 <strong>" + a.years.toFixed(1) + "년</strong>(" +
         fmtMonth(a.startT) + " ~ " + fmtMonth(a.endT) + ")만 계산";
-      elRangeAdjustNotice.innerHTML = RLIcon("warn", "rl-ic rl-ic-inline") + adjustNote +
-        '<div class="wb-tip">' + adjustTip + '</div>' + altHtml;
+      /* v44-92: 한 줄 요약 + [자세히] 안에 전체 설명·대체 종목 */
+      var shortOne = lateSyms.length === 1
+        ? "<strong>" + esc(lateSyms[0]) + "</strong> 상장(" + fmtMonth(lateStart) + ") 기준 <strong>" + a.years.toFixed(1) + "년</strong>만 계산"
+        : "가장 늦게 상장(" + fmtMonth(lateStart) + ") 기준 <strong>" + a.years.toFixed(1) + "년</strong>만 계산";
+      elRangeAdjustNotice.innerHTML =
+        '<details class="wb-more"><summary>' +
+          '<span class="wb-ic">' + RLIcon("warn", "rl-ic") + '</span>' +
+          '<span class="wb-one">' + shortOne + '</span>' +
+          '<span class="wb-toggle">자세히<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>' +
+        '</summary>' +
+        '<div class="wb-body">' + adjustNote + "합니다." +
+          '<div class="wb-tip">' + adjustTip + '</div>' + altHtml +
+        '</div></details>';
       var altBtns = elRangeAdjustNotice.querySelectorAll("button[data-alt-to]");
       for (var bi = 0; bi < altBtns.length; bi++) {
         altBtns[bi].addEventListener("click", function () {
