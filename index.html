@@ -3593,6 +3593,22 @@
     divType = "other";
     saveKey("div_type", divType);
     whtSplit = (pf && pf.hasSplit) ? { us: pf.generalBeforeUS, kr: pf.generalBeforeKR } : null;
+    /* v44-95: 월별 배당(calendar)에서 넘어온 금액도 내 포트폴리오의 해외(15%)·국내(15.4%) 구성을
+       같은 비율로 나눠 원천징수를 맞춘다 → 세금 탭 자동 연동(2026 확정/2027 예상)과 세후 금액 1원 일치 */
+    if (!whtSplit && from === "calendar") {
+      try {
+        var pfC = readPortfolioForCalc();
+        if (pfC && pfC.hasSplit) {
+          var baseW = Number(pfC.generalBeforeUS) + Number(pfC.generalBeforeKR);
+          var wantW = Math.round(divMan * 10000);
+          if (baseW > 0 && wantW > 0) {
+            var krW = Math.round(pfC.generalBeforeKR * wantW / baseW);
+            var usW = wantW - krW;
+            if (usW >= 0 && krW >= 0) whtSplit = { us: usW, kr: krW };
+          }
+        }
+      } catch (e) {}
+    }
     divInput.value = String(divMan);
     divRange.value = Math.min(15000, Math.max(0, divMan));
     saveKey("div_man", divInput.value);
