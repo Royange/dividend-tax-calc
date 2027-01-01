@@ -256,8 +256,9 @@
     ]
   };
 
-  var APP_VERSION = "v44-87";
+  var APP_VERSION = "v44-88";
   var UPDATES = [
+    { ver: "v44-88", text: "홈 ‘배당 일정’ 개편(구 다가오는 배당) — 배당락이 지나도 입금 전까지 ‘지급 예정’으로 유지(rl-calview.js: payDate 없으면 배당락+7일 추정 · 지급일+2일까지 · 딥그린 배지 · 실제 이벤트 단가로 홈 히어로 1월 1,239,489원과 1원 일치 · 세전 토글 즉시 전환) · 리스트는 이번 달(Asia/Seoul) 일정만, 달력 뷰는 월별 자유 · 내 종목·전체 모두 · sw ronyanglab-shell-v44-88", date: "2027-01-01" },
     { ver: "v44-87", text: "다가오는 배당 추정일 중복 수정 + 포트폴리오 세전 1원 일치 — rl-ledger estimateNext() 월배당 다음 배당락은 마지막 배당락보다 최소 반 주기(약 1/4 주기·7일 이상) 떨어져야 함: 전년 12/30·31 배당락(JEPQ·JEPI·JPST 등 1월 몫) 나흘 뒤 1/4을 또 다음 배당락으로 내던 버그 → JEPQ·JEPI 2027-02-01 · GPIQ 01-04 · SPYI·QQQI 01-19 · SCHD 03-10 · portfolio 연 예상 배당(세전)을 달력·홈과 같은 지급월별 반올림 합으로(1~3원 차이 제거) · sw ronyanglab-shell-v44-87", date: "2027-01-01" },
     { ver: "v44-86", text: "애드센스 대응 — 심층 배당·세금 가이드 10편 + articles 목차 허브 신설 · guide.html 카드 링크 · sitemap 11 URL · sw ronyanglab-shell-v44-86", date: "2027-01-01" },
     { ver: "v44-85", text: "가산율 11%/10% 문구 동적화 — 세금 계산기 혼합 입력 국내 일반배당 라벨과 공유 이미지 배당 유형 문구가 선택한 귀속연도(grossUpPct())를 따름(2027년 가산 11% · 2026년 가산 10%) · sw ronyanglab-shell-v44-85", date: "2027-01-01" },

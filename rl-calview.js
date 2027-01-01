@@ -1,8 +1,12 @@
 /*
- * 배당연구소 — v44-27 공용 월간 배당 달력 모듈 (rl-calview.js)
+ * 배당연구소 — v44-27 공용 월간 배당 달력 모듈 (rl-calview.js) · v44-88 ‘배당 일정’ 지급 예정
  * ------------------------------------------------------------------------------------
- * home.html · calendar.html 의 기존 ‘다가오는 배당 · 배당락 일정’ 카드 안에
+ * home.html 의 ‘배당 일정’ 카드 안에
  *   [내 종목 | 전체]  +  [리스트 | 달력]  토글과 월간 달력 뷰를 그립니다.
+ *   · v44-88: 배당락일이 지났어도 지급일(없으면 배당락+7일 추정)이 아직 안 지났거나 지난 뒤 2일
+ *     (증권사 입금 시차 여유) 이내면 ‘지급 예정’(딥그린 배지)으로 유지 — 실제 입금 전에 리스트에서
+ *     사라지지 않습니다. 같은 종목의 ‘다음 배당락(추정)’ 일정과 함께 표시될 수 있어요.
+ *     · listCurrentMonthOnly 옵션(홈): 리스트는 오늘(Asia/Seoul)의 이번 달 일정만, 달력 뷰는 월별 자유 이동.
  *
  *  - 리스트 뷰(내 종목): 각 페이지의 기존 렌더러(renderUpNext / renderSched)가 그대로 그립니다.
  *  - 리스트 뷰(전체)  : data/dividend-calendar.json 의 전체 277종 확정 공시 기준 — 종목별 가장 가까운
@@ -31,6 +35,9 @@
   var DOW = ["일", "월", "화", "수", "목", "금", "토"];
   var DETAIL_INITIAL = 4;
   var LIST_MORE_STEP = 20; /* v44-29: [전체 | 리스트] '+ 20건 더 보기' 펼침 단위 */
+  /* v44-88: 배당락일이 지난 뒤에도 실제 입금 전까지 ‘지급 예정’ 유지 */
+  var PAY_GRACE_DAYS = 2; /* 지급일(payDate) + 2일까지 — 국내 증권사 입금 시차 여유 */
+  var PAY_LAG_DAYS = 7;   /* payDate 미공시 이벤트: 배당락일 + 7일을 지급일 추정 */
 
   /* ---------------------------------------------------------------- 공통 유틸 */
   function pad2(n) { return (n < 10 ? "0" : "") + n; }
@@ -63,6 +70,26 @@
     var a = parseYmd(fromYmd), b = parseYmd(toYmd);
     if (!a || !b) return 0;
     return Math.round((Date.UTC(b.y, b.mo - 1, b.d) - Date.UTC(a.y, a.mo - 1, a.d)) / 86400000);
+  }
+  /* v44-88: 지급 예정 판정 도우미 */
+  function addDaysYmd(ymd, n) {
+    var p = parseYmd(ymd);
+    if (!p) return "";
+    var d = new Date(Date.UTC(p.y, p.mo - 1, p.d) + n * 86400000);
+    return ymdOf(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+  }
+  /* 지급일: 공시 payDate 우선 · 없으면 배당락일 + 7일 추정 */
+  function payInfoOf(payDate, exDate) {
+    var p = validYmd(payDate);
+    if (p) return { ymd: p, est: false };
+    var e = validYmd(exDate);
+    if (!e) return null;
+    return { ymd: addDaysYmd(e, PAY_LAG_DAYS), est: true };
+  }
+  /* 오늘(KST)이 지급일 + 2일 이내인지 — 지나면 리스트에서 빠진다 */
+  function withinPayWindow(todayStr, payYmd) {
+    if (!validYmd(payYmd)) return false;
+    return diffDays(payYmd, todayStr) <= PAY_GRACE_DAYS;
   }
   function fmtKrw(n) {
     var x = Math.round(Number(n) || 0);
@@ -272,6 +299,10 @@
     ":root[data-theme=\"dark\"] .rlcal-wsubtx{color:#B6ABA0}",
     ":root[data-theme=\"dark\"] .rlcal-amtlab.sure{color:#6FD0BA}",
     ":root[data-theme=\"dark\"] .rlcal-amtlab.est{color:#93C5FD}",
+    /* v44-88: ‘지급 예정’ 배지 — 배당락 추정(점선 블루)과 구분되는 딥그린 은은한 배지 */
+    ".rlcal-bdg.pay-w,.c39-bdg.pay,.rlcal-wbdg.pay{background:#E3F1E9;color:#14532D;border:1px solid #2F7D5B}",
+    "@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]) .rlcal-bdg.pay-w,:root:not([data-theme=\"light\"]) .c39-bdg.pay,:root:not([data-theme=\"light\"]) .rlcal-wbdg.pay{background:#143024;color:#8FE0B0;border:1px solid #3E9B72}}",
+    ":root[data-theme=\"dark\"] .rlcal-bdg.pay-w,:root[data-theme=\"dark\"] .c39-bdg.pay,:root[data-theme=\"dark\"] .rlcal-wbdg.pay{background:#143024;color:#8FE0B0;border:1px solid #3E9B72}",
   ].join("\n");
 
   function injectCss() {
@@ -474,17 +505,80 @@
       return out;
     }
 
+    /* ----- v44-88 ‘지급 예정’ 행 만들기 -----
+     *  · pendingFromCalItem   : 공시 달력 확정 이벤트 중 배당락 지났고 지급일이 아직 전인 건(공시 payDate · 없으면 배당락+7일 추정)
+     *  · pendingFromPastEvents: 공시 달력에 없는 최근 배당락 이력(Yahoo · opts.getPastEvents) 중 아직 지급 전인 건
+     *    (공시 달력에 같은 배당락(±3일)이 있으면 공시 쪽 정밀 값만 사용해 중복을 막는다) */
+    function pendingFromCalItem(sym, calIt, todayStr, cur, nm, cd, qty) {
+      var out = [];
+      if (!calIt || !Array.isArray(calIt.events)) return out;
+      var evs = calIt.events;
+      for (var i = 0; i < evs.length; i++) {
+        var ev = evs[i] || {};
+        if (ev.status === "estimated") continue;
+        var amt = Number(ev.amount);
+        if (!(amt > 0)) continue;
+        var ex = validYmd(ev.exDate);
+        if (!ex || ex >= todayStr) continue; /* 아직 배당락 전 → 다음 일정으로 표시 */
+        var info = payInfoOf(ev.payDate, ex);
+        if (!info || !withinPayWindow(todayStr, info.ymd)) continue; /* 지급일 + 2일 지나면 빠짐 */
+        out.push({ kind: "pay", determ: "upcoming", pendingPay: true, payEst: info.est, sym: sym, code: cd, name: nm, cur: cur, perShare: amt, qty: qty || 0, ymd: info.ymd, exDate: ex, payDate: info.est ? "" : info.ymd, recordDate: validYmd(ev.recordDate), freqLabel: "" });
+      }
+      return out;
+    }
+    function pendingFromPastEvents(sym, calIt, todayStr, cur, nm, cd, qty) {
+      var out = [];
+      if (!opts.getPastEvents) return out;
+      var raw = [];
+      try { raw = opts.getPastEvents(sym) || []; } catch (e) { raw = []; }
+      if (!raw.length) return out;
+      var calEx = [];
+      if (calIt && Array.isArray(calIt.events)) {
+        for (var i = 0; i < calIt.events.length; i++) {
+          var cex = validYmd((calIt.events[i] || {}).exDate);
+          if (cex) calEx.push(cex);
+        }
+      }
+      var seen = {};
+      for (var j = 0; j < raw.length; j++) {
+        var pe = raw[j] || {};
+        var ex = validYmd(pe.exDate);
+        var amt = Number(pe.amount);
+        if (!ex || !(amt > 0) || ex >= todayStr) continue;
+        var near = false;
+        for (var c = 0; c < calEx.length; c++) if (Math.abs(diffDays(ex, calEx[c])) <= 3) { near = true; break; }
+        if (near) continue; /* 공시 달력 이벤트는 pendingFromCalItem/공시 payDate 경로로 */
+        var info = payInfoOf(pe.payDate, ex);
+        if (!info || !withinPayWindow(todayStr, info.ymd)) continue;
+        var key = ex + "|" + info.ymd;
+        if (seen[key]) continue;
+        seen[key] = true;
+        out.push({ kind: "pay", determ: "upcoming", pendingPay: true, payEst: info.est, sym: sym, code: cd, name: nm, cur: cur, perShare: amt, qty: qty || 0, ymd: info.ymd, exDate: ex, payDate: info.est ? "" : info.ymd, recordDate: "", freqLabel: pe.freqLabel || "" });
+      }
+      return out;
+    }
+
     /* ----- 전체(확정 공시 + 내 종목 배당락 추정) 인덱스 — calendar 데이터 참조·날짜·보유/추정이 바뀌면 다시 만든다 ----- */
     var allCache = null;
     function getAllIndex(todayStr) {
       var cal = getCalendar();
       var calItems = (cal && cal.items) ? cal.items : null;
       /* v44-29: [전체]에도 '내 종목'의 배당락 추정(파란 점)을 병합 — 확정 공시 미래 일정이 없는 보유 종목만 */
+      /* v44-88: [전체]에도 ‘내 종목’의 지급 예정(공시 달력에 없는 최근 배당락 이력)을 병합 */
       var heldSyms = getHeldSymsForAll();
       var ests = [], estParts = [];
+      var heldPending = [], heldPendingSig = [];
       for (var he = 0; he < heldSyms.length; he++) {
         var hsym = heldSyms[he];
         var hcal = calItems ? calItems[hsym] : null;
+        var hcur = currencyOf(hsym, hcal);
+        var hnm = nameOf(hsym, (hcal && hcal.name) || null);
+        var hcd = codeOf(hsym);
+        var hp = pendingFromPastEvents(hsym, hcal, todayStr, hcur, hnm, hcd, 0);
+        for (var hpi = 0; hpi < hp.length; hpi++) {
+          heldPending.push(hp[hpi]);
+          heldPendingSig.push(hsym + "|" + hp[hpi].exDate + "|" + hp[hpi].ymd + "|" + hp[hpi].perShare);
+        }
         if (calItemHasFutureConfirmed(hcal, todayStr)) continue;
         var hest = null;
         if (opts.getEstimate) { try { hest = opts.getEstimate(hsym); } catch (e) { hest = null; } }
@@ -493,12 +587,20 @@
           estParts.push(hsym + "|" + hest.date + "|" + hest.amount + "|" + (hest.freqLabel || ""));
         }
       }
-      var estSig = estParts.join(";");
+      var estSig = estParts.join(";") + "#" + heldPendingSig.join(";");
       if (allCache && allCache.cal === cal && allCache.today === todayStr && allCache.estSig === estSig) return allCache;
       var idx = { cal: cal, today: todayStr, exByYmd: {}, payByYmd: {}, nextList: [], nextBySym: {}, totalCount: 0, upcomingSymCount: 0, confirmedUpcomingCount: 0, estCount: 0, estSig: estSig, ok: !!(cal && cal.items) };
       if (cal && cal.items) {
         var syms = Object.keys(cal.items);
         idx.totalCount = syms.length;
+        var rows = [], rowSeen = {};
+        var pushRow = function (ev) {
+          if (!ev) return;
+          var key = ev.sym + "|" + ev.kind + "|" + ev.ymd;
+          if (rowSeen[key]) return;
+          rowSeen[key] = true;
+          rows.push(ev);
+        };
         for (var si = 0; si < syms.length; si++) {
           var sym = syms[si];
           var it = cal.items[sym];
@@ -516,27 +618,36 @@
             var pay = validYmd(ev.payDate);
             var rec = validYmd(ev.recordDate);
             var isEst = ev.status === "estimated";
+            /* v44-88: 배당락은 지났지만 지급일(또는 배당락+7일 추정)이 아직 안 지난(지난 뒤 2일 이내) 일정 */
+            var pendInfo = null;
+            if (ex && ex < todayStr && !isEst) {
+              var pi = payInfoOf(pay, ex);
+              if (pi && withinPayWindow(todayStr, pi.ymd)) pendInfo = pi;
+            }
             if (ex) {
               addDay(idx.exByYmd, ex, { kind: "ex", determ: isEst ? "estimated" : "confirmed", sym: sym, code: cd, name: nm, cur: cur, perShare: amt, ymd: ex, exDate: ex, payDate: pay, recordDate: rec, freqLabel: "" });
             }
             if (pay) {
               addDay(idx.payByYmd, pay, { kind: "pay", determ: pay <= todayStr ? "paid" : "upcoming", sym: sym, code: cd, name: nm, cur: cur, perShare: amt, ymd: pay, exDate: ex, payDate: pay, recordDate: rec, freqLabel: "" });
+            } else if (pendInfo && pendInfo.est) {
+              addDay(idx.payByYmd, pendInfo.ymd, { kind: "pay", determ: "upcoming", pendingPay: true, payEst: true, sym: sym, code: cd, name: nm, cur: cur, perShare: amt, ymd: pendInfo.ymd, exDate: ex, payDate: "", recordDate: rec, freqLabel: "" });
+            }
+            if (pendInfo) {
+              pushRow({ kind: "pay", ymd: pendInfo.ymd, determ: "upcoming", pendingPay: true, payEst: pendInfo.est, sym: sym, code: cd, name: nm, cur: cur, perShare: amt, exDate: ex, payDate: pendInfo.est ? "" : pendInfo.ymd, recordDate: rec });
             }
             var cand = null;
             if (ex && ex >= todayStr) cand = { kind: "ex", ymd: ex, refRec: false };
             else if (pay && pay >= todayStr) cand = { kind: "pay", ymd: pay, refRec: false };
-            else if (!pay && rec && rec >= todayStr) cand = { kind: "ex", ymd: rec, refRec: true };
+            else if (!pay && rec && rec >= todayStr && !pendInfo) cand = { kind: "ex", ymd: rec, refRec: true };
             if (cand && (!best || cand.ymd < best.ymd || (cand.ymd === best.ymd && cand.kind === "ex" && best.kind !== "ex"))) {
               cand.sym = sym; cand.code = cd; cand.name = nm; cand.cur = cur; cand.perShare = amt;
               cand.exDate = ex; cand.payDate = pay; cand.recordDate = rec;
-              cand.determ = isEst ? "estimated" : (cand.kind === "pay" ? (pay <= todayStr ? "paid" : "upcoming") : "confirmed");
+              cand.determ = isEst ? "estimated" : (cand.kind === "pay" ? "upcoming" : "confirmed");
               best = cand;
             }
           }
-          if (best) idx.nextBySym[sym] = best;
+          if (best) pushRow(best);
         }
-        idx.nextList = Object.keys(idx.nextBySym).map(function (k) { return idx.nextBySym[k]; });
-        idx.confirmedUpcomingCount = idx.nextList.length;
         /* 내 종목 추정 이벤트 병합 — [전체] 달력·리스트에 파란 점(배당락 추정)으로 표시 */
         for (var e2i = 0; e2i < ests.length; e2i++) {
           var e2 = ests[e2i];
@@ -546,15 +657,22 @@
           var e2cd = codeOf(e2.sym);
           var e2ev = { kind: "ex", determ: "estimated", sym: e2.sym, code: e2cd, name: e2nm, cur: e2cur, perShare: e2.amount, ymd: e2.date, exDate: "", payDate: "", recordDate: "", freqLabel: e2.freqLabel || "", fromMine: true };
           addDay(idx.exByYmd, e2.date, e2ev);
-          if (!idx.nextBySym[e2.sym]) {
-            var e2next = {};
-            for (var e2k in e2ev) if (Object.prototype.hasOwnProperty.call(e2ev, e2k)) e2next[e2k] = e2ev[e2k];
-            idx.nextBySym[e2.sym] = e2next;
-          }
+          pushRow(e2ev);
           idx.estCount++;
         }
-        idx.nextList = Object.keys(idx.nextBySym).map(function (k) { return idx.nextBySym[k]; });
+        /* v44-88: 내 종목 지급 예정(공시 달력에 없는 최근 배당락) 병합 */
+        for (var hpi2 = 0; hpi2 < heldPending.length; hpi2++) {
+          var hpe = heldPending[hpi2];
+          addDay(idx.payByYmd, hpe.ymd, hpe);
+          pushRow(hpe);
+        }
+        idx.nextList = rows;
         sortNextList(idx.nextList);
+        idx.confirmedUpcomingCount = 0;
+        for (var ci = 0; ci < idx.nextList.length; ci++) {
+          if (idx.nextList[ci].determ !== "estimated") idx.confirmedUpcomingCount++;
+          if (!idx.nextBySym[idx.nextList[ci].sym]) idx.nextBySym[idx.nextList[ci].sym] = idx.nextList[ci];
+        }
         idx.upcomingSymCount = idx.nextList.length;
       }
       allCache = idx;
@@ -602,9 +720,18 @@
           if (pay2) {
             if (pay2 >= todayStr) hasFuture = true;
             addDay(idx.payByYmd, pay2, { kind: "pay", determ: pay2 <= todayStr ? "paid" : "upcoming", sym: osym, code: cd, name: nm, cur: cur, perShare: amt2, qty: oqty, ymd: pay2, exDate: ex2, payDate: pay2, recordDate: rec2, freqLabel: "" });
+          } else if (ex2 && ex2 < todayStr) {
+            /* v44-88: 지급일 공시 전 — 배당락일 + 7일을 지급 추정일로 ‘지급 예정’ 유지 */
+            var pinfo2 = payInfoOf("", ex2);
+            if (pinfo2 && withinPayWindow(todayStr, pinfo2.ymd)) {
+              addDay(idx.payByYmd, pinfo2.ymd, { kind: "pay", determ: "upcoming", pendingPay: true, payEst: true, sym: osym, code: cd, name: nm, cur: cur, perShare: amt2, qty: oqty, ymd: pinfo2.ymd, exDate: ex2, payDate: "", recordDate: rec2, freqLabel: "" });
+            }
           }
           if (!pay2 && rec2 && rec2 >= todayStr) hasFuture = true;
         }
+        /* v44-88: 공시 달력에 없는 최근 배당락 이력(Yahoo) 중 배당락은 지났고 아직 지급 전인 일정 → 지급 예정 */
+        var pendEvs = pendingFromPastEvents(osym, calIt, todayStr, cur, nm, cd, oqty);
+        for (var pi2 = 0; pi2 < pendEvs.length; pi2++) addDay(idx.payByYmd, pendEvs[pi2].ymd, pendEvs[pi2]);
         if (!hasFuture && opts.getEstimate) {
           var est = null;
           try { est = opts.getEstimate(osym); } catch (e) { est = null; }
@@ -616,25 +743,66 @@
       return idx;
     }
 
-    /* ----- 내 종목 다가오는 일정 리스트(v44-25) -----
-     * 달력 뷰와 100% 같은 getMineIndex() 결과에서 ‘오늘 이후 가장 가까운 일정 1건/종목’을 뽑는다.
-     *  · 데이터 규칙: dividend-calendar.json 확정 공시 우선, 미공시 종목만 최근 1년 주기 추정 폴백
-     *  · 종목·날짜·금액·배지(배당락 확정/배당락 추정/지급 예정/지급 확정)가 달력 상세 행과 완전히 같다 */
+    /* ----- 내 종목 ‘배당 일정’ 리스트(v44-25 · v44-88) -----
+     * 달력 뷰와 100% 같은 getMineIndex() 결과에서 뽑는다.
+     *  · v44-88: 지급 예정 — 배당락일(exDate)은 지났지만 지급일(payDate, 없으면 배당락+7일 추정)이
+     *    아직 안 지났거나 지난 뒤 2일(증권사 입금 시차) 이내인 일정을 ‘지급 예정’으로 함께 표시.
+     *    같은 종목의 ‘다음 배당락(추정)’ 일정과 나란히 보여 줄 수 있다.
+     *  · listCurrentMonthOnly: 오늘(Asia/Seoul)의 이번 달 일정만 (홈 리스트 · 달력 뷰는 월별 자유). */
     function getMineNextList(todayStr, maxN, horizonDays) {
       todayStr = validYmd(todayStr) ? todayStr : todayYmd();
       var horizon = (horizonDays != null && isFinite(Number(horizonDays))) ? Number(horizonDays) : 120;
+      var monthOnly = !!opts.listCurrentMonthOnly;
+      var curMonth = todayStr.slice(0, 7);
       var idx = getMineIndex(todayStr);
       var hasOrder = !!idx.order;
+      var orderMap = {};
+      if (hasOrder) for (var oi = 0; oi < idx.order.length; oi++) orderMap[idx.order[oi]] = oi;
+      var rows = [], seenRow = {};
+      function pushRow(ev) {
+        if (!ev) return;
+        var key = ev.sym + "|" + ev.kind + "|" + ev.ymd;
+        if (seenRow[key]) return;
+        seenRow[key] = true;
+        rows.push(ev);
+      }
+      function inListMonth(ymd) {
+        return !monthOnly || String(ymd || "").slice(0, 7) === curMonth;
+      }
+      /* (1) 지급 예정 — 배당락은 지났고 지급일(또는 추정일)이 아직 안 지난(지난 뒤 2일 이내 포함) 일정 */
+      var k;
+      for (k in idx.payByYmd) if (Object.prototype.hasOwnProperty.call(idx.payByYmd, k)) {
+        var arrP = idx.payByYmd[k] || [];
+        for (var pi = 0; pi < arrP.length; pi++) {
+          var pev = arrP[pi];
+          if (!pev || pev.kind !== "pay") continue;
+          var pex = validYmd(pev.exDate);
+          if (!pex || pex >= todayStr) continue;             /* 아직 배당락 전이면 (2)의 다음 일정으로 표시 */
+          if (!withinPayWindow(todayStr, pev.ymd)) continue; /* 지급일 + 2일 지나면 자연스럽게 빠짐 */
+          if (horizon >= 0 && diffDays(todayStr, pev.ymd) > horizon) continue;
+          if (!inListMonth(pev.ymd)) continue;
+          var clone = {};
+          for (var ck in pev) if (Object.prototype.hasOwnProperty.call(pev, ck)) clone[ck] = pev[ck];
+          clone.determ = "upcoming"; /* 배당락 지났어도 입금 전 → ‘지급 예정’ 배지 */
+          clone.pendingPay = true;
+          pushRow(clone);
+        }
+      }
+      /* (2) 오늘 이후 가장 가까운 일정 1건/종목 — 기존 (배당락 확정 · 배당락 추정 · 배당락 당일 지급 예정) */
       var best = {};
       function consider(ev) {
         if (!ev) return;
         var ymd = validYmd(ev.ymd);
         if (!ymd || ymd < todayStr) return;
+        if (ev.kind === "pay") {
+          var cex = validYmd(ev.exDate);
+          if ((cex && cex < todayStr) || (!cex && ev.pendingPay)) return; /* 지급 예정 행으로 별도 처리 */
+        }
         if (horizon >= 0 && diffDays(todayStr, ymd) > horizon) return;
+        if (!inListMonth(ymd)) return;
         var cur = best[ev.sym];
         if (!cur || ymd < cur.ymd || (ymd === cur.ymd && ev.kind === "ex" && cur.kind !== "ex")) best[ev.sym] = ev;
       }
-      var k;
       for (k in idx.exByYmd) if (Object.prototype.hasOwnProperty.call(idx.exByYmd, k)) {
         var arrEx = idx.exByYmd[k] || [];
         for (var i = 0; i < arrEx.length; i++) consider(arrEx[i]);
@@ -643,21 +811,20 @@
         var arrPay = idx.payByYmd[k] || [];
         for (var j = 0; j < arrPay.length; j++) consider(arrPay[j]);
       }
-      var orderMap = {};
-      if (hasOrder) for (var oi = 0; oi < idx.order.length; oi++) orderMap[idx.order[oi]] = oi;
-      var out = [];
-      for (var sym in best) if (Object.prototype.hasOwnProperty.call(best, sym)) out.push(best[sym]);
-      out.sort(function (a, b) {
+      for (var bs in best) if (Object.prototype.hasOwnProperty.call(best, bs)) pushRow(best[bs]);
+      rows.sort(function (a, b) {
         if (a.ymd !== b.ymd) return a.ymd < b.ymd ? -1 : 1;
         var ka = a.kind === "ex" ? 0 : 1, kb = b.kind === "ex" ? 0 : 1;
         if (ka !== kb) return ka - kb;
+        var ea = a.determ === "estimated" ? 1 : 0, eb = b.determ === "estimated" ? 1 : 0;
+        if (ea !== eb) return ea - eb;
         var oa = orderMap[a.sym] == null ? 999 : orderMap[a.sym], ob = orderMap[b.sym] == null ? 999 : orderMap[b.sym];
         if (oa !== ob) return oa - ob;
         return a.sym < b.sym ? -1 : (a.sym > b.sym ? 1 : 0);
       });
-      for (var n = 0; n < out.length; n++) out[n] = shallowWithDays(out[n], todayStr);
-      if (maxN != null && isFinite(Number(maxN)) && Number(maxN) >= 0) out = out.slice(0, Number(maxN));
-      return out;
+      for (var n = 0; n < rows.length; n++) rows[n] = shallowWithDays(rows[n], todayStr);
+      if (maxN != null && isFinite(Number(maxN)) && Number(maxN) >= 0) rows = rows.slice(0, Number(maxN));
+      return rows;
     }
     function shallowWithDays(ev, todayStr) {
       var o = {};
@@ -782,6 +949,8 @@
         else if (it.payDate) sub = "지급 " + mmdd(it.payDate);
         else if (it.recordDate) sub = "기준일 " + mmdd(it.recordDate) + " · 지급 공시 전";
         else sub = "지급 공시 전";
+      } else if (it.payEst) {
+        sub = it.exDate ? ("배당락 " + mmdd(it.exDate) + " · 지급일 추정") : "지급일 추정";
       } else {
         sub = it.exDate ? ("배당락 " + mmdd(it.exDate) + " (확정)") : "지급 예정";
       }
@@ -807,10 +976,19 @@
       if (!listEl) return;
       var calState = getCalendarState();
       var idx = getAllIndex(todayStr);
-      /* v44-29: [전체] 건수 — 확정 공시 + 내 종목 배당락 추정 병합 건수 */
-      if (countEl) countEl.textContent = idx.ok
-        ? (idx.estCount > 0 ? ("확정 " + idx.confirmedUpcomingCount + "종 · 추정 " + idx.estCount + "종") : ("확정 " + idx.confirmedUpcomingCount + "종"))
-        : "—";
+      var monthOnly = !!opts.listCurrentMonthOnly;
+      var curMonth = todayStr.slice(0, 7);
+      var list = idx.nextList;
+      /* v44-88: 홈 리스트는 이번 달(오늘 Asia/Seoul) 일정만 */
+      if (monthOnly) list = list.filter(function (it) { return String(it.ymd || "").slice(0, 7) === curMonth; });
+      /* v44-29/88: [전체] 건수 — 표시 리스트 기준 확정 + 내 종목 배당락 추정 병합 건수 */
+      if (countEl) {
+        if (idx.ok) {
+          var cfN = 0, estN = 0;
+          for (var ci = 0; ci < list.length; ci++) { if (list[ci].determ === "estimated") estN++; else cfN++; }
+          countEl.textContent = estN > 0 ? ("확정 " + cfN + "종 · 추정 " + estN + "종") : ("확정 " + cfN + "종");
+        } else countEl.textContent = "—";
+      }
       if (!idx.ok) {
         var msg = calState === "error"
           ? "확정 배당 일정을 불러오지 못했어요. 잠시 후 다시 시도해 주세요."
@@ -819,14 +997,14 @@
         if (moreEl) moreEl.hidden = true;
         return;
       }
-      if (!idx.nextList.length) {
-        listEl.innerHTML = '<li class="' + emptyLiClass + '">다가오는 확정 배당 일정이 없어요.</li>';
+      if (!list.length) {
+        listEl.innerHTML = '<li class="' + emptyLiClass + '">' + (monthOnly ? '이번 달 예정된 배당이 없어요. <a href="./calendar.html">월별 배당 보기 →</a>' : '다가오는 확정 배당 일정이 없어요.') + '</li>';
         if (moreEl) moreEl.hidden = true;
         return;
       }
-      var total = idx.nextList.length;
+      var total = list.length;
       var showCount = Math.max(listMax, Number(state.listAllExpandedCount) || listMax);
-      var show = idx.nextList.slice(0, showCount);
+      var show = list.slice(0, showCount);
       var html = "";
       for (var i = 0; i < show.length; i++) html += allListRowHtml(show[i], todayStr);
       listEl.innerHTML = html;
@@ -870,6 +1048,7 @@
           else sub = ev.code + " · 지급 공시 전";
         } else {
           sub = ev.code + (ev.exDate ? " · 배당락 " + mmdd(ev.exDate) : "");
+          if (ev.payEst) sub += " · 지급일 추정";
         }
         amt = fmtPerShare(ev.perShare, ev.cur);
         label = "1주당·세전";
@@ -892,6 +1071,7 @@
           }
         } else {
           sub = ev.code + (ev.exDate ? " · 배당락 " + mmdd(ev.exDate) : " · 지급");
+          if (ev.payEst) sub += " · 지급일 추정";
         }
       }
       return { btxt: btxt, bcls: bcls, sub: sub, amt: amt, label: label, sure: sure };
@@ -1136,7 +1316,7 @@
       var todayStr = todayYmd();
       var idx = state.scope === "mine" ? getMineIndex(todayStr) : getAllIndex(todayStr);
       function slim(e) {
-        return { kind: e.kind, determ: e.determ, sym: e.sym, name: e.name, cur: e.cur, perShare: e.perShare, qty: e.qty || 0, exDate: e.exDate || "", payDate: e.payDate || "", recordDate: e.recordDate || "", freqLabel: e.freqLabel || "" };
+        return { kind: e.kind, determ: e.determ, sym: e.sym, name: e.name, cur: e.cur, perShare: e.perShare, qty: e.qty || 0, exDate: e.exDate || "", payDate: e.payDate || "", recordDate: e.recordDate || "", freqLabel: e.freqLabel || "", payEst: !!e.payEst, pendingPay: !!e.pendingPay };
       }
       return { ex: (idx.exByYmd[ymd] || []).map(slim), pay: (idx.payByYmd[ymd] || []).map(slim) };
     }
@@ -1162,7 +1342,8 @@
   var NS = root.RLCalView = root.RLCalView || {};
   NS.mount = mount;
   NS._util = {
-    parseYmd: parseYmd, ymdOf: ymdOf, mmdd: mmdd, diffDays: diffDays,
+    parseYmd: parseYmd, ymdOf: ymdOf, mmdd: mmdd, diffDays: diffDays, addDaysYmd: addDaysYmd,
+    payInfoOf: payInfoOf, withinPayWindow: withinPayWindow,
     fmtKrw: fmtKrw, fmtUsdMoney: fmtUsdMoney, fmtPerShare: fmtPerShare, seoulTodayYmd: seoulTodayYmd
   };
 })(typeof window !== "undefined" ? window : this);

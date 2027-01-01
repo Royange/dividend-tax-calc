@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-87** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-88** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -22,7 +22,7 @@
 ### 페이지 (레포 루트)
 | 파일 | 역할 |
 |---|---|
-| `home.html` | 홈 대시보드 — 이번 달 예상 배당([세전\|세후]), 다가오는 배당, 파이어 1줄 카드. 루트 `index.html`의 원본 |
+| `home.html` | 홈 대시보드 — 이번 달 예상 배당([세전\|세후]), 배당 일정(이번 달 리스트 · 월별 달력 · 지급 예정), 파이어 1줄 카드. 루트 `index.html`의 원본 |
 | `index.html` | 세금·건보료 계산기 본체 — `RATES`·`compute()`·`computeWithSplit()`(≈1247·1330행) |
 | `calendar.html` | 월별 배당 — 1~12월 예상 배당·월간 달력 |
 | `portfolio.html` | 내 포트폴리오(보유·평단·수익률·도넛 비중)·배당 실수령 기록·OCR 베타 |
@@ -41,7 +41,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-87'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-88'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -78,6 +78,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-88** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-88 요약: **홈 ‘배당 일정’ 개편 — 지급 예정 유지 · 이번 달만 · 딥그린 배지** — ① 섹션 이름 `다가오는 배당` → `배당 일정` · ② 배당락은 지났지만 아직 입금 전인 배당이 리스트에서 사라지던 문제 수정: `rl-calview.js`가 `payDate`(없으면 배당락+7일 추정) 기준 지급일+2일까지 ‘지급 예정’(딥그린 배지)으로 유지하고 같은 종목의 다음 ‘배당락 추정’과 함께 표시 · 금액은 실제 이벤트 단가(홈 히어로 이번 달 배당 1,239,489원과 1원 일치 · 세전 1,458,223원 즉시 전환) · 내 종목·전체·리스트·달력 모두 · ③ 홈 리스트는 오늘(Asia/Seoul)의 이번 달 일정만, 달력 뷰는 월별 자유 이동 · 그 달 0건이면 ‘이번 달 예정된 배당이 없어요 · 월별 배당 보기 →’ · ④ 월별·연간 배당 합계 계산 무수정 · `sw.js` `ronyanglab-shell-v44-88` · `compute()`/`assetlinks` 불변.
 - **v44-87** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-87 요약: **다가오는 배당 추정일 1/4 중복 수정 + 포트폴리오 세전 1원 일치** — ① 원인: 2026-12-31 배당락(JEPQ $0.727 · JEPI $0.468 — Yahoo 워커가 새로 준 ‘1월 몫’, 공시 달력에는 아직 없음) 뒤에 `rl-ledger.js estimateNext()`가 나흘 뒤 2027-01-04를 다음 배당락으로 또 추정 → 홈 ‘이번 달 예상 배당 1,239,489원’(12/31 세후)과 ‘다가오는 배당 1/4 JEPQ 1,054,291원’(최근 4회 평균 0.618375)이 같은 달에 겹쳐 보였고 1.1757배 차이가 1/0.85처럼 보인 것. ② 수정: `estimateNext()` 월배당은 **마지막 배당락 + 최소 `Math.max(7, round(ivDays*0.25))`일(≈8일) 이후** 날짜만 다음 배당락으로 인정 → JEPQ·JEPI 2027-02-01 · GPIQ 01-04 · SPYI·QQQI 01-19 · SCHD 03-10 · TLT·BIL·SGOV 01-04 유지. ③ `portfolio.html` 연 예상 배당(세전)을 지급월별 반올림 합으로(달력·홈과 1원 일치, 종전 float 합 1~3원 차이 제거). ④ 전 종목 300종 검증(달력·홈·포트폴리오·공유카드): 월별 세전·세후 = 독립 재계산 300/300 1원 일치 · 월 누락·중복 0 · 세율 오류 0 · 교차 화면 불일치 0. ⑤ `sw.js` `ronyanglab-shell-v44-87` · `?v=44-87` · `nav-drawer` `APP_VERSION` v44-87 · `compute()`/`assetlinks` 불변.
 - **v44-86** (2027-01-01) · 라이브 https://ronyanglab.com/dividend-tax-calc/articles/ (루트 미러 변경 없음 — `home.html` 불변)

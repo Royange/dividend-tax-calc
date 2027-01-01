@@ -251,8 +251,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-87" />
-  <script src="./rl-icons.js?v=44-87"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-88" />
+  <script src="./rl-icons.js?v=44-88"></script>
 </head>
 <body>
 <div class="wrap">
@@ -365,7 +365,7 @@
     <div class="card">
       <p style="margin:0 0 10px; font-size:13px; color:var(--muted);">화면 아래 5탭 <strong>홈 · 자산 · 분석 · 발굴 · 더보기</strong>로 나뉩니다.</p>
       <ul class="link-list">
-        <li><a href="./"><span>홈 <span class="desc">이번 달 예상 배당([세전 | 세후]) · 다가오는 배당 · 파이어 D-데이 카드</span></span><span class="arrow">→</span></a></li>
+        <li><a href="./"><span>홈 <span class="desc">이번 달 예상 배당([세전 | 세후]) · 배당 일정 · 파이어 D-데이 카드</span></span><span class="arrow">→</span></a></li>
         <li><a href="./portfolio.html"><span>자산 — 내 포트폴리오 <span class="desc">보유 종목·평단·수익률 · 멀티 포트폴리오 · 도넛 비중</span></span><span class="arrow">→</span></a></li>
         <li><a href="./calendar.html"><span>자산 — 월별 배당 <span class="desc">1~12월 예상 배당 · 배당락·지급일 달력</span></span><span class="arrow">→</span></a></li>
         <li><a href="./portfolio.html?tab=ledger"><span>자산 — 배당 실수령 기록 <span class="desc">실제 입금 기록 · 월별 막대 · 2,000만 원 실수령 한도 트래커</span></span><span class="arrow">→</span></a></li>
@@ -408,6 +408,7 @@
       <summary><span class="num">7</span><span class="acc-t">최근 업데이트<span class="acc-sub">최신 5개 · 이전 기록은 펼쳐서 보기</span></span><span class="chev" aria-hidden="true">▾</span></summary>
       <div class="acc-body">
         <ul class="update-list" id="updateList">
+<li><span class="update-date">2027-01-01</span><span class="update-text">v44-88 — <b>홈 ‘배당 일정’ 개편 — 지급 예정 유지 · 이번 달만 · 딥그린 지급 예정 배지</b>: ① 섹션 이름 <b>다가오는 배당 → 배당 일정</b> · ② 배당락일이 지났다는 이유만으로 아직 입금 전인 배당이 사라지던 문제 수정 — <code>rl-calview.js</code>가 배당락은 지났고 지급일(공시 <code>payDate</code>, 없으면 배당락+7일 추정)이 아직 안 지났거나 지난 뒤 2일(증권사 입금 시차) 이내인 일정을 <b>‘지급 예정’</b>(딥그린 은은한 배지)으로 유지하고, 같은 종목의 ‘다음 배당락(추정)’과 함께 표시 · 금액은 실제 이벤트 단가 기준(홈 히어로 이번 달 배당과 1원 일치 · 세전/세후 토글 즉시 전환) · <b>내 종목·전체</b> 탭과 <b>리스트·달력</b> 보기 모두 · ③ 홈 <b>리스트</b>는 오늘(Asia/Seoul)의 <b>이번 달 일정만</b> 표시(2월·3월 일정은 달력 뷰에서 월별 자유 이동) · 그 달에 배당이 없으면 <b>‘이번 달 예정된 배당이 없어요 · 월별 배당 보기 →’</b> 한 줄 · ④ 월별·연간 배당 합계 계산(<code>computeDivNow</code>·<code>calendar.html</code>·<code>portfolio.html</code>) 무수정 · <code>sw.js</code> <code>ronyanglab-shell-v44-88</code> · <code>compute()</code>/<code>assetlinks</code> 불변.</span></li>
 <li><span class="update-date">2027-01-01</span><span class="update-text">v44-87 — <b>다가오는 배당 추정일 1/4 중복 수정 · 포트폴리오 세전 1원 일치</b>: ① 원인 — 월배당 ‘1월 몫’ 배당락이 전년 12/30·31(JEPQ·JEPI·JPST·QQQT·PFFD·TLTW 등)에 있었는데 <code>rl-ledger.js estimateNext()</code>가 그 나흘 뒤 1/4을 다음 배당락으로 또 추정 → 홈 <b>이번 달 예상 배당 1,239,489원</b>(12/31 JEPQ $0.727 세후)과 <b>다가오는 배당 1/4 JEPQ 1,054,291원</b>(최근 4회 평균 0.618375)이 같은 달에 겹쳐 보였다. ② 수정 — <code>estimateNext()</code> 월배당 다음 배당락은 <b>마지막 배당락보다 최소 반 주기(약 1/4 주기 · 7일 이상)</b> 떨어진 날짜만 인정 → JEPQ·JEPI <b>2027-02-01</b> · GPIQ 01-04 · SPYI·QQQI 01-19 · SCHD 03-10 · TLT·BIL·SGOV 01-04 유지. ③ <code>portfolio.html</code> 연 예상 배당(세전)이 월별 반올림 없이 float 합산이라 달력·홈 세전과 1~3원 어긋나던 것 → 지급월별 반올림 합으로 통일(전 종목 300종 1원 일치). ④ 전 종목 300종 검증: 1~12월 세전·세후 독립 재계산 300/300 일치 · 월 누락·중복 0 · 세율(미국 15%·국내 15.4%) 오류 0. ⑤ <code>sw.js</code> <code>ronyanglab-shell-v44-87</code> · <code>compute()</code>/<code>assetlinks</code> 불변.</span></li>
 <li><span class="update-date">2027-01-01</span><span class="update-text">v44-86 — <b>애드센스 ‘가치가 별로 없는 콘텐츠’ 대응 — 심층 배당·세금 가이드 10편 + 목차 허브</b>: <code>articles/</code> 11개 정적 HTML(금융소득 2,000만 원·배당가산 11%·건보 피부양자·직장인 소득월액·미국 15% 원천징수·ISA·연금저축·IRP·커버드콜·배당 파이어·육아휴직·배당락일 기록) · <code>guide.html</code> 카드 링크 · <code>sitemap.xml</code> 11 URL · <code>sw.js</code> <code>ronyanglab-shell-v44-86</code>.</span></li>
         <li><span class="update-date">2027-01-01</span><span class="update-text">v44-85 — <b>가산율 11% / 10% 문구 동적화</b>: ① <code>index.html</code> 혼합 입력 국내 일반배당 라벨(<code>#mixDomTypeLabel</code>)이 선택한 귀속연도(<code>grossUpPct()</code>)를 따름 — 2027년 귀속 <b>가산 11%</b> · 2026년 귀속 <b>가산 10%</b>, 기본(2027년) HTML 텍스트도 11%로 정정. ② 공유 이미지(<code>buildShareCanvas</code>) 배당 유형 문구 하드코딩 <code>국내 일반배당 (가산 10%)</code> → <code>grossUpPct()</code>로 동적 표시. ③ <code>sw.js</code> <code>ronyanglab-shell-v44-85</code> · 계산 로직 무수정 · <code>compute()</code>/<code>assetlinks</code> 불변.</span></li>
@@ -540,8 +541,8 @@
     <div class="footer-note">배당연구소 (ronyanglab.com)<br><span class="fn-meta">세법 요율 기준 2027년 공식 요율 · 시세·배당 데이터 기준 <span id="aboutFnAsOf">최신</span> 종가 (매일 아침 자동 갱신)</span></div>
   </footer>
 </div>
-<script src="./pwa-banner.js?v=44-87" defer></script>
-<script src="./nav-drawer.js?v=44-87" defer></script>
+<script src="./pwa-banner.js?v=44-88" defer></script>
+<script src="./nav-drawer.js?v=44-88" defer></script>
 <script>
   /* v44-60: 아코디언(#해시) 딥링크 — 주소에 #id 가 있으면 그 아코디언을 펼치고 그 자리로 스크롤 */
   (function () {

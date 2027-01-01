@@ -900,7 +900,7 @@
   .wd39 b { font-size: 15px; font-weight: 700; line-height: 19px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
   .wd39 em { font-style: normal; font-size: 11.5px; font-weight: 700; line-height: 15px; color: var(--v-accent); margin-top: 2px; }
   .wn39 { flex: 1 1 auto; min-width: 0; padding-right: 8px; display: flex; flex-direction: column; }
-  /* v44-56: 다가오는 배당 리스트 타이포를 portfolio.html 종목 행과 통일 — 제목 500 · 금액 600 */
+  /* v44-56: 배당 일정 리스트 타이포를 portfolio.html 종목 행과 통일 — 제목 500 · 금액 600 */
   .wn39 b { font-size: 15px; font-weight: 500; line-height: 19px; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wn39 small { font-size: 12px; font-weight: 600; color: var(--v-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wa39 {
@@ -912,7 +912,9 @@
   .wa39 small { font-size: 11px; font-weight: 600; color: var(--v-muted); letter-spacing: -0.01em; }
   .wk39-note { margin: 8px 0 0; font-size: 11.5px; font-weight: 500; color: var(--v-faint); letter-spacing: -0.01em; word-break: keep-all; }
   .wk39-empty { padding: 14px 0; font-size: 13px; color: var(--v-muted); }
-  .wk39-empty a { color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
+  /* v44-88: 빈 상태 1줄 — flex li 안에서 문구와 링크가 붙지 않게 block 으로 */
+  .wk39 li.wk39-empty { display: block; }
+  .wk39-empty a { margin-left: 8px; color: var(--v-accent-ink); font-weight: 700; text-decoration: underline; }
   /* v44-43: 공시 기준 안내 — 긴 설명 2줄 → 작은 캡션 버튼 1줄 + ⓘ 팝업 */
   /* v44-63: ⓘ 아이콘 16px 통일 — 18px 투명 버튼 + 16px 선 SVG(rl-info.js 와 동일), 터치 영역 ::after inset -10px */
   .wk39-note-btn { position: relative; display: inline-flex; align-items: center; gap: 2px; margin: 8px 0 0; padding: 0; border: 0; background: none; font: inherit; font-size: 11px; font-weight: 600; color: var(--v-faint); letter-spacing: -0.01em; line-height: 1.4; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -977,8 +979,8 @@
   .fh39-toast[hidden] { display: none; }
 
 </style>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-87" />
-  <script src="./rl-icons.js?v=44-87"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-88" />
+  <script src="./rl-icons.js?v=44-88"></script>
 </head>
 <body>
 <div class="wrap v39">
@@ -1111,9 +1113,9 @@
   </section>
 
   <!-- ③ 이번 주 배당 (박스 없는 얇은 선 리스트 · 최대 3줄) -->
-  <section class="wk39" id="weekSec" aria-label="다가오는 배당" hidden>
+  <section class="wk39" id="weekSec" aria-label="배당 일정" hidden>
     <div class="s39-h">
-      <h2 id="weekTitle">다가오는 배당</h2>
+      <h2 id="weekTitle">배당 일정</h2>
     </div>
     <!-- v44-24: [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 배당 달력 뷰 (rl-calview.js) -->
     <div class="rlcal-ctrls" id="weekCtrls"></div>
@@ -1131,14 +1133,14 @@
     <h2 id="weekInfoTitle">공시 기준 안내</h2>
     <button type="button" class="wk39-info-x" id="weekInfoClose" aria-label="닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
   </div>
-  <p class="wk39-info-body">공식 공시 확정 일정 우선 · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
+  <p class="wk39-info-body">공식 공시 확정 일정 우선 · 배당락이 지나도 입금 전까지 ‘지급 예정’(지급일 +2일까지) · 미공시 종목은 지급 주기 추정 · 실제 지급일은 운용사 공시 확인</p>
 </section>
 
-<script src="./rl-portfolio.js?v=44-87"></script>
-<script src="./demo-session.js?v=44-87"></script>
-<script src="./rl-ledger.js?v=44-87"></script>
-<script src="./rl-calview.js?v=44-87"></script>
-<script src="./rl-sharecard.js?v=44-87"></script>
+<script src="./rl-portfolio.js?v=44-88"></script>
+<script src="./demo-session.js?v=44-88"></script>
+<script src="./rl-ledger.js?v=44-88"></script>
+<script src="./rl-calview.js?v=44-88"></script>
+<script src="./rl-sharecard.js?v=44-88"></script>
 <script>
 (function () {
   "use strict";
@@ -1940,6 +1942,12 @@
       nodes[i].setAttribute("aria-pressed", on ? "true" : "false");
     }
   }
+  /* v44-88: [내 종목 | 리스트] 보기일 때 세전/세후가 바뀌면 리스트 렌더러(renderSched)를 다시 호출 */
+  function refreshMineListOnTax() {
+    if (!homeCalview || typeof homeCalview.isMineList !== "function" || !homeCalview.isMineList()) return;
+    if (!schedSettled || !schedLastArgs) return;
+    renderSched(schedLastArgs[0], schedLastArgs[1], schedLastArgs[2], schedLastArgs[3]);
+  }
   function bindHeroTax() {
     if (!els.heroTaxSeg) return;
     syncHeroTaxUI();
@@ -1952,6 +1960,7 @@
       saveHomeTaxMode(m);
       renderAll();
       if (homeCalview && typeof homeCalview.refresh === "function") homeCalview.refresh();
+      refreshMineListOnTax(); /* v44-88: 세전/세후 전환 시 배당 일정 리스트 금액도 즉시 전환 */
     });
     /* 다른 탭(내 포트폴리오·월별 배당)에서 바꿈 → 홈 숫자도 같은 기준으로 */
     window.addEventListener("storage", function (ev) {
@@ -1961,6 +1970,7 @@
       heroTaxMode = m2;
       renderAll();
       if (homeCalview && typeof homeCalview.refresh === "function") homeCalview.refresh();
+      refreshMineListOnTax(); /* v44-88: 세전/세후 전환 시 배당 일정 리스트 금액도 즉시 전환 */
     });
   }
   function renderHero(sumOpt, rOpt) {
@@ -2114,7 +2124,7 @@
   var SCHED_MAX = 3;
   var schedToken = 0;
   var schedState = { items: [], source: "", note: "", settled: false, mode: "week" };
-  /* v44-70: 다가오는 배당 깜빡임 제거 — 폴백 이력으로 먼저 그리지 않고, 종목 이력 + 공시 달력이 모두 준비된 뒤 한 번만 그린다 */
+  /* v44-70: 배당 일정 깜빡임 제거 — 폴백 이력으로 먼저 그리지 않고, 종목 이력 + 공시 달력이 모두 준비된 뒤 한 번만 그린다 */
   var schedSettled = false;
   var schedReadyArgs = null;
   /* v44-24: 월간 배당 달력 뷰 — 보유 종목 주기 추정용 Yahoo 이력 맵 · [전체] 확정 공시 파일 */
@@ -2183,7 +2193,7 @@
       } else if (!settled || homeDivCal.state === "loading" || homeDivCal.state === "idle") {
         els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
       } else {
-        els.weekList.innerHTML = '<li class="wk39-empty">120일 내 예정된 배당 일정이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
+        els.weekList.innerHTML = '<li class="wk39-empty">이번 달 예정된 배당이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
       }
       /* v44-43: 긴 설명은 ⓘ 팝업으로 — 여기서는 버튼 표시만 제어 */
       if (els.weekNote) els.weekNote.hidden = mine.length === 0;
@@ -2194,17 +2204,21 @@
     }
     /* 보유 종목이 없을 때(예: 배당 기록만 있는 방문)는 기존처럼 인기 ETF 기준으로 보여 준다 */
     var all = list || [];
+    /* v44-88: 홈 ‘배당 일정’ 리스트는 이번 달(Asia/Seoul) 일정만 */
+    var curMonth = todayYmd.slice(0, 7);
+    var monthAll = [];
+    for (var ia = 0; ia < all.length; ia++) if (String(all[ia].date || "").slice(0, 7) === curMonth) monthAll.push(all[ia]);
     var thisWeek = [];
-    for (var i = 0; i < all.length; i++) if (all[i].daysUntil <= 7) thisWeek.push(all[i]);
+    for (var i = 0; i < monthAll.length; i++) if (monthAll[i].daysUntil <= 7) thisWeek.push(monthAll[i]);
     var mode = thisWeek.length ? "week" : "soon";
-    var show = (thisWeek.length ? thisWeek : all).slice(0, SCHED_MAX);
-    els.weekTitle.textContent = "다가오는 배당";
+    var show = (thisWeek.length ? thisWeek : monthAll).slice(0, SCHED_MAX);
+    els.weekTitle.textContent = "배당 일정";
     if (show.length) {
       var html = "";
       for (var k = 0; k < show.length; k++) html += schedRowHtml(show[k], shares, fx);
       els.weekList.innerHTML = html;
     } else if (settled) {
-      els.weekList.innerHTML = '<li class="wk39-empty">30일 내 예정된 추정 배당이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
+      els.weekList.innerHTML = '<li class="wk39-empty">이번 달 예정된 배당이 없어요. <a href="./calendar.html">월별 배당 보기 →</a></li>';
     } else {
       els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
     }
@@ -2274,7 +2288,7 @@
      *   (이미 그린 결과가 있으면 그대로 두고 완료 후 한 번만 갱신) */
     if (!hadSched && els.weekSec) {
       els.weekSec.hidden = false;
-      if (els.weekTitle) els.weekTitle.textContent = "다가오는 배당";
+      if (els.weekTitle) els.weekTitle.textContent = "배당 일정";
       if (els.weekList) els.weekList.innerHTML = '<li class="wk39-empty">예상 배당 일정을 불러오는 중…</li>';
       if (els.weekNote) els.weekNote.hidden = true;
     }
@@ -2686,7 +2700,7 @@
     renderFireHomeCard();
     loadSchedule();
   });
-  /* v44-24: 다가오는 배당 카드 안 [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 달력 뷰 */
+  /* v44-24: 배당 일정 카드 안 [내 종목 | 전체] + [리스트 | 달력] 토글 · 월간 달력 뷰 (v44-88 지급 예정 · 리스트는 이번 달만) */
   homeCalview = (window.RLCalView && typeof window.RLCalView.mount === "function") ? window.RLCalView.mount({
     id: "home",
     root: document.getElementById("weekSec"),
@@ -2695,6 +2709,7 @@
     listEl: document.getElementById("weekList"),
     kind: "wk",
     listMax: 3,
+    listCurrentMonthOnly: true, /* v44-88: 홈 리스트는 이번 달(Asia/Seoul) 일정만 · 달력 뷰는 월별 자유 */
     getTodayYmd: seoulTodayYmdStr,
     getCalendar: function () { return homeDivCal.data; },
     getCalendarState: function () { return homeDivCal.state; },
@@ -2715,6 +2730,22 @@
       var est = L.estimateNext(homeMergedDivEvents(sym, m.events), new Date());
       if (!est) return null;
       return { date: est.date, amount: est.avgAmount, freqLabel: est.freqLabel };
+    },
+    /* v44-88: 공시 달력에 없는 최근 배당락 이력(지급 예정 판정용) — 홈 히어로 월별 배당과 같은 병합 이력 */
+    getPastEvents: function (sym) {
+      if (!schedSettled) return [];
+      var m = schedEventsMap[sym];
+      if (!m || !m.events || !m.events.length) return [];
+      if (typeof homeMergedDivEvents !== "function" || !L || !L.ymdOfSec) return [];
+      var merged = homeMergedDivEvents(sym, m.events);
+      var out = [];
+      for (var i = 0; i < merged.length; i++) {
+        var ev = merged[i] || {};
+        var t = Number(ev.t), amt = Number(ev.amount);
+        if (!(t > 0) || !(amt > 0)) continue;
+        out.push({ exDate: L.ymdOfSec(t), payDate: "", amount: amt });
+      }
+      return out;
     },
     nameOf: function (sym, fb) { return (typeof L !== "undefined" && L.nameOf) ? L.nameOf(sym, fb || sym) : (fb || sym); },
     codeOf: function (sym) { return (typeof L !== "undefined" && L.codeOf) ? L.codeOf(sym) : String(sym || "").replace(/\.(KS|KQ)$/i, ""); },
@@ -2858,6 +2889,7 @@
     getLimit: function () { return L.computeLimit(L.loadLog(), L.loadPrefs(), { fxRate: effectiveFx() }); },
     getSchedule: function () { return JSON.parse(JSON.stringify(schedState)); },
     getCalView: function () { return homeCalview ? homeCalview.getState() : null; },
+    getCalViewApi: function () { return homeCalview; }, /* v44-88: 검증용 — getMineNextList(todayStr) 경계 확인 */
     getCalViewEvents: function (ymd) { return homeCalview ? homeCalview.getDayEvents(ymd) : null; },
     getHomeDivCal: function () { return { state: homeDivCal.state, asOf: homeDivCal.asOf, count: (homeDivCal.data && homeDivCal.data.items) ? Object.keys(homeDivCal.data.items).length : 0 }; },
     reloadSchedule: loadSchedule,
@@ -2870,8 +2902,8 @@
   };
 })();
 </script>
-<script src="./pwa-banner.js?v=44-87" defer></script>
-<script src="./nav-drawer.js?v=44-87" defer></script>
+<script src="./pwa-banner.js?v=44-88" defer></script>
+<script src="./nav-drawer.js?v=44-88" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
