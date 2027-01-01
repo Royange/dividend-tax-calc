@@ -940,6 +940,46 @@
   .f59-tab.on { background: var(--accent-ink); color: var(--on-accent); }
   .f59-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .f59-panel[hidden] { display: none !important; }
+
+  /* ============ v44-91: 계좌 배분 마감 ============ */
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  /* 상단 2줄 압축 — [내 계좌 ▾][직접 입력] 한 줄 안에 플랜 만들기/내 플랜 */
+  #rlpTopbar.v91-top { flex-wrap: nowrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+  #rlpTopbar.v91-top .rlp-chip, #rlpTopbar.v91-top .rlp-btn { flex: 0 0 auto; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; border-radius: 0; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim[hidden] { display: none; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim .scn-empty-first { flex: 0 1 auto; min-width: 0; min-height: 36px; padding: 0 11px; border-radius: 999px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #rlpTopbar.v91-top .scn-empty.scn-slim .scn-empty-demo { flex: 0 0 auto; min-height: 36px; padding: 0 9px; font-size: 11.5px; }
+  #rlpTopbar.v91-top .scn-plans-fold { position: relative; flex: 0 1 auto; min-width: 0; margin: 0 0 0 auto; padding: 0; border: 0; background: transparent; border-radius: 0; }
+  #rlpTopbar.v91-top .scn-plans-fold[hidden] { display: none; }
+  #rlpTopbar.v91-top .scn-plans-sum { display: flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border: 1.5px solid var(--line, #ECEEF1); border-radius: 999px; background: var(--card, #FFFFFF); }
+  #rlpTopbar.v91-top .scn-plans-sum .spf-t { display: none; }
+  #rlpTopbar.v91-top .scn-plans-sum .spf-hint { flex: 0 1 auto; min-width: 0; max-width: 104px; text-align: left; font-size: 12.5px; font-weight: 600; color: var(--ink); }
+  #rlpTopbar.v91-top .scn-plans-fold .scn-plans-body { position: absolute; right: 0; top: calc(100% + 6px); z-index: 60; width: 256px; max-width: 80vw; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 10px 28px rgba(12,20,17,.18); }
+  /* 절세 히어로 — "N년 동안 N만 원 아껴요" 크게 + "연평균 N만 원" 한 줄 */
+  .hero-main .hero-num.v91-saving { font-size: clamp(20px, 5.9vw, 25px); font-weight: 800; letter-spacing: -.03em; line-height: 1.3; white-space: nowrap; }
+  .hero-num.v91-saving .sv-pre { color: var(--accent-ink); font-weight: 700; }
+  .hero-main.done .hero-num.v91-saving .sv-pre, .hero-main.done .hero-num.v91-saving .sv-post { color: var(--good); }
+  .hero-num.v91-saving .sv-post { font-weight: 700; }
+  .alloc-hero { padding: 18px 16px 15px; border-radius: 16px; }
+  .alloc-hero .hero-sub { font-size: 13px; font-weight: 600; }
+  /* 계좌 4칸 카드 → 한 줄 목록(계좌명 · 금액 · 비율) · 0원은 흐리게 */
+  #acctBarCard { border: 0; padding: 2px 0 0; background: transparent; }
+  #acctBarCard .card-title { padding: 0 2px; }
+  #acctBarList.rlp-acctlist { display: flex; flex-direction: column; gap: 0; margin: 10px 0 0; }
+  #acctBarList.rlp-acctlist li { flex-direction: row; align-items: center; gap: 8px; padding: 10px 2px; border-radius: 0; background: transparent; border-top: 1px solid var(--line); }
+  #acctBarList.rlp-acctlist li:first-child { border-top: 0; }
+  #acctBarList.rlp-acctlist li.is-zero { opacity: .42; }
+  #acctBarList.rlp-acctlist .k { flex: 1 1 auto; min-width: 0; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  #acctBarList.rlp-acctlist .v { flex: 0 0 auto; font-size: 14.5px; font-weight: 700; color: var(--ink); text-align: right; }
+  #acctBarList.rlp-acctlist .p { flex: 0 0 42px; text-align: right; font-size: 12px; font-weight: 600; color: var(--muted); }
+  #acctBarCard .rlp-accttip { margin-top: 10px; font-size: 11.5px; line-height: 1.5; }
+  /* 옮기는 순서 보기 버튼 1개 */
+  .guide-open-btn.v91-order-btn { padding: 13px 12px 13px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); box-shadow: none; color: var(--ink); }
+  .v91-order-btn .gob-title { flex: 1 1 auto; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+  .v91-order-btn .gob-arrow { width: 24px; height: 24px; background: transparent; color: var(--muted); }
+  /* 바깥 카드 테두리 제거 */
+  #allocTableCard, #resultCard { border: 0; }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8460879372485255"
      crossorigin="anonymous"></script>
@@ -1008,46 +1048,41 @@
     <a href="./fire.html">파이어</a>
   </nav>
 
-  <header class="head">
-    <h1>계좌 배분 최적화</h1>
-    <p class="sub-lead">연금저축·IRP·ISA·일반계좌, 세금을 아끼는 최적의 배분 방향을 제시해요.</p>
-  </header>
+  <!-- v44-91: 제목·부제 제거 (앱처럼) — SEO용 h1은 화면에서 숨김 -->
+  <h1 class="sr-only">계좌 배분 최적화</h1>
 
   <!-- v44-51: 상단 포트폴리오 칩 [전체 / 내 계좌 ▾] + [직접 입력] -->
-  <div class="rlp-topbar" id="rlpTopbar">
+  <!-- v44-91: 상단 압축 — [내 계좌 ▾][직접 입력] + 플랜 만들기/내 플랜을 한 줄로 (총 2줄: 이 줄 + 적용 조건) -->
+  <div class="rlp-topbar v91-top" id="rlpTopbar">
     <button type="button" class="rlp-chip" id="rlpPfChip" aria-haspopup="listbox" aria-expanded="false" aria-controls="rlpPfMenu"><span id="rlpPfName">내 계좌</span><span class="rlp-caret" aria-hidden="true">▾</span></button>
     <button type="button" class="rlp-btn ghost" id="rlpDirectBtn">직접 입력</button>
+  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
+      <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
+        <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
+        <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
+      </span>
+      <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
+      <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
+    </section>
+  
+    <details class="scn-plans-fold" id="scnPlansFold" hidden>
+      <summary class="scn-plans-sum"><span class="spf-t"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
+      <div class="scn-plans-body">
+    <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
+    <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
+      <div class="scn-row">
+        <span class="scn-acts">
+          <button type="button" class="scn-mini edit" id="scnEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>수정</button>
+          <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
+        </span>
+      </div>
+      <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
+    </div>
+      </div>
+    </details>
   </div>
   <div class="rlp-menu" id="rlpPfMenu" role="listbox" aria-label="포트폴리오 선택" hidden></div>
   <div class="rlp-menu-scrim" id="rlpPfScrim" hidden style="position:fixed;inset:0;z-index:2147480039"></div>
-
-  <!-- v44-77: 3형제 상단 통일 — 제목 → [내 계좌 ▾][직접 입력] → 플랜 컨트롤 → 적용 조건 → 결과 카드 -->
-  <!-- v44-78: 저장한 플랜이 0개일 때만 goal/fire 와 똑같은 [+ 첫 플랜 만들기] + [예시] 슬림 1줄 -->
-  <section class="card scn-empty scn-slim" id="scnEmptyCard" aria-label="첫 플랜 시작">
-    <span class="scn-empty-pf" id="scnEmptyPf" role="status" aria-live="polite">
-      <span class="sepf-ic" id="scnEmptyPfIc" aria-hidden="true">i</span>
-      <span class="sepf-tx" id="scnEmptyPfTx">자동 연동 (기본값)</span>
-    </span>
-    <button type="button" class="scn-empty-first" id="scnFirstBtn">+ 첫 플랜 만들기</button>
-    <button type="button" class="scn-empty-demo" id="scnDemoBtn">예시</button>
-  </section>
-
-  <!-- 플랜이 1개 이상 저장되면 내 플랜 (N개) 접힘 바 유지 -->
-  <details class="scn-plans-fold" id="scnPlansFold" hidden>
-    <summary class="scn-plans-sum"><span class="spf-t"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg>내 플랜 <small id="scnPlansCount">(0개)</small></span><span class="spf-hint" id="scnPlansHint"></span><span class="spf-caret" aria-hidden="true">▾</span></summary>
-    <div class="scn-plans-body">
-  <!-- v42: 저장된 시나리오 칩 바 (앱형 — 첫 화면 결과 직행 · v43: 사용자가 저장한 플랜만 칩으로) -->
-  <div class="scn-bar" id="scnBar" aria-label="저장된 플랜" hidden>
-    <div class="scn-row">
-      <span class="scn-acts">
-        <button type="button" class="scn-mini edit" id="scnEditBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>수정</button>
-        <button type="button" class="scn-mini del" id="scnDelBtn">삭제</button>
-      </span>
-    </div>
-    <div class="scn-chips" id="scnChips" role="group" aria-label="시나리오 선택"></div>
-  </div>
-    </div>
-  </details>
 
   <!-- v43: 예시 체험 표시줄 (메모리 전용 · 저장 안 함) -->
   <div class="scn-demo-bar" id="scnDemoBar" hidden>
@@ -1069,12 +1104,9 @@
   </div>
 
   <!-- v44-64: 10년 누적 절세액 히어로 카드 1장 (절세계좌 선택 칩은 위 적용 조건 카드) -->
-  <section class="hero-main alloc-hero" id="heroSavingBox" aria-label="10년 누적 절세액">
-    <div class="alloc-hero-top">
-      <div class="hero-label" id="heroSavingLabel"><span class="hl-main">10년 누적 절세액</span><span class="hl-sub">(일반계좌 몰빵 7,309만 − 추천 배분 4,973만)</span></div>
-      <span class="type-pill" id="resultPill">10년 누적 기준</span>
-    </div>
-    <div class="hero-num" id="heroSaving">—</div>
+  <!-- v44-91: "10년 동안 N만 원 아껴요" 크게 + "연평균 N만 원" 한 줄만 (배지·계산 내역은 절세 상세 탭에) -->
+  <section class="hero-main alloc-hero" id="heroSavingBox" aria-label="10년 동안 아끼는 금액">
+    <div class="hero-num v91-saving" id="heroSaving">—</div>
     <div class="hero-sub" id="heroSavingSub">—</div>
   </section>
 
@@ -1101,19 +1133,16 @@
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
 
   <!-- v44-65: 계좌별 실행 가이드(STEP 1·2) → 버튼 1개로 접고 바텀시트(#rebalSheet)로 분리 -->
-  <section class="card alloc-guide-entry" id="guideEntry" aria-label="이렇게 배분해 보세요 — 계좌별 실행 가이드">
-    <button type="button" class="guide-open-btn" id="guideOpenBtn" aria-haspopup="dialog" aria-controls="rebalSheet">
-      <span class="gob-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h9"/><path d="M4 12h6"/><path d="M4 18h9"/><path d="m16 7.5 4.5 4.5L16 16.5"/></svg></span>
-      <span class="gob-text">
-        <span class="gob-title">이렇게 배분해 보세요 <span aria-hidden="true">→</span></span>
-        <span class="gob-sub">STEP 1 · STEP 2 리밸런싱 순서</span>
-      </span>
+  <!-- v44-91: [이렇게 배분해 보세요 →] 복잡한 버튼 → [옮기는 순서 보기] 버튼 1개로 단순화 -->
+  <section class="alloc-guide-entry" id="guideEntry" aria-label="옮기는 순서 보기">
+    <button type="button" class="guide-open-btn v91-order-btn" id="guideOpenBtn" aria-haspopup="dialog" aria-controls="rebalSheet">
+      <span class="gob-title">옮기는 순서 보기</span>
       <span class="gob-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
   </section>
 
   <!-- ⑥ 계좌별 배치표 — v44: 접힘 -->
-  <section class="card">
+  <section class="card" id="allocTableCard">
     <details class="alloc-fold alloc-sec" id="allocTableFold">
       <summary><span class="af-ttl">계좌별 배치표 · 대체 ETF 예시</span> <span class="tsub" id="allocTableSub">금액 단위: 만 원</span></summary>
     <div class="subst-card" id="substCard" hidden>
@@ -2497,7 +2526,7 @@
   var mixSum = $("mixSum"), mixSumText = $("mixSumText"), mixSumSub = $("mixSumSub");
   var creditRatePill = $("creditRatePill");
   var capacityHint = $("capacityHint");
-  var heroSavingBox = $("heroSavingBox"), heroSavingLabel = $("heroSavingLabel"), heroSaving = $("heroSaving"), heroSavingSub = $("heroSavingSub");
+  var heroSavingBox = $("heroSavingBox"), heroSaving = $("heroSaving"), heroSavingSub = $("heroSavingSub");
   var baseBox = $("baseBox"), baseTotalN = $("baseTotalN"), baseTotalNSub = $("baseTotalNSub");
   var recBox = $("recBox"), recTotalN = $("recTotalN"), recTotalNSub = $("recTotalNSub");
   var creditBox = $("creditBox"), creditTitle = $("creditTitle"), creditVal = $("creditVal"), creditSub = $("creditSub");
@@ -2646,19 +2675,14 @@
   function renderResult(r) {
     var N = r.input.N;
     var mm = r.input.monthlyMan;
-    resultPill.textContent = N + "년 누적 기준";
-    /* v44-64: 괄호 공식 → 실제 숫자 비교 (일반계좌 몰빵 X − 추천 배분 Y) */
-    heroSavingLabel.innerHTML = '<span class="hl-main">' + N + "년 누적 절세액</span>" +
-      '<span class="hl-sub">(일반계좌 몰빵 ' + fmtManNum(r.baseBurdenN) + '만 − 추천 배분 ' + fmtManNum(r.recBurdenN) + '만)</span>';
-    heroSaving.textContent = fmtMan(r.savingN);
-    var pctText = (r.baseBurdenN >= 100000 && r.baseBurdenN > 0)
-      ? (r.savingN >= 0
-        ? " · 일반계좌 몰빵 대비 " + (Math.round((r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 절감"
-        : " · 일반계좌 몰빵보다 " + (Math.round((-r.savingN / r.baseBurdenN) * 1000) / 10).toFixed(1) + "% 더 부담")
-      : "";
-    /* v44-64: 세액공제(공제)가 이중 가산이 아니라 세금·공제 절약액에 이미 포함됨을 명확히 */
-    heroSavingSub.innerHTML = '<span class="hs-line">연 평균 절세액 ' + fmtMan(r.savingAvg) + pctText + '</span>' +
-      '<span class="hs-line">세금·공제 절약 ' + fmtMan(r.taxSavingN) + '(공제 ' + fmtMan(r.credit) + ' 포함) + 건보료 절약 ' + fmtMan(r.nhisSavingN) + '</span>';
+    /* v44-91: 배지·계산 내역은 절세 상세 탭으로 — 히어로는 "N년 동안 N만 원 아껴요" 크게 + "연평균 N만 원" 한 줄만 */
+    if (resultPill) resultPill.textContent = N + "년 누적 기준";
+    if (r.savingN > 0) {
+      heroSaving.innerHTML = '<span class="sv-pre">' + N + '년 동안</span> ' + escHtml(fmtMan(r.savingN)) + ' <span class="sv-post">아껴요</span>';
+    } else {
+      heroSaving.innerHTML = '<span class="sv-pre">' + N + '년 동안</span> 아낄 세금이 없어요';
+    }
+    heroSavingSub.innerHTML = r.savingAvg > 0 ? ('<span class="hs-line">연평균 ' + escHtml(fmtMan(r.savingAvg)) + '</span>') : '';
     heroSavingBox.classList.toggle("done", r.savingN > 0);
 
     baseBox.querySelector(".k").textContent = "일반계좌 몰빵 · " + N + "년 총 부담";
@@ -3815,7 +3839,7 @@
       var pct = total > 0 ? (amt / total) * 100 : 0;
       var col = dark ? d.cd : d.c;
       if (amt > 0) bars += '<span style="flex:' + Math.max(1, Math.round(amt)) + ' 0 0;background:' + col + '"></span>';
-      list += '<li><span class="k"><i style="background:' + col + '"></i>' + d.name + '</span><span class="v">' + rlpFmtAmt(amt) + '</span><span class="p">' + pct.toFixed(pct >= 10 || pct === 0 ? 0 : 1) + '%</span></li>';
+      list += '<li' + (amt > 0 ? "" : ' class="is-zero"') + '><span class="k"><i style="background:' + col + '"></i>' + d.name + '</span><span class="v">' + rlpFmtAmt(amt) + '</span><span class="p">' + pct.toFixed(pct >= 10 || pct === 0 ? 0 : 1) + '%</span></li>';
     }
     barEl.innerHTML = bars || '<span style="flex:1 0 0;background:var(--soft,#F5F6F8)"></span>';
     listEl.innerHTML = list;
@@ -3846,9 +3870,9 @@
         else irpTipMan = Math.max(50, Math.min(irpRoomMan, 900));
         var irpRiskMan = Math.round(irpTipMan * 0.7), irpSafeMan = irpTipMan - irpRiskMan;
         var irpCreditLo = Math.round(irpTipMan * 0.132), irpCreditHi = Math.round(irpTipMan * 0.165);
-        irpTipEl.innerHTML = RLIcon("bulb") + " IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 추가 납입 팁: 위험자산 " + irpRiskMan.toLocaleString("ko-KR") +
-          "만(70%) + 채권/CD금리 등 안전자산 " + irpSafeMan.toLocaleString("ko-KR") + "만(30%)으로 채우면 세액공제 약 " +
-          irpCreditLo.toLocaleString("ko-KR") + "~" + irpCreditHi.toLocaleString("ko-KR") + "만 원을 더 아낄 수 있어요.";
+        /* v44-91: 추천 배분에 IRP가 0원이어도 충돌하지 않게 — "추천 배분과 별도로 여윳돈이 있다면" 명시 + 2줄 이내 */
+        irpTipEl.textContent = "추천 배분과 별도로 여윳돈이 있다면 IRP " + irpTipMan.toLocaleString("ko-KR") + "만 원 더(위험 70%·안전 30%) → 세액공제 " +
+          irpCreditLo.toLocaleString("ko-KR") + "~" + irpCreditHi.toLocaleString("ko-KR") + "만 원 더";
       }
     }
   }
