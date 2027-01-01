@@ -745,7 +745,7 @@
   .h39-bar { height: 4px; border-radius: 99px; background: var(--v-bar); overflow: hidden; margin-top: 10px; }
   .h39-bar[hidden] { display: none; }
   .h39-bar i { display: block; height: 100%; border-radius: 99px; background: var(--v-accent); transition: width .25s ease; }
-  .h39-foot { margin: 10px 0 0; font-size: 13.5px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; }
+  .h39-foot { margin: 10px 0 0; font-size: 13.5px; font-weight: 500; color: var(--v-muted); letter-spacing: -0.02em; white-space: nowrap; }
   .h39-foot b { color: var(--v-ink); font-weight: 700; }
   .h39-foot.is-warn { color: var(--v-warn); }
   .h39-foot.is-warn b { color: var(--v-warn); }
@@ -1023,7 +1023,7 @@
       </button>
       <div class="h39-bar" aria-hidden="true"><i id="heroGoalBar" style="width:0%"></i></div>
       <div class="h39-limhead">
-        <p class="h39-foot" id="heroFoot">금융소득종합과세(2,000만)까지 — 남음</p>
+        <p class="h39-foot" id="heroFoot">금융소득 한도까지 — 남음</p>
         <span class="h39-limratio" id="heroLimRatio">— / 2,000만</span>
       </div>
       <div class="h39-lim" id="heroLimBar" aria-hidden="true"><i class="h39-lim-base" id="heroLimFill" style="width:0%"></i><i class="h39-lim-over" id="heroLimOver" style="width:0%"></i><span class="h39-lim-mark" id="heroLimMark" hidden></span></div>
@@ -2090,9 +2090,9 @@
     var limPct = FIN_LIMIT > 0 ? (preTax / FIN_LIMIT) * 100 : 0;
     var isOver = preTax > FIN_LIMIT;
     if (isOver) {
-      els.heroFoot.innerHTML = "금융소득종합과세(2,000만) <b>초과 " + esc(fmtMan(preTax - FIN_LIMIT)) + "</b>";
+      els.heroFoot.innerHTML = "금융소득 한도 <b>초과 " + esc(fmtMan(preTax - FIN_LIMIT)) + "</b>";
     } else {
-      els.heroFoot.innerHTML = "금융소득종합과세(2,000만)까지 <b>" + esc(fmtMan(FIN_LIMIT - preTax)) + "</b> 남음";
+      els.heroFoot.innerHTML = "금융소득 한도까지 <b>" + esc(fmtMan(FIN_LIMIT - preTax)) + "</b> 남음";
     }
     /* v44-77: 한도 게이지 — 두께 10px · 초과 시 전체 폭 = 연 금융소득 기준 [딥그린 0~2,000만 | 빨강 초과분] + 경계 기준선
        · 미초과: 연한 트랙 + 딥그린 채움 · 라벨 오른쪽에 "2,816만 / 2,000만" 비율 */

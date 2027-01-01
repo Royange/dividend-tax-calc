@@ -96,6 +96,9 @@
     display: flex; flex-direction: column; gap: 6px;
     margin-bottom: 14px;
   }
+  /* v44-91: 화면에서만 숨기는 제목 (SEO h1) */
+  .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .head.head-vh { margin-bottom: 2px; }
   .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .badge {
     display: inline-flex; align-items: center; gap: 4px;
@@ -248,6 +251,7 @@
   .ab-tip[hidden] { display: none; }
   .ab-note { margin: 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
   .ab-sub + .ab-note { margin-top: 8px; }
+  .ab-note-card { margin: 8px 0 0; font-size: 11px; font-weight: 500; color: var(--muted); opacity: .9; }
 
   /* 결과 이미지 저장·공유 */
   .share-row { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
@@ -641,6 +645,16 @@
   .c39s-big .u { font-size: 22px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
   @media (max-width: 359px) { .c39s-big { font-size: 32px; } .c39s-big .u { font-size: 18px; } }
   .c39s-sub { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  /* v44-91: 항목별 세로 목록(월 기준) — 세전 배당 / 원천징수 / 추가 종소세 / 건보료 */
+  .c39s-list { margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .c39s-list[hidden] { display: none; }
+  .c39s-li { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; }
+  .c39s-li[hidden] { display: none; }
+  .c39s-round { margin: 10px 0 0; font-size: 11px; font-weight: 500; color: var(--muted); opacity: .85; letter-spacing: -0.01em; }
+  .c39s-round[hidden] { display: none; }
+  .c39s-li dt { font-size: 13.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
+  .c39s-li dd { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .c39s-li.is-pay dd { color: var(--bad, #b83c32); }
   /* v44-89: 한 줄 요약(세전 − 세금 [− 추가 세금 − 건보료]) · 원천징수 기준 · 실효 배지 */
   .c39s-line { margin: 18px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; line-height: 1.5; font-variant-numeric: tabular-nums; word-break: keep-all; }
   .c39s-line[hidden] { display: none; }
@@ -879,10 +893,11 @@
   .tax-panel[hidden] { display: none !important; }
 
   /* 탭1 — v44-89: 회색 캔버스(#F5F6F8) 위 흰 카드 1장 · 중첩 테두리 박스 0 (토스식) */
-  #panelTaxSummary { background: var(--sum-bg); border-radius: 20px; padding: 10px; }
+  /* v44-91: 회색 바깥 카드 제거 — 흰 카드 하나만(테두리 0) */
+  #panelTaxSummary { background: transparent; border-radius: 0; padding: 0; }
   .tax-sum-card {
-    margin: 0; padding: 22px 18px 16px; border: 0; border-radius: 18px;
-    background: var(--sum-card); box-shadow: var(--sum-shadow);
+    margin: 0; padding: 6px 2px 12px; border: 0; border-radius: 0;
+    background: var(--sum-card); box-shadow: none;
   }
   .tax-sum-card .gauge-list { margin-top: 20px; gap: 16px; }
   /* v44-89: 결과 카드 하단 — [자세히 보기] 링크 + [공유하기] 버튼 1개 */
@@ -943,6 +958,10 @@
 
   /* 탭2 — 상세 · 구간표 */
   .tax-detail-card { padding: 2px 16px 6px; }
+  /* v44-91: 상세 탭으로 옮긴 연 기준 3칸 + 귀속연도 기준 설명 */
+  .tax-detail-card .td-brk { margin: 2px 0 0; }
+  .td-brk-k { margin: 0 0 8px; font-size: 12px; font-weight: 700; color: var(--muted); letter-spacing: -.01em; }
+  .td-year-note { display: block; margin: 12px 0 2px; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; line-height: 1.45; }
   .tax-detail-card #breakdownDetails { margin: 0 !important; padding: 0 !important; border-top: 0 !important; }
   .tax-detail-card #breakdownDetails > summary { padding: 12px 0 6px; font-size: 13.5px; font-weight: 600; letter-spacing: -.02em; }
 
@@ -1047,13 +1066,9 @@
     <a href="./goal.html">목표 월배당</a>
     <a href="./fire.html">파이어</a>
   </nav>
-  <header class="head">
-    <div class="badge-row">
-      <span class="badge" id="rateYearBadge">2027년 공식 요율</span>
-      <span class="badge alt">2027.1.1 시행 · 2026년 귀속 선택</span>
-    </div>
-    <h1>배당소득세·건보료 계산기</h1>
-    <p class="sub">연봉과 연 배당금만 넣으면 배당소득세(추가 종합소득세)와 금융소득종합과세·건보료·실수령액을 바로 계산합니다.</p>
+  <!-- v44-91: 큰 제목·배지·부제 제거 (앱처럼) — SEO용 h1은 화면에서 숨김 -->
+  <header class="head head-vh">
+    <h1 class="sr-only">배당소득세·건보료 계산기</h1>
   </header>
 
   <!-- v44-69: 귀속연도 드롭다운 — 2027년 지급분(가산 11% · 건보+장기요양 8.1894%) / 2026년 지급분(2027년 5월 신고 · 가산 10% · 8.1348%) -->
@@ -1062,7 +1077,6 @@
     <button type="button" class="year-dd-btn" id="taxYearBtn" data-taxyear-open aria-haspopup="dialog" aria-expanded="false" aria-controls="taxYearSheet" aria-label="귀속연도 선택">
       <span class="js-tax-year-label">2027년 귀속</span><span class="year-dd-caret" aria-hidden="true">▾</span>
     </button>
-    <span class="year-seg-note" id="taxYearNote">2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%</span>
   </div>
 
   <div class="link-banner" id="linkBanner" hidden role="status">
@@ -1117,39 +1131,22 @@
     <!-- v44-89: 세금 요약 초심플(토스식) 개편 — 결과는 큰 숫자 하나, 나머지는 말하듯 한 줄로 -->
     <section class="card tax-sum-card" id="taxSummaryCard" aria-label="계산 결과">
       <div class="tax-unified" id="taxUnified">
-        <p class="c39s-k">한 달에 받는 배당</p>
+        <p class="c39s-k">월평균 실수령 배당</p>
         <p class="c39s-big num"><span id="c39sNetMonthly">—</span><span class="u">원</span></p>
         <p class="c39s-sub" id="c39sNetYearly">연 실수령 —</p>
 
-        <!-- 한 줄 요약: 세전 − 세금 [− 추가 세금 − 건보료] -->
-        <p class="c39s-line" id="c39sOneLine">—</p>
+        <!-- v44-91: 항목별 세로 목록(월 기준) — 추가 종소세·건보료는 있을 때(> 0)만 줄 추가 -->
+        <dl class="c39s-list" id="c39sList" hidden>
+          <div class="c39s-li"><dt>세전 배당</dt><dd class="num" id="c39sLiGross">—</dd></div>
+          <div class="c39s-li"><dt>원천징수</dt><dd class="num" id="c39sLiWht">—</dd></div>
+          <div class="c39s-li is-pay" id="c39sLiAddRow" hidden><dt>추가 종소세</dt><dd class="num" id="c39sLiAdd">—</dd></div>
+          <div class="c39s-li is-pay" id="c39sLiNhisRow" hidden><dt>건보료</dt><dd class="num" id="c39sLiNhis">—</dd></div>
+        </dl>
+        <p class="c39s-round" id="c39sRound" hidden>월 기준 · 원 단위 반올림</p>
+        <p class="c39s-zero" id="c39sZeroMsg" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>추가 세금·건보료는 없어요</p>
         <div class="c39s-basis-row" id="c39sBasisRow">
           <p class="c39s-basis" id="c39sBasis">—</p>
           <span class="c39s-brk-eff" id="c39sBrkEff">실효 —%</span>
-        </div>
-
-        <!-- 추가 세금·건보료가 0원이면 아래 한 문장만, 0원보다 크면 3칸 + 막대 + 범례 표시 -->
-        <p class="c39s-zero" id="c39sZeroMsg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>추가 세금·건보료는 없어요</p>
-        <div class="c39s-brk" id="c39sBrk" hidden role="group" aria-label="원천징수·추가 세금·건보료 내역">
-          <div class="c39s-brk-row">
-            <span class="c39s-brk-item" id="c39sBrkWhtItem"><span class="c39s-brk-ck">원천징수 <em>(연)</em></span><b class="num" id="c39sBrkWht">-—</b></span>
-            <span class="c39s-brk-item" id="c39sBrkAddItem"><span class="c39s-brk-ck">추가 종소세 <em>(연)</em></span><b class="num" id="c39sBrkAdd">-—</b></span>
-            <span class="c39s-brk-item" id="c39sBrkNhisItem"><span class="c39s-brk-ck">건보 <em>(연)</em></span><b class="num" id="c39sBrkNhis">-—</b></span>
-          </div>
-          <div class="bar-wrap">
-            <div class="bar-track" aria-hidden="true">
-              <div class="seg-net" id="segNet"></div>
-              <div class="seg-wht" id="segWht"></div>
-              <div class="seg-add" id="segAdd"></div>
-              <div class="seg-nhis" id="segNhis"></div>
-            </div>
-            <div class="legend" id="resultLegend">
-              <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
-              <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
-              <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
-              <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
-            </div>
-          </div>
         </div>
 
         <!-- 문턱 게이지: 말하듯 한 줄 + 얇은 바 -->
@@ -1180,6 +1177,7 @@
           <p class="ab-result" id="abResult">—</p>
           <p class="ab-sub" id="abSub"></p>
           <p class="ab-tip" id="abTip" hidden></p>
+          <p class="ab-note ab-note-card">증여세 등은 별도 확인</p>
         </div>
 
         <div class="tsx-actions">
@@ -1192,6 +1190,30 @@
 
   <div class="tax-panel" id="panelTaxDetail" role="tabpanel" aria-labelledby="tabTaxDetail" hidden>
     <section class="card tax-detail-card" id="taxDetailCard" aria-label="상세 · 구간표">
+    <!-- v44-91: 연 기준 3칸 카드 · 비율 막대 · 범례를 세금 요약에서 이리로 이동 · 귀속연도 기준 설명도 상세 안으로 -->
+    <div class="c39s-brk td-brk" id="c39sBrk" role="group" aria-label="연 기준 원천징수·추가 세금·건보료 내역">
+      <p class="td-brk-k">연 기준</p>
+      <div class="c39s-brk-row">
+        <span class="c39s-brk-item" id="c39sBrkWhtItem"><span class="c39s-brk-ck">원천징수 <em>(연)</em></span><b class="num" id="c39sBrkWht">-—</b></span>
+        <span class="c39s-brk-item" id="c39sBrkAddItem"><span class="c39s-brk-ck">추가 종소세 <em>(연)</em></span><b class="num" id="c39sBrkAdd">-—</b></span>
+        <span class="c39s-brk-item" id="c39sBrkNhisItem"><span class="c39s-brk-ck">건보 <em>(연)</em></span><b class="num" id="c39sBrkNhis">-—</b></span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-track" aria-hidden="true">
+          <div class="seg-net" id="segNet"></div>
+          <div class="seg-wht" id="segWht"></div>
+          <div class="seg-add" id="segAdd"></div>
+          <div class="seg-nhis" id="segNhis"></div>
+        </div>
+        <div class="legend" id="resultLegend">
+          <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
+          <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
+          <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
+          <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
+        </div>
+      </div>
+    </div>
+    <p class="year-seg-note td-year-note" id="taxYearNote">2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%</p>
     <details id="breakdownDetails" open>
       <summary>계산 과정 자세히 보기</summary>
         <!-- v44-53: 막대그래프 아래 4단락 세법 설명은 계산 과정 안으로 접어 첫 화면을 초깔끔하게 -->
@@ -3099,30 +3121,39 @@
     setT("c39sNetMonthly", Math.round(Number(r.netMonth) || 0).toLocaleString("ko-KR"));
     setT("c39sNetYearly", "연 실수령 " + fmt(r.netYear));
     var hasDiv = (Number(r.div) || 0) > 0;
-    var oneEl = document.getElementById("c39sOneLine");
-    if (oneEl) {
-      oneEl.hidden = !hasDiv;
-      if (hasDiv) {
-        var seg = [];
-        seg.push("세전 <b>" + fmt(Math.round(r.div / 12)) + "</b>");
-        if (r.wht > 0) seg.push("세금 <b>" + fmt(Math.round(r.wht / 12)) + "</b>");
-        if (r.addTax > 0) seg.push("추가 세금 <b>" + fmt(Math.round(r.addTax / 12)) + "</b>");
-        if (r.nhis > 0) seg.push("건보료 <b>" + fmt(Math.round(r.nhis / 12)) + "</b>");
-        oneEl.innerHTML = seg.join('<span class="op"> − </span>');
-      } else {
-        oneEl.innerHTML = "";
-      }
+    var hasExtra = ((Number(r.addTax) || 0) > 0 || (Number(r.nhis) || 0) > 0);
+    /* v44-91: 항목별 세로 목록(월 기준) — 세전 배당 / 원천징수 (+ 추가 종소세 · 건보료는 > 0일 때만)
+       · 반올림 뒤 목록 합이 실수령(월)과 1원까지 맞도록 차이를 원천징수 줄에서 흡수 */
+    var listEl = document.getElementById("c39sList");
+    if (listEl) listEl.hidden = !hasDiv;
+    var roundEl = document.getElementById("c39sRound");
+    if (roundEl) roundEl.hidden = !hasDiv;
+    if (hasDiv) {
+      var mGross = Math.round((Number(r.div) || 0) / 12);
+      var mWht = Math.round((Number(r.wht) || 0) / 12);
+      var mAdd = (Number(r.addTax) || 0) > 0 ? Math.round(r.addTax / 12) : 0;
+      var mNhis = (Number(r.nhis) || 0) > 0 ? Math.round(r.nhis / 12) : 0;
+      var mNet = Math.round(Number(r.netMonth) || 0);
+      var mDiff = mGross - mWht - mAdd - mNhis - mNet;
+      if (mDiff !== 0) { if (mWht > 0) mWht += mDiff; else mGross -= mDiff; }
+      setT("c39sLiGross", fmt(mGross));
+      setT("c39sLiWht", (mWht > 0 ? "−" : "") + fmt(mWht));
+      setT("c39sLiAdd", "−" + fmt(mAdd));
+      setT("c39sLiNhis", "−" + fmt(mNhis));
     }
+    var addRow = document.getElementById("c39sLiAddRow");
+    if (addRow) addRow.hidden = !((Number(r.addTax) || 0) > 0);
+    var nhisRow = document.getElementById("c39sLiNhisRow");
+    if (nhisRow) nhisRow.hidden = !((Number(r.nhis) || 0) > 0);
     var basisRow = document.getElementById("c39sBasisRow");
     if (basisRow) basisRow.hidden = !hasDiv;
     setT("c39sBasis", hasDiv ? whtBasisText(r) : "");
     setT("c39sBrkEff", "실효 " + ((Number(r.effRate) || 0) * 100).toFixed(1) + "%");
-    /* 추가 세금·건보료가 모두 0원이면 3칸·막대·범례는 숨기고 한 문장만 */
-    var hasExtra = (r.addTax > 0 || r.nhis > 0);
+    /* 추가 세금·건보료가 모두 0원이면 목록 아래 한 문장 표시 · 연 기준 3칸/막대/범례는 상세 탭에서 항상 표시 */
     var brk = document.getElementById("c39sBrk");
-    if (brk) brk.hidden = !hasExtra;
+    if (brk) brk.hidden = !hasDiv;
     var zeroEl = document.getElementById("c39sZeroMsg");
-    if (zeroEl) zeroEl.hidden = hasExtra;
+    if (zeroEl) zeroEl.hidden = !(hasDiv && !hasExtra);
     setT("c39sBrkWht", r.wht > 0 ? "-" + fmt(r.wht) : "0원");
     setT("c39sBrkAdd", r.addTax > 0 ? "-" + fmt(r.addTax) : "0원");
     setT("c39sBrkNhis", r.nhis > 0 ? "-" + fmt(r.nhis) : "0원");
