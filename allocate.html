@@ -983,7 +983,7 @@
   #acctBarList.rlp-acctlist .v { flex: 0 0 auto; font-size: 14.5px; font-weight: 700; color: var(--ink); text-align: right; }
   #acctBarList.rlp-acctlist .p { flex: 0 0 42px; text-align: right; font-size: 12px; font-weight: 600; color: var(--muted); }
   #acctBarCard .rlp-accttip { margin-top: 10px; font-size: 11.5px; line-height: 1.5; }
-  /* 옮기는 순서 보기 버튼 1개 — v44-92: 흰 바탕 유지 + 굵은 제목(700) + 앞 순서 아이콘 + 우측 선명한 › */
+  /* 배분 순서 보기 버튼 1개 — v44-92: 흰 바탕 유지 + 굵은 제목(700) + 앞 순서 아이콘 + 우측 선명한 › (v44-94: 문구 '배분 순서 보기'로 통일) */
   .guide-open-btn.v91-order-btn { padding: 11px 10px 11px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); box-shadow: none; color: var(--ink); gap: 10px; }
   .v91-order-btn .gob-lead { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px; background: var(--soft); display: inline-flex; align-items: center; justify-content: center; color: var(--accent-ink); }
   .v91-order-btn .gob-lead svg { width: 17px; height: 17px; display: block; }
@@ -1145,11 +1145,11 @@
   <div class="tax-free-notice" id="taxFreeNotice" hidden role="status"></div>
 
   <!-- v44-65: 계좌별 실행 가이드(STEP 1·2) → 버튼 1개로 접고 바텀시트(#rebalSheet)로 분리 -->
-  <!-- v44-91: [이렇게 배분해 보세요 →] 복잡한 버튼 → [옮기는 순서 보기] 버튼 1개로 단순화 -->
-  <section class="alloc-guide-entry" id="guideEntry" aria-label="옮기는 순서 보기">
+  <!-- v44-91: [이렇게 배분해 보세요 →] 복잡한 버튼 → [배분 순서 보기] 버튼 1개로 단순화 (v44-94: '배분 순서 보기'로 문구 통일) -->
+  <section class="alloc-guide-entry" id="guideEntry" aria-label="배분 순서 보기">
     <button type="button" class="guide-open-btn v91-order-btn" id="guideOpenBtn" aria-haspopup="dialog" aria-controls="rebalSheet">
       <span class="gob-lead" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9"/><path d="M4 12h6"/><path d="M4 17h9"/><path d="m16 9 3 3-3 3"/></svg></span>
-      <span class="gob-title">옮기는 순서 보기</span>
+      <span class="gob-title">배분 순서 보기</span>
       <span class="gob-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
     </button>
   </section>
