@@ -936,6 +936,9 @@
   .mycond-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; margin: 0 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; text-align: left; }
   .mycond-row .mc-chev { flex: 0 0 auto; width: 18px; height: 18px; color: var(--muted); }
   .mycond-row[hidden] { display: none; }
+  /* v44-94: '내 조건 수정' 바로 아래 핵심 입력값 1줄 (나이 · 월 적립 · 생활비) */
+  .mycond-sum { margin: -4px 0 10px; padding: 0 14px; font-size: 12px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mycond-sum[hidden] { display: none; }
   .scn-sheet-body .rlp-topbar { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
   .scn-sheet-body .scn-demo-bar { margin-bottom: 10px; }
 </style>
@@ -988,8 +991,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-93" />
-  <script src="./rl-icons.js?v=44-93"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-94" />
+  <script src="./rl-icons.js?v=44-94"></script>
 </head>
 <body>
 <div class="wrap">
@@ -1719,8 +1722,8 @@
   </div>
 </section>
 
-<script src="./rl-portfolio.js?v=44-93"></script>
-<script src="./demo-session.js?v=44-93"></script>
+<script src="./rl-portfolio.js?v=44-94"></script>
+<script src="./demo-session.js?v=44-94"></script>
 <script>
 (function () {
   "use strict";
@@ -3718,12 +3721,29 @@
     if (pfUi.count > 0) return "내 계좌 " + pfUi.count + "종목";
     return "기본값";
   }
+  /* v44-94: '내 조건 수정' 아래 핵심 입력값 1줄 — 현재 state 값 그대로 (나이 · 월 적립 · 생활비) */
+  function sumMan(v) {
+    var x = Number(v) || 0;
+    if (Math.abs(x) < 0.05) return "0원";
+    return fmtMan(x).replace(/ 원$/, "");
+  }
+  function condKeyText(st) {
+    return st.age + "세 · 월 적립 " + sumMan(st.monthly) + " · 생활비 " + sumMan(st.living);
+  }
+  function renderMyCondSummary() {
+    var el = $("myCondSummary");
+    if (!el) return;
+    var tx = condKeyText(state);
+    el.textContent = tx;
+    el.setAttribute("title", tx);
+  }
   function renderCondBar() {
     var bar = $("scnCondBar");
     if (!bar) return;
     /* v44-93: 상단 요약 줄은 '내 조건 수정' 한 줄로 압축 — 요약·되돌리기는 조건 시트 안에서 쓴다 */
     bar.hidden = true;
     var mcBtn = $("myCondOpenBtn"); if (mcBtn) mcBtn.hidden = !!demoPreview;
+    renderMyCondSummary(); /* v44-94: 핵심 입력값 1줄 — 플랜 전환·저장·예시 체험·초기 로드 모두 render() 경유로 갱신 */
     if (demoPreview) return;
     var tx = $("scnCondText"); if (tx) tx.textContent = (condStatusShort() + " · " + condSummaryText(state)).split(" · ").map(function (s) { return s.replace(/ /g, "\u00A0"); }).join("\u00A0· ");
     var rs = $("scnCondRestore");
@@ -4228,6 +4248,11 @@
     btn.innerHTML = '<span class="mc-label">내 조건 수정</span><svg class="mc-chev rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg>';
     btn.addEventListener("click", function () { openCondEdit(); });
     parent.insertBefore(btn, next);
+    /* v44-94: 버튼 바로 아래 핵심 입력값 1줄 (작은 회색 글씨 · 390px에서 줄바꿈 없이 말줄임) */
+    var sum = document.createElement("div");
+    sum.id = "myCondSummary"; sum.className = "mycond-sum";
+    sum.setAttribute("aria-label", "적용 중인 핵심 입력값");
+    parent.insertBefore(sum, next);
   }
 
   /* ---------- 초기화 ---------- */
@@ -4268,8 +4293,8 @@
 })();
 </script>
 <script src="./range-guard.js?v=44"></script>
-<script src="./pwa-banner.js?v=44-93" defer></script>
-<script src="./nav-drawer.js?v=44-93" defer></script>
+<script src="./pwa-banner.js?v=44-94" defer></script>
+<script src="./nav-drawer.js?v=44-94" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
