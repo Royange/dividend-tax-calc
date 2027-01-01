@@ -1,5 +1,5 @@
 /*
- * 배당연구소 서비스워커 (PWA) — v44-84 (월배당 배당락 추정일 개선 · JEPQ 1/30 → 1월 초)
+ * 배당연구소 서비스워커 (PWA) — v44-85 (가산율 11%/10% 문구 동적화)
  * ------------------------------------------------------------
  * 전략: Network-First (HTML·CSS·JS는 HTTP 캐시까지 건너뛰고 항상 네트워크 최신본)
  *  - 온라인일 때는 항상 네트워크에서 최신 배포본을 먼저 받아옵니다.
@@ -12,7 +12,7 @@
  *    으로 즉시 교체합니다.
  *  - 외부 도메인(GA4, Cloudflare Worker 등)과 GET 외 요청은 가로채지 않고 그대로 통과시킵니다.
  */
-const CACHE_NAME = 'ronyanglab-shell-v44-84';
+const CACHE_NAME = 'ronyanglab-shell-v44-85';
 const OFFLINE_FALLBACK = './index.html';
 const PRECACHE_URLS = [
   './home.html',
@@ -32,18 +32,18 @@ const PRECACHE_URLS = [
   './more.html',
   './data/dividend-etfs.json',
   './data/dividend-calendar.json',
-  // HTML의 <script src="...?v=44-84"> 요청 URL과 같은 문자열이어야 오프라인에서도 caches.match(req)로 잡힙니다.
+  // HTML의 <script src="...?v=44-85"> 요청 URL과 같은 문자열이어야 오프라인에서도 caches.match(req)로 잡힙니다.
   './range-guard.js?v=44',
-  './pwa-banner.js?v=44-84',
-  './nav-drawer.js?v=44-84',
-  './rl-ledger.js?v=44-84',
-  './rl-calview.js?v=44-84',
-  './rl-dark.css?v=44-84',
-  './demo-session.js?v=44-84',
-  './rl-portfolio.js?v=44-84',
-  './rl-icons.js?v=44-84',
-  './rl-info.js?v=44-84',
-  './rl-sharecard.js?v=44-84',
+  './pwa-banner.js?v=44-85',
+  './nav-drawer.js?v=44-85',
+  './rl-ledger.js?v=44-85',
+  './rl-calview.js?v=44-85',
+  './rl-dark.css?v=44-85',
+  './demo-session.js?v=44-85',
+  './rl-portfolio.js?v=44-85',
+  './rl-icons.js?v=44-85',
+  './rl-info.js?v=44-85',
+  './rl-sharecard.js?v=44-85',
   './manifest.webmanifest',
   './icons/ronyangi-logo.png',
   './icons/ronyangi-logo-96.png',

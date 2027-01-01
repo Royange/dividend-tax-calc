@@ -989,8 +989,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-84" />
-  <script src="./rl-icons.js?v=44-84"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-85" />
+  <script src="./rl-icons.js?v=44-85"></script>
   <script>/* v44-80: ?embed=1 이면 첫 페인트 전에 rl-embed 클래스 (임베드 오버레이 안에서만 명세서 시트 표시) */try{if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("rl-embed");}catch(e){}</script>
 </head>
 <body>
@@ -1366,7 +1366,7 @@
           <span class="unit">만 원</span>
         </div>
         <div class="field-top">
-          <label for="mixDomInput">국내 일반배당 (가산 10%)</label>
+          <label for="mixDomInput" id="mixDomTypeLabel">국내 일반배당 (가산 11%)</label>
           <span class="field-val" id="mixDomLabel">1,000만 원</span>
         </div>
         <div class="input-row">
@@ -1455,8 +1455,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-84"></script>
-<script src="./demo-session.js?v=44-84"></script>
+<script src="./rl-portfolio.js?v=44-85"></script>
+<script src="./demo-session.js?v=44-85"></script>
 <script>
 (function () {
   "use strict";
@@ -2284,7 +2284,7 @@
     var condTop = 300, condH = 216;
     drawRoundedBox(ctx, L, condTop, CW, condH, 26, "#F5F6F8", line, 2);
     var col1X = L + 32, col2X = L + 32 + 436;
-    var typeLabel = divType === "us" ? "미국 직투 배당 (15%)" : (divType === "domestic" ? "국내 일반배당 (가산 10%)" : (divType === "mixed" ? "혼합 입력 (미국+ETF+국내배당)" : "이자·국내ETF 등 (가산 없음)"));
+    var typeLabel = divType === "us" ? "미국 직투 배당 (15%)" : (divType === "domestic" ? "국내 일반배당 (가산 " + grossUpPct() + ")" : (divType === "mixed" ? "혼합 입력 (미국+ETF+국내배당)" : "이자·국내ETF 등 (가산 없음)"));
     var conds = [
       { x: col1X, ly: condTop + 54, vy: condTop + 98, label: "연봉 (총급여)", value: r.salary > 0 ? fmtMan(r.salary / 10000) : "무소득 (0원)" },
       { x: col2X, ly: condTop + 54, vy: condTop + 98, label: "가입자 유형", value: r.isEmp ? "직장가입자" : "지역가입자" },
@@ -3372,6 +3372,9 @@
     if (badge) badge.textContent = taxYear + "년 공식 요율";
     var cn = document.getElementById("cliffNoteRate");
     if (cn) cn.textContent = "※ 재산·다른 소득 요건은 별도예요. 연봉 0원(지역가입자·피부양자) 가정, 현재 입력한 공제·배당 유형과 " + taxYear + "년 요율 기준 추정치예요. (" + taxYear + "년 배당은 " + (taxYear + 1) + "년 11월경 건보료에 반영)";
+    /* v44-85: 혼합 입력 국내 일반배당 라벨도 선택한 귀속연도의 가산율을 따른다 */
+    var mixDomType = document.getElementById("mixDomTypeLabel");
+    if (mixDomType) mixDomType.textContent = "국내 일반배당 (가산 " + grossUpPct() + ")";
   }
 
   function render() {
@@ -3990,9 +3993,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-84" defer></script>
-<script src="./rl-info.js?v=44-84" defer></script>
-<script src="./nav-drawer.js?v=44-84" defer></script>
+<script src="./pwa-banner.js?v=44-85" defer></script>
+<script src="./rl-info.js?v=44-85" defer></script>
+<script src="./nav-drawer.js?v=44-85" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {

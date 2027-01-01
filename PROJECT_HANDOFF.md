@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-84** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-85** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -40,7 +40,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-84'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-85'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -77,6 +77,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-85** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-85 요약: **가산율 11%/10% 문구 동적화** — `index.html` 혼합 입력 국내 일반배당 라벨(`#mixDomTypeLabel`, 기본 HTML 텍스트 `가산 11%`)과 공유 이미지(`buildShareCanvas`) 배당 유형 문구 `국내 일반배당 (가산 " + grossUpPct() + ")`가 선택한 귀속연도(`syncYearUI()`·`applyTaxYear()`)를 따름(2027년 귀속 가산 11% · 2026년 귀속 가산 10%) · `sw.js` `ronyanglab-shell-v44-85` · 계산 로직 무수정 · `compute()`/`assetlinks` 불변.
 - **v44-84** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-84 요약: **월배당 배당락 추정일 개선 (JEPQ 1/30 말일 밀림 수정)** — `rl-ledger.js estimateNext()`: 월배당(간격 중앙값 25~35일 또는 최근 1년 10~13건)은 최근 최대 12개 이벤트의 UTC 일자 중앙값(예: 1일)으로 다음 달 `Math.min(일, 말일)` 날짜를 만들고 오늘(Asia/Seoul) 이전이면 다음 달 · 토/일·미국 정규장 휴장일이면 다음 영업일로 보정 → JEPQ·JEPI·GPIQ 2027-01-04 · SPYI·QQQI 01-19 · SCHD 03-10 유지(분기 이하 기존 간격 방식) · 확정 공시 우선 그대로 · `portfolio.html` 상단 공유 버튼 문구 `포트폴리오 공유` · `sw.js` `ronyanglab-shell-v44-84` · compute()/assetlinks 불변.
 - **v44-83** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
