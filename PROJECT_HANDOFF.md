@@ -1,7 +1,7 @@
 # PROJECT_HANDOFF.md — 배당연구소 (ronyanglab.com)
 
 > 외부 AI 코딩 에이전트(Claude Code·Cursor·Codex 등)가 10초 만에 안전하게 이어받기 위한 1페이지 인수인계서.
-> 마지막 갱신: 2027-01-01 · **v44-93** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
+> 마지막 갱신: 2027-01-01 · **v44-94** · ⚠️ `README.md`는 초기 프로토타입(세금 계산기 하나) 기준이라 낡았음 — 이 문서를 믿을 것.
 
 ## 1. 개요 · 배포 구조
 
@@ -41,7 +41,7 @@
 | 파일 | 역할 |
 |---|---|
 | `nav-drawer.js` | 하단 5탭(홈·자산·분석·발굴·더보기)·상단 공통 탭·더보기 시트·테마 3단 토글. **`APP_VERSION`(≈256행) + `UPDATES`** |
-| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-93'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
+| `sw.js` | 서비스워커(Network-First). **`CACHE_NAME = 'ronyanglab-shell-v44-94'`** (HTML·CSS·JS는 `fetch(..., {cache:'no-store'})` network-first · skipWaiting · clients.claim · 옛 캐시 삭제 · 컨트롤러 교체 시 1회 새로고침) + `PRECACHE_URLS` |
 | `rl-dark.css` | 라이트/다크 토큰(`--up`/`--down`, 라이트 배경 `#FFFFFF`/카드 `#FFFFFF`/선 `#ECEEF1`/조작 `--field #F5F6F8`/딥그린 `#123C2D`, 다크 `#141210`) |
 | `rl-ledger.js` | 배당 가계부·실수령 한도 트래커 (home·portfolio 공용) |
 | `rl-calview.js` | 월간 배당 달력 뷰 (home·calendar 공용) |
@@ -78,6 +78,8 @@
 
 ## 4. 현재 버전 · 남은 일
 
+- **v44-94** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
+- v44-94 요약: **내 조건 수정 아래 핵심 입력값 1줄** — `allocate.html` `연봉 · 월 적립 · 투자금` / `fire.html` `나이 · 월 적립 · 생활비` / `goal.html` `목표 월배당 · 월 적립 · 투자금`. `initMyCondRow()`가 버튼 바로 아래 `#myCondSummary.mycond-sum`(12px · var(--muted) · tabular-nums · nowrap/ellipsis)을 만들고, `renderCondBar()`가 `render()`마다 현재 state 값으로 즉시 갱신(플랜 전환·시트 저장·예시 체험·초기 로드). 예시 체험 중에는 버튼만 숨기고 요약 줄은 유지. 계산 로직 0줄 변경 · `compute()`/`assetlinks` 불변 · `sw.js` `ronyanglab-shell-v44-94` · `?v=44-94`.
 - **v44-93** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
 - v44-93 요약: **2차 피드백 8건 + 화면 정리 4건** — ① 백테스트 `portfolioToRows()` 비중 자동: 저장 weight가 없으면 50:50이 되던 것을 실제 보유 주식수×최근 종가(shares×close) 평가액 비중으로 계산(`applyValueWeights`, JEPQ 95.9 : SCHD 4.1 · state·analysis weights 일치) · ② 실수령 기록: 예시 체험(`ledgerDemoPreview` 또는 demo 항목만)이면 `최근 12개월`·`최근 달`, 실제 기록은 `올해 누적`·`이번 달` 그대로 · ③ 내 포트폴리오 연 세후 배당 = `annualBefore − round(annualBefore×세율)` (세금·월별 배당과 1원 일치 12,371,409원) · ④ 원화 손익 옆 `환율 포함`/`환율 제외`/`일부 환율 제외` 배지(원화 평단·매수 환율이면 포함, 평단×현재환율이면 제외) · ⑤ 배당 목표: 흰 배경 `필요 시드`만 크게(초록 히어로 박스 제거), 기준 안내·계산식은 `계산 과정` 안으로, 노란 박스 `자세히 →` 텍스트 링크(#78350F 밑줄), `건보료·종합과세 제외 · 해외 배당 15.0% 원천징수` 중복 제거 · ⑥ 파이어: `배당률 12.88%로 단순 계산하면 부족할 수 있어, 기대수익률 6% 기준으로 계산했어요` 한 문장(동적 값) · ⑦ 파이어·계좌 배분·배당 목표 상단을 `내 조건 수정` 한 줄로 압축 — 기존 #rlpTopbar(내 계좌 ▾·직접 입력·플랜·예시)는 `initMyCondRow()`가 조건 편집 시트(`#scnSheetBody`) 맨 위로 이동, 예시 체험 바는 메인에 유지 · ⑧ 월별 배당 `.month-detail` 이중 테두리 제거(얇은 구분선만) · ⑨ ETF 랭킹 제목 아래 설명문 제거 · ⑩ 계좌 배분 `1,185만→344만`: 로직 변경 0 — 캡처 시드 입력값 차이(연봉 5,000·월 0 → 344만 / 연봉 7,000·월 50만 → 1,185만·계좌 합계 1억 1,898만)로 재현 확인, 월 적립금 저장·유지 PASS · `sw.js` `ronyanglab-shell-v44-93` · `?v=44-93` · `compute()`/`assetlinks` 불변.
 - **v44-92** (2027-01-01) · 루트 미러 동시 배포 · 라이브 https://ronyanglab.com/dividend-tax-calc/
