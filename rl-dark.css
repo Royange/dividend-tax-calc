@@ -95,6 +95,9 @@ b, strong { font-weight: 700; }
   :root:not([data-theme="light"]) .pf39-chip.on, :root:not([data-theme="light"]) .pf39-memo-chips .pf39-chip.on { background: #F3EDE6; color: #141210; }
   :root:not([data-theme="light"]) .pf39-seg button.on { background: #4EA885; color: #10201C; box-shadow: none; }
   :root:not([data-theme="light"]) .pf39-seg { background: #26221E; }
+  /* v44-94: 세금 요약 [월 | 연] 토글 — 다크에서도 회색 트랙 + 민트 활성 알약 */
+  :root:not([data-theme="light"]) .c39s-seg { background: #26221E; }
+  :root:not([data-theme="light"]) .c39s-seg button.on { background: #4EA885; color: #10201C; box-shadow: none; }
   :root:not([data-theme="light"]) .pf39-sort { background: #26221E; color: #F3EDE6; }
   :root:not([data-theme="light"]) .pf39-wpill[aria-expanded="true"], :root:not([data-theme="light"]) .pf39-act.pri, :root:not([data-theme="light"]) .pf39-save, :root:not([data-theme="light"]) .pf39-addbtn { background: #4EA885; border-color: #4EA885; color: #10201C; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
   :root:not([data-theme="light"]) .pf39-demo { background: #152E24; color: #5EBD97; }
@@ -224,6 +227,9 @@ b, strong { font-weight: 700; }
   :root[data-theme="dark"] .pf39-chip.on, :root[data-theme="dark"] .pf39-memo-chips .pf39-chip.on { background: #F3EDE6; color: #141210; }
   :root[data-theme="dark"] .pf39-seg button.on { background: #4EA885; color: #10201C; box-shadow: none; }
   :root[data-theme="dark"] .pf39-seg { background: #26221E; }
+  /* v44-94: 세금 요약 [월 | 연] 토글 — 다크에서도 회색 트랙 + 민트 활성 알약 */
+  :root[data-theme="dark"] .c39s-seg { background: #26221E; }
+  :root[data-theme="dark"] .c39s-seg button.on { background: #4EA885; color: #10201C; box-shadow: none; }
   :root[data-theme="dark"] .pf39-sort { background: #26221E; color: #F3EDE6; }
   :root[data-theme="dark"] .pf39-wpill[aria-expanded="true"], :root[data-theme="dark"] .pf39-act.pri, :root[data-theme="dark"] .pf39-save, :root[data-theme="dark"] .pf39-addbtn { background: #4EA885; border-color: #4EA885; color: #10201C; box-shadow: 0 8px 18px rgba(0,0,0,.35); }
   :root[data-theme="dark"] .pf39-demo { background: #152E24; color: #5EBD97; }
