@@ -865,9 +865,16 @@
   }
   .wc-center b { font-size: 13px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; font-variant-numeric: tabular-nums; }
   .wc-center span { font-size: 10px; font-weight: 700; color: var(--muted); line-height: 1.2; }
+  /* v44-91: 선택 시 도넛 가운데 3줄 — 종목명(작게) / 비중(크게) / 금액 */
+  .wc-center .wc-c3 { display: block; font-size: 10.5px; font-weight: 700; color: var(--muted); letter-spacing: -.02em; line-height: 1.25; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wc-center .wc-c3[hidden] { display: none; }
+  .wc-donut-wrap.is-sel .wc-center .wc-c1 { font-size: 12.5px; color: var(--muted); }
+  .wc-donut-wrap.is-sel .wc-center .wc-c2 { font-size: 18px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+  .wc-donut-wrap.is-sel .wc-center { gap: 0; }
   .wc-list { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
-  .wc-item { display: flex; align-items: center; gap: 10px; padding: 7px 1px; border-top: 1px solid var(--line); }
-  .wc-item:first-child { border-top: 0; }
+  /* v44-91: 휘어진 구분선(둥근 border-top) 제거 → 간격만 */
+  .wc-item { display: flex; align-items: center; gap: 10px; padding: 7px 1px; border-top: 0; }
+  .wc-item + .wc-item { margin-top: 4px; }
   .wc-chip { flex: 0 0 auto; width: 16px; height: 16px; border-radius: 5px; }
   .wc-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
   .wc-name { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -898,7 +905,6 @@
   .wc-hit:focus-visible { stroke: rgba(28,72,54,.22); outline: none; }
   .wc-donut-wrap[hidden] { display: none; }
   .wc-list[hidden] { display: none; }
-  .wc-donut-wrap.is-sel .wc-center b { font-size: 16px; }
   .wc-item {
     cursor: pointer; -webkit-tap-highlight-color: transparent;
     padding: 7px 8px; margin: 0 -7px; border-radius: 12px;
@@ -1142,9 +1148,10 @@
   body.pf-weight-mode .pf39-mnglink,
   body.pf-weight-mode .pf39-more,
   body.pf-weight-mode .wrap > details { display: none !important; }
+  /* v44-91: 비중 전용 화면 — 바깥 카드 테두리 제거 */
   body.pf-weight-mode .pf39-wbar {
-    margin: 4px 0 0; padding: 14px 15px 12px; border-radius: 20px;
-    background: var(--v-card); border: 1px solid var(--v-line);
+    margin: 4px 0 0; padding: 14px 2px 8px; border-radius: 0;
+    background: transparent; border: 0;
   }
   body.pf-weight-mode .pf39-wtrack,
   body.pf-weight-mode .pf39-wcap { display: none; }
@@ -1678,18 +1685,13 @@
             </div>
           </div>
         </div>
-        <div class="wc-pick" id="wcPick" hidden aria-live="polite">
-          <div class="wc-pick-head"><span class="wc-pick-dot" id="wcPickDot" aria-hidden="true"></span><b id="wcPickName">—</b><small id="wcPickSub"></small></div>
-          <div class="wc-pick-pct num" id="wcPickPct">—</div>
-          <div class="wc-pick-amt" id="wcPickAmt">—</div>
-        </div>
+        <!-- v44-91: 선택 시 위 회색 박스 제거 → 도넛 가운데에 종목명 / 비중 / 금액 3줄 -->
         <div class="wc-donut-wrap" id="wcDonutWrap">
           <svg class="wc-donut" id="wcDonut" viewBox="0 0 200 200" role="group" aria-label="종목별 비중 도넛 차트 — 조각을 누르면 종목이 강조돼요"></svg>
-          <div class="wc-center"><b id="wcCenterTop">—</b><span id="wcCenterSub">총 평가액</span></div>
+          <div class="wc-center"><b class="wc-c1" id="wcCenterTop">—</b><span class="wc-c2" id="wcCenterSub">총 평가액</span><span class="wc-c3" id="wcCenterAmt" hidden></span></div>
         </div>
         <ul class="wc-list" id="wcList" aria-label="종목별 비중 목록"></ul>
         <p class="wc-empty" id="wcEmpty" hidden>보유 종목을 불러오면 평가금액 비중이 여기에 표시돼요.</p>
-        <p class="wc-note"><span id="wcSub">평가액 기준</span> · <span id="wcFormula">비중 = 종목 평가금액 ÷ 총 평가금액 · 합계 100%</span></p>
       </div>
     </section>
 
@@ -4378,12 +4380,7 @@
     var cTop = document.getElementById("wcCenterTop");
     var cSub = document.getElementById("wcCenterSub");
     var wrap = document.getElementById("wcDonutWrap");
-    var pickEl = document.getElementById("wcPick");
-    var pickDot = document.getElementById("wcPickDot");
-    var pickName = document.getElementById("wcPickName");
-    var pickSub = document.getElementById("wcPickSub");
-    var pickPct = document.getElementById("wcPickPct");
-    var pickAmt = document.getElementById("wcPickAmt");
+    var cAmt = document.getElementById("wcCenterAmt");
     var modeSeg = document.getElementById("wcModeSeg");
     if (!svg || !listEl) return;
     if (!view) view = buildView(model);
@@ -4521,7 +4518,6 @@
     }
     if (wrap) wrap.hidden = !showDonut;
     listEl.hidden = !showDonut;
-    if (pickEl) pickEl.hidden = !(showDonut && selRow);
     if (subEl) subEl.textContent = (mode === "div" ? "배당 기준" : "평가액 기준") + " · " + itemCount + "종목" + (fLbl ? " · " + fLbl : "");
     if (formulaEl) formulaEl.textContent = mode === "div"
       ? "비중 = 종목 연 배당(" + taxName + ") ÷ 총 연 배당(" + taxName + ") · 합계 100%"
@@ -4529,6 +4525,7 @@
     if (!showDonut) {
       if (cTop) cTop.textContent = "—";
       if (cSub) cSub.textContent = mode === "div" ? "총 배당(" + taxName + ")" : "총 평가액";
+      if (cAmt) { cAmt.hidden = true; cAmt.textContent = ""; }
       wcState.rows = [];
       return;
     }
@@ -4536,19 +4533,15 @@
     /* 선택 요약(도넛 위) + 도넛 가운데 */
     var selHasSlice = !!(selRow && selRow.ten > 0);
     if (selRow) {
-      if (pickEl) {
-        if (pickDot) pickDot.style.background = selRow.color;
-        if (pickName) pickName.textContent = selRow.sym;
-        if (pickSub) pickSub.textContent = (selRow.memo ? selRow.memo + (selRow.name ? " · " : "") : "") + (selRow.name || "");
-        if (pickPct) pickPct.textContent = (selRow.ten / 10).toFixed(1) + "%";
-        if (pickAmt) pickAmt.textContent = (mode === "div" ? "배당금 " : "평가액 ") + fmtWcSummary(selRow.amountKrw);
-      }
-      if (cTop) cTop.textContent = (selRow.ten / 10).toFixed(1) + "%";
-      if (cSub) cSub.textContent = selRow.other ? "기타" : selRow.sym;
+      /* v44-91: 도넛 가운데 3줄 — 종목명 / 비중 / 금액 */
+      if (cTop) cTop.textContent = selRow.other ? "기타" : selRow.sym;
+      if (cSub) cSub.textContent = (selRow.ten / 10).toFixed(1) + "%";
+      if (cAmt) { cAmt.hidden = false; cAmt.textContent = fmtWcSummary(selRow.amountKrw); }
       if (wrap) wrap.classList.add("is-sel");
     } else {
       if (cTop) cTop.textContent = fmtWcCenter(totalAmt);
       if (cSub) cSub.textContent = mode === "div" ? "총 배당(" + taxName + ")" : "총 평가액";
+      if (cAmt) { cAmt.hidden = true; cAmt.textContent = ""; }
       if (wrap) wrap.classList.remove("is-sel");
     }
 
