@@ -67,11 +67,14 @@
     --gg-net: #123C2D; --gg-wht: #64748B; --gg-add: #D97706; --gg-nhis: #E03131;
     /* v44-72: 세전/실효 바 · 3칸 개별 카드 배경/테두리 (다크에서 변수만 교체) */
     --brk-bg: #FFFFFF; --brk-line: #ECEEF1; --brk-eff-bg: #E1F1E8; --brk-eff-ink: #123C2D;
+    /* v44-89: 세금 요약 — 연한 회색 캔버스 + 흰 카드 1장 (다크에서 변수만 교체) */
+    --sum-bg: #F5F6F8; --sum-card: #FFFFFF;
+    --sum-shadow: 0 1px 2px rgba(18,25,22,.05), 0 10px 24px rgba(18,25,22,.04);
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; --brk-bg: #26221E; --brk-line: #322C26; --brk-eff-bg: #152E24; --brk-eff-ink: #5EBD97; }
+    :root:not([data-theme="light"]) { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; --brk-bg: #26221E; --brk-line: #322C26; --brk-eff-bg: #152E24; --brk-eff-ink: #5EBD97; --sum-bg: #1A1714; --sum-card: #1E1B18; --sum-shadow: none; }
   }
-  :root[data-theme="dark"] { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; --brk-bg: #26221E; --brk-line: #322C26; --brk-eff-bg: #152E24; --brk-eff-ink: #5EBD97; }
+  :root[data-theme="dark"] { --gg-net: #2E8B67; --gg-wht: #94A3B8; --gg-add: #F59E0B; --gg-nhis: #F87171; --brk-bg: #26221E; --brk-line: #322C26; --brk-eff-bg: #152E24; --brk-eff-ink: #5EBD97; --sum-bg: #1A1714; --sum-card: #1E1B18; --sum-shadow: none; }
   /* v44-7: 강제 다크모드 자동 반전 차단 + 입력칸·버튼 글씨/플레이스홀더 명도 대비 방어 (라이트 전용) */
   input, select, textarea, button { color-scheme: light dark; }
   :where(input, select, textarea) { -webkit-text-fill-color: var(--ink); caret-color: var(--ink); }
@@ -210,38 +213,34 @@
   }
   @media (max-width: 719px) { .sticky-bar { display: block; } }
 
-  /* 문턱 게이지 */
-  .gauge-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-  .gauge {
-    padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line);
-    background: var(--bg);
-  }
-  /* v44-67: 제목은 flex로 줄어들 수 있게 두고 부제(small)는 아래 줄로 내려 '보' 글자 잘림 방지 */
-  .gauge-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
-  .gauge-title { flex: 1 1 auto; min-width: 0; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.4; word-break: keep-all; }
-  .gauge-title small { display: block; margin-left: 0; margin-top: 2px; font-size: 10.5px; font-weight: 600; color: var(--muted); line-height: 1.4; word-break: keep-all; }
-  .gauge-pct { flex: 0 0 auto; font-size: 13px; font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.4; }
-  .gauge-track { height: 9px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  /* v44-89: 문턱 게이지 — 말하듯 한 줄 + 얇은 바 (테두리 박스 없음) */
+  .gauge-list { display: flex; flex-direction: column; gap: 16px; margin-top: 20px; }
+  .gauge { padding: 0; border: 0; border-radius: 0; background: transparent; }
+  .gauge-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .gauge-msg { flex: 1 1 auto; min-width: 0; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.4; letter-spacing: -0.02em; word-break: keep-all; }
+  .gauge-pct { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.4; }
+  .gauge-track { height: 5px; border-radius: 999px; background: var(--line); overflow: hidden; }
   .gauge-fill { height: 100%; width: 0%; border-radius: 999px; background: var(--accent); transition: width 0.25s ease; }
   .gauge.warn .gauge-fill { background: var(--warn); }
   .gauge.warn .gauge-pct { color: var(--warn); }
   .gauge.over .gauge-fill { background: var(--bad); }
   .gauge.over .gauge-pct { color: var(--bad); }
-  .gauge-foot { margin-top: 5px; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
-  .gauge-foot strong { color: var(--ink); }
-  .gauge.over .gauge-foot strong { color: var(--bad); }
+  .gauge.over .gauge-msg { color: var(--bad); }
+  .gauge-foot { margin-top: 7px; font-size: 11.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; font-variant-numeric: tabular-nums; }
+  .gauge-foot[hidden] { display: none; }
   .gauge[hidden] { display: none; }
 
   /* 부부 반반 분산 비교 — v44-64: 연한 민트 틴트 + 은은한 민트 테두리 · 선명한 에메랄드 그린 절약액 26px */
   .ab-teaser {
-    margin-top: 14px; padding: 16px 16px 14px; border-radius: 20px;
-    border: 1.5px solid #CFE3DA; background: #EDF5F1;
+    margin-top: 18px; padding: 16px 16px 14px; border-radius: 16px;
+    border: 0; background: var(--accent-soft);
   }
+  .ab-teaser[hidden] { display: none; }
   .ab-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 4px; }
   .ab-title { font-size: 13px; font-weight: 600; color: var(--accent-ink, #123C2D); }
   .ab-result { margin: 0; font-size: 15px; font-weight: 700; line-height: 1.45; color: var(--ink); font-variant-numeric: tabular-nums; word-break: keep-all; }
-  .ab-result.good { color: #0F6B4E; }
-  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: #0F6B4E; }
+  .ab-result.good { color: var(--good); }
+  .ab-result .ab-big { display: block; margin-top: 2px; font-size: 26px; font-weight: 700; line-height: 1.2; letter-spacing: -.025em; color: var(--good); }
   .ab-result.muted { color: var(--muted); font-weight: 600; }
   .ab-sub { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; word-break: keep-all; }
   .ab-sub b { color: var(--ink); font-weight: 700; }
@@ -636,37 +635,40 @@
   .c39s-k b { color: inherit; font-weight: 600; }
   .c39s-k em { font-style: normal; color: var(--muted); opacity: .75; }
   .c39s-big {
-    margin: 2px 0 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em;
-    font-variant-numeric: tabular-nums; white-space: nowrap;
+    margin: 4px 0 0; font-size: 38px; font-weight: 800; line-height: 1.15; letter-spacing: -0.035em;
+    color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .c39s-big .u { font-size: 18px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
-  @media (max-width: 359px) { .c39s-big { font-size: 25px; } .c39s-big .u { font-size: 16px; } }
-  .c39s-sub { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; }
-  /* v44-72: 세전/실효 줄 = 연한 배경 바 · 원천징수·추가 종소세·건보 = 3개의 또렷한 개별 카드(연한 배경·둥근 모서리·간격 7px) */
-  .c39s-brk { margin-top: 10px; padding: 0; border: 0; background: transparent; }
-  .c39s-brk[hidden] { display: none; }
-  /* v44-71: 첫 줄 세전 월/연 ↔ 실효 배지 간격 10px (390px에서도 붙지 않게) */
-  .c39s-brk-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 12px; background: var(--brk-bg); border: 1px solid var(--brk-line); }
-  .c39s-brk-pre { min-width: 0; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .c39s-brk-pre b { color: var(--ink); font-weight: 700; }
-  .c39s-brk-yr { color: var(--muted); font-weight: 600; }
-  .c39s-brk-yr b { font-weight: 600; }
+  .c39s-big .u { font-size: 22px; font-weight: 700; margin-left: 3px; letter-spacing: -0.02em; }
+  @media (max-width: 359px) { .c39s-big { font-size: 32px; } .c39s-big .u { font-size: 18px; } }
+  .c39s-sub { margin: 6px 0 0; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  /* v44-89: 한 줄 요약(세전 − 세금 [− 추가 세금 − 건보료]) · 원천징수 기준 · 실효 배지 */
+  .c39s-line { margin: 18px 0 0; font-size: 14px; font-weight: 600; color: var(--muted); letter-spacing: -0.02em; line-height: 1.5; font-variant-numeric: tabular-nums; word-break: keep-all; }
+  .c39s-line[hidden] { display: none; }
+  .c39s-line b { color: var(--ink); font-weight: 700; }
+  .c39s-line .op { color: var(--muted); opacity: .65; font-weight: 500; }
+  .c39s-basis-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+  .c39s-basis-row[hidden] { display: none; }
+  .c39s-basis { margin: 0; min-width: 0; font-size: 11.5px; font-weight: 600; color: var(--muted); letter-spacing: -0.01em; line-height: 1.4; word-break: keep-all; }
   .c39s-brk-eff { flex: 0 0 auto; padding: 2px 8px; border-radius: 999px; background: var(--brk-eff-bg); color: var(--brk-eff-ink); font-size: 11.5px; font-weight: 700; letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .c39s-brk-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 7px; }
-  .c39s-brk-item { min-width: 0; display: flex; flex-direction: column; gap: 1px; padding: 8px 8px 9px; border-radius: 12px; background: var(--brk-bg); border: 1px solid var(--brk-line); }
-  .c39s-brk-ck { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c39s-zero { display: flex; align-items: center; gap: 6px; margin: 16px 0 0; font-size: 13.5px; font-weight: 600; color: var(--good); letter-spacing: -0.02em; }
+  .c39s-zero[hidden] { display: none; }
+  .c39s-zero svg { flex: none; width: 16px; height: 16px; }
+  /* v44-89: 추가 세금·건보료 > 0일 때만 3칸 + 막대 + 범례 표시 (테두리 없는 연한 셀) */
+  .c39s-brk { margin-top: 16px; padding: 0; border: 0; background: transparent; }
+  .c39s-brk[hidden] { display: none; }
+  .c39s-brk-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .c39s-brk-item { min-width: 0; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px 11px; border-radius: 12px; background: var(--soft); border: 0; }
+  .c39s-brk-ck { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c39s-brk-ck em { font-style: normal; opacity: .72; font-weight: 600; }
-  .c39s-brk-item b { font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  /* v44-71: 0원이면 흐린 회색 · 0원 초과면 빨간색 강조 · 아래 월 환산 보조줄 */
+  .c39s-brk-item b { font-size: 14px; font-weight: 700; color: var(--ink); letter-spacing: -.03em; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .c39s-brk-item.is-zero b { color: var(--muted); }
   .c39s-brk-item.is-pay b { color: var(--bad, #b83c32); }
-  .c39s-brk-sub { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .c39s-brk-sub { font-size: 10.5px; font-weight: 600; color: var(--muted); letter-spacing: -.01em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .c39s-brk-item.is-zero .c39s-brk-sub { opacity: .72; }
+  .c39s-brk .bar-wrap { margin-top: 12px; }
   @media (max-width: 359px) {
-    .c39s-brk-top { padding: 8px 10px; }
-    .c39s-brk-pre { font-size: 11.5px; }
-    .c39s-brk-item { padding: 7px 6px 8px; }
-    .c39s-brk-item b { font-size: 11px; letter-spacing: -.04em; }
+    .c39s-brk-item { padding: 9px 7px; }
+    .c39s-brk-item b { font-size: 12px; letter-spacing: -.04em; }
   }
   /* v43: 기준 연봉 직접 입력 + 직장/지역가입자 토글 — 결과 카드 안에서 바로 고치고 즉시 재계산 */
   .c39s-salary { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line, #ECEEF1); }
@@ -697,18 +699,8 @@
   .c39s-typebtn[aria-pressed="true"] { background: var(--accent-ink, #123C2D); border-color: var(--accent-ink, #123C2D); color: var(--on-accent, #FFFFFF); }
   .c39s-typebtn:active { transform: scale(.98); }
   .c39s-typebtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  /* v40: 자동 연동 중에는 ② 결과 카드의 큰 숫자를 접어 상단 요약과 중복을 줄임 */
-  body.rl-calc-auto #resultHero { display: none; }
-  /* v44-71: 자동 연동 중에는 #taxSummaryCard의 [한눈에 보는 결과 / 실효 부담률] 제목줄·KPI 3칸 숨김.
-     v44-72: 자동 연동 결과(월 실수령·세전/실효·3칸)가 #taxSummaryCard 안 #taxUnified로 단일 통합.
-     직접 입력·포트폴리오 없는 모드(rl-calc-auto 아님)에서는 제목줄·#resultHero·KPI 그대로 표시 */
-  body.rl-calc-auto #taxSummaryCard > .card-title { display: none; }
-  body.rl-calc-auto #taxSummaryCard .kpi-grid { display: none; }
-  body.rl-calc-auto #taxSummaryCard .bar-wrap { margin-top: 12px; }
-  body.rl-calc-auto #taxSummaryCard { padding-top: 14px; }
-  /* v44-72: 통합 결과 블록(자동 연동 전용) */
+  /* v44-89: 자동 연동/직접 입력 모두 같은 초심플 카드 하나를 쓴다 (예전 hero·KPI·제목줄 중복 제거) */
   .tax-unified[hidden] { display: none; }
-  .tax-unified .c39s-big { margin-top: 0; }
   .c39s-note { margin: 10px 0 0; font-size: 10.5px; font-weight: 500; color: var(--muted); opacity: .8; letter-spacing: -0.01em; word-break: keep-all; }
 
   /* 자동 연동 시 입력 칸은 접힘 카드로 */
@@ -775,9 +767,10 @@
   .ts-caret { font-size: 10px; color: var(--muted); margin-top: 1px; }
   .ts-div { flex: 0 0 auto; width: 1px; height: 16px; background: var(--line); }
   .ts-sal {
-    flex: 1 1 auto; min-width: 54px; height: 32px; display: flex; align-items: center; gap: 2px;
+    flex: 1 1 auto; min-width: 54px; height: 32px; display: flex; align-items: center; gap: 4px;
     padding: 0 4px 0 7px; border-radius: 9px; background: var(--soft);
   }
+  .ts-lbl { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: -.02em; white-space: nowrap; line-height: 1; }
   .ts-sal:focus-within { box-shadow: inset 0 0 0 1.5px var(--accent); background: var(--card); }
   .ts-sal input {
     flex: 1 1 auto; width: 100%; min-width: 0; height: 30px; padding: 0; border: 0; outline: none;
@@ -883,19 +876,58 @@
   .tax-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .tax-panel[hidden] { display: none !important; }
 
-  /* 탭1 — 히어로 카드: 390px에서도 한 화면에 쏙 (KPI 3열 한 줄) */
-  .tax-sum-card { padding: 14px 14px 14px; }
-  .tax-sum-card .card-title { margin-bottom: 8px; }
-  .tax-sum-card .hero { padding: 12px 13px; gap: 2px; margin-bottom: 10px; }
-  .tax-sum-card .hero-num { font-size: 26px; }
-  .tax-sum-card .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
-  .tax-sum-card .kpi { padding: 9px 8px; border-radius: 11px; min-width: 0; }
-  .tax-sum-card .kpi-k { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tax-sum-card .kpi-v { font-size: 14px; white-space: nowrap; letter-spacing: -.02em; }
-  .tax-sum-card .kpi-m { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tax-sum-card .gauge-list { margin-top: 10px; gap: 8px; }
-  .tax-sum-card .share-row { flex-direction: row; gap: 6px; }
-  .tax-sum-card .share-btn { font-size: 12.5px; padding: 8px 8px; min-height: 42px; }
+  /* 탭1 — v44-89: 회색 캔버스(#F5F6F8) 위 흰 카드 1장 · 중첩 테두리 박스 0 (토스식) */
+  #panelTaxSummary { background: var(--sum-bg); border-radius: 20px; padding: 10px; }
+  .tax-sum-card {
+    margin: 0; padding: 22px 18px 16px; border: 0; border-radius: 18px;
+    background: var(--sum-card); box-shadow: var(--sum-shadow);
+  }
+  .tax-sum-card .gauge-list { margin-top: 20px; gap: 16px; }
+  /* v44-89: 결과 카드 하단 — [자세히 보기] 링크 + [공유하기] 버튼 1개 */
+  .tsx-actions { margin-top: 16px; display: flex; flex-direction: column; align-items: stretch; gap: 4px; }
+  .tsx-detail {
+    align-self: center; display: inline-flex; align-items: center; justify-content: center; gap: 1px;
+    min-height: 40px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent;
+    color: var(--accent-ink); font: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .tsx-detail:active { opacity: .55; }
+  .tsx-detail svg { width: 16px; height: 16px; }
+  .tsx-share {
+    display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; padding: 0 16px;
+    border: 0; border-radius: 14px; background: var(--accent); color: var(--on-accent);
+    font: inherit; font-size: 15.5px; font-weight: 700; letter-spacing: -.02em; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tsx-share:active { transform: scale(.985); filter: brightness(.94); }
+  /* v44-89: 공유하기 바텀시트 (결과 이미지 저장·공유 / 배당 월급명세서 저장) */
+  .ss-scrim { position: fixed; inset: 0; z-index: 2147480020; background: rgba(10,17,14,0.5); }
+  .ss-scrim[hidden], .ss-sheet[hidden] { display: none; }
+  html.ss-open, html.ss-open body { overflow: hidden; }
+  .ss-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147480021; margin: 0 auto; width: 100%; max-width: 720px;
+    box-sizing: border-box; background: var(--card); color: var(--ink);
+    border-radius: 24px 24px 0 0; padding: 10px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -14px 44px rgba(12,20,17,.24); animation: yd-sheet-up .18s ease-out;
+  }
+  @media (min-width: 768px) { .ss-sheet { max-width: 640px; animation: none; } }
+  .ss-grip { display: block; width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 0 auto 8px; }
+  .ss-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 2px 6px; }
+  .ss-head h2 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+  .ss-x { width: 34px; height: 34px; border: 0; border-radius: 50%; background: var(--soft); color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+  .ss-opts { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+  .ss-opt {
+    display: flex; align-items: center; gap: 12px; width: 100%; padding: 13px 14px; border: 0; border-radius: 16px;
+    background: var(--soft); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .ss-opt:active { transform: scale(.99); }
+  .ss-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ss-ic { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-ink); }
+  .ss-ic svg { width: 20px; height: 20px; }
+  .ss-tx { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .ss-tx b { font-size: 15px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+  .ss-tx small { font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: -.01em; }
 
   /* v44-66: 모바일 첫 화면 압축 (파이어 v44-59 와 같은 결) — 상단 제목 부제·배지 숨김 */
   @media (max-width: 480px) {
@@ -989,8 +1021,8 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="./rl-dark.css?v=44-88" />
-  <script src="./rl-icons.js?v=44-88"></script>
+  <link rel="stylesheet" href="./rl-dark.css?v=44-89" />
+  <script src="./rl-icons.js?v=44-89"></script>
   <script>/* v44-80: ?embed=1 이면 첫 페인트 전에 rl-embed 클래스 (임베드 오버레이 안에서만 명세서 시트 표시) */try{if(new URLSearchParams(location.search).get("embed")==="1")document.documentElement.classList.add("rl-embed");}catch(e){}</script>
 </head>
 <body>
@@ -1049,7 +1081,8 @@
     <button type="button" class="ts-kind" id="taxSlimKind" aria-label="가입자 유형 전환" aria-pressed="false"><span id="taxSlimKindTxt">직장</span><span class="ts-caret" aria-hidden="true">▾</span></button>
     <span class="ts-div" aria-hidden="true"></span>
     <label class="ts-sal" for="taxSlimSalary">
-      <input id="taxSlimSalary" type="number" inputmode="numeric" min="0" max="50000" step="100" value="5000" placeholder="연봉" aria-label="연봉 (만 원)" autocomplete="off" />
+      <span class="ts-lbl" id="taxSlimSalLbl">연봉</span>
+      <input id="taxSlimSalary" type="number" inputmode="numeric" min="0" max="50000" step="100" value="5000" placeholder="0" aria-label="연봉 (만 원)" autocomplete="off" />
       <span class="ts-unit">만</span>
     </label>
     <span class="ts-div" aria-hidden="true"></span>
@@ -1079,103 +1112,78 @@
   </div>
 
   <div class="tax-panel" id="panelTaxSummary" role="tabpanel" aria-labelledby="tabTaxSummary">
+    <!-- v44-89: 세금 요약 초심플(토스식) 개편 — 결과는 큰 숫자 하나, 나머지는 말하듯 한 줄로 -->
     <section class="card tax-sum-card" id="taxSummaryCard" aria-label="계산 결과">
-      <!-- v44-72: 자동 연동 결과 단일 통합 — 기존 상단 #v39CalcSummary에서 탭 아래 카드 안으로 이동 -->
-      <div class="tax-unified" id="taxUnified" hidden>
-        <p class="c39s-k">내 배당 <b>월 실수령액</b> <em>(세후·건보 후)</em></p>
+      <div class="tax-unified" id="taxUnified">
+        <p class="c39s-k">한 달에 받는 배당</p>
         <p class="c39s-big num"><span id="c39sNetMonthly">—</span><span class="u">원</span></p>
         <p class="c39s-sub" id="c39sNetYearly">연 실수령 —</p>
-        <!-- v44-70: 세전·원천징수·추가 종소세·건보 요약 (연 기준 = compute() 값 그대로 · 1원 일치) -->
-        <!-- v44-71: 아래 빨간 박스 2개(추가 종합소득세·추가 건보료) 제거 → 이 요약 바 하나로 통합 -->
-        <!-- v44-72: 세전/실효 줄 = 연한 배경 바 · 원천징수·추가 종소세·건보 = 3개의 또렷한 개별 칸 -->
-        <div class="c39s-brk" id="c39sBrk" role="group" aria-label="세전·공제 요약">
-          <div class="c39s-brk-top">
-            <span class="c39s-brk-pre">세전 월 <b id="c39sBrkPreM">—</b><span class="c39s-brk-yr"> (연 <b id="c39sBrkPreY">—</b>)</span></span>
-            <span class="c39s-brk-eff" id="c39sBrkEff">실효 —%</span>
-          </div>
+
+        <!-- 한 줄 요약: 세전 − 세금 [− 추가 세금 − 건보료] -->
+        <p class="c39s-line" id="c39sOneLine">—</p>
+        <div class="c39s-basis-row" id="c39sBasisRow">
+          <p class="c39s-basis" id="c39sBasis">—</p>
+          <span class="c39s-brk-eff" id="c39sBrkEff">실효 —%</span>
+        </div>
+
+        <!-- 추가 세금·건보료가 0원이면 아래 한 문장만, 0원보다 크면 3칸 + 막대 + 범례 표시 -->
+        <p class="c39s-zero" id="c39sZeroMsg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7"/></svg>추가 세금·건보료는 없어요</p>
+        <div class="c39s-brk" id="c39sBrk" hidden role="group" aria-label="원천징수·추가 세금·건보료 내역">
           <div class="c39s-brk-row">
-            <span class="c39s-brk-item" id="c39sBrkWhtItem"><span class="c39s-brk-ck">원천징수 <em>(연)</em></span><b class="num" id="c39sBrkWht">-—</b><small class="c39s-brk-sub" id="c39sBrkWhtSub">—</small></span>
-            <span class="c39s-brk-item" id="c39sBrkAddItem"><span class="c39s-brk-ck">추가 종소세 <em>(연)</em></span><b class="num" id="c39sBrkAdd">-—</b><small class="c39s-brk-sub" id="c39sBrkAddSub">—</small></span>
-            <span class="c39s-brk-item" id="c39sBrkNhisItem"><span class="c39s-brk-ck">건보 <em>(연)</em></span><b class="num" id="c39sBrkNhis">-—</b><small class="c39s-brk-sub" id="c39sBrkNhisSub">—</small></span>
+            <span class="c39s-brk-item" id="c39sBrkWhtItem"><span class="c39s-brk-ck">원천징수 <em>(연)</em></span><b class="num" id="c39sBrkWht">-—</b></span>
+            <span class="c39s-brk-item" id="c39sBrkAddItem"><span class="c39s-brk-ck">추가 종소세 <em>(연)</em></span><b class="num" id="c39sBrkAdd">-—</b></span>
+            <span class="c39s-brk-item" id="c39sBrkNhisItem"><span class="c39s-brk-ck">건보 <em>(연)</em></span><b class="num" id="c39sBrkNhis">-—</b></span>
+          </div>
+          <div class="bar-wrap">
+            <div class="bar-track" aria-hidden="true">
+              <div class="seg-net" id="segNet"></div>
+              <div class="seg-wht" id="segWht"></div>
+              <div class="seg-add" id="segAdd"></div>
+              <div class="seg-nhis" id="segNhis"></div>
+            </div>
+            <div class="legend" id="resultLegend">
+              <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
+              <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
+              <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
+              <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <h2 class="card-title">
-        <span>한눈에 보는 결과</span>
-        <span class="sub" id="effRateLabel">실효 부담률 18.1%</span>
-      </h2>
-
-      <div class="hero" id="resultHero">
-        <div class="hero-label">배당 월 실수령액 (세후·건보 후)</div>
-        <div class="hero-num" id="netMonthly">2,047,210원</div>
-        <div class="hero-sub" id="netYearly">연 실수령 24,566,523원</div>
-      </div>
-
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-k" id="whtKpiLabel">원천징수 (15.4%)</div>
-          <div class="kpi-v" id="whtYearly">4,620,000원</div>
-          <div class="kpi-m" id="whtMonthly">월 385,000원</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">추가 종합소득세</div>
-          <div class="kpi-v good" id="addTaxYearly">없음</div>
-          <div class="kpi-m" id="addTaxMonthly">비교과세 추가 납부 0원</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-k">추가 건보료 (연)</div>
-          <div class="kpi-v bad" id="nhisYearly">813,477원</div>
-          <div class="kpi-m" id="nhisMonthly">월 67,790원</div>
-        </div>
-      </div>
-
-      <div class="bar-wrap">
-        <div class="bar-track" aria-hidden="true">
-          <div class="seg-net" id="segNet" style="width:81.9%"></div>
-          <div class="seg-wht" id="segWht" style="width:15.4%"></div>
-          <div class="seg-add" id="segAdd" style="width:0%"></div>
-          <div class="seg-nhis" id="segNhis" style="width:2.7%"></div>
-        </div>
-        <div class="legend" id="resultLegend">
-          <span><i class="dot" style="background:var(--gg-net)"></i>실수령 <b id="legPctNet">—</b></span>
-          <span><i class="dot" style="background:var(--gg-wht)"></i>원천징수 <b id="legPctWht">—</b></span>
-          <span><i class="dot" style="background:var(--gg-add)"></i>추가 세금 <b id="legPctAdd">—</b></span>
-          <span><i class="dot" style="background:var(--gg-nhis)"></i>추가 건보료 <b id="legPctNhis">—</b></span>
-        </div>
-      </div>
-
-      <div class="gauge-list" aria-label="종합과세·건보료 문턱 게이지">
-        <div class="gauge" id="gaugeFin">
-          <div class="gauge-top">
-            <span class="gauge-title"><span id="gaugeFinTitle">금융소득 2,000만 원 문턱</span> <small id="gaugeFinSub">종합과세 기준</small></span>
-            <span class="gauge-pct" id="gaugeFinPct">0.0%</span>
+        <!-- 문턱 게이지: 말하듯 한 줄 + 얇은 바 -->
+        <div class="gauge-list" aria-label="종합과세·건보료 문턱">
+          <div class="gauge" id="gaugeFin">
+            <div class="gauge-top">
+              <span class="gauge-msg" id="gaugeFinTitle">2,000만 원까지 남은 한도</span>
+              <span class="gauge-pct" id="gaugeFinPct">0%</span>
+            </div>
+            <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeFinFill"></div></div>
+            <div class="gauge-foot" id="gaugeFinFoot" hidden></div>
           </div>
-          <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeFinFill"></div></div>
-          <div class="gauge-foot" id="gaugeFinFoot">—</div>
-        </div>
-        <div class="gauge" id="gaugeLocal" hidden>
-          <div class="gauge-top">
-            <span class="gauge-title">지역가입자 1,000만 원 문턱 <small>건보료 부과 기준</small></span>
-            <span class="gauge-pct" id="gaugeLocalPct">0.0%</span>
+          <div class="gauge" id="gaugeLocal" hidden>
+            <div class="gauge-top">
+              <span class="gauge-msg" id="gaugeLocalTitle">1,000만 원까지 남은 한도</span>
+              <span class="gauge-pct" id="gaugeLocalPct">0%</span>
+            </div>
+            <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeLocalFill"></div></div>
+            <div class="gauge-foot" id="gaugeLocalFoot" hidden></div>
           </div>
-          <div class="gauge-track" aria-hidden="true"><div class="gauge-fill" id="gaugeLocalFill"></div></div>
-          <div class="gauge-foot" id="gaugeLocalFoot">—</div>
         </div>
-      </div>
 
-      <div class="ab-teaser" id="abTeaser">
-        <div class="ab-head">
-          <span class="ct-l"><span class="ab-title">부부 50:50 분산 vs 한 사람 몰빵</span><button type="button" class="rl-info-btn" data-rlinfo="idxAb" aria-label="부부 50:50 분산 가정 안내">ⓘ</button></span>
+        <!-- 부부 50:50 분산 비교 — 절약액 > 0일 때만 표시 -->
+        <div class="ab-teaser" id="abTeaser" hidden>
+          <div class="ab-head">
+            <span class="ct-l"><span class="ab-title">부부 50:50 분산 vs 한 사람 몰빵</span><button type="button" class="rl-info-btn" data-rlinfo="idxAb" aria-label="부부 50:50 분산 가정 안내">ⓘ</button></span>
+          </div>
+          <p class="ab-result" id="abResult">—</p>
+          <p class="ab-sub" id="abSub"></p>
+          <p class="ab-tip" id="abTip" hidden></p>
         </div>
-        <p class="ab-result" id="abResult">—</p>
-        <p class="ab-sub" id="abSub"></p>
-        <p class="ab-tip" id="abTip" hidden></p>
-      </div>
 
-      <div class="share-row">
-        <button type="button" class="share-btn" id="shareCardBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg>결과 이미지 저장·공유</button>
-        <button type="button" class="share-btn payslip-btn" id="payslipBtn"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg>배당 월급명세서 저장</button>
+        <div class="tsx-actions">
+          <button type="button" class="tsx-detail" id="taxDetailBtn">자세히 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button type="button" class="tsx-share" id="shareOpenBtn">공유하기</button>
+        </div>
       </div>
     </section>
   </div>
@@ -1420,6 +1428,26 @@
   <p class="yd-note">고른 귀속연도의 요율로 바로 다시 계산해요</p>
 </section>
 
+<!-- v44-89: 공유하기 바텀시트 — 결과 이미지 저장·공유 / 배당 월급명세서 저장 -->
+<div class="ss-scrim" id="shareSheetScrim" hidden></div>
+<section class="ss-sheet" id="shareSheet" role="dialog" aria-modal="true" aria-labelledby="shareSheetTitle" hidden>
+  <span class="ss-grip" aria-hidden="true"></span>
+  <div class="ss-head">
+    <h2 id="shareSheetTitle">공유하기</h2>
+    <button type="button" class="ss-x" id="shareSheetClose" aria-label="공유하기 닫기"><svg class="rl-ic rl-ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12"/><path d="M18 6 6 18"/></svg></button>
+  </div>
+  <div class="ss-opts">
+    <button type="button" class="ss-opt" id="shareCardBtn" data-share-opt="card">
+      <span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <span class="ss-tx"><b>결과 이미지 저장·공유</b><small>한 장 요약 카드로 저장하거나 공유해요</small></span>
+    </button>
+    <button type="button" class="ss-opt" id="payslipBtn" data-share-opt="payslip">
+      <span class="ss-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 3.5h14v17l-2.3-1.6-2.3 1.6-2.4-1.6-2.3 1.6L7.3 19 5 20.5z"/><path d="M8.5 8h7"/><path d="M8.5 12h7"/><path d="M8.5 16h4"/></svg></span>
+      <span class="ss-tx"><b>배당 월급명세서 저장</b><small>월급명세서 모양 이미지로 저장해요</small></span>
+    </button>
+  </div>
+</section>
+
 <div class="share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
   <div class="share-modal-backdrop" id="shareModalBackdrop"></div>
   <div class="share-modal-sheet" role="document">
@@ -1455,8 +1483,8 @@
   <p class="ab-note" id="abNote">각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교</p>
 </div>
 
-<script src="./rl-portfolio.js?v=44-88"></script>
-<script src="./demo-session.js?v=44-88"></script>
+<script src="./rl-portfolio.js?v=44-89"></script>
+<script src="./demo-session.js?v=44-89"></script>
 <script>
 (function () {
   "use strict";
@@ -1732,6 +1760,19 @@
     // v44-6: 미국 직투(15%)만 있으면 '미국 15%'로 표시
     return ((Number(r.krPortion) || 0) > 0) ? "미국 15%·국내 15.4%" : "미국 15%";
   }
+  /* v44-89: 실제 계산에 쓰인 원천징수 기준을 말 그대로 표시 (compute() 결과 r 그대로 판단 — 요율 지어내지 않음) */
+  function whtShortRate(r) {
+    if (!(r && r.splitWht)) return "15.4%";
+    var us = (Number(r.usPortion) || 0) > 0, kr = (Number(r.krPortion) || 0) > 0;
+    if (us && kr) return "15.0%·15.4%";
+    return us ? "15.0%" : "15.4%";
+  }
+  function whtBasisText(r) {
+    if (!(r && r.splitWht)) return "국내 배당·이자 기준 (원천징수 15.4%)";
+    var us = (Number(r.usPortion) || 0) > 0, kr = (Number(r.krPortion) || 0) > 0;
+    if (us && kr) return "미국·국내 혼합 (미국 15.0% · 국내 15.4%)";
+    return us ? "미국 배당 기준 (원천징수 15.0%)" : "국내 배당 기준 (원천징수 15.4%)";
+  }
   function fmt(n) { return Math.round(n).toLocaleString("ko-KR") + "원"; }
   function escHtml(x) { return String(x == null ? "" : x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function fmtMan(man) {
@@ -1754,13 +1795,24 @@
   /* ================================================================
    * 문턱 게이지 · 모바일 고정 바 · 부부 반반 분산 비교 · 공유 카드
    * ================================================================ */
+  /* v44-89: 문턱 금액을 말하듯 표시 — 만 원 단위 버림("544만 원 남았어요"), 1만 미만은 원 단위 */
+  function fmtGaugePlain(won) {
+    var a = Math.abs(Math.round(Number(won) || 0));
+    if (a < 10000) return a.toLocaleString("ko-KR") + "원";
+    var man = Math.floor(a / 10000);
+    if (man >= 10000) {
+      var eok = Math.floor(man / 10000), rest = man % 10000;
+      return rest ? (eok + "억 " + rest.toLocaleString("ko-KR") + "만 원") : (eok + "억 원");
+    }
+    return man.toLocaleString("ko-KR") + "만 원";
+  }
+  function gaugePctText(p) { return (p >= 1000 ? Math.round(p).toLocaleString("ko-KR") : p.toFixed(1)) + "%"; }
   function updateGauges(r) {
-    // 가입자 유형 분기 (계산 수치는 그대로, 게이지·문턱 안내만 분기)
-    //  - 직장가입자: 보수 외 소득 2,000만 원 문턱(소득월액보험료·종합과세 공통) 하나만 표시, 지역 1,000만 원 문턱은 숨김
-    //  - 지역가입자: 금융소득 2,000만 원 문턱(종합과세) + 지역가입자 1,000만 원 문턱(건보료) 둘 다 표시
+    // v44-89: 딱딱한 용어 대신 말하듯 한 줄 — "2,000만 원까지 544만 원 남았어요" / "2,000만 원을 1,000만 원 넘었어요"
     var isEmp = r.isEmp;
-    // 1) 2,000만 원 문턱 게이지
-    var fin = r.div;
+    var fin = Number(r.div) || 0;
+
+    // 1) 2,000만 원 문턱 (직장: 소득월액보험료·종합과세 공통 / 지역: 종합과세)
     var finLimit = RATES.finThreshold;
     var finPct = finLimit > 0 ? (fin / finLimit) * 100 : 0;
     var finEl = document.getElementById("gaugeFin");
@@ -1769,63 +1821,67 @@
       finEl.classList.toggle("over", finOver);
       finEl.classList.toggle("warn", !finOver && finPct >= 80);
       var finTitleEl = document.getElementById("gaugeFinTitle");
-      var finSubEl = document.getElementById("gaugeFinSub");
-      if (finTitleEl) finTitleEl.textContent = isEmp ? "직장가입자 소득월액보험료 2,000만 원 문턱" : "금융소득 2,000만 원 문턱";
-      if (finSubEl) finSubEl.textContent = isEmp ? "보수 외 소득 · 종합과세 공통 기준" : "종합과세 기준";
-      document.getElementById("gaugeFinPct").textContent = (finPct >= 1000 ? Math.round(finPct).toLocaleString("ko-KR") : finPct.toFixed(1)) + "%";
-      document.getElementById("gaugeFinFill").style.width = Math.min(100, Math.max(0, finPct)).toFixed(1) + "%";
-      var diffF = finLimit - fin;
-      var finFoot;
-      if (isEmp) {
+      if (finTitleEl) {
+        var finPrefix = isEmp ? "" : "종합과세 ";
+        if (finOver) finTitleEl.textContent = finPrefix + "2,000만 원을 " + fmtGaugePlain(fin - finLimit) + " 넘었어요";
+        else if (fin === finLimit) finTitleEl.textContent = finPrefix + "2,000만 원에 딱 맞았어요";
+        else finTitleEl.textContent = finPrefix + "2,000만 원까지 " + fmtGaugePlain(finLimit - fin) + " 남았어요";
+      }
+      var finPctEl = document.getElementById("gaugeFinPct");
+      if (finPctEl) finPctEl.textContent = gaugePctText(finPct);
+      var finFillEl = document.getElementById("gaugeFinFill");
+      if (finFillEl) finFillEl.style.width = Math.min(100, Math.max(0, finPct)).toFixed(1) + "%";
+      var finFootEl = document.getElementById("gaugeFinFoot");
+      if (finFootEl) {
         if (finOver) {
-          finFoot = "한도 초과 <strong>" + fmtGaugeWon(-diffF) + "</strong> · 초과분은 종합과세 + 소득월액보험료 " + nhisTotalPct() + " (월 상한 " + nhisCapMan() + ")";
-        } else if (diffF === 0) {
-          finFoot = "<strong>2,000만 원 정확히 도달</strong> · 아직 초과는 아니에요";
+          finFootEl.hidden = false;
+          finFootEl.textContent = isEmp
+            ? "넘은 금액부터 종합과세·건보료(" + nhisTotalPct() + " · 월 상한 " + nhisCapMan() + ")가 붙어요"
+            : "넘은 금액부터 종합과세가 붙어요";
         } else {
-          finFoot = "남은 한도 <strong>" + fmtGaugeWon(diffF) + "</strong> · 2,000만 원 이하라 추가 종합소득세·소득월액보험료 0원";
-        }
-      } else {
-        if (finOver) {
-          finFoot = "한도 초과 <strong>" + fmtGaugeWon(-diffF) + "</strong> · 초과분은 종합과세 대상";
-        } else if (diffF === 0) {
-          finFoot = "<strong>한도 정확히 도달</strong> · 아직 초과는 아니에요";
-        } else {
-          finFoot = "남은 한도 <strong>" + fmtGaugeWon(diffF) + "</strong> · 2,000만 원 이하라 추가 종합소득세 0원";
+          finFootEl.hidden = true;
+          finFootEl.textContent = "";
         }
       }
-      document.getElementById("gaugeFinFoot").innerHTML = finFoot;
     }
 
     // 2) 지역가입자 1,000만 원 문턱 (건보료 부과 기준) — 지역가입자일 때만 표시
-    var locLimit = RATES.localNhisThreshold;
-    var locPct = locLimit > 0 ? (fin / locLimit) * 100 : 0;
     var locEl = document.getElementById("gaugeLocal");
     if (locEl) {
       locEl.hidden = isEmp;
       if (!isEmp) {
+        var locLimit = RATES.localNhisThreshold;
+        var locPct = locLimit > 0 ? (fin / locLimit) * 100 : 0;
         var locOver = fin > locLimit;
         locEl.classList.toggle("over", locOver);
         locEl.classList.toggle("warn", !locOver && locPct >= 80);
-        document.getElementById("gaugeLocalPct").textContent = (locPct >= 1000 ? Math.round(locPct).toLocaleString("ko-KR") : locPct.toFixed(1)) + "%";
-        document.getElementById("gaugeLocalFill").style.width = Math.min(100, Math.max(0, locPct)).toFixed(1) + "%";
-        var diffL = fin - locLimit;
-        var refNote = " · 지역가입자는 초과 시 금융소득 전액에 부과";
-        var locFoot;
-        if (locOver) {
-          locFoot = "1,000만 원 초과 <strong>" + fmtGaugeWon(diffL) + "</strong>" + refNote;
-        } else if (diffL === 0) {
-          locFoot = "<strong>1,000만 원 정확히 도달</strong>" + refNote;
-        } else {
-          locFoot = "남은 금액 <strong>" + fmtGaugeWon(-diffL) + "</strong>" + refNote;
+        var locTitleEl = document.getElementById("gaugeLocalTitle");
+        if (locTitleEl) {
+          if (locOver) locTitleEl.textContent = "건보료 1,000만 원을 " + fmtGaugePlain(fin - locLimit) + " 넘었어요";
+          else if (fin === locLimit) locTitleEl.textContent = "건보료 1,000만 원에 딱 맞았어요";
+          else locTitleEl.textContent = "건보료 1,000만 원까지 " + fmtGaugePlain(locLimit - fin) + " 남았어요";
         }
-        document.getElementById("gaugeLocalFoot").innerHTML = locFoot;
+        var locPctEl = document.getElementById("gaugeLocalPct");
+        if (locPctEl) locPctEl.textContent = gaugePctText(locPct);
+        var locFillEl = document.getElementById("gaugeLocalFill");
+        if (locFillEl) locFillEl.style.width = Math.min(100, Math.max(0, locPct)).toFixed(1) + "%";
+        var locFootEl = document.getElementById("gaugeLocalFoot");
+        if (locFootEl) {
+          if (locOver) {
+            locFootEl.hidden = false;
+            locFootEl.textContent = "지역가입자는 넘는 순간 금융소득 전액에 건보료가 붙어요";
+          } else {
+            locFootEl.hidden = true;
+            locFootEl.textContent = "";
+          }
+        }
       }
     }
   }
 
   /* 모바일 상단 고정 결과 바 */
   var stickyBarEl = document.getElementById("stickyBar");
-  var heroEl = document.querySelector(".hero");
+  var heroEl = document.querySelector("#taxSummaryCard .c39s-big") || document.getElementById("taxSummaryCard");
   var stickyShown = false;
   var heroIsVisible = true;
 
@@ -1916,6 +1972,7 @@
   function updateAbTeaser(r, salary, div, ded) {
     var el = document.getElementById("abResult");
     if (!el) return;
+    var teaserEl = document.getElementById("abTeaser");   /* v44-89: 절약액 > 0일 때만 카드 표시 */
     var subEl = document.getElementById("abSub");
     var tipEl = document.getElementById("abTip");
     var noteEl = document.getElementById("abNote");
@@ -1924,6 +1981,7 @@
     if (tipEl) { tipEl.hidden = true; tipEl.textContent = ""; }
     if (noteEl) noteEl.textContent = "각각 절반 수령 · 배우자 소득 0원 · 동일 소득공제 가정 · 두 사람의 원천징수·추가 세금·건보료 합계 비교";
     if (div <= 0) {
+      if (teaserEl) teaserEl.hidden = true;
       el.classList.add("muted");
       el.textContent = "배당·이자 금액을 넣으면 부부 반반 분산 효과를 계산해 드려요.";
       return;
@@ -1932,6 +1990,7 @@
     var s = splitHalfTeaser(salary, half, ded);
     var splitBurden = s.splitBurden;
     var saving = Math.round(r.totalBurden - splitBurden);
+    if (teaserEl) teaserEl.hidden = !(saving > 100);
     if (subEl) {
       /* v44-52: 초간단 3줄 — 라벨 '부부 반반 분산 시' · 큰 숫자 만 원 반올림 · 서브 1줄 '혼자 내면 X만 → 둘이 나누면 Y만 원' */
       var abMan = function (won) { return Math.round((Number(won) || 0) / 10000).toLocaleString("ko-KR"); };
@@ -2736,6 +2795,11 @@
   }
   function onShareClick() {
     if (!lastResult) return;
+    /* v44-89: 공유하기 시트가 열려 있으면 먼저 시트를 닫고(히스토리 복귀 후) 결과 이미지 모달을 연다 */
+    if (window.__taxUI && window.__taxUI.closeShareSheetThen) { window.__taxUI.closeShareSheetThen(onShareClickRun); return; }
+    onShareClickRun();
+  }
+  function onShareClickRun() {
     var canvas = buildShareCanvas(lastResult);
     var dataUrl = null;
     try { dataUrl = canvas.toDataURL("image/png"); } catch (e) { dataUrl = null; }
@@ -2751,6 +2815,10 @@
   }
   function onPayslipClick() {
     if (!lastResult) return;
+    if (window.__taxUI && window.__taxUI.closeShareSheetThen) { window.__taxUI.closeShareSheetThen(onPayslipClickRun); return; }
+    onPayslipClickRun();
+  }
+  function onPayslipClickRun() {
     var r = lastResult;
     var btn = document.getElementById("payslipBtn");
     if (btn) btn.disabled = true;
@@ -3020,34 +3088,47 @@
     return (Math.round(v * 10) / 10).toLocaleString("ko-KR") + "만 원";
   }
 
-  /* v39: 최상단 결과 요약(실수령액 · 추가 종소세 · 추가 건보료) — render()가 계산한 r 값을 그대로 표시 */
-  /* v44-72: 표시 위치는 #taxSummaryCard 안 #taxUnified (탭 아래 단일 통합) */
+  /* v39: 최상단 결과 요약 — v44-89: 자동 연동/직접 입력 모두 이 카드 하나 (한 달에 받는 배당 · 한 줄 요약 · 원천징수 기준) */
   function syncV39CalcSummary(r) {
     var box = document.getElementById("taxUnified");
-    if (!box) return;
-    var show = document.body.classList.contains("rl-calc-auto");
-    box.hidden = !show;
-    if (!show || !r) return;
+    if (box) box.hidden = false;
+    if (!r) return;
     function setT(id, txt) { var el = document.getElementById(id); if (el) el.textContent = txt; }
     setT("c39sNetMonthly", Math.round(Number(r.netMonth) || 0).toLocaleString("ko-KR"));
     setT("c39sNetYearly", "연 실수령 " + fmt(r.netYear));
-    /* v44-70: 세전·원천징수·추가 종소세·건보 요약 바 — 세전 월은 반올림, 공제 3종은 연 기준 compute() 값 그대로(1원 일치) */
-    /* v44-71: 아래 빨간 박스 제거 · 0원 초과(추가 종소세·건보)는 빨간 강조, 0원은 흐린 회색 · 월 환산 보조줄 추가 */
-    setT("c39sBrkPreM", fmt(Math.round((Number(r.div) || 0) / 12)));
-    setT("c39sBrkPreY", fmt(r.div));
+    var hasDiv = (Number(r.div) || 0) > 0;
+    var oneEl = document.getElementById("c39sOneLine");
+    if (oneEl) {
+      oneEl.hidden = !hasDiv;
+      if (hasDiv) {
+        var seg = [];
+        seg.push("세전 <b>" + fmt(Math.round(r.div / 12)) + "</b>");
+        if (r.wht > 0) seg.push("세금 <b>" + fmt(Math.round(r.wht / 12)) + "</b>");
+        if (r.addTax > 0) seg.push("추가 세금 <b>" + fmt(Math.round(r.addTax / 12)) + "</b>");
+        if (r.nhis > 0) seg.push("건보료 <b>" + fmt(Math.round(r.nhis / 12)) + "</b>");
+        oneEl.innerHTML = seg.join('<span class="op"> − </span>');
+      } else {
+        oneEl.innerHTML = "";
+      }
+    }
+    var basisRow = document.getElementById("c39sBasisRow");
+    if (basisRow) basisRow.hidden = !hasDiv;
+    setT("c39sBasis", hasDiv ? whtBasisText(r) : "");
     setT("c39sBrkEff", "실효 " + ((Number(r.effRate) || 0) * 100).toFixed(1) + "%");
+    /* 추가 세금·건보료가 모두 0원이면 3칸·막대·범례는 숨기고 한 문장만 */
+    var hasExtra = (r.addTax > 0 || r.nhis > 0);
+    var brk = document.getElementById("c39sBrk");
+    if (brk) brk.hidden = !hasExtra;
+    var zeroEl = document.getElementById("c39sZeroMsg");
+    if (zeroEl) zeroEl.hidden = hasExtra;
     setT("c39sBrkWht", r.wht > 0 ? "-" + fmt(r.wht) : "0원");
     setT("c39sBrkAdd", r.addTax > 0 ? "-" + fmt(r.addTax) : "0원");
     setT("c39sBrkNhis", r.nhis > 0 ? "-" + fmt(r.nhis) : "0원");
-    setT("c39sBrkWhtSub", r.wht > 0 ? "월 약 " + fmt(r.wht / 12) : "월 0원");
-    setT("c39sBrkAddSub", r.addTax > 0 ? "월 약 " + fmt(r.addTax / 12) : "월 0원");
-    setT("c39sBrkNhisSub", r.nhis > 0 ? "월 약 " + fmt(r.nhis / 12) : "월 0원");
     var brkZero = [["c39sBrkWhtItem", r.wht > 0, false], ["c39sBrkAddItem", r.addTax > 0, true], ["c39sBrkNhisItem", r.nhis > 0, true]];
     for (var bz = 0; bz < brkZero.length; bz++) {
       var bzEl = document.getElementById(brkZero[bz][0]);
       if (bzEl) {
         bzEl.classList.toggle("is-zero", !brkZero[bz][1]);
-        /* v44-71: 빨간 강조는 0원 초과인 추가 종소세·건보만(원천징수는 진한 기본 텍스트 유지) */
         if (brkZero[bz][2]) bzEl.classList.toggle("is-pay", !!brkZero[bz][1]);
       }
     }
@@ -3138,8 +3219,6 @@
     on = !!on;
     document.body.classList.toggle("rl-calc-auto", on);
     if (!on) document.body.classList.remove("rl-direct");
-    var box = document.getElementById("taxUnified");
-    if (box) box.hidden = !on;
     syncFoldHint();
     syncDirectBtn();
   }
@@ -3345,6 +3424,12 @@
     }
   }
 
+  /* v44-89: 귀속연도 안내 문구 기본값 (렌더에서 원천징수 기준을 뒤에 덧붙인다) */
+  function taxYearNoteBase() {
+    return taxYear === 2027
+      ? "2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%"
+      : "2026년 지급분(2027년 5월 신고) · 가산 10% · 건보+장기요양 8.1348%";
+  }
   /* v44-68: 귀속연도 세그먼트·배지·안내 문구 동기화 */
   function syncYearUI() {
     /* v44-69: 드롭다운 라벨(상단·조건 시트) + 바텀시트 라디오 옵션 동기화 */
@@ -3363,9 +3448,7 @@
     for (var oi = 0; oi < opens.length; oi++) {
       if (!opens[oi].id || opens[oi].id === "taxYearBtn") opens[oi].setAttribute("aria-label", "귀속연도 " + taxYear + "년 귀속 · 눌러서 변경");
     }
-    var note = taxYear === 2027
-      ? "2027년 지급분 · 가산 11% · 건보+장기요양 8.1894%"
-      : "2026년 지급분(2027년 5월 신고) · 가산 10% · 건보+장기요양 8.1348%";
+    var note = taxYearNoteBase();
     var notes = document.querySelectorAll("#taxYearNote, [data-taxynote]");
     for (var n = 0; n < notes.length; n++) notes[n].textContent = note;
     var badge = document.getElementById("rateYearBadge");
@@ -3447,33 +3530,11 @@
       hint.textContent = "연봉 = 0 → 지역가입자 기준 (1,000만 원 초과 시 전액 합산 문턱 · 피부양자 탈락 시 재산보험료 별도)";
     }
 
-    document.getElementById("netMonthly").textContent = fmt(r.netMonth);
-    document.getElementById("netYearly").textContent = "연 실수령 " + fmt(r.netYear);
-    document.getElementById("effRateLabel").textContent = "실효 부담률 " + (r.effRate * 100).toFixed(1) + "%";
-
-    document.getElementById("whtYearly").textContent = fmt(r.wht);
-    document.getElementById("whtMonthly").textContent = "월 " + fmt(r.wht / 12);
-    var whtKpiEl = document.getElementById("whtKpiLabel");
-    if (whtKpiEl) whtKpiEl.textContent = "원천징수 (" + whtRateText(r) + ")";
-
-    var addEl = document.getElementById("addTaxYearly");
-    var addSub = document.getElementById("addTaxMonthly");
-    if (r.addTax <= 0) {
-      addEl.textContent = "0원";
-      addEl.className = "kpi-v good";
-      /* v44-74: 다른 칸(월 385,000원 · 월 68,245원)과 같은 결의 짧은 한 줄 — 좁은 3칸 카드에서도 말줄임 0 */
-      addSub.textContent = "월 0원";
-    } else {
-      addEl.textContent = fmt(r.addTax);
-      addEl.className = "kpi-v bad";
-      addSub.textContent = "월 약 " + fmt(r.addTax / 12);
-    }
-
-    var nhisEl = document.getElementById("nhisYearly");
-    nhisEl.textContent = r.nhis <= 0 ? "없음" : fmt(r.nhis);
-    nhisEl.className = r.nhis <= 0 ? "kpi-v good" : "kpi-v bad";
-    document.getElementById("nhisMonthly").textContent = r.nhis <= 0 ? "추가 건보료 0원" : ("월 " + fmt(r.nhis / 12));
+    /* v44-89: 초심플 요약 카드 하나로 통일 — 상단 조건 바·게이지·부부 분산도 이 결과(r)로 갱신 */
+    window.__taxAmounts = { addTax: r.addTax, nhis: r.nhis };
     syncV39CalcSummary(r);
+    var yearNoteEl = document.getElementById("taxYearNote");
+    if (yearNoteEl) yearNoteEl.textContent = taxYearNoteBase() + (div > 0 ? " · 원천징수 " + whtShortRate(r) : "");
     syncTopSalaryUI(r);
     syncSlimBar();
 
@@ -3993,9 +4054,9 @@
 </script>
 <script src="./range-guard.js?v=44"></script>
 
-<script src="./pwa-banner.js?v=44-88" defer></script>
-<script src="./rl-info.js?v=44-88" defer></script>
-<script src="./nav-drawer.js?v=44-88" defer></script>
+<script src="./pwa-banner.js?v=44-89" defer></script>
+<script src="./rl-info.js?v=44-89" defer></script>
+<script src="./nav-drawer.js?v=44-89" defer></script>
 <script>
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', function () {
@@ -4022,7 +4083,9 @@
     }
     var res = $("taxCondRes");
     if (res) {
-      res.textContent = "추가 세금 " + (txt($("addTaxYearly")) || "—") + " · 추가 건보료 " + (txt($("nhisYearly")) || "—");
+      var am = window.__taxAmounts || null;
+      var amw = function (n) { return n > 0 ? Math.round(n).toLocaleString("ko-KR") + "원" : "0원"; };
+      res.textContent = "추가 세금 " + (am ? amw(am.addTax) : "—") + " · 추가 건보료 " + (am ? amw(am.nhis) : "—");
     }
   }
   window.__taxTopSync = function () { syncTopBar(); if (typeof window.__taxSlimSync === "function") { try { window.__taxSlimSync(); } catch (_) {} } };
@@ -4049,6 +4112,53 @@
   }
   if (TAB_S) TAB_S.addEventListener("click", function () { setTab("summary"); });
   if (TAB_D) TAB_D.addEventListener("click", function () { setTab("detail"); });
+
+  /* ---------- v44-89: [자세히 보기] → 상세 · 구간표 탭 ---------- */
+  var detailBtn = $("taxDetailBtn");
+  if (detailBtn) detailBtn.addEventListener("click", function () {
+    setTab("detail");
+    try { var tt = $("taxTabs"); if (tt && tt.scrollIntoView) tt.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  });
+
+  /* ---------- v44-89: [공유하기] 바텀시트 (결과 이미지 저장·공유 / 배당 월급명세서 저장) ---------- */
+  var shareSheetOpen = false;
+  function openShareSheet() {
+    if (shareSheetOpen) return;
+    var sc = $("shareSheetScrim"), sh = $("shareSheet");
+    if (!sc || !sh) return;
+    sc.hidden = false; sh.hidden = false;
+    document.documentElement.classList.add("ss-open");
+    shareSheetOpen = true;
+    if (window.RLBackStack) window.RLBackStack.push("shareSheet", function () { hideShareSheetUI(); });
+  }
+  function hideShareSheetUI() {
+    var sc = $("shareSheetScrim"), sh = $("shareSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    if (!shareSheetOpen) return;
+    shareSheetOpen = false;
+    document.documentElement.classList.remove("ss-open");
+    if (window.RLBackStack) window.RLBackStack.close("shareSheet");
+  }
+  function closeShareSheet() { if (shareSheetOpen) hideShareSheetUI(); }
+  /* v44-89: 시트를 닫은 뒤(뒤로가기 히스토리 복귀 후) 콜백 실행 — 모달 pushState와 겹치지 않게 */
+  function closeShareSheetThen(fn) {
+    if (!shareSheetOpen) { if (typeof fn === "function") fn(); return; }
+    var sc = $("shareSheetScrim"), sh = $("shareSheet");
+    if (sc) sc.hidden = true;
+    if (sh) sh.hidden = true;
+    document.documentElement.classList.remove("ss-open");
+    shareSheetOpen = false;
+    if (window.RLBackStack && window.RLBackStack.has("shareSheet")) {
+      window.RLBackStack.close("shareSheet", function () { if (typeof fn === "function") fn(); });
+    } else if (typeof fn === "function") { fn(); }
+  }
+  var shareOpenBtn = $("shareOpenBtn"); if (shareOpenBtn) shareOpenBtn.addEventListener("click", openShareSheet);
+  var shareSheetX = $("shareSheetClose"); if (shareSheetX) shareSheetX.addEventListener("click", closeShareSheet);
+  var shareSheetScrimEl = $("shareSheetScrim"); if (shareSheetScrimEl) shareSheetScrimEl.addEventListener("click", closeShareSheet);
+  document.addEventListener("keydown", function (e) {
+    if (shareSheetOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeShareSheet(); }
+  });
 
   /* ---------- [⚙ 조건 수정] 바텀시트 ---------- */
   var sheetOpen = false;
@@ -4167,6 +4277,10 @@
     openSheet: openSheet,
     closeSheet: closeSheet,
     isSheetOpen: function () { return sheetOpen; },
+    openShareSheet: openShareSheet,
+    closeShareSheet: closeShareSheet,
+    closeShareSheetThen: closeShareSheetThen,
+    isShareSheetOpen: function () { return shareSheetOpen; },
     syncTopBar: syncTopBar
   };
 })();
