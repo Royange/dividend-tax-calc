@@ -833,8 +833,9 @@
         </div>
       </div>
       <div class="cur-toggle" id="curToggle" role="group" aria-label="표시 통화 (원화·달러)">
-        <button type="button" data-cur="KRW" class="on" aria-pressed="true">₩ 원화</button>
-        <button type="button" data-cur="USD" aria-pressed="false">$ 달러</button>
+        <!-- v44-91: 통화 토글 표기·순서 전 화면 통일 ($ / 원 · 자산 탭과 동일) -->
+        <button type="button" data-cur="USD" aria-pressed="false">$</button>
+        <button type="button" data-cur="KRW" class="on" aria-pressed="true">원</button>
       </div>
     </div>
   </div>
@@ -1012,7 +1013,7 @@
           <input id="calAddDate" type="date" required />
         </div>
         <div class="field">
-          <label for="calAddAmount">금액 <span id="calAddCcyLabel">KRW</span></label>
+          <label for="calAddAmount">금액 <span id="calAddCcyLabel">원</span></label>
           <input id="calAddAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
         </div>
       </div>
@@ -1034,8 +1035,8 @@
         <div class="field">
           <span class="lg-lbl">통화</span>
           <div class="chip-row" id="calAddCcyChips" role="group" aria-label="통화 선택">
-            <button type="button" class="chip active" data-add-ccy="KRW" aria-pressed="true">KRW</button>
-            <button type="button" class="chip" data-add-ccy="USD" aria-pressed="false">USD</button>
+            <button type="button" class="chip" data-add-ccy="USD" aria-pressed="false">$</button>
+            <button type="button" class="chip active" data-add-ccy="KRW" aria-pressed="true">원</button>
           </div>
         </div>
         <div class="field">
@@ -4414,7 +4415,7 @@
     sync("calAddCcyChips", "ccy", calAddState.currency);
     sync("calAddTypeChips", "type", calAddState.amountType);
     var cc = document.getElementById("calAddCcyLabel");
-    if (cc) cc.textContent = calAddState.currency === "USD" ? "USD" : "KRW";
+    if (cc) cc.textContent = calAddState.currency === "USD" ? "$" : "원";
     var symInput = document.getElementById("calAddSymbol");
     var chips = document.getElementById("calAddChips");
     if (!chips) return;

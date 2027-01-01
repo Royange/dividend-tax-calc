@@ -1680,8 +1680,9 @@
               </div>
             </div>
             <div class="pf39-seg pf39-taxseg wc-cur-seg" id="wcCurSeg" role="group" aria-label="표시 통화">
-              <button type="button" data-wccur="krw" class="on" aria-pressed="true">원</button>
+              <!-- v44-91: 통화 토글 표기·순서 전 화면 통일 ($ / 원 · 자산 탭과 동일) -->
               <button type="button" data-wccur="usd" aria-pressed="false">$</button>
+              <button type="button" data-wccur="krw" class="on" aria-pressed="true">원</button>
             </div>
           </div>
         </div>
@@ -1872,8 +1873,8 @@
         <div class="pf39-lblrow">
           <label class="pf39-lbl" for="addAvgInput" id="addAvgLabel">평단가 (선택)</label>
           <div class="pf39-avgseg" id="addAvgModeSeg" role="group" aria-label="평단가 입력 방식">
-            <button type="button" data-avgmode="usd" class="on" aria-pressed="true">달러</button>
-            <button type="button" data-avgmode="krw" aria-pressed="false">원화</button>
+            <button type="button" data-avgmode="usd" class="on" aria-pressed="true">$</button>
+            <button type="button" data-avgmode="krw" aria-pressed="false">원</button>
           </div>
         </div>
         <input id="addAvgInput" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 28.5" />
@@ -1925,8 +1926,8 @@
     </div>
     <p class="pf39-hint pf39-ocr-privacy">사진은 내 폰 안에서만 읽혀요(외부 전송 X) · 첫 인식 시 언어팩 약 19MB를 한 번만 내려받아요.</p>
     <div class="pf39-ocr-ccy" id="ocrCurrencyChips" role="group" aria-label="캡처 화면 통화 선택">
-      <button type="button" data-ccy="KRW" aria-pressed="true">원화 캡처</button>
-      <button type="button" data-ccy="USD" aria-pressed="false">달러 캡처</button>
+      <button type="button" data-ccy="USD" aria-pressed="false">$</button>
+      <button type="button" data-ccy="KRW" aria-pressed="true">원</button>
     </div>
     <label class="pf39-filebtn" for="captureFileInput"><svg class="rl-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L6 20"/></svg>잔고 캡처 사진 고르기</label>
     <input type="file" id="captureFileInput" accept="image/*" hidden />
@@ -2136,7 +2137,7 @@
               <input id="lgDate" type="date" required />
             </div>
             <div class="field">
-              <label for="lgAmount">금액 <span class="lg-req" id="lgCcyLabel">KRW</span></label>
+              <label for="lgAmount">금액 <span class="lg-req" id="lgCcyLabel">원</span></label>
               <input id="lgAmount" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0" required />
             </div>
           </div>
@@ -2160,8 +2161,8 @@
             <div class="field">
               <span class="lg-lbl">통화</span>
               <div class="chip-row" id="lgCcyChips" role="group" aria-label="통화 선택">
-                <button type="button" class="chip active" data-ccy="KRW" aria-pressed="true">KRW</button>
-                <button type="button" class="chip" data-ccy="USD" aria-pressed="false">USD</button>
+                <button type="button" class="chip" data-ccy="USD" aria-pressed="false">$</button>
+                <button type="button" class="chip active" data-ccy="KRW" aria-pressed="true">원</button>
               </div>
             </div>
             <div class="field">
@@ -8572,7 +8573,7 @@
     setChipGroup(els.lgAcctChips, "acct", ledgerForm.acct);
     setChipGroup(els.lgCcyChips, "ccy", ledgerForm.currency);
     setChipGroup(els.lgTypeChips, "type", ledgerForm.amountType);
-    if (els.lgCcyLabel) els.lgCcyLabel.textContent = ledgerForm.currency === "USD" ? "USD" : "KRW";
+    if (els.lgCcyLabel) els.lgCcyLabel.textContent = ledgerForm.currency === "USD" ? "$" : "원";
     if (els.lgFormHint) {
       els.lgFormHint.textContent = ledgerForm.amountType === "before"
         ? "세전 지급액을 적으면 원천징수(미국 15% · 국내 15.4%)를 빼서 세후 실수령액을 계산해요."
